@@ -7,6 +7,11 @@ on:
     paths:
       - ".github/workflows/font-css-critical-path-audit.yml"
       - "scripts/audit-font-css-critical-path.py"
+      - "src/styles.css"
+      - "src/components/Layout.tsx"
+      - "src/routes/__root.tsx"
+      - "src/assets/fonts/**"
+      - "public/fonts/**"
 
 permissions:
   contents: read
@@ -20,14 +25,25 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(github.event_name == 'pull_request' && '["baseline","candidate"]' || '["candidate"]') }}
     env:
       CI: "true"
       HOSTINGER_STATIC_BUILD: "true"
       VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
       VITE_INDEXABLE: "false"
+      AUDIT_DIR: ${{ matrix.variant == 'baseline' && 'baseline' || '.' }}
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        if: matrix.variant == 'baseline'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -37,8 +53,10 @@ jobs:
         with:
           bun-version: "1.4.4"
       - name: Install locked app dependencies
+        working-directory: ${{ env.AUDIT_DIR }}
         run: bash scripts/install-ci-dependencies.sh
       - name: Build isolated Hostinger static export
+        working-directory: ${{ env.AUDIT_DIR }}
         run: bash scripts/build-validated-static.sh
       - uses: actions/setup-python@v5
         with:
@@ -47,19 +65,23 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check "playwright>=1.51,<2"
           python -m playwright install --with-deps chromium
-      - name: Map first-viewport font use and compare italic preload
-        run: python scripts/audit-font-css-critical-path.py
+      - name: Verify whole-page italic use and exact font request inventory
+        working-directory: ${{ env.AUDIT_DIR }}
+        env:
+          AUDIT_VARIANT: ${{ matrix.variant }}
+        run: python "$GITHUB_WORKSPACE/scripts/audit-font-css-critical-path.py" --variant "$AUDIT_VARIANT"
       - name: Publish summary
         if: always()
+        working-directory: ${{ env.AUDIT_DIR }}
         run: |
           if [ -f font-css-report/report.md ]; then
             cat font-css-report/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Retain measurements
+      - name: Retain measurements and wordmark screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: font-css-critical-path-report
-          path: font-css-report/
+          name: font-css-critical-path-report-${{ matrix.variant }}
+          path: ${{ env.AUDIT_DIR }}/font-css-report/
           if-no-files-found: warn
           retention-days: 14
