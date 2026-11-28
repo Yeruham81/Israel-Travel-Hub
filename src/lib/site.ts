@@ -68,7 +68,9 @@ function editorialLd(item: Record<string, unknown>) {
   const places = tourismEntities(url, CANONICAL_ORIGIN, editorial);
   const topics = item["about"] === undefined ? [] : [item["about"]].flat();
   const about = [
-    ...topics.map((topic) => (typeof topic === "string" ? { "@type": "Thing", name: topic } : topic)),
+    ...topics.map((topic) =>
+      typeof topic === "string" ? { "@type": "Thing", name: topic } : topic,
+    ),
     ...places,
   ];
   const primaryPlace = places.length === 1 ? places[0] : undefined;
@@ -79,9 +81,7 @@ function editorialLd(item: Record<string, unknown>) {
     publisher: organizationPublisherLd(),
     isPartOf: websiteReference(),
     ...(about.length ? { about } : {}),
-    ...(article && primaryPlace?.url === url
-      ? { mainEntity: { "@id": primaryPlace["@id"] } }
-      : {}),
+    ...(article && primaryPlace?.url === url ? { mainEntity: { "@id": primaryPlace["@id"] } } : {}),
   };
 }
 

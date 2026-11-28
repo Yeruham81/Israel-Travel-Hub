@@ -95,11 +95,8 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
       }
     }
     if (value.datePublished && value.dateModified) {
-      require(
-        Date.parse(value.datePublished) <= Date.parse(value.dateModified),
-        route,
-        "datePublished follows dateModified",
-      );
+      require(Date.parse(value.datePublished) <=
+        Date.parse(value.dateModified), route, "datePublished follows dateModified");
     }
     if (hasType(value, "TouristDestination")) {
       destinations.add(route);
@@ -144,7 +141,9 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
           require(nonempty(node.dateModified), route, "dateModified missing");
           require(Boolean(node.image), route, "Article image missing");
           const topics = [node.about ?? []].flat();
-          require(topics.every((topic) => typeof topic === "object"), route, "invalid about topics");
+          require(topics.every(
+            (topic) => typeof topic === "object",
+          ), route, "invalid about topics");
         } else {
           collections.add(route);
           require(node.url === url, route, "collection canonical mismatch");
@@ -172,13 +171,20 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
       require(service, route, "private-driver Service missing");
     }
   }
-  const hubs = ["/travel-blog/", "/tours/", "/attractions/", "/accommodation/", "/shore-excursions/"];
+  const hubs = [
+    "/travel-blog/",
+    "/tours/",
+    "/attractions/",
+    "/accommodation/",
+    "/shore-excursions/",
+  ];
   for (const route of hubs) {
     require(collections.has(route), route, "CollectionPage missing");
   }
   const profile = structuredNodes("/about-me/").find((node) => hasType(node, "ProfilePage"));
   require(hasType(profile, "AboutPage"), "/about-me/", "AboutPage/ProfilePage identity missing");
-  require(profile?.mainEntity?.["@id"] === authorId, "/about-me/", "ProfilePage mainEntity mismatch");
+  require(profile?.mainEntity?.["@id"] ===
+    authorId, "/about-me/", "ProfilePage mainEntity mismatch");
   const person = structuredNodes("/about-me/").find((node) => hasType(node, "Person"));
   require(person?.worksFor?.["@id"] === organizationId, "/about-me/", "Person worksFor missing");
   require(nonempty(person?.jobTitle), "/about-me/", "Person jobTitle missing");
