@@ -59,18 +59,19 @@ function editorialLd(item: Record<string, unknown>) {
   const type = item["@type"];
   const article = type === "Article";
   if (!article && type !== "CollectionPage") return item;
-  const url = article ? item.mainEntityOfPage : item.url;
+  const url = article ? item["mainEntityOfPage"] : item["url"];
   if (typeof url !== "string" || !url.startsWith(CANONICAL_ORIGIN + "/")) return item;
   const editorial = {
-    ...(typeof item.description === "string" ? { description: item.description } : {}),
-    ...(typeof item.image === "string" ? { image: item.image } : {}),
+    ...(typeof item["description"] === "string" ? { description: item["description"] } : {}),
+    ...(typeof item["image"] === "string" ? { image: item["image"] } : {}),
   };
   const places = tourismEntities(url, CANONICAL_ORIGIN, editorial);
-  const topics = item.about === undefined ? [] : [item.about].flat();
+  const topics = item["about"] === undefined ? [] : [item["about"]].flat();
   const about = [
     ...topics.map((topic) => (typeof topic === "string" ? { "@type": "Thing", name: topic } : topic)),
     ...places,
   ];
+  const primaryPlace = places.length === 1 ? places[0] : undefined;
   return {
     ...item,
     "@id": url + (article ? "#article" : "#webpage"),
@@ -78,8 +79,8 @@ function editorialLd(item: Record<string, unknown>) {
     publisher: organizationPublisherLd(),
     isPartOf: websiteReference(),
     ...(about.length ? { about } : {}),
-    ...(article && places.length === 1 && places[0].url === url
-      ? { mainEntity: { "@id": places[0]["@id"] } }
+    ...(article && primaryPlace?.url === url
+      ? { mainEntity: { "@id": primaryPlace["@id"] } }
       : {}),
   };
 }

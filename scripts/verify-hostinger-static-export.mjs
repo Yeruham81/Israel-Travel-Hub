@@ -11,6 +11,7 @@ import { verifyEditorialCardHeroes } from "./verify-editorial-card-heroes.mjs";
 import { auditSiteMeta } from "./audit-site-meta.mjs";
 import { verifyPhotoCredits } from "./verify-photo-credits.mjs";
 import { verifyImageAlts } from "./verify-image-alts.mjs";
+import { verifyStructuredData } from "./verify-structured-data.mjs";
 
 const root = ".output/public";
 const origin = process.env["VITE_CANONICAL_ORIGIN"];
@@ -882,6 +883,7 @@ assert.deepEqual(
 );
 console.log("Homepage and AboutPage structured data verified.");
 
+verifyStructuredData({ root, origin, paths, structuredNodes });
 if (editorial) verifyEditorialCardHeroes({ root, paths });
 auditSiteMeta({ root, paths });
 verifyPhotoCredits({ root, paths });

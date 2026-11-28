@@ -45,10 +45,10 @@ const places: Record<string, PlaceDefinition> = Object.fromEntries(
   ]),
 );
 
-places.israel = { path: "/attractions/", name: "Israel" };
-places.jerusalem = { path: "/travel-blog/jerusalem-travel-guide/", name: "Jerusalem" };
+places["israel"] = { path: "/attractions/", name: "Israel" };
+places["jerusalem"] = { path: "/travel-blog/jerusalem-travel-guide/", name: "Jerusalem" };
 places["tel-aviv"] = { path: "/travel-blog/attractions-in-tel-aviv/", name: "Tel Aviv" };
-places.tiberias = { path: "/accommodation/tiberias/", name: "Tiberias" };
+places["tiberias"] = { path: "/accommodation/tiberias/", name: "Tiberias" };
 
 const guides: Record<string, string[]> = {
   "/attractions/": ["israel"],
@@ -76,13 +76,9 @@ export function tourismEntities(
   editorial: { description?: string; image?: string } = {},
 ) {
   const path = new URL(pageUrl).pathname;
-  const attraction = path.match(/^\\/attractions\\/([^/]+)\\/$/)?.[1];
-  const accommodation = path.match(/^\\/accommodation\\/([^/]+)\\//)?.[1];
-  const keys = attraction
-    ? [attraction]
-    : accommodation
-      ? [accommodation]
-      : (guides[path] ?? []);
+  const [, section, slug] = path.split("/");
+  let keys = guides[path] ?? [];
+  if (slug && (section === "attractions" || section === "accommodation")) keys = [slug];
   return keys.flatMap((key) => {
     const place = places[key];
     if (!place) return [];
