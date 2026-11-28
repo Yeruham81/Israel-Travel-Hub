@@ -1,6 +1,6 @@
 import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { services, homeGuideCards } from "@/routes/index";
@@ -22,12 +22,23 @@ describe("home mobile performance optimizations", () => {
       "instrument-sans-latin-wght-normal.woff2",
       "newsreader-latin-400.woff2",
       "newsreader-latin-600.woff2",
-      "newsreader-latin-400-italic.woff2",
     ]) {
       expect(bytes(`src/assets/fonts/${filename}`)).toBeGreaterThan(5000);
       expect(css).toContain(`./assets/fonts/${filename}`);
       expect(css).not.toContain(`url("/fonts/${filename}")`);
     }
+    expect(css.match(/@font-face\s*\{/g)).toHaveLength(3);
+    expect(css).not.toContain("newsreader-latin-400-italic.woff2");
+    expect(existsSync("src/assets/fonts/newsreader-latin-400-italic.woff2")).toBe(false);
+    expect(existsSync("public/fonts/newsreader-latin-400-italic.woff2")).toBe(false);
+    const layout = read("src/components/Layout.tsx");
+    const wordmark = layout.slice(
+      layout.indexOf("export function Wordmark()"),
+      layout.indexOf("function SidebarLink("),
+    );
+    expect(wordmark).toContain("Israel Taxi");
+    expect(wordmark).toContain("&amp;");
+    expect(wordmark).not.toMatch(/\bitalic\b/);
     expect(css).toMatch(/font-display:\s*optional/);
     expect(root).toMatch(/rel:\s*"preload",\s*href:\s*siteSerifSemiboldUrl\b/);
     expect(bytes("public/fonts/LICENSE-instrument-sans.txt")).toBeGreaterThan(100);
