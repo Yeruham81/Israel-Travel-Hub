@@ -5,7 +5,7 @@ import { guideTopics, type GuideTopicId } from "@/data/guide-topics";
 import type { GuideDirectoryEntry, GuidePhoto } from "@/data/travelGuides";
 import { isPublisherUrl } from "@/data/site-identity";
 import { hasPublicPhotoCredit } from "@/lib/photo-credits";
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 
 export function GuideTags({
   topics,
@@ -107,11 +107,11 @@ export function GuideCard({
         {displayedPhoto ? (
           <img
             src={displayedPhoto.src}
-            srcSet={responsiveSrcSet ?? stage5PhotoSrcSet(displayedPhoto.src)}
+            srcSet={responsiveSrcSet ?? sharedCardSrcSet(displayedPhoto.src)}
             sizes={
-              (responsiveSrcSet ?? stage5PhotoSrcSet(displayedPhoto.src))
+              (responsiveSrcSet ?? sharedCardSrcSet(displayedPhoto.src))
                 ? (responsiveSizes ??
-                  "(min-width: 1280px) 360px, (min-width: 640px) calc(50vw - 26px), calc(100vw - 32px)")
+                  "auto, (min-width: 1280px) 360px, (min-width: 640px) calc(50vw - 26px), calc(100vw - 32px)")
                 : undefined
             }
             alt={displayedPhoto.alt}

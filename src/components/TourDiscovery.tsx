@@ -6,7 +6,7 @@ import {
   tourCruisePorts,
   type TourCategoryId,
 } from "@/data/tours";
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 
 /** The hub is a visual gateway; detailed filters and individual products belong on category pages. */
 const hubCategoryCopy: Record<TourCategoryId, { title: string; description: string }> = {
@@ -79,8 +79,8 @@ export function TourCategoryExplorer() {
                 <div className="h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-28">
                   <img
                     src={category.photo.src}
-                    srcSet={stage5PhotoSrcSet(category.photo.src)}
-                    sizes="(min-width: 640px) 112px, 96px"
+                    srcSet={sharedCardSrcSet(category.photo.src)}
+                    sizes="(min-width: 640px) 240px, 220px"
                     alt={category.photo.alt}
                     width={160}
                     height={192}

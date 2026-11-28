@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Clock3, ExternalLink, Star } from "lucide-react";
 import { relFor } from "@/lib/outbound";
 
@@ -73,8 +73,8 @@ export function ExternalProviderTourCard({
     >
       <img
         src={image}
-        srcSet={stage5PhotoSrcSet(image)}
-        sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
+        srcSet={sharedCardSrcSet(image)}
+        sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
         alt={alt}
         width={720}
         height={405}
