@@ -20,7 +20,7 @@ import {
   travelGuidePaths,
   type AirportTransferRouteId,
 } from "@/data/registry";
-import { CANONICAL_ORIGIN, jsonLd, pageMeta } from "@/lib/site";
+import { CANONICAL_ORIGIN, jsonLd, pageMeta, websiteReference } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 import { CompactCurrencyEquivalents } from "@/components/CurrencyRates";
 import { AuthorCard } from "@/components/AuthorCard";
@@ -62,19 +62,19 @@ export function airportRouteMeta(id: AirportTransferRouteId) {
         description: guide.description,
         inLanguage: "en",
         author: authorLd(),
+        isPartOf: websiteReference(),
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: new URL((airportHomepageRoutePhotos[id] ?? guide.photo).src, CANONICAL_ORIGIN).href,
         },
         mainEntity: {
-          "@type": "Service",
+          "@type": ["Service", "TaxiService"],
+          "@id": url + "#service",
+          url,
           name: guide.title,
+          description: guide.description,
           serviceType: "Private airport transfer",
-          provider: {
-            "@type": "Person",
-            name: "Moshe Barak",
-            url: `${CANONICAL_ORIGIN}/about-me/#moshe-barak`,
-          },
+          provider: authorLd(),
           areaServed: [
             { "@type": "Place", name: "Ben Gurion Airport" },
             { "@type": "Place", name: guide.city },

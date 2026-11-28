@@ -788,7 +788,7 @@ function structuredNodes(route) {
 const homeSchema = structuredNodes("/");
 const aboutSchema = structuredNodes("/about-me/");
 const findSchema = (nodes, type) => {
-  const found = nodes.filter((node) => node["@type"] === type);
+  const found = nodes.filter((node) => [node["@type"]].flat().includes(type));
   assert.equal(found.length, 1, "Expected exactly one " + type + " schema node");
   return found[0];
 };

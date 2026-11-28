@@ -1,5 +1,6 @@
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { CANONICAL_ORIGIN, jsonLd, pageMeta } from "@/lib/site";
+import { authorLd } from "@/lib/author";
 
 export const routeHead = () => {
   const head = pageMeta({
@@ -20,13 +21,13 @@ export const routeHead = () => {
       ...head.scripts,
       jsonLd({
         "@context": "https://schema.org",
-        "@type": "Service",
+        "@type": ["Service", "TaxiService"],
         "@id": CANONICAL_ORIGIN + "/airport-transfers/#service",
         name: "Private Ben Gurion Airport transfers",
         description:
           "Private door-to-door pickups and drop-offs between Ben Gurion Airport and destinations in Israel.",
         serviceType: "Private airport transfer",
-        provider: { "@type": "Person", name: "Moshe Barak", url: CANONICAL_ORIGIN + "/about-me/" },
+        provider: authorLd(),
         areaServed: { "@type": "Country", name: "Israel" },
         url: CANONICAL_ORIGIN + "/airport-transfers/",
       }),

@@ -1,5 +1,6 @@
 import defaultSharePhoto from "@/assets/home/jerusalem-old-city.webp";
 import { mosheBarakAuthor } from "@/data/site-identity";
+import { tourismEntities } from "@/lib/tourism-schema";
 
 /** Only the permanent www domain may be indexed, even if a preview is misconfigured. */
 export const PRODUCTION_CANONICAL_ORIGIN = "https://www.israel-taxi.com";
@@ -49,6 +50,40 @@ export function organizationLd(origin = CANONICAL_ORIGIN) {
   };
 }
 
+export function websiteReference(origin = CANONICAL_ORIGIN) {
+  return { "@id": origin + "/#website" };
+}
+
+/** Normalize editorial identity and topic entities without inventing publication dates. */
+function editorialLd(item: Record<string, unknown>) {
+  const type = item["@type"];
+  const article = type === "Article";
+  if (!article && type !== "CollectionPage") return item;
+  const url = article ? item.mainEntityOfPage : item.url;
+  if (typeof url !== "string" || !url.startsWith(CANONICAL_ORIGIN + "/")) return item;
+  const editorial = {
+    ...(typeof item.description === "string" ? { description: item.description } : {}),
+    ...(typeof item.image === "string" ? { image: item.image } : {}),
+  };
+  const places = tourismEntities(url, CANONICAL_ORIGIN, editorial);
+  const topics = item.about === undefined ? [] : [item.about].flat();
+  const about = [
+    ...topics.map((topic) => (typeof topic === "string" ? { "@type": "Thing", name: topic } : topic)),
+    ...places,
+  ];
+  return {
+    ...item,
+    "@id": url + (article ? "#article" : "#webpage"),
+    inLanguage: "en",
+    publisher: organizationPublisherLd(),
+    isPartOf: websiteReference(),
+    ...(about.length ? { about } : {}),
+    ...(article && places.length === 1 && places[0].url === url
+      ? { mainEntity: { "@id": places[0]["@id"] } }
+      : {}),
+  };
+}
+
 export type Crumb = { name: string; path: string };
 
 /** Escape HTML-sensitive characters even when structured text contains markup. */
@@ -61,7 +96,7 @@ export function jsonLd(value: unknown) {
       if (key === "publisher" && item?.["@type"] === "Organization" && item.name === SITE_NAME) {
         return { ...item, ...organizationPublisherLd() };
       }
-      return item;
+      return item && typeof item === "object" ? editorialLd(item) : item;
     })
       .replaceAll("<", "\\u003c")
       .replaceAll(">", "\\u003e")

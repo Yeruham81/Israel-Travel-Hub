@@ -1,4 +1,3 @@
-import portrait from "@/assets/airport-transfers/moshe.webp";
 import { CANONICAL_ORIGIN, jsonLd, pageMeta } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 
@@ -22,7 +21,7 @@ export const routeHead = () => {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "AboutPage",
+            "@type": ["AboutPage", "ProfilePage"],
             "@id": CANONICAL_ORIGIN + "/about-me/#webpage",
             url: CANONICAL_ORIGIN + "/about-me/",
             name: "About Moshe Barak",
@@ -30,7 +29,7 @@ export const routeHead = () => {
             isPartOf: { "@id": CANONICAL_ORIGIN + "/#website" },
             mainEntity: { "@id": person["@id"] },
           },
-          { ...person, image: new URL(portrait, CANONICAL_ORIGIN).href },
+          person,
         ],
       }),
     ],
