@@ -1,0 +1,48 @@
+name: Generate quality-checked homepage card images
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/generate-home-card-responsive.yml"
+      - "scripts/optimize_home_card_responsive.py"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'perf/home-card-responsive'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image processing tools
+        run: python -m pip install --disable-pip-version-check 'Pillow>=11,<13' 'numpy>=2,<3'
+      - name: Generate same-composition responsive files
+        run: python scripts/optimize_home_card_responsive.py
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked app dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Format generated module
+        run: bun x prettier --write src/lib/home-card-variants.ts
+      - name: Commit generated images only to the review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/home-card-responsive src/lib/home-card-variants.ts docs/HOME_CARD_RESPONSIVE_REPORT.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Generate fidelity-checked homepage responsive WebP derivatives"
+          git push origin HEAD:perf/home-card-responsive
