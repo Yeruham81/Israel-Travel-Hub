@@ -449,7 +449,9 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
                 <div className="overflow-hidden bg-muted">
                   <img
                     src={isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto}
-                    srcSet={sharedCardSrcSet(isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto)}
+                    srcSet={sharedCardSrcSet(
+                      isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto,
+                    )}
                     sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
                     alt={
                       isJerusalem

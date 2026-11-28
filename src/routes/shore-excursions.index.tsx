@@ -327,7 +327,9 @@ function Shore() {
                 >
                   <img
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
-                    srcSet={sharedCardSrcSet(guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src)}
+                    srcSet={sharedCardSrcSet(
+                      guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,
+                    )}
                     sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                     alt={guideHeroPhotoForPath(String(guide.to))?.alt ?? guide.photo.alt}
                     width={320}

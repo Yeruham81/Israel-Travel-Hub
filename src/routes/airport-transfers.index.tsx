@@ -371,7 +371,9 @@ function Airport() {
                 >
                   <img
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
-                    srcSet={sharedCardSrcSet(guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src)}
+                    srcSet={sharedCardSrcSet(
+                      guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,
+                    )}
                     sizes="auto, (min-width: 640px) 112px, calc(100vw - 34px)"
                     alt={guideHeroPhotoForPath(String(guide.to))?.alt ?? guide.photo.alt}
                     width={112}
