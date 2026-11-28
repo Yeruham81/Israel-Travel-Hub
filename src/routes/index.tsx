@@ -19,6 +19,7 @@ import mountTaborPhoto from "@/assets/guides/mount-tabor.jpg";
 import { photoCredits } from "@/data/photoCredits";
 import { GuideCard } from "@/components/GuideCard";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
+import { homeCardSrcSet } from "@/lib/home-card-variants";
 
 import { guideDirectory } from "@/data/generated/guide-directory";
 import { isPublisherUrl } from "@/data/site-identity";
@@ -325,7 +326,21 @@ export const homeGuideCards = {
 
 const photoTitleShadow = "0 1px 3px rgba(0, 0, 0, 0.95), 0 2px 8px rgba(0, 0, 0, 0.75)";
 
+// Lazy images use their actual layout width where supported, with grid-aware fallbacks.
+const transferCardSizes =
+  "auto, (min-width: 1152px) 250px, (min-width: 1024px) calc(25vw - 35px), (min-width: 768px) calc(50vw - 56px), calc(50vw - 44px)";
+const destinationCardSizes =
+  "auto, (min-width: 1152px) 192px, (min-width: 1024px) calc(20vw - 40px), (min-width: 768px) calc(33.33vw - 42px), (min-width: 640px) calc(33.33vw - 34px), calc(50vw - 44px)";
+const accommodationCardSizes =
+  "auto, (min-width: 1280px) 198px, (min-width: 1152px) 339px, (min-width: 1024px) calc(33.33vw - 44px), (min-width: 768px) calc(50vw - 58px), (min-width: 480px) calc(50vw - 45px), calc(100vw - 74px)";
+const shoreCardSizes =
+  "auto, (min-width: 1152px) 224px, (min-width: 1024px) calc(21.5vw - 26px), (min-width: 768px) calc(43vw - 44px), (min-width: 480px) calc(43vw - 34px), calc(100vw - 74px)";
+const guideCardSizes =
+  "auto, (min-width: 1280px) 360px, (min-width: 1152px) 550px, (min-width: 640px) calc(50vw - 26px), calc(100vw - 32px)";
+
 function PhotoCard({ c }: { c: Card }) {
+  const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src;
+  const srcSet = homeCardSrcSet(src);
   return (
     <Link
       to={c.to}
@@ -333,7 +348,9 @@ function PhotoCard({ c }: { c: Card }) {
     >
       {/* Use the original 3:2 landscape artwork instead of portrait-cropped desktop tiles. */}
       <img
-        src={guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src}
+        src={src}
+        srcSet={srcSet}
+        sizes={srcSet ? accommodationCardSizes : undefined}
         alt={guideHeroPhotoForPath(String(c.to))?.alt ?? c.img.alt}
         loading="lazy"
         decoding="async"
@@ -352,6 +369,8 @@ function PhotoCard({ c }: { c: Card }) {
 }
 
 function CompactCard({ c }: { c: Card }) {
+  const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.thumb ?? c.img.src;
+  const srcSet = homeCardSrcSet(src);
   return (
     <li className="min-w-0">
       <Link
@@ -360,7 +379,9 @@ function CompactCard({ c }: { c: Card }) {
       >
         <span className="block overflow-hidden rounded-lg">
           <img
-            src={guideHeroPhotoForPath(String(c.to))?.src ?? c.img.thumb ?? c.img.src}
+            src={src}
+            srcSet={srcSet}
+            sizes={srcSet ? "auto, (min-width: 640px) 112px, 96px" : undefined}
             alt={guideHeroPhotoForPath(String(c.to))?.alt ?? c.img.alt}
             loading="lazy"
             decoding="async"
@@ -384,6 +405,8 @@ function CompactCard({ c }: { c: Card }) {
 
 /** Large-photo route tiles in a two-row grid matching the compact shore-excursion layout. */
 function AirportTransferCard({ c }: { c: Card }) {
+  const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src;
+  const srcSet = homeCardSrcSet(src);
   return (
     <li className="min-h-0">
       <Link
@@ -391,11 +414,13 @@ function AirportTransferCard({ c }: { c: Card }) {
         className="group relative block aspect-[16/9] min-w-0 overflow-hidden rounded-lg bg-primary shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring lg:aspect-auto lg:h-full"
       >
         <picture className="absolute inset-0 block">
-          {!guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
+          {!srcSet && !guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
             <source media="(max-width: 767px)" srcSet={c.img.mobile} type="image/webp" />
           )}
           <img
-            src={guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src}
+            src={src}
+            srcSet={srcSet}
+            sizes={srcSet ? transferCardSizes : undefined}
             alt={guideHeroPhotoForPath(String(c.to))?.alt ?? c.img.alt}
             loading="lazy"
             decoding="async"
@@ -417,17 +442,21 @@ function AirportTransferCard({ c }: { c: Card }) {
 
 /** Compact destination tile shared by the homepage tours and attractions sections. */
 function DestinationImageCard({ c }: { c: Card }) {
+  const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.thumb ?? c.img.src;
+  const srcSet = homeCardSrcSet(src);
   return (
     <Link
       to={c.to}
       className="group relative block min-w-0 overflow-hidden rounded-lg bg-primary shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
     >
       <picture className="block">
-        {!guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
+        {!srcSet && !guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
           <source media="(max-width: 767px)" srcSet={c.img.mobile} type="image/webp" />
         )}
         <img
-          src={guideHeroPhotoForPath(String(c.to))?.src ?? c.img.thumb ?? c.img.src}
+          src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? destinationCardSizes : undefined}
           alt={guideHeroPhotoForPath(String(c.to))?.alt ?? c.img.alt}
           loading="lazy"
           decoding="async"
@@ -448,6 +477,7 @@ function DestinationImageCard({ c }: { c: Card }) {
 
 /** Landscape port cards fill two short, equal-height rows beside the ship photograph. */
 function ShoreExcursionCard({ c }: { c: Card }) {
+  const srcSet = homeCardSrcSet(c.img.src);
   return (
     <li className="min-h-0">
       <Link
@@ -457,6 +487,8 @@ function ShoreExcursionCard({ c }: { c: Card }) {
         <span className="relative block aspect-[16/9] overflow-hidden min-[480px]:aspect-auto">
           <img
             src={c.img.src}
+            srcSet={srcSet}
+            sizes={srcSet ? shoreCardSizes : undefined}
             alt={c.img.alt}
             loading="lazy"
             decoding="async"
@@ -703,6 +735,8 @@ function Home() {
               headingLevel={3}
               showReadMoreArrow={false}
               compactHomeLayout
+              responsiveSrcSet={guide.photo ? homeCardSrcSet(guide.photo.src) : undefined}
+              responsiveSizes={guideCardSizes}
             />
           ))}
         </div>
