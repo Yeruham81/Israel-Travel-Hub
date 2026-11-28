@@ -1,0 +1,49 @@
+name: Live Server Response Audit (read only)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/live-server-response-audit.yml"
+      - "scripts/audit-live-server-response.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-server-response-audit
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate diagnostic with offline fixtures
+        run: python3 scripts/audit-live-server-response.py --self-test
+
+      - name: Measure the public production website
+        run: python3 scripts/audit-live-server-response.py
+
+      - name: Publish diagnostic summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f live-response-report/report.md ]; then
+            cat live-response-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Retain raw timing and cache evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-server-response-report
+          path: live-response-report/
+          if-no-files-found: warn
+          retention-days: 14
