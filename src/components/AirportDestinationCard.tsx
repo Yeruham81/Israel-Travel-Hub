@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { airportTransferRoutes, type AirportTransferRate } from "@/data/registry";
 import type { StayGuidePhoto } from "@/data/content";
@@ -45,6 +46,8 @@ export function AirportDestinationCard({
           >
             <img
               src={photo.hubSrc ?? photo.src}
+              srcSet={sharedCardSrcSet(photo.hubSrc ?? photo.src)}
+              sizes="auto, (min-width: 640px) 160px, 76px"
               alt={photo.alt}
               width={160}
               height={106}
@@ -91,6 +94,8 @@ export function AirportDestinationCard({
       >
         <img
           src={photo.hubSrc ?? photo.src}
+          srcSet={sharedCardSrcSet(photo.hubSrc ?? photo.src)}
+          sizes="auto, (min-width: 640px) 112px, 64px"
           alt={photo.alt}
           width={128}
           height={85}
@@ -126,6 +131,8 @@ export function AirportDestinationCard({
   const image = (
     <img
       src={photo.src}
+      srcSet={sharedCardSrcSet(photo.src)}
+      sizes={compact ? "120px" : "auto, (min-width: 1024px) 360px, calc(100vw - 34px)"}
       alt={photo.alt}
       width={compact ? 80 : 360}
       height={compact ? 80 : 240}

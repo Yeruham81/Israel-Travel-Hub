@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Lightbulb, MapPin } from "lucide-react";
 import {
@@ -419,6 +420,8 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
                   <div className="overflow-hidden bg-muted">
                     <img
                       src={other.photo.src}
+                      srcSet={sharedCardSrcSet(other.photo.src)}
+                      sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                       alt={other.photo.alt}
                       width={600}
                       height={375}
@@ -446,6 +449,8 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
                 <div className="overflow-hidden bg-muted">
                   <img
                     src={isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto}
+                    srcSet={sharedCardSrcSet(isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto)}
+                    sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
                     alt={
                       isJerusalem
                         ? "Jerusalem Old City skyline and surrounding neighborhoods"

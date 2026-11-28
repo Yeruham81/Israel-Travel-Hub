@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ExternalLink } from "lucide-react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -96,6 +97,8 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
       <div className="overflow-hidden bg-muted">
         <img
           src={guide.photo.src}
+          srcSet={sharedCardSrcSet(guide.photo.src)}
+          sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
           alt={guide.photo.alt}
           width={755}
           height={503}

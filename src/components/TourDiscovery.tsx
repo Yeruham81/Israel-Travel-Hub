@@ -151,6 +151,8 @@ export function MoreTourCategories({ currentId }: { currentId: TourCategoryId })
               </div>
               <img
                 src={card.photo.src}
+                srcSet={sharedCardSrcSet(card.photo.src)}
+                sizes="240px"
                 alt={card.photo.alt}
                 width={160}
                 height={200}

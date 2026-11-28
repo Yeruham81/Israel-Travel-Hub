@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { type LinkProps } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
 
@@ -117,6 +118,8 @@ export function CityStayPlanning({ city }: { city: CityStayGuide["id"] }) {
               {item.photo && (
                 <img
                   src={item.photo.src}
+                  srcSet={sharedCardSrcSet(item.photo.src)}
+                  sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                   alt={item.photo.alt}
                   loading="lazy"
                   decoding="async"

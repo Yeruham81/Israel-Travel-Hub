@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { airportJourneyGuides } from "@/data/airportJourneyGuides";
 import { airportTaxiFareRoutes } from "@/data/airportTaxiFareEstimates";
@@ -21,6 +22,8 @@ export function AirportTaxiDestinationCards() {
               >
                 <img
                   src={photo.src}
+                  srcSet={sharedCardSrcSet(photo.src)}
+                  sizes="auto, (min-width: 1024px) 360px, calc(50vw - 24px)"
                   alt={photo.alt}
                   width={600}
                   height={400}
