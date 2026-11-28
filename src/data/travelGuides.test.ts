@@ -26,7 +26,7 @@ import { uniqueGuideCardPhotos } from "@/lib/guide-card-photos";
 describe("travel guide topic filters and prerender safety", () => {
   it("keeps eSIM recommendations consistent with dated plan records and tracked resources", () => {
     const guide = travelGuides.esim;
-    expect(guide.title).toContain("Prices, Providers & My Picks");
+    expect(guide.title).toContain("Prices, Providers & Data Plans");
     expect(guide.updatedAt).toBe(ESIM_UPDATED);
     expect(guide.sections.map((s) => s.id)).toEqual([
       "short-trip",

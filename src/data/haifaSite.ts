@@ -2,7 +2,7 @@
 export const haifaSite = {
   title: "Things to Do in Haifa | Bahá’í Gardens, Carmel & City Walks",
   description:
-    "My practical Haifa guide: Bahá’í Gardens viewpoints, German Colony, Wadi Nisnas, Carmel, Bat Galim, beaches, two city itineraries, transport and tours.",
+    "Explore Haifa’s Bahá’í Gardens viewpoints, German Colony, Wadi Nisnas, Carmel, Bat Galim and beaches, with two city itineraries, transport tips and tours.",
   updatedAt: "2026-11-20",
   region: "Haifa & northern coast",
   hero: {

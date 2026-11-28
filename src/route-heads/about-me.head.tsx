@@ -5,7 +5,7 @@ export const routeHead = () => {
   const meta = pageMeta({
     title: "About Moshe Barak | Private Driver & Airport Transfers in Israel",
     description:
-      "Get to know Moshe Barak: more than 20 years helping travelers explore Israel, personal service, local knowledge and first-hand reviews from my clients.",
+      "Meet Moshe Barak, a private driver with over 20 years of experience helping travelers explore Israel. Learn about his services and read client reviews.",
     path: "/about-me/",
     crumbs: [
       { name: "Home", path: "/" },

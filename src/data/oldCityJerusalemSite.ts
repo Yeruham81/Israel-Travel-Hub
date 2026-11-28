@@ -4,7 +4,7 @@ import oldCityPanorama from "@/assets/home/jerusalem-old-city.webp";
 export const oldCityJerusalemSite = {
   title: "Jerusalem’s Old City: What to See & How to Visit",
   description:
-    "Explore Jerusalem’s Old City with an interactive map of landmarks and gates, three walking itineraries, opening hours, admission, tours and helpful arrival tips.",
+    "Explore Jerusalem’s Old City with a map of landmarks and gates, three walking routes, opening hours, admission fees, tours and arrival tips.",
   updatedAt: "2026-11-23",
   region: "Jerusalem",
   hero: {
