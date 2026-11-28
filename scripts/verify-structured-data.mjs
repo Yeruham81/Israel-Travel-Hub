@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { createSchemaIdentityAudit } from "./schema-identity-audit.mjs";
 
 const types = (node) => [node?.["@type"]].flat().filter(Boolean);
 const hasType = (node, type) => types(node).includes(type);
@@ -24,6 +25,22 @@ const destinationGuides = new Set([
   "/travel-blog/best-hotels-in-haifa/",
   "/travel-blog/best-hotels-in-tiberias/",
   "/travel-blog/best-dead-sea-hotels/",
+  "/travel-blog/israel-itinerary-3-days/",
+  "/travel-blog/israel-itinerary-5-days/",
+  "/travel-blog/israel-itinerary-7-days/",
+  "/travel-blog/israel-itinerary-10-days/",
+  "/travel-blog/jerusalem-to-the-dead-sea/",
+  "/travel-blog/jerusalem-to-bethlehem/",
+  "/travel-blog/getting-around-israel/",
+  "/travel-blog/getting-around-tel-aviv/",
+  "/travel-blog/israel-travel-tips/",
+  "/travel-blog/what-to-eat-in-israel/",
+  "/travel-blog/israel-tours-for-seniors/",
+  "/travel-blog/christian-tours-in-israel/",
+  "/accommodation/",
+  "/shore-excursions/",
+  "/shore-excursions/ashdod/",
+  "/shore-excursions/haifa/",
 ]);
 
 const destinationOnly = new Set([
@@ -36,10 +53,12 @@ const destinationOnly = new Set([
 /** Inspect the actual deployed JSON-LD, not just source templates. */
 export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
   const issues = [];
-  const entities = new Map();
+  const identity = createSchemaIdentityAudit(origin, paths);
   const collections = new Set();
   const taxiPages = new Set();
   const destinations = new Set();
+  const mappedAttractions = new Set();
+  const itineraryPages = new Set();
   let articles = 0;
   let attractions = 0;
   const organizationId = origin + "/#organization";
@@ -79,12 +98,7 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
     }
     if (!value || typeof value !== "object") return;
     const id = value["@id"];
-    if (id && types(value).length) {
-      const signature = JSON.stringify([types(value).sort(), value.name ?? "", value.url ?? ""]);
-      const previous = entities.get(id);
-      require(!previous || previous === signature, route, "conflicting identity " + id);
-      entities.set(id, signature);
-    }
+    identity.visit(value, route);
     if (value.image !== undefined) verifyImage(value.image, route);
     if (hasType(value, "ImageObject") && value.url) verifyImage(value.url, route);
     for (const field of ["dateModified", "datePublished", "dateCreated"]) {
@@ -101,10 +115,24 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
     if (hasType(value, "TouristDestination")) {
       destinations.add(route);
       require(nonempty(value.name), route, "destination missing name");
-      require(nonempty(id) && id === value.url + "#place", route, "destination ID mismatch");
+      const placeId = nonempty(id) && id.startsWith(value.url + "#place");
+      require(placeId, route, "destination ID mismatch");
       const destinationPath = new URL(value.url).pathname;
       require(paths.has(destinationPath), route, "destination URL missing from sitemap");
-      if (hasType(value, "TouristAttraction") && route === destinationPath) attractions++;
+      if (route === destinationPath && route.startsWith("/attractions/") && route !== "/attractions/") {
+        require(nonempty(value.hasMap), route, "destination map missing");
+        if (nonempty(value.hasMap)) mappedAttractions.add(route);
+        if (hasType(value, "TouristAttraction")) attractions++;
+      }
+      if (value.hasMap !== undefined) {
+        let validMap = false;
+        try {
+          validMap = new URL(value.hasMap).protocol === "https:";
+        } catch {
+          // Report all malformed map URLs in the audit, rather than aborting the scan.
+        }
+        require(validMap, route, "invalid destination map URL");
+      }
     }
     if (hasType(value, "Service") || hasType(value, "TaxiService")) {
       require(value["@id"] === origin + route + "#service", route, "service ID mismatch");
@@ -154,7 +182,7 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
       visit(node, route);
     }
     const attractionPage = route.startsWith("/attractions/") && route !== "/attractions/";
-    const destinationPage = destinationGuides.has(route) || attractionPage;
+    const destinationPage = destinationGuides.has(route) || attractionPage || route.startsWith("/tours/");
     if (destinationPage || (route.startsWith("/accommodation/") && route !== "/accommodation/")) {
       require(destinations.has(route), route, "TouristDestination missing");
     }
@@ -167,8 +195,15 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
       require(taxiPages.has(route), route, "TaxiService missing");
     }
     if (route === "/private-driver-in-israel/") {
-      const service = nodes.some((node) => hasType(node, "Service"));
-      require(service, route, "private-driver Service missing");
+      require(taxiPages.has(route), route, "private-driver TaxiService missing");
+    }
+    if (route.startsWith("/travel-blog/israel-itinerary-")) {
+      const places = articleNodes.flatMap((node) => [node.about ?? []].flat());
+      const names = places.filter((place) => hasType(place, "TouristDestination"));
+      const country = names.some((place) => place["@id"] === origin + "/attractions/#place");
+      require(country, route, "itinerary Israel destination missing");
+      require(names.length >= 5, route, "itinerary destination coverage incomplete");
+      itineraryPages.add(route);
     }
   }
   const hubs = [
@@ -192,10 +227,13 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
   require(Boolean(person?.knowsAbout?.length), "/about-me/", "Person knowsAbout missing");
   require(person?.workLocation?.name === "Israel", "/about-me/", "Person workLocation missing");
 
+  issues.push(...identity.finish());
   for (const issue of issues) console.error(issue);
   assert.equal(issues.length, 0, "Structured data audit failed");
   console.log("Structured data pages checked:", paths.size);
   console.log("Article schemas:", articles, "CollectionPage schemas:", collections.size);
   console.log("TaxiService pages:", taxiPages.size, "TouristDestination pages:", destinations.size);
   console.log("TouristAttraction entities:", attractions, "schema issues:", issues.length);
+  console.log("Attraction pages with map:", mappedAttractions.size, "itineraries:", itineraryPages.size);
+  console.log("Entity IDs checked:", identity.entityCount(), "references:", identity.referenceCount());
 }
