@@ -12,7 +12,7 @@ export const cityCultureGuides = {
     updatedAt: "2026-11-19",
     title: "The Best Beaches in Tel Aviv",
     description:
-      "My guide to Tel Aviv's 13 municipal bathing beaches, with practical picks, a map, lifeguards, safety, accessibility, dog areas and getting around.",
+      "Compare Tel Aviv's 13 municipal bathing beaches, with a map, lifeguard services, safety, accessibility, dog areas and practical transport tips.",
     intro:
       "From the lively central beaches to quieter northern stretches and the coast around Jaffa, my guide helps you choose where to swim, relax and explore.",
     answer:
@@ -229,7 +229,7 @@ export const cityCultureGuides = {
     updatedAt: "2026-11-21",
     title: "Best Museums in Haifa: Visitor Guide to Art, Science and History",
     description:
-      "My guide to Haifa’s best museums: opening times, admission, maps, tickets and family tips, with realistic routes from downtown to the Carmel and waterfront.",
+      "Explore Haifa’s best museums: opening hours, admission, maps, tickets and family tips, with sightseeing routes from downtown to the Carmel and waterfront.",
     intro:
       "Plan your museum day in Haifa with my practical recommendations for science, contemporary art, archaeology, Japanese art and maritime heritage.",
     answer:

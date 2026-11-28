@@ -2,7 +2,7 @@
 export const BAPTISM_PATH = "/travel-blog/baptism-in-the-jordan-river/";
 export const BAPTISM_TITLE = "Baptism in the Jordan River: Yardenit vs. Qasr el-Yahud";
 export const BAPTISM_DESCRIPTION =
-  "My practical Jordan River baptism guide: compare Yardenit and Qasr el-Yahud, arrange clergy and robes, check access, and plan your Holy Land tour or private driver.";
+  "Jordan River baptism guide: compare Yardenit and Qasr el-Yahud, with practical tips on clergy, robes, site access, Holy Land tours and private transport.";
 export const BAPTISM_UPDATED = "2026-11-21";
 export const BAPTISM_HERO = {
   src: "/images/travel-blog/featured-jordan-baptism.webp",

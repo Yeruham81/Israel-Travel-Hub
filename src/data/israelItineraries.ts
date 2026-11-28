@@ -568,7 +568,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     path: "/travel-blog/israel-itinerary-3-days/",
     title: "Israel in 3 Days: A Realistic First-Time Itinerary",
     description:
-      "Plan three days in Israel with Jerusalem, Masada, the Dead Sea and Tel Aviv–Jaffa. A practical itinerary with hotel bases, transport tips and day-by-day highlights.",
+      "Plan 3 days in Israel visiting Jerusalem, Masada, the Dead Sea and Tel Aviv–Jaffa, with daily sightseeing routes, hotel bases and transport tips.",
     intro:
       "Use three full sightseeing days for Jerusalem’s Old City, Masada and the Dead Sea, then Tel Aviv–Jaffa. Explore suggested highlights, choose how to get around and plan the final day around your flight.",
     idealFor: "First-time visitors with three usable days, comfortable with one full excursion day",

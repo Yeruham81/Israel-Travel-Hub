@@ -407,7 +407,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
     id: "sherut",
     title: "Is There Still a Sherut from Ben Gurion Airport? Current Options",
     description:
-      "Are sherut taxis still running in Israel? Understand local shared taxis, the end of Nesher and Amal airport services, Ben Gurion alternatives and Shabbat transport.",
+      "Are sherut taxis still running in Israel? Learn about local shared taxis, the end of Nesher and Amal services, Ben Gurion alternatives and Shabbat travel.",
     intro:
       "The former Nesher and Amal shared taxis from Ben Gurion Airport have ended. Here's how local sherut minibuses work in Israel and which transport options now serve airport arrivals.",
     answer:
@@ -668,9 +668,9 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   },
   esim: {
     id: "esim",
-    title: "Best eSIM for Israel: Prices, Providers & My Picks",
+    title: "Best eSIM for Israel: Prices, Providers & Data Plans",
     description:
-      "Compare Israel eSIM prices for short trips, longer stays and heavy data use. My picks for 3GB, 5GB, 10GB and unlimited travel plans.",
+      "Compare Israel eSIM providers and prices for short trips, longer stays and heavy data use, including 3GB, 5GB, 10GB and unlimited travel plans.",
     intro:
       "Here are my recommended eSIM plans for Israel, from short visits and longer holidays to unlimited data packages.",
     answer:
@@ -1268,7 +1268,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
     id: "israel",
     title: "Getting Around Israel: Trains, Buses, Taxis & Travel Tips",
     description:
-      "How to travel around Israel by train, bus, light rail, sherut, taxi or car. Practical Rav-Kav fares, Jerusalem train vouchers, Shabbat travel and city connections.",
+      "Getting around Israel by train, bus, light rail, sherut, taxi or car. Learn about Rav-Kav fares, Jerusalem train vouchers and Shabbat travel.",
     intro:
       "Planning how to get around Israel? This guide compares trains, buses, light rail, taxis and private journeys, with practical advice on fares, transfers and Shabbat travel.",
     answer:

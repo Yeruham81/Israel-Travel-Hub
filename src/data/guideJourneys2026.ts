@@ -563,7 +563,7 @@ export const journeyDestinationGuides = {
     updatedAt: "2026-11-20",
     title: "Top 10 Things to Do in Israel",
     description:
-      "Discover my top ten experiences in Israel: Jerusalem, Tel Aviv, Masada, the Dead Sea, Galilee, Haifa, Eilat and Ramon Crater, with maps and planning tips.",
+      "Explore 10 top things to do in Israel, from Jerusalem, Tel Aviv and Masada to the Dead Sea, Galilee, Haifa, Eilat and Ramon Crater, with maps and tips.",
     intro:
       "From Jerusalem's Old City to Tel Aviv's coast, the Dead Sea and desert stars, these ten experiences are a starting point for planning your own Israel trip.",
     answer:

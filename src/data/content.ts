@@ -1178,9 +1178,9 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
       },
     ],
     path: "/accommodation/jerusalem/",
-    title: "Hotels in Jerusalem: My Picks by Neighborhood",
+    title: "Hotels in Jerusalem: Browse by Neighborhood",
     metaDescription:
-      "Browse my selected Jerusalem hotels in Downtown, Mamilla, the Old City and other areas. Filter hotel picks by neighborhood and check booking options.",
+      "Browse Jerusalem hotels in Downtown, Mamilla, the Old City and other areas. Filter selected hotels by neighborhood and explore room booking options.",
     intro:
       "Explore my recommended Jerusalem hotels, from lively Downtown and Mamilla to the historic Old City and quieter residential neighborhoods.",
     overview: [
@@ -1261,7 +1261,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
     path: "/accommodation/tel-aviv/",
     title: "Tel Aviv Hotels: Browse by Neighborhood",
     metaDescription:
-      "Browse selected Tel Aviv hotels across eight neighborhoods, from the beaches to Jaffa. Filter my hotel picks and explore room booking options.",
+      "Browse selected Tel Aviv hotels across eight neighborhoods, from the beaches to Jaffa. Filter by location and explore room booking options.",
     intro:
       "Explore hotels across eight Tel Aviv neighborhoods, from the Mediterranean beachfront and lively city center to southern markets and historic Jaffa.",
     overview: [

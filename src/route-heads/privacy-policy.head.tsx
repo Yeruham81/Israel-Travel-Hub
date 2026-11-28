@@ -4,5 +4,5 @@ export const routeHead = () =>
   legalPageMeta(
     "Privacy Policy",
     "/privacy-policy/",
-    "How Moshe Barak handles travel enquiries, website data, cookies, analytics, advertising, external providers and payments, and how to contact him about your privacy.",
+    "Learn how Moshe Barak handles travel enquiries, personal data, cookies, analytics, advertising, external providers and payments, and your privacy rights.",
   );

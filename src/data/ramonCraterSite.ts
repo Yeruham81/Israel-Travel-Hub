@@ -4,7 +4,7 @@ import ramonPanorama from "@/assets/negev/ramon-panorama.webp";
 export const ramonCraterSite = {
   title: "Ramon Crater (Makhtesh Ramon): Viewpoints, Visitor Center & Trails",
   description:
-    "Explore Ramon Crater and Mitzpe Ramon: free rim viewpoints, visitor center tickets and hours, Colored Crater Road, HaMinsara, hikes, accessibility and stargazing.",
+    "Explore Ramon Crater and Mitzpe Ramon: rim viewpoints, visitor center tickets, Colored Crater Road, HaMinsara, hiking, accessibility and stargazing.",
   region: "Negev Desert" as const,
   updatedAt: "2026-11-18",
   intro:

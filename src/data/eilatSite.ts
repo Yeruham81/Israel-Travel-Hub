@@ -6,7 +6,7 @@ import eilatWaterfrontHero from "@/assets/eilat/waterfront.webp";
 export const eilatSite = {
   title: "Things to Do in Eilat | Red Sea Beaches, Coral Reefs & Desert Trips",
   description:
-    "My Eilat guide: Red Sea beaches and snorkeling, the Underwater Observatory, Dolphin Reef, Timna Park, Red Canyon, family activities, travel tips, maps and tours.",
+    "Explore Eilat’s Red Sea beaches, snorkeling, Underwater Observatory, Dolphin Reef, Timna Park, Red Canyon, family activities, maps and tours.",
   updatedAt: "2026-11-21",
   region: "Negev & Eilat",
   hero: {

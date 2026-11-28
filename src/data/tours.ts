@@ -1240,7 +1240,7 @@ export const tourCategories: TourCategory[] = [
     title: "Masada & Dead Sea tours",
     shortTitle: "Masada & the Dead Sea",
     description:
-      "Compare exact Masada and Dead Sea tour options from Jerusalem or Tel Aviv, including guided trips, sunrise hikes, Ein Gedi routes, beach days and private transport.",
+      "Compare Masada and Dead Sea tours from Jerusalem or Tel Aviv: guided day trips, sunrise hikes, Ein Gedi, beach visits and private transport.",
     intro:
       "Explore the ancient fortress of Masada and float in the Dead Sea on a day trip from Jerusalem or Tel Aviv. Compare classic guided tours, sunrise hikes, Ein Gedi combinations and relaxed beach days.",
     photo: migration["EXISTING:masada"],
