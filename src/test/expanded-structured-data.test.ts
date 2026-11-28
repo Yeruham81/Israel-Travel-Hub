@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CANONICAL_ORIGIN, jsonLd, organizationPublisherLd } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 import { tourismEntities } from "@/lib/tourism-schema";
+import { guideDirectory } from "@/data/generated/guide-directory";
 import { routeHead as aboutHead } from "@/route-heads/about-me.head";
 import { routeHead as airportHead } from "@/route-heads/airport-transfers.index.head";
 import { routeHead as driverHead } from "@/route-heads/private-driver-in-israel.head";
@@ -22,7 +23,7 @@ describe("expanded structured data", () => {
     const taxi = JSON.parse(airportHead().scripts.at(-1)!.children);
     const driver = JSON.parse(driverHead().scripts.at(-1)!.children);
     expect(taxi["@type"]).toEqual(["Service", "TaxiService"]);
-    expect(driver["@type"]).toBe("Service");
+    expect(driver["@type"]).toEqual(["Service", "TaxiService"]);
     expect(taxi["@id"]).not.toBe(driver["@id"]);
     expect(taxi.provider).toEqual(authorLd());
     expect(driver.provider).toEqual(authorLd());
@@ -50,6 +51,34 @@ describe("expanded structured data", () => {
       getPlaces("/accommodation/haifa/family/")[0]?.["@id"],
     );
     expect(getPlaces("/travel-blog/taxis-in-israel/")).toEqual([]);
+  });
+
+  it("requires mapped destinations for every current or future destination and attraction guide", () => {
+    const destinationGuides = guideDirectory.filter(
+      (guide) => guide.topics.includes("destinations") || guide.topics.includes("attractions"),
+    );
+    expect(destinationGuides.length).toBeGreaterThan(0);
+    for (const guide of destinationGuides) {
+      const places = tourismEntities(CANONICAL_ORIGIN + guide.to, CANONICAL_ORIGIN);
+      expect(places.length, "Missing tourism mapping: " + guide.to).toBeGreaterThan(0);
+    }
+  });
+
+  it("reuses stable IDs and existing maps for itinerary and tour subjects", () => {
+    const getPlaces = (path: string) => tourismEntities(CANONICAL_ORIGIN + path, CANONICAL_ORIGIN);
+    const short = getPlaces("/travel-blog/israel-itinerary-3-days/");
+    const long = getPlaces("/travel-blog/israel-itinerary-10-days/");
+    expect(short.map((place) => place.name)).toContain("Israel");
+    expect(short.map((place) => place.name)).toContain("Masada");
+    expect(long.map((place) => place.name)).toContain("Old Akko (Acre)");
+    const masada = getPlaces("/attractions/masada/")[0]!;
+    expect(short.find((place) => place.name === "Masada")?.["@id"]).toBe(masada["@id"]);
+    expect(masada.hasMap).toContain("google.com/maps");
+    const golan = getPlaces("/tours/golan-heights/")[0]!;
+    expect(golan.name).toBe("Golan Heights");
+    expect(golan["@type"]).toBe("TouristDestination");
+    const northern = getPlaces("/tours/nazareth-sea-of-galilee/");
+    expect(new Set(northern.map((place) => place["@id"])).size).toBe(northern.length);
   });
 
   it("normalizes Article topics and links to the described place", () => {

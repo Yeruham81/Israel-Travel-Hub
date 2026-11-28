@@ -82,6 +82,9 @@ jobs:
       - name: Test image alternative text audit
         run: node --test scripts/verify-image-alts.test.mjs
 
+      - name: Test schema entity identity and reference audit
+        run: node --test scripts/schema-identity-audit.test.mjs
+
       # TanStack Router regenerates routeTree.gen.ts at build time.
       # Build first so type-checking sees any newly added file routes.
       - name: Build production version

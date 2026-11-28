@@ -67,8 +67,10 @@ function editorialLd(item: Record<string, unknown>) {
   };
   const places = tourismEntities(url, CANONICAL_ORIGIN, editorial);
   const topics = item["about"] === undefined ? [] : [item["about"]].flat();
+  const placeNames = new Set(places.map((place) => place.name));
+  const otherTopics = topics.filter((topic) => typeof topic !== "string" || !placeNames.has(topic));
   const about = [
-    ...topics.map((topic) =>
+    ...otherTopics.map((topic) =>
       typeof topic === "string" ? { "@type": "Thing", name: topic } : topic,
     ),
     ...places,

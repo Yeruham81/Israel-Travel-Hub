@@ -26,7 +26,7 @@ export const routeHead = () => {
       ...head.scripts,
       jsonLd({
         "@context": "https://schema.org",
-        "@type": "Service",
+        "@type": ["Service", "TaxiService"],
         "@id": url + "#service",
         url,
         name: "Private driver in Israel",
