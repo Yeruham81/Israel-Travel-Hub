@@ -896,7 +896,7 @@ describe("migrated Israel itineraries", () => {
         (link) => link.to === "/travel-blog/ben-gurion-airport-to-tel-aviv/",
       ),
     ).toBe(false);
-    expect(guide.description).toContain("day-by-day highlights");
+    expect(guide.description).toContain("daily sightseeing routes");
     expect(guide.beforeYouGo?.some((tip) => tip.heading === "Count your usable days")).toBe(false);
     expect(guide.beforeYouGoOfficialLinks?.[0]?.index).toBe(0);
     expect(guide.daySequences?.[2]?.steps.some((step) => /Old Jaffa/.test(step.stop))).toBe(true);
