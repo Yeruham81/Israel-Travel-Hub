@@ -89,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      // Fonts are served by this origin. Preload only the two faces used at first paint.
+      // Preload the three locally served normal faces used by the site.
       // This avoids a render-blocking cross-origin stylesheet and its font request chain.
       {
         rel: "preload",
