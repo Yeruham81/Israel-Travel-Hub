@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import mountZion from "@/assets/guides/mount-zion.jpg";
 import tourPhoto from "@/assets/home/guided-tour-card.webp";
@@ -80,6 +81,8 @@ export function MountOlivesRelatedGuides() {
                 width={112}
                 height={104}
                 src={item.photo}
+                srcSet={sharedCardSrcSet(item.photo)}
+                sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                 alt={item.alt}
                 className="aspect-[16/9] h-auto w-full object-cover"
               />

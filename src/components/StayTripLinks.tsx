@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import telAvivTourHero from "@/assets/home/hero-tel-aviv-large.webp";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -552,6 +553,8 @@ export function StayTripLinks({
           >
             <img
               src={item.photo}
+              srcSet={sharedCardSrcSet(item.photo)}
+              sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
               alt={item.alt}
               loading="lazy"
               decoding="async"

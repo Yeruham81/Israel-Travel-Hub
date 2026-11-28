@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PageUpdated } from "@/components/PageUpdated";
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import {
   JerusalemClusterLinks,
   type JerusalemClusterKey,
@@ -538,13 +538,13 @@ export function TourCategoryPage({
                       guideHeroPhotoForPath(String(item.to))?.src ??
                       item.photo.src
                     }
-                    srcSet={stage5PhotoSrcSet(
+                    srcSet={sharedCardSrcSet(
                       tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)?.photo
                         .src ??
                         guideHeroPhotoForPath(String(item.to))?.src ??
                         item.photo.src,
                     )}
-                    sizes="(min-width: 1024px) 340px, 45vw"
+                    sizes="auto, (min-width: 1024px) 340px, 45vw"
                     alt={
                       tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)?.photo
                         .alt ??

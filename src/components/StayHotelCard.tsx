@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Building2, ExternalLink } from "lucide-react";
 import type { HotelIllustration } from "@/data/telAvivHotelPhotos";
@@ -45,8 +45,8 @@ export function StayHotelCard({
           <div className="overflow-hidden bg-muted">
             <img
               src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
-              srcSet={stage5PhotoSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
-              sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+              srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
+              sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
               alt={imageFailed ? fallbackPhoto?.alt || photo.alt : photo.alt}
               loading="lazy"
               decoding="async"
@@ -111,8 +111,8 @@ export function StayHotelCard({
         <figure className="overflow-hidden bg-muted">
           <img
             src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
-            srcSet={stage5PhotoSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+            srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
+            sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
             alt={imageFailed ? fallbackPhoto?.alt || photo.alt : photo.alt}
             width={755}
             height={503}

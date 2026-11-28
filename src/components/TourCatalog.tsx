@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { Clock3, MapPin, Users } from "lucide-react";
 import type { TourProduct } from "@/data/tourTypes";
@@ -64,8 +64,8 @@ export function OwnerTourSection({
                 <div className="relative h-36 w-full shrink-0 overflow-hidden bg-secondary/20 sm:h-auto sm:w-48 lg:w-56">
                   <img
                     src={tourPhotos[tour.id]!.src}
-                    srcSet={stage5PhotoSrcSet(tourPhotos[tour.id]!.src)}
-                    sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
+                    srcSet={sharedCardSrcSet(tourPhotos[tour.id]!.src)}
+                    sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
                     alt={tourPhotos[tour.id]!.alt}
                     width={320}
                     height={180}
@@ -109,8 +109,8 @@ export function OwnerTourSection({
             >
               <img
                 src={tourPhotos[tour.id]!.src}
-                srcSet={stage5PhotoSrcSet(tourPhotos[tour.id]!.src)}
-                sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
+                srcSet={sharedCardSrcSet(tourPhotos[tour.id]!.src)}
+                sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
                 alt={tourPhotos[tour.id]!.alt}
                 width={720}
                 height={480}

@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import type { ShoreReadingGuide } from "@/data/shoreReading";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
@@ -48,10 +48,10 @@ export function RelatedGuideCards({
               </div>
               <img
                 src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
-                srcSet={stage5PhotoSrcSet(
+                srcSet={sharedCardSrcSet(
                   guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,
                 )}
-                sizes="(min-width: 640px) 96px, calc(100vw - 48px)"
+                sizes="(min-width: 640px) 220px, calc(100vw - 48px)"
                 alt={guideHeroPhotoForPath(String(guide.to))?.alt ?? guide.photo.alt}
                 width={160}
                 height={200}

@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 import telAvivNeighborhoodHero from "@/assets/guides/2026-11/where-to-stay-tel-aviv-drive.webp";
@@ -28,6 +29,8 @@ export function TelAvivNeighborhoodGuideCallout({ id = "area-guide" }: { id?: st
         </div>
         <img
           src={telAvivNeighborhoodHero}
+          srcSet={sharedCardSrcSet(telAvivNeighborhoodHero)}
+          sizes="auto, (min-width: 1024px) 460px, calc(100vw - 34px)"
           alt="Tel Aviv cityscape and coastline"
           width={460}
           height={300}

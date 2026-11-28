@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { type LinkProps } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -544,8 +544,8 @@ function GuideCardPhoto({ photo }: { photo?: { src: string; alt: string } | null
   return photo ? (
     <img
       src={photo.src}
-      srcSet={stage5PhotoSrcSet(photo.src)}
-      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 45vw"
+      srcSet={sharedCardSrcSet(photo.src)}
+      sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, 45vw"
       alt={photo.alt}
       loading="lazy"
       decoding="async"

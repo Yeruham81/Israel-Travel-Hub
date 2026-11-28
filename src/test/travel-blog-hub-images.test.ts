@@ -77,7 +77,7 @@ describe("travel-blog index responsive WebP delivery", () => {
     expect(source).toMatch(sourceFragment("href={topicHref(item.id)}"));
     expect(component).toMatch(
       sourceFragment(
-        "src={displayedPhoto.src} srcSet={responsiveSrcSet ?? stage5PhotoSrcSet(displayedPhoto.src)}",
+        "src={displayedPhoto.src} srcSet={responsiveSrcSet ?? sharedCardSrcSet(displayedPhoto.src)}",
       ),
     );
     expect(component).toMatch(sourceFragment("aspect-[3/2] w-full object-cover"));

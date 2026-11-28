@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
   Accessibility,
@@ -479,6 +480,8 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
                       <div className="overflow-hidden bg-muted">
                         <img
                           src={photo.src}
+                          srcSet={sharedCardSrcSet(photo.src)}
+                          sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
                           alt={photo.alt}
                           width={600}
                           height={375}
@@ -571,6 +574,8 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
                       <figure className="overflow-hidden rounded-xl border bg-secondary/20">
                         <img
                           src={photo.src}
+                          srcSet={sharedCardSrcSet(photo.src)}
+                          sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
                           alt={photo.alt}
                           width={755}
                           height={503}

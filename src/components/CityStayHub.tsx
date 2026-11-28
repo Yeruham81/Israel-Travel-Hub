@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { StayBookingChecklist } from "@/components/StayBookingChecklist";
 import { useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -124,8 +124,8 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
                     {quickPickPhotos[area.id] && (
                       <img
                         src={quickPickPhotos[area.id]!.src}
-                        srcSet={stage5PhotoSrcSet(quickPickPhotos[area.id]!.src)}
-                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+                        srcSet={sharedCardSrcSet(quickPickPhotos[area.id]!.src)}
+                        sizes="auto, (min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 34px)"
                         alt={quickPickPhotos[area.id]!.alt}
                         width={600}
                         height={375}
@@ -216,8 +216,8 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
                     >
                       <img
                         src={area.photo.src}
-                        srcSet={stage5PhotoSrcSet(area.photo.src)}
-                        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+                        srcSet={sharedCardSrcSet(area.photo.src)}
+                        sizes="auto, (min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 34px)"
                         alt={area.photo.alt}
                         width={755}
                         height={503}
