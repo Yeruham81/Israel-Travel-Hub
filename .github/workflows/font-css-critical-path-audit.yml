@@ -1,0 +1,65 @@
+name: Font and CSS Critical Path Audit (read only)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/font-css-critical-path-audit.yml"
+      - "scripts/audit-font-css-critical-path.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: font-css-critical-path-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked app dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Build isolated Hostinger static export
+        run: bash scripts/build-validated-static.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser measurement tools
+        run: |
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2"
+          python -m playwright install --with-deps chromium
+      - name: Map first-viewport font use and compare italic preload
+        run: python scripts/audit-font-css-critical-path.py
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f font-css-report/report.md ]; then
+            cat font-css-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: font-css-critical-path-report
+          path: font-css-report/
+          if-no-files-found: warn
+          retention-days: 14
