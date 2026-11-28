@@ -119,7 +119,11 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
       require(placeId, route, "destination ID mismatch");
       const destinationPath = new URL(value.url).pathname;
       require(paths.has(destinationPath), route, "destination URL missing from sitemap");
-      if (route === destinationPath && route.startsWith("/attractions/") && route !== "/attractions/") {
+      if (
+        route === destinationPath &&
+        route.startsWith("/attractions/") &&
+        route !== "/attractions/"
+      ) {
         require(nonempty(value.hasMap), route, "destination map missing");
         if (nonempty(value.hasMap)) mappedAttractions.add(route);
         if (hasType(value, "TouristAttraction")) attractions++;
@@ -182,7 +186,8 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
       visit(node, route);
     }
     const attractionPage = route.startsWith("/attractions/") && route !== "/attractions/";
-    const destinationPage = destinationGuides.has(route) || attractionPage || route.startsWith("/tours/");
+    const destinationPage =
+      destinationGuides.has(route) || attractionPage || route.startsWith("/tours/");
     if (destinationPage || (route.startsWith("/accommodation/") && route !== "/accommodation/")) {
       require(destinations.has(route), route, "TouristDestination missing");
     }
@@ -234,6 +239,16 @@ export function verifyStructuredData({ root, origin, paths, structuredNodes }) {
   console.log("Article schemas:", articles, "CollectionPage schemas:", collections.size);
   console.log("TaxiService pages:", taxiPages.size, "TouristDestination pages:", destinations.size);
   console.log("TouristAttraction entities:", attractions, "schema issues:", issues.length);
-  console.log("Attraction pages with map:", mappedAttractions.size, "itineraries:", itineraryPages.size);
-  console.log("Entity IDs checked:", identity.entityCount(), "references:", identity.referenceCount());
+  console.log(
+    "Attraction pages with map:",
+    mappedAttractions.size,
+    "itineraries:",
+    itineraryPages.size,
+  );
+  console.log(
+    "Entity IDs checked:",
+    identity.entityCount(),
+    "references:",
+    identity.referenceCount(),
+  );
 }

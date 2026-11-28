@@ -21,18 +21,24 @@ test("permits compatible partial entities and resolves references after traversa
 
 test("detects contradictions in shared properties, including nested properties", () => {
   const audit = createSchemaIdentityAudit(origin, paths);
-  audit.visit({
-    "@id": personId,
-    "@type": "Person",
-    image: "first.webp",
-    worksFor: { "@id": orgId, name: "First" },
-  }, "/");
-  audit.visit({
-    "@id": personId,
-    "@type": "Person",
-    image: "second.webp",
-    worksFor: { "@id": orgId, name: "Second" },
-  }, "/about/");
+  audit.visit(
+    {
+      "@id": personId,
+      "@type": "Person",
+      image: "first.webp",
+      worksFor: { "@id": orgId, name: "First" },
+    },
+    "/",
+  );
+  audit.visit(
+    {
+      "@id": personId,
+      "@type": "Person",
+      image: "second.webp",
+      worksFor: { "@id": orgId, name: "Second" },
+    },
+    "/about/",
+  );
   const issues = audit.finish();
   assert.equal(issues.length, 2);
   assert(issues.some((issue) => issue.includes("field image")));
@@ -49,16 +55,22 @@ test("detects unresolved local identifiers but does not claim authority over ext
 test("treats reordered types and profile links as equivalent", () => {
   const audit = createSchemaIdentityAudit(origin, paths);
   const fields = { "@id": placeId, name: "Place" };
-  audit.visit({
-    ...fields,
-    "@type": ["TouristAttraction", "TouristDestination"],
-    sameAs: ["https://a.example", "https://b.example"],
-  }, "/");
-  audit.visit({
-    ...fields,
-    "@type": ["TouristDestination", "TouristAttraction"],
-    sameAs: ["https://b.example", "https://a.example"],
-  }, "/place/");
+  audit.visit(
+    {
+      ...fields,
+      "@type": ["TouristAttraction", "TouristDestination"],
+      sameAs: ["https://a.example", "https://b.example"],
+    },
+    "/",
+  );
+  audit.visit(
+    {
+      ...fields,
+      "@type": ["TouristDestination", "TouristAttraction"],
+      sameAs: ["https://b.example", "https://a.example"],
+    },
+    "/place/",
+  );
   assert.deepEqual(audit.finish(), []);
 });
 

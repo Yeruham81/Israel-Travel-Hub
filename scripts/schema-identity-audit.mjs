@@ -75,7 +75,9 @@ export function createSchemaIdentityAudit(origin, paths) {
       return;
     }
     previous.value = mergeFields(previous.value, node, "", (field) => {
-      issues.add(route + ": conflicting entity " + id + " field " + field + " (" + previous.route + ")");
+      issues.add(
+        route + ": conflicting entity " + id + " field " + field + " (" + previous.route + ")",
+      );
     });
   }
 
