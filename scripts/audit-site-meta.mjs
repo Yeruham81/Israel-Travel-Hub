@@ -60,7 +60,9 @@ export function auditSiteMeta({ root, paths }) {
         advice.push(pathname + ": meta description repeats " + descriptions.get(description));
       descriptions.set(description, pathname);
       if (description.length > 160)
-        critical.push(pathname + ": description exceeds 160 characters (" + description.length + ")");
+        critical.push(
+          pathname + ": description exceeds 160 characters (" + description.length + ")",
+        );
       else if (description.length < 90)
         advice.push(pathname + ": description length " + description.length + " characters");
     }
