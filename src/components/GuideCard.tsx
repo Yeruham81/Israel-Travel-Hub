@@ -82,6 +82,7 @@ export function GuideCard({
   headingLevel = 2,
   compactHomeLayout = false,
   responsiveSrcSet,
+  responsiveSizes,
 }: {
   guide: GuideDirectoryEntry;
   headingLevel?: 2 | 3;
@@ -89,6 +90,7 @@ export function GuideCard({
   showReadMoreArrow?: boolean;
   compactHomeLayout?: boolean;
   responsiveSrcSet?: string | undefined;
+  responsiveSizes?: string | undefined;
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   // Always show the main photo of the destination page, not a caller override.
@@ -108,7 +110,8 @@ export function GuideCard({
             srcSet={responsiveSrcSet ?? stage5PhotoSrcSet(displayedPhoto.src)}
             sizes={
               (responsiveSrcSet ?? stage5PhotoSrcSet(displayedPhoto.src))
-                ? "(min-width: 1280px) 360px, (min-width: 640px) calc(50vw - 26px), calc(100vw - 32px)"
+                ? (responsiveSizes ??
+                  "(min-width: 1280px) 360px, (min-width: 640px) calc(50vw - 26px), calc(100vw - 32px)")
                 : undefined
             }
             alt={displayedPhoto.alt}

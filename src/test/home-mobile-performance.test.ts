@@ -2,6 +2,10 @@ import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { services, homeGuideCards } from "@/routes/index";
+import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
+import { homeCardSrcSet } from "@/lib/home-card-variants";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf-8");
 const bytes = (p: string) => statSync(resolve(process.cwd(), p)).size;
@@ -320,6 +324,71 @@ describe("home mobile performance optimizations", () => {
     expect(homepage).toContain("bethlehemTourPhotoMobile");
     expect(homepage).toContain("guidedTourMobile");
     expect(homepage).toContain("benGurionApronPhotoMobile");
+  });
+
+  it("provides responsive candidates for all 29 homepage card photos without replacing the canonical image", () => {
+    const sources = [
+      ...services.flatMap((service) =>
+        service.cards.map((card) =>
+          service.id === "shore-excursions"
+            ? card.img.src
+            : (guideHeroPhotoForPath(String(card.to))?.src ?? card.img.src),
+        ),
+      ),
+      ...[...homeGuideCards.first, ...homeGuideCards.second].map((guide) => guide.photo?.src),
+    ];
+    expect(sources).toHaveLength(29);
+    for (const src of sources) {
+      expect(src).toBeTruthy();
+      const candidates = homeCardSrcSet(src!);
+      expect(candidates, src).toBeTruthy();
+      expect(candidates).toMatch(/320w/);
+      expect(candidates).toMatch(/480w/);
+    }
+  });
+
+  it("keeps original files and verifies derivative sizes and fidelity against the report", () => {
+    const report = JSON.parse(read("docs/HOME_CARD_RESPONSIVE_REPORT.json")) as {
+      sources: {
+        source: string;
+        sourceBytes: number;
+        sourceSha256: string;
+        sourceWidth: number;
+        variants: { file: string; width: number; bytes: number; psnr: number; ssim: number }[];
+      }[];
+    };
+    expect(report.sources).toHaveLength(29);
+    for (const source of report.sources) {
+      expect(bytes(source.source)).toBe(source.sourceBytes);
+      expect(createHash("sha256").update(readFileSync(source.source)).digest("hex")).toBe(
+        source.sourceSha256,
+      );
+      expect(source.variants.length).toBeGreaterThanOrEqual(3);
+      for (const variant of source.variants) {
+        expect(bytes(variant.file)).toBe(variant.bytes);
+        expect(variant.bytes).toBeLessThan(source.sourceBytes);
+        expect(variant.width).toBeLessThanOrEqual(source.sourceWidth);
+        expect(variant.psnr).toBeGreaterThanOrEqual(32);
+        expect(variant.ssim).toBeGreaterThanOrEqual(0.96);
+      }
+    }
+  });
+
+  it("uses the responsive candidates in each homepage card layout and retains mobile fallbacks", () => {
+    const home = read("src/routes/index.tsx");
+    for (const sizes of [
+      "accommodationCardSizes",
+      "transferCardSizes",
+      "destinationCardSizes",
+      "shoreCardSizes",
+    ]) {
+      expect(home).toContain(`sizes={srcSet ? ${sizes} : undefined}`);
+    }
+    expect(home.match(/!srcSet && !guideHeroPhotoForPath/g)).toHaveLength(2);
+    expect(home).toContain("responsiveSizes={guideCardSizes}");
+    expect(home).toContain(
+      "responsiveSrcSet={guide.photo ? homeCardSrcSet(guide.photo.src) : undefined}",
+    );
   });
 
   it("sets cache rules for static resources without caching HTML or API responses", () => {
