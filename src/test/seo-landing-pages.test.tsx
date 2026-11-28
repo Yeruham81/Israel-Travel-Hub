@@ -184,7 +184,7 @@ describe("ten search-intent landing pages", () => {
       );
       if (index < 4)
         expect(primary.mainEntity).toMatchObject({
-          "@type": "Service",
+          "@type": ["Service", "TaxiService"],
           serviceType: "Private airport transfer",
         });
       else {

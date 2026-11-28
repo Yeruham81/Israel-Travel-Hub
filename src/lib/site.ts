@@ -1,4 +1,6 @@
 import defaultSharePhoto from "@/assets/home/jerusalem-old-city.webp";
+import { mosheBarakAuthor } from "@/data/site-identity";
+import { tourismEntities } from "@/lib/tourism-schema";
 
 /** Only the permanent www domain may be indexed, even if a preview is misconfigured. */
 export const PRODUCTION_CANONICAL_ORIGIN = "https://www.israel-taxi.com";
@@ -22,6 +24,66 @@ export const CANONICAL_ORIGIN = SITE_CONFIG.origin;
 export const INDEXABLE = SITE_CONFIG.indexable;
 
 export const SITE_NAME = "Israel Taxi & Travel";
+export const ORGANIZATION_LOGO_PATH = "/images/organization-logo.webp";
+
+export function organizationPublisherLd(origin = CANONICAL_ORIGIN) {
+  return {
+    "@type": "Organization",
+    "@id": `${origin}/#organization`,
+    name: SITE_NAME,
+    url: `${origin}/`,
+  };
+}
+
+export function authorEntityId(origin = CANONICAL_ORIGIN) {
+  return `${origin}/about-me/#moshe-barak`;
+}
+
+export function organizationLd(origin = CANONICAL_ORIGIN) {
+  return {
+    ...organizationPublisherLd(origin),
+    description: "Private airport transfers, travel planning and practical Israel travel guides.",
+    sameAs: [mosheBarakAuthor.reviewsUrl],
+    founder: { "@id": authorEntityId(origin) },
+    areaServed: { "@type": "Country", name: "Israel" },
+    logo: `${origin}${ORGANIZATION_LOGO_PATH}`,
+  };
+}
+
+export function websiteReference(origin = CANONICAL_ORIGIN) {
+  return { "@id": origin + "/#website" };
+}
+
+/** Normalize editorial identity and topic entities without inventing publication dates. */
+function editorialLd(item: Record<string, unknown>) {
+  const type = item["@type"];
+  const article = type === "Article";
+  if (!article && type !== "CollectionPage") return item;
+  const url = article ? item["mainEntityOfPage"] : item["url"];
+  if (typeof url !== "string" || !url.startsWith(CANONICAL_ORIGIN + "/")) return item;
+  const editorial = {
+    ...(typeof item["description"] === "string" ? { description: item["description"] } : {}),
+    ...(typeof item["image"] === "string" ? { image: item["image"] } : {}),
+  };
+  const places = tourismEntities(url, CANONICAL_ORIGIN, editorial);
+  const topics = item["about"] === undefined ? [] : [item["about"]].flat();
+  const about = [
+    ...topics.map((topic) =>
+      typeof topic === "string" ? { "@type": "Thing", name: topic } : topic,
+    ),
+    ...places,
+  ];
+  const primaryPlace = places.length === 1 ? places[0] : undefined;
+  return {
+    ...item,
+    "@id": url + (article ? "#article" : "#webpage"),
+    inLanguage: "en",
+    publisher: organizationPublisherLd(),
+    isPartOf: websiteReference(),
+    ...(about.length ? { about } : {}),
+    ...(article && primaryPlace?.url === url ? { mainEntity: { "@id": primaryPlace["@id"] } } : {}),
+  };
+}
 
 export type Crumb = { name: string; path: string };
 
@@ -29,7 +91,14 @@ export type Crumb = { name: string; path: string };
 export function jsonLd(value: unknown) {
   return {
     type: "application/ld+json",
-    children: JSON.stringify(value)
+    // Give every existing site-publisher declaration the same canonical entity ID.
+    // External publishers and reference-only nodes are deliberately left untouched.
+    children: JSON.stringify(value, (key, item) => {
+      if (key === "publisher" && item?.["@type"] === "Organization" && item.name === SITE_NAME) {
+        return { ...item, ...organizationPublisherLd() };
+      }
+      return item && typeof item === "object" ? editorialLd(item) : item;
+    })
       .replaceAll("<", "\\u003c")
       .replaceAll(">", "\\u003e")
       .replaceAll("&", "\\u0026"),

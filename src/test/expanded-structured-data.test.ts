@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { CANONICAL_ORIGIN, jsonLd, organizationPublisherLd } from "@/lib/site";
+import { authorLd } from "@/lib/author";
+import { tourismEntities } from "@/lib/tourism-schema";
+import { routeHead as aboutHead } from "@/route-heads/about-me.head";
+import { routeHead as airportHead } from "@/route-heads/airport-transfers.index.head";
+import { routeHead as driverHead } from "@/route-heads/private-driver-in-israel.head";
+import { routeHead as blogHead } from "@/route-heads/travel-blog.index.head";
+
+describe("expanded structured data", () => {
+  it("uses one author entity for the profile page and publisher relationship", () => {
+    const profile = aboutHead().scripts.map((script) => JSON.parse(script.children));
+    const graph = profile.flatMap((node) => node["@graph"] ?? []);
+    const page = graph.find((node) => node["@type"].includes("ProfilePage"));
+    expect(page["@type"]).toEqual(["AboutPage", "ProfilePage"]);
+    expect(page.mainEntity["@id"]).toBe(authorLd()["@id"]);
+    expect(authorLd().worksFor).toEqual(organizationPublisherLd());
+    expect(authorLd().image).toMatch(/^https:/);
+  });
+
+  it("models the airport taxi and private driver as distinct services", () => {
+    const taxi = JSON.parse(airportHead().scripts.at(-1)!.children);
+    const driver = JSON.parse(driverHead().scripts.at(-1)!.children);
+    expect(taxi["@type"]).toEqual(["Service", "TaxiService"]);
+    expect(driver["@type"]).toBe("Service");
+    expect(taxi["@id"]).not.toBe(driver["@id"]);
+    expect(taxi.provider).toEqual(authorLd());
+    expect(driver.provider).toEqual(authorLd());
+  });
+
+  it("connects the travel guide directory to its publisher and website", () => {
+    const page = JSON.parse(blogHead().scripts.at(-1)!.children);
+    expect(page["@type"]).toBe("CollectionPage");
+    expect(page["@id"]).toBe(CANONICAL_ORIGIN + "/travel-blog/#webpage");
+    expect(page.publisher).toEqual(organizationPublisherLd());
+    expect(page.mainEntity.itemListElement.length).toBeGreaterThan(20);
+  });
+
+  it("distinguishes destinations from individual attractions", () => {
+    const masada = tourismEntities(CANONICAL_ORIGIN + "/attractions/masada/", CANONICAL_ORIGIN);
+    const haifa = tourismEntities(CANONICAL_ORIGIN + "/attractions/haifa/", CANONICAL_ORIGIN);
+    expect(masada[0]?.["@type"]).toEqual(["TouristAttraction", "TouristDestination"]);
+    expect(haifa[0]?.["@type"]).toBe("TouristDestination");
+    expect(masada[0]?.name).toBe("Masada");
+  });
+
+  it("reuses the same destination across editorial and accommodation guides", () => {
+    const getPlaces = (path: string) => tourismEntities(CANONICAL_ORIGIN + path, CANONICAL_ORIGIN);
+    expect(getPlaces("/travel-blog/museums-in-haifa/")[0]?.["@id"]).toBe(
+      getPlaces("/accommodation/haifa/family/")[0]?.["@id"],
+    );
+    expect(getPlaces("/travel-blog/taxis-in-israel/")).toEqual([]);
+  });
+
+  it("normalizes Article topics and links to the described place", () => {
+    const url = CANONICAL_ORIGIN + "/attractions/masada/";
+    const article = JSON.parse(
+      jsonLd({
+        "@type": "Article",
+        mainEntityOfPage: url,
+        about: ["History"],
+      }).children,
+    );
+    expect(article["@id"]).toBe(url + "#article");
+    expect(article.about[0]).toEqual({ "@type": "Thing", name: "History" });
+    expect(article.mainEntity["@id"]).toBe(url + "#place");
+    expect(article.datePublished).toBeUndefined();
+  });
+});

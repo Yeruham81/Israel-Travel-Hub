@@ -1,13 +1,19 @@
 import { mosheBarakAuthor } from "@/data/site-identity";
-import { CANONICAL_ORIGIN } from "@/lib/site";
+import portrait from "@/assets/airport-transfers/moshe.webp";
+import { authorEntityId, CANONICAL_ORIGIN, organizationPublisherLd } from "@/lib/site";
 
 export function authorLd() {
   return {
     "@type": "Person",
-    "@id": `${CANONICAL_ORIGIN}/about-me/#moshe-barak`,
+    "@id": authorEntityId(),
     name: mosheBarakAuthor.name,
-    url: `${CANONICAL_ORIGIN}/about-me/#moshe-barak`,
+    url: authorEntityId(),
     description: [mosheBarakAuthor.experience, mosheBarakAuthor.bio].filter(Boolean).join(" "),
     sameAs: [mosheBarakAuthor.reviewsUrl],
+    image: new URL(portrait, CANONICAL_ORIGIN).href,
+    jobTitle: mosheBarakAuthor.role,
+    worksFor: organizationPublisherLd(),
+    workLocation: { "@type": "Country", name: "Israel" },
+    knowsAbout: ["Israel travel", "Airport transfers", "Private transportation", "Trip planning"],
   };
 }
