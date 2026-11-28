@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Measure actual image selections and layout in the isolated static production export."""
+import argparse
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import mimetypes
 import re
-import statistics
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from functools import lru_cache
@@ -52,12 +53,15 @@ def local_file(url):
     parsed = urlsplit(url)
     if parsed.scheme != "https" or parsed.netloc != "www.israel-taxi.com":
         return None
-    path = (ROOT / unquote(parsed.path).lstrip("/")).resolve()
-    if not path.is_relative_to(ROOT):
+    try:
+        path = (ROOT / unquote(parsed.path).lstrip("/")).resolve()
+        if not path.is_relative_to(ROOT):
+            return None
+        if path.is_dir():
+            path = path / "index.html"
+        return path if path.is_file() else None
+    except (OSError, ValueError):
         return None
-    if path.is_dir():
-        path = path / "index.html"
-    return path if path.is_file() else None
 
 
 @lru_cache(maxsize=None)
@@ -106,10 +110,11 @@ def candidates(item):
     sets = [item["srcset"]] + [s["srcset"] for s in item["pictureSources"] if s["matches"]]
     result = set()
     for value in sets:
-        for part in value.split(","):
-            tokens = part.strip().split()
-            if len(tokens) == 2 and re.fullmatch(r"\d+w", tokens[1]):
-                result.add(urljoin(ORIGIN, tokens[0]))
+        # The URL token may contain commas, notably a Vite inline data URL.
+        for match in re.finditer(r"(?:^|,\s*)(\S+)\s+\d+w\s*(?=,|$)", value):
+            url = match.group(1)
+            if not url.startswith("data:"):
+                result.add(urljoin(ORIGIN, url))
     return result
 
 
@@ -131,6 +136,9 @@ def evaluate(path, profile, dpr, item):
         return row
     if not item["selected"]:
         row["status"] = "no selected source"
+        return row
+    if item["selected"].startswith("data:"):
+        row["status"] = "inline image (no separate request)"
         return row
     info = image_info(item["selected"])
     if info is None:
@@ -204,13 +212,17 @@ def scan(page, path, profile, height, dpr):
     page.wait_for_timeout(150)
     for item in page.evaluate(SNAPSHOT):
         key = (item["index"], item["src"])
-        if item["visible"] or key not in seen:
+        if item["visible"]:
+            previous = seen.get(key)
+            if previous is None or (item["complete"] and item["naturalWidth"] > 0) or not previous["naturalWidth"]:
+                seen[key] = item
+        elif key not in seen:
             seen[key] = item
     rows = [evaluate(path, profile, dpr, item) for item in seen.values()]
     return rows, finished
 
 
-def summarize(rows, coverage, paths):
+def summarize(rows, coverage, paths, profiles):
     counts = Counter(r["status"] for r in rows)
     groups = defaultdict(list)
     for row in rows:
@@ -222,8 +234,8 @@ def summarize(rows, coverage, paths):
         len(kv[1])
     ), reverse=True)
     lines = ["# Sitewide Image Delivery Audit", "",
-             f"Requested sitemap pages: {len(paths)}; profiles: {len(PROFILES)}; "
-             f"successful complete scans: {sum(c['result']=='ok' for c in coverage)}/{len(paths)*len(PROFILES)}.",
+             f"Requested sitemap pages: {len(paths)}; profiles: {len(profiles)}; "
+             f"successful complete scans: {sum(c['result']=='ok' for c in coverage)}/{len(paths)*len(profiles)}.",
              f"Image observations: {len(rows)}; flagged distinct selected URLs: {len(groups)}.",
              "Static production export, browser navigation isolated from all external network requests.",
              "Byte counts are local encoded files, not transfer measurements. No PSI score or compression savings inferred.",
@@ -235,7 +247,7 @@ def summarize(rows, coverage, paths):
     lines += ["", "## Profiles", "",
               "| Profile | Complete scans | Loaded local raster observations | Oversized | Smaller candidate | Sharpness flags |",
               "|---|---:|---:|---:|---:|---:|"]
-    for profile, _, _, _ in PROFILES:
+    for profile, _, _, _ in profiles:
         subset = [r for r in rows if r["profile"] == profile]
         n = Counter(r["status"] for r in subset)
         lines.append(f"| {profile} | {sum(c['profile']==profile and c['result']=='ok' for c in coverage)} | "
@@ -271,39 +283,74 @@ def summarize(rows, coverage, paths):
     print(summary, flush=True)
 
 
+def scan_profile(config, paths):
+    profile, width, height, dpr = config
+    rows, coverage = [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(viewport={"width": width, "height": height},
+                                      device_scale_factor=dpr, is_mobile=profile.startswith("mobile"),
+                                      has_touch=profile.startswith("mobile"),
+                                      reduced_motion="reduce", service_workers="block")
+        context.route("**/*", serve)
+        for index, path in enumerate(paths):
+            page = context.new_page()
+            try:
+                found, finished = scan(page, path, profile, height, dpr)
+                rows.extend(found)
+                result = "ok" if finished else "scroll cap reached"
+                if path == "/":
+                    try:
+                        page.evaluate("() => window.scrollTo(0,0)")
+                        page.screenshot(path=str(OUT / f"homepage-{profile}.png"), timeout=10000)
+                    except Exception as exc:
+                        print(f"{profile} screenshot warning: {str(exc)[:120]}", flush=True)
+            except Exception as exc:
+                result = str(exc).splitlines()[0][:250]
+            finally:
+                page.close()
+            coverage.append({"page": path, "profile": profile, "result": result})
+            print(f"{profile} {index+1}/{len(paths)} {path} {result}", flush=True)
+        context.close()
+        browser.close()
+    (OUT / f"coverage-{profile}.json").write_text(json.dumps(coverage, indent=2)+"\n")
+    (OUT / f"samples-{profile}.json").write_text(json.dumps(rows, ensure_ascii=False)+"\n")
+    return rows, coverage
+
+
+def self_test():
+    data = "data:image/webp;base64," + "A"*400
+    item = {"srcset": data+" 240w, /assets/real.webp 480w", "pictureSources": []}
+    assert candidates(item) == {ORIGIN+"/assets/real.webp"}
+    assert local_file(data) is None
+    assert local_file(ORIGIN + "/" + "A"*400) is None
+    assert local_file(ORIGIN + "/../outside") is None
+    print("Inline srcset and invalid-path fixtures passed.", flush=True)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scope", choices=("full", "homepage"), default="full")
+    parser.add_argument("--workers", type=int, choices=(1, 2, 4), default=2)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    self_test()
+    if args.self_test:
+        return
     OUT.mkdir(exist_ok=True)
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = [urlsplit(x.text or "") for x in sitemap.findall(".//{*}loc")]
     paths = sorted({u.path for u in urls if u.scheme == "https" and u.netloc == "www.israel-taxi.com"})
-    if len(paths) != len(urls) or len(paths) < 50 or len(paths) > 250:
+    if len(paths) != len(urls) or len(paths) < 50 or len(paths) > 250 or "/" not in paths:
         raise RuntimeError("Unexpected sitemap coverage or origin")
+    if args.scope == "homepage":
+        paths = ["/"]
+    profiles = PROFILES
     rows, coverage = [], []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        for profile, width, height, dpr in PROFILES:
-            context = browser.new_context(viewport={"width": width, "height": height},
-                                          device_scale_factor=dpr, is_mobile=profile.startswith("mobile"),
-                                          has_touch=profile.startswith("mobile"),
-                                          reduced_motion="reduce", service_workers="block")
-            context.route("**/*", serve)
-            for index, path in enumerate(paths):
-                page = context.new_page()
-                try:
-                    found, finished = scan(page, path, profile, height, dpr)
-                    rows.extend(found)
-                    result = "ok" if finished else "scroll cap reached"
-                    if path == "/":
-                        page.evaluate("() => window.scrollTo(0,0)")
-                        page.screenshot(path=str(OUT / f"homepage-{profile}.png"), timeout=10000)
-                except Exception as exc:
-                    result = str(exc).splitlines()[0][:250]
-                finally:
-                    page.close()
-                coverage.append({"page": path, "profile": profile, "result": result})
-                print(f"{profile} {index+1}/{len(paths)} {path} {result}", flush=True)
-            context.close()
-        browser.close()
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        for found, done in executor.map(lambda config: scan_profile(config, paths), profiles):
+            rows.extend(found)
+            coverage.extend(done)
     (OUT / "coverage.json").write_text(json.dumps(coverage, indent=2)+"\n")
     (OUT / "samples.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n")
     if not rows:
@@ -312,7 +359,9 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    summarize(rows, coverage, paths)
+    summarize(rows, coverage, paths, profiles)
+    if len(coverage) != len(paths)*len(profiles) or any(c["result"] != "ok" for c in coverage):
+        raise RuntimeError("Incomplete coverage; see retained diagnostic report")
 
 
 if __name__ == "__main__":
