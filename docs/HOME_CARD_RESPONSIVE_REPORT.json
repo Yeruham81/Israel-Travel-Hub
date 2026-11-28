@@ -1,0 +1,1491 @@
+{
+  "sources": [
+    {
+      "source": "public/images/home/transfer-jerusalem-tower-of-david.webp",
+      "sourceWidth": 691,
+      "sourceHeight": 460,
+      "sourceBytes": 68076,
+      "sourceSha256": "0452826d0d4140268c4262f47d049a112a8946a9dbcf58178d08b195a8f5f1c5",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 7158,
+          "quality": 76,
+          "psnr": 33.865,
+          "ssim": 0.97624,
+          "file": "src/assets/home-card-responsive/00-transfer-jerusalem-tower-of-david-240-aaa2c47a6666.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 12002,
+          "quality": 76,
+          "psnr": 34.294,
+          "ssim": 0.97561,
+          "file": "src/assets/home-card-responsive/00-transfer-jerusalem-tower-of-david-320-7b1b2c625a02.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 24628,
+          "quality": 76,
+          "psnr": 34.57,
+          "ssim": 0.97322,
+          "file": "src/assets/home-card-responsive/00-transfer-jerusalem-tower-of-david-480-f9a5f61ead88.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 42916,
+          "quality": 76,
+          "psnr": 34.904,
+          "ssim": 0.97363,
+          "file": "src/assets/home-card-responsive/00-transfer-jerusalem-tower-of-david-640-38f0adb71b29.webp"
+        },
+        {
+          "width": 691,
+          "height": 460,
+          "bytes": 56648,
+          "quality": 76,
+          "psnr": 36.62,
+          "ssim": 0.98481,
+          "file": "src/assets/home-card-responsive/00-transfer-jerusalem-tower-of-david-691-e69bf8e3a23a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/transfer-tel-aviv-beach-skyline.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 43538,
+      "sourceSha256": "3e5854ca465fb39680bcc1fba360a1e640ec57a2510f132924ed556b4e6a4c36",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 3328,
+          "quality": 76,
+          "psnr": 35.803,
+          "ssim": 0.96855,
+          "file": "src/assets/home-card-responsive/01-transfer-tel-aviv-beach-skyline-240-e5565324e84b.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 5506,
+          "quality": 76,
+          "psnr": 36.416,
+          "ssim": 0.97052,
+          "file": "src/assets/home-card-responsive/01-transfer-tel-aviv-beach-skyline-320-4910661eec14.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 11432,
+          "quality": 76,
+          "psnr": 37.001,
+          "ssim": 0.96789,
+          "file": "src/assets/home-card-responsive/01-transfer-tel-aviv-beach-skyline-480-308f9a55f59d.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 20552,
+          "quality": 76,
+          "psnr": 37.256,
+          "ssim": 0.96755,
+          "file": "src/assets/home-card-responsive/01-transfer-tel-aviv-beach-skyline-640-8d59f7509ab9.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 34576,
+          "quality": 76,
+          "psnr": 38.713,
+          "ssim": 0.98279,
+          "file": "src/assets/home-card-responsive/01-transfer-tel-aviv-beach-skyline-755-ddeb6e9d2aeb.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/transfer-haifa-bahai-gardens.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 85594,
+      "sourceSha256": "82619bbf3929d3634eeb416d5bbfeb8b28f16cad0201bb5c09bdab32c898377a",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 10242,
+          "quality": 82,
+          "psnr": 32.339,
+          "ssim": 0.97994,
+          "file": "src/assets/home-card-responsive/02-transfer-haifa-bahai-gardens-240-4129892fa066.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 17610,
+          "quality": 82,
+          "psnr": 33.261,
+          "ssim": 0.98039,
+          "file": "src/assets/home-card-responsive/02-transfer-haifa-bahai-gardens-320-f3695bed55db.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 29056,
+          "quality": 76,
+          "psnr": 33.055,
+          "ssim": 0.96959,
+          "file": "src/assets/home-card-responsive/02-transfer-haifa-bahai-gardens-480-b37fc9ca77f2.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 47652,
+          "quality": 76,
+          "psnr": 33.814,
+          "ssim": 0.96981,
+          "file": "src/assets/home-card-responsive/02-transfer-haifa-bahai-gardens-640-133e70280d3a.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 69180,
+          "quality": 76,
+          "psnr": 35.938,
+          "ssim": 0.98426,
+          "file": "src/assets/home-card-responsive/02-transfer-haifa-bahai-gardens-755-f48b5ededa1a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/transfer-ein-bokek-aerial.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 59028,
+      "sourceSha256": "2c899f4371ec2ffb5bd472559b88747fc6e88b19ce2e43c7048f7d8a4904f266",
+      "variants": [
+        {
+          "width": 240,
+          "height": 135,
+          "bytes": 5954,
+          "quality": 76,
+          "psnr": 32.536,
+          "ssim": 0.96635,
+          "file": "src/assets/home-card-responsive/03-transfer-ein-bokek-aerial-240-81db82ca810d.webp"
+        },
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 9650,
+          "quality": 76,
+          "psnr": 33.202,
+          "ssim": 0.9648,
+          "file": "src/assets/home-card-responsive/03-transfer-ein-bokek-aerial-320-7fb3647b8d20.webp"
+        },
+        {
+          "width": 480,
+          "height": 270,
+          "bytes": 19302,
+          "quality": 76,
+          "psnr": 34.249,
+          "ssim": 0.96598,
+          "file": "src/assets/home-card-responsive/03-transfer-ein-bokek-aerial-480-20525e5fd208.webp"
+        },
+        {
+          "width": 640,
+          "height": 359,
+          "bytes": 31576,
+          "quality": 76,
+          "psnr": 34.828,
+          "ssim": 0.96625,
+          "file": "src/assets/home-card-responsive/03-transfer-ein-bokek-aerial-640-e4d3af8fdead.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 47310,
+          "quality": 76,
+          "psnr": 36.543,
+          "ssim": 0.97924,
+          "file": "src/assets/home-card-responsive/03-transfer-ein-bokek-aerial-755-60c649b305bd.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/jerusalem.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 405,
+      "sourceBytes": 55190,
+      "sourceSha256": "837b3d0ed9b812017ba13a44068b1bf0bd00773d60fa4c3a369db5909047773d",
+      "variants": [
+        {
+          "width": 240,
+          "height": 129,
+          "bytes": 5648,
+          "quality": 76,
+          "psnr": 32.713,
+          "ssim": 0.97351,
+          "file": "src/assets/home-card-responsive/04-jerusalem-240-764bcc72da0d.webp"
+        },
+        {
+          "width": 320,
+          "height": 172,
+          "bytes": 9452,
+          "quality": 76,
+          "psnr": 33.413,
+          "ssim": 0.97435,
+          "file": "src/assets/home-card-responsive/04-jerusalem-320-14917fe030a7.webp"
+        },
+        {
+          "width": 480,
+          "height": 257,
+          "bytes": 19336,
+          "quality": 76,
+          "psnr": 34.178,
+          "ssim": 0.97433,
+          "file": "src/assets/home-card-responsive/04-jerusalem-480-5bfb176ca077.webp"
+        },
+        {
+          "width": 640,
+          "height": 343,
+          "bytes": 30672,
+          "quality": 76,
+          "psnr": 34.808,
+          "ssim": 0.97331,
+          "file": "src/assets/home-card-responsive/04-jerusalem-640-825e64d27e43.webp"
+        },
+        {
+          "width": 755,
+          "height": 405,
+          "bytes": 44402,
+          "quality": 76,
+          "psnr": 36.578,
+          "ssim": 0.98343,
+          "file": "src/assets/home-card-responsive/04-jerusalem-755-d456a2fbc265.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-tel-aviv-large.webp",
+      "sourceWidth": 1920,
+      "sourceHeight": 872,
+      "sourceBytes": 141776,
+      "sourceSha256": "1161ff80b4610f028873fbafa09b311ee18d880ca6ebbe1f97f6993a74a1f51c",
+      "variants": [
+        {
+          "width": 240,
+          "height": 109,
+          "bytes": 3390,
+          "quality": 76,
+          "psnr": 34.364,
+          "ssim": 0.97262,
+          "file": "src/assets/home-card-responsive/05-hero-tel-aviv-large-240-687cfb7a4d07.webp"
+        },
+        {
+          "width": 320,
+          "height": 145,
+          "bytes": 5628,
+          "quality": 76,
+          "psnr": 34.971,
+          "ssim": 0.96898,
+          "file": "src/assets/home-card-responsive/05-hero-tel-aviv-large-320-622520d1b141.webp"
+        },
+        {
+          "width": 480,
+          "height": 218,
+          "bytes": 11096,
+          "quality": 76,
+          "psnr": 35.776,
+          "ssim": 0.96856,
+          "file": "src/assets/home-card-responsive/05-hero-tel-aviv-large-480-7f055c2f014a.webp"
+        },
+        {
+          "width": 640,
+          "height": 291,
+          "bytes": 18742,
+          "quality": 76,
+          "psnr": 36.182,
+          "ssim": 0.96827,
+          "file": "src/assets/home-card-responsive/05-hero-tel-aviv-large-640-e3ea390d0917.webp"
+        },
+        {
+          "width": 960,
+          "height": 436,
+          "bytes": 40126,
+          "quality": 76,
+          "psnr": 36.729,
+          "ssim": 0.97097,
+          "file": "src/assets/home-card-responsive/05-hero-tel-aviv-large-960-293ab01800fd.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/tours/masada-ruins.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 96124,
+      "sourceSha256": "7261cb7d826ec5aa29df18e758308e609cd969a3e1151ce7c94cc69da078f61a",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 6970,
+          "quality": 76,
+          "psnr": 34.108,
+          "ssim": 0.96215,
+          "file": "src/assets/home-card-responsive/06-masada-ruins-240-adddd7cf115a.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 15452,
+          "quality": 82,
+          "psnr": 36.245,
+          "ssim": 0.97254,
+          "file": "src/assets/home-card-responsive/06-masada-ruins-320-9dfe4e81cfd2.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 34156,
+          "quality": 82,
+          "psnr": 36.659,
+          "ssim": 0.973,
+          "file": "src/assets/home-card-responsive/06-masada-ruins-480-d74baf08ded7.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 61188,
+          "quality": 82,
+          "psnr": 36.8,
+          "ssim": 0.97127,
+          "file": "src/assets/home-card-responsive/06-masada-ruins-640-404b4633751b.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 78076,
+          "quality": 76,
+          "psnr": 36.011,
+          "ssim": 0.97414,
+          "file": "src/assets/home-card-responsive/06-masada-ruins-755-ac3f0798058b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/jerusalem-to-bethlehem.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 69946,
+      "sourceSha256": "3798220dad25fa311298a121f1e0b39d3156df26e33930323fb2afce61f5ced6",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 6778,
+          "quality": 82,
+          "psnr": 36.116,
+          "ssim": 0.96824,
+          "file": "src/assets/home-card-responsive/07-jerusalem-to-bethlehem-240-06946b720a4e.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11284,
+          "quality": 82,
+          "psnr": 36.596,
+          "ssim": 0.96714,
+          "file": "src/assets/home-card-responsive/07-jerusalem-to-bethlehem-320-77cb0624e3f3.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 23444,
+          "quality": 82,
+          "psnr": 37.267,
+          "ssim": 0.96978,
+          "file": "src/assets/home-card-responsive/07-jerusalem-to-bethlehem-480-df03dff1e688.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 39050,
+          "quality": 82,
+          "psnr": 37.706,
+          "ssim": 0.97173,
+          "file": "src/assets/home-card-responsive/07-jerusalem-to-bethlehem-640-5b46246f8919.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 43816,
+          "quality": 76,
+          "psnr": 36.284,
+          "ssim": 0.96437,
+          "file": "src/assets/home-card-responsive/07-jerusalem-to-bethlehem-755-bd6fd597ad90.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/sea-of-galilee.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 483,
+      "sourceBytes": 77652,
+      "sourceSha256": "903a28ffc9349731cd1c0456d5ba41375b9cf42e9ceef65b54bba0bc77b5364b",
+      "variants": [
+        {
+          "width": 240,
+          "height": 154,
+          "bytes": 8690,
+          "quality": 82,
+          "psnr": 33.064,
+          "ssim": 0.97672,
+          "file": "src/assets/home-card-responsive/08-sea-of-galilee-240-6775de4bd954.webp"
+        },
+        {
+          "width": 320,
+          "height": 205,
+          "bytes": 11372,
+          "quality": 76,
+          "psnr": 32.318,
+          "ssim": 0.96274,
+          "file": "src/assets/home-card-responsive/08-sea-of-galilee-320-4dd9fd02a0be.webp"
+        },
+        {
+          "width": 480,
+          "height": 307,
+          "bytes": 24404,
+          "quality": 76,
+          "psnr": 33.047,
+          "ssim": 0.96278,
+          "file": "src/assets/home-card-responsive/08-sea-of-galilee-480-2554275a9f6e.webp"
+        },
+        {
+          "width": 640,
+          "height": 409,
+          "bytes": 42434,
+          "quality": 76,
+          "psnr": 33.743,
+          "ssim": 0.96491,
+          "file": "src/assets/home-card-responsive/08-sea-of-galilee-640-c091dfdae0ae.webp"
+        },
+        {
+          "width": 755,
+          "height": 483,
+          "bytes": 65998,
+          "quality": 76,
+          "psnr": 36.804,
+          "ssim": 0.98226,
+          "file": "src/assets/home-card-responsive/08-sea-of-galilee-755-54641af121f8.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/haifa-coast.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 105726,
+      "sourceSha256": "0925623566b2892aa552b05831ca66c44ffc0625a0388928cda9405716d163dd",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 12282,
+          "quality": 82,
+          "psnr": 32.349,
+          "ssim": 0.98629,
+          "file": "src/assets/home-card-responsive/09-haifa-coast-240-1a8f961b6352.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 21784,
+          "quality": 82,
+          "psnr": 33.274,
+          "ssim": 0.98611,
+          "file": "src/assets/home-card-responsive/09-haifa-coast-320-7cf70c1bd0ec.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 36872,
+          "quality": 76,
+          "psnr": 32.441,
+          "ssim": 0.97881,
+          "file": "src/assets/home-card-responsive/09-haifa-coast-480-7bb09852e2d8.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 61882,
+          "quality": 76,
+          "psnr": 33.195,
+          "ssim": 0.97872,
+          "file": "src/assets/home-card-responsive/09-haifa-coast-640-a8f1de883c94.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 87574,
+          "quality": 76,
+          "psnr": 35.07,
+          "ssim": 0.9868,
+          "file": "src/assets/home-card-responsive/09-haifa-coast-755-0382bd3a96b6.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/shore-excursions/ashdod-shore-excursions.webp",
+      "sourceWidth": 710,
+      "sourceHeight": 473,
+      "sourceBytes": 73040,
+      "sourceSha256": "bc4bbbf65e1ca57e2bc3de0412de5fadec103040527cd594e6d668307a930934",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 7208,
+          "quality": 76,
+          "psnr": 33.058,
+          "ssim": 0.97475,
+          "file": "src/assets/home-card-responsive/10-ashdod-shore-excursions-240-c13707d082b4.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 12430,
+          "quality": 76,
+          "psnr": 33.476,
+          "ssim": 0.97047,
+          "file": "src/assets/home-card-responsive/10-ashdod-shore-excursions-320-fa35e3b7a902.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 27588,
+          "quality": 76,
+          "psnr": 34.179,
+          "ssim": 0.96426,
+          "file": "src/assets/home-card-responsive/10-ashdod-shore-excursions-480-f8deff0ca84e.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 46602,
+          "quality": 76,
+          "psnr": 34.701,
+          "ssim": 0.96528,
+          "file": "src/assets/home-card-responsive/10-ashdod-shore-excursions-640-fbf6d75c4f19.webp"
+        },
+        {
+          "width": 710,
+          "height": 473,
+          "bytes": 61794,
+          "quality": 76,
+          "psnr": 37.662,
+          "ssim": 0.97665,
+          "file": "src/assets/home-card-responsive/10-ashdod-shore-excursions-710-fbfc890a70d9.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/shore-excursions/haifa-shore-excursions.webp",
+      "sourceWidth": 710,
+      "sourceHeight": 473,
+      "sourceBytes": 69760,
+      "sourceSha256": "9bdb85b1d23fd8c8dc2bedbc152a450c4bc938637d35e3d1e969f46ccfe39329",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 12274,
+          "quality": 82,
+          "psnr": 32.923,
+          "ssim": 0.98655,
+          "file": "src/assets/home-card-responsive/11-haifa-shore-excursions-240-86525129fea6.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16452,
+          "quality": 76,
+          "psnr": 32.121,
+          "ssim": 0.97729,
+          "file": "src/assets/home-card-responsive/11-haifa-shore-excursions-320-bf3bda82d2cf.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 31268,
+          "quality": 76,
+          "psnr": 33.275,
+          "ssim": 0.97863,
+          "file": "src/assets/home-card-responsive/11-haifa-shore-excursions-480-3b865ff8a1dd.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 48182,
+          "quality": 76,
+          "psnr": 34.154,
+          "ssim": 0.97784,
+          "file": "src/assets/home-card-responsive/11-haifa-shore-excursions-640-2aa2f0b56031.webp"
+        },
+        {
+          "width": 710,
+          "height": 473,
+          "bytes": 62176,
+          "quality": 76,
+          "psnr": 37.173,
+          "ssim": 0.98935,
+          "file": "src/assets/home-card-responsive/11-haifa-shore-excursions-710-344f452d2759.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/accommodation-jerusalem-ai.webp",
+      "sourceWidth": 720,
+      "sourceHeight": 480,
+      "sourceBytes": 64490,
+      "sourceSha256": "ec822637bc644f859d2cac7e2141deb4c65244e9f73f9bf028f74bf9c0383704",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 19638,
+          "quality": 94,
+          "psnr": 32.337,
+          "ssim": 0.99593,
+          "file": "src/assets/home-card-responsive/12-accommodation-jerusalem-ai-240-1d0b61feccd7.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 26080,
+          "quality": 88,
+          "psnr": 32.55,
+          "ssim": 0.99159,
+          "file": "src/assets/home-card-responsive/12-accommodation-jerusalem-ai-320-148e6e0a42eb.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 44504,
+          "quality": 82,
+          "psnr": 33.127,
+          "ssim": 0.98775,
+          "file": "src/assets/home-card-responsive/12-accommodation-jerusalem-ai-480-f9d47da8a807.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 61142,
+          "quality": 76,
+          "psnr": 32.414,
+          "ssim": 0.98088,
+          "file": "src/assets/home-card-responsive/12-accommodation-jerusalem-ai-640-2e70eb21dd99.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/accommodation-tel-aviv-jaffa-ai.webp",
+      "sourceWidth": 720,
+      "sourceHeight": 480,
+      "sourceBytes": 52426,
+      "sourceSha256": "bf599edc5cdc01ec57af80033d65d1a9d1716964cecfe4046b934061dd0ca27f",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 10666,
+          "quality": 82,
+          "psnr": 32.27,
+          "ssim": 0.98428,
+          "file": "src/assets/home-card-responsive/13-accommodation-tel-aviv-jaffa-ai-240-3cf76fcf8041.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 18196,
+          "quality": 82,
+          "psnr": 33.16,
+          "ssim": 0.98324,
+          "file": "src/assets/home-card-responsive/13-accommodation-tel-aviv-jaffa-ai-320-8159aa4de106.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 30132,
+          "quality": 76,
+          "psnr": 32.923,
+          "ssim": 0.97659,
+          "file": "src/assets/home-card-responsive/13-accommodation-tel-aviv-jaffa-ai-480-689c05a96dda.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 50346,
+          "quality": 76,
+          "psnr": 33.791,
+          "ssim": 0.97836,
+          "file": "src/assets/home-card-responsive/13-accommodation-tel-aviv-jaffa-ai-640-2bb31fcdda8a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/accommodation-tiberias-galilee-ai.webp",
+      "sourceWidth": 720,
+      "sourceHeight": 480,
+      "sourceBytes": 48040,
+      "sourceSha256": "60c78d23af9383ed7085d625fcb3b813fc42d23ef53a316c82c99eb19be82b67",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 9296,
+          "quality": 82,
+          "psnr": 32.375,
+          "ssim": 0.98035,
+          "file": "src/assets/home-card-responsive/14-accommodation-tiberias-galilee-ai-240-86f12d01a518.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16130,
+          "quality": 82,
+          "psnr": 33.159,
+          "ssim": 0.98133,
+          "file": "src/assets/home-card-responsive/14-accommodation-tiberias-galilee-ai-320-e441d5150956.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 27788,
+          "quality": 76,
+          "psnr": 33.116,
+          "ssim": 0.97674,
+          "file": "src/assets/home-card-responsive/14-accommodation-tiberias-galilee-ai-480-facc4f74c020.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 46244,
+          "quality": 76,
+          "psnr": 33.898,
+          "ssim": 0.97794,
+          "file": "src/assets/home-card-responsive/14-accommodation-tiberias-galilee-ai-640-474b29abe37a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/accommodation-dead-sea-ai.webp",
+      "sourceWidth": 720,
+      "sourceHeight": 480,
+      "sourceBytes": 42760,
+      "sourceSha256": "983b1ab19e4533eae8e7e2bbe103ce484dad7a53d2d6a36ab8d49b1cb65806c7",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 9618,
+          "quality": 82,
+          "psnr": 32.79,
+          "ssim": 0.97842,
+          "file": "src/assets/home-card-responsive/15-accommodation-dead-sea-ai-240-8218b3fe26c1.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 12784,
+          "quality": 76,
+          "psnr": 32.338,
+          "ssim": 0.96901,
+          "file": "src/assets/home-card-responsive/15-accommodation-dead-sea-ai-320-14f23499ebba.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 25746,
+          "quality": 76,
+          "psnr": 33.573,
+          "ssim": 0.97137,
+          "file": "src/assets/home-card-responsive/15-accommodation-dead-sea-ai-480-bf9bcb34680d.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 41442,
+          "quality": 76,
+          "psnr": 34.438,
+          "ssim": 0.97257,
+          "file": "src/assets/home-card-responsive/15-accommodation-dead-sea-ai-640-18e9e89a3e06.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/accommodation-haifa-ai.webp",
+      "sourceWidth": 720,
+      "sourceHeight": 480,
+      "sourceBytes": 72936,
+      "sourceSha256": "9c07e9ff9c734de86e5749f8e6881b9f24d8073cf6342ed473198df86a6a2d03",
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 38130,
+          "quality": 94,
+          "psnr": 32.642,
+          "ssim": 0.99715,
+          "file": "src/assets/home-card-responsive/16-accommodation-haifa-ai-320-f9bd5be5883f.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 50670,
+          "quality": 82,
+          "psnr": 32.573,
+          "ssim": 0.99058,
+          "file": "src/assets/home-card-responsive/16-accommodation-haifa-ai-480-948aacc31bc3.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 69058,
+          "quality": 76,
+          "psnr": 32.033,
+          "ssim": 0.98473,
+          "file": "src/assets/home-card-responsive/16-accommodation-haifa-ai-640-351b21a9df04.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/rosh-hanikra.jpg",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 58909,
+      "sourceSha256": "b58c0bf3dda1f28449040dbbdac5c0b7493eeb976535d483eed81bbac96d3430",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 7718,
+          "quality": 82,
+          "psnr": 34.23,
+          "ssim": 0.96717,
+          "file": "src/assets/home-card-responsive/17-rosh-hanikra-240-334644533a32.webp"
+        },
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 12722,
+          "quality": 82,
+          "psnr": 34.97,
+          "ssim": 0.96638,
+          "file": "src/assets/home-card-responsive/17-rosh-hanikra-320-217ce132bb79.webp"
+        },
+        {
+          "width": 480,
+          "height": 321,
+          "bytes": 24374,
+          "quality": 82,
+          "psnr": 36.121,
+          "ssim": 0.96652,
+          "file": "src/assets/home-card-responsive/17-rosh-hanikra-480-56c55cd73322.webp"
+        },
+        {
+          "width": 640,
+          "height": 428,
+          "bytes": 36338,
+          "quality": 82,
+          "psnr": 36.998,
+          "ssim": 0.96903,
+          "file": "src/assets/home-card-responsive/17-rosh-hanikra-640-f02d3094a8d4.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 34790,
+          "quality": 76,
+          "psnr": 36.215,
+          "ssim": 0.96187,
+          "file": "src/assets/home-card-responsive/17-rosh-hanikra-738-817a50801957.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-panorama.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 110806,
+      "sourceSha256": "ac940439bf2c7164358c46e9b5caac4ece3bc727ffa60ec35819dc1f2804271d",
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 28520,
+          "quality": 88,
+          "psnr": 32.254,
+          "ssim": 0.99057,
+          "file": "src/assets/home-card-responsive/18-ramon-panorama-320-64b85235ab72.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 46998,
+          "quality": 82,
+          "psnr": 32.812,
+          "ssim": 0.98232,
+          "file": "src/assets/home-card-responsive/18-ramon-panorama-480-1a108fa3a9c7.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 62034,
+          "quality": 76,
+          "psnr": 32.322,
+          "ssim": 0.9702,
+          "file": "src/assets/home-card-responsive/18-ramon-panorama-640-7e9756205bd0.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 88428,
+          "quality": 76,
+          "psnr": 34.61,
+          "ssim": 0.98182,
+          "file": "src/assets/home-card-responsive/18-ramon-panorama-755-136794fd3d8b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/capernaum.jpg",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 98997,
+      "sourceSha256": "f6ce5c895a4cb3fdb54caf18214e1be52c6b42bfff4f7121cd4327ebec5188af",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 17464,
+          "quality": 88,
+          "psnr": 33.067,
+          "ssim": 0.99465,
+          "file": "src/assets/home-card-responsive/19-capernaum-240-1e740f0d51de.webp"
+        },
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 24466,
+          "quality": 82,
+          "psnr": 32.588,
+          "ssim": 0.98911,
+          "file": "src/assets/home-card-responsive/19-capernaum-320-0a13977ed38e.webp"
+        },
+        {
+          "width": 480,
+          "height": 321,
+          "bytes": 43570,
+          "quality": 76,
+          "psnr": 32.124,
+          "ssim": 0.98216,
+          "file": "src/assets/home-card-responsive/19-capernaum-480-eaa4fcadba77.webp"
+        },
+        {
+          "width": 640,
+          "height": 428,
+          "bytes": 76204,
+          "quality": 76,
+          "psnr": 32.793,
+          "ssim": 0.98166,
+          "file": "src/assets/home-card-responsive/19-capernaum-640-6185ca3ae548.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/mount-tabor.jpg",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 59395,
+      "sourceSha256": "727582d5aaacd365c3e58c5440057e1f7059f3a9c5cf32a53fef827013ae34af",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 6878,
+          "quality": 76,
+          "psnr": 33.068,
+          "ssim": 0.97281,
+          "file": "src/assets/home-card-responsive/20-mount-tabor-240-108d60819a6b.webp"
+        },
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 11706,
+          "quality": 76,
+          "psnr": 33.705,
+          "ssim": 0.97006,
+          "file": "src/assets/home-card-responsive/20-mount-tabor-320-80849075e02f.webp"
+        },
+        {
+          "width": 480,
+          "height": 321,
+          "bytes": 24424,
+          "quality": 76,
+          "psnr": 34.246,
+          "ssim": 0.96728,
+          "file": "src/assets/home-card-responsive/20-mount-tabor-480-8b198b13692e.webp"
+        },
+        {
+          "width": 640,
+          "height": 428,
+          "bytes": 41320,
+          "quality": 76,
+          "psnr": 34.925,
+          "ssim": 0.96928,
+          "file": "src/assets/home-card-responsive/20-mount-tabor-640-0aff9cfe465f.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 54144,
+          "quality": 76,
+          "psnr": 35.899,
+          "ssim": 0.97616,
+          "file": "src/assets/home-card-responsive/20-mount-tabor-738-0ba344f1950b.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/mount-of-olives.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 126000,
+      "sourceSha256": "76ab4626d86facbc2505d0641b061f2a83aaed1ede4129c8e831583ea16aab6a",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 14452,
+          "quality": 82,
+          "psnr": 32.599,
+          "ssim": 0.98723,
+          "file": "src/assets/home-card-responsive/21-mount-of-olives-240-f81f54b1674e.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 24774,
+          "quality": 82,
+          "psnr": 33.272,
+          "ssim": 0.98579,
+          "file": "src/assets/home-card-responsive/21-mount-of-olives-320-b8265667adfc.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 43176,
+          "quality": 76,
+          "psnr": 32.459,
+          "ssim": 0.97724,
+          "file": "src/assets/home-card-responsive/21-mount-of-olives-480-9cd17286fb7b.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 73868,
+          "quality": 76,
+          "psnr": 33.037,
+          "ssim": 0.97715,
+          "file": "src/assets/home-card-responsive/21-mount-of-olives-640-2b8e43345429.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 104850,
+          "quality": 76,
+          "psnr": 34.745,
+          "ssim": 0.98657,
+          "file": "src/assets/home-card-responsive/21-mount-of-olives-755-b8b42b5e0e2a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/eilat/waterfront.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 99718,
+      "sourceSha256": "e02b8789a6a80957b9a38cc4af7927f8dd977d3d897610219ccf50540dcb1058",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 7226,
+          "quality": 76,
+          "psnr": 32.204,
+          "ssim": 0.97492,
+          "file": "src/assets/home-card-responsive/22-waterfront-240-67c34387f68b.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 12538,
+          "quality": 76,
+          "psnr": 32.817,
+          "ssim": 0.97387,
+          "file": "src/assets/home-card-responsive/22-waterfront-320-d034908b3016.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 26412,
+          "quality": 76,
+          "psnr": 33.429,
+          "ssim": 0.97148,
+          "file": "src/assets/home-card-responsive/22-waterfront-480-9ce8abf46c4d.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 49022,
+          "quality": 76,
+          "psnr": 33.991,
+          "ssim": 0.97254,
+          "file": "src/assets/home-card-responsive/22-waterfront-640-d5c8daea2501.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 78230,
+          "quality": 76,
+          "psnr": 35.042,
+          "ssim": 0.9827,
+          "file": "src/assets/home-card-responsive/22-waterfront-755-cb79c1ac353b.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/home/uber-in-israel-phone-question.webp",
+      "sourceWidth": 754,
+      "sourceHeight": 502,
+      "sourceBytes": 14612,
+      "sourceSha256": "7844ffcee013aaf4cf529cd375e7e4c9bbdf18662a9ed916cdc1f8e4f92edd26",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 2770,
+          "quality": 76,
+          "psnr": 37.464,
+          "ssim": 0.98561,
+          "file": "src/assets/home-card-responsive/23-uber-in-israel-phone-question-240-7a5389c4226d.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 3948,
+          "quality": 76,
+          "psnr": 38.531,
+          "ssim": 0.98568,
+          "file": "src/assets/home-card-responsive/23-uber-in-israel-phone-question-320-730e266c83d2.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 6332,
+          "quality": 76,
+          "psnr": 40.271,
+          "ssim": 0.98629,
+          "file": "src/assets/home-card-responsive/23-uber-in-israel-phone-question-480-829adcfb830b.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 8980,
+          "quality": 76,
+          "psnr": 41.315,
+          "ssim": 0.98711,
+          "file": "src/assets/home-card-responsive/23-uber-in-israel-phone-question-640-ebe00757c15e.webp"
+        },
+        {
+          "width": 754,
+          "height": 502,
+          "bytes": 11628,
+          "quality": 76,
+          "psnr": 43.074,
+          "ssim": 0.99297,
+          "file": "src/assets/home-card-responsive/23-uber-in-israel-phone-question-754-ec4442cd6d70.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/esim-israel.jpeg",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 52231,
+      "sourceSha256": "61c2b8ade403e6aa70d6bddec0bd88c08e21e6e252260c92c10f6ca666aeb526",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 4344,
+          "quality": 76,
+          "psnr": 34.442,
+          "ssim": 0.97362,
+          "file": "src/assets/home-card-responsive/24-esim-israel-240-73da24709671.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 6208,
+          "quality": 76,
+          "psnr": 35.726,
+          "ssim": 0.97435,
+          "file": "src/assets/home-card-responsive/24-esim-israel-320-2194cdb23e6f.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 10088,
+          "quality": 76,
+          "psnr": 37.471,
+          "ssim": 0.9749,
+          "file": "src/assets/home-card-responsive/24-esim-israel-480-31434a3cba26.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 14372,
+          "quality": 76,
+          "psnr": 38.842,
+          "ssim": 0.977,
+          "file": "src/assets/home-card-responsive/24-esim-israel-640-59c7c4eddbd5.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 17904,
+          "quality": 76,
+          "psnr": 39.655,
+          "ssim": 0.97842,
+          "file": "src/assets/home-card-responsive/24-esim-israel-755-7a7fc96e9b19.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-ben-gurion-arrival.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 28010,
+      "sourceSha256": "419216610bb8e2f8f5643ca5bf0300db4d65b9c61cc69e011cc71869b9fa2217",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 4712,
+          "quality": 76,
+          "psnr": 32.989,
+          "ssim": 0.97381,
+          "file": "src/assets/home-card-responsive/25-featured-ben-gurion-arrival-240-94546f197f46.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 6984,
+          "quality": 76,
+          "psnr": 34.319,
+          "ssim": 0.97451,
+          "file": "src/assets/home-card-responsive/25-featured-ben-gurion-arrival-320-64e95947b1fb.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 11422,
+          "quality": 76,
+          "psnr": 36.672,
+          "ssim": 0.97559,
+          "file": "src/assets/home-card-responsive/25-featured-ben-gurion-arrival-480-5448ad99645a.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 16174,
+          "quality": 76,
+          "psnr": 38.133,
+          "ssim": 0.97752,
+          "file": "src/assets/home-card-responsive/25-featured-ben-gurion-arrival-640-1f9f573c74d8.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 20382,
+          "quality": 76,
+          "psnr": 39.813,
+          "ssim": 0.98404,
+          "file": "src/assets/home-card-responsive/25-featured-ben-gurion-arrival-755-c3b14d6c5a6c.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-getting-around-israel.webp",
+      "sourceWidth": 623,
+      "sourceHeight": 415,
+      "sourceBytes": 63456,
+      "sourceSha256": "73a8d480140aab84083e3f9149b862b4996fffbdee07d0c7bafa19576c692b15",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 12316,
+          "quality": 82,
+          "psnr": 32.714,
+          "ssim": 0.98726,
+          "file": "src/assets/home-card-responsive/26-featured-getting-around-israel-240-0293fbd2e3e9.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16512,
+          "quality": 76,
+          "psnr": 32.203,
+          "ssim": 0.97773,
+          "file": "src/assets/home-card-responsive/26-featured-getting-around-israel-320-ce41b1548f0c.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 31412,
+          "quality": 76,
+          "psnr": 33.47,
+          "ssim": 0.97477,
+          "file": "src/assets/home-card-responsive/26-featured-getting-around-israel-480-458ec96d3f53.webp"
+        },
+        {
+          "width": 623,
+          "height": 415,
+          "bytes": 51450,
+          "quality": 76,
+          "psnr": 35.676,
+          "ssim": 0.98421,
+          "file": "src/assets/home-card-responsive/26-featured-getting-around-israel-623-ce713217d3fe.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/israel-travel-tips-hero.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 82014,
+      "sourceSha256": "c3e146eb497166ca0d78902c08414ff99bbc415b90edd45ebd8ab42d045460e1",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 12534,
+          "quality": 82,
+          "psnr": 32.708,
+          "ssim": 0.98709,
+          "file": "src/assets/home-card-responsive/27-israel-travel-tips-hero-240-710699fec2e6.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16542,
+          "quality": 76,
+          "psnr": 32.188,
+          "ssim": 0.97616,
+          "file": "src/assets/home-card-responsive/27-israel-travel-tips-hero-320-46215eb4cab0.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 31444,
+          "quality": 76,
+          "psnr": 33.231,
+          "ssim": 0.97494,
+          "file": "src/assets/home-card-responsive/27-israel-travel-tips-hero-480-7cbb3fb7d814.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 49344,
+          "quality": 76,
+          "psnr": 34.07,
+          "ssim": 0.97155,
+          "file": "src/assets/home-card-responsive/27-israel-travel-tips-hero-640-e2a405a9719c.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 71500,
+          "quality": 76,
+          "psnr": 37.085,
+          "ssim": 0.98465,
+          "file": "src/assets/home-card-responsive/27-israel-travel-tips-hero-755-1192125b5869.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-airport-jerusalem.webp",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 85810,
+      "sourceSha256": "2cd11a7be5c4ab2b0da339e8ecab091cdc114e62fbf64e76f600f8dce7b9464e",
+      "variants": [
+        {
+          "width": 240,
+          "height": 160,
+          "bytes": 6830,
+          "quality": 76,
+          "psnr": 33.742,
+          "ssim": 0.97021,
+          "file": "src/assets/home-card-responsive/28-featured-airport-jerusalem-240-0cdd25ffb8a2.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11854,
+          "quality": 76,
+          "psnr": 34.086,
+          "ssim": 0.97087,
+          "file": "src/assets/home-card-responsive/28-featured-airport-jerusalem-320-a7486a0482da.webp"
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 25446,
+          "quality": 76,
+          "psnr": 34.362,
+          "ssim": 0.97137,
+          "file": "src/assets/home-card-responsive/28-featured-airport-jerusalem-480-801e27b0bd40.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 45648,
+          "quality": 76,
+          "psnr": 34.67,
+          "ssim": 0.97266,
+          "file": "src/assets/home-card-responsive/28-featured-airport-jerusalem-640-66303fb4026c.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 72118,
+          "quality": 76,
+          "psnr": 36.108,
+          "ssim": 0.98656,
+          "file": "src/assets/home-card-responsive/28-featured-airport-jerusalem-755-f09e99a1a30c.webp"
+        }
+      ]
+    }
+  ],
+  "minPSNR": 32,
+  "minSSIM": 0.96
+}
