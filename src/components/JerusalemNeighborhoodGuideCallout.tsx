@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 import jerusalemNeighborhoodHero from "@/assets/guides/2026-11/where-to-stay-jerusalem-drive.webp";
@@ -27,6 +28,8 @@ export function JerusalemNeighborhoodGuideCallout({ id = "area-guide" }: { id?: 
         </div>
         <img
           src={jerusalemNeighborhoodHero}
+          srcSet={sharedCardSrcSet(jerusalemNeighborhoodHero)}
+          sizes="auto, (min-width: 1024px) 460px, calc(100vw - 34px)"
           alt="Jerusalem neighborhood and cityscape view from the Where to Stay in Jerusalem guide"
           width={460}
           height={300}

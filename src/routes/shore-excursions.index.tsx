@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ShoreHubComparison } from "@/components/ShorePlanning";
 import { TripadvisorReviewsButton } from "@/components/TripadvisorReviewsButton";
 import { airportTransferPhotos } from "@/data/airportTransfers";
@@ -140,6 +141,8 @@ function Shore() {
                   >
                     <img
                       src={port.photo.src}
+                      srcSet={sharedCardSrcSet(port.photo.src)}
+                      sizes="auto, (min-width: 1024px) 450px, calc(100vw - 34px)"
                       alt={port.photo.alt}
                       width={710}
                       height={473}
@@ -185,6 +188,8 @@ function Shore() {
                   <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary">
                     <img
                       src={photo.src}
+                      srcSet={sharedCardSrcSet(photo.src)}
+                      sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                       alt={photo.alt}
                       width={320}
                       height={180}
@@ -322,6 +327,8 @@ function Shore() {
                 >
                   <img
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
+                    srcSet={sharedCardSrcSet(guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src)}
+                    sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                     alt={guideHeroPhotoForPath(String(guide.to))?.alt ?? guide.photo.alt}
                     width={320}
                     height={180}

@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import guideSherutThumb from "@/assets/airport-transfers/guide-sherut-hub.webp";
 import guideTelAvivThumb from "@/assets/airport-transfers/guide-tel-aviv-hub.webp";
@@ -370,6 +371,8 @@ function Airport() {
                 >
                   <img
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
+                    srcSet={sharedCardSrcSet(guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src)}
+                    sizes="auto, (min-width: 640px) 112px, calc(100vw - 34px)"
                     alt={guideHeroPhotoForPath(String(guide.to))?.alt ?? guide.photo.alt}
                     width={112}
                     height={75}

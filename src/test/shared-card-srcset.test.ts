@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import { homeCardSrcSet } from "@/lib/home-card-variants";
+import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
+import { readFileSync } from "node:fs";
+import telAviv from "@/assets/home/hero-tel-aviv-large.webp";
+
+describe("shared responsive card image selection", () => {
+  it("reuses the quality-checked home candidates for an exact original", () => {
+    expect(sharedCardSrcSet(telAviv)).toBe(homeCardSrcSet(telAviv));
+    expect(sharedCardSrcSet(telAviv)).toContain("480w");
+  });
+
+  it("preserves the existing stage-5 fallback and unmatched originals", () => {
+    const source = "/images/attractions/old-jerusalem-via-dolorosa.webp";
+    expect(stage5PhotoSrcSet(source)).toBeTruthy();
+    expect(sharedCardSrcSet(source)).toBe(stage5PhotoSrcSet(source));
+    expect(sharedCardSrcSet("/images/unregistered.webp")).toBeUndefined();
+    expect(sharedCardSrcSet(undefined)).toBeUndefined();
+  });
+
+  it("uses the shared registry in the common card renderers", () => {
+    for (const name of [
+      "GuideCard",
+      "AccommodationCard",
+      "CityStayHub",
+      "ExternalProviderTourCard",
+      "StayHotelCard",
+      "NeighborhoodStayPage",
+      "AirportDestinationCard",
+      "TourCatalog",
+      "StayTripLinks",
+    ]) {
+      expect(readFileSync("src/components/" + name + ".tsx", "utf8")).toContain(
+        "sharedCardSrcSet(",
+      );
+    }
+  });
+});
