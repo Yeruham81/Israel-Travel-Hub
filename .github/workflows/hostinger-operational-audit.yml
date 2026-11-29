@@ -1,15 +1,25 @@
 name: Audit Hostinger website operations (read only)
 
-# Never uploads files, sends enquiries, or changes DNS/server settings.
-# Only main branch runs receive SSH secrets.
+# Default audit is read-only. Explicit opt-in logging test creates a short-lived
+# authenticated diagnostic and emits one warning. No email or setting changes.
 on:
   workflow_dispatch:
+    inputs:
+      verify_php_logging:
+        description: "Verify private PHP logging (one harmless warning; temporary authenticated probe)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: hostinger-premium-website
+  cancel-in-progress: false
+
 jobs:
   audit:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/docs/php85-upgrade-completion'
     name: Check Hostinger PHP APIs and live static site
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -132,6 +142,10 @@ jobs:
           print("PHP_BASELINE_COMPATIBILITY_OK:", lines[0], len(files), "files; required extensions loaded")
           print("PHP_BASELINE_LIMITATION: CLI only; live GET checked separately; no email sent")
           PY
+          # Flag potential log files even when the active probe is disabled.
+          public_logs="$(find "$root" \( -iname '*.log' -o -iname '*.log.*' -o -iname 'error_log*' -o -iname 'php_error*' -o -name '.logs' -o -name 'logs' \) | wc -l | tr -d ' ')"
+          echo "PUBLIC_LOG_CANDIDATE_COUNT: $public_logs"
+          test "$public_logs" -eq 0 || { echo "Potential public log paths; inspect privately"; exit 1; }
           # Report only counts, never configuration contents, paths or credentials.
           echo "WORLD_WRITABLE_FILE_COUNT: $(find "$root" -type f -perm -0002 | wc -l | tr -d ' ')"
           echo "WORLD_WRITABLE_DIRECTORY_COUNT: $(find "$root" -type d -perm -0002 | wc -l | tr -d ' ')"
@@ -197,3 +211,28 @@ jobs:
           console.log("EXCHANGE_API_GET_OK: status=" + fx.status);
           console.log("READ_ONLY_AUDIT_COMPLETE");
           NODE
+
+      - name: Checkout logging verification script
+        if: inputs.verify_php_logging
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify actual web PHP logging and private log destination
+        if: inputs.verify_php_logging
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HOSTINGER_ORIGIN" == "https://www.israel-taxi.com" && "$HOSTINGER_INDEXABLE" == "true" ]]
+          install -d -m 700 "$HOME/.ssh"
+          key="$HOME/.ssh/ith_log_verify_key"
+          known="$HOME/.ssh/ith_log_verify_known_hosts"
+          trap 'rm -f "$HOME/.ssh/ith_log_verify_key" "$HOME/.ssh/ith_log_verify_known_hosts"' EXIT
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$key" -o BatchMode=yes \
+            -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 - '$HOSTINGER_REMOTE_PATH'" \
+            < scripts/verify-hostinger-php-logging.py
