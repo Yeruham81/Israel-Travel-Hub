@@ -5,9 +5,9 @@ from pathlib import Path
 
 out=Path("stage5d1-fixed-report")
 rows=[json.loads(line) for line in (out/"measurements.jsonl").read_text().splitlines()]
-assert len(rows)==28 and len({(r["policy"],r["method"],r["round"]) for r in rows})==28
+assert len(rows)==21 and len({(r["policy"],r["method"],r["round"]) for r in rows})==21
 assert {r["version"] for r in rows}=={"12.8.2"}
-policies=("lazy","eager","high","three")
+policies=("lazy","three","hybrid")
 profiles=("mobile-2x","mobile-3x","desktop-1x","desktop-2x")
 metrics=("score","accessibility","lcp","fcp","si","cls","tbt","bytes","imageBytes")
 groups=[]
@@ -41,10 +41,13 @@ for profile in profiles:
             if x.get("fileWidth") and y.get("fileWidth") and y["fileWidth"]<x["fileWidth"] and y["fileWidth"]<y["requiredWidth"]:
                 sharpness.append(k)
         row={"profile":profile,"policy":policy,"geometryDifferences":geometry,"newResolutionFlags":sharpness,"initialBytesBefore":sum(r.get("fileBytes",0) for r in base["initial"]),"initialBytesAfter":sum(r.get("fileBytes",0) for r in doc["initial"]),"firstThreeBefore":[{k:r.get(k) for k in ("href","selected","fileWidth","requiredWidth","fileBytes")} for r in base["observed"][:3]],"firstThreeAfter":[{k:r.get(k) for k in ("href","selected","fileWidth","requiredWidth","fileBytes")} for r in doc["observed"][:3]]}
+        if policy == "hybrid":
+            assert not geometry and not sharpness, row
+            assert all(a[k]["selected"]==b[k]["selected"] for k in a), (profile,policy)
         safety.append(row)
         print("FIXED_SAFETY",json.dumps(row),flush=True)
 (out/"comparison.json").write_text(json.dumps({"metrics":groups,"safety":safety},indent=2))
-report=["# Fixed guide order: isolated loading comparison","","28 Lighthouse measurements, 16 full card/profile browser checks. Local gzip over HTTP/1.1 TLS, not live CDN or field measurements. The three-image policy is tested on all screen sizes; it is not a desktop-only implementation.","","| Method | Policy | Score | LCP ms | FCP ms | TBT ms | CLS | Image bytes | Total bytes |","|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+report=["# Stage 5d2: desktop-only responsive image preload","","21 Lighthouse measurements, 12 full card/profile browser checks. Local gzip over HTTP/1.1 TLS, not live CDN or field measurements. Hybrid adds media-qualified preloads for the first three images at widths of 1280px and above; all img loading attributes remain lazy. Three is the unconditional control.","","| Method | Policy | Score | LCP ms | FCP ms | TBT ms | CLS | Image bytes | Total bytes |","|---|---|---:|---:|---:|---:|---:|---:|---:|"]
 for r in groups:
     m=r["median"]
     report.append(f"| {r['method']} | {r['policy']} | {m['score']:.0f} | {m['lcp']:.0f} | {m['fcp']:.0f} | {m['tbt']:.0f} | {m['cls']:.3f} | {m['imageBytes']:.0f} | {m['bytes']:.0f} |")

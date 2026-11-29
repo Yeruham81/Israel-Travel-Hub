@@ -11,7 +11,7 @@ const { default: desktop } = await import(
     .href
 );
 const out = "stage5d1-fixed-report";
-const policies = ["lazy", "eager", "high", "three"];
+const policies = ["lazy", "three", "hybrid"];
 const url = "https://www.israel-taxi.com/travel-blog/";
 function requests() {
   return (

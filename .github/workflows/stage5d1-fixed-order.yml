@@ -1,4 +1,4 @@
-name: Stage 5d1 fixed guide order loading experiment
+name: Stage 5d2 desktop-only guide image preload experiment
 
 on:
   pull_request:
@@ -45,14 +45,14 @@ jobs:
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/stage5d1-fixed-key.pem -out /tmp/stage5d1-fixed-cert.pem
       - name: Verify deployed order before measuring
         run: python scripts/stage5d1-fixed-live.py
-      - name: Build unmodified baseline and three isolated candidates
+      - name: Build baseline, unconditional control and desktop-only candidate
         run: |
           set -euo pipefail
           root=/tmp/stage5d1-fixed-builds
           mkdir -p "$root"
-          for policy in lazy eager high three; do
+          for policy in lazy three; do
             export VITE_STAGE5D1_FIXED_POLICY="$policy"
-            if [ "$policy" = eager ]; then
+            if [ "$policy" = three ]; then
               python scripts/prepare-stage5d1-fixed.py
               npx tsc --noEmit --pretty false
             fi
@@ -65,6 +65,9 @@ jobs:
             fi
             rm -rf dist .output
           done
+          mkdir -p "$root/hybrid"
+          rsync -a --link-dest="$root/lazy" "$root/lazy/" "$root/hybrid/"
+          python scripts/stage5d1-fixed-desktop-preload.py
           du -sh "$root"
           echo lazy > "$root/active"
       - name: Verify responsive selection and collect interleaved measurements
@@ -94,7 +97,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: stage5d1-fixed-order-evidence
+          name: stage5d2-desktop-preload-evidence
           path: stage5d1-fixed-report/
           if-no-files-found: warn
           retention-days: 30

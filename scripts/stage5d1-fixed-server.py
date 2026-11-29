@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 BASE = Path("/tmp/stage5d1-fixed-builds")
-POLICIES = {"lazy", "eager", "high", "three"}
+POLICIES = {"lazy", "three", "hybrid"}
 
 @lru_cache(maxsize=128)
 def compressed(path):

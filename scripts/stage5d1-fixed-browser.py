@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from PIL import Image
+from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 BASE = Path("/tmp/stage5d1-fixed-builds")
@@ -12,7 +13,7 @@ OUT = Path("stage5d1-fixed-report")
 ORIGIN = "https://www.israel-taxi.com"
 ORDER = json.loads(Path("scripts/stage5d1-fixed-order.json").read_text())
 PROFILES = [("mobile-2x",390,844,2),("mobile-3x",390,844,3),("desktop-1x",1440,900,1),("desktop-2x",1440,900,2)]
-POLICIES = ["lazy","eager","high","three"]
+POLICIES = ["lazy","three","hybrid"]
 SNAP = """() => Array.from(document.querySelectorAll('[data-testid="guide-directory-card"]')).map(card => {
  const i=card.querySelector('img'), r=i?.getBoundingClientRect();
  return {href:new URL(card.querySelector('a').href).pathname, title:card.querySelector('h2,h3')?.textContent, alt:i?.alt, src:i?.getAttribute('src'), selected:i?.currentSrc, srcset:i?.getAttribute('srcset'), sizes:i?.getAttribute('sizes'), loading:i?.getAttribute('loading'), priority:i?.getAttribute('fetchpriority'), loaded:!!i?.complete&&i.naturalWidth>0, width:r?.width, height:r?.height, top:r?.top};
@@ -22,9 +23,9 @@ def verify_attributes(rows, policy):
     images = [r for r in rows if r.get("src")]
     assert images
     for n, r in enumerate(images):
-        expected = "eager" if (n == 0 and policy != "lazy") or (n < 3 and policy == "three") else "lazy"
+        expected = "eager" if (n < 3 and policy == "three") else "lazy"
         assert r["loading"] == expected, (policy, n, r)
-        assert r.get("priority") == ("high" if n == 0 and policy in ("high","three") else None), (policy,n,r)
+        assert r.get("priority") == ("high" if n == 0 and policy == "three" else None), (policy,n,r)
 
 def enrich(r, policy, dpr):
     u = urlsplit(r.get("selected") or "")
@@ -59,6 +60,12 @@ with sync_playwright() as p:
             try:
                 response = page.goto(ORIGIN+"/travel-blog/",wait_until="load",timeout=45000)
                 assert response.status == 200 and response.headers.get("x-stage5d1-fixed")==policy
+                html = BeautifulSoup(response.text(), "html.parser")
+                preloads = html.select('link[data-stage5d2-preload]')
+                assert len(preloads) == (3 if policy == "hybrid" else 0), (policy,profile)
+                if policy == "hybrid":
+                    assert all(link.get("media") == "(min-width: 1280px)" and link.get("as") == "image" and link.get("imagesrcset") and link.get("imagesizes") == "360px" for link in preloads)
+                    assert [link.get("fetchpriority") for link in preloads] == ["high","auto","auto"]
                 page.evaluate("() => document.fonts.ready")
                 page.wait_for_function("""() => {const card=document.querySelector('[data-testid=guide-directory-card]'); return card && getComputedStyle(card.parentElement).display==='grid';}""",timeout=30000)
                 css = [r for r in responses if r["type"]=="stylesheet"]
@@ -75,6 +82,8 @@ with sync_playwright() as p:
             rows = page.evaluate(SNAP)
             assert [r["href"] for r in rows] == ORDER, (policy,profile)
             verify_attributes(rows,policy)
+            if policy == "hybrid":
+                assert page.evaluate("matchMedia('(min-width: 1280px)').matches") == (w >= 1280)
             for r in rows:
                 assert r["width"] > (300 if w==390 else 200) and r["width"] < (390 if w==390 else 450), (profile,r)
                 assert abs(r["width"]/r["height"]-1.5)<.02, (profile,r)
@@ -89,6 +98,18 @@ with sync_playwright() as p:
                 r=page.evaluate(SNAP)[i]
                 assert r["loaded"], r
                 observed.append(enrich(r,policy,dpr))
+            first_urls = [r["selected"] for r in observed[:3]]
+            timing = page.evaluate("urls => performance.getEntriesByType('resource').filter(r => urls.includes(r.name)).map(r => ({url:r.name,initiator:r.initiatorType,bytes:r.transferSize,start:r.startTime}))",first_urls)
+            if policy == "hybrid":
+                for url in first_urls:
+                    entries = [r for r in timing if r["url"] == url]
+                    assert entries, (profile,url,timing)
+                    assert any(r["initiator"] == "link" for r in entries) == (w >= 1280), (profile,url,timing)
+                    assert sum(r["bytes"] > 0 for r in entries) <= 1, (profile,url,timing)
+                candidate_urls = {ORIGIN + item.strip().split()[0] for link in preloads for item in link["imagesrcset"].split(",")}
+                image_responses = [r for r in responses if r["url"] in candidate_urls and r["type"] == "image"]
+                assert all(sum(r["url"] == url for r in image_responses) <= 1 for url in first_urls), (profile,image_responses)
+                print("DESKTOP_PRELOAD_TIMING",json.dumps({"profile":profile,"timing":timing,"responses":image_responses}),flush=True)
             page.evaluate("() => window.scrollTo(0,0)")
             page.screenshot(path=str(OUT/(policy+"-"+profile+".png")),timeout=15000)
             nav=page.get_by_role("navigation",name="Filter guides by topic")
@@ -98,7 +119,7 @@ with sync_playwright() as p:
             assert filtered and [r["href"] for r in filtered]==[url for url in ORDER if url in {r["href"] for r in filtered}]
             verify_attributes(filtered,policy)
             assert not errors, errors
-            data={"policy":policy,"profile":profile,"viewport":viewport,"initial":initial,"observed":observed,"filtered":[r["href"] for r in filtered],"errors":errors}
+            data={"policy":policy,"profile":profile,"viewport":viewport,"initial":initial,"observed":observed,"filtered":[r["href"] for r in filtered],"errors":errors,"firstImageTiming":timing}
             (OUT/(policy+"-"+profile+".json")).write_text(json.dumps(data,indent=2))
             print("FIXED_BROWSER",json.dumps({"policy":policy,"profile":profile,"viewport":viewport,"cards":len(observed),"filtered":len(filtered),"firstThree":[{"href":r["href"],"width":r.get("fileWidth"),"bytes":r.get("fileBytes"),"required":r.get("requiredWidth"),"selected":r["selected"]} for r in observed[:3]]}),flush=True)
             context.close()
