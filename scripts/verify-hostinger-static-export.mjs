@@ -12,6 +12,7 @@ import { auditSiteMeta } from "./audit-site-meta.mjs";
 import { verifyPhotoCredits } from "./verify-photo-credits.mjs";
 import { verifyImageAlts } from "./verify-image-alts.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
+import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 
 const root = ".output/public";
 const origin = process.env["VITE_CANONICAL_ORIGIN"];
@@ -81,6 +82,11 @@ for (const value of urlStrings) {
   assert(existsSync(file), `Missing prerendered HTML for ${url.pathname}`);
   assert(statSync(file).size > 300, `Suspiciously empty HTML for ${url.pathname}`);
   const html = readFileSync(file, "utf8");
+  if (url.pathname === "/travel-blog/") {
+    verifyTravelBlogPreloads(html, root);
+  } else {
+    assert(!html.includes('data-travel-blog-preload="'), "Guide preload leaked: " + url.pathname);
+  }
   const canonicalLinks = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)].map(
     (match) => match[0],
   );
