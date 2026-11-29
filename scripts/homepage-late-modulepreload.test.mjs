@@ -35,8 +35,10 @@ const body =
   picture +
   '</main><script type="module">import "/assets/index.js";</script></body></html>';
 const prefix = '<!doctype html><html lang="en"><head><meta charset="utf-8">';
-const original = prefix + css + unrelated + modules.join("") + fonts.join("") + hero.join("") + body;
-const expected = prefix + css + unrelated + fonts.join("") + hero.join("") + modules.join("") + body;
+const original =
+  prefix + css + unrelated + modules.join("") + fonts.join("") + hero.join("") + body;
+const expected =
+  prefix + css + unrelated + fonts.join("") + hero.join("") + modules.join("") + body;
 
 test("moves only original modulepreload bytes after all critical hints", () => {
   assert.equal(moveHomepageModulepreloads(original), expected);
