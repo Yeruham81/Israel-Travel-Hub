@@ -1,0 +1,71 @@
+name: Stage 4 heavy image audit (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-heavy-image-delivery.yml"
+      - "scripts/probe-heavy-image-delivery.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage4-heavy-image-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'perf/heavy-image-delivery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked app dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Build isolated Hostinger static export
+        run: bash scripts/build-validated-static.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image measurement tools
+        run: |
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2" "Pillow>=11,<13" "numpy>=2,<3"
+          python -m playwright install --with-deps chromium
+      - name: Measure all canonical pages in four display profiles
+        run: python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+      - name: Trial quality-qualified heavy image reductions
+        run: python scripts/probe-heavy-image-delivery.py
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f sitewide-image-report/report.md ]; then
+            cat sitewide-image-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f heavy-image-report/report.md ]; then
+            cat heavy-image-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain image measurements and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4-heavy-image-evidence
+          path: |
+            sitewide-image-report/
+            heavy-image-report/
+          if-no-files-found: warn
+          retention-days: 14
