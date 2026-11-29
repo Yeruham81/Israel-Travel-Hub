@@ -17,13 +17,19 @@ TARGETS = {"public_html/api/_internal/fx.php": 58,
 BACKUP = "php-upgrade-backups/46264565871-1-9j9xp2i5"
 ORIGIN = "https://www.israel-taxi.com"
 PHPS = [f"/opt/alt/php{v}/usr/bin/php" for v in ("83", "84", "85")]
-CALL_LINE = re.compile(rb"^[ \t]*(?:\\)?curl_close[ \t]*\([ \t]*\$[A-Za-z_][A-Za-z0-9_]*[ \t]*\)[ \t]*;[ \t]*(?:\r?\n)?$", re.I)
+
 TOKEN_CHECK = r"""
 $tokens = token_get_all(stream_get_contents(STDIN), TOKEN_PARSE);
 $clean = [];
+$spans = [];
+$offset = 0;
 foreach ($tokens as $token) {
-    if (is_array($token) && in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) continue;
-    $clean[] = $token;
+    $length = strlen(is_array($token) ? $token[1] : $token);
+    if (!(is_array($token) && in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true))) {
+        $clean[] = $token;
+        $spans[] = [$offset, $length];
+    }
+    $offset += $length;
 }
 $matches = [];
 foreach ($clean as $i => $t) {
@@ -38,7 +44,8 @@ foreach ($clean as $i => $t) {
         && ($clean[$i+4] ?? null) === ';';
     $matches[] = ['line'=>$t[2], 'standalone'=>$ok,
         'previous_kind'=>is_array($p) ? token_name($p[0]) : (in_array($p, [';', '{', '}', ')', ':'], true) ? $p : 'other'),
-        'simple_argument'=>is_array($arg) && $arg[0] === T_VARIABLE];
+        'simple_argument'=>is_array($arg) && $arg[0] === T_VARIABLE,
+        'spans'=>$ok ? array_slice($spans, $i, 5) : []];
 }
 echo json_encode($matches, JSON_THROW_ON_ERROR);
 """
@@ -72,20 +79,60 @@ def tokens(data):
 
 def patch(data, line):
     matches = tokens(data)
-    print("PHP_PATCH_TOKEN_CHECK:", json.dumps(matches), flush=True)
+    print("PHP_PATCH_TOKEN_CHECK:", json.dumps([
+        {key: value for key, value in match.items() if key != "spans"}
+        for match in matches
+    ]), flush=True)
     if len(matches) != 1 or matches[0]["line"] != line or not matches[0]["standalone"]:
         raise ValueError("Expected exactly one standalone curl_close call")
-    lines = data.splitlines(keepends=True)
-    old = lines[line-1]
-    print("PHP_PATCH_LINE_SHAPE:", "simple" if CALL_LINE.fullmatch(old) else "unexpected", flush=True)
-    if not CALL_LINE.fullmatch(old):
-        raise ValueError("Call is not a simple single-line statement")
-    # Preserve line numbers and newline style, all other bytes unchanged.
-    lines[line-1] = b"\r\n" if old.endswith(b"\r\n") else b"\n" if old.endswith(b"\n") else b""
-    new = b"".join(lines)
+    spans = matches[0]["spans"]
+    if len(spans) != 5:
+        raise ValueError("Unexpected PHP token span")
+    previous_end = 0
+    for index, (offset, length) in enumerate(spans):
+        if offset < previous_end or length < 1 or offset + length > len(data):
+            raise ValueError("Unexpected PHP token span")
+        part = data[offset:offset+length]
+        expected = (rb"(?:\\)?curl_close", rb"\(", rb"\$[A-Za-z_][A-Za-z0-9_]*", rb"\)", rb";")[index]
+        if not re.fullmatch(expected, part, re.I):
+            raise ValueError("Unexpected PHP token span")
+        previous_end = offset + length
+    # Remove only the five verified tokens, not the physical line.
+    # Adjacent code, comments, whitespace and newline bytes remain identical.
+    new = data
+    for offset, length in reversed(spans):
+        new = new[:offset] + new[offset+length:]
     if tokens(new):
         raise ValueError("Deprecated call remains")
+    print("PHP_PATCH_TOKEN_SPANS_OK: exactly five call tokens removed", flush=True)
     return new
+
+
+def self_test():
+    fixtures = [
+        (b"<?php\n$x = 1;\ncurl_close($ch);\nreturn $x;\n",
+         b"<?php\n$x = 1;\n\nreturn $x;\n", 3),
+        (b"<?php\n$x = 1; curl_close($ch); return $x;\n",
+         b"<?php\n$x = 1;  return $x;\n", 2),
+        (b"<?php\r\n$x = 1;\r\ncurl_close ( /* keep */ $ch ); // keep\r\nreturn $x;\r\n",
+         b"<?php\r\n$x = 1;\r\n  /* keep */   // keep\r\nreturn $x;\r\n", 3),
+        ("<?php\n$x = 'שלום'; curl_close($ch); return $x;\n".encode(),
+         "<?php\n$x = 'שלום';  return $x;\n".encode(), 2),
+    ]
+    for source, expected, line in fixtures:
+        if patch(source, line) != expected:
+            raise ValueError("PHP patch fixture mismatch")
+    for source in (b"<?php\nif ($ok) curl_close($ch);\n",
+                   b"<?php\n$x = curl_close($ch);\n",
+                   b"<?php\n$x = 1; curl_close(get_handle());\n"):
+        try:
+            patch(source, 2)
+        except ValueError as exc:
+            if str(exc) != "Expected exactly one standalone curl_close call":
+                raise
+        else:
+            raise ValueError("Unsafe PHP patch fixture accepted")
+    print("PHP_PATCH_FIXTURES_OK: 4 positive, 3 negative", flush=True)
 
 
 def lint(path):
@@ -140,6 +187,7 @@ def main():
     if not re.fullmatch(r"/home/[A-Za-z0-9_-]+/domains/[A-Za-z0-9.-]+/public_html", str(root)):
         raise ValueError("Unexpected webroot")
     domain = root.parent
+    self_test()
     safe_file(domain, "public_html/.ith-static-deploy-ok")
     archive = safe_file(domain, BACKUP + "/php-config.tar.gz")
     manifest_file = safe_file(domain, BACKUP + "/manifest.json")
@@ -233,7 +281,7 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         # Only fixed, source-controlled error labels may be emitted.
-        allowed = ["Unexpected file in approved scope","Symlink in approved scope","PHP tokenizer failed","Expected exactly one standalone curl_close call","Call is not a simple single-line statement","Deprecated call remains","PHP lint or diagnostics failure","Unexpected live API response","Enquiry API unavailable","Exchange rate API unavailable","Unexpected webroot","Backup permissions are not private","Unexpected rollback manifest","Backup archive digest mismatch","Backup member is not regular","Backup member missing","Backup member digest mismatch","Live permissions differ from backup","Target changed since verified backup","Other backed-up file changed since backup","Incomplete backup targets","Concurrent target change detected","Installed bytes differ from validated candidate"]
+        allowed = ["Unexpected file in approved scope","Symlink in approved scope","PHP tokenizer failed","Expected exactly one standalone curl_close call","Unexpected PHP token span","Deprecated call remains","PHP patch fixture mismatch","Unsafe PHP patch fixture accepted","PHP lint or diagnostics failure","Unexpected live API response","Enquiry API unavailable","Exchange rate API unavailable","Unexpected webroot","Backup permissions are not private","Unexpected rollback manifest","Backup archive digest mismatch","Backup member is not regular","Backup member missing","Backup member digest mismatch","Live permissions differ from backup","Target changed since verified backup","Other backed-up file changed since backup","Incomplete backup targets","Concurrent target change detected","Installed bytes differ from validated candidate"]
         reason = str(exc) if type(exc) is ValueError and str(exc) in allowed else "unclassified (private details withheld)"
         print("PHP_PATCH_FAILED:", type(exc).__name__, reason, flush=True)
         raise SystemExit(1)
