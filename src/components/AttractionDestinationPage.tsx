@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure, type PagePhotoCredit } from "@/components/PhotoCreditsDisclosure";
 import type { LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -191,6 +193,8 @@ export function AttractionContentImage({
     return (
       <img
         src={src}
+        srcSet={attractionRawSrcSet(src, sharedCardSrcSet(src))}
+        sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
         alt={alt}
         width={520}
         height={390}
@@ -204,6 +208,8 @@ export function AttractionContentImage({
   return (
     <img
       src={src}
+      srcSet={attractionRawSrcSet(src, sharedCardSrcSet(src))}
+      sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
       alt={alt}
       width={520}
       height={390}

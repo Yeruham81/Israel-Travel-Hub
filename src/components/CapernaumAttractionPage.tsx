@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront } from "lucide-react";
@@ -534,6 +536,11 @@ const page: AttractionDestinationContent = {
       <figure className="overflow-hidden rounded-xl border bg-card">
         <img
           src="/images/attractions/capernaum-aerial-overview.webp"
+          srcSet={attractionRawSrcSet(
+            "/images/attractions/capernaum-aerial-overview.webp",
+            sharedCardSrcSet("/images/attractions/capernaum-aerial-overview.webp"),
+          )}
+          sizes="(min-width: 1024px) 1100px, (min-width: 640px) 720px, 440px"
           alt="Aerial view of the archaeological compound, shoreline and Sea of Galilee at Capernaum"
           loading="lazy"
           decoding="async"
@@ -565,6 +572,11 @@ const page: AttractionDestinationContent = {
         >
           <img
             src="/images/attractions/sea-of-galilee.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/sea-of-galilee.webp",
+              sharedCardSrcSet("/images/attractions/sea-of-galilee.webp"),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Sea of Galilee landscape representing guided visits around its northern shore"
             width={128}
             height={100}
@@ -592,6 +604,8 @@ const page: AttractionDestinationContent = {
         >
           <img
             src={galileePhoto}
+            srcSet={attractionRawSrcSet(galileePhoto, sharedCardSrcSet(galileePhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Green hills above the Sea of Galilee on a northern Israel day-trip route"
             width={128}
             height={100}

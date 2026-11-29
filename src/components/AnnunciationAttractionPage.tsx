@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Footprints } from "lucide-react";
@@ -492,6 +494,11 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
         >
           <img
             src="/images/attractions/mount-precipice-jezreel-view.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/mount-precipice-jezreel-view.webp",
+              sharedCardSrcSet("/images/attractions/mount-precipice-jezreel-view.webp"),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="View across the Jezreel Valley from Mount Precipice near Nazareth on a northern Israel tour"
             width={128}
             height={100}
@@ -517,6 +524,8 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={nazarethPhoto}
+            srcSet={attractionRawSrcSet(nazarethPhoto, sharedCardSrcSet(nazarethPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Dome of the Basilica of the Annunciation seen above Nazareth"
             width={128}
             height={100}
