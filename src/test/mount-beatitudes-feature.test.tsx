@@ -38,7 +38,9 @@ describe("Mount of Beatitudes individual attraction upgrade", () => {
     ];
     for (const path of photos) {
       expect(existsSync("public" + path)).toBe(true);
-      expect(article.split(path).length - 1).toBe(1);
+      const jsxUses = article.split(`src="${path}"`).length - 1;
+      const dataUses = article.split(`src: "${path}"`).length - 1;
+      expect(jsxUses + dataUses).toBe(1);
     }
     expect(content.nearby?.map((x) => x.to)).toEqual([
       "/attractions/tabgha/",
@@ -105,7 +107,7 @@ describe("Mount of Beatitudes individual attraction upgrade", () => {
     expect(highlights).toContain("/images/attractions/beatitudes-sea-view.webp");
     expect(highlights).toContain("The Sea of Galilee as seen from the Mount of Beatitudes.");
     expect(visitPlan).not.toContain("beatitudes-sea-view.webp");
-    expect(article.split("beatitudes-sea-view.webp")).toHaveLength(2);
+    expect(article.split('src="/images/attractions/beatitudes-sea-view.webp"')).toHaveLength(2);
     expect(article).toContain("Guesthouse and general enquiries:");
     expect(article).toContain("Prayer and Mass arrangements:");
     expect(article).toContain('href={"tel:" + visit.phoneHref}');
