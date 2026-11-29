@@ -7,7 +7,8 @@ const require = createRequire("/tmp/stage5d1-fixed-tools/package.json");
 const { launch } = await import(pathToFileURL(require.resolve("chrome-launcher")).href);
 const { default: lighthouse } = await import(pathToFileURL(require.resolve("lighthouse")).href);
 const { default: desktop } = await import(
-  pathToFileURL("/tmp/stage5d1-fixed-tools/node_modules/lighthouse/core/config/desktop-config.js").href
+  pathToFileURL("/tmp/stage5d1-fixed-tools/node_modules/lighthouse/core/config/desktop-config.js")
+    .href
 );
 const out = "stage5d1-fixed-report";
 const policies = ["lazy", "eager", "high", "three"];
@@ -91,7 +92,10 @@ for (const [method, rounds] of [
           screen: a.configSettings.screenEmulation,
           benchmark: a.environment.benchmarkIndex,
         };
-        fs.writeFileSync(out + "/" + policy + "-" + method + "-" + round + ".json", JSON.stringify(a));
+        fs.writeFileSync(
+          out + "/" + policy + "-" + method + "-" + round + ".json",
+          JSON.stringify(a),
+        );
         fs.appendFileSync(out + "/measurements.jsonl", JSON.stringify(row) + "\n");
         console.log("FIXED_MEASUREMENT", JSON.stringify({ ...row, images: undefined }));
       } finally {

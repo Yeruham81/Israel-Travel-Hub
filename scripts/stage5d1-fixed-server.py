@@ -57,9 +57,27 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         print(fmt % args, flush=True)
 
-server = ThreadingHTTPServer(("127.0.0.1", 8443), Handler)
-server.request_queue_size = 64
 ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 ctx.load_cert_chain("/tmp/stage5d1-fixed-cert.pem", "/tmp/stage5d1-fixed-key.pem")
-server.socket = ctx.wrap_socket(server.socket, server_side=True)
-server.serve_forever()
+
+class LocalTLSServer(ThreadingHTTPServer):
+    # Do not handshake on the accept thread: speculative Chrome connections
+    # must not stall stylesheet/script requests from other connections.
+    request_queue_size = 64
+    daemon_threads = True
+
+    def process_request_thread(self, request, client_address):
+        wrapped = None
+        try:
+            request.settimeout(15)
+            wrapped = ctx.wrap_socket(request, server_side=True)
+            wrapped.settimeout(45)
+            self.finish_request(wrapped, client_address)
+        except (TimeoutError, OSError) as exc:
+            print("LOCAL_CONNECTION_CLOSED", type(exc).__name__, str(exc), flush=True)
+        except Exception:
+            self.handle_error(wrapped or request, client_address)
+        finally:
+            self.shutdown_request(wrapped or request)
+
+LocalTLSServer(("127.0.0.1", 8443), Handler).serve_forever()

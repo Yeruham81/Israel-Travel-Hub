@@ -42,18 +42,33 @@ def enrich(r, policy, dpr):
     return r
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome",headless=True,args=["--no-proxy-server","--host-resolver-rules=MAP www.israel-taxi.com 127.0.0.1:8443, MAP * ~NOTFOUND, EXCLUDE localhost"])
     for profile,w,h,dpr in PROFILES:
         for policy in POLICIES:
             (BASE/"active").write_text(policy)
+            # A new browser process per case avoids stale connection pools and
+            # resources from the previous policy when switching the local root.
+            browser = p.chromium.launch(channel="chrome",headless=True,args=["--no-proxy-server","--host-resolver-rules=MAP www.israel-taxi.com 127.0.0.1:8443, MAP * ~NOTFOUND, EXCLUDE localhost"])
             context = browser.new_context(ignore_https_errors=True,viewport={"width":w,"height":h},device_scale_factor=dpr,is_mobile=profile.startswith("mobile"),has_touch=profile.startswith("mobile"),service_workers="block",reduced_motion="reduce")
             page = context.new_page()
             errors = []
             page.on("pageerror",lambda e:errors.append(str(e)))
-            response = page.goto(ORIGIN+"/travel-blog/",wait_until="load",timeout=45000)
-            assert response.status == 200 and response.headers.get("x-stage5d1-fixed")==policy
-            page.evaluate("() => document.fonts.ready")
-            page.wait_for_function("""() => {const card=document.querySelector('[data-testid=guide-directory-card]'); return card && getComputedStyle(card.parentElement).display==='grid';}""",timeout=15000)
+            responses = []
+            failed = []
+            page.on("response",lambda r: responses.append({"url":r.url,"status":r.status,"type":r.request.resource_type,"policy":r.headers.get("x-stage5d1-fixed")}) if r.url.startswith(ORIGIN+"/") else None)
+            page.on("requestfailed",lambda r: failed.append({"url":r.url,"type":r.resource_type,"failure":r.failure}) if r.url.startswith(ORIGIN+"/") else None)
+            try:
+                response = page.goto(ORIGIN+"/travel-blog/",wait_until="load",timeout=45000)
+                assert response.status == 200 and response.headers.get("x-stage5d1-fixed")==policy
+                page.evaluate("() => document.fonts.ready")
+                page.wait_for_function("""() => {const card=document.querySelector('[data-testid=guide-directory-card]'); return card && getComputedStyle(card.parentElement).display==='grid';}""",timeout=30000)
+                css = [r for r in responses if r["type"]=="stylesheet"]
+                assert css and all(r["status"]==200 and r["policy"]==policy for r in css), css
+            except Exception:
+                details={"policy":policy,"profile":profile,"responses":responses,"failed":failed,"errors":errors,"url":page.url}
+                (OUT/(policy+"-"+profile+"-failure.json")).write_text(json.dumps(details,indent=2))
+                print("FIXED_BROWSER_FAILURE",json.dumps(details),flush=True)
+                page.screenshot(path=str(OUT/(policy+"-"+profile+"-failure.png")),timeout=10000)
+                raise
             page.evaluate("() => window.scrollTo(0,0)")
             viewport = page.evaluate("() => ({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,grid:getComputedStyle(document.querySelector('[data-testid=guide-directory-card]').parentElement).gridTemplateColumns})")
             assert abs(viewport["width"]-w)<=1 and abs(viewport["height"]-h)<=1 and abs(viewport["dpr"]-dpr)<.01, viewport
@@ -87,4 +102,4 @@ with sync_playwright() as p:
             (OUT/(policy+"-"+profile+".json")).write_text(json.dumps(data,indent=2))
             print("FIXED_BROWSER",json.dumps({"policy":policy,"profile":profile,"viewport":viewport,"cards":len(observed),"filtered":len(filtered),"firstThree":[{"href":r["href"],"width":r.get("fileWidth"),"bytes":r.get("fileBytes"),"required":r.get("requiredWidth"),"selected":r["selected"]} for r in observed[:3]]}),flush=True)
             context.close()
-    browser.close()
+            browser.close()

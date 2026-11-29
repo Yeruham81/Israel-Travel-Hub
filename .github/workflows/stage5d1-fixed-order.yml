@@ -84,6 +84,10 @@ jobs:
       - name: Publish comparison summary
         if: always()
         run: |
+          mkdir -p stage5d1-fixed-report
+          if [ -f /tmp/stage5d1-fixed-server.log ]; then
+            cp /tmp/stage5d1-fixed-server.log stage5d1-fixed-report/local-server.log
+          fi
           if [ -f stage5d1-fixed-report/report.md ]; then
             cat stage5d1-fixed-report/report.md >> "$GITHUB_STEP_SUMMARY"
           fi
