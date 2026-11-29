@@ -1,0 +1,86 @@
+name: Stage 5d1 controlled Travel Blog loading experiment
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d1-travel-blog.yml"
+      - "scripts/prepare-stage5d1-experiment.py"
+      - "scripts/stage5d1-*"
+      - "scripts/compare-stage5d1.py"
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    if: github.head_ref == 'audit/stage5d1-travel-blog' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install identical measurement tools
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          npm install --prefix /tmp/stage5d1 --no-save lighthouse@12.8.2
+          python -m pip install "playwright>=1.51,<2" "Pillow>=11,<13"
+          python -m playwright install --with-deps chromium
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/stage5d1-key.pem -out /tmp/stage5d1-cert.pem
+      - name: Prepare temporary experimental code and check types
+        run: |
+          python scripts/prepare-stage5d1-experiment.py
+          npx tsc --noEmit --pretty false
+      - name: Build and measure two orderings and three loading policies
+        run: |
+          set -euo pipefail
+          for order in current rotated; do
+            for policy in lazy eager high; do
+              export VITE_STAGE5D1_ORDER="$order"
+              export VITE_STAGE5D1_POLICY="$policy"
+              bash scripts/build-validated-static.sh
+              python scripts/stage5d1-local-server.py > /tmp/stage5d1-server.log 2>&1 &
+              pid=$!
+              trap 'kill "$pid" 2>/dev/null || true' EXIT
+              for attempt in $(seq 1 15); do
+                if curl --noproxy '*' --resolve www.israel-taxi.com:8443:127.0.0.1 -ksSf -D /tmp/stage5d1-headers -o /dev/null https://www.israel-taxi.com:8443/travel-blog/ && grep -qi '^X-Stage5d1-Local: true' /tmp/stage5d1-headers; then break; fi
+                if [ "$attempt" = 15 ]; then exit 1; fi
+                sleep 1
+              done
+              python scripts/stage5d1-card-browser.py
+              node scripts/stage5d1-local-lighthouse.mjs
+              kill "$pid"
+              wait "$pid" || true
+              trap - EXIT
+            done
+          done
+          python scripts/compare-stage5d1.py
+      - name: Publish experimental comparison
+        if: always()
+        run: |
+          if [ -f stage5d1-report/report.md ]; then
+            cat stage5d1-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d1-travel-blog-experiment
+          path: stage5d1-report/
+          if-no-files-found: warn
+          retention-days: 30

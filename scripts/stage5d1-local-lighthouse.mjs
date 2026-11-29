@@ -1,0 +1,30 @@
+// Isolated, same-host Lighthouse. The Chrome host resolver prevents traffic to production.
+import fs from "node:fs";
+import {spawnSync} from "node:child_process";
+import {createRequire} from "node:module";
+const require=createRequire("/tmp/stage5d1/package.json");
+const {launch}=await import(require.resolve("chrome-launcher"));
+const {default:lighthouse}=await import(require.resolve("lighthouse"));
+const {default:desktop}=await import(require.resolve("lighthouse/core/config/desktop-config.js"));
+const order=process.env.VITE_STAGE5D1_ORDER, policy=process.env.VITE_STAGE5D1_POLICY;
+const out="stage5d1-report/"+order+"/"+policy;
+fs.mkdirSync(out,{recursive:true});
+const url="https://www.israel-taxi.com/travel-blog/";
+for(const [method,rounds] of [["simulate",3],["devtools",1],["desktop",1]]) {
+  for(let round=1;round<=rounds;round++){
+    const chrome=await launch({chromeFlags:["--headless","--no-sandbox","--disable-dev-shm-usage","--ignore-certificate-errors","--no-proxy-server","--host-resolver-rules=MAP www.israel-taxi.com 127.0.0.1:8443, MAP * ~NOTFOUND, EXCLUDE localhost"]});
+    try{
+      const result=await lighthouse(url,{port:chrome.port,output:"json",logLevel:"error",onlyCategories:["performance","accessibility"],maxWaitForLoad:35000,throttlingMethod:method==="devtools"?"devtools":"simulate"},method==="desktop"?desktop:undefined);
+      const a=result.lhr,u=a.audits,net=u["network-requests"].details.items;
+      if(a.runtimeError||!net.some(n=>n.url===url&&n.resourceType==="Document"&&n.statusCode===200)) throw Error("Unverified local document");
+      // The local HTTP server adds a sentinel response header, confirmed separately via curl.
+      const rows=net.filter(n=>n.resourceType==="Image");
+      const phase=u["lcp-breakdown-insight"]?.details?.items?.find(x=>x.type==="table")?.items??[];
+      const node=u["largest-contentful-paint-element"]?.details?.items?.find(x=>x.type==="table")?.items?.[0]?.node;
+      const row={order,policy,method,round,score:Math.round(a.categories.performance.score*100),accessibility:Math.round(a.categories.accessibility.score*100),lcp:u["largest-contentful-paint"].numericValue,fcp:u["first-contentful-paint"].numericValue,si:u["speed-index"].numericValue,cls:u["cumulative-layout-shift"].numericValue,tbt:u["total-blocking-time"].numericValue,bytes:u["total-byte-weight"].numericValue,imageBytes:rows.reduce((s,n)=>s+(n.transferSize??0),0),node:node?.snippet,phase,images:rows.map(n=>({url:n.url,bytes:n.transferSize,priority:n.priority,status:n.statusCode})),version:a.lighthouseVersion,settings:a.configSettings.throttling,benchmark:a.environment.benchmarkIndex};
+      fs.writeFileSync(out+"/"+method+"-"+round+".json",JSON.stringify(a));
+      fs.appendFileSync("stage5d1-report/measurements.jsonl",JSON.stringify(row)+"\n");
+      console.log("CARD_MEASUREMENT",JSON.stringify({...row,images:undefined}));
+    }finally{await chrome.kill();}
+  }
+}
