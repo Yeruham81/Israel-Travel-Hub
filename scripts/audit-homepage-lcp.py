@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Read-only homepage diagnosis on the public CDN, with no consent clicks or cache busting."""
+"""Isolated static homepage diagnosis and bounded read-only CDN probes."""
 import json
+import os
+import tempfile
+import signal
+from html.parser import HTMLParser
+from urllib.parse import urljoin
+from urllib.request import urlopen
 import statistics
 import subprocess
 import time
@@ -11,6 +17,9 @@ from playwright.sync_api import sync_playwright
 URL = "https://www.israel-taxi.com/"
 OUT = Path("homepage-lcp-report")
 LH = "/tmp/homepage-lcp-tools/node_modules/.bin/lighthouse"
+CHROME_FLAGS = ["--headless", "--no-sandbox", "--disable-dev-shm-usage",
+                "--ignore-certificate-errors", "--no-proxy-server", "--disable-quic",
+                "--host-resolver-rules=MAP www.israel-taxi.com 127.0.0.1:8443, MAP * ~NOTFOUND, EXCLUDE localhost"]
 PROFILES = [
     ("mobile-2x", 390, 844, 2, True),
     ("mobile-3x", 390, 844, 3, True),
@@ -98,17 +107,16 @@ def phase_breakdown(snap):
 def browser_case(p, profile):
     name, width, height, dpr, mobile = profile
     browser = p.chromium.launch(channel="chrome", headless=True,
-                                args=["--no-sandbox", "--disable-dev-shm-usage"])
+                                args=CHROME_FLAGS[1:])
     context = browser.new_context(viewport={"width": width, "height": height},
                                   device_scale_factor=dpr, is_mobile=mobile,
-                                  has_touch=mobile, service_workers="block")
+                                  has_touch=mobile, service_workers="block", ignore_https_errors=True)
     page = context.new_page()
     page.add_init_script(OBSERVE)
     # Normal fresh visitor: no scrolling, consent changes, clicks or form submissions.
     # CDP timing uses the document request as a common monotonic origin.
     cdp = context.new_cdp_session(page)
     cdp.send("Network.enable")
-    cdp.send("Network.setCacheDisabled", {"cacheDisabled": True})
     requests = {}
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
@@ -132,7 +140,7 @@ def browser_case(p, profile):
             return
         res = e["response"]
         allowed = {"cache-control", "age", "content-encoding", "content-type", "server-timing",
-                   "x-qc-pop", "x-qc-cache", "x-litespeed-cache", "etag", "vary"}
+                   "x-qc-pop", "x-qc-cache", "x-litespeed-cache", "etag", "vary", "x-homepage-lab"}
         row.update(status=res["status"], response=e["timestamp"], protocol=res.get("protocol"),
                    diskCache=res.get("fromDiskCache"), timing=res.get("timing"),
                    headers={k.lower(): v for k, v in res.get("headers", {}).items()
@@ -156,6 +164,7 @@ def browser_case(p, profile):
     try:
         doc = page.goto(URL, wait_until="domcontentloaded", timeout=45000)
         assert doc and doc.status == 200 and page.url == URL, "Homepage HTTP/canonical redirect error"
+        assert doc.headers.get("x-homepage-lab") == "local", "Not the isolated static export"
         page.wait_for_selector('[aria-roledescription="carousel"] img', timeout=20000)
         initial = page.evaluate(SNAP)
         assert initial["canonical"] == URL and "Discover Israel" in initial["h1"]
@@ -190,6 +199,11 @@ def browser_case(p, profile):
                    "failedLocal": [r["url"] for r in rows if local(r["url"]) and
                                    (r.get("status", 0) >= 400 or r.get("failure"))]}
         print("HOME_BROWSER", json.dumps(compact, ensure_ascii=False), flush=True)
+        assert not compact["failedLocal"], compact["failedLocal"]
+        assert not errors, errors
+        assert first and first["complete"] and first["naturalWidth"] > 0, "Missing first hero"
+        assert final["observed"]["lcp"], "No LCP candidate"
+        assert final["styles"] and all(any(r["url"] == url and r.get("status") == 200 for r in rows) for url in final["styles"]), "Missing stylesheet"
         return summary
     finally:
         context.close()
@@ -200,11 +214,41 @@ def lighthouse_case(profile, round_no):
     output = OUT / f"lh-{profile}-{round_no}.json"
     args = [LH, URL, "--output=json", "--output-path=" + str(output),
             "--only-categories=performance", "--throttling-method=simulate",
-            "--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage",
             "--max-wait-for-load=45000", "--quiet"]
     if profile == "desktop":
         args.append("--preset=desktop")
-    subprocess.run(args, check=True, timeout=180)
+    # Launch Chrome ourselves so resolver rules are passed as one exact argument.
+    with tempfile.TemporaryDirectory(prefix="homepage-lh-") as temp:
+        chrome = subprocess.Popen([os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"),
+                                   *CHROME_FLAGS, "--remote-debugging-port=0",
+                                   "--user-data-dir=" + temp, "about:blank"],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  start_new_session=True)
+        try:
+            portfile = Path(temp) / "DevToolsActivePort"
+            for _ in range(100):
+                if portfile.exists():
+                    port = portfile.read_text().splitlines()[0]
+                    with urlopen("http://127.0.0.1:" + port + "/json/version", timeout=3):
+                        pass
+                    break
+                if chrome.poll() is not None:
+                    raise RuntimeError("Chrome exited before DevTools was available")
+                time.sleep(0.1)
+            else:
+                raise RuntimeError("Chrome DevTools startup timed out")
+            before = Path("homepage-lcp-report/local-server.log").read_text().count('"GET / HTTP')
+            subprocess.run(args + ["--port=" + port], check=True, timeout=180)
+            after = Path("homepage-lcp-report/local-server.log").read_text().count('"GET / HTTP')
+            assert after > before, "Lighthouse did not reach the isolated homepage"
+        finally:
+            if chrome.poll() is None:
+                os.killpg(chrome.pid, signal.SIGTERM)
+                try:
+                    chrome.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    os.killpg(chrome.pid, signal.SIGKILL)
+                    chrome.wait()
     report = json.loads(output.read_text())
     a = report["audits"]
     net = a["network-requests"]["details"]["items"]
@@ -235,6 +279,9 @@ def lighthouse_case(profile, round_no):
            "diagnostics": relevant}
     save(f"lh-summary-{profile}-{round_no}.json", row)
     print("HOME_LH", json.dumps({k: v for k, v in row.items() if k not in ("diagnostics", "lcpNode", "lcpInsight")}), flush=True)
+    assert not row["localHttpErrors"], row["localHttpErrors"]
+    assert any(r.get("statusCode") == 200 and "hero-jerusalem" in r["url"] for r in row["heroRequests"]), "Missing first hero request"
+    assert all(r.get("finished") and r.get("statusCode", 0) in (200, 304) for r in net if local(r["url"]) and r.get("resourceType") in ("Document", "Image", "Script", "Stylesheet", "Font")), "Incomplete critical local resource"
     return row
 
 
@@ -242,11 +289,63 @@ def med(rows, key):
     return statistics.median(r[key] for r in rows)
 
 
-def publish(browser_rows, lh_rows, failures):
-    lines = ["# Stage 5d2 — public homepage LCP diagnosis", "",
-             "Live CDN, single GitHub-hosted runner, fresh browser contexts; not field data or PSI scores.",
+class HeroPreloads(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "link" and a.get("rel") == "preload" and a.get("as") == "image" and "hero-jerusalem" in a.get("href", ""):
+            url = urljoin(URL, a["href"])
+            if local(url) and urlsplit(url).scheme == "https":
+                self.urls.append(url)
+
+
+def cdn_probe():
+    # At most three sequential GETs, no retries, redirects or cache busting.
+    # Stop at the first non-200 response (including 429).
+    samples = []
+    queue = [URL]
+    for url in queue:
+        if len(samples) == 3:
+            break
+        with tempfile.TemporaryDirectory() as temp:
+            body, headers = Path(temp) / "body", Path(temp) / "headers"
+            cmd = ["curl", "--silent", "--show-error", "--compressed", "--proto", "=https",
+                   "--connect-timeout", "8", "--max-time", "20", "--max-filesize", "8388608",
+                   "--dump-header", str(headers), "--output", str(body), "--write-out", "%{json}", url]
+            try:
+                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=25)
+                metric = json.loads(proc.stdout)
+                row = {"url": url, "curlExit": proc.returncode, "status": metric.get("http_code"),
+                       "ttfbMs": round(metric.get("time_starttransfer", 0)*1000, 1),
+                       "totalMs": round(metric.get("time_total", 0)*1000, 1),
+                       "wireBytes": metric.get("size_download"), "httpVersion": metric.get("http_version"),
+                       "headers": [line for line in headers.read_text(errors="replace").splitlines()
+                                   if line.lower().startswith(("http/", "cache-control:", "age:", "x-qc-", "x-litespeed-", "content-encoding:", "retry-after:", "server:"))] if headers.exists() else [],
+                       "error": proc.stderr[:300]}
+            except Exception as exc:
+                row = {"url": url, "error": str(exc), "status": None}
+            samples.append(row)
+            print("HOME_CDN_SAMPLE", json.dumps(row), flush=True)
+            if row.get("curlExit") != 0 or row.get("status") != 200:
+                break
+            if url == URL:
+                parser = HeroPreloads()
+                parser.feed(body.read_text(errors="replace"))
+                queue.extend(list(dict.fromkeys(parser.urls))[:2])
+        if len(samples) < min(3, len(queue)):
+            time.sleep(5)
+    save("cdn-samples.json", samples)
+    return samples
+
+
+def publish(browser_rows, lh_rows, failures, cdn):
+    lines = ["# Stage 5d2 — isolated homepage LCP diagnosis", "",
+             "Loopback HTTPS with deterministic gzip and static production export; external hosts blocked. Not live CDN, field data or PSI scores.",
              "Browser waterfall: unthrottled network, normal autoplay, no consent clicks. Lighthouse: simulated throttling.",
-             "Repeated requests may warm the CDN; only browser cache is cold. Browser and Lighthouse timelines are separate.",
+             "Browser and Lighthouse timelines are separate; PHP exchange rates use the committed static snapshot.",
              "", "## Lighthouse results", "",
              "| Profile | Valid samples | Score | LCP ms | LCP range ms | FCP ms | TBT ms | CLS | Bytes |",
              "|---|---:|---:|---:|---|---:|---:|---:|---:|"]
@@ -269,7 +368,10 @@ def publish(browser_rows, lh_rows, failures):
         lines.append(f"| {row['profile']} | {row['final']['navigation']['responseStart']:.0f} | "
                      f"{lcp.get('start', 'n/a')} | {lcp.get('tag', 'n/a')} | {start} | {matched} |")
         print("HOME_PHASES", json.dumps({"profile": row["profile"], "phases": p}, ensure_ascii=False), flush=True)
-    lines += ["", "## Evidence", "",
+    lines += ["", "## Separate bounded public CDN samples", ""]
+    for sample in cdn:
+        lines.append(f"- {sample['url']}: HTTP {sample.get('status')}, TTFB {sample.get('ttfbMs')} ms; {sample.get('headers')}")
+    lines += ["", "CDN errors are recorded separately and never enter local performance medians.", "", "## Evidence", "",
               "Raw Lighthouse JSON contains the LCP breakdown, LCP discovery, network dependency and render-blocking insights.",
               "Browser JSON includes request priorities and changes, cache headers, actual selected images, LCP candidates, "
               "font state, long tasks, resource waterfall, and carousel request times. Screenshots are taken after observation.",
@@ -306,7 +408,8 @@ def main():
                 failures.append(f"Lighthouse {profile} {round_no}: {exc}")
                 print("LH_FAILURE", failures[-1], flush=True)
             time.sleep(3)
-    publish(browser_rows, lh_rows, failures)
+    cdn = cdn_probe()
+    publish(browser_rows, lh_rows, failures, cdn)
     if failures or len(browser_rows) != 4 or len(lh_rows) != 6:
         raise SystemExit("Incomplete audit; see retained evidence.")
 

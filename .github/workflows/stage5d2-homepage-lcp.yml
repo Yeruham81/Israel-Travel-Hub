@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/stage5d2-homepage-lcp.yml"
       - "scripts/audit-homepage-lcp.py"
+      - "scripts/homepage-lcp-lab-server.py"
 
 permissions:
   contents: read
@@ -18,7 +19,12 @@ jobs:
   diagnosis:
     if: github.head_ref == 'audit/stage5d2-homepage-lcp' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 45
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -27,6 +33,9 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,11 +44,28 @@ jobs:
           npm install --prefix /tmp/homepage-lcp-tools --no-save lighthouse@12.8.2
           python -m pip install --disable-pip-version-check "playwright>=1.51,<2"
           google-chrome --version
-          python -m py_compile scripts/audit-homepage-lcp.py
-      - name: Measure public homepage with cold browser contexts
+          python -m py_compile scripts/audit-homepage-lcp.py scripts/homepage-lcp-lab-server.py
+          bash scripts/install-ci-dependencies.sh
+      - name: Build and verify isolated static export
+        run: |
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/homepage-lcp-key.pem -out /tmp/homepage-lcp-cert.pem
+      - name: Measure isolated homepage and bounded public CDN samples
         env:
           CHROME_PATH: /usr/bin/google-chrome
-        run: python scripts/audit-homepage-lcp.py
+        run: |
+          set -euo pipefail
+          mkdir -p homepage-lcp-report
+          python scripts/homepage-lcp-lab-server.py > homepage-lcp-report/local-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 15); do
+            if curl --noproxy '*' --resolve www.israel-taxi.com:8443:127.0.0.1 -ksSf -D /tmp/homepage-lcp-headers -o /dev/null https://www.israel-taxi.com:8443/ && grep -qi '^X-Homepage-Lab: local' /tmp/homepage-lcp-headers; then break; fi
+            if [ "$attempt" = 15 ]; then exit 1; fi
+            sleep 1
+          done
+          python scripts/audit-homepage-lcp.py
       - name: Publish findings
         if: always()
         run: |
