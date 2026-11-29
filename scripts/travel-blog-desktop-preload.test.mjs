@@ -28,7 +28,7 @@ test("reads current rendered order and current image variants", () => {
 test("rejects repeated processing, absent responsive images and altered media", () => {
   const result = addTravelBlogPreloads(fixture);
   assert.throws(() => addTravelBlogPreloads(result));
-  assert.throws(() => addTravelBlogPreloads(fixture.replace("loading=\"lazy\"", "loading=\"eager\"")));
+  assert.throws(() => addTravelBlogPreloads(fixture.replace('loading="lazy"', 'loading="eager"')));
   assert.throws(() => verifyTravelBlogPreloads(result.replace('media="(min-width: 1280px)"', "")));
   assert.throws(() => verifyTravelBlogPreloads(fixture));
 });
