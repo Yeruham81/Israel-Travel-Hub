@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { SiteFooter } from "@/components/Layout";
 import { airportTransferContact } from "@/data/registry";
 import { routeTree } from "@/routeTree.gen";
-import { CANONICAL_ORIGIN, INDEXABLE } from "@/lib/site";
+import { CANONICAL_ORIGIN } from "@/lib/site";
 
 async function legalDocument(path: string) {
   const router = createRouter({
@@ -50,7 +50,7 @@ describe("current legal documents", () => {
     expect(head!.links).toContainEqual({ rel: "canonical", href: CANONICAL_ORIGIN + path });
     expect(head!.meta).toContainEqual({
       name: "robots",
-      content: INDEXABLE ? "index,follow" : "noindex,nofollow",
+      content: "index,follow",
     });
     expect(JSON.stringify(head)).not.toMatch(/"@type":"(?:Offer|Product|Article)"/);
   });
