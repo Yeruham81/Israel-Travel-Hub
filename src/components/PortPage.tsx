@@ -1,6 +1,6 @@
 import { IconTripPlanningLinks } from "@/components/IconTripPlanningLinks";
 import { ShorePortPlanning } from "@/components/ShorePlanning";
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { shoreLegacyCardSrcSet } from "@/lib/shore-variants";
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, Compass, Smartphone, TrainFront, CarFront, CloudSun } from "lucide-react";
 import { useState } from "react";
@@ -137,6 +137,7 @@ export function PortPage({
               width={710}
               height={473}
               compact
+              shoreResponsive
             />
           }
         >
@@ -270,7 +271,7 @@ export function PortPage({
               >
                 <img
                   src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
-                  srcSet={stage5PhotoSrcSet(
+                  srcSet={shoreLegacyCardSrcSet(
                     guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,
                   )}
                   sizes="(min-width: 1024px) 340px, 45vw"

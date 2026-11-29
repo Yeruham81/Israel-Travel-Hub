@@ -17,6 +17,7 @@ export type ExternalTourPrice = {
 export type ExternalTourRating = { value: number; count: number };
 export type ExternalProviderTourCardProps = {
   image: string;
+  imageSrcSet?: string | undefined;
   alt: string;
   platform: string;
   title: string;
@@ -36,6 +37,7 @@ export type ExternalProviderTourCardProps = {
 
 export function ExternalProviderTourCard({
   image,
+  imageSrcSet,
   alt,
   platform,
   title,
@@ -73,7 +75,7 @@ export function ExternalProviderTourCard({
     >
       <img
         src={image}
-        srcSet={sharedCardSrcSet(image)}
+        srcSet={imageSrcSet ?? sharedCardSrcSet(image)}
         sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
         alt={alt}
         width={720}

@@ -1,3 +1,4 @@
+import { shoreCardSrcSet, shorePrivateSrcSet } from "@/lib/shore-variants";
 import type { MouseEvent } from "react";
 import { getShoreCatalog } from "@/data/shoreExcursions";
 import { shoreDestinations, shorePorts, type ShorePortId } from "@/data/registry";
@@ -136,6 +137,7 @@ export function ShoreServiceCatalog({
                     >
                       <ExternalProviderTourCard
                         image={service.photo.src}
+                        imageSrcSet={shoreCardSrcSet(service.photo.src)}
                         alt={service.photo.alt}
                         platform={service.partner?.name || provider.providerName}
                         title={service.title}
@@ -226,6 +228,8 @@ export function ShoreServiceCatalog({
                         <div className="relative h-36 w-full shrink-0 overflow-hidden bg-secondary/20 sm:h-auto sm:w-48 lg:w-56">
                           <img
                             src={service.photo.src}
+                            srcSet={shorePrivateSrcSet(service.photo.src)}
+                            sizes="auto, (min-width: 1024px) 224px, (min-width: 640px) 192px, calc(100vw - 34px)"
                             alt={service.photo.alt}
                             width={320}
                             height={180}

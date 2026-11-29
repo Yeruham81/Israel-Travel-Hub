@@ -1,0 +1,574 @@
+{
+  "minPSNR": 32,
+  "minSSIM": 0.96,
+  "sources": [
+    {
+      "source": "public/images/attractions/haifa-coast.webp",
+      "sourceSha256": "0925623566b2892aa552b05831ca66c44ffc0625a0388928cda9405716d163dd",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 105726,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 42042,
+          "quality": 76,
+          "psnr": 32.623,
+          "ssim": 0.97857,
+          "path": "public/images/shore-responsive/haifa-coast-0925623566-512-5883f135b493.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/hero-jerusalem.webp",
+      "sourceSha256": "ef64f5d489b02493eb10f5bb37ec4384014bf9db79e54413a00b7332963c5790",
+      "sourceWidth": 755,
+      "sourceHeight": 290,
+      "sourceBytes": 78850,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 512,
+          "height": 197,
+          "bytes": 32276,
+          "quality": 76,
+          "psnr": 32.251,
+          "ssim": 0.98355,
+          "path": "public/images/shore-responsive/hero-jerusalem-ef64f5d489-512-7105a444593d.webp"
+        },
+        {
+          "width": 755,
+          "height": 290,
+          "bytes": 70124,
+          "quality": 76,
+          "psnr": 34.946,
+          "ssim": 0.99152,
+          "path": "public/images/shore-responsive/hero-jerusalem-ef64f5d489-755-8e6b2bd33182.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/jaffa-panorama.webp",
+      "sourceSha256": "7eefab7026c3e7c85878df1430c7b2f7fc6d9a3c7a6c57584cb7a3b329a819c1",
+      "sourceWidth": 755,
+      "sourceHeight": 385,
+      "sourceBytes": 66208,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 196,
+          "bytes": 17012,
+          "quality": 82,
+          "psnr": 34.671,
+          "ssim": 0.96946,
+          "path": "public/images/shore-responsive/jaffa-panorama-7eefab7026-384-2beff7eb4c17.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/jerusalem.webp",
+      "sourceSha256": "837b3d0ed9b812017ba13a44068b1bf0bd00773d60fa4c3a369db5909047773d",
+      "sourceWidth": 755,
+      "sourceHeight": 405,
+      "sourceBytes": 55190,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 256,
+          "height": 137,
+          "bytes": 6362,
+          "quality": 76,
+          "psnr": 33.061,
+          "ssim": 0.97417,
+          "path": "public/images/shore-responsive/jerusalem-837b3d0ed9-256-e0fa6892e30a.webp"
+        },
+        {
+          "width": 512,
+          "height": 275,
+          "bytes": 21528,
+          "quality": 76,
+          "psnr": 34.301,
+          "ssim": 0.97354,
+          "path": "public/images/shore-responsive/jerusalem-837b3d0ed9-512-b5ac9311d8a7.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/church-of-all-nations.webp",
+      "sourceSha256": "3da6bedfe5d90726c9405e73308d8b981dd42b2f1981c9d8e26c24b615373fa0",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 98114,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 20596,
+          "quality": 76,
+          "psnr": 32.918,
+          "ssim": 0.97682,
+          "path": "public/images/shore-responsive/church-of-all-nations-3da6bedfe5-384-c37d85a134ed.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/mount-of-olives/mary-magdalene-church.webp",
+      "sourceSha256": "dceda90638a4e5c821e637702ed762f7f494f05805793d69906e1ec2a4d219d4",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 109790,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23404,
+          "quality": 76,
+          "psnr": 32.524,
+          "ssim": 0.97292,
+          "path": "public/images/shore-responsive/mary-magdalene-church-dceda90638-384-293dd1f751ec.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/mount-zion/st-peter-in-gallicantu.webp",
+      "sourceSha256": "fea635b47394bb6d9ca0ed5d7a19f3d45d240b0fdbd0453a9e536bdb586b37ca",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 86668,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 18954,
+          "quality": 76,
+          "psnr": 33.223,
+          "ssim": 0.96832,
+          "path": "public/images/shore-responsive/st-peter-in-gallicantu-fea635b473-384-b369ce9a7765.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/tours/masada-ruins.webp",
+      "sourceSha256": "7261cb7d826ec5aa29df18e758308e609cd969a3e1151ce7c94cc69da078f61a",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 96124,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21872,
+          "quality": 82,
+          "psnr": 36.387,
+          "ssim": 0.9733,
+          "path": "public/images/shore-responsive/masada-ruins-7261cb7d82-384-95dc93cbedfe.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/dead-sea/landscape.webp",
+      "sourceSha256": "8082fc0c2bebb9fbd933c5ee9a780b84157f66008122f32c13d097509b67dd2c",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 55366,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 9662,
+          "quality": 76,
+          "psnr": 33.315,
+          "ssim": 0.96572,
+          "path": "public/images/shore-responsive/landscape-8082fc0c2b-320-30c3c64a018a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/annunciation-interior.webp",
+      "sourceSha256": "40c612a0e1b347a24e7f8bf89509a896592c5eb033c179f0f3797e40e3f9aded",
+      "sourceWidth": 738,
+      "sourceHeight": 553,
+      "sourceBytes": 111892,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 738,
+          "height": 553,
+          "bytes": 78534,
+          "quality": 76,
+          "psnr": 35.264,
+          "ssim": 0.97206,
+          "path": "public/images/shore-responsive/annunciation-interior-40c612a0e1-738-dec98585c8e7.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/jerusalem-to-bethlehem.webp",
+      "sourceSha256": "3798220dad25fa311298a121f1e0b39d3156df26e33930323fb2afce61f5ced6",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 69946,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11284,
+          "quality": 82,
+          "psnr": 36.596,
+          "ssim": 0.96714,
+          "path": "public/images/shore-responsive/jerusalem-to-bethlehem-3798220dad-320-77cb0624e3f3.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 26288,
+          "quality": 82,
+          "psnr": 37.354,
+          "ssim": 0.97023,
+          "path": "public/images/shore-responsive/jerusalem-to-bethlehem-3798220dad-512-a6897d93a122.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/basilica-annunciation-courtyard.webp",
+      "sourceSha256": "d53885a0940c31f7d39ed4e29e72874298ee5ebb835fc2e910245af5dba9f260",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 56320,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 10898,
+          "quality": 76,
+          "psnr": 34.309,
+          "ssim": 0.96643,
+          "path": "public/images/shore-responsive/basilica-annunciation-courtyard-d53885a094-320-aa3f24931ea1.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 22698,
+          "quality": 76,
+          "psnr": 34.91,
+          "ssim": 0.96139,
+          "path": "public/images/shore-responsive/basilica-annunciation-courtyard-d53885a094-512-fb4c8749ba8f.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/old-city-acre-aerial.webp",
+      "sourceSha256": "2db20227a681e5c45628345b344f055c5b43011832697f931e1dbaaba8551e39",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 67364,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 11796,
+          "quality": 82,
+          "psnr": 34.835,
+          "ssim": 0.97085,
+          "path": "public/images/shore-responsive/old-city-acre-aerial-2db20227a6-320-9f7717a6073c.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/rosh-hanikra.jpg",
+      "sourceSha256": "b58c0bf3dda1f28449040dbbdac5c0b7493eeb976535d483eed81bbac96d3430",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 58909,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 12722,
+          "quality": 82,
+          "psnr": 34.97,
+          "ssim": 0.96638,
+          "path": "public/images/shore-responsive/rosh-hanikra-b58c0bf3dd-320-217ce132bb79.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 26816,
+          "quality": 82,
+          "psnr": 36.246,
+          "ssim": 0.9665,
+          "path": "public/images/shore-responsive/rosh-hanikra-b58c0bf3dd-512-5325423a90f3.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/bethlehem-nativity.webp",
+      "sourceSha256": "a7c84e0935f2e84c813982cb8844191a1cbe2911dd4c05d98adcaa7775a8b74e",
+      "sourceWidth": 1200,
+      "sourceHeight": 900,
+      "sourceBytes": 155778,
+      "flaggedObservations": 6,
+      "variants": [
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 22426,
+          "quality": 88,
+          "psnr": 38.646,
+          "ssim": 0.97301,
+          "path": "public/images/shore-responsive/bethlehem-nativity-a7c84e0935-384-0a2a81b9944c.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 38318,
+          "quality": 82,
+          "psnr": 37.572,
+          "ssim": 0.96792,
+          "path": "public/images/shore-responsive/bethlehem-nativity-a7c84e0935-576-9dd3aafbfc99.webp"
+        },
+        {
+          "width": 704,
+          "height": 528,
+          "bytes": 58584,
+          "quality": 82,
+          "psnr": 37.894,
+          "ssim": 0.97205,
+          "path": "public/images/shore-responsive/bethlehem-nativity-a7c84e0935-704-58ab6b96795b.webp"
+        },
+        {
+          "width": 768,
+          "height": 576,
+          "bytes": 55022,
+          "quality": 76,
+          "psnr": 35.85,
+          "ssim": 0.96047,
+          "path": "public/images/shore-responsive/bethlehem-nativity-a7c84e0935-768-548a569d4d0f.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/cruise-port-feature.webp",
+      "sourceSha256": "b668dbd090c4d84e2278b460ec8d4096af1f243ca29e85d0d35037fd6af08a96",
+      "sourceWidth": 1080,
+      "sourceHeight": 699,
+      "sourceBytes": 71270,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 384,
+          "height": 249,
+          "bytes": 14628,
+          "quality": 76,
+          "psnr": 34.042,
+          "ssim": 0.97028,
+          "path": "public/images/shore-responsive/cruise-port-feature-b668dbd090-384-59f7820e5d11.webp"
+        },
+        {
+          "width": 704,
+          "height": 456,
+          "bytes": 38732,
+          "quality": 76,
+          "psnr": 35.667,
+          "ssim": 0.97281,
+          "path": "public/images/shore-responsive/cruise-port-feature-b668dbd090-704-bdea5e3c8366.webp"
+        },
+        {
+          "width": 768,
+          "height": 497,
+          "bytes": 44490,
+          "quality": 76,
+          "psnr": 35.935,
+          "ssim": 0.97379,
+          "path": "public/images/shore-responsive/cruise-port-feature-b668dbd090-768-437efce27085.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/masada-dead-sea.webp",
+      "sourceSha256": "bf9f54ce6b706d80b1d4a8a9c043e4cb6752e4b0ef6b3d47f59057b8babd6998",
+      "sourceWidth": 1200,
+      "sourceHeight": 879,
+      "sourceBytes": 122226,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 256,
+          "height": 188,
+          "bytes": 6010,
+          "quality": 82,
+          "psnr": 36.245,
+          "ssim": 0.96855,
+          "path": "public/images/shore-responsive/masada-dead-sea-bf9f54ce6b-256-9c31e71021f9.webp"
+        },
+        {
+          "width": 448,
+          "height": 328,
+          "bytes": 17508,
+          "quality": 82,
+          "psnr": 37.008,
+          "ssim": 0.96546,
+          "path": "public/images/shore-responsive/masada-dead-sea-bf9f54ce6b-448-419a03f7fb95.webp"
+        },
+        {
+          "width": 768,
+          "height": 563,
+          "bytes": 52300,
+          "quality": 82,
+          "psnr": 37.795,
+          "ssim": 0.96862,
+          "path": "public/images/shore-responsive/masada-dead-sea-bf9f54ce6b-768-c397fc5e50eb.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/rosh-hanikra-grottos.jpg",
+      "sourceSha256": "5c11b474946391183ce2450780a26c6a136cc8e4b887229248f0cb4dd079d18f",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 86456,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 26738,
+          "quality": 82,
+          "psnr": 33.941,
+          "ssim": 0.97534,
+          "path": "public/images/shore-responsive/rosh-hanikra-grottos-5c11b47494-384-3a73e3887d5d.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 64316,
+          "quality": 76,
+          "psnr": 34.469,
+          "ssim": 0.96914,
+          "path": "public/images/shore-responsive/rosh-hanikra-grottos-5c11b47494-755-f602f217bd0d.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/shore-excursions/akko-port.jpg",
+      "sourceSha256": "89a5e24c3c77060c0e4b7fac7639bb378ef4d772a729537bb4069c98a2df499e",
+      "sourceWidth": 360,
+      "sourceHeight": 240,
+      "sourceBytes": 60256,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 9680,
+          "quality": 76,
+          "psnr": 32.695,
+          "ssim": 0.97518,
+          "path": "public/images/shore-responsive/akko-port-89a5e24c3c-256-8b4d6085d2d9.webp"
+        },
+        {
+          "width": 360,
+          "height": 240,
+          "bytes": 17286,
+          "quality": 76,
+          "psnr": 33.671,
+          "ssim": 0.97617,
+          "path": "public/images/shore-responsive/akko-port-89a5e24c3c-360-86d7b0c2e472.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/shore-excursions/ashdod-shore-excursions.webp",
+      "sourceSha256": "bc4bbbf65e1ca57e2bc3de0412de5fadec103040527cd594e6d668307a930934",
+      "sourceWidth": 710,
+      "sourceHeight": 473,
+      "sourceBytes": 73040,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 17612,
+          "quality": 76,
+          "psnr": 33.741,
+          "ssim": 0.9658,
+          "path": "public/images/shore-responsive/ashdod-shore-excursions-bc4bbbf65e-384-0ab06be698b8.webp"
+        },
+        {
+          "width": 710,
+          "height": 473,
+          "bytes": 61794,
+          "quality": 76,
+          "psnr": 37.662,
+          "ssim": 0.97665,
+          "path": "public/images/shore-responsive/ashdod-shore-excursions-bc4bbbf65e-710-fbfc890a70d9.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/shore-excursions/haifa-shore-excursions.webp",
+      "sourceSha256": "9bdb85b1d23fd8c8dc2bedbc152a450c4bc938637d35e3d1e969f46ccfe39329",
+      "sourceWidth": 710,
+      "sourceHeight": 473,
+      "sourceBytes": 69760,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16452,
+          "quality": 76,
+          "psnr": 32.121,
+          "ssim": 0.97729,
+          "path": "public/images/shore-responsive/haifa-shore-excursions-9bdb85b1d2-320-bf3bda82d2cf.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 22166,
+          "quality": 76,
+          "psnr": 32.727,
+          "ssim": 0.97828,
+          "path": "public/images/shore-responsive/haifa-shore-excursions-9bdb85b1d2-384-18f8b8eaad68.webp"
+        },
+        {
+          "width": 710,
+          "height": 473,
+          "bytes": 62176,
+          "quality": 76,
+          "psnr": 37.173,
+          "ssim": 0.98935,
+          "path": "public/images/shore-responsive/haifa-shore-excursions-9bdb85b1d2-710-344f452d2759.webp"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "page": "/shore-excursions/",
+      "src": "/assets/jaffa-route-Bx3iTDZ6.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/shore-excursions/",
+      "src": "/assets/jaffa-route-Bx3iTDZ6.webp",
+      "reason": "No exact non-derived source"
+    }
+  ],
+  "blockedSources": [
+    "src/assets/haifa/panorama.webp",
+    "src/assets/tel-aviv/jaffa.webp"
+  ]
+}

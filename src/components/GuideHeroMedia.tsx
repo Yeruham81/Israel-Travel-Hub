@@ -1,3 +1,4 @@
+import { shoreHeroSrcSet } from "@/lib/shore-variants";
 import { tourSrcSet } from "@/lib/tour-variants";
 import { attractionSrcSet } from "@/lib/attraction-variants";
 import { jerusalemStaySrcSet } from "@/lib/jerusalem-stay-variants";
@@ -96,6 +97,7 @@ export function GuideHeroMedia({
   caption,
   fit = "cover",
   compact = false,
+  shoreResponsive = false,
   srcSet,
   mobileSrc,
   sizes,
@@ -109,6 +111,7 @@ export function GuideHeroMedia({
   fit?: "cover" | "contain";
   /** Smaller cover reserved for compact editorial landing-page intros. */
   compact?: boolean;
+  shoreResponsive?: boolean;
   srcSet?: string | undefined;
   mobileSrc?: string | undefined;
   sizes?: string | undefined;
@@ -122,7 +125,9 @@ export function GuideHeroMedia({
       ? "(min-width: 1024px) 780px, (min-width: 640px) 900px, calc(168.75vw - 54px)"
       : "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)";
   const previousSrcSet = jerusalemStaySrcSet(src, telAvivStaySrcSet(src, stage5PhotoSrcSet(src)));
-  const responsiveSrcSet = srcSet ?? tourSrcSet(src, attractionSrcSet(src, previousSrcSet));
+  const existingSrcSet = tourSrcSet(src, attractionSrcSet(src, previousSrcSet));
+  const responsiveSrcSet =
+    srcSet ?? (shoreResponsive ? shoreHeroSrcSet(src, existingSrcSet) : existingSrcSet);
   return (
     <figure className="w-full max-w-2xl lg:max-w-none" data-testid="guide-hero-media">
       {mobileSrc ? (
