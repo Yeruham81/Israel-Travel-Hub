@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
@@ -275,7 +276,7 @@ function RelatedGuides() {
               className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
             >
               {photo && (
-                <img
+                <GuideResponsiveImage
                   src={photo.src}
                   alt={photo.alt}
                   width={640}

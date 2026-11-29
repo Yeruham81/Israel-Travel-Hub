@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { mosheBarakAuthor } from "@/data/site-identity";
 
 /** The same approved reviews link and visual treatment across the site. */
@@ -13,7 +14,7 @@ export function TripadvisorReviewsButton({ className = "" }: { className?: strin
         aria-hidden="true"
         className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-[#34E0A1]"
       >
-        <img
+        <GuideResponsiveImage
           src="/images/tripadvisor-owl-black.svg"
           alt=""
           aria-hidden="true"

@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Clock3, ExternalLink, Star } from "lucide-react";
 import { relFor } from "@/lib/outbound";
@@ -73,7 +74,7 @@ export function ExternalProviderTourCard({
       data-testid={testId}
       className={`group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/70 hover:shadow-md ${className}`}
     >
-      <img
+      <GuideResponsiveImage
         src={image}
         srcSet={imageSrcSet ?? sharedCardSrcSet(image)}
         sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"

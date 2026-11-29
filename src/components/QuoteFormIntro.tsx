@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { TripadvisorReviewsButton } from "@/components/TripadvisorReviewsButton";
 
@@ -26,7 +27,7 @@ export function QuoteFormIntro({
       <div
         className={`${showTripadvisorReviews ? "contents sm:flex" : "flex"} min-w-0 flex-1 items-start gap-4 sm:items-center`}
       >
-        <img
+        <GuideResponsiveImage
           src={photo.src}
           alt={photo.alt}
           width={150}

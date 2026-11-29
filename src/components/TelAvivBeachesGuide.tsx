@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { Link } from "@tanstack/react-router";
@@ -221,7 +222,7 @@ function BeachPhotoSlot({
       ? "aspect-[16/9] w-full lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:aspect-[16/10] lg:rounded-xl"
       : "aspect-[16/9] w-full";
   return photo ? (
-    <img
+    <GuideResponsiveImage
       src={photo.src}
       alt={photo.alt}
       loading="lazy"
@@ -709,7 +710,7 @@ export function TelAvivBeachesGuide() {
           />
           <div className="grid gap-4 md:grid-cols-3">
             <div className="overflow-hidden rounded-xl border bg-card">
-              <img
+              <GuideResponsiveImage
                 src="/images/tel-aviv-beaches/sidna-ali.webp"
                 alt="Rocky cliffs and Mediterranean waves at Sidna Ali Beach"
                 width={717}
@@ -732,7 +733,7 @@ export function TelAvivBeachesGuide() {
               </div>
             </div>
             <div className="overflow-hidden rounded-xl border bg-card">
-              <img
+              <GuideResponsiveImage
                 src="/images/tel-aviv-beaches/gaash.webp"
                 alt="Sandy shore below the cliffs at Ga'ash Beach"
                 width={701}
@@ -755,7 +756,7 @@ export function TelAvivBeachesGuide() {
               </div>
             </div>
             <div className="overflow-hidden rounded-xl border bg-card">
-              <img
+              <GuideResponsiveImage
                 src="/images/tel-aviv-beaches/palmahim.webp"
                 alt="Palmahim Beach and its natural coastline"
                 width={703}
@@ -811,7 +812,7 @@ export function TelAvivBeachesGuide() {
                 to={item.to}
                 className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
               >
-                <img
+                <GuideResponsiveImage
                   src={guideHeroPhotoForPath(item.to)!.src}
                   alt={guideHeroPhotoForPath(item.to)!.alt}
                   width={640}

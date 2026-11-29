@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { Link } from "@tanstack/react-router";
@@ -173,7 +174,7 @@ function PhotoCards({
               className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
             >
               {photo && (
-                <img
+                <GuideResponsiveImage
                   src={photo.src}
                   alt={photo.alt}
                   width={480}
@@ -417,7 +418,7 @@ export function JordanRiverBaptismGuidePage() {
             className="mt-5 grid items-start gap-5 sm:grid-cols-2"
             data-testid="baptism-yardenit-photo-facts"
           >
-            <img
+            <GuideResponsiveImage
               src={yardenitSite.hero.src}
               alt={yardenitSite.hero.alt}
               width={620}
@@ -501,7 +502,7 @@ export function JordanRiverBaptismGuidePage() {
             </a>
           </div>
           <div className="mt-5 grid items-start gap-5 sm:grid-cols-2">
-            <img
+            <GuideResponsiveImage
               src={qasrPhoto}
               alt="Palm trees and visitor buildings beside the Jordan River at Qasr el-Yahud"
               width={620}

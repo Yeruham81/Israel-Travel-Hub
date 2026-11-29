@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { type LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -545,7 +546,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                     )}
                   </div>
                   <figure className="order-first self-start lg:order-last">
-                    <img
+                    <GuideResponsiveImage
                       src={image.src}
                       alt={image.alt}
                       width={500}
@@ -751,7 +752,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                     className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <span className="overflow-hidden">
-                      <img
+                      <GuideResponsiveImage
                         src={picture.src}
                         alt={picture.alt}
                         width={500}
@@ -812,7 +813,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                     to={choice.path as LinkProps["to"]}
                     className="group block hover:bg-secondary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
-                    <img
+                    <GuideResponsiveImage
                       src={choicePhoto.src}
                       alt={choicePhoto.alt}
                       width={440}

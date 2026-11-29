@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import portrait from "@/assets/airport-transfers/moshe.webp";
 import { mosheBarakAuthor } from "@/data/site-identity";
@@ -12,7 +13,7 @@ export function AuthorCard({ introduction = false }: { introduction?: boolean })
       className="mt-3 grid w-full min-w-0 grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-x-3 gap-y-2 rounded-xl border border-primary/15 bg-secondary/40 px-3 py-2.5 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-4 sm:px-4 lg:grid-cols-[4rem_minmax(0,1fr)_auto] lg:items-center"
       data-testid="author-card"
     >
-      <img
+      <GuideResponsiveImage
         src={portrait}
         alt="Moshe Barak"
         data-photo-role="author-portrait"

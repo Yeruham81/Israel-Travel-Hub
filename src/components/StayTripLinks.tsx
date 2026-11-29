@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import telAvivTourHero from "@/assets/home/hero-tel-aviv-large.webp";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
@@ -551,7 +552,7 @@ export function StayTripLinks({
             to={item.to as LinkProps["to"]}
             className={`editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden ${isEditorial ? "rounded-xl" : "rounded-2xl"} border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
           >
-            <img
+            <GuideResponsiveImage
               src={item.photo}
               srcSet={sharedCardSrcSet(item.photo)}
               sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"

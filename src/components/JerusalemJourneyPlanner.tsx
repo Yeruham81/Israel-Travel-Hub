@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowRight, ExternalLink, Bus, CarFront, MapPinned, Route, Users } from "lucide-react";
@@ -252,7 +253,7 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
             const card = (
               <>
                 {photo && (
-                  <img
+                  <GuideResponsiveImage
                     src={photo.src}
                     alt={photo.alt}
                     width={180}

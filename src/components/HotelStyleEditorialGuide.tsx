@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Hotel, Lightbulb, MapPin } from "lucide-react";
 import { accommodationEditorial } from "@/data/accommodationEditorial";
@@ -265,7 +266,7 @@ function HotelCard({ id, pageId }: { id: string; pageId: string }) {
       data-testid="deadsea-editorial-hotel-card"
     >
       <figure className="overflow-hidden bg-muted">
-        <img
+        <GuideResponsiveImage
           src={photo.src}
           alt={photo.alt}
           width={755}
@@ -417,7 +418,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
                   className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md"
                   data-testid="deadsea-category-card"
                 >
-                  <img
+                  <GuideResponsiveImage
                     src={photo.src}
                     alt={photo.alt}
                     width={755}
@@ -447,7 +448,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
               className="group mt-4 flex overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors hover:border-primary/60"
               data-testid="deadsea-ein-gedi-spotlight"
             >
-              <img
+              <GuideResponsiveImage
                 src={einGediGroup.photo.src}
                 alt={einGediGroup.photo.alt}
                 width={320}

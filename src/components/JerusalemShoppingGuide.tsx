@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -173,7 +174,7 @@ function Tip({ children }: { children: React.ReactNode }) {
 }
 function PlacePhoto({ place }: { place: ShoppingPlace }) {
   return place.photo ? (
-    <img
+    <GuideResponsiveImage
       src={place.photo.src}
       alt={place.photo.alt}
       loading="lazy"
@@ -668,7 +669,7 @@ export function JerusalemShoppingGuide() {
                 to={item.to}
                 className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <img
+                <GuideResponsiveImage
                   src={guideHeroPhotoForPath(String(item.to))?.src ?? item.image}
                   alt={guideHeroPhotoForPath(String(item.to))?.alt ?? item.alt}
                   loading="lazy"

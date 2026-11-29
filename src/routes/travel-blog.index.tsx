@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 import { BookOpen, CalendarDays, MapPinned, Smartphone, Sun, TrainFront } from "lucide-react";
@@ -245,7 +246,7 @@ function Guides() {
                   to={item.to}
                   className="editorial-card-link group flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <img
+                  <GuideResponsiveImage
                     src={item.photo.src}
                     srcSet={travelBlogExploreImageSets[item.photo.src]}
                     sizes={

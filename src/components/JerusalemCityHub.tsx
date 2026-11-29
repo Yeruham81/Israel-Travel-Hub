@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -98,7 +99,7 @@ function CardGrid({
               className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
             >
               {photo ? (
-                <img
+                <GuideResponsiveImage
                   src={photo.src}
                   alt={photo.alt}
                   width={540}

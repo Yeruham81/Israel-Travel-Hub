@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
@@ -123,7 +124,7 @@ export function BethlehemGuideFollowUps() {
                 to={item.to}
                 className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <img
+                <GuideResponsiveImage
                   src={guideHeroPhotoForPath(String(item.to))?.src ?? item.image}
                   alt={guideHeroPhotoForPath(String(item.to))?.alt ?? item.alt}
                   width={600}

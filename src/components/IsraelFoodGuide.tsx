@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
@@ -153,7 +154,7 @@ function DishCard({ dish, index }: { dish: FoodDish; index: number }) {
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_270px] lg:items-start lg:gap-6 lg:p-5">
         <figure className="lg:col-start-2 lg:row-start-1 lg:overflow-hidden lg:rounded-xl">
-          <img
+          <GuideResponsiveImage
             src={dish.photo.src}
             alt={dish.photo.alt}
             width={755}
@@ -360,7 +361,7 @@ function Markets() {
             key={market.id}
             className="flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card"
           >
-            <img
+            <GuideResponsiveImage
               src={market.image}
               alt={market.alt}
               width={755}
@@ -601,7 +602,7 @@ function RelatedCard({ item }: { item: NavCard }) {
       to={item.to}
       className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
     >
-      <img
+      <GuideResponsiveImage
         src={image.src}
         alt={image.alt}
         width={560}

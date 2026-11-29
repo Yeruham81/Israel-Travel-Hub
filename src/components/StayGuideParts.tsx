@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ExternalLink } from "lucide-react";
@@ -95,7 +96,7 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
       data-testid="stay-category-card"
     >
       <div className="overflow-hidden bg-muted">
-        <img
+        <GuideResponsiveImage
           src={guide.photo.src}
           srcSet={sharedCardSrcSet(guide.photo.src)}
           sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"

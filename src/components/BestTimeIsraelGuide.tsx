@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { useState, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
@@ -243,7 +244,7 @@ function GuideCard({ item }: { item: { title: string; to: LinkProps["to"]; desc:
       className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
     >
       {photo && (
-        <img
+        <GuideResponsiveImage
           src={photo.src}
           alt={photo.alt}
           width={560}
@@ -479,7 +480,7 @@ function SeasonSections() {
                 </div>
               </div>
               <figure className="float-right mb-3 ml-4 mt-3 w-32 overflow-hidden rounded-xl sm:mb-4 sm:ml-6 sm:w-48 lg:w-60">
-                <img
+                <GuideResponsiveImage
                   src={photo.src}
                   srcSet={photo.srcSet}
                   sizes={seasonPhotoSize}

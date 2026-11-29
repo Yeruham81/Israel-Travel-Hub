@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import type { ReactNode } from "react";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { Breadcrumbs, FaqList, OnThisPage } from "@/components/Guide";
@@ -240,7 +241,7 @@ function PhotoCard({
         className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-all duration-200 hover:border-primary/60 hover:bg-secondary/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         <span className="block overflow-hidden">
-          <img
+          <GuideResponsiveImage
             src={photo?.src ?? image}
             alt={photo?.alt ?? alt}
             width={600}
@@ -756,7 +757,7 @@ export function IsraelTravelTipsGuide() {
                 className="editorial-card-link min-w-0 overflow-hidden rounded-xl border bg-card"
               >
                 <a href={card.href} className="group flex h-full flex-col">
-                  <img
+                  <GuideResponsiveImage
                     src={guideHeroPhotoForPath(card.href)?.src ?? card.image}
                     alt={guideHeroPhotoForPath(card.href)?.alt ?? card.alt}
                     width={600}
