@@ -22,7 +22,6 @@ import {
   TOURS_UPDATED_DATE,
   getTourCategory,
   tourCategories,
-  tourCategoryPaths,
   tourCruisePhoto,
   tourPhotos,
   tourReadingGuides,
@@ -37,8 +36,8 @@ import {
   golanTourLocalCards,
   foodTourLocalCards,
   eilatTourLocalCards,
-  type TourCategoryId,
 } from "@/data/tours";
+import { tourCategoryPaths, type TourCategoryId } from "@/data/tour-category-paths";
 import {
   offersForTour,
   parseTourSearch,

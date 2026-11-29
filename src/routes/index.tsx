@@ -10,7 +10,7 @@ import guidedTourMobile from "@/assets/home/guided-tour-feature-mobile.webp";
 import cruisePort from "@/assets/home/cruise-port-feature.webp";
 import ashdodPort from "@/assets/shore-excursions/ashdod-shore-excursions.webp";
 import haifaPort from "@/assets/shore-excursions/haifa-shore-excursions.webp";
-import { tourCategoryPaths } from "@/data/tours";
+import { tourCategoryPaths } from "@/data/tour-category-paths";
 import bethlehemTourPhoto from "@/assets/guides/2026-10/jerusalem-to-bethlehem.webp";
 import bethlehemTourPhotoMobile from "@/assets/guides/2026-10/jerusalem-to-bethlehem-mobile.webp";
 import roshHanikraPhoto from "@/assets/guides/rosh-hanikra.jpg";

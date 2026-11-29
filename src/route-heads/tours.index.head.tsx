@@ -1,10 +1,5 @@
-import {
-  tourCategories,
-  tourCategoryPaths,
-  toursHubHero,
-  toursHubDescription,
-  toursHubTitle,
-} from "@/data/tours";
+import { tourCategories, toursHubHero, toursHubDescription, toursHubTitle } from "@/data/tours";
+import { tourCategoryPaths } from "@/data/tour-category-paths";
 import { CANONICAL_ORIGIN, jsonLd, pageMeta } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 

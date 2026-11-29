@@ -1,9 +1,6 @@
 import type { LinkProps } from "@tanstack/react-router";
-import {
-  airportTransferRates,
-  airportTransferRoutes,
-  type AirportTransferRouteId,
-} from "@/data/registry";
+import { airportTransferRates } from "@/data/transport-basics";
+import { airportTransferRoutes, type AirportTransferRouteId } from "@/data/registry";
 import { airportTransferPhotos } from "@/data/airportTransfers";
 
 type RouteGuide = {

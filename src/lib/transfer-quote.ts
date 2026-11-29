@@ -1,4 +1,4 @@
-import { airportTransferContact, airportTransferRates } from "@/data/registry";
+import { airportTransferContact, airportTransferRates } from "@/data/transport-basics";
 import { israelNow } from "@/lib/israel-time";
 
 /** Shared by the canonical page and its legacy redirect; only known destination IDs survive. */

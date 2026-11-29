@@ -4,7 +4,7 @@ import { PrivacyInformationLink } from "@/components/PrivacyInformationLink";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { privateDriverServices } from "@/data/registry";
+import { privateDriverServices } from "@/data/transport-basics";
 import { QuoteFormIntro } from "@/components/QuoteFormIntro";
 import {
   emptyDriverQuote,

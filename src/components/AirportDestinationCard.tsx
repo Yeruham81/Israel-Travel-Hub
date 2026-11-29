@@ -1,7 +1,8 @@
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
-import { airportTransferRoutes, type AirportTransferRate } from "@/data/registry";
+import { airportTransferRoutes } from "@/data/registry";
+import { type AirportTransferRate } from "@/data/transport-basics";
 import type { StayGuidePhoto } from "@/data/content";
 import { CompactCurrencyEquivalents, PriceDisplay } from "@/components/CurrencyRates";
 

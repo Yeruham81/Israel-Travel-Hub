@@ -36,7 +36,8 @@ import {
   shorePlanningSteps,
   shoreTourFormats,
 } from "@/data/shoreHub";
-import { shorePorts, travelGuidePaths } from "@/data/registry";
+import { shorePorts } from "@/data/registry";
+import { travelGuidePaths } from "@/data/travel-guide-paths";
 import { hasPublicPhotoCredit } from "@/lib/photo-credits";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 

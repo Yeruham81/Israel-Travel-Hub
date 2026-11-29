@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ExtLink } from "@/components/Layout";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
-import { airportTransferContact } from "@/data/registry";
+import { airportTransferContact } from "@/data/transport-basics";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: async (ctx) => {

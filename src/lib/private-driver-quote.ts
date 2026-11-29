@@ -1,4 +1,4 @@
-import { privateDriverContact, privateDriverServices } from "@/data/registry";
+import { privateDriverContact, privateDriverServices } from "@/data/transport-basics";
 import { israelNow } from "@/lib/israel-time";
 
 export type DriverQuoteFields = {

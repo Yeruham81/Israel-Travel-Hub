@@ -1,7 +1,7 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Breadcrumbs, OnThisPage } from "@/components/Guide";
-import { airportTransferContact } from "@/data/registry";
+import { airportTransferContact } from "@/data/transport-basics";
 import { pageMeta, SITE_NAME } from "@/lib/site";
 
 export const LEGAL_UPDATED_AT = "2026-11-13";

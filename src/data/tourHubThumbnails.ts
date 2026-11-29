@@ -1,4 +1,4 @@
-import type { TourCategoryId } from "@/data/tours";
+import type { TourCategoryId } from "@/data/tour-category-paths";
 import jerusalem from "@/assets/home/jerusalem-old-city-card.webp";
 import telAviv from "@/assets/home/tel-aviv-coast-card.webp";
 import masada from "@/assets/home/masada-dead-sea-card.webp";

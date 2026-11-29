@@ -53,14 +53,9 @@ import {
   type TravelGuide,
 } from "@/data/travelGuides";
 import { guideTopics } from "@/data/generated/guide-directory";
-import {
-  publicSources,
-  isPublisherUrl,
-  linksForPage,
-  travelGuidePaths,
-  TRAVEL_GUIDE_CHECK_DATE,
-  type TravelGuideId,
-} from "@/data/registry";
+import { publicSources, linksForPage, TRAVEL_GUIDE_CHECK_DATE } from "@/data/registry";
+import { isPublisherUrl } from "@/data/site-identity";
+import { travelGuidePaths, type TravelGuideId } from "@/data/travel-guide-paths";
 import { CANONICAL_ORIGIN, SITE_NAME, jsonLd, pageMeta } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 import { hasPublicPhotoCredit } from "@/lib/photo-credits";
