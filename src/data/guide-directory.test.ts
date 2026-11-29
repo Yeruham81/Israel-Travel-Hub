@@ -1,4 +1,9 @@
 import { expect, it } from "vitest";
+import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
+import {
+  guideHeroPaths,
+  guideHeroPhotoForPath as originalHeroPhoto,
+} from "../../scripts/guide-hero-source";
 import {
   guideDirectory as original,
   travelGuides,
@@ -29,4 +34,12 @@ it("preserves all original card-photo fallbacks", () => {
   expect(travelGuideCardPhotos).toEqual(
     Object.fromEntries(Object.entries(travelGuides).map(([id, g]) => [id, g.cardPhoto ?? g.photo])),
   );
+});
+
+it("preserves the complete canonical hero lookup, metadata and slash normalization", () => {
+  for (const path of guideHeroPaths) {
+    expect(guideHeroPhotoForPath(path), path).toEqual(originalHeroPhoto(path));
+    expect(guideHeroPhotoForPath(path.replace(/\/+$/, "")), path).toEqual(originalHeroPhoto(path));
+  }
+  expect(guideHeroPhotoForPath("/unknown-destination/")).toBeUndefined();
 });

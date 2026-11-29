@@ -9,7 +9,7 @@ import {
   useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import siteSansUrl from "@/assets/fonts/instrument-sans-latin-wght-normal.woff2?url";
@@ -21,7 +21,8 @@ import { CurrencyRatesProvider } from "@/components/CurrencyRates";
 import { FloatingContactButton } from "@/components/FloatingContactButton";
 import { Analytics } from "@/components/Analytics";
 import { PageContentSharePanel } from "@/components/PageContentSharePanel";
-import { GuideImageScope } from "@/components/GuideResponsiveImage";
+
+const GuideImageProvider = lazy(() => import("@/components/GuideImageProvider"));
 
 function NotFoundComponent() {
   return (
@@ -167,9 +168,15 @@ function RootComponent() {
             <SiteSidebar />
             <div className="min-w-0 flex-1">
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <GuideImageScope.Provider value={isGuide}>
+              {isGuide ? (
+                <Suspense fallback={null}>
+                  <GuideImageProvider>
+                    <Outlet />
+                  </GuideImageProvider>
+                </Suspense>
+              ) : (
                 <Outlet />
-              </GuideImageScope.Provider>
+              )}
               <PageContentSharePanel />
             </div>
           </div>
