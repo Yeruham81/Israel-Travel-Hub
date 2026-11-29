@@ -3,9 +3,10 @@ const { allowEditorialMaps } = require("./consent-audit-fixture.cjs");
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
-const origin = (
-  process.env.SENIORS_AUDIT_ORIGIN || "https://www.israel-taxi.com"
-).replace(/\/+$/, "");
+const origin = (process.env.SENIORS_AUDIT_ORIGIN || "https://www.israel-taxi.com").replace(
+  /\/+$/,
+  "",
+);
 const url = origin + "/travel-blog/israel-tours-for-seniors/";
 const dir = "/tmp/israel-senior-tours-published";
 fs.mkdirSync(dir, { recursive: true });

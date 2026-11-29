@@ -3,9 +3,10 @@ const { allowEditorialMaps } = require("./consent-audit-fixture.cjs");
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
-const origin = (
-  process.env.BAPTISM_AUDIT_ORIGIN || "https://www.israel-taxi.com"
-).replace(/\/+$/, "");
+const origin = (process.env.BAPTISM_AUDIT_ORIGIN || "https://www.israel-taxi.com").replace(
+  /\/+$/,
+  "",
+);
 const url = origin + "/travel-blog/baptism-in-the-jordan-river/";
 const dir = "/tmp/jordan-baptism-published";
 fs.mkdirSync(dir, { recursive: true });
