@@ -14,6 +14,11 @@ on:
         type: boolean
         required: true
         default: true
+      indexnow_only:
+        description: "Retry pending IndexNow URLs without uploading site files (uncheck dry_run)"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -28,7 +33,7 @@ jobs:
       ${{ github.event_name == 'workflow_dispatch'
           || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && vars.HOSTINGER_AUTO_DEPLOY == 'true' && vars.HOSTINGER_CUTOVER_FREEZE != 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 32
     env:
       CI: "true"
       HOSTINGER_STATIC_BUILD: "true"
@@ -44,6 +49,7 @@ jobs:
       HOSTINGER_REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
       HOSTINGER_SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      INDEXNOW_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.indexnow_only && 'true' || 'false' }}
       # Freeze before Hostinger domain changes. Read-only dry runs stay available.
       HOSTINGER_CUTOVER_FREEZE: ${{ vars.HOSTINGER_CUTOVER_FREEZE || 'false' }}
       # Explicit separate opt-in after confirming the NEW webroot in hPanel/SSH.
@@ -70,22 +76,33 @@ jobs:
             echo "current=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Validate manual IndexNow retry mode
+        if: env.INDEXNOW_ONLY == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == "refs/heads/main" && "$DRY_RUN" == "false" &&
+             "$VITE_CANONICAL_ORIGIN" == "https://www.israel-taxi.com" &&
+             "$VITE_INDEXABLE" == "true" && "$HOSTINGER_PRODUCTION_DEPLOY_APPROVED" == "true" &&
+             "$HOSTINGER_CUTOVER_FREEZE" != "true" ]] ||
+            { echo "::error::IndexNow retry requires approved production on main with dry_run unchecked"; exit 1; }
+
       - name: Set up Node.js and Bun
-        if: steps.freshness.outputs.current == 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true'
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.4.4"
 
       - name: Install locked dependencies
-        if: steps.freshness.outputs.current == 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true'
         run: bash scripts/install-ci-dependencies.sh
 
       - name: Build all routes as HTML for Premium hosting
-        if: steps.freshness.outputs.current == 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true'
         run: bash scripts/build-validated-static.sh
 
       - name: Reject missing pages, wrong canonical, or indexable trial
-        if: steps.freshness.outputs.current == 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true'
         run: node scripts/verify-hostinger-static-export.mjs
 
       - name: Check required SSH secrets and safe remote path
@@ -140,7 +157,7 @@ jobs:
             { echo "::error::Hostinger deployment marker or expected PHP endpoints are missing; no files were changed"; exit 1; }
 
       - name: Check transfer plan before changing Hostinger
-        if: steps.freshness.outputs.current == 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -153,7 +170,7 @@ jobs:
             .output/public/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$HOSTINGER_REMOTE_PATH/"
 
       - name: Upload only built static files using rsync over SSH
-        if: steps.freshness.outputs.current == 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -199,7 +216,7 @@ jobs:
           done
 
       - name: Retain three successful backups and prune obsolete generated assets
-        if: steps.freshness.outputs.current == 'true' && env.DRY_RUN != 'true'
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -217,3 +234,24 @@ jobs:
             "umask 077 && test ! -L '$root' && test ! -L '$root/$run' && test -d '$root/$run' && set -C && cat > '$root/$run/.asset-manifest'" < "$manifest"
           ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "umask 077 && python3 - '${HOSTINGER_REMOTE_PATH%/}' '$run'" < scripts/maintain-deployment-storage.py
+
+      - name: Submit verified changed URLs to IndexNow
+        if: >-
+          ${{ steps.freshness.outputs.current == 'true' && env.DRY_RUN == 'false'
+              && env.VITE_CANONICAL_ORIGIN == 'https://www.israel-taxi.com'
+              && env.VITE_INDEXABLE == 'true'
+              && env.HOSTINGER_PRODUCTION_DEPLOY_APPROVED == 'true'
+              && env.HOSTINGER_CUTOVER_FREEZE != 'true' }}
+        continue-on-error: ${{ env.INDEXNOW_ONLY != 'true' }}
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$INDEXNOW_ONLY" == "true" ]]; then
+            args+=(--retry-only)
+          fi
+          if ! python3 scripts/indexnow_submit.py "${args[@]}"; then
+            echo "::warning::IndexNow has pending URLs or an operational error. Review the step summary and retry."
+            exit 1
+          fi

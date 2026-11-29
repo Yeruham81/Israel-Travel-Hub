@@ -34,7 +34,9 @@ jobs:
         run: python3 scripts/test-deployment-storage.py
 
       - name: Test IndexNow manifest in isolated fixtures
-        run: python3 scripts/test-indexnow-manifest.py
+        run: |
+          python3 scripts/test-indexnow-manifest.py
+          python3 scripts/test-indexnow-submit.py
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
