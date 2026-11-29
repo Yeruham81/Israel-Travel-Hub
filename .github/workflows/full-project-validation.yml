@@ -80,6 +80,7 @@ jobs:
             node scripts/travelpayouts/generate-links.mjs "scripts/travelpayouts/$input.json" --validate
           done
           node --test scripts/israel-events-source.test.mjs scripts/travelpayouts/registry-source.test.mjs
+          node --test scripts/refresh-public-exchange-rates.test.mjs
 
       - name: Set up Python for image inventory verification
         uses: actions/setup-python@v5
