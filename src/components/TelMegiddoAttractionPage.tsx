@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Footprints } from "lucide-react";
@@ -482,6 +484,11 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
         >
           <img
             src="/images/attractions/nazareth-galilee.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/nazareth-galilee.webp",
+              sharedCardSrcSet("/images/attractions/nazareth-galilee.webp"),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Artwork at a religious heritage site in Nazareth, on a northern Israel itinerary"
             width={128}
             height={100}
@@ -507,6 +514,8 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={galileePhoto}
+            srcSet={attractionRawSrcSet(galileePhoto, sharedCardSrcSet(galileePhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Green hills of northern Israel along a private day-trip route"
             width={128}
             height={100}
