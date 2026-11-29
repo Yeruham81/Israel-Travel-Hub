@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 75
     env:
       GH_TOKEN: ${{ github.token }}
-      EXPECTED_RELEASE: "16295e21675d2337e93d448abdf512e61545e108"
+      EXPECTED_RELEASE: "be1d48438df75eb472f5cf482af9fa59d9363168"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +31,20 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46259787283" --jq '.head_sha+" "+.conclusion' | grep -Fx "$EXPECTED_RELEASE success"
+          for attempt in $(seq 1 60); do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
+            deployment="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-hostinger-premium.yml/runs?head_sha=$EXPECTED_RELEASE&per_page=10" --jq '[.workflow_runs[] | select(.head_sha==env.EXPECTED_RELEASE)][0] | if .==null then "pending" elif .status=="completed" then .conclusion else .status end')"
+            echo "DEPLOY_READINESS $deployment"
+            if [ "$deployment" = success ]; then
+              id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-hostinger-premium.yml/runs?head_sha=$EXPECTED_RELEASE&per_page=10" --jq '[.workflow_runs[] | select(.head_sha==env.EXPECTED_RELEASE)][0].id')"
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" | jq -e '.jobs | any(.conclusion=="success" and (.steps|any(.name=="Upload only built static files using rsync over SSH" and .conclusion=="success")))'
+              echo "DEPLOYMENT_VERIFIED $id $EXPECTED_RELEASE"
+              break
+            fi
+            case "$deployment" in failure|cancelled|skipped|action_required|timed_out) exit 1;; esac
+            if [ "$attempt" = 60 ]; then exit 1; fi
+            sleep 20
+          done
           mkdir -p historical-cache
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15282747380/zip" > /tmp/cache-baseline.zip
           unzip -q /tmp/cache-baseline.zip -d historical-cache
