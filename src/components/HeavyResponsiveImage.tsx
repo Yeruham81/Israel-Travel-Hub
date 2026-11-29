@@ -19,7 +19,7 @@ function rewriteSet(value: string | undefined): string | undefined {
   const byWidth = new Map<number, string>();
   let changed = false;
   for (const token of tokens) {
-    if (!token) continue;
+    if (!token || !token[1] || !token[2]) return value;
     const width = Number(token[2]);
     const entry = lookup(token[1]);
     const replacement = entry?.candidates.find((candidate) => candidate.width === width);
@@ -27,7 +27,7 @@ function rewriteSet(value: string | undefined): string | undefined {
     byWidth.set(width, replacement?.url ?? token[1]);
   }
   for (const token of tokens) {
-    if (!token) continue;
+    if (!token || !token[1] || !token[2]) return value;
     const width = Number(token[2]);
     const entry = lookup(token[1]);
     if (entry?.width !== width) continue;
