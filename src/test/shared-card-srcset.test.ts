@@ -4,6 +4,7 @@ import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { readFileSync } from "node:fs";
 import { telAvivStaySrcSet } from "@/lib/tel-aviv-stay-variants";
+import { jerusalemStaySrcSet } from "@/lib/jerusalem-stay-variants";
 import telAviv from "@/assets/home/hero-tel-aviv-large.webp";
 
 describe("shared responsive card image selection", () => {
@@ -20,8 +21,14 @@ describe("shared responsive card image selection", () => {
 
   it("preserves the existing stage-5 fallback and unmatched originals", () => {
     const source = "/images/attractions/old-jerusalem-via-dolorosa.webp";
-    expect(stage5PhotoSrcSet(source)).toBeTruthy();
-    expect(sharedCardSrcSet(source)).toBe(stage5PhotoSrcSet(source));
+    const stage5 = stage5PhotoSrcSet(source);
+    expect(stage5).toBeTruthy();
+    const combined = sharedCardSrcSet(source);
+    expect(combined).toBe(jerusalemStaySrcSet(source, telAvivStaySrcSet(source, stage5)));
+    for (const candidate of stage5?.split(", ") ?? []) {
+      expect(combined).toContain(candidate);
+    }
+    expect(combined).toContain("/images/jerusalem-stay-responsive/");
     expect(sharedCardSrcSet("/images/unregistered.webp")).toBeUndefined();
     expect(sharedCardSrcSet(undefined)).toBeUndefined();
   });

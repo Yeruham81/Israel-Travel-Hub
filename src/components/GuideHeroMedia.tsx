@@ -1,3 +1,4 @@
+import { jerusalemStaySrcSet } from "@/lib/jerusalem-stay-variants";
 import telAvivCoastlineHero from "@/assets/home/hero-refresh-tel-aviv-coastline-v2-medium.webp";
 import { telAvivStaySrcSet } from "@/lib/tel-aviv-stay-variants";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
@@ -118,6 +119,8 @@ export function GuideHeroMedia({
     src === telAvivCoastlineHero && fit === "cover"
       ? "(min-width: 1024px) 780px, (min-width: 640px) 900px, calc(168.75vw - 54px)"
       : "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)";
+  const responsiveSrcSet =
+    srcSet ?? jerusalemStaySrcSet(src, telAvivStaySrcSet(src, stage5PhotoSrcSet(src)));
   return (
     <figure className="w-full max-w-2xl lg:max-w-none" data-testid="guide-hero-media">
       {mobileSrc ? (
@@ -125,13 +128,8 @@ export function GuideHeroMedia({
           <source media="(max-width: 480px)" srcSet={mobileSrc} type="image/webp" />
           <img
             src={src}
-            srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
-            sizes={
-              sizes ??
-              ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src)))
-                ? defaultSizes
-                : undefined)
-            }
+            srcSet={responsiveSrcSet}
+            sizes={sizes ?? (responsiveSrcSet ? defaultSizes : undefined)}
             alt={alt}
             width={width}
             height={height}
@@ -143,11 +141,8 @@ export function GuideHeroMedia({
       ) : (
         <img
           src={src}
-          srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
-          sizes={
-            sizes ??
-            ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))) ? defaultSizes : undefined)
-          }
+          srcSet={responsiveSrcSet}
+          sizes={sizes ?? (responsiveSrcSet ? defaultSizes : undefined)}
           alt={alt}
           width={width}
           height={height}

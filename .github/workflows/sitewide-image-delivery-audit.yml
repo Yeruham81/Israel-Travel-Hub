@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "Scan all sitemap pages or only the homepage"
+        description: "Scan all sitemap pages or a targeted group"
         type: choice
-        options: [full, homepage]
+        options: [full, homepage, tel-aviv-stays, jerusalem-stays]
         default: full
   pull_request:
     branches: [main]
