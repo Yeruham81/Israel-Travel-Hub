@@ -1,0 +1,55 @@
+name: Stage 5d2 homepage LCP diagnosis (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d2-homepage-lcp.yml"
+      - "scripts/audit-homepage-lcp.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage5d2-homepage-lcp
+  cancel-in-progress: true
+
+jobs:
+  diagnosis:
+    if: github.head_ref == 'audit/stage5d2-homepage-lcp' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated audit tools
+        run: |
+          npm install --prefix /tmp/homepage-lcp-tools --no-save lighthouse@12.8.2
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2"
+          google-chrome --version
+          python -m py_compile scripts/audit-homepage-lcp.py
+      - name: Measure public homepage with cold browser contexts
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python scripts/audit-homepage-lcp.py
+      - name: Publish findings
+        if: always()
+        run: |
+          if [ -f homepage-lcp-report/report.md ]; then
+            cat homepage-lcp-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d2-homepage-lcp-evidence
+          path: homepage-lcp-report/
+          if-no-files-found: warn
+          retention-days: 30
