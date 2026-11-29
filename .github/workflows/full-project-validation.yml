@@ -218,3 +218,6 @@ jobs:
           else
             node scripts/verify-hostinger-static-export.mjs
           fi
+          if [[ "$VITE_CANONICAL_ORIGIN" == "https://www.israel-taxi.com" && "$VITE_INDEXABLE" == "true" ]]; then
+            python3 scripts/indexnow_manifest.py --output "$RUNNER_TEMP/indexnow-current.json"
+          fi
