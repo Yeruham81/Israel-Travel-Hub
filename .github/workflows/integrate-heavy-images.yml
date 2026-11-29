@@ -1,0 +1,125 @@
+name: Stage 4 integrate and compare heavy images
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/integrate-heavy-images.yml"
+      - "scripts/install-heavy-image-candidates.py"
+      - "scripts/prepare-heavy-images.mjs"
+      - "scripts/compare-heavy-images.py"
+      - "src/components/HeavyResponsiveImage.tsx"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stage4-heavy-image-integration
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'perf/heavy-image-delivery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked app dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Build isolated Hostinger static export
+        run: bash scripts/build-validated-static.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install browser and image measurement tools
+        run: |
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2" "Pillow>=11,<13" "numpy>=2,<3"
+          python -m playwright install --with-deps chromium
+      - name: Measure all canonical pages in four display profiles
+        run: python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+      - name: Trial quality-qualified heavy image reductions
+        run: python scripts/probe-heavy-image-delivery.py
+      - name: Prepare image components and candidate registry
+        run: |
+          mv sitewide-image-report "$RUNNER_TEMP/heavy-baseline"
+          node scripts/prepare-heavy-images.mjs
+          bunx prettier --write scripts/prepare-heavy-images.mjs src/components/HeavyResponsiveImage.tsx
+          printf '[]\n' > heavy-exclusions.json
+      - name: Build and compare all pages with conservative fallback
+        run: |
+          for attempt in 1 2 3; do
+            python scripts/install-heavy-image-candidates.py
+            bunx prettier --write src/lib/heavy-image-variants.ts
+            bash scripts/build-validated-static.sh
+            rm -rf sitewide-image-report
+            python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+            if python scripts/compare-heavy-images.py "$RUNNER_TEMP/heavy-baseline/samples.json" sitewide-image-report/samples.json; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          p=Path("heavy-exclusions.json")
+          old=set(json.loads(p.read_text()))
+          candidates={x["selected"] for x in json.loads(Path("heavy-image-report/candidates.json").read_text())}
+          regressions=json.loads(Path("heavy-image-comparison/regressions.json").read_text())
+          new=old | {urlsplit(r[k]).path for r in regressions for k in ("before","beforeSrc") if urlsplit(r[k]).path in candidates}
+          if new==old:
+              raise RuntimeError("No identifiable candidate fallback; inspect comparison")
+          p.write_text(json.dumps(sorted(new))+"\n")
+          print("Excluded selections:", sorted(new))
+          PY
+          done
+      - name: Verify candidate before saving
+        run: |
+          bun run lint
+          npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
+          CI_FUNCTIONAL_ONLY=true bun run test
+          node scripts/verify-hostinger-static-export.mjs
+      - name: Save only verified candidate
+        run: |
+          cp heavy-image-comparison/report.md docs/HEAVY_IMAGE_COMPARISON.md
+          git add src/components src/routes src/lib/heavy-image-variants.ts scripts/prepare-heavy-images.mjs public/images/heavy-responsive docs/HEAVY_IMAGE_REPORT.json docs/HEAVY_IMAGE_COMPARISON.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Integrate verified heavy image candidates after sitewide comparison"
+          git push origin HEAD:perf/heavy-image-delivery
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f sitewide-image-report/report.md ]; then
+            cat sitewide-image-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f heavy-image-report/report.md ]; then
+            cat heavy-image-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain image measurements and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage4-heavy-image-integration
+          path: |
+            sitewide-image-report/
+            heavy-image-report/
+            heavy-image-comparison/
+            docs/HEAVY_IMAGE_REPORT.json
+            ${{ runner.temp }}/heavy-baseline/
+          if-no-files-found: warn
+          retention-days: 14
