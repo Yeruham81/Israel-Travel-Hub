@@ -59,19 +59,22 @@ jobs:
           mv sitewide-image-report "$RUNNER_TEMP/heavy-baseline"
           node scripts/prepare-heavy-images.mjs
           bunx prettier --write scripts/prepare-heavy-images.mjs src/components/HeavyResponsiveImage.tsx
-          printf '[]\n' > heavy-exclusions.json
+          cp docs/HEAVY_IMAGE_INITIAL_EXCLUSIONS.json heavy-exclusions.json
+          cp -a .output/public "$RUNNER_TEMP/heavy-baseline-export"
       - name: Build and compare all pages with conservative fallback
         run: |
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4; do
             python scripts/install-heavy-image-candidates.py
             bunx prettier --write src/lib/heavy-image-variants.ts
+            npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
             bash scripts/build-validated-static.sh
             rm -rf sitewide-image-report
             python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
             if python scripts/compare-heavy-images.py "$RUNNER_TEMP/heavy-baseline/samples.json" sitewide-image-report/samples.json; then
               break
             fi
-            if [ "$attempt" = 3 ]; then exit 1; fi
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            rm -f "$RUNNER_TEMP/recheck-heavy-baseline"
             python - <<'PY'
           import json
           from pathlib import Path
@@ -82,10 +85,26 @@ jobs:
           regressions=json.loads(Path("heavy-image-comparison/regressions.json").read_text())
           new=old | {urlsplit(r[k]).path for r in regressions for k in ("before","beforeSrc") if urlsplit(r[k]).path in candidates}
           if new==old:
-              raise RuntimeError("No identifiable candidate fallback; inspect comparison")
+              # An unchanged selected file may have a different measured layout.
+              # Repeat both complete scans rather than suppress any quality flag.
+              if regressions and all(r["before"] == r["after"] for r in regressions):
+                  import os
+                  Path(os.environ["RUNNER_TEMP"], "recheck-heavy-baseline").touch()
+              else:
+                  raise RuntimeError("No identifiable candidate fallback; inspect comparison")
           p.write_text(json.dumps(sorted(new))+"\n")
           print("Excluded selections:", sorted(new))
           PY
+            if [ -f "$RUNNER_TEMP/recheck-heavy-baseline" ]; then
+              mv "$RUNNER_TEMP/heavy-baseline" "$RUNNER_TEMP/heavy-baseline-attempt-$attempt"
+              mv .output/public "$RUNNER_TEMP/heavy-candidate-export"
+              cp -a "$RUNNER_TEMP/heavy-baseline-export" .output/public
+              rm -rf sitewide-image-report
+              python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+              mv sitewide-image-report "$RUNNER_TEMP/heavy-baseline"
+              rm -rf .output/public
+              mv "$RUNNER_TEMP/heavy-candidate-export" .output/public
+            fi
           done
       - name: Verify candidate before saving
         run: |

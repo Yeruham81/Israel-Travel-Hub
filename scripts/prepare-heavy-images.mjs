@@ -48,7 +48,9 @@ for (const file of [...walk("src/components"), ...walk("src/routes")].sort()) {
     result = result.slice(0, start) + replacement + result.slice(end);
   }
   result =
-    'import { ' + [...imports].sort().join(", ") + ' } from "@/components/HeavyResponsiveImage";\n' +
+    "import { " +
+    [...imports].sort().join(", ") +
+    ' } from "@/components/HeavyResponsiveImage";\n' +
     result;
   const config = await prettier.resolveConfig(file);
   fs.writeFileSync(file, await prettier.format(result, { ...config, filepath: file }));
