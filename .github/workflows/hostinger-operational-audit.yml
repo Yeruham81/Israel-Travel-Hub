@@ -5,9 +5,23 @@ name: Prepare Hostinger PHP upgrade (private backup)
 # Manual audit on the reviewed repository branch only; no pull request trigger.
 on:
   workflow_dispatch:
+    inputs:
+      php_upgrade_action:
+        description: "Choose private backup, patch preview, or apply the two reviewed PHP fixes"
+        type: choice
+        required: true
+        default: preview
+        options:
+          - preview
+          - apply
+          - backup
 
 permissions:
   contents: read
+
+concurrency:
+  group: hostinger-premium-website
+  cancel-in-progress: false
 
 jobs:
   audit:
@@ -250,7 +264,7 @@ jobs:
           persist-credentials: false
 
       - name: Map PHP dependencies and create verified private backup
-        if: github.ref == 'refs/heads/audit/php-version-compatibility'
+        if: github.ref == 'refs/heads/audit/php-version-compatibility' && inputs.php_upgrade_action == 'backup'
         shell: bash
         run: |
           set -euo pipefail
@@ -267,3 +281,25 @@ jobs:
             "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "python3 - '$HOSTINGER_REMOTE_PATH' '$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT' 'true'" \
             < scripts/prepare-hostinger-php-upgrade.py
+
+      - name: Preview or apply the guarded PHP 8.5 fixes
+        if: github.ref == 'refs/heads/audit/php-version-compatibility' && (inputs.php_upgrade_action == 'preview' || inputs.php_upgrade_action == 'apply')
+        shell: bash
+        env:
+          PHP_UPGRADE_ACTION: ${{ inputs.php_upgrade_action }}
+        run: |
+          set -euo pipefail
+          [[ "$HOSTINGER_ORIGIN" == "https://www.israel-taxi.com" && "$HOSTINGER_INDEXABLE" == "true" ]]
+          [[ "$PHP_UPGRADE_ACTION" == "preview" || "$PHP_UPGRADE_ACTION" == "apply" ]]
+          install -d -m 700 "$HOME/.ssh"
+          key="$HOME/.ssh/ith_php_patch_key"
+          known="$HOME/.ssh/ith_php_patch_known_hosts"
+          trap 'rm -f "$HOME/.ssh/ith_php_patch_key" "$HOME/.ssh/ith_php_patch_known_hosts"' EXIT
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$key" -o BatchMode=yes \
+            -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 - '$HOSTINGER_REMOTE_PATH' '$PHP_UPGRADE_ACTION'" \
+            < scripts/patch-hostinger-php85.py

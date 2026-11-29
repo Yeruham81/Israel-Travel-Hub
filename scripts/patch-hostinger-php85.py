@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Guarded two-line PHP 8.5 compatibility change; no mail or PHP version changes."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import tempfile
+from urllib.request import Request, urlopen
+import tarfile
+
+TARGETS = {"public_html/api/_internal/fx.php": 58,
+           "public_html/api/_internal/quote.php": 95}
+BACKUP = "php-upgrade-backups/46264565871-1-9j9xp2i5"
+ORIGIN = "https://www.israel-taxi.com"
+PHPS = [f"/opt/alt/php{v}/usr/bin/php" for v in ("83", "84", "85")]
+CALL_LINE = re.compile(rb"^[ \t]*(?:\\)?curl_close\([ \t]*\$[A-Za-z_][A-Za-z0-9_]*[ \t]*\);[ \t]*(?:\r?\n)?$")
+TOKEN_CHECK = r"""
+$tokens = token_get_all(stream_get_contents(STDIN), TOKEN_PARSE);
+$clean = [];
+foreach ($tokens as $token) {
+    if (is_array($token) && in_array($token[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) continue;
+    $clean[] = $token;
+}
+$matches = [];
+foreach ($clean as $i => $t) {
+    if (!is_array($t) || !in_array($t[0], [T_STRING, T_NAME_FULLY_QUALIFIED], true)
+        || strtolower(ltrim($t[1], '\\')) !== 'curl_close') continue;
+    $p = $clean[$i-1] ?? null;
+    $arg = $clean[$i+2] ?? null;
+    $ok = in_array($p, [';', '{', '}'], true)
+        && ($clean[$i+1] ?? null) === '('
+        && is_array($arg) && $arg[0] === T_VARIABLE
+        && ($clean[$i+3] ?? null) === ')'
+        && ($clean[$i+4] ?? null) === ';';
+    $matches[] = ['line'=>$t[2], 'standalone'=>$ok];
+}
+echo json_encode($matches, JSON_THROW_ON_ERROR);
+"""
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def safe_file(domain, relative):
+    path = domain / relative
+    if not path.is_file() or path.is_symlink() or domain not in path.parents:
+        raise ValueError("Unexpected file in approved scope")
+    for ancestor in path.parents:
+        if ancestor.is_symlink():
+            raise ValueError("Symlink in approved scope")
+        if ancestor == domain:
+            break
+    return path
+
+
+def tokens(data):
+    result = subprocess.run([PHPS[0], "-d", "display_errors=stderr",
+                             "-d", "log_errors=0", "-r", TOKEN_CHECK],
+                            input=data, capture_output=True, timeout=30)
+    if result.returncode or result.stderr:
+        raise ValueError("PHP tokenizer failed")
+    return json.loads(result.stdout)
+
+
+def patch(data, line):
+    if tokens(data) != [{"line": line, "standalone": True}]:
+        raise ValueError("Expected exactly one standalone curl_close call")
+    lines = data.splitlines(keepends=True)
+    old = lines[line-1]
+    if not CALL_LINE.fullmatch(old):
+        raise ValueError("Call is not a simple single-line statement")
+    # Preserve line numbers and newline style, all other bytes unchanged.
+    lines[line-1] = b"\r\n" if old.endswith(b"\r\n") else b"\n" if old.endswith(b"\n") else b""
+    new = b"".join(lines)
+    if tokens(new):
+        raise ValueError("Deprecated call remains")
+    return new
+
+
+def lint(path):
+    for executable in PHPS:
+        result = subprocess.run([executable, "-d", "display_errors=stderr",
+                                 "-d", "error_reporting=-1", "-d", "log_errors=0",
+                                 "-l", str(path)], capture_output=True, timeout=30)
+        if result.returncode or result.stderr or re.search(
+                rb"\b(?:deprecated|warning|notice|fatal error|parse error)\b", result.stdout, re.I):
+            raise ValueError("PHP lint or diagnostics failure")
+
+
+def atomic_replace(path, data, original, private):
+    fd, name = tempfile.mkstemp(prefix=".php-change-", dir=private)
+    temp = Path(name)
+    try:
+        with os.fdopen(fd, "wb") as out:
+            out.write(data)
+            out.flush()
+            os.fsync(out.fileno())
+            os.fchmod(out.fileno(), stat.S_IMODE(original.st_mode))
+            if (os.fstat(out.fileno()).st_uid, os.fstat(out.fileno()).st_gid) != (original.st_uid, original.st_gid):
+                os.fchown(out.fileno(), original.st_uid, original.st_gid)
+        os.replace(temp, path)
+    finally:
+        if temp.exists():
+            temp.unlink()
+
+
+def probe():
+    for route in ("/api/quote-request/", "/api/exchange-rates/"):
+        req = Request(ORIGIN + route, headers={"Cache-Control": "no-cache",
+                     "User-Agent": "IsraelTaxi-PHP-Compatibility/1.0", "Accept": "application/json"})
+        with urlopen(req, timeout=20) as response:
+            if response.status != 200 or response.geturl() != ORIGIN + route:
+                raise ValueError("Unexpected live API response")
+            data = json.loads(response.read(1024 * 1024))
+            if route.endswith("quote-request/"):
+                if data.get("available") is not True:
+                    raise ValueError("Enquiry API unavailable")
+            elif data.get("status") not in ("fresh", "stale"):
+                raise ValueError("Exchange rate API unavailable")
+        print("PHP_LIVE_GET_OK:", route, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root")
+    parser.add_argument("mode", choices=("preview", "apply"))
+    args = parser.parse_args()
+    root = Path(args.root.rstrip("/"))
+    if not re.fullmatch(r"/home/[A-Za-z0-9_-]+/domains/[A-Za-z0-9.-]+/public_html", str(root)):
+        raise ValueError("Unexpected webroot")
+    domain = root.parent
+    safe_file(domain, "public_html/.ith-static-deploy-ok")
+    archive = safe_file(domain, BACKUP + "/php-config.tar.gz")
+    manifest_file = safe_file(domain, BACKUP + "/manifest.json")
+    private = archive.parent
+    for path in (private.parent, private, archive, manifest_file):
+        if stat.S_IMODE(path.stat().st_mode) & 0o077:
+            raise ValueError("Backup permissions are not private")
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    if manifest.get("version") != 1 or manifest.get("run") != "46264565871-1":
+        raise ValueError("Unexpected rollback manifest")
+    if sha(archive.read_bytes()) != manifest["archive_sha256"]:
+        raise ValueError("Backup archive digest mismatch")
+
+    originals, changes, metadata = {}, {}, {}
+    with tarfile.open(archive, "r:gz") as saved:
+        for relative, expected in manifest["files"].items():
+            path = safe_file(domain, relative)
+            member = saved.getmember(relative)
+            if not member.isfile():
+                raise ValueError("Backup member is not regular")
+            stream = saved.extractfile(member)
+            if stream is None:
+                raise ValueError("Backup member missing")
+            old = stream.read()
+            info = path.stat()
+            if sha(old) != expected["sha256"] or stat.S_IMODE(info.st_mode) != expected["mode"]:
+                raise ValueError("Backup member or live permissions mismatch")
+            live = path.read_bytes()
+            if relative in TARGETS:
+                new = patch(old, TARGETS[relative])
+                if live not in (old, new):
+                    raise ValueError("Target changed since verified backup")
+                originals[relative], changes[relative], metadata[relative] = old, new, info
+                print("PHP_PATCH_CONTEXT_OK:", relative, "line", TARGETS[relative], flush=True)
+            elif sha(live) != expected["sha256"]:
+                raise ValueError("Other backed-up file changed since backup")
+    if set(changes) != set(TARGETS):
+        raise ValueError("Incomplete backup targets")
+
+    # Stage outside public_html, test both candidate files in all versions.
+    os.umask(0o077)
+    with tempfile.TemporaryDirectory(prefix=".php-preview-", dir=private) as tmp:
+        for relative, data in changes.items():
+            staged = Path(tmp) / Path(relative).name
+            staged.write_bytes(data)
+            lint(staged)
+            print("PHP_CANDIDATE_LINT_OK:", relative, "8.3,8.4,8.5", flush=True)
+    if args.mode == "preview":
+        print("PHP_PATCH_PREVIEW_OK: no live files changed", flush=True)
+        return
+
+    probe()
+    installed = []
+    try:
+        for relative, data in changes.items():
+            path = safe_file(domain, relative)
+            live = path.read_bytes()
+            if live == data:
+                print("PHP_PATCH_ALREADY_APPLIED:", relative, flush=True)
+                continue
+            if live != originals[relative]:
+                raise ValueError("Concurrent target change detected")
+            atomic_replace(path, data, metadata[relative], private)
+            installed.append(relative)
+        # Validate all seven deployed PHP files, including private config.
+        for relative in manifest["files"]:
+            if relative.endswith(".php"):
+                lint(safe_file(domain, relative))
+        for relative, expected in changes.items():
+            if safe_file(domain, relative).read_bytes() != expected:
+                raise ValueError("Installed bytes differ from validated candidate")
+        probe()
+    except Exception:
+        for relative in reversed(installed):
+            path = safe_file(domain, relative)
+            if path.read_bytes() != changes[relative]:
+                raise RuntimeError("Concurrent change blocks automatic rollback")
+            atomic_replace(path, originals[relative], metadata[relative], private)
+        print("PHP_PATCH_ROLLED_BACK: newly changed files restored", flush=True)
+        raise
+    print("PHP_PATCH_APPLIED_VERIFIED: two targeted calls removed; all PHP lint checks passed", flush=True)
+    print("PHP_PATCH_LIMITATION: live GET only; POST delivery and PHP web version not changed", flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print("PHP_PATCH_FAILED:", type(exc).__name__, flush=True)
+        raise SystemExit(1)
