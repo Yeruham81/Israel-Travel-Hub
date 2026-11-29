@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mirrorUrl, nextSnapshot, officialUrl, resolveRates } from "./refresh-public-exchange-rates.mjs";
+import {
+  mirrorUrl,
+  nextSnapshot,
+  officialUrl,
+  resolveRates,
+} from "./refresh-public-exchange-rates.mjs";
 
 const now = new Date("2026-11-29T20:00:00Z");
 const official = {
