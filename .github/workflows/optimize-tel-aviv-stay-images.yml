@@ -67,7 +67,11 @@ jobs:
           bash scripts/build-validated-static.sh
           python scripts/audit-sitewide-image-delivery.py --scope tel-aviv-stays --workers 2
       - name: Compare matching slots and protect image sharpness
-        run: python scripts/compare-tel-aviv-stay-images.py "$RUNNER_TEMP/stay-baseline/sitewide-image-report/samples.json" sitewide-image-report/samples.json
+        run: |
+          python scripts/compare-tel-aviv-stay-images.py "$RUNNER_TEMP/stay-baseline/sitewide-image-report/samples.json" sitewide-image-report/samples.json || {
+            cat tel-aviv-stay-comparison/regressions.json
+            exit 1
+          }
       - name: Commit generated assets only after quality and comparison gates
         run: |
           test "$(git rev-parse HEAD)" = "$HEAD_SHA"

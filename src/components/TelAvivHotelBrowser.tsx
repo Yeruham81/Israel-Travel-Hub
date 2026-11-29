@@ -1,3 +1,4 @@
+import panoramicCoastline from "@/assets/home/hero-refresh-tel-aviv-coastline-medium.webp";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -327,6 +328,16 @@ export function TelAvivHotelTile({
 
   const copy = hotelTileCopy[hotel.id] || { description: hotel.summary, bestFor: hotel.bestFor };
   const verticalLayout = stacked || showArea;
+  // The 3:1 coastal photograph is cropped to a taller tile. Do not use
+  // lazy auto-sizes (visible width only) for this exact source.
+  const imageSizes =
+    image.src === panoramicCoastline
+      ? showArea
+        ? "(min-width: 1024px) 560px, (min-width: 640px) 650px, calc(168.75vw - 54px)"
+        : "(min-width: 1024px) 560px, (min-width: 640px) 650px, calc(100vw - 34px)"
+      : verticalLayout
+        ? "auto, (min-width: 1024px) 340px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+        : "(min-width: 640px) 420px, calc(100vw - 34px)";
 
   return (
     <li
@@ -347,11 +358,7 @@ export function TelAvivHotelTile({
         <img
           src={image.src}
           srcSet={sharedCardSrcSet(image.src)}
-          sizes={
-            verticalLayout
-              ? "auto, (min-width: 1024px) 340px, (min-width: 640px) 50vw, calc(100vw - 34px)"
-              : "(min-width: 640px) 420px, calc(100vw - 34px)"
-          }
+          sizes={imageSizes}
           alt={image.alt}
           onError={() => {
             if (!photoFailed) setPhotoFailed(true);

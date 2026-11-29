@@ -12,5 +12,8 @@ export function telAvivStaySrcSet(src: string, existing?: string): string | unde
       if (!byWidth.has(width)) byWidth.set(width, match[1] + " " + width + "w");
     }
   }
-  return [...byWidth].sort(([a], [b]) => a - b).map(([, value]) => value).join(", ");
+  return [...byWidth]
+    .sort(([a], [b]) => a - b)
+    .map(([, value]) => value)
+    .join(", ");
 }
