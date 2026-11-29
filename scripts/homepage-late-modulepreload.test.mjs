@@ -34,6 +34,8 @@ test("rejects a missing or incorrectly ordered critical resource", () => {
 });
 
 test("rejects modulepreload hints outside the head and an empty module list", () => {
-  assert.throws(() => moveHomepageModulepreloads(original.replace("<main>", modules[0] + "<main>")));
+  assert.throws(() =>
+    moveHomepageModulepreloads(original.replace("<main>", modules[0] + "<main>")),
+  );
   assert.throws(() => moveHomepageModulepreloads(original.replace(modules.join(""), "")));
 });

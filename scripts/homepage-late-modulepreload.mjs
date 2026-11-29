@@ -19,8 +19,8 @@ function inspect(html, doc, dom) {
     assert(link.getAttribute("href"), "Missing modulepreload href");
     return loc;
   });
-  const hero = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')].filter(
-    (link) => link.getAttribute("href")?.includes("hero-jerusalem"),
+  const hero = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')].filter((link) =>
+    link.getAttribute("href")?.includes("hero-jerusalem"),
   );
   const fonts = [...doc.head.querySelectorAll('link[rel="preload"][as="font"]')];
   assert.equal(hero.length, 3, "Expected three homepage hero preloads");
