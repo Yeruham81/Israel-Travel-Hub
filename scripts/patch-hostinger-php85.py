@@ -17,7 +17,7 @@ TARGETS = {"public_html/api/_internal/fx.php": 58,
 BACKUP = "php-upgrade-backups/46264565871-1-9j9xp2i5"
 ORIGIN = "https://www.israel-taxi.com"
 PHPS = [f"/opt/alt/php{v}/usr/bin/php" for v in ("83", "84", "85")]
-CALL_LINE = re.compile(rb"^[ \t]*(?:\\)?curl_close\([ \t]*\$[A-Za-z_][A-Za-z0-9_]*[ \t]*\);[ \t]*(?:\r?\n)?$")
+CALL_LINE = re.compile(rb"^[ \t]*(?:\\)?curl_close[ \t]*\([ \t]*\$[A-Za-z_][A-Za-z0-9_]*[ \t]*\)[ \t]*;[ \t]*(?:\r?\n)?$", re.I)
 TOKEN_CHECK = r"""
 $tokens = token_get_all(stream_get_contents(STDIN), TOKEN_PARSE);
 $clean = [];
@@ -36,7 +36,9 @@ foreach ($clean as $i => $t) {
         && is_array($arg) && $arg[0] === T_VARIABLE
         && ($clean[$i+3] ?? null) === ')'
         && ($clean[$i+4] ?? null) === ';';
-    $matches[] = ['line'=>$t[2], 'standalone'=>$ok];
+    $matches[] = ['line'=>$t[2], 'standalone'=>$ok,
+        'previous_kind'=>is_array($p) ? token_name($p[0]) : (in_array($p, [';', '{', '}', ')', ':'], true) ? $p : 'other'),
+        'simple_argument'=>is_array($arg) && $arg[0] === T_VARIABLE];
 }
 echo json_encode($matches, JSON_THROW_ON_ERROR);
 """
@@ -63,15 +65,19 @@ def tokens(data):
                              "-d", "log_errors=0", "-r", TOKEN_CHECK],
                             input=data, capture_output=True, timeout=30)
     if result.returncode or result.stderr:
+        print("PHP_TOKENIZER_STATUS:", result.returncode, "stderr_present", bool(result.stderr), flush=True)
         raise ValueError("PHP tokenizer failed")
     return json.loads(result.stdout)
 
 
 def patch(data, line):
-    if tokens(data) != [{"line": line, "standalone": True}]:
+    matches = tokens(data)
+    print("PHP_PATCH_TOKEN_CHECK:", json.dumps(matches), flush=True)
+    if len(matches) != 1 or matches[0]["line"] != line or not matches[0]["standalone"]:
         raise ValueError("Expected exactly one standalone curl_close call")
     lines = data.splitlines(keepends=True)
     old = lines[line-1]
+    print("PHP_PATCH_LINE_SHAPE:", "simple" if CALL_LINE.fullmatch(old) else "unexpected", flush=True)
     if not CALL_LINE.fullmatch(old):
         raise ValueError("Call is not a simple single-line statement")
     # Preserve line numbers and newline style, all other bytes unchanged.
@@ -147,9 +153,11 @@ def main():
     if sha(archive.read_bytes()) != manifest["archive_sha256"]:
         raise ValueError("Backup archive digest mismatch")
 
+    print("PHP_PATCH_BACKUP_INTEGRITY_OK", flush=True)
     originals, changes, metadata = {}, {}, {}
     with tarfile.open(archive, "r:gz") as saved:
         for relative, expected in manifest["files"].items():
+            print("PHP_PATCH_CHECK_MEMBER:", relative if relative in TARGETS else "non-target", flush=True)
             path = safe_file(domain, relative)
             member = saved.getmember(relative)
             if not member.isfile():
@@ -159,8 +167,10 @@ def main():
                 raise ValueError("Backup member missing")
             old = stream.read()
             info = path.stat()
-            if sha(old) != expected["sha256"] or stat.S_IMODE(info.st_mode) != expected["mode"]:
-                raise ValueError("Backup member or live permissions mismatch")
+            if sha(old) != expected["sha256"]:
+                raise ValueError("Backup member digest mismatch")
+            if stat.S_IMODE(info.st_mode) != expected["mode"]:
+                raise ValueError("Live permissions differ from backup")
             live = path.read_bytes()
             if relative in TARGETS:
                 new = patch(old, TARGETS[relative])
@@ -222,5 +232,8 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        print("PHP_PATCH_FAILED:", type(exc).__name__, flush=True)
+        # Only fixed, source-controlled error labels may be emitted.
+        allowed = ["Unexpected file in approved scope","Symlink in approved scope","PHP tokenizer failed","Expected exactly one standalone curl_close call","Call is not a simple single-line statement","Deprecated call remains","PHP lint or diagnostics failure","Unexpected live API response","Enquiry API unavailable","Exchange rate API unavailable","Unexpected webroot","Backup permissions are not private","Unexpected rollback manifest","Backup archive digest mismatch","Backup member is not regular","Backup member missing","Backup member digest mismatch","Live permissions differ from backup","Target changed since verified backup","Other backed-up file changed since backup","Incomplete backup targets","Concurrent target change detected","Installed bytes differ from validated candidate"]
+        reason = str(exc) if type(exc) is ValueError and str(exc) in allowed else "unclassified (private details withheld)"
+        print("PHP_PATCH_FAILED:", type(exc).__name__, reason, flush=True)
         raise SystemExit(1)
