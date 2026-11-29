@@ -1,3 +1,4 @@
+import { tourSrcSet } from "@/lib/tour-variants";
 import { attractionSrcSet } from "@/lib/attraction-variants";
 import { jerusalemStaySrcSet } from "@/lib/jerusalem-stay-variants";
 import telAvivCoastlineHero from "@/assets/home/hero-refresh-tel-aviv-coastline-v2-medium.webp";
@@ -121,7 +122,7 @@ export function GuideHeroMedia({
       ? "(min-width: 1024px) 780px, (min-width: 640px) 900px, calc(168.75vw - 54px)"
       : "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)";
   const previousSrcSet = jerusalemStaySrcSet(src, telAvivStaySrcSet(src, stage5PhotoSrcSet(src)));
-  const responsiveSrcSet = srcSet ?? attractionSrcSet(src, previousSrcSet);
+  const responsiveSrcSet = srcSet ?? tourSrcSet(src, attractionSrcSet(src, previousSrcSet));
   return (
     <figure className="w-full max-w-2xl lg:max-w-none" data-testid="guide-hero-media">
       {mobileSrc ? (

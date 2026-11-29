@@ -1,0 +1,1394 @@
+{
+  "minPSNR": 32,
+  "minSSIM": 0.96,
+  "sources": [
+    {
+      "source": "public/images/attractions/eilat.webp",
+      "sourceSha256": "82a2977c714a06284825da954b3c6742d0aa0051d8c24584765308f3b1fe63c9",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 96474,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23426,
+          "quality": 82,
+          "psnr": 35.306,
+          "ssim": 0.9755,
+          "path": "public/images/tour-responsive/eilat-82a2977c71-384-5bc36b748d82.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 79540,
+          "quality": 76,
+          "psnr": 35.934,
+          "ssim": 0.97981,
+          "path": "public/images/tour-responsive/eilat-82a2977c71-755-708d9b8617e5.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/haifa-port-inn.webp",
+      "sourceSha256": "a329dbf8bd16cb752f26ac457d4e79f7747848e04860351ef6f05f0b852d2310",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 94380,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23048,
+          "quality": 76,
+          "psnr": 33.508,
+          "ssim": 0.97718,
+          "path": "public/images/tour-responsive/haifa-port-inn-a329dbf8bd-384-ce3581fd5e63.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/mount-zion/dormition-abbey-and-bell-tower.webp",
+      "sourceSha256": "196486fec1919a85bfb135712afb4930dd5de1c0142f7c51492edeb63571bc78",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 64770,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 12366,
+          "quality": 76,
+          "psnr": 34.646,
+          "ssim": 0.96844,
+          "path": "public/images/tour-responsive/dormition-abbey-and-bell-tower-196486fec1-384-072fb6c90256.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/mount-zion/mount-zion-hillside.webp",
+      "sourceSha256": "adec1b0f80f978311abe784c6d8b421703d6181641371d892366513750e474ea",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 136316,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 13880,
+          "quality": 82,
+          "psnr": 32.55,
+          "ssim": 0.9877,
+          "path": "public/images/tour-responsive/mount-zion-hillside-adec1b0f80-256-d9cb8b210387.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-haifa-hotels.webp",
+      "sourceSha256": "d6239e56f5413322ad3f206085a554100ef42cb2df44e8e374c9d499dba23fde",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 61648,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 10688,
+          "quality": 76,
+          "psnr": 34.166,
+          "ssim": 0.98084,
+          "path": "public/images/tour-responsive/featured-haifa-hotels-d6239e56f5-320-7cd67a078d1a.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 14666,
+          "quality": 76,
+          "psnr": 34.375,
+          "ssim": 0.98162,
+          "path": "public/images/tour-responsive/featured-haifa-hotels-d6239e56f5-384-3bdbd15b8990.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-itinerary-7-days.webp",
+      "sourceSha256": "3e174d6e15a31f1d3d8a06582f56748132cdf266a148da7bdaa270127fbe0e2a",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 38566,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 7430,
+          "quality": 76,
+          "psnr": 34.097,
+          "ssim": 0.97064,
+          "path": "public/images/tour-responsive/featured-itinerary-7-days-3e174d6e15-320-e27f2e8708a5.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 9644,
+          "quality": 76,
+          "psnr": 34.717,
+          "ssim": 0.96865,
+          "path": "public/images/tour-responsive/featured-itinerary-7-days-3e174d6e15-384-8a055b564088.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 15052,
+          "quality": 76,
+          "psnr": 35.575,
+          "ssim": 0.96787,
+          "path": "public/images/tour-responsive/featured-itinerary-7-days-3e174d6e15-512-f99b872fcdcf.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-jordan-baptism.webp",
+      "sourceSha256": "417d209297d9e1c5efca7b14a713669e88b2051d7a5d54b3d47f0f460c2ee2fb",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 37626,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 9496,
+          "quality": 82,
+          "psnr": 37.074,
+          "ssim": 0.9686,
+          "path": "public/images/tour-responsive/featured-jordan-baptism-417d209297-320-8a2bb705b6ca.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 12420,
+          "quality": 82,
+          "psnr": 37.698,
+          "ssim": 0.96985,
+          "path": "public/images/tour-responsive/featured-jordan-baptism-417d209297-384-a0370b4fb175.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 14776,
+          "quality": 76,
+          "psnr": 36.886,
+          "ssim": 0.96161,
+          "path": "public/images/tour-responsive/featured-jordan-baptism-417d209297-512-fbdcbcc521d4.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/taxi-in-tel-aviv.webp",
+      "sourceSha256": "437ad9179287a8de36083ce8b41caf331315566c36e7b3a3825c1a603f51b115",
+      "sourceWidth": 755,
+      "sourceHeight": 485,
+      "sourceBytes": 73556,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 256,
+          "height": 164,
+          "bytes": 12606,
+          "quality": 82,
+          "psnr": 32.97,
+          "ssim": 0.98653,
+          "path": "public/images/tour-responsive/taxi-in-tel-aviv-437ad91792-256-77097eb5d519.webp"
+        },
+        {
+          "width": 512,
+          "height": 329,
+          "bytes": 31252,
+          "quality": 76,
+          "psnr": 33.771,
+          "ssim": 0.97109,
+          "path": "public/images/tour-responsive/taxi-in-tel-aviv-437ad91792-512-154a6cd02629.webp"
+        },
+        {
+          "width": 755,
+          "height": 485,
+          "bytes": 62796,
+          "quality": 76,
+          "psnr": 37.429,
+          "ssim": 0.98332,
+          "path": "public/images/tour-responsive/taxi-in-tel-aviv-437ad91792-755-32e58e91c241.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/airport-transfers/caesarea.webp",
+      "sourceSha256": "ab634b692d75f07d356a0d962b53c1885e3de2ba283ca52372a6074685383973",
+      "sourceWidth": 360,
+      "sourceHeight": 240,
+      "sourceBytes": 23218,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 192,
+          "height": 128,
+          "bytes": 5432,
+          "quality": 76,
+          "psnr": 32.336,
+          "ssim": 0.97433,
+          "path": "public/images/tour-responsive/caesarea-ab634b692d-192-6768e00bbab2.webp"
+        },
+        {
+          "width": 360,
+          "height": 240,
+          "bytes": 18502,
+          "quality": 76,
+          "psnr": 34.662,
+          "ssim": 0.97991,
+          "path": "public/images/tour-responsive/caesarea-ab634b692d-360-bdad70ee8e92.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/airport-transfers/nazareth.webp",
+      "sourceSha256": "1665371a52a0e69e3650f3bda46de659ba0ccf1bee0340908b7adc778449e8da",
+      "sourceWidth": 360,
+      "sourceHeight": 240,
+      "sourceBytes": 17628,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 7422,
+          "quality": 76,
+          "psnr": 34.353,
+          "ssim": 0.96654,
+          "path": "public/images/tour-responsive/nazareth-1665371a52-256-7514c60d5c0b.webp"
+        },
+        {
+          "width": 360,
+          "height": 240,
+          "bytes": 13696,
+          "quality": 76,
+          "psnr": 36.14,
+          "ssim": 0.97772,
+          "path": "public/images/tour-responsive/nazareth-1665371a52-360-7654ce461423.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/dead-sea/beach.webp",
+      "sourceSha256": "46bf9265b5ad71fa627f156baf6f58891df9da654d5be0f181f94855d11a715f",
+      "sourceWidth": 755,
+      "sourceHeight": 504,
+      "sourceBytes": 80718,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 10758,
+          "quality": 82,
+          "psnr": 32.983,
+          "ssim": 0.98549,
+          "path": "public/images/tour-responsive/beach-46bf9265b5-256-90ff4400ef96.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 17806,
+          "quality": 76,
+          "psnr": 32.469,
+          "ssim": 0.97438,
+          "path": "public/images/tour-responsive/beach-46bf9265b5-384-275aa3eb6116.webp"
+        },
+        {
+          "width": 448,
+          "height": 299,
+          "bytes": 24144,
+          "quality": 76,
+          "psnr": 32.872,
+          "ssim": 0.97559,
+          "path": "public/images/tour-responsive/beach-46bf9265b5-448-c3dbe36b8326.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 30734,
+          "quality": 76,
+          "psnr": 33.186,
+          "ssim": 0.97473,
+          "path": "public/images/tour-responsive/beach-46bf9265b5-512-f23ea671be1a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/dead-sea/sunbeds.webp",
+      "sourceSha256": "7bbc616a34df30e09a9a4e308dc5ac4e1213f2ebfd77fae1951ed146d4afab1b",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 58850,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 16480,
+          "quality": 82,
+          "psnr": 35.138,
+          "ssim": 0.96999,
+          "path": "public/images/tour-responsive/sunbeds-7bbc616a34-384-8ba380e03aeb.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/eilat/coral-reef.webp",
+      "sourceSha256": "1eae7f761268562632af03977dc766ca5291ab2514ae46d2e3e7602a3ebfb47b",
+      "sourceWidth": 1200,
+      "sourceHeight": 675,
+      "sourceBytes": 81310,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 11468,
+          "quality": 82,
+          "psnr": 34.621,
+          "ssim": 0.96145,
+          "path": "public/images/tour-responsive/coral-reef-1eae7f7612-384-82db5a70d508.webp"
+        },
+        {
+          "width": 704,
+          "height": 396,
+          "bytes": 28196,
+          "quality": 82,
+          "psnr": 36.221,
+          "ssim": 0.96516,
+          "path": "public/images/tour-responsive/coral-reef-1eae7f7612-704-551d7f4de414.webp"
+        },
+        {
+          "width": 768,
+          "height": 432,
+          "bytes": 31680,
+          "quality": 82,
+          "psnr": 36.524,
+          "ssim": 0.96669,
+          "path": "public/images/tour-responsive/coral-reef-1eae7f7612-768-ff7d5564dc5e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/eilat/waterfront.webp",
+      "sourceSha256": "e02b8789a6a80957b9a38cc4af7927f8dd977d3d897610219ccf50540dcb1058",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 99718,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 30846,
+          "quality": 76,
+          "psnr": 33.632,
+          "ssim": 0.97142,
+          "path": "public/images/tour-responsive/waterfront-e02b8789a6-512-39ffc92b47dc.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/golan/bental-view.jpg",
+      "sourceSha256": "7dcc9681caf0cc86bd1d608928894db0842daa0bb78422e649bdec3d9bddb4f6",
+      "sourceWidth": 1280,
+      "sourceHeight": 960,
+      "sourceBytes": 388352,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 240,
+          "bytes": 11934,
+          "quality": 76,
+          "psnr": 33.34,
+          "ssim": 0.96127,
+          "path": "public/images/tour-responsive/bental-view-7dcc9681ca-320-224871502e41.webp"
+        },
+        {
+          "width": 448,
+          "height": 336,
+          "bytes": 32230,
+          "quality": 82,
+          "psnr": 35.447,
+          "ssim": 0.97473,
+          "path": "public/images/tour-responsive/bental-view-7dcc9681ca-448-2acf5d81188e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/golan/nimrod-ruins.jpg",
+      "sourceSha256": "0cedf99c1aab95db596d7b5469ce3d741a63d13f51be3a0cefbc2e7474e680a8",
+      "sourceWidth": 1280,
+      "sourceHeight": 719,
+      "sourceBytes": 461837,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 24546,
+          "quality": 76,
+          "psnr": 32.509,
+          "ssim": 0.97373,
+          "path": "public/images/tour-responsive/nimrod-ruins-0cedf99c1a-384-621901eeb6d0.webp"
+        },
+        {
+          "width": 704,
+          "height": 395,
+          "bytes": 91770,
+          "quality": 76,
+          "psnr": 33.261,
+          "ssim": 0.97702,
+          "path": "public/images/tour-responsive/nimrod-ruins-0cedf99c1a-704-e885508a3900.webp"
+        },
+        {
+          "width": 768,
+          "height": 431,
+          "bytes": 110556,
+          "quality": 76,
+          "psnr": 33.33,
+          "ssim": 0.97802,
+          "path": "public/images/tour-responsive/nimrod-ruins-0cedf99c1a-768-c64477f478fe.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/basilica-of-the-annunciation.webp",
+      "sourceSha256": "6094b0ce1767f894d7cf84f48aa515db6eda0f715bfb4091ca21f139405f43ec",
+      "sourceWidth": 700,
+      "sourceHeight": 430,
+      "sourceBytes": 66396,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 236,
+          "bytes": 14116,
+          "quality": 76,
+          "psnr": 34.413,
+          "ssim": 0.98163,
+          "path": "public/images/tour-responsive/basilica-of-the-annunciation-6094b0ce17-384-d689e099880f.webp"
+        },
+        {
+          "width": 700,
+          "height": 430,
+          "bytes": 48832,
+          "quality": 76,
+          "psnr": 35.907,
+          "ssim": 0.98685,
+          "path": "public/images/tour-responsive/basilica-of-the-annunciation-6094b0ce17-700-b68f67fbab9a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/food-2.webp",
+      "sourceSha256": "6e5184376835f591632e47bc247f3caac1583e2c3a0d1be2d0f655c14542a65b",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 41280,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 10274,
+          "quality": 76,
+          "psnr": 35.218,
+          "ssim": 0.97994,
+          "path": "public/images/tour-responsive/food-2-6e51843768-384-c0add98224c8.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 26538,
+          "quality": 76,
+          "psnr": 37.683,
+          "ssim": 0.98248,
+          "path": "public/images/tour-responsive/food-2-6e51843768-755-645966cd92b2.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/food-3.webp",
+      "sourceSha256": "4ff907cfeedc250854ce2e2fb5c02c76bd23cd765255d97c2c11beb692d98b19",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 69004,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 15488,
+          "quality": 76,
+          "psnr": 32.811,
+          "ssim": 0.9655,
+          "path": "public/images/tour-responsive/food-3-4ff907cfee-384-9f5ea8313f2e.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 45788,
+          "quality": 76,
+          "psnr": 35.474,
+          "ssim": 0.97467,
+          "path": "public/images/tour-responsive/food-3-4ff907cfee-755-cb0e68e6b19c.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/food-4.webp",
+      "sourceSha256": "d537074c76157d8b6d9a97024b1cdc3e411940b77a16e9dcd9a172d735fd04c2",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 43820,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 11668,
+          "quality": 76,
+          "psnr": 34.422,
+          "ssim": 0.98171,
+          "path": "public/images/tour-responsive/food-4-d537074c76-384-185c049739c1.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 28212,
+          "quality": 76,
+          "psnr": 37.687,
+          "ssim": 0.98286,
+          "path": "public/images/tour-responsive/food-4-d537074c76-755-c26926819732.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/food-5.webp",
+      "sourceSha256": "21a1751a117892c0a3ff858cbd682d45d1da44adbfa1ec278209bdfc62b29d93",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 96816,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 24034,
+          "quality": 82,
+          "psnr": 32.982,
+          "ssim": 0.97156,
+          "path": "public/images/tour-responsive/food-5-21a1751a11-384-4e5ddc638bfa.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 64344,
+          "quality": 76,
+          "psnr": 34.412,
+          "ssim": 0.96836,
+          "path": "public/images/tour-responsive/food-5-21a1751a11-755-0be352374800.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/food-6.webp",
+      "sourceSha256": "27032c88ba952e5f423a71e6f37683460f85c5393345d2923cf97af02deb3a24",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 57570,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 13138,
+          "quality": 76,
+          "psnr": 34.301,
+          "ssim": 0.97234,
+          "path": "public/images/tour-responsive/food-6-27032c88ba-384-17ea8bfcd635.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 36706,
+          "quality": 76,
+          "psnr": 36.443,
+          "ssim": 0.97197,
+          "path": "public/images/tour-responsive/food-6-27032c88ba-755-d2775d09414d.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/jerusalem-to-bethlehem.webp",
+      "sourceSha256": "3798220dad25fa311298a121f1e0b39d3156df26e33930323fb2afce61f5ced6",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 69946,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 43816,
+          "quality": 76,
+          "psnr": 36.284,
+          "ssim": 0.96437,
+          "path": "public/images/tour-responsive/jerusalem-to-bethlehem-3798220dad-755-bd6fd597ad90.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/jerusalem-to-the-dead-sea.webp",
+      "sourceSha256": "b6d616f7d520fc697687395825a652d3dbe1b4252f2985075876baa2cd436568",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 78310,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 55512,
+          "quality": 76,
+          "psnr": 35.965,
+          "ssim": 0.97763,
+          "path": "public/images/tour-responsive/jerusalem-to-the-dead-sea-b6d616f7d5-755-a840009f6cf2.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/magdala-archaeology.webp",
+      "sourceSha256": "1612f0e8761cb26ed685241cc9ba6ea29785c1b482616d6a5470be20f572d151",
+      "sourceWidth": 752,
+      "sourceHeight": 442,
+      "sourceBytes": 90898,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 226,
+          "bytes": 22964,
+          "quality": 82,
+          "psnr": 35.408,
+          "ssim": 0.97149,
+          "path": "public/images/tour-responsive/magdala-archaeology-1612f0e876-384-dcf082c9fbaa.webp"
+        },
+        {
+          "width": 752,
+          "height": 442,
+          "bytes": 64436,
+          "quality": 76,
+          "psnr": 35.634,
+          "ssim": 0.97134,
+          "path": "public/images/tour-responsive/magdala-archaeology-1612f0e876-752-1f0e51f08eaa.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/what-to-eat-in-israel.webp",
+      "sourceSha256": "6158622a7e18d6036243016109ad56155cbfec7d67980967b117856e2e528338",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 92968,
+      "flaggedObservations": 7,
+      "variants": [
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 64514,
+          "quality": 76,
+          "psnr": 35.295,
+          "ssim": 0.98102,
+          "path": "public/images/tour-responsive/what-to-eat-in-israel-6158622a7e-755-de84bec9c06a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/where-to-stay-jerusalem-drive.webp",
+      "sourceSha256": "2c4d065ab80cd4ae7189e9617a327f712ede480597aa58b8cf529f3717490ed3",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 127630,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 52140,
+          "quality": 76,
+          "psnr": 32.349,
+          "ssim": 0.98238,
+          "path": "public/images/tour-responsive/where-to-stay-jerusalem-drive-2c4d065ab8-512-97cb134ba38b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/where-to-stay-tel-aviv-drive.webp",
+      "sourceSha256": "b7110ec46e06f1172409be1b104f2280d79579ecc21f7c9f7aa4adcf869b0e45",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 69484,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 28498,
+          "quality": 76,
+          "psnr": 33.285,
+          "ssim": 0.97937,
+          "path": "public/images/tour-responsive/where-to-stay-tel-aviv-drive-b7110ec46e-512-4a9c59dd68dd.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/bethlehem/catholic-grottos.jpg",
+      "sourceSha256": "40594d98634c36caf76839ffde4c8fb40be0319922e74950e52867472f07a97f",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 72106,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 22960,
+          "quality": 82,
+          "psnr": 35.862,
+          "ssim": 0.97284,
+          "path": "public/images/tour-responsive/catholic-grottos-40594d9863-384-82d0feea344f.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 57990,
+          "quality": 76,
+          "psnr": 35.802,
+          "ssim": 0.96417,
+          "path": "public/images/tour-responsive/catholic-grottos-40594d9863-755-a0a7eced28f5.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/bethlehem/manger-square.jpg",
+      "sourceSha256": "ee40c457f709823cd6439ecd94a72b6460d61a6877763207973176adc2fb9fd6",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 75588,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 11244,
+          "quality": 76,
+          "psnr": 34.146,
+          "ssim": 0.97302,
+          "path": "public/images/tour-responsive/manger-square-ee40c457f7-384-2024ac392fb4.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 41894,
+          "quality": 76,
+          "psnr": 35.902,
+          "ssim": 0.97916,
+          "path": "public/images/tour-responsive/manger-square-ee40c457f7-755-b35311074dd9.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/bethlehem/milk-grotto.jpg",
+      "sourceSha256": "47c40ef8bad24441aea412cadda551245f149badcd31b44e2f228b6f735e423b",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 72192,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 39112,
+          "quality": 76,
+          "psnr": 36.288,
+          "ssim": 0.96261,
+          "path": "public/images/tour-responsive/milk-grotto-47c40ef8ba-755-c5d3d35918cc.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/bethlehem/shepherds-field-chapel.webp",
+      "sourceSha256": "7f27afb430f8bf68037086316084f1a654d822d9810e74af2cde8a4c2ccc7283",
+      "sourceWidth": 960,
+      "sourceHeight": 720,
+      "sourceBytes": 67988,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 16264,
+          "quality": 82,
+          "psnr": 36.505,
+          "ssim": 0.96731,
+          "path": "public/images/tour-responsive/shepherds-field-chapel-7f27afb430-384-9ada7cd387ff.webp"
+        },
+        {
+          "width": 704,
+          "height": 528,
+          "bytes": 39856,
+          "quality": 82,
+          "psnr": 38.123,
+          "ssim": 0.96977,
+          "path": "public/images/tour-responsive/shepherds-field-chapel-7f27afb430-704-a99a7b87d22e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/dead-sea-excursions/dead-sea-mud-bathing.webp",
+      "sourceSha256": "2b5894eb2c0bf5ac29035b26cd0a548c11165d7786e70a8566c72c09ad48a23c",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 52316,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 14184,
+          "quality": 82,
+          "psnr": 36.301,
+          "ssim": 0.9711,
+          "path": "public/images/tour-responsive/dead-sea-mud-bathing-2b5894eb2c-384-85e7078e079a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/dead-sea-excursions/masada-palace.webp",
+      "sourceSha256": "4b84f9cffad283375ad58694baca269bdafe6e707d93d5cc4f21acd623829807",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 96066,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 18902,
+          "quality": 76,
+          "psnr": 33.849,
+          "ssim": 0.96826,
+          "path": "public/images/tour-responsive/masada-palace-4b84f9cffa-384-9402b94a41db.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/dead-sea-excursions/masada-snake-path.webp",
+      "sourceSha256": "dd7faeb0d88ccf664dc5c78666c6fb9a1a4222ff957fb2b52cc8e3a4de5285ff",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 69032,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19150,
+          "quality": 82,
+          "psnr": 35.848,
+          "ssim": 0.96276,
+          "path": "public/images/tour-responsive/masada-snake-path-dd7faeb0d8-384-0ee195ade0ad.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/haifa-museums-hero.webp",
+      "sourceSha256": "55f967d6d8734214d84afb4681512e12e1a7ff186d79355640ebd4785c2466e1",
+      "sourceWidth": 800,
+      "sourceHeight": 619,
+      "sourceBytes": 86654,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 320,
+          "height": 248,
+          "bytes": 12058,
+          "quality": 76,
+          "psnr": 33.126,
+          "ssim": 0.97367,
+          "path": "public/images/tour-responsive/haifa-museums-hero-55f967d6d8-320-178ad67570fe.webp"
+        },
+        {
+          "width": 384,
+          "height": 297,
+          "bytes": 16910,
+          "quality": 76,
+          "psnr": 33.605,
+          "ssim": 0.97336,
+          "path": "public/images/tour-responsive/haifa-museums-hero-55f967d6d8-384-a6ef8437cd0f.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/holy-sepulchre.jpg",
+      "sourceSha256": "1132cc32dc8b950e32b117668ced04bd8212f0566d075ae3aec63fb6a18913de",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 98537,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 20960,
+          "quality": 76,
+          "psnr": 33.257,
+          "ssim": 0.9635,
+          "path": "public/images/tour-responsive/holy-sepulchre-1132cc32dc-384-736675084361.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/mitzpe-ramon-crater.jpg",
+      "sourceSha256": "1017b381def7ee1622dd8043bf981085ca39a60a8075d5d268aa9f52dbeef638",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 55161,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 18168,
+          "quality": 82,
+          "psnr": 35.875,
+          "ssim": 0.96879,
+          "path": "public/images/tour-responsive/mitzpe-ramon-crater-1017b381de-384-4ad533bf22c3.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 43222,
+          "quality": 76,
+          "psnr": 35.784,
+          "ssim": 0.9662,
+          "path": "public/images/tour-responsive/mitzpe-ramon-crater-1017b381de-738-d5c0226e5561.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/qasr-el-yahud.jpg",
+      "sourceSha256": "16574f37693da187317cb1b28afebaaddfb681ab8427a9c4e0f878ecd99c7421",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 90804,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 24262,
+          "quality": 82,
+          "psnr": 34.794,
+          "ssim": 0.97528,
+          "path": "public/images/tour-responsive/qasr-el-yahud-16574f3769-384-e05c3b0ba7d0.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/haifa/botanica.webp",
+      "sourceSha256": "5422dc64b5f62b88c13daf2023d2e5dc99f48270fe21c0313327531c357c7c0d",
+      "sourceWidth": 753,
+      "sourceHeight": 501,
+      "sourceBytes": 51122,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 255,
+          "bytes": 11058,
+          "quality": 76,
+          "psnr": 34.979,
+          "ssim": 0.96893,
+          "path": "public/images/tour-responsive/botanica-5422dc64b5-384-199c07628060.webp"
+        },
+        {
+          "width": 753,
+          "height": 501,
+          "bytes": 38212,
+          "quality": 76,
+          "psnr": 37.019,
+          "ssim": 0.97616,
+          "path": "public/images/tour-responsive/botanica-5422dc64b5-753-e29d2b7ec415.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/haifa/colony.webp",
+      "sourceSha256": "5e441d4a8f1cc5e42f7298c59782c743ba0fb33a0dcbdc123f6ee7100f24aacc",
+      "sourceWidth": 640,
+      "sourceHeight": 480,
+      "sourceBytes": 74654,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 21012,
+          "quality": 76,
+          "psnr": 34.11,
+          "ssim": 0.97236,
+          "path": "public/images/tour-responsive/colony-5e441d4a8f-384-4e8ef0023d6a.webp"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "bytes": 56794,
+          "quality": 76,
+          "psnr": 35.706,
+          "ssim": 0.98058,
+          "path": "public/images/tour-responsive/colony-5e441d4a8f-640-8997645b7c79.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/caesarea-aqueduct.webp",
+      "sourceSha256": "6bf90156b63f0e3ca2dc9195876a59aa85bd1d45467b3fdb01645e659d6ee0ff",
+      "sourceWidth": 1200,
+      "sourceHeight": 742,
+      "sourceBytes": 140036,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 448,
+          "height": 277,
+          "bytes": 18276,
+          "quality": 82,
+          "psnr": 36.483,
+          "ssim": 0.96661,
+          "path": "public/images/tour-responsive/caesarea-aqueduct-6bf90156b6-448-b4b1d1f2d394.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/jerusalem-old-city.webp",
+      "sourceSha256": "a2980e553afe95ad71166c4e6fd5a38db19ef277eaf63267154b0b2761f090d5",
+      "sourceWidth": 900,
+      "sourceHeight": 600,
+      "sourceBytes": 142198,
+      "flaggedObservations": 9,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 11386,
+          "quality": 76,
+          "psnr": 32.156,
+          "ssim": 0.98263,
+          "path": "public/images/tour-responsive/jerusalem-old-city-a2980e553a-256-a704c738965b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/masada-cable-car.webp",
+      "sourceSha256": "e25c802fa844a4a513e49a011ba2830ccf70160d26e8de20c935a6a58f1ee66d",
+      "sourceWidth": 1200,
+      "sourceHeight": 900,
+      "sourceBytes": 193558,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 256,
+          "height": 192,
+          "bytes": 10052,
+          "quality": 82,
+          "psnr": 35.097,
+          "ssim": 0.96624,
+          "path": "public/images/tour-responsive/masada-cable-car-e25c802fa8-256-90fd99d2cd33.webp"
+        },
+        {
+          "width": 448,
+          "height": 336,
+          "bytes": 29484,
+          "quality": 82,
+          "psnr": 36.555,
+          "ssim": 0.97252,
+          "path": "public/images/tour-responsive/masada-cable-car-e25c802fa8-448-fb29d23d3685.webp"
+        },
+        {
+          "width": 768,
+          "height": 576,
+          "bytes": 68358,
+          "quality": 76,
+          "psnr": 34.951,
+          "ssim": 0.96003,
+          "path": "public/images/tour-responsive/masada-cable-car-e25c802fa8-768-5f98de02def7.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/masada-dead-sea.webp",
+      "sourceSha256": "bf9f54ce6b706d80b1d4a8a9c043e4cb6752e4b0ef6b3d47f59057b8babd6998",
+      "sourceWidth": 1200,
+      "sourceHeight": 879,
+      "sourceBytes": 122226,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 192,
+          "height": 141,
+          "bytes": 3578,
+          "quality": 82,
+          "psnr": 35.725,
+          "ssim": 0.96963,
+          "path": "public/images/tour-responsive/masada-dead-sea-bf9f54ce6b-192-b5af056f5ee8.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/tiberias-lake.webp",
+      "sourceSha256": "f7aa7a62c07392cd5e84a4080fabcdd319fb43dd073d51a666deb8570c2b5477",
+      "sourceWidth": 1200,
+      "sourceHeight": 900,
+      "sourceBytes": 141838,
+      "flaggedObservations": 6,
+      "variants": [
+        {
+          "width": 192,
+          "height": 144,
+          "bytes": 3694,
+          "quality": 76,
+          "psnr": 33.614,
+          "ssim": 0.96359,
+          "path": "public/images/tour-responsive/tiberias-lake-f7aa7a62c0-192-b80e2e746286.webp"
+        },
+        {
+          "width": 320,
+          "height": 240,
+          "bytes": 9776,
+          "quality": 76,
+          "psnr": 33.942,
+          "ssim": 0.96618,
+          "path": "public/images/tour-responsive/tiberias-lake-f7aa7a62c0-320-cc0d55bf2f46.webp"
+        },
+        {
+          "width": 448,
+          "height": 336,
+          "bytes": 19828,
+          "quality": 76,
+          "psnr": 34.6,
+          "ssim": 0.97124,
+          "path": "public/images/tour-responsive/tiberias-lake-f7aa7a62c0-448-148c895d616f.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-camel-hill.webp",
+      "sourceSha256": "dfa0e1d22f4fb45f5c25cbce1f89edd26fef6f43ca26e584425e277039e11007",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 54556,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21112,
+          "quality": 88,
+          "psnr": 37.225,
+          "ssim": 0.97732,
+          "path": "public/images/tour-responsive/ramon-camel-hill-dfa0e1d22f-384-08cd34ff1b78.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-clouds.webp",
+      "sourceSha256": "a0595bddad3845a0798854ea07bbf10b3c2c6496ed3a9049d780bd280348dff6",
+      "sourceWidth": 755,
+      "sourceHeight": 427,
+      "sourceBytes": 42086,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 755,
+          "height": 427,
+          "bytes": 33066,
+          "quality": 76,
+          "psnr": 37.97,
+          "ssim": 0.96975,
+          "path": "public/images/tour-responsive/ramon-clouds-a0595bddad-755-cce2bca91a75.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-ibex.webp",
+      "sourceSha256": "bf0b78636fcc32e2d6754e1f2bbd3f0263fa9c81141f3fd7c7c65b9a2508edaf",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 43972,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 7302,
+          "quality": 76,
+          "psnr": 35.266,
+          "ssim": 0.9675,
+          "path": "public/images/tour-responsive/ramon-ibex-bf0b78636f-320-d4eacf7fe376.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 9654,
+          "quality": 76,
+          "psnr": 35.526,
+          "ssim": 0.96652,
+          "path": "public/images/tour-responsive/ramon-ibex-bf0b78636f-384-79541e3ece26.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 16284,
+          "quality": 76,
+          "psnr": 36.055,
+          "ssim": 0.96709,
+          "path": "public/images/tour-responsive/ramon-ibex-bf0b78636f-512-35a42d6808c1.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 35528,
+          "quality": 76,
+          "psnr": 38.61,
+          "ssim": 0.98429,
+          "path": "public/images/tour-responsive/ramon-ibex-bf0b78636f-755-4a19b1ef2ce2.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-ibexes.webp",
+      "sourceSha256": "1d74027eba99673deb8793e62cf1be878c32e349c6d83cbf6eaec223e94fde7e",
+      "sourceWidth": 1600,
+      "sourceHeight": 1066,
+      "sourceBytes": 68288,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 11500,
+          "quality": 82,
+          "psnr": 37.224,
+          "ssim": 0.96579,
+          "path": "public/images/tour-responsive/ramon-ibexes-1d74027eba-384-42a1ec8cc85b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-jeep.webp",
+      "sourceSha256": "ef528434b2d7026b90d0a8b182ab9ddaa3310a1d388fe346a2817ce22f8b5863",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 97260,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 80940,
+          "quality": 76,
+          "psnr": 36.109,
+          "ssim": 0.98443,
+          "path": "public/images/tour-responsive/ramon-jeep-ef528434b2-755-58ef2dfbc3bd.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/negev/ramon-rocks.webp",
+      "sourceSha256": "6f6ff72beb483d4de799cabd3154364b321952da2b0a577ada83f40f41492f91",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 60446,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 18522,
+          "quality": 82,
+          "psnr": 35.819,
+          "ssim": 0.9714,
+          "path": "public/images/tour-responsive/ramon-rocks-6f6ff72beb-384-def9f4a6ac74.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 46614,
+          "quality": 76,
+          "psnr": 36.831,
+          "ssim": 0.97713,
+          "path": "public/images/tour-responsive/ramon-rocks-6f6ff72beb-738-db725612c3c1.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tiberias/central.webp",
+      "sourceSha256": "31964c49267a51ff7248c4853c36af6fb7227e6dbda72c278160613f747f4584",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 84940,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19930,
+          "quality": 76,
+          "psnr": 33.033,
+          "ssim": 0.98043,
+          "path": "public/images/tour-responsive/central-31964c4926-384-f66c6a09fbae.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tiberias/heritage.webp",
+      "sourceSha256": "268b094ed32420f2b2396305cb3bae424851e90e2cb0ff9a69c2b906a65bebf2",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 93924,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 20356,
+          "quality": 76,
+          "psnr": 33.121,
+          "ssim": 0.97449,
+          "path": "public/images/tour-responsive/heritage-268b094ed3-384-dc687a2ce471.webp"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "blockedSources": []
+}
