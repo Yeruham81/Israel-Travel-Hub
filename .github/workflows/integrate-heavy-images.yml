@@ -59,6 +59,7 @@ jobs:
           mv sitewide-image-report "$RUNNER_TEMP/heavy-baseline"
           node scripts/prepare-heavy-images.mjs
           bunx prettier --write scripts/prepare-heavy-images.mjs src/components/HeavyResponsiveImage.tsx
+          CI_FUNCTIONAL_ONLY=true bun run test
           cp docs/HEAVY_IMAGE_INITIAL_EXCLUSIONS.json heavy-exclusions.json
           cp -a .output/public "$RUNNER_TEMP/heavy-baseline-export"
       - name: Build and compare all pages with conservative fallback
