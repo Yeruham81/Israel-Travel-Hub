@@ -61,9 +61,7 @@ test("rejects modulepreload hints outside the head and an empty module list", ()
 });
 
 test("rejects extra hero hints while allowing unrelated image preloads", () => {
-  assert.throws(() =>
-    moveHomepageModulepreloads(original.replace(unrelated, unrelated + hero[0])),
-  );
+  assert.throws(() => moveHomepageModulepreloads(original.replace(unrelated, unrelated + hero[0])));
   assert.throws(() =>
     moveHomepageModulepreloads(
       original.replace(
