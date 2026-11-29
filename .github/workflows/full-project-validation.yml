@@ -97,6 +97,9 @@ jobs:
       - name: Test desktop-only Travel Blog image preloads
         run: node --test scripts/travel-blog-desktop-preload.test.mjs
 
+      - name: Test homepage modulepreload ordering
+        run: node --test scripts/homepage-late-modulepreload.test.mjs
+
       - name: Test image alternative text audit
         run: node --test scripts/verify-image-alts.test.mjs
 
