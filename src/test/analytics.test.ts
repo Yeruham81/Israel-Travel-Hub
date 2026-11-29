@@ -56,7 +56,7 @@ describe("single GA4 installation and page-view owner", () => {
     for (const command of consent) expect(command[2]).toMatchObject(GOOGLE_AD_CONSENT_DENIED);
   });
   it.each([
-    ["https://saddlebrown-guanaco-454061.hostingersite.com", production],
+    ["https://staging.example.test", production],
     ["http://localhost:5173", production],
     [production.origin, { ...production, indexable: false }],
     [production.origin, { origin: "https://preview.example.com", indexable: true }],

@@ -23,8 +23,8 @@ The application uses React, TanStack Start/Router, Vite, Tailwind CSS and Nitro.
 For a validated Hostinger static export in a non-indexable local environment:
 
 ```sh
-HOSTINGER_STATIC_BUILD=true VITE_INDEXABLE=false VITE_CANONICAL_ORIGIN=https://saddlebrown-guanaco-454061.hostingersite.com bash scripts/build-validated-static.sh
-VITE_INDEXABLE=false VITE_CANONICAL_ORIGIN=https://saddlebrown-guanaco-454061.hostingersite.com node scripts/verify-hostinger-static-export.mjs
+HOSTINGER_STATIC_BUILD=true VITE_INDEXABLE=false VITE_CANONICAL_ORIGIN=https://staging.example.test bash scripts/build-validated-static.sh
+VITE_INDEXABLE=false VITE_CANONICAL_ORIGIN=https://staging.example.test node scripts/verify-hostinger-static-export.mjs
 ```
 
 Production indexing requires the exact permanent HTTPS www origin and an explicit indexability flag. Preserve published URLs, content, design and redirects.

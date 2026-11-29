@@ -30,6 +30,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Reject retired temporary domain in active tracked files
+        run: python3 scripts/verify-retired-domain.py
+
       - name: Test deployment storage maintenance in isolated fixtures
         run: python3 scripts/test-deployment-storage.py
 
@@ -218,7 +221,7 @@ jobs:
       - name: Validate Hostinger prerender before any deployment is eligible
         env:
           HOSTINGER_STATIC_BUILD: "true"
-          VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN || 'https://saddlebrown-guanaco-454061.hostingersite.com' }}
+          VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN || 'https://www.israel-taxi.com' }}
           VITE_INDEXABLE: ${{ vars.HOSTINGER_INDEXABLE || 'false' }}
         run: |
           bash scripts/build-validated-static.sh

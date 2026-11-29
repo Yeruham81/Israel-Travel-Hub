@@ -14,7 +14,7 @@ const toPath = (href) => {
     const url = new URL(href, "https://preview.local");
     if (
       url.origin !== "https://preview.local" &&
-      !url.hostname.endsWith(".hostingersite.com") &&
+      url.origin !== process.env.VITE_CANONICAL_ORIGIN &&
       url.hostname !== "www.israel-taxi.com" &&
       url.hostname !== "israel-taxi.com"
     )

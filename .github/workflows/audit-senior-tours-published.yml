@@ -23,7 +23,7 @@ jobs:
       - name: Check published desktop and mobile senior tours guide
         env:
           NODE_PATH: /tmp/seniors-audit-browser/node_modules
-          SENIORS_AUDIT_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          SENIORS_AUDIT_ORIGIN: https://www.israel-taxi.com
         run: |
           sleep 35
           node scripts/audit-senior-tours-published.cjs

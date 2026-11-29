@@ -30,7 +30,7 @@ jobs:
       HOSTINGER_SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
       HOSTINGER_REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
       HOSTINGER_SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
-      HOSTINGER_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN || 'https://saddlebrown-guanaco-454061.hostingersite.com' }}
+      HOSTINGER_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN || 'https://www.israel-taxi.com' }}
       HOSTINGER_INDEXABLE: ${{ vars.HOSTINGER_INDEXABLE || 'false' }}
     steps:
       - name: Validate target without printing private settings

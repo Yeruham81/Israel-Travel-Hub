@@ -39,7 +39,7 @@ jobs:
       HOSTINGER_STATIC_BUILD: "true"
       # Hostinger uses reviewed, source-controlled guides from GitHub.
       # No external editorial CMS fetch is required for this deployment.
-      VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN || 'https://saddlebrown-guanaco-454061.hostingersite.com' }}
+      VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN }}
       VITE_INDEXABLE: ${{ vars.HOSTINGER_INDEXABLE || 'false' }}
       TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
@@ -75,6 +75,13 @@ jobs:
           else
             echo "current=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Require explicitly configured deployment origin
+        if: steps.freshness.outputs.current == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -n "$VITE_CANONICAL_ORIGIN" ]] || { echo "::error::HOSTINGER_CANONICAL_ORIGIN must be configured explicitly"; exit 1; }
 
       - name: Validate manual IndexNow retry mode
         if: env.INDEXNOW_ONLY == 'true'

@@ -6,9 +6,10 @@ const { allowEditorialMaps } = require("./consent-audit-fixture.cjs");
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
-const origin = (
-  process.env.HOLIDAY_GUIDE_ORIGIN || "https://saddlebrown-guanaco-454061.hostingersite.com"
-).replace(/\/$/, "");
+const origin = (process.env.HOLIDAY_GUIDE_ORIGIN || "https://www.israel-taxi.com").replace(
+  /\/$/,
+  "",
+);
 const url = origin + "/travel-blog/calendar-of-events/";
 const folder = "/tmp/holiday-guide-published";
 fs.mkdirSync(folder, { recursive: true });

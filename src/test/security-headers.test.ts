@@ -31,7 +31,7 @@ describe("SSR response security headers", () => {
     expect(response.headers.get("x-frame-options")).toBeNull();
   });
 
-  it.each(["saddlebrown-guanaco-454061.hostingersite.com", "preview.example.test", "localhost"])(
+  it.each(["staging.example.test", "preview.example.test", "localhost"])(
     "keeps the %s non-production origin exempt from production frame policy",
     (hostname) => {
       const response = withSecurityHeaders(
@@ -94,7 +94,7 @@ describe("SSR response security headers", () => {
           "Content-Security-Policy": "default-src 'self'; object-src 'none'",
         },
       }),
-      request("saddlebrown-guanaco-454061.hostingersite.com"),
+      request("staging.example.test"),
     );
     expect(response.headers.get("content-security-policy")).toBe(
       "default-src 'self'; object-src 'none'",

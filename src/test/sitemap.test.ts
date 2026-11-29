@@ -15,7 +15,7 @@ import {
 describe("generated XML sitemap and robots.txt", () => {
   it("requires the production domain AND an explicit opt-in to enable indexing", () => {
     const staging = siteConfig({
-      VITE_CANONICAL_ORIGIN: "https://saddlebrown-guanaco-454061.hostingersite.com",
+      VITE_CANONICAL_ORIGIN: "https://staging.example.test",
       VITE_INDEXABLE: "true",
     });
     const preview = siteConfig({

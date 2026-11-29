@@ -23,7 +23,7 @@ jobs:
       - name: Check live churches page, images, tracking and interactive map on desktop and mobile
         env:
           NODE_PATH: /tmp/churches-browser/node_modules
-          CHURCHES_AUDIT_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          CHURCHES_AUDIT_ORIGIN: https://www.israel-taxi.com
         run: node scripts/audit-jerusalem-churches-published.cjs
       - name: Save browser results and responsive screenshots
         if: always()
