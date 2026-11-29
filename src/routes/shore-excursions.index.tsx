@@ -1,4 +1,4 @@
-import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
+import { shoreCardSrcSet } from "@/lib/shore-variants";
 import { ShoreHubComparison } from "@/components/ShorePlanning";
 import { TripadvisorReviewsButton } from "@/components/TripadvisorReviewsButton";
 import { airportTransferPhotos } from "@/data/airportTransfers";
@@ -121,7 +121,7 @@ function Shore() {
         intro="Arriving by cruise ship? I arrange private car-and-driver day trips from Ashdod and Haifa. Compare guided excursions and choose a route that fits your time ashore."
         checkedAt={SHORE_EXCURSION_UPDATED_DATE}
         showAuthor={false}
-        image={<GuideHeroMedia src={heroPhoto.src} alt={heroPhoto.alt} compact />}
+        image={<GuideHeroMedia src={heroPhoto.src} alt={heroPhoto.alt} compact shoreResponsive />}
       />
 
       <div className="mx-auto max-w-5xl px-4">
@@ -141,7 +141,7 @@ function Shore() {
                   >
                     <img
                       src={port.photo.src}
-                      srcSet={sharedCardSrcSet(port.photo.src)}
+                      srcSet={shoreCardSrcSet(port.photo.src)}
                       sizes="auto, (min-width: 1024px) 450px, calc(100vw - 34px)"
                       alt={port.photo.alt}
                       width={710}
@@ -188,7 +188,7 @@ function Shore() {
                   <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary">
                     <img
                       src={photo.src}
-                      srcSet={sharedCardSrcSet(photo.src)}
+                      srcSet={shoreCardSrcSet(photo.src)}
                       sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                       alt={photo.alt}
                       width={320}
@@ -327,7 +327,7 @@ function Shore() {
                 >
                   <img
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
-                    srcSet={sharedCardSrcSet(
+                    srcSet={shoreCardSrcSet(
                       guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,
                     )}
                     sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
