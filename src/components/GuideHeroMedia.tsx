@@ -1,3 +1,5 @@
+import telAvivCoastlineHero from "@/assets/home/hero-refresh-tel-aviv-coastline-v2-medium.webp";
+import { telAvivStaySrcSet } from "@/lib/tel-aviv-stay-variants";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
@@ -110,6 +112,12 @@ export function GuideHeroMedia({
   width?: number;
   height?: number;
 }) {
+  // A 3:1 panorama in the 16:9 / 4:3 cover frame needs pixels for the
+  // cropped height, not just the visible CSS width.
+  const defaultSizes =
+    src === telAvivCoastlineHero && fit === "cover"
+      ? "(min-width: 1024px) 780px, (min-width: 640px) 900px, calc(168.75vw - 54px)"
+      : "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)";
   return (
     <figure className="w-full max-w-2xl lg:max-w-none" data-testid="guide-hero-media">
       {mobileSrc ? (
@@ -117,11 +125,11 @@ export function GuideHeroMedia({
           <source media="(max-width: 480px)" srcSet={mobileSrc} type="image/webp" />
           <img
             src={src}
-            srcSet={srcSet ?? stage5PhotoSrcSet(src)}
+            srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
             sizes={
               sizes ??
-              ((srcSet ?? stage5PhotoSrcSet(src))
-                ? "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)"
+              ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src)))
+                ? defaultSizes
                 : undefined)
             }
             alt={alt}
@@ -135,12 +143,10 @@ export function GuideHeroMedia({
       ) : (
         <img
           src={src}
-          srcSet={srcSet ?? stage5PhotoSrcSet(src)}
+          srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
           sizes={
             sizes ??
-            ((srcSet ?? stage5PhotoSrcSet(src))
-              ? "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)"
-              : undefined)
+            ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))) ? defaultSizes : undefined)
           }
           alt={alt}
           width={width}

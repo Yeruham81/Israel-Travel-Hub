@@ -3,11 +3,18 @@ import { homeCardSrcSet } from "@/lib/home-card-variants";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { readFileSync } from "node:fs";
+import { telAvivStaySrcSet } from "@/lib/tel-aviv-stay-variants";
 import telAviv from "@/assets/home/hero-tel-aviv-large.webp";
 
 describe("shared responsive card image selection", () => {
   it("reuses the quality-checked home candidates for an exact original", () => {
-    expect(sharedCardSrcSet(telAviv)).toBe(homeCardSrcSet(telAviv));
+    const home = homeCardSrcSet(telAviv);
+    expect(home).toBeTruthy();
+    const combined = sharedCardSrcSet(telAviv);
+    expect(combined).toBe(telAvivStaySrcSet(telAviv, home));
+    for (const candidate of home?.split(", ") ?? []) {
+      expect(combined).toContain(candidate);
+    }
     expect(sharedCardSrcSet(telAviv)).toContain("480w");
   });
 

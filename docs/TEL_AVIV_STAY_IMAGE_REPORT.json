@@ -1,0 +1,1987 @@
+{
+  "minPSNR": 32,
+  "minSSIM": 0.96,
+  "sources": [
+    {
+      "source": "public/images/attractions/jaffa-panorama.webp",
+      "sourceSha256": "7eefab7026c3e7c85878df1430c7b2f7fc6d9a3c7a6c57584cb7a3b329a819c1",
+      "sourceWidth": 755,
+      "sourceHeight": 385,
+      "sourceBytes": 66208,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 448,
+          "height": 228,
+          "bytes": 23052,
+          "quality": 82,
+          "psnr": 35.052,
+          "ssim": 0.97051,
+          "path": "public/images/tel-aviv-stay-responsive/jaffa-panorama-7eefab7026-448-c4b8fff9074e.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/tel-aviv-jaffa.webp",
+      "sourceSha256": "87ca7267aeffe6724024ac14e643ec5e3c00469ec343853acc2a281890c2ab2c",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 69484,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 12772,
+          "quality": 76,
+          "psnr": 33.476,
+          "ssim": 0.96802,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-87ca7267ae-320-78fe4035a832.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 17382,
+          "quality": 76,
+          "psnr": 33.791,
+          "ssim": 0.96571,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-87ca7267ae-384-520f9b05d6c2.webp"
+        },
+        {
+          "width": 576,
+          "height": 385,
+          "bytes": 35024,
+          "quality": 76,
+          "psnr": 34.635,
+          "ssim": 0.96588,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-87ca7267ae-576-439bd7f1ada3.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 57406,
+          "quality": 76,
+          "psnr": 37.165,
+          "ssim": 0.98293,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-87ca7267ae-738-b91ea5c10afd.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/city-stays/tel-aviv-beachfront.webp",
+      "sourceSha256": "04551d2ae239f482bd23a8e36acd7dd19b1b7401370354fab5aa7773b46a9d09",
+      "sourceWidth": 738,
+      "sourceHeight": 483,
+      "sourceBytes": 65092,
+      "flaggedObservations": 11,
+      "variants": [
+        {
+          "width": 256,
+          "height": 168,
+          "bytes": 5604,
+          "quality": 76,
+          "psnr": 34.272,
+          "ssim": 0.9694,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-beachfront-04551d2ae2-256-5c40f3188798.webp"
+        },
+        {
+          "width": 320,
+          "height": 209,
+          "bytes": 8680,
+          "quality": 76,
+          "psnr": 34.367,
+          "ssim": 0.9684,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-beachfront-04551d2ae2-320-49d2f7f4e766.webp"
+        },
+        {
+          "width": 384,
+          "height": 251,
+          "bytes": 12552,
+          "quality": 76,
+          "psnr": 34.576,
+          "ssim": 0.96868,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-beachfront-04551d2ae2-384-401a8e27df0d.webp"
+        },
+        {
+          "width": 576,
+          "height": 377,
+          "bytes": 29644,
+          "quality": 76,
+          "psnr": 35.016,
+          "ssim": 0.97271,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-beachfront-04551d2ae2-576-e9bb8dd879df.webp"
+        },
+        {
+          "width": 738,
+          "height": 483,
+          "bytes": 53748,
+          "quality": 76,
+          "psnr": 36.8,
+          "ssim": 0.98683,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-beachfront-04551d2ae2-738-f4fec9fa2430.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/city-stays/tel-aviv-dizengoff.webp",
+      "sourceSha256": "4fe8953c78086f8b2e2ab2dbd5d5030b556b94c390532ee766a39fc35352c31f",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 75618,
+      "flaggedObservations": 9,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 13004,
+          "quality": 76,
+          "psnr": 33.329,
+          "ssim": 0.96768,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-dizengoff-4fe8953c78-320-b4e3f25626c2.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 17932,
+          "quality": 76,
+          "psnr": 33.689,
+          "ssim": 0.96576,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-dizengoff-4fe8953c78-384-f64b06fdf624.webp"
+        },
+        {
+          "width": 448,
+          "height": 252,
+          "bytes": 23370,
+          "quality": 76,
+          "psnr": 33.908,
+          "ssim": 0.96443,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-dizengoff-4fe8953c78-448-40849bbb9dff.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 36448,
+          "quality": 76,
+          "psnr": 34.317,
+          "ssim": 0.96097,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-dizengoff-4fe8953c78-576-0d989b6e6542.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 66030,
+          "quality": 76,
+          "psnr": 37.465,
+          "ssim": 0.9833,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-dizengoff-4fe8953c78-755-b1559de8c6d4.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/city-stays/tel-aviv-jaffa.webp",
+      "sourceSha256": "8c4cdfbe736f280db8c0208cf4d541cf0f6ad33879c4afd988d02d04afcb85c6",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 92582,
+      "flaggedObservations": 14,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 15184,
+          "quality": 82,
+          "psnr": 32.627,
+          "ssim": 0.98741,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-8c4cdfbe73-256-48cf45c970c7.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 22284,
+          "quality": 82,
+          "psnr": 33.435,
+          "ssim": 0.98602,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-8c4cdfbe73-320-0953ce55b977.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 24778,
+          "quality": 76,
+          "psnr": 32.465,
+          "ssim": 0.97819,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-8c4cdfbe73-384-46eeb4bbd410.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 47290,
+          "quality": 76,
+          "psnr": 33.491,
+          "ssim": 0.97635,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-8c4cdfbe73-576-d8fe6651f7a4.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 76922,
+          "quality": 76,
+          "psnr": 36.185,
+          "ssim": 0.9862,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-jaffa-8c4cdfbe73-755-90ec36735bed.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-65-rothschild.webp",
+      "sourceSha256": "a3334c1ba925bdf1f4706fadb31555f10227b3f66622704b3dfdcada599268cf",
+      "sourceWidth": 684,
+      "sourceHeight": 417,
+      "sourceBytes": 64094,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 195,
+          "bytes": 11790,
+          "quality": 76,
+          "psnr": 33.98,
+          "ssim": 0.96799,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-65-rothschild-a3334c1ba9-320-58921cd907b5.webp"
+        },
+        {
+          "width": 384,
+          "height": 234,
+          "bytes": 16212,
+          "quality": 76,
+          "psnr": 34.219,
+          "ssim": 0.96818,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-65-rothschild-a3334c1ba9-384-7c89d6e2cea6.webp"
+        },
+        {
+          "width": 684,
+          "height": 417,
+          "bytes": 52758,
+          "quality": 76,
+          "psnr": 36.654,
+          "ssim": 0.98187,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-65-rothschild-a3334c1ba9-684-41859441db3d.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-center-chic.webp",
+      "sourceSha256": "0828c50c53c5b53723f280d9abc6a9349b79038dda00de26bd5e3e59fa886681",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 61070,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13428,
+          "quality": 76,
+          "psnr": 34.279,
+          "ssim": 0.98195,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-center-chic-0828c50c53-320-9b6196ec0f3b.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 18026,
+          "quality": 76,
+          "psnr": 34.681,
+          "ssim": 0.98007,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-center-chic-0828c50c53-384-ad5e45435472.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 33410,
+          "quality": 76,
+          "psnr": 35.566,
+          "ssim": 0.98131,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-center-chic-0828c50c53-576-94c50957c161.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-cinema.webp",
+      "sourceSha256": "94fc694b8f5b3cfb11cc83d79c6ec8a372bcf367e2f506afbaa1e2f4d60f361a",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 48062,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 7694,
+          "quality": 76,
+          "psnr": 35.605,
+          "ssim": 0.96185,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-cinema-94fc694b8f-320-e926a5bcffc7.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 13424,
+          "quality": 82,
+          "psnr": 37.495,
+          "ssim": 0.97079,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-cinema-94fc694b8f-384-4ea15f018578.webp"
+        },
+        {
+          "width": 576,
+          "height": 385,
+          "bytes": 27842,
+          "quality": 82,
+          "psnr": 37.936,
+          "ssim": 0.96841,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-cinema-94fc694b8f-576-5fa4b7ab6511.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 38464,
+          "quality": 76,
+          "psnr": 38.57,
+          "ssim": 0.97953,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-cinema-94fc694b8f-738-11ecb343da0a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-dan.webp",
+      "sourceSha256": "b8c8ee4a2dad2a9b6c65647fd46e14f1c2d183ec1c00a2e73e963b7db5e79486",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 67560,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 9022,
+          "quality": 76,
+          "psnr": 34.77,
+          "ssim": 0.97864,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-dan-b8c8ee4a2d-320-3a27e7eb617f.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 12656,
+          "quality": 76,
+          "psnr": 35.038,
+          "ssim": 0.97905,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-dan-b8c8ee4a2d-384-e265f74605a8.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 28712,
+          "quality": 76,
+          "psnr": 35.33,
+          "ssim": 0.97887,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-dan-b8c8ee4a2d-576-5d8a5816692c.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-fabric.webp",
+      "sourceSha256": "ba6542d53cd2d74f519a516f8c31a03025cb3ff896588cfad63ad081ee1860b4",
+      "sourceWidth": 755,
+      "sourceHeight": 505,
+      "sourceBytes": 77546,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 15638,
+          "quality": 76,
+          "psnr": 32.482,
+          "ssim": 0.98146,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-fabric-ba6542d53c-320-07d09dddcb0b.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 21164,
+          "quality": 76,
+          "psnr": 32.912,
+          "ssim": 0.9799,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-fabric-ba6542d53c-384-95db38c6508f.webp"
+        },
+        {
+          "width": 576,
+          "height": 385,
+          "bytes": 40088,
+          "quality": 76,
+          "psnr": 33.98,
+          "ssim": 0.97744,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-fabric-ba6542d53c-576-44a55bc1953a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-levinski-market.webp",
+      "sourceSha256": "5201a4577a72a507144d57ff39143e083254a5f3ed3e15401d9342281af11728",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 75784,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 13070,
+          "quality": 76,
+          "psnr": 32.648,
+          "ssim": 0.97395,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-levinski-market-5201a4577a-320-b707e2a250fa.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 17994,
+          "quality": 76,
+          "psnr": 33.05,
+          "ssim": 0.9731,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-levinski-market-5201a4577a-384-b4d3e158b936.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 36560,
+          "quality": 76,
+          "psnr": 33.921,
+          "ssim": 0.96962,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-levinski-market-5201a4577a-576-02e12c8a5404.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-margosa.webp",
+      "sourceSha256": "47fe3d0d85f1de85344b7cf79121b6ac531ab2c6a144aee5f04a31d4ff8fe3ef",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 74092,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 15588,
+          "quality": 82,
+          "psnr": 33.325,
+          "ssim": 0.98004,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-margosa-47fe3d0d85-320-fc8570c8e0c4.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 17354,
+          "quality": 76,
+          "psnr": 32.335,
+          "ssim": 0.97012,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-margosa-47fe3d0d85-384-bf8dd5abf779.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 34592,
+          "quality": 76,
+          "psnr": 33.356,
+          "ssim": 0.96995,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-margosa-47fe3d0d85-576-f4172f0fd60d.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-mulan.webp",
+      "sourceSha256": "aed1d69512636ab48f93f7dd1870ff0a39e0acf6bbf7f1543ff4c59092761042",
+      "sourceWidth": 360,
+      "sourceHeight": 240,
+      "sourceBytes": 9180,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 360,
+          "height": 240,
+          "bytes": 7262,
+          "quality": 76,
+          "psnr": 39.041,
+          "ssim": 0.98398,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-mulan-aed1d69512-360-f9cf0f22ac49.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-rothschild22.webp",
+      "sourceSha256": "63a2d16a5fed89a0c4fafec086bcbbb5de9153c27f91a7d6969adb05962c7459",
+      "sourceWidth": 755,
+      "sourceHeight": 423,
+      "sourceBytes": 88258,
+      "flaggedObservations": 6,
+      "variants": [
+        {
+          "width": 320,
+          "height": 179,
+          "bytes": 23462,
+          "quality": 88,
+          "psnr": 33.212,
+          "ssim": 0.98798,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-rothschild22-63a2d16a5f-320-c911eaecb26f.webp"
+        },
+        {
+          "width": 384,
+          "height": 215,
+          "bytes": 25728,
+          "quality": 82,
+          "psnr": 32.688,
+          "ssim": 0.97574,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-rothschild22-63a2d16a5f-384-5bd677b26393.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 42912,
+          "quality": 76,
+          "psnr": 32.459,
+          "ssim": 0.96028,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-rothschild22-63a2d16a5f-576-954175d45eaf.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-rothschild71.webp",
+      "sourceSha256": "382489ee5f200770e99e82bf66b7fa1b6a89b7afbe2f5e5a9d570c68b9a47a4e",
+      "sourceWidth": 757,
+      "sourceHeight": 503,
+      "sourceBytes": 77994,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11430,
+          "quality": 76,
+          "psnr": 33.535,
+          "ssim": 0.96703,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-rothschild71-382489ee5f-320-bbd9e19d737e.webp"
+        },
+        {
+          "width": 384,
+          "height": 255,
+          "bytes": 15410,
+          "quality": 76,
+          "psnr": 33.87,
+          "ssim": 0.9654,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-rothschild71-382489ee5f-384-b8ca7690acfd.webp"
+        },
+        {
+          "width": 576,
+          "height": 383,
+          "bytes": 32658,
+          "quality": 76,
+          "psnr": 34.655,
+          "ssim": 0.96445,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-rothschild71-382489ee5f-576-db5def695c2a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-royal-beach.webp",
+      "sourceSha256": "7fcecb4ddfdf5a191c4b2ce1ed017225a865299cc0efbb615b00f68ef143caad",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 39190,
+      "flaggedObservations": 6,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 5342,
+          "quality": 76,
+          "psnr": 35.749,
+          "ssim": 0.96328,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-royal-beach-7fcecb4ddf-320-b7ea029d605d.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 7632,
+          "quality": 76,
+          "psnr": 36.046,
+          "ssim": 0.96456,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-royal-beach-7fcecb4ddf-384-1a5ef806bda0.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 17008,
+          "quality": 76,
+          "psnr": 36.621,
+          "ssim": 0.96894,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-royal-beach-7fcecb4ddf-576-5d4c563201a6.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-setai.webp",
+      "sourceSha256": "bb418872049024aa31bec6f05ea86d7683e8c8aee14efa19d743325200de11a8",
+      "sourceWidth": 755,
+      "sourceHeight": 473,
+      "sourceBytes": 64884,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 200,
+          "bytes": 10404,
+          "quality": 76,
+          "psnr": 33.653,
+          "ssim": 0.97197,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-setai-bb41887204-320-94e9f19b52e9.webp"
+        },
+        {
+          "width": 384,
+          "height": 241,
+          "bytes": 14464,
+          "quality": 76,
+          "psnr": 33.993,
+          "ssim": 0.97103,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-setai-bb41887204-384-397e1e023bf6.webp"
+        },
+        {
+          "width": 576,
+          "height": 361,
+          "bytes": 28928,
+          "quality": 76,
+          "psnr": 34.744,
+          "ssim": 0.96785,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-setai-bb41887204-576-b5e965cf593e.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-shalom.webp",
+      "sourceSha256": "d73b491527b9874d5f9fe06b3453937ec680c195be32674e5f61e3fee62d6c96",
+      "sourceWidth": 755,
+      "sourceHeight": 324,
+      "sourceBytes": 71986,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 448,
+          "height": 192,
+          "bytes": 28798,
+          "quality": 82,
+          "psnr": 33.651,
+          "ssim": 0.99221,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-shalom-d73b491527-448-b1e313371138.webp"
+        },
+        {
+          "width": 512,
+          "height": 220,
+          "bytes": 30444,
+          "quality": 76,
+          "psnr": 32.145,
+          "ssim": 0.98671,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-shalom-d73b491527-512-09b6c716d50f.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-tal.webp",
+      "sourceSha256": "a2c7acbcf133ac3b2904542bbcda8d33d29ee20ae9166ce3cb6e61cbc5fcd5fe",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 23880,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 4840,
+          "quality": 76,
+          "psnr": 36.927,
+          "ssim": 0.97516,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-tal-a2c7acbcf1-320-36f7c9333a2d.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 6210,
+          "quality": 76,
+          "psnr": 37.389,
+          "ssim": 0.9754,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-tal-a2c7acbcf1-384-f982f56971df.webp"
+        },
+        {
+          "width": 576,
+          "height": 385,
+          "bytes": 11362,
+          "quality": 76,
+          "psnr": 38.486,
+          "ssim": 0.97626,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-tal-a2c7acbcf1-576-5cd847e6574e.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-trieste.webp",
+      "sourceSha256": "0c2dab77e55fa192ab7cb5dfd6218d90915bd168107bd3937215b018a6641080",
+      "sourceWidth": 755,
+      "sourceHeight": 501,
+      "sourceBytes": 69920,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 212,
+          "bytes": 14210,
+          "quality": 76,
+          "psnr": 32.723,
+          "ssim": 0.98503,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-trieste-0c2dab77e5-320-df5649e0aa54.webp"
+        },
+        {
+          "width": 384,
+          "height": 255,
+          "bytes": 18970,
+          "quality": 76,
+          "psnr": 33.326,
+          "ssim": 0.98393,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-trieste-0c2dab77e5-384-15fabc327a6f.webp"
+        },
+        {
+          "width": 576,
+          "height": 382,
+          "bytes": 36484,
+          "quality": 76,
+          "psnr": 34.53,
+          "ssim": 0.98232,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-trieste-0c2dab77e5-576-30cd4453b13a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/tlv-vera.webp",
+      "sourceSha256": "c8fc14759f96eb323d15390185a27abd0f063906c0169bdba295cd37294ea120",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 116840,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 58284,
+          "quality": 76,
+          "psnr": 32.718,
+          "ssim": 0.97629,
+          "path": "public/images/tel-aviv-stay-responsive/tlv-vera-c8fc14759f-576-4037c0d6b259.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-shabbat-airport.webp",
+      "sourceSha256": "bc6f4f39907235b5c033aff8ab1bf2fd95224bea233a47492aa6ddea6405eb46",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 24396,
+      "flaggedObservations": 30,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 5026,
+          "quality": 76,
+          "psnr": 37.216,
+          "ssim": 0.97588,
+          "path": "public/images/tel-aviv-stay-responsive/featured-shabbat-airport-bc6f4f3990-320-c5f6ac3375dc.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 6604,
+          "quality": 76,
+          "psnr": 37.717,
+          "ssim": 0.97486,
+          "path": "public/images/tel-aviv-stay-responsive/featured-shabbat-airport-bc6f4f3990-384-1c0d9555c8cc.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 9934,
+          "quality": 76,
+          "psnr": 38.413,
+          "ssim": 0.97668,
+          "path": "public/images/tel-aviv-stay-responsive/featured-shabbat-airport-bc6f4f3990-512-0506981b4d97.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/beaches-in-tel-aviv.webp",
+      "sourceSha256": "c1e3f0453ae36465ef72d0334f348ca8f93153e379beb8f7794c5b4d7a1be160",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 66906,
+      "flaggedObservations": 35,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 10738,
+          "quality": 76,
+          "psnr": 34.556,
+          "ssim": 0.96788,
+          "path": "public/images/tel-aviv-stay-responsive/beaches-in-tel-aviv-c1e3f0453a-320-b86a8cb1754e.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 14728,
+          "quality": 76,
+          "psnr": 34.815,
+          "ssim": 0.96857,
+          "path": "public/images/tel-aviv-stay-responsive/beaches-in-tel-aviv-c1e3f0453a-384-62974f13ab92.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 24558,
+          "quality": 76,
+          "psnr": 35.017,
+          "ssim": 0.96954,
+          "path": "public/images/tel-aviv-stay-responsive/beaches-in-tel-aviv-c1e3f0453a-512-a23391205c5c.webp"
+        },
+        {
+          "width": 576,
+          "height": 385,
+          "bytes": 29296,
+          "quality": 76,
+          "psnr": 35.327,
+          "ssim": 0.97067,
+          "path": "public/images/tel-aviv-stay-responsive/beaches-in-tel-aviv-c1e3f0453a-576-c4748b765a18.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 43654,
+          "quality": 76,
+          "psnr": 36.245,
+          "ssim": 0.97602,
+          "path": "public/images/tel-aviv-stay-responsive/beaches-in-tel-aviv-c1e3f0453a-738-d983ac60b8fb.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/best-time-to-visit-israel.webp",
+      "sourceSha256": "5b57ac770c23c789fc20b3d86227c0e9bc9a76179c6fce7393df280e9167f19d",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 88598,
+      "flaggedObservations": 30,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 19868,
+          "quality": 82,
+          "psnr": 32.776,
+          "ssim": 0.98929,
+          "path": "public/images/tel-aviv-stay-responsive/best-time-to-visit-israel-5b57ac770c-320-da7d940da350.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 26698,
+          "quality": 82,
+          "psnr": 33.479,
+          "ssim": 0.98949,
+          "path": "public/images/tel-aviv-stay-responsive/best-time-to-visit-israel-5b57ac770c-384-841bddd91e32.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 34880,
+          "quality": 76,
+          "psnr": 32.83,
+          "ssim": 0.98413,
+          "path": "public/images/tel-aviv-stay-responsive/best-time-to-visit-israel-5b57ac770c-512-9f1b0378d86d.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/museums-in-tel-aviv.webp",
+      "sourceSha256": "96ed5ff74b5f988eef860dc09231311340225984eff0b568baa471e9ef4d89c5",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 54648,
+      "flaggedObservations": 30,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 7760,
+          "quality": 76,
+          "psnr": 35.633,
+          "ssim": 0.96169,
+          "path": "public/images/tel-aviv-stay-responsive/museums-in-tel-aviv-96ed5ff74b-320-804311c29cde.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 13432,
+          "quality": 82,
+          "psnr": 37.429,
+          "ssim": 0.96988,
+          "path": "public/images/tel-aviv-stay-responsive/museums-in-tel-aviv-96ed5ff74b-384-2d1b83721779.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 17610,
+          "quality": 76,
+          "psnr": 36.252,
+          "ssim": 0.96042,
+          "path": "public/images/tel-aviv-stay-responsive/museums-in-tel-aviv-96ed5ff74b-512-94a9dae9e494.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/what-to-eat-in-israel.webp",
+      "sourceSha256": "6158622a7e18d6036243016109ad56155cbfec7d67980967b117856e2e528338",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 92968,
+      "flaggedObservations": 30,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16702,
+          "quality": 76,
+          "psnr": 32.158,
+          "ssim": 0.98167,
+          "path": "public/images/tel-aviv-stay-responsive/what-to-eat-in-israel-6158622a7e-320-9119dc6ef9c0.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21848,
+          "quality": 76,
+          "psnr": 32.736,
+          "ssim": 0.9797,
+          "path": "public/images/tel-aviv-stay-responsive/what-to-eat-in-israel-6158622a7e-384-30d6b857ddbb.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 34182,
+          "quality": 76,
+          "psnr": 33.509,
+          "ssim": 0.97698,
+          "path": "public/images/tel-aviv-stay-responsive/what-to-eat-in-israel-6158622a7e-512-b98d1565c9f8.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/jerusalem-light-rail.webp",
+      "sourceSha256": "2a53521f88217d9a30864af0c6ee252c3e097630b4df15bfc27e71b5a437a187",
+      "sourceWidth": 1200,
+      "sourceHeight": 900,
+      "sourceBytes": 108848,
+      "flaggedObservations": 10,
+      "variants": [
+        {
+          "width": 512,
+          "height": 384,
+          "bytes": 21896,
+          "quality": 76,
+          "psnr": 36.095,
+          "ssim": 0.96529,
+          "path": "public/images/tel-aviv-stay-responsive/jerusalem-light-rail-2a53521f88-512-52db379221bd.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/tel-aviv-light-rail.webp",
+      "sourceSha256": "2a53521f88217d9a30864af0c6ee252c3e097630b4df15bfc27e71b5a437a187",
+      "sourceWidth": 1200,
+      "sourceHeight": 900,
+      "sourceBytes": 108848,
+      "flaggedObservations": 10,
+      "variants": [
+        {
+          "width": 512,
+          "height": 384,
+          "bytes": 21896,
+          "quality": 76,
+          "psnr": 36.095,
+          "ssim": 0.96529,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-light-rail-2a53521f88-512-52db379221bd.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/where-to-stay-tel-aviv-drive.webp",
+      "sourceSha256": "b7110ec46e06f1172409be1b104f2280d79579ecc21f7c9f7aa4adcf869b0e45",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 69484,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 17530,
+          "quality": 76,
+          "psnr": 32.493,
+          "ssim": 0.9786,
+          "path": "public/images/tel-aviv-stay-responsive/where-to-stay-tel-aviv-drive-b7110ec46e-384-99d72ed64cd3.webp"
+        },
+        {
+          "width": 448,
+          "height": 299,
+          "bytes": 22540,
+          "quality": 76,
+          "psnr": 32.918,
+          "ssim": 0.97897,
+          "path": "public/images/tel-aviv-stay-responsive/where-to-stay-tel-aviv-drive-b7110ec46e-448-f0e87291b46a.webp"
+        },
+        {
+          "width": 738,
+          "height": 493,
+          "bytes": 55674,
+          "quality": 76,
+          "psnr": 35.905,
+          "ssim": 0.98827,
+          "path": "public/images/tel-aviv-stay-responsive/where-to-stay-tel-aviv-drive-b7110ec46e-738-d7e85b1c68ec.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/israel-travel-tips-hero.webp",
+      "sourceSha256": "c3e146eb497166ca0d78902c08414ff99bbc415b90edd45ebd8ab42d045460e1",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 82014,
+      "flaggedObservations": 10,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 22038,
+          "quality": 76,
+          "psnr": 32.657,
+          "ssim": 0.9757,
+          "path": "public/images/tel-aviv-stay-responsive/israel-travel-tips-hero-c3e146eb49-384-b700d8e39a46.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/tel-aviv-attractions-hero.webp",
+      "sourceSha256": "a2c7acbcf133ac3b2904542bbcda8d33d29ee20ae9166ce3cb6e61cbc5fcd5fe",
+      "sourceWidth": 738,
+      "sourceHeight": 493,
+      "sourceBytes": 23880,
+      "flaggedObservations": 30,
+      "variants": [
+        {
+          "width": 320,
+          "height": 214,
+          "bytes": 4840,
+          "quality": 76,
+          "psnr": 36.927,
+          "ssim": 0.97516,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-attractions-hero-a2c7acbcf1-320-36f7c9333a2d.webp"
+        },
+        {
+          "width": 384,
+          "height": 257,
+          "bytes": 6210,
+          "quality": 76,
+          "psnr": 37.389,
+          "ssim": 0.9754,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-attractions-hero-a2c7acbcf1-384-f982f56971df.webp"
+        },
+        {
+          "width": 512,
+          "height": 342,
+          "bytes": 9540,
+          "quality": 76,
+          "psnr": 38.378,
+          "ssim": 0.97717,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-attractions-hero-a2c7acbcf1-512-6a7adf2ae9fc.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-refresh-jaffa-port-v4-medium.webp",
+      "sourceSha256": "2af1e7180c0af22d975095496cd1a5c18b64078896c391ef5a375ecb3b192925",
+      "sourceWidth": 1600,
+      "sourceHeight": 800,
+      "sourceBytes": 218244,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 448,
+          "height": 224,
+          "bytes": 22730,
+          "quality": 82,
+          "psnr": 33.534,
+          "ssim": 0.97079,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-jaffa-port-v4-medium-2af1e7180c-448-e09bf5cdbbb6.webp"
+        },
+        {
+          "width": 640,
+          "height": 320,
+          "bytes": 46178,
+          "quality": 82,
+          "psnr": 34.287,
+          "ssim": 0.97086,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-jaffa-port-v4-medium-2af1e7180c-640-5d1dc15fea07.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-refresh-tel-aviv-coastline-medium.webp",
+      "sourceSha256": "0af8b080b2b89760a67c57d0bc4d65d03accdaf9396a392a62a93978afaab505",
+      "sourceWidth": 1536,
+      "sourceHeight": 512,
+      "sourceBytes": 100556,
+      "flaggedObservations": 6,
+      "variants": [
+        {
+          "width": 576,
+          "height": 192,
+          "bytes": 11816,
+          "quality": 76,
+          "psnr": 34.435,
+          "ssim": 0.97676,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-coastline-medium-0af8b080b2-576-29972fb82e01.webp"
+        },
+        {
+          "width": 1088,
+          "height": 363,
+          "bytes": 36292,
+          "quality": 76,
+          "psnr": 35.917,
+          "ssim": 0.97963,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-coastline-medium-0af8b080b2-1088-bf5659fafc38.webp"
+        },
+        {
+          "width": 1216,
+          "height": 405,
+          "bytes": 43554,
+          "quality": 76,
+          "psnr": 36.181,
+          "ssim": 0.97998,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-coastline-medium-0af8b080b2-1216-85ea0562c7a4.webp"
+        },
+        {
+          "width": 1536,
+          "height": 512,
+          "bytes": 64794,
+          "quality": 76,
+          "psnr": 36.76,
+          "ssim": 0.98288,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-coastline-medium-0af8b080b2-1536-067482f8e2ae.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-refresh-tel-aviv-coastline-v2-medium.webp",
+      "sourceSha256": "e1b9776fdb467895a2d10cd414cc55754736c9bbd177e1bade2329c0dc9a5e5c",
+      "sourceWidth": 1800,
+      "sourceHeight": 600,
+      "sourceBytes": 214760,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 832,
+          "height": 277,
+          "bytes": 28712,
+          "quality": 76,
+          "psnr": 34.373,
+          "ssim": 0.97642,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-coastline-v2-medium-e1b9776fdb-832-e2f13ff64add.webp"
+        },
+        {
+          "width": 1216,
+          "height": 405,
+          "bytes": 59088,
+          "quality": 76,
+          "psnr": 35.157,
+          "ssim": 0.97759,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-coastline-v2-medium-e1b9776fdb-1216-852c35eadc47.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-refresh-tel-aviv-sarona-medium.webp",
+      "sourceSha256": "40b3343b3730578883d4be8896d3486b6fcb98a3f5e7e6b84e68318f64faa784",
+      "sourceWidth": 1280,
+      "sourceHeight": 720,
+      "sourceBytes": 217012,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 576,
+          "height": 324,
+          "bytes": 40894,
+          "quality": 76,
+          "psnr": 33.468,
+          "ssim": 0.97766,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-sarona-medium-40b3343b37-576-104dcbf923b9.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-refresh-tel-aviv-sarona-v4-medium.webp",
+      "sourceSha256": "4fa829edeacc168fd5b2f18360bff08a0c8113d9b959a41f9ea153caf369037a",
+      "sourceWidth": 1600,
+      "sourceHeight": 800,
+      "sourceBytes": 239782,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 448,
+          "height": 224,
+          "bytes": 22978,
+          "quality": 76,
+          "psnr": 33.007,
+          "ssim": 0.97494,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-sarona-v4-medium-4fa829edea-448-87f8d27d2374.webp"
+        },
+        {
+          "width": 640,
+          "height": 320,
+          "bytes": 47662,
+          "quality": 76,
+          "psnr": 33.398,
+          "ssim": 0.97848,
+          "path": "public/images/tel-aviv-stay-responsive/hero-refresh-tel-aviv-sarona-v4-medium-4fa829edea-640-7d9c000a611e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-tel-aviv-large.webp",
+      "sourceSha256": "1161ff80b4610f028873fbafa09b311ee18d880ca6ebbe1f97f6993a74a1f51c",
+      "sourceWidth": 1920,
+      "sourceHeight": 872,
+      "sourceBytes": 141776,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 448,
+          "height": 203,
+          "bytes": 9796,
+          "quality": 76,
+          "psnr": 35.643,
+          "ssim": 0.96823,
+          "path": "public/images/tel-aviv-stay-responsive/hero-tel-aviv-large-1161ff80b4-448-0f59e4d0e0c5.webp"
+        },
+        {
+          "width": 896,
+          "height": 407,
+          "bytes": 35220,
+          "quality": 76,
+          "psnr": 36.528,
+          "ssim": 0.96956,
+          "path": "public/images/tel-aviv-stay-responsive/hero-tel-aviv-large-1161ff80b4-896-ab7a85f9364c.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-tel-aviv.webp",
+      "sourceSha256": "96bc09852913cb327080b893dc6ab28f47ce8e51a48c791a7228af21a0a89942",
+      "sourceWidth": 1920,
+      "sourceHeight": 872,
+      "sourceBytes": 150768,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 448,
+          "height": 203,
+          "bytes": 9842,
+          "quality": 76,
+          "psnr": 35.449,
+          "ssim": 0.96679,
+          "path": "public/images/tel-aviv-stay-responsive/hero-tel-aviv-96bc098529-448-1948a89ed1c6.webp"
+        },
+        {
+          "width": 640,
+          "height": 291,
+          "bytes": 18892,
+          "quality": 76,
+          "psnr": 35.977,
+          "ssim": 0.96679,
+          "path": "public/images/tel-aviv-stay-responsive/hero-tel-aviv-96bc098529-640-f78ee008774a.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/tel-aviv-coast.webp",
+      "sourceSha256": "88fa8dd08ecf33680c70b3c9184dddc9b9df46219ee2621028c09e16c3baa33f",
+      "sourceWidth": 1200,
+      "sourceHeight": 675,
+      "sourceBytes": 133428,
+      "flaggedObservations": 18,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 8956,
+          "quality": 82,
+          "psnr": 36.673,
+          "ssim": 0.96141,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-coast-88fa8dd08e-320-7f803eaf73aa.webp"
+        },
+        {
+          "width": 576,
+          "height": 324,
+          "bytes": 32510,
+          "quality": 82,
+          "psnr": 37.206,
+          "ssim": 0.96944,
+          "path": "public/images/tel-aviv-stay-responsive/tel-aviv-coast-88fa8dd08e-576-b92f287ed587.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/beachfront.webp",
+      "sourceSha256": "b874a69e6f3b54a3b61605f0a3ca92608cbbc7a2e5fb2b1cf86258a1f5a4b8d7",
+      "sourceWidth": 755,
+      "sourceHeight": 439,
+      "sourceBytes": 65468,
+      "flaggedObservations": 26,
+      "variants": [
+        {
+          "width": 256,
+          "height": 149,
+          "bytes": 9422,
+          "quality": 82,
+          "psnr": 32.25,
+          "ssim": 0.98429,
+          "path": "public/images/tel-aviv-stay-responsive/beachfront-b874a69e6f-256-08a0e99b8ec1.webp"
+        },
+        {
+          "width": 384,
+          "height": 223,
+          "bytes": 15262,
+          "quality": 76,
+          "psnr": 32.243,
+          "ssim": 0.97878,
+          "path": "public/images/tel-aviv-stay-responsive/beachfront-b874a69e6f-384-a04f60253854.webp"
+        },
+        {
+          "width": 448,
+          "height": 260,
+          "bytes": 20152,
+          "quality": 76,
+          "psnr": 32.68,
+          "ssim": 0.97835,
+          "path": "public/images/tel-aviv-stay-responsive/beachfront-b874a69e6f-448-597aa9d122fb.webp"
+        },
+        {
+          "width": 512,
+          "height": 298,
+          "bytes": 25380,
+          "quality": 76,
+          "psnr": 33.092,
+          "ssim": 0.97841,
+          "path": "public/images/tel-aviv-stay-responsive/beachfront-b874a69e6f-512-0afa9b89aa53.webp"
+        },
+        {
+          "width": 755,
+          "height": 439,
+          "bytes": 51586,
+          "quality": 76,
+          "psnr": 35.632,
+          "ssim": 0.98802,
+          "path": "public/images/tel-aviv-stay-responsive/beachfront-b874a69e6f-755-9073bc8647d6.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/dizengoff.webp",
+      "sourceSha256": "e0468bab6cc1407d5d5d7cd9676fbb7346ce18ec2ba3f3ee96df897a5977906c",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 76540,
+      "flaggedObservations": 26,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 12870,
+          "quality": 76,
+          "psnr": 33.581,
+          "ssim": 0.96808,
+          "path": "public/images/tel-aviv-stay-responsive/dizengoff-e0468bab6c-320-1f262cc143a3.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 17778,
+          "quality": 76,
+          "psnr": 33.974,
+          "ssim": 0.96642,
+          "path": "public/images/tel-aviv-stay-responsive/dizengoff-e0468bab6c-384-3724b310a408.webp"
+        },
+        {
+          "width": 512,
+          "height": 288,
+          "bytes": 28726,
+          "quality": 76,
+          "psnr": 34.344,
+          "ssim": 0.96224,
+          "path": "public/images/tel-aviv-stay-responsive/dizengoff-e0468bab6c-512-4891460b09d9.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 34986,
+          "quality": 76,
+          "psnr": 34.428,
+          "ssim": 0.96028,
+          "path": "public/images/tel-aviv-stay-responsive/dizengoff-e0468bab6c-576-e27be3948ce9.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 62658,
+          "quality": 76,
+          "psnr": 36.449,
+          "ssim": 0.97852,
+          "path": "public/images/tel-aviv-stay-responsive/dizengoff-e0468bab6c-755-88cc0e55bc8b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/florentin.webp",
+      "sourceSha256": "a3c9359cf6d64fec9be38783e3e1cca8c37a521252a771d11d304730a4a60258",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 79700,
+      "flaggedObservations": 40,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 10732,
+          "quality": 76,
+          "psnr": 32.262,
+          "ssim": 0.98688,
+          "path": "public/images/tel-aviv-stay-responsive/florentin-a3c9359cf6-256-c82174300857.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 20396,
+          "quality": 76,
+          "psnr": 33.228,
+          "ssim": 0.98431,
+          "path": "public/images/tel-aviv-stay-responsive/florentin-a3c9359cf6-384-39fadf54d6da.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 32430,
+          "quality": 76,
+          "psnr": 33.876,
+          "ssim": 0.98218,
+          "path": "public/images/tel-aviv-stay-responsive/florentin-a3c9359cf6-512-2b71b2b32eb3.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 38924,
+          "quality": 76,
+          "psnr": 34.209,
+          "ssim": 0.98065,
+          "path": "public/images/tel-aviv-stay-responsive/florentin-a3c9359cf6-576-d74ad61ed634.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 64524,
+          "quality": 76,
+          "psnr": 36.42,
+          "ssim": 0.98943,
+          "path": "public/images/tel-aviv-stay-responsive/florentin-a3c9359cf6-755-f9ae0e3ec0e0.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/jaffa.webp",
+      "sourceSha256": "0ae7fb0410cc3bb1ec59d5db3e7893e7e7c2b12b9435ebe2c10b558485ce7317",
+      "sourceWidth": 755,
+      "sourceHeight": 385,
+      "sourceBytes": 68256,
+      "flaggedObservations": 19,
+      "variants": [
+        {
+          "width": 320,
+          "height": 163,
+          "bytes": 11884,
+          "quality": 82,
+          "psnr": 34.078,
+          "ssim": 0.96822,
+          "path": "public/images/tel-aviv-stay-responsive/jaffa-0ae7fb0410-320-44f8ffde3025.webp"
+        },
+        {
+          "width": 448,
+          "height": 228,
+          "bytes": 23018,
+          "quality": 82,
+          "psnr": 35.013,
+          "ssim": 0.96986,
+          "path": "public/images/tel-aviv-stay-responsive/jaffa-0ae7fb0410-448-04ba57e76577.webp"
+        },
+        {
+          "width": 512,
+          "height": 261,
+          "bytes": 29566,
+          "quality": 82,
+          "psnr": 35.325,
+          "ssim": 0.97047,
+          "path": "public/images/tel-aviv-stay-responsive/jaffa-0ae7fb0410-512-47c5542cc036.webp"
+        },
+        {
+          "width": 755,
+          "height": 385,
+          "bytes": 52616,
+          "quality": 76,
+          "psnr": 35.455,
+          "ssim": 0.97648,
+          "path": "public/images/tel-aviv-stay-responsive/jaffa-0ae7fb0410-755-454ad6bec412.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/kerem-hateimanim.webp",
+      "sourceSha256": "3297b1bf6251f0743b5e73b8ae9bfb3417d32d023c5b119404da170814d6a8d9",
+      "sourceWidth": 755,
+      "sourceHeight": 566,
+      "sourceBytes": 100428,
+      "flaggedObservations": 34,
+      "variants": [
+        {
+          "width": 256,
+          "height": 192,
+          "bytes": 12600,
+          "quality": 76,
+          "psnr": 32.414,
+          "ssim": 0.98053,
+          "path": "public/images/tel-aviv-stay-responsive/kerem-hateimanim-3297b1bf62-256-53c66c29d2cf.webp"
+        },
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 25298,
+          "quality": 76,
+          "psnr": 33.221,
+          "ssim": 0.97901,
+          "path": "public/images/tel-aviv-stay-responsive/kerem-hateimanim-3297b1bf62-384-324b63eeb415.webp"
+        },
+        {
+          "width": 512,
+          "height": 384,
+          "bytes": 41144,
+          "quality": 76,
+          "psnr": 33.792,
+          "ssim": 0.97776,
+          "path": "public/images/tel-aviv-stay-responsive/kerem-hateimanim-3297b1bf62-512-806d86b6d37d.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 49544,
+          "quality": 76,
+          "psnr": 33.979,
+          "ssim": 0.97721,
+          "path": "public/images/tel-aviv-stay-responsive/kerem-hateimanim-3297b1bf62-576-ee8d014c3348.webp"
+        },
+        {
+          "width": 755,
+          "height": 566,
+          "bytes": 81676,
+          "quality": 76,
+          "psnr": 36.333,
+          "ssim": 0.98633,
+          "path": "public/images/tel-aviv-stay-responsive/kerem-hateimanim-3297b1bf62-755-b809162af752.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/neve-tzedek.webp",
+      "sourceSha256": "573669ded0f9ba048f811f3e952fb5df489c2da8c4d710bf2832ecfa764be9da",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 100758,
+      "flaggedObservations": 31,
+      "variants": [
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 13610,
+          "quality": 82,
+          "psnr": 33.329,
+          "ssim": 0.98328,
+          "path": "public/images/tel-aviv-stay-responsive/neve-tzedek-573669ded0-256-a8018b120cb6.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23056,
+          "quality": 76,
+          "psnr": 32.634,
+          "ssim": 0.97082,
+          "path": "public/images/tel-aviv-stay-responsive/neve-tzedek-573669ded0-384-6cd39538daa7.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 39100,
+          "quality": 76,
+          "psnr": 33.189,
+          "ssim": 0.97105,
+          "path": "public/images/tel-aviv-stay-responsive/neve-tzedek-573669ded0-512-5cc7a1ce13d7.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 48138,
+          "quality": 76,
+          "psnr": 33.497,
+          "ssim": 0.97193,
+          "path": "public/images/tel-aviv-stay-responsive/neve-tzedek-573669ded0-576-21aeb9001107.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 81084,
+          "quality": 76,
+          "psnr": 35.47,
+          "ssim": 0.9815,
+          "path": "public/images/tel-aviv-stay-responsive/neve-tzedek-573669ded0-755-4c3591ce1375.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/old-north.webp",
+      "sourceSha256": "456b14852820f8efdaf9a7d05d00e86e622bb84a27ee12073b8c6698424456e2",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 87424,
+      "flaggedObservations": 31,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 17694,
+          "quality": 82,
+          "psnr": 33.014,
+          "ssim": 0.98239,
+          "path": "public/images/tel-aviv-stay-responsive/old-north-456b148528-320-79bfbe7a9b03.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 24686,
+          "quality": 82,
+          "psnr": 33.511,
+          "ssim": 0.9815,
+          "path": "public/images/tel-aviv-stay-responsive/old-north-456b148528-384-ba586c16c703.webp"
+        },
+        {
+          "width": 448,
+          "height": 252,
+          "bytes": 26454,
+          "quality": 76,
+          "psnr": 32.239,
+          "ssim": 0.97131,
+          "path": "public/images/tel-aviv-stay-responsive/old-north-456b148528-448-b1804331d8ef.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 41188,
+          "quality": 76,
+          "psnr": 32.778,
+          "ssim": 0.97249,
+          "path": "public/images/tel-aviv-stay-responsive/old-north-456b148528-576-681db9d48512.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 69652,
+          "quality": 76,
+          "psnr": 34.935,
+          "ssim": 0.98431,
+          "path": "public/images/tel-aviv-stay-responsive/old-north-456b148528-755-4a2bcf0c58ed.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/tel-aviv/rothschild.webp",
+      "sourceSha256": "2876a7a17710a40150ef2e5cc657996ca1a03a638494a1fb6fac68f833d8d559",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 92402,
+      "flaggedObservations": 31,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 15620,
+          "quality": 76,
+          "psnr": 32.842,
+          "ssim": 0.97421,
+          "path": "public/images/tel-aviv-stay-responsive/rothschild-2876a7a177-320-ad9c1b0e2d13.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 21740,
+          "quality": 76,
+          "psnr": 33.171,
+          "ssim": 0.97218,
+          "path": "public/images/tel-aviv-stay-responsive/rothschild-2876a7a177-384-5bb137e932e2.webp"
+        },
+        {
+          "width": 448,
+          "height": 252,
+          "bytes": 29004,
+          "quality": 76,
+          "psnr": 33.568,
+          "ssim": 0.97287,
+          "path": "public/images/tel-aviv-stay-responsive/rothschild-2876a7a177-448-d432e3e5be20.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 44804,
+          "quality": 76,
+          "psnr": 33.854,
+          "ssim": 0.97194,
+          "path": "public/images/tel-aviv-stay-responsive/rothschild-2876a7a177-576-b70386cb1ae2.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 75356,
+          "quality": 76,
+          "psnr": 35.789,
+          "ssim": 0.98193,
+          "path": "public/images/tel-aviv-stay-responsive/rothschild-2876a7a177-755-a10935ef8b5c.webp"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/card-jaffa-420-C79Ik9vc.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/taxi-in-tel-aviv-44a5c4426c-420-C4wHsnZg.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/beachfront/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/dizengoff-city-center/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/florentin/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/jaffa/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/kerem-hateimanim/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/neve-tzedek/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/old-north-port/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/rothschild-boulevard/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-tel-aviv/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/card-jaffa-420-C79Ik9vc.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/taxi-in-tel-aviv-44a5c4426c-420-C4wHsnZg.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/jaffa/",
+      "src": "/assets/card-jaffa-420-C79Ik9vc.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/beachfront/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/dizengoff-city-center/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/florentin/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/jaffa/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/kerem-hateimanim/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/neve-tzedek/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/old-north-port/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/rothschild-boulevard/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-tel-aviv/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/card-jaffa-420-C79Ik9vc.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/taxi-in-tel-aviv-44a5c4426c-420-C4wHsnZg.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/beachfront/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/dizengoff-city-center/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/florentin/",
+      "src": "/assets/taxi-in-tel-aviv-44a5c4426c-420-C4wHsnZg.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/florentin/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/jaffa/",
+      "src": "/assets/card-jaffa-420-C79Ik9vc.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/jaffa/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/kerem-hateimanim/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/neve-tzedek/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/old-north-port/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/tel-aviv/rothschild-boulevard/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-tel-aviv/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    }
+  ]
+}

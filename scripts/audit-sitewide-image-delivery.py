@@ -330,7 +330,7 @@ def self_test():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", choices=("full", "homepage"), default="full")
+    parser.add_argument("--scope", choices=("full", "homepage", "tel-aviv-stays"), default="full")
     parser.add_argument("--workers", type=int, choices=(1, 2, 4), default=2)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -345,6 +345,10 @@ def main():
         raise RuntimeError("Unexpected sitemap coverage or origin")
     if args.scope == "homepage":
         paths = ["/"]
+    if args.scope == "tel-aviv-stays":
+        paths = [p for p in paths if p.startswith("/accommodation/tel-aviv/") or p == "/travel-blog/where-to-stay-in-tel-aviv/"]
+        if len(paths) != 10:
+            raise RuntimeError("Expected Tel Aviv hub, eight neighborhoods and editorial guide")
     profiles = PROFILES
     rows, coverage = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
