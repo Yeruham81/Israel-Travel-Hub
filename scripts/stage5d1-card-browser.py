@@ -65,8 +65,9 @@ with sync_playwright() as p:
         links=page.locator('a[href*="/travel-blog/?topic="]')
         assert links.count()>0,"No topic filters"
         target=links.first.get_attribute("href")
-        page.goto(origin+target,wait_until="load")
-        page.wait_for_timeout(500)
+        links.first.click()
+        page.wait_for_url("**"+target,timeout=15000)
+        page.wait_for_function("(count) => document.querySelectorAll('[data-testid=guide-directory-card]').length < count",arg=len(rows),timeout=15000)
         filtered=page.evaluate(snap)
         check(filtered)
         assert len(filtered)<len(rows),"Filter did not change result"
