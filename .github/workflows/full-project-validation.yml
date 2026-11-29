@@ -211,6 +211,10 @@ jobs:
       - name: Check TypeScript including unused declarations
         run: npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
 
+      - name: Inventory remaining indexing assertions in all tracked tests
+        run: |
+          git grep -n -i -E 'noindex|VITE_INDEXABLE' -- ':(glob)**/*.test.*' ':(glob)**/*.spec.*' vitest.config.ts || test "$?" -eq 1
+
       - name: Run regression tests (editorial layout checks on manual runs only)
         env:
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
