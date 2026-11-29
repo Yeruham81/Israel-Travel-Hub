@@ -29,7 +29,6 @@ def instrumentation():
                 modules: Object.entries(chunk.modules).map(([id, module]) => ({
                   id: id.replace(process.cwd(), ""),
                   renderedLength: module.renderedLength,
-                  originalLength: module.originalLength,
                 })),
               }]
             : [],
@@ -80,7 +79,7 @@ def candidate():
     )
     patch("scripts/generate-guide-directory.mjs",
           '    guideDirectory: "DirectoryEntry[]",',
-          '    guideHeroPhotos: "Record<string, { src: string; alt: string }>",\n    guideDirectory: "DirectoryEntry[]",')
+          '    guideHeroPhotos: "Record<string, DirectoryPhoto>",\n    guideDirectory: "DirectoryEntry[]",')
     Path("src/lib/guide-hero-photos.ts").write_text(
         'import { guideHeroPhotos } from "@/data/generated/guide-directory";\n\n'
         'export type GuideHeroPhoto = { src: string; alt: string };\n\n'
