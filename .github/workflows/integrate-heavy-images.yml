@@ -21,7 +21,7 @@ jobs:
   audit:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'perf/heavy-image-delivery'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     env:
       CI: "true"
       HOSTINGER_STATIC_BUILD: "true"
@@ -51,7 +51,7 @@ jobs:
           python -m pip install --disable-pip-version-check "playwright>=1.51,<2" "Pillow>=11,<13" "numpy>=2,<3"
           python -m playwright install --with-deps chromium
       - name: Measure all canonical pages in four display profiles
-        run: python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+        run: python scripts/audit-sitewide-image-delivery.py --scope full --workers 2
       - name: Trial quality-qualified heavy image reductions
         run: python scripts/probe-heavy-image-delivery.py
       - name: Prepare image components and candidate registry
@@ -70,7 +70,7 @@ jobs:
             npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
             bash scripts/build-validated-static.sh
             rm -rf sitewide-image-report
-            python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+            python scripts/audit-sitewide-image-delivery.py --scope full --workers 2
             if python scripts/compare-heavy-images.py "$RUNNER_TEMP/heavy-baseline/samples.json" sitewide-image-report/samples.json; then
               break
             fi
@@ -101,7 +101,7 @@ jobs:
               mv .output/public "$RUNNER_TEMP/heavy-candidate-export"
               cp -a "$RUNNER_TEMP/heavy-baseline-export" .output/public
               rm -rf sitewide-image-report
-              python scripts/audit-sitewide-image-delivery.py --scope full --workers 4
+              python scripts/audit-sitewide-image-delivery.py --scope full --workers 2
               mv sitewide-image-report "$RUNNER_TEMP/heavy-baseline"
               rm -rf .output/public
               mv "$RUNNER_TEMP/heavy-candidate-export" .output/public
