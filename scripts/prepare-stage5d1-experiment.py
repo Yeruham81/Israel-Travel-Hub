@@ -19,10 +19,10 @@ p.write_text(s)
 p=Path("src/routes/travel-blog.index.tsx")
 s=p.read_text()
 s=replace_once(s,'  const guides = filterGuides("", activeTopic);','''  const originalGuides = filterGuides("", activeTopic);
-  const auditOrder = import.meta.env.VITE_STAGE5D1_ORDER;
+  const auditOrder = import.meta.env["VITE_STAGE5D1_ORDER"];
   const offset = auditOrder === "rotated" && !activeTopic ? Math.min(7, Math.max(0, originalGuides.length - 1)) : 0;
   const guides = [...originalGuides.slice(offset), ...originalGuides.slice(0, offset)];
-  const auditPolicy = import.meta.env.VITE_STAGE5D1_POLICY;
+  const auditPolicy = import.meta.env["VITE_STAGE5D1_POLICY"];
   const firstPhotoIndex = guides.findIndex((guide) => !!guide.photo);''')
 s=replace_once(s,'picturedGuides.map(({ guide, cardPhoto }) => (','picturedGuides.map(({ guide, cardPhoto }, index) => (')
 s=replace_once(s,'              responsiveSrcSet={travelBlogHubImageSets[cardPhoto?.src ?? ""]}','''              responsiveSrcSet={travelBlogHubImageSets[cardPhoto?.src ?? ""]}
