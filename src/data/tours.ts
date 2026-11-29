@@ -4,7 +4,9 @@ import type { GuidePhoto } from "@/data/travelGuides";
 import type { ShoreReadingGuide } from "@/data/shoreReading";
 import { migrationPhotos as migration } from "@/data/guideMigrationPhotos";
 import { airportTransferPhotos as airport } from "@/data/airportTransfers";
-import { jerusalemAreaGuides, telAvivAreaGuides } from "@/data/content";
+import { mahaneYehudaTourPhoto, florentinTourPhoto } from "@/data/neighborhood-tour-photos";
+import type { TourCategoryId } from "@/data/tour-category-paths";
+export { tourCategoryPaths, type TourCategoryId } from "@/data/tour-category-paths";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
 import jaffa from "@/assets/tel-aviv/jaffa.webp";
 import neveTzedek from "@/assets/tel-aviv/neve-tzedek.webp";
@@ -84,20 +86,6 @@ import golanElAl from "@/assets/golan/el-al-waterfall.jpg";
 import golanKatzrin from "@/assets/golan/katzrin.jpg";
 import golanLandscape from "@/assets/golan/golan-landscape.jpg";
 
-export const tourCategoryPaths = {
-  jerusalem: "/tours/jerusalem/",
-  "tel-aviv-jaffa": "/tours/tel-aviv-jaffa/",
-  "masada-dead-sea": "/tours/masada-dead-sea/",
-  "bethlehem-jericho": "/tours/bethlehem-jericho-jordan-river/",
-  "nazareth-galilee": "/tours/nazareth-sea-of-galilee/",
-  "northern-coast": "/tours/caesarea-haifa-acre/",
-  "negev-ramon": "/tours/negev-desert-ramon-crater/",
-  "golan-heights": "/tours/golan-heights/",
-  "food-markets": "/tours/food-market-tours/",
-  "eilat-red-sea": "/tours/eilat-red-sea/",
-} as const;
-export type TourCategoryId = keyof typeof tourCategoryPaths;
-
 export const tourPhotos: Record<string, GuidePhoto> = {
   "my-jerusalem-day": {
     src: "/images/jerusalem/mount-zion/mount-zion-hillside.webp",
@@ -160,7 +148,7 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     alt: "Old Jaffa's historic buildings above the Mediterranean harbour",
     sourceUrl: "",
   },
-  "tel-aviv-street-art": telAvivAreaGuides.find((n) => n.id === "telaviv-florentin")!.photo,
+  "tel-aviv-street-art": florentinTourPhoto,
   "old-jaffa-walk": {
     src: "/images/attractions/tel-aviv-jaffa.webp",
     alt: "Boats and historic stone buildings in Jaffa harbor",
@@ -358,7 +346,7 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     src: "/images/attractions/sea-of-galilee.webp",
     alt: "Sea of Galilee at the foot of the Golan Heights, a scenic route toward the northern plateau",
   },
-  "mahane-yehuda-tasting": jerusalemAreaGuides.find((n) => n.id === "mahane-yehuda")!.photo,
+  "mahane-yehuda-tasting": mahaneYehudaTourPhoto,
   "eilat-glass-bottom-boat": {
     src: "/images/attractions/eilat.webp",
     alt: "Eilat waterfront and the Red Sea, illustrating a boat cruise",

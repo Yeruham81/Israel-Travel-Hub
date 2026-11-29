@@ -23,7 +23,7 @@ import {
   privateDriverHero,
   privateDriverJourneys,
 } from "@/data/privateDriver";
-import { PRIVATE_DRIVER_CHECK_DATE } from "@/data/registry";
+import { PRIVATE_DRIVER_CHECK_DATE } from "@/data/transport-basics";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { portTransferPrefill } from "@/lib/shore-services";
 import { parsePrivateDriverSearch, privateTourPrefill } from "@/lib/private-driver-search";

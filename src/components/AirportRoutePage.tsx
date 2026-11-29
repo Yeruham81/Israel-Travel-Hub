@@ -16,11 +16,8 @@ import {
 import { getShorePort } from "@/data/shoreExcursions";
 import { airportTransferNav } from "@/data/nav";
 import { AirportBookingPlatforms } from "@/components/AirportBookingPlatforms";
-import {
-  airportTransferRoutes,
-  travelGuidePaths,
-  type AirportTransferRouteId,
-} from "@/data/registry";
+import { airportTransferRoutes, type AirportTransferRouteId } from "@/data/registry";
+import { travelGuidePaths } from "@/data/travel-guide-paths";
 import { CANONICAL_ORIGIN, jsonLd, pageMeta, websiteReference } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 import { CompactCurrencyEquivalents } from "@/components/CurrencyRates";

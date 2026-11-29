@@ -11,12 +11,8 @@ export { guideTopics, type GuideTopicId } from "@/data/guide-topics";
 import { itineraries, itineraryIds } from "@/data/israelItineraries";
 import { migrationPhotos } from "@/data/guideMigrationPhotos";
 import type { LinkProps } from "@tanstack/react-router";
-import {
-  travelGuidePaths,
-  AIRALO_COMPATIBILITY_AFFILIATE_URL,
-  AIRALO_MENA_AFFILIATE_URL,
-  type TravelGuideId,
-} from "@/data/registry";
+import { travelGuidePaths, type TravelGuideId } from "@/data/travel-guide-paths";
+import { AIRALO_COMPATIBILITY_AFFILIATE_URL, AIRALO_MENA_AFFILIATE_URL } from "@/data/registry";
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { airportJourneyGuides } from "@/data/airportJourneyGuides";
 import { cityStayGuides, tiberiasStayGuide, deadSeaStayGuide } from "@/data/content";

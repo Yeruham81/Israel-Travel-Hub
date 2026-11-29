@@ -1,5 +1,6 @@
 import { airportTransferPhotos as photos } from "@/data/airportTransfers";
-import { privateDriverServices, travelGuidePaths } from "@/data/registry";
+import { privateDriverServices } from "@/data/transport-basics";
+import { travelGuidePaths } from "@/data/travel-guide-paths";
 import jerusalemRoadPhoto from "@/assets/road-to-jerusalem.jpg";
 import scenicDrivePhoto from "@/assets/home/road-trip.webp";
 import localBusesPhoto from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";

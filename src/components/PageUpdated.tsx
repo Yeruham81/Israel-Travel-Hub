@@ -1,4 +1,4 @@
-import { formatCheckDate } from "@/data/registry";
+import { formatCheckDate } from "@/data/check-date";
 
 /** Keep the precise machine-readable date while displaying only month and year. */
 export function PageUpdated({ date }: { date: string }) {

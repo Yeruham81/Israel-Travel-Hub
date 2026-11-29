@@ -19,7 +19,8 @@ import {
   type AttractionDestinationContent,
 } from "@/components/AttractionDestinationPage";
 import { eilatSite } from "@/data/eilatSite";
-import { affiliateConfig, travelGuidePaths } from "@/data/registry";
+import { affiliateConfig } from "@/data/registry";
+import { travelGuidePaths } from "@/data/travel-guide-paths";
 import { recordOutboundClick } from "@/lib/outbound";
 import timnaPhoto from "@/assets/home/timna-park-feature-optimized.webp";
 import mountainsPhoto from "@/assets/home/hero-eilat-mountains-large.webp";

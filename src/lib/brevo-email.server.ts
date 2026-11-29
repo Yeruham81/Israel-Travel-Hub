@@ -1,4 +1,4 @@
-import { airportTransferContact } from "@/data/registry";
+import { airportTransferContact } from "@/data/transport-basics";
 
 export type QuoteEmail = {
   requestId: string;

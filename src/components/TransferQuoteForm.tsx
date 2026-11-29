@@ -4,7 +4,7 @@ import { PrivacyInformationLink } from "@/components/PrivacyInformationLink";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { airportTransferRates } from "@/data/registry";
+import { airportTransferRates } from "@/data/transport-basics";
 import { QuoteFormIntro } from "@/components/QuoteFormIntro";
 import {
   buildAirportDropoffMessage,

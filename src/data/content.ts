@@ -3,11 +3,11 @@
  * Property records, sources and all booking links live in registry.ts.
  */
 import type { LinkProps } from "@tanstack/react-router";
+import { mahaneYehudaTourPhoto, florentinTourPhoto } from "@/data/neighborhood-tour-photos";
 import type { ResortHotelFacts } from "@/data/registry";
 import downtownPhoto from "@/assets/jerusalem/downtown.webp";
 import mamillaPhoto from "@/assets/jerusalem/mamilla.webp";
 import jerusalemSkylinePhoto from "@/assets/home/jerusalem-old-city.webp";
-import marketPhoto from "@/assets/jerusalem/mahane-yehuda.webp";
 import eastJerusalemPhoto from "@/assets/jerusalem/east-jerusalem.webp";
 import germanColonyPhoto from "@/assets/jerusalem/german-colony.webp";
 import telAvivBeachfrontPhoto from "@/assets/tel-aviv/beachfront.webp";
@@ -15,7 +15,6 @@ import dizengoffPhoto from "@/assets/tel-aviv/dizengoff.webp";
 import oldNorthPhoto from "@/assets/tel-aviv/old-north.webp";
 import neveTzedekPhoto from "@/assets/tel-aviv/neve-tzedek.webp";
 import jaffaPhoto from "@/assets/tel-aviv/jaffa.webp";
-import florentinPhoto from "@/assets/tel-aviv/florentin.webp";
 import keremPhoto from "@/assets/tel-aviv/kerem-hateimanim.webp";
 import rothschildPhoto from "@/assets/tel-aviv/rothschild.webp";
 import deadSeaBeachPhoto from "@/assets/dead-sea/beach.webp";
@@ -350,11 +349,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     priceLevel: "Budget to upscale",
     watch:
       "Market deliveries and bars can be noisy; the atmosphere changes substantially on Shabbat.",
-    photo: {
-      src: marketPhoto,
-      alt: "Agripas Street beside Mahane Yehuda Market in Jerusalem",
-      sourceUrl: "",
-    },
+    photo: mahaneYehudaTourPhoto,
     map: {
       lat: 31.7845,
       lon: 35.211,
@@ -942,11 +937,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     priceLevel: "Budget to mid-range; dates vary",
     watch:
       "Bars, workshops and building activity make the exact block and room orientation important.",
-    photo: {
-      src: florentinPhoto,
-      alt: "Street cafés and apartment buildings in Florentin, Tel Aviv",
-      sourceUrl: "",
-    },
+    photo: florentinTourPhoto,
     map: {
       lat: 32.0557,
       lon: 34.7695,

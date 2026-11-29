@@ -4,7 +4,8 @@ import { Link } from "@tanstack/react-router";
 import { Clock3, MapPin, Users } from "lucide-react";
 import type { TourProduct } from "@/data/tourTypes";
 import { tourPlaces, tourTags } from "@/data/tourTypes";
-import { getTourCategory, tourPhotos, type TourCategoryId } from "@/data/tours";
+import { getTourCategory, tourPhotos } from "@/data/tours";
+import { type TourCategoryId } from "@/data/tour-category-paths";
 import {
   filterTours,
   isOwnerTour,

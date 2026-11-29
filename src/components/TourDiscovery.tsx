@@ -1,12 +1,8 @@
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Anchor } from "lucide-react";
-import {
-  tourCategories,
-  tourCategoryPaths,
-  tourCruisePorts,
-  type TourCategoryId,
-} from "@/data/tours";
+import { tourCategories, tourCruisePorts } from "@/data/tours";
+import { tourCategoryPaths, type TourCategoryId } from "@/data/tour-category-paths";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 
 /** The hub is a visual gateway; detailed filters and individual products belong on category pages. */

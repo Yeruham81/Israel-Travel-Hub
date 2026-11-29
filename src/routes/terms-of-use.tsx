@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
-import { airportTransferContact } from "@/data/registry";
+import { airportTransferContact } from "@/data/transport-basics";
 
 export const Route = createFileRoute("/terms-of-use")({
   head: async (ctx) => {

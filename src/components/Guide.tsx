@@ -11,12 +11,8 @@ import { BookOpen } from "lucide-react";
 import type { ReactNode } from "react";
 import { ExtLink } from "@/components/Layout";
 import { carRentalAffiliateUrl } from "@/lib/car-rental-affiliate";
-import {
-  publicSources,
-  formatCheckDate,
-  INFO_CHECK_DATE,
-  type ProviderLink,
-} from "@/data/registry";
+import { publicSources, INFO_CHECK_DATE, type ProviderLink } from "@/data/registry";
+import { formatCheckDate } from "@/data/check-date";
 import { AuthorCard } from "@/components/AuthorCard";
 import { PageUpdated } from "@/components/PageUpdated";
 import { GuideHeroLayout, GuideHeroMedia } from "@/components/GuideHeroMedia";

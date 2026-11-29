@@ -3,12 +3,8 @@ import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Building2, ExternalLink } from "lucide-react";
 import type { HotelIllustration } from "@/data/telAvivHotelPhotos";
-import {
-  getSource,
-  isPublisherUrl,
-  type HotelRecommendation,
-  type ProviderLink,
-} from "@/data/registry";
+import { getSource, type HotelRecommendation, type ProviderLink } from "@/data/registry";
+import { isPublisherUrl } from "@/data/site-identity";
 import { recordOutboundClick, relFor } from "@/lib/outbound";
 import { activeHotelNotice } from "@/lib/hotel-notices";
 import { hotelAffiliateUrl } from "@/lib/hotel-affiliate";

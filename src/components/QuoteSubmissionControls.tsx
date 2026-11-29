@@ -1,4 +1,4 @@
-import { airportTransferContact } from "@/data/registry";
+import { airportTransferContact } from "@/data/transport-basics";
 import type { QuoteSubmission } from "@/hooks/useQuoteSubmission";
 
 export function QuoteSubmissionControls({

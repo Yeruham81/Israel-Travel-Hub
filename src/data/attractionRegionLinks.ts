@@ -1,4 +1,4 @@
-import type { TourCategoryId } from "@/data/tours";
+import type { TourCategoryId } from "@/data/tour-category-paths";
 
 export type AttractionRegionLink = { hash: string; label: string };
 

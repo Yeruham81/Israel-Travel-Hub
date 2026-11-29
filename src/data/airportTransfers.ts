@@ -22,7 +22,8 @@ import moshe from "@/assets/airport-transfers/moshe.webp";
 import airportHall from "@/assets/home/ben-gurion-t3.webp";
 import esim from "@/assets/guides/esim-israel.jpeg";
 import roadTrip from "@/assets/home/road-trip.webp";
-import { airportTransferRates, travelGuidePaths } from "@/data/registry";
+import { airportTransferRates } from "@/data/transport-basics";
+import { travelGuidePaths } from "@/data/travel-guide-paths";
 import type { StayGuidePhoto } from "@/data/content";
 
 /** Last editorial update; separate from provider-rate/source verification dates. */

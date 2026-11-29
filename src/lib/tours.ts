@@ -7,12 +7,8 @@ import {
   tourBookingOffers,
   tourProducts,
 } from "@/data/registry";
-import {
-  getTourCategory,
-  tourCategories,
-  tourCategoryPaths,
-  type TourCategoryId,
-} from "@/data/tours";
+import { getTourCategory, tourCategories } from "@/data/tours";
+import { tourCategoryPaths, type TourCategoryId } from "@/data/tour-category-paths";
 import {
   tourPlaces,
   tourTags,
