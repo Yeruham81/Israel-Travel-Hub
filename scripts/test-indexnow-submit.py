@@ -2,12 +2,17 @@
 """No external API or SSH calls: exercise the submission and retry state."""
 import copy
 import json
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from indexnow_manifest import ORIGIN, KEY, fingerprint
 from indexnow_submit import (
     ENDPOINT, KEY_URL, candidates, execute, initial_state, register_deployment,
-    retry_deadline, verify_url,
+    retry_deadline, verify_url, REMOTE_STORE,
 )
 
 HOME = ORIGIN + "/"
@@ -133,6 +138,46 @@ class IndexNowSubmitTest(unittest.TestCase):
             301, {"Location": OTHER}, b""))[0])
         self.assertTrue(verify_url(OTHER, {}, lambda _: (410, {}, b""))[0])
         self.assertEqual(retry_deadline({}, 1000), 1600)
+
+    def test_network_error_keeps_pending(self):
+        def disconnected(url, payload=None):
+            if url == ENDPOINT:
+                raise OSError("network unavailable")
+            return self.fake(url, payload)
+        self.assertFalse(execute(self.state, self.save, manifest(self.pages),
+                                 disconnected, lambda: 1000))
+        self.assertEqual(candidates(self.state), [HOME, OTHER])
+        self.assertEqual(self.state["retry_after"], 1600)
+        self.assertTrue(self.execute(time=1600))
+
+    def test_private_remote_store_roundtrip_and_symlink_rejection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            webroot = root / "public_html"
+            webroot.mkdir()
+
+            def call(operation, data=None, check=True):
+                return subprocess.run(
+                    [sys.executable, "-c", REMOTE_STORE, str(webroot), operation],
+                    input=data, text=True, capture_output=True, check=check,
+                )
+
+            self.assertIsNone(json.loads(call("read").stdout))
+            state = initial_state()
+            register_deployment(state, manifest(self.pages))
+            call("write", json.dumps(state))
+            self.assertEqual(json.loads(call("read").stdout), state)
+            private = root / "indexnow-state"
+            target = private / "state.json"
+            self.assertEqual(stat.S_IMODE(private.stat().st_mode), 0o700)
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+            self.assertEqual(list(webroot.iterdir()), [])
+            target.unlink()
+            outside = root / "outside.json"
+            outside.write_text("untouched", encoding="utf-8")
+            target.symlink_to(outside)
+            self.assertNotEqual(call("write", json.dumps(state), check=False).returncode, 0)
+            self.assertEqual(outside.read_text(encoding="utf-8"), "untouched")
 
 
 if __name__ == "__main__":
