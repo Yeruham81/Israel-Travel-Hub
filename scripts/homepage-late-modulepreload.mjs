@@ -32,12 +32,24 @@ function inspect(html, doc, dom) {
     ["(min-width: 768px) and (max-width: 1800px)", medium?.getAttribute("srcset")],
     ["(min-width: 1801px)", large?.getAttribute("src")],
   ]);
-  const hero = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')];
-  for (const link of hero) {
-    const media = link.getAttribute("media");
-    const href = expected.get(media);
-    assert(href && link.getAttribute("href") === href, "Hero preload differs from active picture");
+  const imageHints = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')];
+  const hero = [];
+  for (const [media, href] of expected) {
+    assert(href, "Missing active hero source for " + media);
+    const matches = imageHints.filter((link) => link.getAttribute("media") === media);
+    assert.equal(matches.length, 1, "Expected one hero preload for " + media);
+    assert.equal(matches[0].getAttribute("href"), href, "Hero preload differs for " + media);
+    hero.push(matches[0]);
     expected.delete(media);
+  }
+  // React may emit other image preloads without a media constraint.
+  for (const link of imageHints.filter((link) => !hero.includes(link))) {
+    const href = link.getAttribute("href") ?? "";
+    assert(
+      !/\/assets\/hero-(?:jerusalem|refresh-tel-aviv-coastline)-/.test(href) &&
+        !hero.some((hint) => hint.getAttribute("href") === href),
+      "Unexpected additional hero preload: " + href,
+    );
   }
   assert.equal(expected.size, 0, "Missing responsive hero preload");
   assert.equal(large?.getAttribute("fetchpriority"), "high");

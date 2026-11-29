@@ -23,6 +23,7 @@ const hero = variants.map(
     media +
     '">',
 );
+const unrelated = '<link rel="preload" as="image" href="/logo.webp">';
 const css = '<link rel="stylesheet" href="/assets/styles.css">';
 const picture =
   '<div aria-roledescription="carousel"><div aria-roledescription="slide" aria-hidden="false">' +
@@ -34,8 +35,8 @@ const body =
   picture +
   '</main><script type="module">import "/assets/index.js";</script></body></html>';
 const prefix = '<!doctype html><html lang="en"><head><meta charset="utf-8">';
-const original = prefix + css + modules.join("") + fonts.join("") + hero.join("") + body;
-const expected = prefix + css + fonts.join("") + hero.join("") + modules.join("") + body;
+const original = prefix + css + unrelated + modules.join("") + fonts.join("") + hero.join("") + body;
+const expected = prefix + css + unrelated + fonts.join("") + hero.join("") + modules.join("") + body;
 
 test("moves only original modulepreload bytes after all critical hints", () => {
   assert.equal(moveHomepageModulepreloads(original), expected);
@@ -57,4 +58,18 @@ test("rejects modulepreload hints outside the head and an empty module list", ()
     moveHomepageModulepreloads(original.replace("<main>", modules[0] + "<main>")),
   );
   assert.throws(() => moveHomepageModulepreloads(original.replace(modules.join(""), "")));
+});
+
+test("rejects extra hero hints while allowing unrelated image preloads", () => {
+  assert.throws(() =>
+    moveHomepageModulepreloads(original.replace(unrelated, unrelated + hero[0])),
+  );
+  assert.throws(() =>
+    moveHomepageModulepreloads(
+      original.replace(
+        unrelated,
+        '<link rel="preload" as="image" href="/assets/hero-jerusalem-old.webp">',
+      ),
+    ),
+  );
 });
