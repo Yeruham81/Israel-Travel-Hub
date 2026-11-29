@@ -60,7 +60,7 @@ jobs:
           python scripts/stage5d3e-prepare.py candidate
           node scripts/generate-guide-directory.mjs
           npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
-          CI_FUNCTIONAL_ONLY=true bun run test
+          VITE_INDEXABLE=false CI_FUNCTIONAL_ONLY=true bun run test
           bash scripts/build-validated-static.sh
           node scripts/verify-hostinger-static-export.mjs --editorial
           cp -a .output/public /tmp/homepage-js-css-variants/candidate
