@@ -25,6 +25,7 @@ import { Route as ChurchesRoute } from "@/routes/travel-blog.churches-in-jerusal
 import { Route as ShoppingRoute } from "@/routes/travel-blog.shopping-in-jerusalem";
 import { Route as TopTenRoute } from "@/routes/travel-blog.top-10-things-to-do-in-israel";
 import { filterGuides, guideDirectory, guideTopics, travelGuides } from "@/data/travelGuides";
+import { orderTravelBlogCards } from "@/data/travel-blog-card-order";
 import {
   AIRALO_COMPATIBILITY_AFFILIATE_URL,
   AIRALO_MENA_AFFILIATE_URL,
@@ -524,6 +525,9 @@ describe("migrated practical guides", () => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const cards = doc.querySelectorAll('[data-testid="guide-directory-card"]');
     expect(cards).toHaveLength(guideDirectory.length);
+    expect([...cards].map((card) => card.querySelector("a")?.getAttribute("href"))).toEqual(
+      orderTravelBlogCards(guideDirectory).map((guide) => guide.to),
+    );
     const explore = doc.querySelector("section#explore-israel")!;
     const planning = doc.querySelector("section#plan-israel-trip")!;
     expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel further");
@@ -605,6 +609,11 @@ describe("migrated practical guides", () => {
     expect(screen.getAllByTestId("guide-directory-card")).toHaveLength(
       filterGuides("", "attractions").length,
     );
+    expect(
+      screen
+        .getAllByTestId("guide-directory-card")
+        .map((card) => card.querySelector("a")?.getAttribute("href")),
+    ).toEqual(orderTravelBlogCards(filterGuides("", "attractions")).map((guide) => guide.to));
     expect(within(topics).getByRole("link", { name: "Attractions" })).toHaveAttribute(
       "aria-current",
       "true",

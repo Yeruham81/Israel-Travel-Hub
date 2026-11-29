@@ -16,6 +16,7 @@ import {
   type GuideTopicId,
 } from "@/data/generated/guide-directory";
 import { uniqueGuideCardPhotos } from "@/lib/guide-card-photos";
+import { orderTravelBlogCards } from "@/data/travel-blog-card-order";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
 import {
   travelBlogHubImageSets,
@@ -141,7 +142,7 @@ function Guides() {
   // Validate topic again while prerendering, before router search validation settles.
   const activeTopic = isGuideTopic(topic) ? topic : undefined;
   const activeTopicLabel = getGuideTopicLabel(activeTopic);
-  const guides = filterGuides("", activeTopic);
+  const guides = orderTravelBlogCards(filterGuides("", activeTopic));
   const picturedGuides = uniqueGuideCardPhotos(guides.map((guide) => ({ guide })));
   const topicHref = (nextTopic?: GuideTopicId) =>
     nextTopic ? `/travel-blog/?topic=${nextTopic}` : "/travel-blog/";
