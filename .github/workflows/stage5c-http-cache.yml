@@ -1,0 +1,55 @@
+name: Stage 5c public HTTP cache and compression audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5c-http-cache.yml"
+      - "scripts/audit-stage5c-http-cache.py"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: stage5c-http-cache
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.head_ref == 'audit/stage5c-http-cache' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_RELEASE: "16295e21675d2337e93d448abdf512e61545e108"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify deployed release and retrieve historical evidence
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46259787283" --jq '.head_sha+" "+.conclusion' | grep -Fx "$EXPECTED_RELEASE success"
+          mkdir -p historical-cache
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15282747380/zip" > /tmp/cache-baseline.zip
+          unzip -q /tmp/cache-baseline.zip -d historical-cache
+          curl --version
+      - name: Inspect live HTTP cache, compression and response headers
+        run: python3 scripts/audit-stage5c-http-cache.py
+      - name: Verify main did not change during measurements
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f static-cache-report/report.md ]; then
+            cat static-cache-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5c-http-cache-evidence
+          path: static-cache-report/
+          if-no-files-found: warn
+          retention-days: 30
