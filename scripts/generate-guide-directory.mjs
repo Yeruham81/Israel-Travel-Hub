@@ -62,6 +62,7 @@ try {
   }
   const values = Object.entries(snapshot).map(([k, v]) => ({ k, code: serialize(v) }));
   const types = {
+    guideHeroPhotos: "Record<string, DirectoryPhoto>",
     guideDirectory: "DirectoryEntry[]",
     travelGuidePhotos: "Record<TravelGuideId, DirectoryPhoto>",
     attractionGuidePhotos: "Record<AttractionId, DirectoryPhoto | null>",
