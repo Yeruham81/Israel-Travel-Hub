@@ -1097,9 +1097,8 @@ describe("tours hub and SEO category pages", () => {
     expect(guideDirectory.filter((guide) => guide.to === travelGuidePaths.bethlehem)).toHaveLength(
       1,
     );
-    expect(guideDirectory.some((guide) => guide.to === "/tours/bethlehem-from-jerusalem/")).toBe(
-      false,
-    );
+    const guidePaths = guideDirectory.map((guide) => guide.to);
+    expect(guidePaths).not.toContain("/tours/bethlehem-from-jerusalem/");
     await renderPage(travelGuidePaths.bethlehem);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /How to get from Jerusalem to Bethlehem/i,
