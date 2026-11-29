@@ -1,10 +1,6 @@
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
 import { QueryClient } from "@tanstack/react-query";
-import {
-  createMemoryHistory,
-  createRouter,
-  RouterContextProvider,
-} from "@tanstack/react-router";
+import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
