@@ -1,0 +1,98 @@
+name: Stage 5 live performance and historical comparison
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/post-optimization-performance.yml"
+      - "scripts/measure-post-optimization-performance.py"
+      - "scripts/measure-live-pagespeed.py"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: stage5-post-optimization-performance
+  cancel-in-progress: false
+
+jobs:
+  live-lighthouse:
+    if: github.head_ref == 'audit/post-optimization-performance' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      EXPECTED_RELEASE: "16295e21675d2337e93d448abdf512e61545e108"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked app dependencies and matching Lighthouse
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          npm install --prefix /tmp/stage5live --no-save lighthouse@12.8.2
+      - name: Confirm actual deployment of exact production commit
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46259787283" --jq '.head_sha+" "+.conclusion' | grep -Fx "$EXPECTED_RELEASE success"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/46259787283/jobs" | jq -e '.jobs | any(.conclusion=="success" and (.steps | any(.name=="Upload only built static files using rsync over SSH" and .conclusion=="success")))'
+      - name: Build matching static release for public parity
+        run: bash scripts/build-validated-static.sh
+      - name: Retrieve raw historical Lighthouse evidence
+        run: |
+          mkdir -p historical-lighthouse
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15068921413/zip" > /tmp/historical-lighthouse.zip
+          unzip -q /tmp/historical-lighthouse.zip -d historical-lighthouse
+      - name: Run matched live measurement matrix and compare
+        run: python3 scripts/measure-post-optimization-performance.py
+      - name: Publish comparison
+        if: always()
+        run: |
+          if [ -f performance-report/report.md ]; then
+            cat performance-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5-live-lighthouse-comparison
+          path: performance-report/
+          if-no-files-found: warn
+          retention-days: 30
+
+  official-pagespeed:
+    if: github.head_ref == 'audit/post-optimization-performance' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Request official PSI mobile and desktop results
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: python3 scripts/measure-live-pagespeed.py
+      - name: Publish official PSI coverage
+        if: always()
+        run: |
+          if [ -f pagespeed-report/report.md ]; then
+            cat pagespeed-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5-official-pagespeed
+          path: pagespeed-report/
+          if-no-files-found: warn
+          retention-days: 30
