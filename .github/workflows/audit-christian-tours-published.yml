@@ -23,7 +23,7 @@ jobs:
       - name: Audit desktop and mobile Christian heritage guide on Hostinger
         env:
           NODE_PATH: /tmp/christian-audit-browser/node_modules
-          CHRISTIAN_AUDIT_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          CHRISTIAN_AUDIT_ORIGIN: https://www.israel-taxi.com
         run: node scripts/audit-christian-tours-published.cjs
       - name: Save desktop mobile screenshots and assertions
         if: always()

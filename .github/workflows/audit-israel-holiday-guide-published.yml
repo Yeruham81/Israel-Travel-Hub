@@ -13,7 +13,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          url="https://saddlebrown-guanaco-454061.hostingersite.com/travel-blog/israel-holidays/"
+          url="https://www.israel-taxi.com/travel-blog/israel-holidays/"
           status="$(curl --http1.1 --retry 1 --max-time 25 -sSL -o /tmp/retired-calendar-response.html -w "%{http_code}" "$url")"
           echo "Retired /travel-blog/israel-holidays/: HTTP $status"
           case "$status" in
@@ -39,7 +39,7 @@ jobs:
       - name: Verify the published holidays guide on desktop and mobile
         env:
           NODE_PATH: /tmp/holiday-browser/node_modules
-          HOLIDAY_GUIDE_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          HOLIDAY_GUIDE_ORIGIN: https://www.israel-taxi.com
         run: node scripts/audit-israel-holiday-guide-published.cjs
       - name: Save read-only audit evidence and screenshots
         if: always()

@@ -23,7 +23,7 @@ jobs:
       - name: Verify published desktop and mobile Jordan baptism guide
         env:
           NODE_PATH: /tmp/jordan-baptism-browser/node_modules
-          BAPTISM_AUDIT_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          BAPTISM_AUDIT_ORIGIN: https://www.israel-taxi.com
         run: node scripts/audit-jordan-baptism-guide-published.cjs
       - name: Preserve screenshots and structured results
         if: always()

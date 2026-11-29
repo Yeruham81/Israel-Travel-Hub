@@ -26,7 +26,7 @@ jobs:
       - name: Inspect live food guide, images, layout, navigation and food filters
         env:
           NODE_PATH: /tmp/israel-food-browser/node_modules
-          FOOD_AUDIT_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          FOOD_AUDIT_ORIGIN: https://www.israel-taxi.com
         run: node scripts/audit-israel-food-published.cjs
       - name: Keep evidence and desktop/mobile screenshots
         if: always()

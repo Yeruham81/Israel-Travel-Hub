@@ -8,7 +8,7 @@ const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
 const origin = (
-  process.env.CHURCHES_AUDIT_ORIGIN || "https://saddlebrown-guanaco-454061.hostingersite.com"
+  process.env.CHURCHES_AUDIT_ORIGIN || "https://www.israel-taxi.com"
 ).replace(/\/$/, "");
 const url = origin + "/travel-blog/churches-in-jerusalem/";
 const output = "/tmp/jerusalem-churches-published";

@@ -6,8 +6,7 @@
  */
 const fs = require("node:fs");
 const path = require("node:path");
-const DOMAIN =
-  process.env.SITE_AUDIT_ORIGIN || "https://saddlebrown-guanaco-454061.hostingersite.com";
+const DOMAIN = process.env.SITE_AUDIT_ORIGIN || "https://www.israel-taxi.com";
 const EXPECTED_MARKER = "622032";
 const EXPECTED_PROJECT = "406243";
 const BAD_NETWORK =

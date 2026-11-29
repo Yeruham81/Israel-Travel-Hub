@@ -3,7 +3,7 @@ const fs = require("node:fs");
 async function main() {
   const url =
     process.env.TEL_AVIV_AUDIT_URL ||
-    "https://saddlebrown-guanaco-454061.hostingersite.com/travel-blog/attractions-in-tel-aviv/";
+    "https://www.israel-taxi.com/travel-blog/attractions-in-tel-aviv/";
   const localMode = Boolean(process.env.TEL_AVIV_AUDIT_URL);
   const expected = "Carmel Market Food-Tasting Tour";
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

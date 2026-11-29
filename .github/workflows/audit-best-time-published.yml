@@ -25,7 +25,7 @@ jobs:
       - name: Audit the published page and its interaction at three viewport sizes
         env:
           NODE_PATH: /tmp/best-time-tools/node_modules
-          AUDIT_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+          AUDIT_ORIGIN: https://www.israel-taxi.com
         run: node scripts/audit-best-time-published.cjs
       - name: Retain screenshots and findings
         if: always()

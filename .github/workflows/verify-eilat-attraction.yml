@@ -13,7 +13,7 @@ jobs:
       CI: "true"
       HOSTINGER_STATIC_BUILD: "true"
       VITE_INDEXABLE: "false"
-      VITE_CANONICAL_ORIGIN: https://saddlebrown-guanaco-454061.hostingersite.com
+      VITE_CANONICAL_ORIGIN: https://staging.example.test
     steps:
       - uses: actions/checkout@v4
         with:
