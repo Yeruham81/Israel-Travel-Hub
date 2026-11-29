@@ -26,7 +26,7 @@ describe("homepage marketing copy and service sections", () => {
     });
     expect(headline).toHaveClass("md:text-5xl", "lg:max-w-none", "lg:whitespace-nowrap");
     expect(headline.nextElementSibling).toHaveClass("mt-3");
-    const caption = screen.getByText("Jerusalem Old City from the Mount of Olives");
+    const caption = screen.getByText("Tel Aviv beachfront skyline");
     expect(caption).not.toHaveClass("sr-only");
     expect(caption).toHaveClass(
       "text-left",

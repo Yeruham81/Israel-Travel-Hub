@@ -19,9 +19,28 @@ function inspect(html, doc, dom) {
     assert(link.getAttribute("href"), "Missing modulepreload href");
     return loc;
   });
-  const hero = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')].filter((link) =>
-    link.getAttribute("href")?.includes("hero-jerusalem"),
+  // Match the rendered first picture, rather than hard-coding a destination.
+  const first = doc.querySelector(
+    '[aria-roledescription="carousel"] [aria-roledescription="slide"][aria-hidden="false"] picture',
   );
+  assert(first, "Missing active homepage hero picture");
+  const mobile = first.querySelector('source[media="(max-width: 767px)"]');
+  const medium = first.querySelector('source[media="(max-width: 1800px)"]');
+  const large = first.querySelector("img");
+  const expected = new Map([
+    ["(max-width: 767px)", mobile?.getAttribute("srcset")],
+    ["(min-width: 768px) and (max-width: 1800px)", medium?.getAttribute("srcset")],
+    ["(min-width: 1801px)", large?.getAttribute("src")],
+  ]);
+  const hero = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')];
+  for (const link of hero) {
+    const media = link.getAttribute("media");
+    const href = expected.get(media);
+    assert(href && link.getAttribute("href") === href, "Hero preload differs from active picture");
+    expected.delete(media);
+  }
+  assert.equal(expected.size, 0, "Missing responsive hero preload");
+  assert.equal(large?.getAttribute("fetchpriority"), "high");
   const fonts = [...doc.head.querySelectorAll('link[rel="preload"][as="font"]')];
   assert.equal(hero.length, 3, "Expected three homepage hero preloads");
   assert.equal(fonts.length, 3, "Expected three font preloads");

@@ -10,13 +10,29 @@ const modules = [
   '<link href="/assets/route.js" rel="modulepreload">',
 ];
 const fonts = [1, 2, 3].map((n) => '<link rel="preload" as="font" href="/font' + n + '.woff2">');
-const hero = ["mobile", "medium", "large"].map(
-  (name) =>
-    '<link rel="preload" as="image" fetchpriority="high" href="/hero-jerusalem-' + name + '.webp">',
+const variants = [
+  ["mobile", "(max-width: 767px)"],
+  ["medium", "(min-width: 768px) and (max-width: 1800px)"],
+  ["large", "(min-width: 1801px)"],
+];
+const hero = variants.map(
+  ([name, media]) =>
+    '<link rel="preload" as="image" fetchpriority="high" href="/hero-tel-aviv-' +
+    name +
+    '.webp" media="' +
+    media +
+    '">',
 );
 const css = '<link rel="stylesheet" href="/assets/styles.css">';
+const picture =
+  '<div aria-roledescription="carousel"><div aria-roledescription="slide" aria-hidden="false">' +
+  '<picture><source media="(max-width: 767px)" srcset="/hero-tel-aviv-mobile.webp">' +
+  '<source media="(max-width: 1800px)" srcset="/hero-tel-aviv-medium.webp">' +
+  '<img src="/hero-tel-aviv-large.webp" fetchpriority="high"></picture></div></div>';
 const body =
-  '</head><body><main>Home</main><script type="module">import "/assets/index.js";</script></body></html>';
+  "</head><body><main>" +
+  picture +
+  '</main><script type="module">import "/assets/index.js";</script></body></html>';
 const prefix = '<!doctype html><html lang="en"><head><meta charset="utf-8">';
 const original = prefix + css + modules.join("") + fonts.join("") + hero.join("") + body;
 const expected = prefix + css + fonts.join("") + hero.join("") + modules.join("") + body;
@@ -31,6 +47,9 @@ test("rejects a missing or incorrectly ordered critical resource", () => {
   assert.throws(() => verifyHomepageModulepreloads(original));
   assert.throws(() => moveHomepageModulepreloads(original.replace(hero[0], "")));
   assert.throws(() => moveHomepageModulepreloads(original.replace(fonts[0], "")));
+  assert.throws(() =>
+    moveHomepageModulepreloads(original.replace("/hero-tel-aviv-mobile.webp", "/old.webp")),
+  );
 });
 
 test("rejects modulepreload hints outside the head and an empty module list", () => {
