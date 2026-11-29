@@ -3,7 +3,6 @@ import { QueryClient } from "@tanstack/react-query";
 import {
   createMemoryHistory,
   createRouter,
-  isRedirect,
   RouterContextProvider,
 } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -11,7 +10,6 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import { Route as HubRoute } from "@/routes/tours.index";
-import { Route as LegacyBethlehemRoute } from "@/routes/tours.bethlehem-from-jerusalem";
 import { tourCategoryMeta } from "@/components/TourCategoryPage";
 import { CurrencyRatesContext } from "@/components/CurrencyRates";
 import {
@@ -1097,23 +1095,9 @@ describe("tours hub and SEO category pages", () => {
     ).not.toBeNull();
   });
 
-  it("permanently directs the former Bethlehem tour URL to one informative travel guide", async () => {
-    let redirected = false;
-    try {
-      await LegacyBethlehemRoute.options.beforeLoad?.({
-        search: { origin: "tel-aviv", q: "tour" },
-        location: { hash: "tour-catalog" },
-      } as never);
-    } catch (error) {
-      if (!isRedirect(error)) throw error;
-      redirected = true;
-      expect(error.status).toBe(301);
-      expect(error.options.to).toBe(travelGuidePaths.bethlehem);
-      expect(error.options.search).toEqual({});
-      expect(error.options.hash).toBe("");
-      expect(error.options.replace).toBe(true);
-    }
-    expect(redirected).toBe(true);
+  it("keeps the Bethlehem tour catalog and transport guide separate", async () => {
+    expect(tourCategoryPaths["bethlehem-jericho"]).toBe("/tours/bethlehem-jericho-jordan-river/");
+    expect(travelGuidePaths.bethlehem).toBe("/travel-blog/jerusalem-to-bethlehem/");
     expect(guideDirectory.filter((guide) => guide.to === travelGuidePaths.bethlehem)).toHaveLength(
       1,
     );
