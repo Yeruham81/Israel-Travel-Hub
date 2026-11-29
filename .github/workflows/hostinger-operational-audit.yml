@@ -1,7 +1,7 @@
 name: Audit Hostinger website operations (read only)
 
 # Never uploads files, sends enquiries, or changes DNS/server settings.
-# Only main branch runs receive SSH secrets.
+# Manual audit on the reviewed repository branch only; no pull request trigger.
 on:
   workflow_dispatch:
 
@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   audit:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/audit/php-version-compatibility'
     name: Check Hostinger PHP APIs and live static site
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -88,6 +89,93 @@ jobs:
           echo "READ_ONLY_WEBROOT_OK: HTML, .htaccess, marker, both PHP endpoints"
           echo "PHP_SYNTAX_OK: $count files (source not printed)"
           echo "PHP_CLI_VERSION: $(php -r 'echo PHP_VERSION;')"
+
+          # Read-only version matrix. Never execute application entrypoints or
+          # print source, private configuration, raw lint messages or phpinfo.
+          python3 - "$root" <<'PY'
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          root = pathlib.Path(sys.argv[1])
+          files = []
+          for directory, dirs, names in os.walk(root, followlinks=False):
+              dirs[:] = [d for d in dirs if not (pathlib.Path(directory) / d).is_symlink()]
+              files.extend(pathlib.Path(directory) / name for name in names
+                           if name.lower().endswith(".php")
+                           and not (pathlib.Path(directory) / name).is_symlink())
+          files.sort()
+          if len(files) < 2:
+              raise SystemExit("Expected at least two PHP source files")
+          print(f"PHP_MATRIX_PUBLIC_FILE_COUNT: {len(files)}")
+          # Heuristic only: count source files containing relevant call names.
+          # Never output source snippets or configuration values.
+          patterns = {
+              "curl_close": r"\bcurl_close\s*\(",
+              "curl_share_close": r"\bcurl_share_close\s*\(",
+              "mysqli_ping": r"\bmysqli_ping\s*\(",
+              "trigger_error_E_USER_ERROR": r"\btrigger_error\s*\([^;]*\bE_USER_ERROR\b",
+              "fgetcsv": r"\bfgetcsv\s*\(",
+              "fputcsv": r"\bfputcsv\s*\(",
+              "external_include_review": r"\b(?:require|include)(?:_once)?\b",
+          }
+          extension_patterns = {
+              "curl": r"\bcurl_\w+\s*\(",
+              "mbstring": r"\bmb_\w+\s*\(",
+              "openssl": r"\bopenssl_\w+\s*\(",
+              "iconv": r"\biconv(?:_\w+)?\s*\(",
+              "mysqli": r"\bmysqli(?:_\w+|\s*\()",
+              "pdo": r"\bPDO\b",
+              "session": r"\bsession_\w+\s*\(",
+              "fileinfo": r"\bfinfo(?:_\w+|\s*\()",
+              "simplexml": r"\bsimplexml_\w+\s*\(",
+              "dom": r"\bDOMDocument\b",
+          }
+          sources = [file.read_text(encoding="utf-8", errors="replace") for file in files]
+          for name, pattern in patterns.items():
+              print(f"PHP_REVIEW_HINT {name}: {sum(bool(re.search(pattern, source, re.I)) for source in sources)} file(s)")
+          required = {"json", "filter", "hash", "openssl", "curl"}
+          required.update(name for name, pattern in extension_patterns.items()
+                          if any(re.search(pattern, source, re.I) for source in sources))
+          print("PHP_EXPECTED_EXTENSIONS:", ", ".join(sorted(required)))
+          baseline = None
+          for version in ("83", "84", "85"):
+              binary = pathlib.Path(f"/opt/alt/php{version}/usr/bin/php")
+              label = f"{version[0]}.{version[1]}"
+              if not binary.is_file() or not os.access(binary, os.X_OK):
+                  print(f"PHP_MATRIX {label}: CLI binary unavailable; not tested")
+                  continue
+              command = [str(binary), "-d", "display_errors=stderr", "-d",
+                         "error_reporting=-1", "-d", "log_errors=0"]
+              probe = subprocess.run(command + ["-r", 'echo PHP_VERSION,"\\n"; echo implode("\\n",get_loaded_extensions());'],
+                                     capture_output=True, text=True, timeout=30)
+              lines = probe.stdout.splitlines()
+              if probe.returncode or not lines or not lines[0].startswith(label + "."):
+                  print(f"PHP_MATRIX {label}: version probe failed")
+                  continue
+              modules = {line.lower().strip() for line in lines[1:]}
+              missing = required - modules
+              if version == "83":
+                  baseline = modules
+              print(f"PHP_MATRIX {label}: version={lines[0]}, missing_expected_extensions={','.join(sorted(missing)) or 'none'}")
+              if baseline is not None and version != "83":
+                  print(f"PHP_MATRIX {label}: baseline_extensions_missing={','.join(sorted(baseline - modules)) or 'none'}")
+              failures = warnings = 0
+              for file in files:
+                  lint = subprocess.run(command + ["-l", str(file)], capture_output=True,
+                                        text=True, timeout=30)
+                  output = lint.stdout + lint.stderr
+                  # Suppress raw diagnostics; they can contain host paths or secrets.
+                  issue = bool(re.search(r"\b(?:deprecated|warning|notice|fatal error|parse error)\b", output, re.I))
+                  failures += lint.returncode != 0
+                  warnings += issue
+              status = "REVIEW" if failures or warnings or missing or probe.stderr.strip() else "CLI_CHECKS_PASS"
+              print(f"PHP_MATRIX {label}: files={len(files)}, syntax_failures={failures}, diagnostic_files={warnings}, result={status}")
+          print("PHP_MATRIX_LIMITATION: CLI only; external/private include files, web SAPI settings and actual POST delivery not exercised")
+          PY
+
           # Report only counts, never configuration contents, paths or credentials.
           echo "WORLD_WRITABLE_FILE_COUNT: $(find "$root" -type f -perm -0002 | wc -l | tr -d ' ')"
           echo "WORLD_WRITABLE_DIRECTORY_COUNT: $(find "$root" -type d -perm -0002 | wc -l | tr -d ' ')"
