@@ -1,13 +1,13 @@
 name: Prepare Hostinger PHP upgrade (private backup)
 
-# Never changes live files, sends enquiries, or changes DNS/server settings.
+# Audit branch supports guarded PHP changes and a temporary authenticated web runtime probe; no enquiries or settings changes.
 # The audit branch creates a verified private backup; main remains audit-only.
 # Manual audit on the reviewed repository branch only; no pull request trigger.
 on:
   workflow_dispatch:
     inputs:
       php_upgrade_action:
-        description: "Choose private backup, patch preview, or apply the two reviewed PHP fixes"
+        description: "Verify PHP 8.5 after hPanel upgrade, preview/apply fixes, or create a private backup"
         type: choice
         required: true
         default: preview
@@ -15,6 +15,7 @@ on:
           - preview
           - apply
           - backup
+          - verify
 
 permissions:
   contents: read
@@ -303,3 +304,22 @@ jobs:
             "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "python3 - '$HOSTINGER_REMOTE_PATH' '$PHP_UPGRADE_ACTION'" \
             < scripts/patch-hostinger-php85.py
+
+      - name: Verify actual PHP 8.5 web runtime and live APIs
+        if: github.ref == 'refs/heads/audit/php-version-compatibility' && inputs.php_upgrade_action == 'verify'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HOSTINGER_ORIGIN" == "https://www.israel-taxi.com" && "$HOSTINGER_INDEXABLE" == "true" ]]
+          install -d -m 700 "$HOME/.ssh"
+          key="$HOME/.ssh/ith_php_verify_key"
+          known="$HOME/.ssh/ith_php_verify_known_hosts"
+          trap 'rm -f "$HOME/.ssh/ith_php_verify_key" "$HOME/.ssh/ith_php_verify_known_hosts"' EXIT
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$key" -o BatchMode=yes \
+            -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 - '$HOSTINGER_REMOTE_PATH'" \
+            < scripts/verify-hostinger-php85.py
