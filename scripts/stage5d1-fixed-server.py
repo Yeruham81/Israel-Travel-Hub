@@ -25,7 +25,12 @@ class Handler(BaseHTTPRequestHandler):
         policy = (BASE / "active").read_text().strip()
         assert policy in POLICIES
         root = (BASE / policy).resolve()
-        path = (root / unquote(urlsplit(self.path).path).lstrip("/")).resolve()
+        request_path = unquote(urlsplit(self.path).path)
+        # Serve the same committed Bank of Israel snapshot in every policy.
+        # The production PHP API is not available in the static lab server.
+        if request_path.rstrip("/") == "/api/exchange-rates":
+            request_path = "/data/boi-exchange-rates.json"
+        path = (root / request_path.lstrip("/")).resolve()
         if not path.is_relative_to(root):
             self.send_error(404)
             return
