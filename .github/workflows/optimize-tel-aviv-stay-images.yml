@@ -1,0 +1,97 @@
+name: Optimize Tel Aviv stay images (stage 3a)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/optimize-tel-aviv-stay-images.yml"
+      - "scripts/optimize_tel_aviv_stay_images.py"
+      - "scripts/compare-tel-aviv-stay-images.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tel-aviv-stay-images-stage3a
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'perf/tel-aviv-stay-images'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image and browser tooling
+        run: |
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2" "Pillow>=11,<13" "numpy>=2,<3"
+          python -m playwright install --with-deps chromium
+      - name: Prepare exact baseline and candidate dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git worktree add --detach "$RUNNER_TEMP/stay-baseline" "$BASE_SHA"
+          cp scripts/audit-sitewide-image-delivery.py "$RUNNER_TEMP/stay-baseline/scripts/audit-sitewide-image-delivery.py"
+          (cd "$RUNNER_TEMP/stay-baseline" && bash scripts/install-ci-dependencies.sh)
+          bash scripts/install-ci-dependencies.sh
+      - name: Measure baseline in four profiles
+        run: |
+          cd "$RUNNER_TEMP/stay-baseline"
+          bash scripts/build-validated-static.sh
+          python scripts/audit-sitewide-image-delivery.py --scope tel-aviv-stays --workers 2
+      - name: Generate measured, fidelity-checked derivatives
+        run: |
+          python scripts/optimize_tel_aviv_stay_images.py --baseline-root "$RUNNER_TEMP/stay-baseline/.output/public" --samples "$RUNNER_TEMP/stay-baseline/sitewide-image-report/samples.json"
+          bunx prettier --write src/lib/tel-aviv-stay-variants.ts src/lib/shared-card-srcset.ts src/components/TelAvivStayHub.tsx src/components/TelAvivHotelBrowser.tsx src/components/GuideHeroMedia.tsx
+      - name: Build and measure candidate
+        run: |
+          bash scripts/build-validated-static.sh
+          python scripts/audit-sitewide-image-delivery.py --scope tel-aviv-stays --workers 2
+      - name: Compare matching slots and protect image sharpness
+        run: python scripts/compare-tel-aviv-stay-images.py "$RUNNER_TEMP/stay-baseline/sitewide-image-report/samples.json" sitewide-image-report/samples.json
+      - name: Commit generated assets only after quality and comparison gates
+        run: |
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/tel-aviv-stay-responsive src/lib/tel-aviv-stay-variants.ts docs/TEL_AVIV_STAY_IMAGE_REPORT.json src/lib/shared-card-srcset.ts src/components/TelAvivStayHub.tsx src/components/TelAvivHotelBrowser.tsx src/components/GuideHeroMedia.tsx
+          git diff --cached --stat
+          git commit -m "Generate verified Tel Aviv stay responsive image variants"
+          git push origin HEAD:refs/heads/perf/tel-aviv-stay-images
+      - name: Publish comparison
+        if: always()
+        run: |
+          if [ -f tel-aviv-stay-comparison/report.md ]; then
+            cat tel-aviv-stay-comparison/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain baseline, candidate and fidelity measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tel-aviv-stay-stage3a-report
+          path: |
+            ${{ runner.temp }}/stay-baseline/sitewide-image-report/
+            sitewide-image-report/
+            tel-aviv-stay-comparison/
+            docs/TEL_AVIV_STAY_IMAGE_REPORT.json
+          if-no-files-found: warn
+          retention-days: 14
