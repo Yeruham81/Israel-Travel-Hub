@@ -330,7 +330,7 @@ def self_test():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", choices=("full", "homepage", "tel-aviv-stays", "jerusalem-stays", "attractions", "tours", "shore-excursions"), default="full")
+    parser.add_argument("--scope", choices=("full", "homepage", "tel-aviv-stays", "jerusalem-stays", "attractions", "tours", "shore-excursions", "guides"), default="full")
     parser.add_argument("--workers", type=int, choices=(1, 2, 4), default=2)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -365,6 +365,10 @@ def main():
         paths = [p for p in paths if p.startswith("/shore-excursions/")]
         if len(paths) != 3 or "/shore-excursions/" not in paths:
             raise RuntimeError("Expected shore excursions hub and two port pages; found: " + ", ".join(paths))
+    if args.scope == "guides":
+        paths = [p for p in paths if p.startswith("/travel-blog/")]
+        if len(paths) != 43 or "/travel-blog/" not in paths:
+            raise RuntimeError("Expected travel blog hub and 42 canonical guides; found: " + ", ".join(paths))
     profiles = PROFILES
     rows, coverage = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
