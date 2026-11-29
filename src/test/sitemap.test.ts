@@ -103,6 +103,7 @@ describe("generated XML sitemap and robots.txt", () => {
     expect(paths).not.toContain("/ashdod-shore-excursions/");
     expect(paths).not.toContain("/haifa-shore-excursions/");
     expect(paths).not.toContain("/tours/bethlehem-from-jerusalem/");
+    expect(paths).toContain("/tours/bethlehem-jericho-jordan-river/");
     expect(paths).not.toContain("/destinations/");
     expect(paths).not.toContain("/hotels/");
     expect(paths).toContain("/accommodation/");
@@ -204,6 +205,11 @@ describe("generated XML sitemap and robots.txt", () => {
       context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
+    expect(
+      Object.values(router.routesById).some(
+        (route) => route.fullPath === "/tours/bethlehem-from-jerusalem",
+      ),
+    ).toBe(false);
     for (const p of paths) {
       const matched = router.matchRoutes(p);
       expect(matched.at(-1)?.routeId.replace(/\/$/, "") || "/", p).toBe(

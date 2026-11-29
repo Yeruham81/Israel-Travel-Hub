@@ -53,7 +53,6 @@ import { Route as ShoreExcursionsIndexRouteImport } from './routes/shore-excursi
 import { Route as ShoreExcursionsAshdodRouteImport } from './routes/shore-excursions.ashdod'
 import { Route as ShoreExcursionsHaifaRouteImport } from './routes/shore-excursions.haifa'
 import { Route as ToursIndexRouteImport } from './routes/tours.index'
-import { Route as ToursBethlehemFromJerusalemRouteImport } from './routes/tours.bethlehem-from-jerusalem'
 import { Route as ToursBethlehemJerichoJordanRiverRouteImport } from './routes/tours.bethlehem-jericho-jordan-river'
 import { Route as ToursCaesareaHaifaAcreRouteImport } from './routes/tours.caesarea-haifa-acre'
 import { Route as ToursEilatRedSeaRouteImport } from './routes/tours.eilat-red-sea'
@@ -361,12 +360,6 @@ const ToursIndexRoute = ToursIndexRouteImport.update({
   path: '/tours/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToursBethlehemFromJerusalemRoute =
-  ToursBethlehemFromJerusalemRouteImport.update({
-    id: '/tours/bethlehem-from-jerusalem',
-    path: '/tours/bethlehem-from-jerusalem',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ToursBethlehemJerichoJordanRiverRoute =
   ToursBethlehemJerichoJordanRiverRouteImport.update({
     id: '/tours/bethlehem-jericho-jordan-river',
@@ -864,7 +857,6 @@ export interface FileRoutesByFullPath {
   '/attractions/yardenit': typeof AttractionsYardenitRoute
   '/shore-excursions/ashdod': typeof ShoreExcursionsAshdodRoute
   '/shore-excursions/haifa': typeof ShoreExcursionsHaifaRoute
-  '/tours/bethlehem-from-jerusalem': typeof ToursBethlehemFromJerusalemRoute
   '/tours/bethlehem-jericho-jordan-river': typeof ToursBethlehemJerichoJordanRiverRoute
   '/tours/caesarea-haifa-acre': typeof ToursCaesareaHaifaAcreRoute
   '/tours/eilat-red-sea': typeof ToursEilatRedSeaRoute
@@ -989,7 +981,6 @@ export interface FileRoutesByTo {
   '/attractions/yardenit': typeof AttractionsYardenitRoute
   '/shore-excursions/ashdod': typeof ShoreExcursionsAshdodRoute
   '/shore-excursions/haifa': typeof ShoreExcursionsHaifaRoute
-  '/tours/bethlehem-from-jerusalem': typeof ToursBethlehemFromJerusalemRoute
   '/tours/bethlehem-jericho-jordan-river': typeof ToursBethlehemJerichoJordanRiverRoute
   '/tours/caesarea-haifa-acre': typeof ToursCaesareaHaifaAcreRoute
   '/tours/eilat-red-sea': typeof ToursEilatRedSeaRoute
@@ -1115,7 +1106,6 @@ export interface FileRoutesById {
   '/attractions/yardenit': typeof AttractionsYardenitRoute
   '/shore-excursions/ashdod': typeof ShoreExcursionsAshdodRoute
   '/shore-excursions/haifa': typeof ShoreExcursionsHaifaRoute
-  '/tours/bethlehem-from-jerusalem': typeof ToursBethlehemFromJerusalemRoute
   '/tours/bethlehem-jericho-jordan-river': typeof ToursBethlehemJerichoJordanRiverRoute
   '/tours/caesarea-haifa-acre': typeof ToursCaesareaHaifaAcreRoute
   '/tours/eilat-red-sea': typeof ToursEilatRedSeaRoute
@@ -1242,7 +1232,6 @@ export interface FileRouteTypes {
     | '/attractions/yardenit'
     | '/shore-excursions/ashdod'
     | '/shore-excursions/haifa'
-    | '/tours/bethlehem-from-jerusalem'
     | '/tours/bethlehem-jericho-jordan-river'
     | '/tours/caesarea-haifa-acre'
     | '/tours/eilat-red-sea'
@@ -1367,7 +1356,6 @@ export interface FileRouteTypes {
     | '/attractions/yardenit'
     | '/shore-excursions/ashdod'
     | '/shore-excursions/haifa'
-    | '/tours/bethlehem-from-jerusalem'
     | '/tours/bethlehem-jericho-jordan-river'
     | '/tours/caesarea-haifa-acre'
     | '/tours/eilat-red-sea'
@@ -1492,7 +1480,6 @@ export interface FileRouteTypes {
     | '/attractions/yardenit'
     | '/shore-excursions/ashdod'
     | '/shore-excursions/haifa'
-    | '/tours/bethlehem-from-jerusalem'
     | '/tours/bethlehem-jericho-jordan-river'
     | '/tours/caesarea-haifa-acre'
     | '/tours/eilat-red-sea'
@@ -1618,7 +1605,6 @@ export interface RootRouteChildren {
   AttractionsYardenitRoute: typeof AttractionsYardenitRoute
   ShoreExcursionsAshdodRoute: typeof ShoreExcursionsAshdodRoute
   ShoreExcursionsHaifaRoute: typeof ShoreExcursionsHaifaRoute
-  ToursBethlehemFromJerusalemRoute: typeof ToursBethlehemFromJerusalemRoute
   ToursBethlehemJerichoJordanRiverRoute: typeof ToursBethlehemJerichoJordanRiverRoute
   ToursCaesareaHaifaAcreRoute: typeof ToursCaesareaHaifaAcreRoute
   ToursEilatRedSeaRoute: typeof ToursEilatRedSeaRoute
@@ -2012,13 +1998,6 @@ declare module '@tanstack/react-router' {
       path: '/tours'
       fullPath: '/tours/'
       preLoaderRoute: typeof ToursIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tours/bethlehem-from-jerusalem': {
-      id: '/tours/bethlehem-from-jerusalem'
-      path: '/tours/bethlehem-from-jerusalem'
-      fullPath: '/tours/bethlehem-from-jerusalem'
-      preLoaderRoute: typeof ToursBethlehemFromJerusalemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tours/bethlehem-jericho-jordan-river': {
@@ -2611,7 +2590,6 @@ const rootRouteChildren: RootRouteChildren = {
   AttractionsYardenitRoute: AttractionsYardenitRoute,
   ShoreExcursionsAshdodRoute: ShoreExcursionsAshdodRoute,
   ShoreExcursionsHaifaRoute: ShoreExcursionsHaifaRoute,
-  ToursBethlehemFromJerusalemRoute: ToursBethlehemFromJerusalemRoute,
   ToursBethlehemJerichoJordanRiverRoute: ToursBethlehemJerichoJordanRiverRoute,
   ToursCaesareaHaifaAcreRoute: ToursCaesareaHaifaAcreRoute,
   ToursEilatRedSeaRoute: ToursEilatRedSeaRoute,
