@@ -48,7 +48,11 @@ describe("Capernaum as the first reusable individual-attraction guide", () => {
     ];
     expect(photos.every((path) => existsSync("public" + path))).toBe(true);
     const article = readFileSync("src/components/CapernaumAttractionPage.tsx", "utf8");
-    for (const photo of photos) expect(article.split(photo).length - 1).toBe(1);
+    for (const photo of photos) {
+      const jsxUses = article.split(`src="${photo}"`).length - 1;
+      const dataUses = article.split(`src: "${photo}"`).length - 1;
+      expect(jsxUses + dataUses).toBe(1);
+    }
     expect(content.nearby?.map((item) => item.to)).toEqual([
       "/attractions/tabgha/",
       "/attractions/mount-of-beatitudes/",

@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { Link } from "@tanstack/react-router";
@@ -792,6 +794,8 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             </p>
             <img
               src={pictures.cableCar}
+              srcSet={attractionRawSrcSet(pictures.cableCar, sharedCardSrcSet(pictures.cableCar))}
+              sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
               alt="Red tourist cable-car cabin above the Haifa coastline"
               loading="lazy"
               decoding="async"

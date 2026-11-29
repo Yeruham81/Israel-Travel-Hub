@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CarFront, BusFront, Footprints } from "lucide-react";
@@ -410,6 +412,11 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
         >
           <img
             src="/images/attractions/nazareth-galilee.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/nazareth-galilee.webp",
+              sharedCardSrcSet("/images/attractions/nazareth-galilee.webp"),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Religious artwork in Nazareth on a northern Israel sightseeing route"
             width={128}
             height={100}
@@ -435,6 +442,8 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={galileePhoto}
+            srcSet={attractionRawSrcSet(galileePhoto, sharedCardSrcSet(galileePhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Hills of Galilee on a private sightseeing route"
             width={128}
             height={100}

@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront } from "lucide-react";
@@ -103,6 +105,11 @@ export const mountBeatitudesDestinationContent: AttractionDestinationContent = {
         <figure className="mt-3 overflow-hidden rounded-lg border border-border/70">
           <img
             src="/images/attractions/beatitudes-sea-view.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/beatitudes-sea-view.webp",
+              sharedCardSrcSet("/images/attractions/beatitudes-sea-view.webp"),
+            )}
+            sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
             alt="Panoramic view of the Sea of Galilee and green hills from the Mount of Beatitudes gardens"
             loading="lazy"
             decoding="async"
@@ -399,6 +406,11 @@ export const mountBeatitudesDestinationContent: AttractionDestinationContent = {
         >
           <img
             src="/images/attractions/sea-of-galilee.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/sea-of-galilee.webp",
+              sharedCardSrcSet("/images/attractions/sea-of-galilee.webp"),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Sea of Galilee landscape representing guided tours in northern Israel"
             width={128}
             height={100}
@@ -425,6 +437,8 @@ export const mountBeatitudesDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={galileePhoto}
+            srcSet={attractionRawSrcSet(galileePhoto, sharedCardSrcSet(galileePhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Green hills above the Sea of Galilee on a northern Israel route"
             width={128}
             height={100}

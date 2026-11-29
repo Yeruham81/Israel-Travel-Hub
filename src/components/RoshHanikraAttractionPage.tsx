@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Footprints } from "lucide-react";
@@ -460,6 +462,8 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={akkoPhoto}
+            srcSet={attractionRawSrcSet(akkoPhoto, sharedCardSrcSet(akkoPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Harbour in Old Akko on a northern Israel coastal tour"
             width={128}
             height={100}
@@ -486,6 +490,8 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={haifaPhoto}
+            srcSet={attractionRawSrcSet(haifaPhoto, sharedCardSrcSet(haifaPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Panoramic view of Haifa and the Mediterranean coastline on a private driving route"
             width={128}
             height={100}

@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Footprints, CableCar, Sun } from "lucide-react";
@@ -631,6 +633,8 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       >
         <img
           src={panoramaPhoto}
+          srcSet={attractionRawSrcSet(panoramaPhoto, sharedCardSrcSet(panoramaPhoto))}
+          sizes="(min-width: 1024px) 1100px, (min-width: 640px) 720px, 440px"
           alt="Wide panoramic view of Masada and the surrounding Judean Desert descending toward the Dead Sea"
           width={1400}
           height={790}
@@ -694,6 +698,8 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={deadSeaPhoto}
+            srcSet={attractionRawSrcSet(deadSeaPhoto, sharedCardSrcSet(deadSeaPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Wide Dead Sea landscape near Masada"
             width={128}
             height={100}
@@ -719,6 +725,8 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={desertShorePhoto}
+            srcSet={attractionRawSrcSet(desertShorePhoto, sharedCardSrcSet(desertShorePhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Salt formations and the dramatic desert shoreline of the Dead Sea"
             width={128}
             height={100}

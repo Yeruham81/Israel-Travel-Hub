@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront } from "lucide-react";
@@ -441,6 +443,11 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
         >
           <img
             src="/images/attractions/sea-of-galilee.webp"
+            srcSet={attractionRawSrcSet(
+              "/images/attractions/sea-of-galilee.webp",
+              sharedCardSrcSet("/images/attractions/sea-of-galilee.webp"),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Landscape of the Sea of Galilee on a northern Israel guided tour route"
             width={128}
             height={100}
@@ -467,6 +474,8 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={galileePhoto}
+            srcSet={attractionRawSrcSet(galileePhoto, sharedCardSrcSet(galileePhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Hills above the Sea of Galilee on a private day-trip route"
             width={128}
             height={100}

@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Clock3, Ticket, Footprints } from "lucide-react";
@@ -574,6 +576,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
       >
         <img
           src={canyonPanorama}
+          srcSet={attractionRawSrcSet(canyonPanorama, sharedCardSrcSet(canyonPanorama))}
+          sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
           alt="Wide photograph of a waterfall plunging into a rocky canyon pool in Ein Gedi Nature Reserve"
           width={1200}
           height={675}
@@ -622,6 +626,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={masadaPhoto}
+            srcSet={attractionRawSrcSet(masadaPhoto, sharedCardSrcSet(masadaPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Masada fortress above the Dead Sea, a popular day-trip combination with Ein Gedi"
             width={128}
             height={100}
@@ -648,6 +654,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={deadSeaPhoto}
+            srcSet={attractionRawSrcSet(deadSeaPhoto, sharedCardSrcSet(deadSeaPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Salt formations and desert coastline of the Dead Sea near Ein Gedi"
             width={128}
             height={100}

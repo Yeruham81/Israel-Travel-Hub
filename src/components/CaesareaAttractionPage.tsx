@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Footprints } from "lucide-react";
@@ -507,6 +509,8 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       >
         <img
           src={coastPanorama}
+          srcSet={attractionRawSrcSet(coastPanorama, sharedCardSrcSet(coastPanorama))}
+          sizes="(min-width: 1024px) 1100px, (min-width: 640px) 720px, 440px"
           alt="Wide aerial panorama of Caesarea's ancient harbor, archaeological park and Mediterranean shoreline"
           width={1200}
           height={675}
@@ -554,6 +558,8 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={akkoPhoto}
+            srcSet={attractionRawSrcSet(akkoPhoto, sharedCardSrcSet(akkoPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Stone harbor in Old Akko on a northern coastal tour"
             width={128}
             height={100}
@@ -580,6 +586,8 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={haifaPhoto}
+            srcSet={attractionRawSrcSet(haifaPhoto, sharedCardSrcSet(haifaPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Haifa coast and city skyline on a private coastal journey"
             width={128}
             height={100}

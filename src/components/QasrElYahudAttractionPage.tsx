@@ -1,3 +1,5 @@
+import { attractionRawSrcSet } from "@/lib/attraction-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BusFront, CarFront, Clock3, Shirt, Ticket } from "lucide-react";
@@ -462,6 +464,11 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={jordanRiverTourPhoto}
+            srcSet={attractionRawSrcSet(
+              jordanRiverTourPhoto,
+              sharedCardSrcSet(jordanRiverTourPhoto),
+            )}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Pilgrims in white robes gathering for baptism beside the Jordan River"
             width={128}
             height={100}
@@ -488,6 +495,8 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
         >
           <img
             src={deadSeaPhoto}
+            srcSet={attractionRawSrcSet(deadSeaPhoto, sharedCardSrcSet(deadSeaPhoto))}
+            sizes="(min-width: 640px) 192px, 180px"
             alt="Dead Sea desert shoreline on a customized Jordan Valley journey"
             width={128}
             height={100}
