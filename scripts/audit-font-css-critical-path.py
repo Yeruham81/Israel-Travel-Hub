@@ -157,20 +157,23 @@ def measure(browser, origin, path, profile, variant):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--variant",choices=("baseline","candidate"),required=True)
+    parser.add_argument("--font-state", choices=("legacy", "current"),
+                        help="Expected font contract, independent of the comparison label")
     args=parser.parse_args()
     variant=args.variant
+    legacy=args.font_state=="legacy" if args.font_state else variant=="baseline"
     OUT.mkdir(exist_ok=True)
     paths=sorted({urlsplit(x.text or "").path for x in ET.parse(ROOT/"sitemap.xml").findall(".//{*}loc")
                   if urlsplit(x.text or "").netloc=="www.israel-taxi.com"})
     if not 50<=len(paths)<=250 or "/" not in paths:
         raise RuntimeError("Unexpected sitemap coverage")
-    expected=set(NORMAL) | ({ITALIC} if variant=="baseline" else set())
+    expected=set(NORMAL) | ({ITALIC} if legacy else set())
     exported=exported_fonts()
     hashed=[p for p in exported if p.startswith("/assets/")]
     failures=[]
     if set(map(font_name,hashed))!=expected or len(hashed)!=len(expected):
         failures.append("Unexpected build-managed font inventory: "+str(hashed))
-    if variant=="candidate" and any(font_name(p)==ITALIC for p in exported):
+    if not legacy and any(font_name(p)==ITALIC for p in exported):
         failures.append("Dedicated italic font still present in static export")
     # Files can exist without being requested; assert both inventory and network below.
     rows=[]
@@ -199,9 +202,9 @@ def main():
                         logo=row["logo"]
                         if not logo or sorted(x["text"] for x in logo["glyphs"])!=["&","i"]:
                             failures.append(f"{label}: wordmark glyph inventory mismatch")
-                        elif any(x["style"]!=("italic" if variant=="baseline" else "normal") for x in logo["glyphs"]):
+                        elif any(x["style"]!=("italic" if legacy else "normal") for x in logo["glyphs"]):
                             failures.append(f"{label}: unexpected wordmark style")
-                        if variant=="candidate" and any(f["family"].strip('"')=="Newsreader" and f["style"]=="italic" for f in row["faces"]):
+                        if not legacy and any(f["family"].strip('"')=="Newsreader" and f["style"]=="italic" for f in row["faces"]):
                             failures.append(f"{label}: italic font face still defined")
                         print(f"{variant} {profile[0]} {index+1}/{len(paths)} {path}: {len(row['requests'])} fonts, {len(other)} other italic nodes",flush=True)
                     except Exception as exc:
@@ -218,6 +221,7 @@ def main():
     counts=Counter(font_name(u) or u for row in rows for u in row["requests"])
     first_counts=Counter(font_name(u) or u for row in rows for u in row["initial_requests"])
     lines=[f"# Font inventory and whole-page audit: {variant}","",
+           f"Expected font contract: {'legacy' if legacy else 'current'}.",
            f"Complete page/profile observations: {len(rows)}/{len(paths)*len(PROFILES)}.",
            f"Build-managed fonts: {len(hashed)}; bytes: {sum((ROOT/p.lstrip('/')).stat().st_size for p in hashed)}.",
            f"Whole-page Newsreader italic nodes outside wordmark: {sum(sum(not x['logo'] for x in r['whole_page_italic']) for r in rows)}.",

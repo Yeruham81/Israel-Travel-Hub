@@ -62,7 +62,7 @@ export function auditImageSource(text, path) {
   function visit(node) {
     if (
       (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) &&
-      node.tagName.getText(source) === "img"
+      ["img", "GuideResponsiveImage"].includes(node.tagName.getText(source))
     ) {
       images++;
       const attributes = node.attributes.properties.filter(ts.isJsxAttribute);

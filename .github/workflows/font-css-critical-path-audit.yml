@@ -69,7 +69,8 @@ jobs:
         working-directory: ${{ env.AUDIT_DIR }}
         env:
           AUDIT_VARIANT: ${{ matrix.variant }}
-        run: python "$GITHUB_WORKSPACE/scripts/audit-font-css-critical-path.py" --variant "$AUDIT_VARIANT"
+        # Both current main and new candidates must preserve the three-font contract.
+        run: python "$GITHUB_WORKSPACE/scripts/audit-font-css-critical-path.py" --variant "$AUDIT_VARIANT" --font-state current
       - name: Publish summary
         if: always()
         working-directory: ${{ env.AUDIT_DIR }}

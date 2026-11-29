@@ -66,7 +66,8 @@ jobs:
       - name: Generate and compare with conservative sharpness fallback
         run: |
           set -euo pipefail
-          printf '[]\n' > "$RUNNER_TEMP/guide-exclusions.json"
+          # Retain the exact source fallbacks measured in the first successful comparison.
+          cp docs/GUIDE_IMAGE_INITIAL_EXCLUSIONS.json "$RUNNER_TEMP/guide-exclusions.json"
           for attempt in 1 2 3 4; do
             echo "Candidate attempt $attempt"
             git show HEAD:src/lib/guide-variants.ts > src/lib/guide-variants.ts
@@ -111,6 +112,7 @@ jobs:
           Path("src/test/guide-images.test.ts").write_text(test)
           PY
           bunx prettier --write src/test/guide-images.test.ts
+          node --test scripts/verify-image-alts.test.mjs
           bun run lint
           npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
           CI_FUNCTIONAL_ONLY=true bun run test

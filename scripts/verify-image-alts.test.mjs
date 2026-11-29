@@ -52,3 +52,12 @@ test("detects invalid source attributes in conditional and client-only JSX", () 
   assert.equal(result.images, 4);
   assert.equal(result.issues.length, 4);
 });
+
+test("audits scoped responsive image call sites just like native images", () => {
+  const result = auditImageSource(
+    'const a = <GuideResponsiveImage src="a" alt={photo.alt} />; const b = <GuideResponsiveImage src="b" />; const c = <GuideResponsiveImage alt="photo" />;',
+    "fixture.tsx",
+  );
+  assert.equal(result.images, 3);
+  assert.equal(result.issues.length, 2);
+});
