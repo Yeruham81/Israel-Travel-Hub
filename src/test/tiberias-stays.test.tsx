@@ -67,7 +67,7 @@ describe("Tiberias destination and distinct hotel intents", () => {
     }
   });
 
-  it("gives each page distinct metadata, a self canonical and the Tiberias breadcrumb without changing staging noindex", async () => {
+  it("gives each page distinct metadata, a self canonical and the Tiberias breadcrumb and allows production indexing", async () => {
     const records = [
       { route: DestinationRoute, guide: destination },
       { route: FamilyRoute, guide: categories.find((g) => g.id === "family")! },
@@ -81,7 +81,7 @@ describe("Tiberias destination and distinct hotel intents", () => {
         meta: expect.arrayContaining([
           { title: guide.title },
           { name: "description", content: guide.metaDescription },
-          { name: "robots", content: "noindex,nofollow" },
+          { name: "robots", content: "index,follow" },
         ]),
         links: [{ rel: "canonical", href: CANONICAL_ORIGIN + guide.path }],
         scripts: expect.arrayContaining([

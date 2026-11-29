@@ -25,4 +25,7 @@ jobs:
       - name: Build and generate route tree
         run: bun run build
       - name: Run airport transfer and shared-layout regressions
+        env:
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
         run: bun run test src/test/airport-transfers.test.tsx src/test/airport-routes.test.tsx src/test/currency-prices.test.tsx src/test/site-voice.test.ts src/test/transportation.test.tsx src/test/hub-header-layout.test.ts

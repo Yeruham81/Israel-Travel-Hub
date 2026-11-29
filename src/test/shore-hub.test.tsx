@@ -192,10 +192,10 @@ describe("Israel shore excursion hub", () => {
     expect(document.querySelector("a a")).toBeNull();
   });
 
-  it("describes a collection of the two real port pages without changing staging indexing or claiming live offers", async () => {
+  it("describes a collection of the two real port pages with production indexing and no claims of live offers", async () => {
     const head = await Route.options.head?.({} as never);
     expect(head?.meta).toEqual(
-      expect.arrayContaining([{ name: "robots", content: "noindex,nofollow" }]),
+      expect.arrayContaining([{ name: "robots", content: "index,follow" }]),
     );
     expect(head?.links).toContainEqual({
       rel: "canonical",

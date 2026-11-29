@@ -201,7 +201,7 @@ describe("private driver page and inquiry", () => {
     expect(container.textContent).not.toMatch(/ILS\s*\d|guaranteed pickup|live availability/i);
     const head = await DriverRoute.options.head?.({} as never);
     expect(head).toMatchObject({
-      meta: expect.arrayContaining([{ name: "robots", content: "noindex,nofollow" }]),
+      meta: expect.arrayContaining([{ name: "robots", content: "index,follow" }]),
       links: [{ rel: "canonical", href: expect.stringMatching(/\/private-driver-in-israel\/$/) }],
     });
     const crumbs = JSON.parse(head!.scripts![0]!.children as string);

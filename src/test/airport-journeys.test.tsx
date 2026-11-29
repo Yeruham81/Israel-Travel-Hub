@@ -30,7 +30,7 @@ describe("four independent airport transportation comparisons", () => {
           href: expect.stringMatching(new RegExp(g.path.replaceAll("/", "\\/") + "$")),
         },
       ]);
-      expect(meta.meta).toContainEqual({ name: "robots", content: "noindex,nofollow" });
+      expect(meta.meta).toContainEqual({ name: "robots", content: "index,follow" });
       expect(meta.meta).toContainEqual({ title: g.title });
       expect(meta.meta).toContainEqual({
         property: "og:image",

@@ -1178,14 +1178,14 @@ describe("tours hub and SEO category pages", () => {
     });
   });
 
-  it("declares distinct canonical collections, preserves staging noindex and does not invent live offers", async () => {
+  it("declares distinct canonical collections, allows production indexing and does not invent live offers", async () => {
     const heads = [
       await HubRoute.options.head?.({} as never),
       ...tourCategories.map((category) => tourCategoryMeta(category.id)),
     ];
     const canonicals = new Set<string>();
     for (const head of heads) {
-      expect(head?.meta).toContainEqual({ name: "robots", content: "noindex,nofollow" });
+      expect(head?.meta).toContainEqual({ name: "robots", content: "index,follow" });
       const canonical = head?.links?.find((link) => link?.rel === "canonical")?.href;
       expect(canonical).toMatch(/\/$/);
       canonicals.add(canonical!);

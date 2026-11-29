@@ -70,7 +70,7 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
     expect(hotelNav.find((item) => item.label === "Hotels in Haifa")?.to).toBe(destination.path);
   });
 
-  it("gives the three pages distinct metadata, canonicals and Haifa breadcrumbs while retaining staging noindex", async () => {
+  it("gives the three pages distinct metadata, canonicals and Haifa breadcrumbs and allows production indexing", async () => {
     const records = [
       { route: DestinationRoute, guide: destination },
       { route: FamilyRoute, guide: categories.find((g) => g.id === "family")! },
@@ -83,7 +83,7 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
         meta: expect.arrayContaining([
           { title: guide.title },
           { name: "description", content: guide.metaDescription },
-          { name: "robots", content: "noindex,nofollow" },
+          { name: "robots", content: "index,follow" },
         ]),
         links: [{ rel: "canonical", href: CANONICAL_ORIGIN + guide.path }],
         scripts: expect.arrayContaining([

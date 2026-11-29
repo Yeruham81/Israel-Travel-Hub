@@ -86,7 +86,7 @@ describe("airport transfers and private driver separation", () => {
     const head = await TransfersRoute.options.head?.({} as never);
     expect(head).toMatchObject({
       meta: expect.arrayContaining([
-        { name: "robots", content: "noindex,nofollow" },
+        { name: "robots", content: "index,follow" },
         { title: expect.stringContaining("Airport Transfers") },
       ]),
       links: [{ rel: "canonical", href: expect.stringMatching(/\/airport-transfers\/$/) }],
@@ -166,7 +166,7 @@ describe("airport transfers and private driver separation", () => {
     expect(linksForPage("transfers-hub")).toEqual([]);
     const head = await DriverRoute.options.head?.({} as never);
     expect(head).toMatchObject({
-      meta: expect.arrayContaining([{ name: "robots", content: "noindex,nofollow" }]),
+      meta: expect.arrayContaining([{ name: "robots", content: "index,follow" }]),
       links: [{ rel: "canonical", href: expect.stringMatching(/\/private-driver-in-israel\/$/) }],
     });
   });

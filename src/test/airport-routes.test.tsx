@@ -263,7 +263,7 @@ describe("four dedicated airport transfer routes", () => {
         expect.arrayContaining([
           { title: guide.title },
           { name: "description", content: guide.description },
-          { name: "robots", content: "noindex,nofollow" },
+          { name: "robots", content: "index,follow" },
         ]),
       );
       expect(metadata.links).toEqual([

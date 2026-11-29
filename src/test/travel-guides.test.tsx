@@ -123,7 +123,7 @@ describe("migrated practical guides", () => {
           meta: expect.arrayContaining([
             { title: guide.title },
             { name: "description", content: guide.description },
-            { name: "robots", content: "noindex,nofollow" },
+            { name: "robots", content: "index,follow" },
           ]),
         });
         const structured = head!.scripts!.flatMap((script) =>
@@ -191,7 +191,7 @@ describe("migrated practical guides", () => {
           meta: expect.arrayContaining([
             { title: guide.title },
             { name: "description", content: guide.description },
-            { name: "robots", content: "noindex,nofollow" },
+            { name: "robots", content: "index,follow" },
           ]),
         });
         const ld = head!.scripts!.flatMap((item) =>
@@ -230,7 +230,7 @@ describe("migrated practical guides", () => {
           meta: expect.arrayContaining([
             { title: guide.title },
             { name: "description", content: guide.description },
-            { name: "robots", content: "noindex,nofollow" },
+            { name: "robots", content: "index,follow" },
           ]),
         });
         const structured = head!.scripts!.flatMap((script) =>
@@ -270,7 +270,7 @@ describe("migrated practical guides", () => {
           meta: expect.arrayContaining([
             { title: guide.title },
             { name: "description", content: guide.description },
-            { name: "robots", content: "noindex,nofollow" },
+            { name: "robots", content: "index,follow" },
           ]),
         });
         const structured = head!.scripts!.flatMap((script) =>
@@ -320,7 +320,7 @@ describe("migrated practical guides", () => {
           meta: expect.arrayContaining([
             { title: guide.title },
             { name: "description", content: guide.description },
-            { name: "robots", content: "noindex,nofollow" },
+            { name: "robots", content: "index,follow" },
           ]),
         });
         const structured = head!.scripts!.flatMap((script) =>
@@ -361,7 +361,7 @@ describe("migrated practical guides", () => {
           meta: expect.arrayContaining([
             { title: guide.title },
             { name: "description", content: guide.description },
-            { name: "robots", content: "noindex,nofollow" },
+            { name: "robots", content: "index,follow" },
           ]),
         });
         const structured = head!.scripts!.flatMap((script) =>
@@ -456,7 +456,7 @@ describe("migrated practical guides", () => {
                 : guide.title,
           },
           { name: "description", content: guide.description },
-          { name: "robots", content: "noindex,nofollow" },
+          { name: "robots", content: "index,follow" },
         ]),
         links: [{ rel: "canonical", href: expect.stringMatching(new RegExp(`${path}$`)) }],
       });

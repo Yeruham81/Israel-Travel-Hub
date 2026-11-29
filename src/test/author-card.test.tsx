@@ -198,6 +198,6 @@ describe("independent author identity and page credits", () => {
     });
     expect(schema.aggregateRating).toBeUndefined();
     expect(schema.review).toBeUndefined();
-    expect(head!.meta).toContainEqual({ name: "robots", content: "noindex,nofollow" });
+    expect(head!.meta).toContainEqual({ name: "robots", content: "index,follow" });
   });
 });

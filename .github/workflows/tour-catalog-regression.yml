@@ -30,4 +30,7 @@ jobs:
       - name: Generate route tree and build
         run: bun run build
       - name: Check tour catalog regression tests
+        env:
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
         run: bun run test src/test/tours.test.tsx

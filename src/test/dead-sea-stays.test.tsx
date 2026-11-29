@@ -60,7 +60,7 @@ describe("Dead Sea destination → travel intent → booking", () => {
     }
   });
 
-  it("each intent page has its own title, description, canonical and breadcrumb while staging remains noindex", async () => {
+  it("each intent page has its own title, description, canonical and breadcrumb and allows production indexing", async () => {
     const records = [
       { route: DestinationRoute, guide: deadSeaStayGuide },
       { route: SpaRoute, guide: categories.find((g) => g.id === "spa")! },
@@ -74,7 +74,7 @@ describe("Dead Sea destination → travel intent → booking", () => {
         meta: expect.arrayContaining([
           { title: guide.title },
           { name: "description", content: guide.metaDescription },
-          { name: "robots", content: "noindex,nofollow" },
+          { name: "robots", content: "index,follow" },
         ]),
         links: [{ rel: "canonical", href: CANONICAL_ORIGIN + guide.path }],
         scripts: expect.arrayContaining([

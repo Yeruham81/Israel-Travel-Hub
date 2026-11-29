@@ -383,7 +383,7 @@ describe("private Ben Gurion transfers", () => {
     const head = await AirportRoute.options.head?.({} as never);
     expect(head).toMatchObject({
       meta: expect.arrayContaining([
-        { name: "robots", content: "noindex,nofollow" },
+        { name: "robots", content: "index,follow" },
         { title: expect.stringContaining("Airport Transfers") },
       ]),
       links: [{ rel: "canonical", href: expect.stringMatching(/\/airport-transfers\/$/) }],
