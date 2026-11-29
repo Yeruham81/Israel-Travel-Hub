@@ -1,3 +1,4 @@
+import { tourSrcSet } from "@/lib/tour-variants";
 import { attractionSrcSet } from "@/lib/attraction-variants";
 import { jerusalemStaySrcSet } from "@/lib/jerusalem-stay-variants";
 import { telAvivStaySrcSet } from "@/lib/tel-aviv-stay-variants";
@@ -12,5 +13,5 @@ export function sharedCardSrcSet(src: string | undefined): string | undefined {
     src,
     telAvivStaySrcSet(src, homeCardSrcSet(src) ?? stage5PhotoSrcSet(src)),
   );
-  return attractionSrcSet(src, previous);
+  return tourSrcSet(src, attractionSrcSet(src, previous));
 }

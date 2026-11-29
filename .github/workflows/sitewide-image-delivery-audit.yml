@@ -6,7 +6,7 @@ on:
       scope:
         description: "Scan all sitemap pages or a targeted group"
         type: choice
-        options: [full, homepage, tel-aviv-stays, jerusalem-stays, attractions]
+        options: [full, homepage, tel-aviv-stays, jerusalem-stays, attractions, tours]
         default: full
   pull_request:
     branches: [main]
