@@ -171,7 +171,7 @@ def publish(preflight, rows, stopped):
              "Production CDN, normal cold Lighthouse browser loads, no proxy overrides, no cache busting or consent interaction.",
              "Same Lighthouse 12.8.2 and simulated throttling as the isolated comparison; 120 seconds between visits.",
              "One runner per execution. Runner hardware, CDN node, Chrome version and traffic can differ after deployment.",
-             "Post-change measurement: scoped guide image dependencies and generated hero lookup (6b34c74), after production indexing test alignment. Prior live baseline: run 46305336881.",
+             "Post-change measurement: Stage 5d3e.3a lightweight data modules (ced3e2c). Prior live baseline: deployed 6b34c74, run 46315508048.",
              "Stop on first failed sample. Never retry a blocked request or relax site security.", "",
              f"Head policy: {preflight.get('headPolicy')}; modulepreload count: {preflight.get('moduleCount')}; preflight HTTP {preflight.get('status')}; TTFB {preflight.get('ttfbMs')} ms.",
              f"Chrome: {summary['chromeVersion']}; valid samples: {len(valid)}/6.", "",
@@ -185,17 +185,17 @@ def publish(preflight, rows, stopped):
         lines.append(f"| {p} | {len(g)} | {m('score'):.0f} | {m('lcp'):.0f} | "
                      f"{min(r['lcp'] for r in g):.0f}–{max(r['lcp'] for r in g):.0f} | "
                      f"{m('fcp'):.0f} | {m('tbt'):.0f} | {m('cls'):.3f} | {m('bytes'):.0f} |")
-    lines += ["", "## Comparison with previous live baseline (run 46305336881)", "",
-              "| Profile | LCP before ms | LCP after ms | Change | FCP before ms | FCP after ms | JS requests before | JS requests after | JS transfer bytes after |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for p, old_lcp, old_fcp in (("mobile", 3011.4645, 2411.4645), ("desktop", 835.031, 507.031)):
+    lines += ["", "## Comparison with previous live baseline (run 46315508048)", "",
+              "| Profile | LCP before ms | LCP after ms | Change | FCP before ms | FCP after ms | JS requests before | JS requests after | JS transfer bytes before | JS transfer bytes after | Total bytes before | Total bytes after |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for p, old_lcp, old_fcp, old_js, old_bytes in (("mobile", 3162.137, 2338.019, 398166, 765676), ("desktop", 794.636, 501.087, 398126, 1208307)):
         g = [r for r in valid if r["profile"] == p]
         if len(g) == 3:
             lcp = statistics.median(r["lcp"] for r in g)
             fcp = statistics.median(r["fcp"] for r in g)
             requests = statistics.median(r["resourceCounts"].get("Script", 0) for r in g)
             js_bytes = statistics.median(r["resourceTransferBytes"].get("Script", 0) for r in g)
-            lines.append(f"| {p} | {old_lcp:.0f} | {lcp:.0f} | {(lcp / old_lcp - 1) * 100:+.1f}% | {old_fcp:.0f} | {fcp:.0f} | 101 | {requests:.0f} | {js_bytes:.0f} |")
+            lines.append(f"| {p} | {old_lcp:.0f} | {lcp:.0f} | {(lcp / old_lcp - 1) * 100:+.1f}% | {old_fcp:.0f} | {fcp:.0f} | 104 | {requests:.0f} | {old_js} | {js_bytes:.0f} | {old_bytes} | {statistics.median(r['bytes'] for r in g):.0f} |")
     lines += ["", "Stop reason: " + (stopped or "none"),
               "", "Full raw Lighthouse reports, response headers, preflight HTML and per-sample metrics are retained."]
     report = "\n".join(lines) + "\n"
