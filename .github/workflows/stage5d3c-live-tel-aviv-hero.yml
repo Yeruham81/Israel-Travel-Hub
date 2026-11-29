@@ -1,0 +1,54 @@
+name: Stage 5d3c live Tel Aviv first hero comparison (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d3c-live-tel-aviv-hero.yml"
+      - "scripts/audit-homepage-live-comparison.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage5d3c-live-tel-aviv-hero
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.head_ref == 'audit/stage5d3c-live-tel-aviv-hero' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Lighthouse
+        run: |
+          npm install --prefix /tmp/homepage-live-tools --no-save lighthouse@12.8.2
+          google-chrome --version
+          python -m py_compile scripts/audit-homepage-live-comparison.py
+      - name: Capture post-change production measurements
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python scripts/audit-homepage-live-comparison.py
+      - name: Publish evidence summary
+        if: always()
+        run: |
+          if [ -f homepage-live-report/report.md ]; then
+            cat homepage-live-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d3c-live-tel-aviv-hero-evidence
+          path: homepage-live-report/
+          if-no-files-found: warn
+          retention-days: 90
