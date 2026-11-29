@@ -359,8 +359,8 @@ def main():
             raise RuntimeError("Expected attraction hub and 25 destination pages")
     if args.scope == "tours":
         paths = [p for p in paths if p.startswith("/tours/")]
-        if len(paths) != 12:
-            raise RuntimeError("Expected tours hub and eleven category pages")
+        if len(paths) != 11:
+            raise RuntimeError("Expected tours hub and ten canonical category pages; found: " + ", ".join(paths))
     profiles = PROFILES
     rows, coverage = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as executor:

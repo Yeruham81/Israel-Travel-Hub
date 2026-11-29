@@ -17,4 +17,3 @@ export function tourSrcSet(src: string, existing?: string): string | undefined {
     .map(([, value]) => value)
     .join(", ");
 }
-
