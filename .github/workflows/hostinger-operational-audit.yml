@@ -1,9 +1,16 @@
 name: Audit Hostinger website operations (read only)
 
-# Never uploads files, sends enquiries, or changes DNS/server settings.
+# Never changes live files, sends enquiries, or changes DNS/server settings.
+# The optional PHP upgrade backup writes only to a private sibling directory.
 # Manual audit on the reviewed repository branch only; no pull request trigger.
 on:
   workflow_dispatch:
+    inputs:
+      prepare_php_backup:
+        description: "Create verified private PHP upgrade backup (audit branch only)"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -13,7 +20,7 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/audit/php-version-compatibility'
     name: Check Hostinger PHP APIs and live static site
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     env:
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
       HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
@@ -241,3 +248,30 @@ jobs:
           console.log("EXCHANGE_API_GET_OK: status=" + fx.status);
           console.log("READ_ONLY_AUDIT_COMPLETE");
           NODE
+
+      - name: Checkout reviewed PHP preparation script
+        if: github.ref == 'refs/heads/audit/php-version-compatibility'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Map PHP dependencies and optionally create verified private backup
+        if: github.ref == 'refs/heads/audit/php-version-compatibility'
+        shell: bash
+        env:
+          PREPARE_PHP_BACKUP: ${{ inputs.prepare_php_backup && 'true' || 'false' }}
+        run: |
+          set -euo pipefail
+          [[ "$HOSTINGER_ORIGIN" == "https://www.israel-taxi.com" && "$HOSTINGER_INDEXABLE" == "true" ]]
+          install -d -m 700 "$HOME/.ssh"
+          key="$HOME/.ssh/ith_php_prepare_key"
+          known="$HOME/.ssh/ith_php_prepare_known_hosts"
+          trap 'rm -f "$HOME/.ssh/ith_php_prepare_key" "$HOME/.ssh/ith_php_prepare_known_hosts"' EXIT
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$key" -o BatchMode=yes \
+            -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 - '$HOSTINGER_REMOTE_PATH' '$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT' '$PREPARE_PHP_BACKUP'" \
+            < scripts/prepare-hostinger-php-upgrade.py
