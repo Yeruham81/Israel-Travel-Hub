@@ -11,8 +11,8 @@ export const referenceFxConfig = {
   upstreamUrl: "https://www.boi.org.il/PublicApi/GetExchangeRates?asXml=false",
   // The owner's separately maintained Hostinger PHP endpoint is a verified
   // server-side fallback when another hosting runtime cannot reach Bank of Israel.
-  // Update this URL if the Hostinger staging domain is retired.
-  fallbackUrl: "https://saddlebrown-guanaco-454061.hostingersite.com/api/exchange-rates/",
+  // Use the canonical production PHP endpoint, not the retired trial domain.
+  fallbackUrl: "https://www.israel-taxi.com/api/exchange-rates/",
   // Official-rate snapshot refreshed by GitHub Actions and served on the
   // website's own origin after deployment.
   localSnapshotUrl: "/data/boi-exchange-rates.json",
