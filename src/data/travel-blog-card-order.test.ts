@@ -9,9 +9,11 @@ describe("Travel Blog editorial card order", () => {
     const ids = new Set(guideDirectory.map((guide) => guide.id));
     expect(travelBlogCardOrder.every((id) => ids.has(id))).toBe(true);
     expect(ids.size).toBe(guideDirectory.length);
-    expect(orderTravelBlogCards(guideDirectory).slice(0, 42).map((guide) => guide.id)).toEqual(
-      travelBlogCardOrder,
-    );
+    expect(
+      orderTravelBlogCards(guideDirectory)
+        .slice(0, 42)
+        .map((guide) => guide.id),
+    ).toEqual(travelBlogCardOrder);
   });
 
   it("preserves the approved order when dates and input order change", () => {
@@ -34,7 +36,9 @@ describe("Travel Blog editorial card order", () => {
       for (const query of ["", "Jerusalem", "airport", "hotel", "unknown"]) {
         const filtered = filterGuides(query, topic);
         const ids = new Set(filtered.map((guide) => guide.id));
-        expect(orderTravelBlogCards(filtered)).toEqual(ordered.filter((guide) => ids.has(guide.id)));
+        expect(orderTravelBlogCards(filtered)).toEqual(
+          ordered.filter((guide) => ids.has(guide.id)),
+        );
       }
     }
   });
