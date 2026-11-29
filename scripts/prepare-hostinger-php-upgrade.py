@@ -145,7 +145,8 @@ def audit(root, php):
         if not re.fullmatch(r"[A-Za-z0-9_./-]+", rel):
             raise ValueError("Unexpected PHP filename")
         result = subprocess.run(
-            [binary, "-n", "-r", TOKENIZER, str(file), json.dumps(known),
+            [binary, "-d", "display_errors=stderr", "-d", "log_errors=0", "-r",
+             TOKENIZER, str(file), json.dumps(known),
              json.dumps(list(CALLS)), json.dumps([c.lower() for c in CLASSES])],
             capture_output=True, timeout=30,
         )
