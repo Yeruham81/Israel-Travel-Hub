@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -102,7 +103,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
                   className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="block min-w-0 overflow-hidden bg-muted">
-                    <img
+                    <HeavyResponsiveImage
                       src={area.photo.src}
                       srcSet={sharedCardSrcSet(area.photo.src)}
                       sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
@@ -233,7 +234,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
                 Compare neighborhoods <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
-            <img
+            <HeavyResponsiveImage
               src={telavivAreaGuidePhoto}
               srcSet={sharedCardSrcSet(telavivAreaGuidePhoto)}
               sizes="(min-width: 640px) 460px, calc(100vw - 34px)"

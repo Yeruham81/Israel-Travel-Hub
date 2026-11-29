@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { useState } from "react";
 import { ExternalLink, Star } from "lucide-react";
 import {
@@ -26,7 +27,7 @@ export function TripadvisorReviewsSection({ personal = false }: { personal?: boo
             rel="noopener noreferrer"
             className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border bg-background px-3 py-2 pr-9 text-sm transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <img
+            <HeavyResponsiveImage
               src="/images/tripadvisor.svg"
               alt=""
               aria-hidden="true"
@@ -84,7 +85,7 @@ export function PersonalTestimonialsSection() {
             data-testid="original-testimonial-carousel"
             aria-live="polite"
           >
-            <img
+            <HeavyResponsiveImage
               src={current.photo}
               alt={"Photo featured alongside the testimonial from " + current.author}
               width={320}

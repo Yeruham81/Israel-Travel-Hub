@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { useState } from "react";
 import { PageUpdated } from "@/components/PageUpdated";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
@@ -530,7 +531,7 @@ export function TourCategoryPage({
                   to={item.to}
                   className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
                 >
-                  <img
+                  <HeavyResponsiveImage
                     src={
                       tourCategories.find(
                         (other) => String(tourCategoryPaths[other.id]) === String(item.to),

@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure, type PagePhotoCredit } from "@/components/PhotoCreditsDisclosure";
@@ -191,7 +192,7 @@ export function AttractionContentImage({
 }) {
   if (mobileContain) {
     return (
-      <img
+      <HeavyResponsiveImage
         src={src}
         srcSet={attractionRawSrcSet(src, sharedCardSrcSet(src))}
         sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
@@ -206,7 +207,7 @@ export function AttractionContentImage({
     );
   }
   return (
-    <img
+    <HeavyResponsiveImage
       src={src}
       srcSet={attractionRawSrcSet(src, sharedCardSrcSet(src))}
       sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"

@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Lightbulb, MapPin } from "lucide-react";
@@ -418,7 +419,7 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
                   className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <div className="overflow-hidden bg-muted">
-                    <img
+                    <HeavyResponsiveImage
                       src={other.photo.src}
                       srcSet={sharedCardSrcSet(other.photo.src)}
                       sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
@@ -447,7 +448,7 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
                 className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <div className="overflow-hidden bg-muted">
-                  <img
+                  <HeavyResponsiveImage
                     src={isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto}
                     srcSet={sharedCardSrcSet(
                       isJerusalem ? jerusalemAreaGuidePhoto : telAvivAreaGuidePhoto,

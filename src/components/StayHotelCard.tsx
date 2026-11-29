@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Building2, ExternalLink } from "lucide-react";
@@ -43,7 +44,7 @@ export function StayHotelCard({
       >
         {photo && (
           <div className="overflow-hidden bg-muted">
-            <img
+            <HeavyResponsiveImage
               src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
               srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
               sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
@@ -109,7 +110,7 @@ export function StayHotelCard({
     >
       {photo && (
         <figure className="overflow-hidden bg-muted">
-          <img
+          <HeavyResponsiveImage
             src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
             srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
             sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"

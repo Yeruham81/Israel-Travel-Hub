@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { IconTripPlanningLinks } from "@/components/IconTripPlanningLinks";
 import { ShorePortPlanning } from "@/components/ShorePlanning";
 import { shoreLegacyCardSrcSet } from "@/lib/shore-variants";
@@ -269,7 +270,7 @@ export function PortPage({
                 to={guide.to}
                 className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
               >
-                <img
+                <HeavyResponsiveImage
                   src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                   srcSet={shoreLegacyCardSrcSet(
                     guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,

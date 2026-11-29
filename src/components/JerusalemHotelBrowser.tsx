@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { jerusalemStayCardSrcSet } from "@/lib/jerusalem-stay-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
@@ -331,7 +332,7 @@ export function JerusalemHotelTile({
             : "relative overflow-hidden bg-muted sm:row-span-2"
         }
       >
-        <img
+        <HeavyResponsiveImage
           src={image.src}
           srcSet={jerusalemStayCardSrcSet(image.src, sharedCardSrcSet(image.src))}
           sizes={

@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { BadgeCheck, CalendarCheck, CheckCircle2, PlaneLanding } from "lucide-react";
 import { Breadcrumbs, FaqList } from "@/components/Guide";
@@ -448,7 +449,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
                 className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-2.5 transition-[border-color,background-color,box-shadow] hover:border-primary/50 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="block w-full overflow-hidden rounded-lg">
-                  <img
+                  <HeavyResponsiveImage
                     src={card.photo.src}
                     alt={card.photo.alt}
                     width={320}

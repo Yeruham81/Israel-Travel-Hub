@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -17,7 +18,7 @@ export function AccommodationCard({
   const content = (
     <>
       <span className="block aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted lg:aspect-auto lg:w-40 xl:w-44">
-        <img
+        <HeavyResponsiveImage
           src={d.photo.src}
           srcSet={sharedCardSrcSet(d.photo.src)}
           sizes="auto, (min-width: 1024px) 176px, 45vw"

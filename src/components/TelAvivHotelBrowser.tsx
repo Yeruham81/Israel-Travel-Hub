@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import panoramicCoastline from "@/assets/home/hero-refresh-tel-aviv-coastline-medium.webp";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
@@ -355,7 +356,7 @@ export function TelAvivHotelTile({
             : "relative overflow-hidden bg-muted sm:row-span-2"
         }
       >
-        <img
+        <HeavyResponsiveImage
           src={image.src}
           srcSet={sharedCardSrcSet(image.src)}
           sizes={imageSizes}

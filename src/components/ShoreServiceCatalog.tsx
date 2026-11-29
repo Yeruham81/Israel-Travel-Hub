@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { shoreCardSrcSet, shorePrivateSrcSet } from "@/lib/shore-variants";
 import type { MouseEvent } from "react";
 import { getShoreCatalog } from "@/data/shoreExcursions";
@@ -226,7 +227,7 @@ export function ShoreServiceCatalog({
                     >
                       <article className="flex h-full min-w-0 flex-col sm:flex-row sm:items-stretch">
                         <div className="relative h-36 w-full shrink-0 overflow-hidden bg-secondary/20 sm:h-auto sm:w-48 lg:w-56">
-                          <img
+                          <HeavyResponsiveImage
                             src={service.photo.src}
                             srcSet={shorePrivateSrcSet(service.photo.src)}
                             sizes="auto, (min-width: 1024px) 224px, (min-width: 640px) 192px, calc(100vw - 34px)"

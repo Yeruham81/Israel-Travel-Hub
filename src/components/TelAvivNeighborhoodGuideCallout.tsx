@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
@@ -27,7 +28,7 @@ export function TelAvivNeighborhoodGuideCallout({ id = "area-guide" }: { id?: st
             Compare neighborhoods <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </div>
-        <img
+        <HeavyResponsiveImage
           src={telAvivNeighborhoodHero}
           srcSet={sharedCardSrcSet(telAvivNeighborhoodHero)}
           sizes="auto, (min-width: 1024px) 460px, calc(100vw - 34px)"

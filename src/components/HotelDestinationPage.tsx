@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { hotelCategoryGuides, type HotelStayDestination } from "@/data/content";
@@ -126,7 +127,7 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
               </Link>
             </div>
             {guidePhoto && (
-              <img
+              <HeavyResponsiveImage
                 src={guidePhoto.src}
                 alt={guidePhoto.alt}
                 width={460}

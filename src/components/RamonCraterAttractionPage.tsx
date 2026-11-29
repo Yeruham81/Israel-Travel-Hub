@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -584,7 +585,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         </p>
       </div>
       <figure className="overflow-hidden rounded-xl border bg-card" data-testid="ramon-panorama">
-        <img
+        <HeavyResponsiveImage
           src={panoramaPhoto}
           srcSet={attractionRawSrcSet(panoramaPhoto, sharedCardSrcSet(panoramaPhoto))}
           sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
@@ -627,7 +628,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           to="/tours/negev-desert-ramon-crater/"
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
         >
-          <img
+          <HeavyResponsiveImage
             src={jeepPhoto}
             srcSet={attractionRawSrcSet(jeepPhoto, sharedCardSrcSet(jeepPhoto))}
             sizes="(min-width: 640px) 192px, 180px"
@@ -654,7 +655,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           href="#contact"
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
         >
-          <img
+          <HeavyResponsiveImage
             src={cloudsPhoto}
             srcSet={attractionRawSrcSet(cloudsPhoto, sharedCardSrcSet(cloudsPhoto))}
             sizes="(min-width: 640px) 192px, 180px"

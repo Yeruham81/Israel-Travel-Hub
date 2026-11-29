@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { StayBookingChecklist } from "@/components/StayBookingChecklist";
 import { useState } from "react";
@@ -122,7 +123,7 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {quickPickPhotos[area.id] && (
-                      <img
+                      <HeavyResponsiveImage
                         src={quickPickPhotos[area.id]!.src}
                         srcSet={sharedCardSrcSet(quickPickPhotos[area.id]!.src)}
                         sizes="auto, (min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 34px)"
@@ -214,7 +215,7 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
                       aria-hidden="true"
                       className="group block overflow-hidden rounded-2xl bg-muted"
                     >
-                      <img
+                      <HeavyResponsiveImage
                         src={area.photo.src}
                         srcSet={sharedCardSrcSet(area.photo.src)}
                         sizes="auto, (min-width: 1024px) 400px, (min-width: 640px) 50vw, calc(100vw - 34px)"

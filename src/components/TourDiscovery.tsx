@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Anchor } from "lucide-react";
 import {
@@ -77,7 +78,7 @@ export function TourCategoryExplorer() {
                 className="editorial-card-link group flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-2xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
               >
                 <div className="h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-28">
-                  <img
+                  <HeavyResponsiveImage
                     src={category.photo.src}
                     srcSet={sharedCardSrcSet(category.photo.src)}
                     sizes="(min-width: 640px) 240px, 220px"
@@ -149,7 +150,7 @@ export function MoreTourCategories({ currentId }: { currentId: TourCategoryId })
                   Explore tours
                 </Link>
               </div>
-              <img
+              <HeavyResponsiveImage
                 src={card.photo.src}
                 srcSet={sharedCardSrcSet(card.photo.src)}
                 sizes="240px"

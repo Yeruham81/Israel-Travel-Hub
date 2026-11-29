@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { airportTransferRoutes, type AirportTransferRate } from "@/data/registry";
@@ -44,7 +45,7 @@ export function AirportDestinationCard({
             to={route.path}
             className="group flex min-w-0 flex-1 items-center gap-1.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
           >
-            <img
+            <HeavyResponsiveImage
               src={photo.hubSrc ?? photo.src}
               srcSet={sharedCardSrcSet(photo.hubSrc ?? photo.src)}
               sizes="auto, (min-width: 640px) 160px, 76px"
@@ -92,7 +93,7 @@ export function AirportDestinationCard({
         data-testid={testId}
         data-destination={id}
       >
-        <img
+        <HeavyResponsiveImage
           src={photo.hubSrc ?? photo.src}
           srcSet={sharedCardSrcSet(photo.hubSrc ?? photo.src)}
           sizes="auto, (min-width: 640px) 112px, 64px"
@@ -129,7 +130,7 @@ export function AirportDestinationCard({
     );
   const compact = layout === "compact";
   const image = (
-    <img
+    <HeavyResponsiveImage
       src={photo.src}
       srcSet={sharedCardSrcSet(photo.src)}
       sizes={compact ? "120px" : "auto, (min-width: 1024px) 360px, calc(100vw - 34px)"}

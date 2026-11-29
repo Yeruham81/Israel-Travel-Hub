@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
@@ -55,7 +56,7 @@ function AttractionCard({ card }: { card: AttractionHubCard }) {
         className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-card focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
       >
         <div className="aspect-[3/2] overflow-hidden bg-secondary">
-          <img
+          <HeavyResponsiveImage
             src={photo.src}
             srcSet={attractionHubCardImageSets[photo.src]}
             sizes="(min-width: 1280px) 365px, (min-width: 1024px) calc(33vw - 28px), calc(50vw - 24px)"
@@ -126,7 +127,7 @@ function Attractions() {
           className="mt-10 scroll-mt-24 sm:mt-12"
         >
           <div className="flex items-start gap-3 border-b border-l-4 border-l-primary bg-secondary/20 py-3 pl-3 pr-2 sm:items-center sm:gap-5 sm:py-4 sm:pl-5 sm:pr-4">
-            <img
+            <HeavyResponsiveImage
               src={region.image.src}
               srcSet={attractionHubRegionImageSets[region.image.src]}
               sizes="(min-width: 640px) 144px, 80px"
@@ -205,7 +206,7 @@ function Attractions() {
                   to={guide.to}
                   className="editorial-card-link group flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <img
+                  <HeavyResponsiveImage
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                     srcSet={
                       attractionHubRelatedImageSets[

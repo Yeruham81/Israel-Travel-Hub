@@ -1,3 +1,4 @@
+import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { shoreHeroSrcSet } from "@/lib/shore-variants";
 import { tourSrcSet } from "@/lib/tour-variants";
@@ -133,8 +134,8 @@ export function GuideHeroMedia({
     <figure className="w-full max-w-2xl lg:max-w-none" data-testid="guide-hero-media">
       {mobileSrc ? (
         <picture className="block">
-          <source media="(max-width: 480px)" srcSet={mobileSrc} type="image/webp" />
-          <img
+          <HeavyPictureSource media="(max-width: 480px)" srcSet={mobileSrc} type="image/webp" />
+          <HeavyResponsiveImage
             src={src}
             srcSet={responsiveSrcSet}
             sizes={sizes ?? (responsiveSrcSet ? defaultSizes : undefined)}

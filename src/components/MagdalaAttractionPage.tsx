@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -441,7 +442,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="magdala-galilee-tours-card"
         >
-          <img
+          <HeavyResponsiveImage
             src="/images/attractions/sea-of-galilee.webp"
             srcSet={attractionRawSrcSet(
               "/images/attractions/sea-of-galilee.webp",
@@ -472,7 +473,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="magdala-private-driver-card"
         >
-          <img
+          <HeavyResponsiveImage
             src={galileePhoto}
             srcSet={attractionRawSrcSet(galileePhoto, sharedCardSrcSet(galileePhoto))}
             sizes="(min-width: 640px) 192px, 180px"

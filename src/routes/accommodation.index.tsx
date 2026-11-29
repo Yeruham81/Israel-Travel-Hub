@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -190,7 +191,7 @@ function AccommodationHub() {
                     className="editorial-card-link group flex h-full min-w-0 items-start gap-3 rounded-2xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     data-testid="hotel-style-card"
                   >
-                    <img
+                    <HeavyResponsiveImage
                       src={style.photo.src}
                       alt={style.photo.alt}
                       width={144}
