@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import guideSherutThumb from "@/assets/airport-transfers/guide-sherut-hub.webp";
@@ -369,7 +370,7 @@ function Airport() {
                   to={guide.to}
                   className="editorial-card-link group flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <img
+                  <HeavyResponsiveImage
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                     srcSet={sharedCardSrcSet(
                       guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,

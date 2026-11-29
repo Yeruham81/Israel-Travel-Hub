@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Clock3, HeartHandshake, MapPinned } from "lucide-react";
 import portrait from "@/assets/airport-transfers/moshe.webp";
@@ -82,7 +83,7 @@ function MosheAbout() {
               data-external-icon="none"
               className="mt-6 inline-flex items-center gap-3 rounded-xl bg-[#34e0a1] px-5 py-3 text-center font-semibold leading-snug text-[#002b1c] transition-colors hover:bg-[#2bc68e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              <img
+              <HeavyResponsiveImage
                 src="/images/tripadvisor-owl-black.svg"
                 alt=""
                 aria-hidden="true"
@@ -99,7 +100,7 @@ function MosheAbout() {
             </a>
           </div>
           <figure className="mx-auto w-full max-w-[200px] overflow-hidden rounded-2xl border bg-card shadow-sm">
-            <img
+            <HeavyResponsiveImage
               src={portrait}
               alt="Moshe Barak"
               className="aspect-[4/5] w-full object-cover object-top"
@@ -131,7 +132,7 @@ function MosheAbout() {
             </p>
           </div>
           <figure className="min-w-0">
-            <img
+            <HeavyResponsiveImage
               src={clientCollage}
               alt="Moshe Barak with clients during journeys around Israel"
               width={681}
@@ -185,7 +186,7 @@ function MosheAbout() {
                 className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <div className="aspect-video overflow-hidden">
-                  <img
+                  <HeavyResponsiveImage
                     src={photo.src}
                     alt={photo.alt}
                     width={640}

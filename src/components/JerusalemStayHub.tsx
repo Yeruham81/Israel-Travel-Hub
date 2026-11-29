@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { jerusalemStayCardSrcSet } from "@/lib/jerusalem-stay-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
@@ -115,7 +116,7 @@ export function JerusalemStayHub({
                   className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="block min-w-0 overflow-hidden bg-muted">
-                    <img
+                    <HeavyResponsiveImage
                       src={area.photo.src}
                       srcSet={jerusalemStayCardSrcSet(
                         area.photo.src,

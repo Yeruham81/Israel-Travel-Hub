@@ -183,11 +183,61 @@ def evaluate(path, profile, dpr, item):
     return row
 
 
+# Wait for fonts, hydration and visible image geometry to settle before sampling.
+# Do not change the required-width calculation or suppress any regression.
+def settled_snapshot(page):
+    return page.evaluate("""async () => {
+      await document.fonts.ready;
+      const visible = () => Array.from(document.images).filter(img => {
+        const r = img.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight;
+      });
+      await Promise.race([
+        Promise.allSettled(visible().map(img => img.decode())),
+        new Promise(resolve => setTimeout(resolve, 1500))
+      ]);
+      const signature = () => JSON.stringify(visible().map(img => {
+        const r = img.getBoundingClientRect();
+        return [img.currentSrc, r.width, r.height, img.complete];
+      }));
+      let previous = signature(), stable = 0;
+      for (let i = 0; i < 30; i++) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+        const next = signature();
+        stable = next === previous ? stable + 1 : 0;
+        if (stable >= 4) return (() => Array.from(document.images).map((img, index) => {
+  const r = img.getBoundingClientRect();
+  const style = getComputedStyle(img);
+  const section = img.closest('section, article, main, header, footer');
+  const heading = section?.querySelector('h1,h2,h3,h4');
+  return {
+    index, src: img.getAttribute('src') || '', selected: img.currentSrc || '',
+    srcset: img.getAttribute('srcset') || '', sizes: img.getAttribute('sizes') || '',
+    pictureSources: Array.from(img.parentElement?.tagName === 'PICTURE' ?
+      img.parentElement.querySelectorAll('source') : []).map(s => ({
+        srcset: s.getAttribute('srcset') || '', media: s.getAttribute('media') || '',
+        matches: !s.media || matchMedia(s.media).matches
+      })),
+    alt: img.alt, loading: img.loading, complete: img.complete, naturalWidth: img.naturalWidth,
+    width: r.width, height: r.height, top: r.top, bottom: r.bottom,
+    visible: r.width > 0 && r.height > 0 && style.visibility !== 'hidden' &&
+      style.display !== 'none' && r.bottom > 0 && r.top < innerHeight,
+    fit: style.objectFit, section: section?.id || heading?.textContent?.trim().slice(0,100) ||
+      section?.tagName || '', inMain: !!img.closest('main')
+  };
+}))();
+        previous = next;
+      }
+      throw new Error("Visible image geometry did not stabilize");
+    }""")
+    
+    
 def scan(page, path, profile, height, dpr):
     response = page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=25000)
     if response is None or response.status != 200:
         raise RuntimeError(f"HTML status {response.status if response else 'none'}")
-    page.wait_for_timeout(150)
+    page.wait_for_load_state("networkidle", timeout=25000)
+    page.evaluate("() => document.fonts.ready")
     seen = {}
     # Scroll each viewport so lazy images and content-visibility sections are laid out.
     y = 0
@@ -195,8 +245,7 @@ def scan(page, path, profile, height, dpr):
     finished = False
     for _ in range(max_scrolls):
         page.evaluate("(y) => window.scrollTo({top:y,behavior:'instant'})", y)
-        page.wait_for_timeout(100)
-        items = page.evaluate(SNAPSHOT)
+        items = settled_snapshot(page)
         for item in items:
             if item["visible"]:
                 key = (item["index"], item["src"])
@@ -210,7 +259,7 @@ def scan(page, path, profile, height, dpr):
         y += max(200, int(height * .75))
     # Give the final viewport a chance to finish pending local image decodes.
     page.wait_for_timeout(150)
-    for item in page.evaluate(SNAPSHOT):
+    for item in settled_snapshot(page):
         key = (item["index"], item["src"])
         if item["visible"]:
             previous = seen.get(key)

@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -460,7 +461,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="rosh-hanikra-tours-card"
         >
-          <img
+          <HeavyResponsiveImage
             src={akkoPhoto}
             srcSet={attractionRawSrcSet(akkoPhoto, sharedCardSrcSet(akkoPhoto))}
             sizes="(min-width: 640px) 192px, 180px"
@@ -488,7 +489,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="rosh-hanikra-private-driver-card"
         >
-          <img
+          <HeavyResponsiveImage
             src={haifaPhoto}
             srcSet={attractionRawSrcSet(haifaPhoto, sharedCardSrcSet(haifaPhoto))}
             sizes="(min-width: 640px) 192px, 180px"

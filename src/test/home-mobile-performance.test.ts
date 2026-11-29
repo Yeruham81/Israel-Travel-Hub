@@ -294,7 +294,7 @@ describe("home mobile performance optimizations", () => {
     expect(homepage).toContain('<picture className="block">');
     expect(homepage).toMatch(/width=\{400\}\s+height=\{300\}/);
     expect(homepage).toMatch(/media="\(max-width: 767px\)"\s+srcSet=\{c\.img\.mobile\}/);
-    expect(homepage).toMatch(/s\.feature\.mobile\s*&&\s*\(?\s*<source\b/);
+    expect(homepage).toMatch(/s\.feature\.mobile\s*&&\s*\(?\s*<(?:source|HeavyPictureSource)\b/);
     for (const path of [
       "public/images/attractions/jerusalem",
       "public/images/attractions/tel-aviv-jaffa",

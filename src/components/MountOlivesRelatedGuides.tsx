@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import mountZion from "@/assets/guides/mount-zion.jpg";
@@ -75,7 +76,7 @@ export function MountOlivesRelatedGuides() {
               to={item.to}
               className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <img
+              <HeavyResponsiveImage
                 loading="lazy"
                 decoding="async"
                 width={112}

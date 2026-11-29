@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -792,7 +793,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
               <strong>Rakavlit</strong> connects the Check Post area with the Technion and
               University of Haifa. Check the timetable and fare for the cable car you plan to use.
             </p>
-            <img
+            <HeavyResponsiveImage
               src={pictures.cableCar}
               srcSet={attractionRawSrcSet(pictures.cableCar, sharedCardSrcSet(pictures.cableCar))}
               sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"

@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import { Clock3, MapPin, Users } from "lucide-react";
@@ -62,7 +63,7 @@ export function OwnerTourSection({
             >
               <article className="flex h-full min-w-0 flex-col sm:flex-row sm:items-stretch">
                 <div className="relative h-36 w-full shrink-0 overflow-hidden bg-secondary/20 sm:h-auto sm:w-48 lg:w-56">
-                  <img
+                  <HeavyResponsiveImage
                     src={tourPhotos[tour.id]!.src}
                     srcSet={sharedCardSrcSet(tourPhotos[tour.id]!.src)}
                     sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"
@@ -107,7 +108,7 @@ export function OwnerTourSection({
               data-testid="owner-tour-card"
               className="flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-2xl border bg-card"
             >
-              <img
+              <HeavyResponsiveImage
                 src={tourPhotos[tour.id]!.src}
                 srcSet={sharedCardSrcSet(tourPhotos[tour.id]!.src)}
                 sizes="auto, (min-width: 1024px) 340px, (min-width: 768px) 50vw, calc(100vw - 34px)"

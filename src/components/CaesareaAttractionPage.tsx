@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -507,7 +508,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
         className="overflow-hidden rounded-xl border bg-card"
         data-testid="caesarea-coastal-panorama"
       >
-        <img
+        <HeavyResponsiveImage
           src={coastPanorama}
           srcSet={attractionRawSrcSet(coastPanorama, sharedCardSrcSet(coastPanorama))}
           sizes="(min-width: 1024px) 1100px, (min-width: 640px) 720px, 440px"
@@ -556,7 +557,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="caesarea-northern-tours-card"
         >
-          <img
+          <HeavyResponsiveImage
             src={akkoPhoto}
             srcSet={attractionRawSrcSet(akkoPhoto, sharedCardSrcSet(akkoPhoto))}
             sizes="(min-width: 640px) 192px, 180px"
@@ -584,7 +585,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="caesarea-private-driver-card"
         >
-          <img
+          <HeavyResponsiveImage
             src={haifaPhoto}
             srcSet={attractionRawSrcSet(haifaPhoto, sharedCardSrcSet(haifaPhoto))}
             sizes="(min-width: 640px) 192px, 180px"

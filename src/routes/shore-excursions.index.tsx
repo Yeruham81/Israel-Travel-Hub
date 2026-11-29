@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { shoreCardSrcSet } from "@/lib/shore-variants";
 import { ShoreHubComparison } from "@/components/ShorePlanning";
 import { TripadvisorReviewsButton } from "@/components/TripadvisorReviewsButton";
@@ -139,7 +140,7 @@ function Shore() {
                     to={port.path}
                     className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
                   >
-                    <img
+                    <HeavyResponsiveImage
                       src={port.photo.src}
                       srcSet={shoreCardSrcSet(port.photo.src)}
                       sizes="auto, (min-width: 1024px) 450px, calc(100vw - 34px)"
@@ -186,7 +187,7 @@ function Shore() {
               return (
                 <li key={experience.id} data-experience={experience.id} className="min-w-0">
                   <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary">
-                    <img
+                    <HeavyResponsiveImage
                       src={photo.src}
                       srcSet={shoreCardSrcSet(photo.src)}
                       sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
@@ -274,7 +275,7 @@ function Shore() {
             ))}
           </ul>
           <div className="mt-4 flex items-start gap-3 rounded-2xl border bg-card p-4 sm:p-5">
-            <img
+            <HeavyResponsiveImage
               src={airportTransferPhotos["moshe"]!.src}
               alt="Moshe Barak"
               width={150}
@@ -325,7 +326,7 @@ function Shore() {
                   to={guide.to}
                   className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <img
+                  <HeavyResponsiveImage
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                     srcSet={shoreCardSrcSet(
                       guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,

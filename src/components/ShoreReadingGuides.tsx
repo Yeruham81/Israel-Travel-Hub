@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
 import type { ShoreReadingGuide } from "@/data/shoreReading";
@@ -46,7 +47,7 @@ export function RelatedGuideCards({
                   Read More
                 </Link>
               </div>
-              <img
+              <HeavyResponsiveImage
                 src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                 srcSet={sharedCardSrcSet(
                   guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src,

@@ -1,3 +1,4 @@
+import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 export type HeroSlide = {
@@ -144,12 +145,12 @@ export function HeroCarousel({ slides, children }: { slides: HeroSlide[]; childr
           >
             {(mounted.has(i) || i === index) && (
               <picture className="absolute inset-0 block h-full w-full">
-                <source media="(max-width: 767px)" srcSet={s.srcSm} />
-                <source
+                <HeavyPictureSource media="(max-width: 767px)" srcSet={s.srcSm} />
+                <HeavyPictureSource
                   media="(max-width: 1800px)"
                   srcSet={s.highDensity ? s.srcMedium + " 1x, " + s.src + " 2x" : s.srcMedium}
                 />
-                <img
+                <HeavyResponsiveImage
                   src={s.src}
                   alt={s.alt}
                   width={s.width ?? 1920}

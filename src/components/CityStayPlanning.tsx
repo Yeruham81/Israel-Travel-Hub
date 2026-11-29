@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { type LinkProps } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -116,7 +117,7 @@ export function CityStayPlanning({ city }: { city: CityStayGuide["id"] }) {
               className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {item.photo && (
-                <img
+                <HeavyResponsiveImage
                   src={item.photo.src}
                   srcSet={sharedCardSrcSet(item.photo.src)}
                   sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"

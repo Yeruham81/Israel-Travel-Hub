@@ -138,7 +138,7 @@ describe("Attractions hub redesign", () => {
     expect(page).toContain("attractionRelatedGuides.map");
     expect(page).toContain("attractionPlanningPaths.map");
     expect(page).toMatch(
-      /<img\s+src=\{\s*guideHeroPhotoForPath\(String\(guide\.to\)\)\?\.src\s*\?\?\s*guide\.photo\.src\s*\}/,
+      /<(?:img|HeavyResponsiveImage)\s+src=\{\s*guideHeroPhotoForPath\(String\(guide\.to\)\)\?\.src\s*\?\?\s*guide\.photo\.src\s*\}/,
     );
     expect(page).toMatch(/<Icon\s+aria-hidden\b/);
     expect(page).not.toContain("More ways to plan your trip");
@@ -276,10 +276,10 @@ describe("attractions landing responsive image delivery", () => {
       /srcSet=\{\s*attractionHubRelatedImageSets\[\s*guideHeroPhotoForPath\(String\(guide\.to\)\)\?\.src\s*\?\?\s*guide\.photo\.src\s*\]\s*\}/,
     );
     expect(page).toContain('sizes="(min-width: 640px) 112px, 96px"');
-    expect(page).toMatch(/<img\s+src=\{photo\.src\}/);
-    expect(page).toMatch(/<img\s+src=\{region\.image\.src\}/);
+    expect(page).toMatch(/<(?:img|HeavyResponsiveImage)\s+src=\{photo\.src\}/);
+    expect(page).toMatch(/<(?:img|HeavyResponsiveImage)\s+src=\{region\.image\.src\}/);
     expect(page).toMatch(
-      /<img\s+src=\{\s*guideHeroPhotoForPath\(String\(guide\.to\)\)\?\.src\s*\?\?\s*guide\.photo\.src\s*\}/,
+      /<(?:img|HeavyResponsiveImage)\s+src=\{\s*guideHeroPhotoForPath\(String\(guide\.to\)\)\?\.src\s*\?\?\s*guide\.photo\.src\s*\}/,
     );
   });
 });

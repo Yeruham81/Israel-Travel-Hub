@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { linksForPage, partners } from "@/data/registry";
 import { recordOutboundClick, relFor } from "@/lib/outbound";
 
@@ -104,7 +105,7 @@ export function AirportBookingPlatforms({
                       : "mb-5 flex h-24 shrink-0 items-center justify-center rounded-lg bg-white px-4 py-4 ring-1 ring-black/5"
                   }
                 >
-                  <img
+                  <HeavyResponsiveImage
                     src={logo.src}
                     alt={`${platform.providerName} logo`}
                     width={logo.width}

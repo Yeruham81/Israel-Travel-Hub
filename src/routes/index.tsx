@@ -1,3 +1,4 @@
+import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { eilatSite } from "@/data/eilatSite";
 import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
@@ -347,7 +348,7 @@ function PhotoCard({ c }: { c: Card }) {
       className="photo-card group relative block overflow-hidden rounded-xl bg-primary shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
     >
       {/* Use the original 3:2 landscape artwork instead of portrait-cropped desktop tiles. */}
-      <img
+      <HeavyResponsiveImage
         src={src}
         srcSet={srcSet}
         sizes={srcSet ? accommodationCardSizes : undefined}
@@ -378,7 +379,7 @@ function CompactCard({ c }: { c: Card }) {
         className="photo-card group grid w-full min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-xl border bg-background p-2.5 pr-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[112px_minmax(0,1fr)]"
       >
         <span className="block overflow-hidden rounded-lg">
-          <img
+          <HeavyResponsiveImage
             src={src}
             srcSet={srcSet}
             sizes={srcSet ? "auto, (min-width: 640px) 112px, 96px" : undefined}
@@ -415,9 +416,13 @@ function AirportTransferCard({ c }: { c: Card }) {
       >
         <picture className="absolute inset-0 block">
           {!srcSet && !guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
-            <source media="(max-width: 767px)" srcSet={c.img.mobile} type="image/webp" />
+            <HeavyPictureSource
+              media="(max-width: 767px)"
+              srcSet={c.img.mobile}
+              type="image/webp"
+            />
           )}
-          <img
+          <HeavyResponsiveImage
             src={src}
             srcSet={srcSet}
             sizes={srcSet ? transferCardSizes : undefined}
@@ -451,9 +456,9 @@ function DestinationImageCard({ c }: { c: Card }) {
     >
       <picture className="block">
         {!srcSet && !guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
-          <source media="(max-width: 767px)" srcSet={c.img.mobile} type="image/webp" />
+          <HeavyPictureSource media="(max-width: 767px)" srcSet={c.img.mobile} type="image/webp" />
         )}
-        <img
+        <HeavyResponsiveImage
           src={src}
           srcSet={srcSet}
           sizes={srcSet ? destinationCardSizes : undefined}
@@ -485,7 +490,7 @@ function ShoreExcursionCard({ c }: { c: Card }) {
         className="editorial-card-link photo-card group grid h-full min-w-0 grid-cols-1 overflow-hidden rounded-xl border bg-background transition-colors min-[480px]:grid-cols-[43%_minmax(0,1fr)] hover:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
       >
         <span className="relative block aspect-[16/9] overflow-hidden min-[480px]:aspect-auto">
-          <img
+          <HeavyResponsiveImage
             src={c.img.src}
             srcSet={srcSet}
             sizes={srcSet ? shoreCardSizes : undefined}
@@ -535,13 +540,13 @@ function Home() {
               {s.feature && (
                 <picture className="block h-full min-w-0">
                   {s.feature.mobile && (
-                    <source
+                    <HeavyPictureSource
                       media="(max-width: 767px)"
                       srcSet={s.feature.mobile}
                       type="image/webp"
                     />
                   )}
-                  <img
+                  <HeavyResponsiveImage
                     src={s.feature.src}
                     alt={s.feature.alt}
                     loading="lazy"
@@ -594,13 +599,13 @@ function Home() {
                 {s.feature && (
                   <picture className="block h-full min-w-0">
                     {s.feature.mobile && (
-                      <source
+                      <HeavyPictureSource
                         media="(max-width: 767px)"
                         srcSet={s.feature.mobile}
                         type="image/webp"
                       />
                     )}
-                    <img
+                    <HeavyResponsiveImage
                       src={s.feature.src}
                       alt={s.feature.alt}
                       loading="lazy"
@@ -628,7 +633,7 @@ function Home() {
                 data-testid={`service-layout-${s.id}`}
               >
                 {s.feature && (
-                  <img
+                  <HeavyResponsiveImage
                     src={s.feature.src}
                     alt={s.feature.alt}
                     loading="lazy"
@@ -667,7 +672,7 @@ function Home() {
                 data-testid={`service-layout-${s.id}`}
               >
                 {s.feature && (
-                  <img
+                  <HeavyResponsiveImage
                     src={s.feature.src}
                     alt={s.feature.alt}
                     loading="lazy"

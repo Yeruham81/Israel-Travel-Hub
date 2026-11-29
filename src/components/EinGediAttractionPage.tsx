@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -574,7 +575,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         className="overflow-hidden rounded-xl border bg-card"
         data-testid="ein-gedi-wide-panorama"
       >
-        <img
+        <HeavyResponsiveImage
           src={canyonPanorama}
           srcSet={attractionRawSrcSet(canyonPanorama, sharedCardSrcSet(canyonPanorama))}
           sizes="auto, (min-width: 1024px) 960px, calc(100vw - 34px)"
@@ -624,7 +625,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="ein-gedi-tours-card"
         >
-          <img
+          <HeavyResponsiveImage
             src={masadaPhoto}
             srcSet={attractionRawSrcSet(masadaPhoto, sharedCardSrcSet(masadaPhoto))}
             sizes="(min-width: 640px) 192px, 180px"
@@ -652,7 +653,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           className="attraction-tour-card group flex h-full min-w-0 items-start gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/60 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary sm:p-4"
           data-testid="ein-gedi-private-trip"
         >
-          <img
+          <HeavyResponsiveImage
             src={deadSeaPhoto}
             srcSet={attractionRawSrcSet(deadSeaPhoto, sharedCardSrcSet(deadSeaPhoto))}
             sizes="(min-width: 640px) 192px, 180px"

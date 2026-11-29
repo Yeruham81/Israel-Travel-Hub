@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createContext, useContext, type ComponentPropsWithRef } from "react";
 import { guideImageSrcSet } from "@/lib/guide-variants";
 
@@ -12,14 +13,14 @@ export function GuideResponsiveImage(props: ComponentPropsWithRef<"img"> & { alt
     typeof src !== "string" ||
     (!sizes && loading !== "lazy" && fetchPriority !== "high")
   ) {
-    return <img {...props} alt={alt} />;
+    return <HeavyResponsiveImage {...props} alt={alt} />;
   }
   const responsive = guideImageSrcSet(src, srcSet);
-  if (!responsive || responsive === srcSet) return <img {...props} alt={alt} />;
+  if (!responsive || responsive === srcSet) return <HeavyResponsiveImage {...props} alt={alt} />;
   const responsiveSizes =
     sizes ??
     (loading === "lazy"
       ? "auto, (min-width: 1024px) 755px, calc(100vw - 34px)"
       : "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)");
-  return <img {...props} alt={alt} srcSet={responsive} sizes={responsiveSizes} />;
+  return <HeavyResponsiveImage {...props} alt={alt} srcSet={responsive} sizes={responsiveSizes} />;
 }

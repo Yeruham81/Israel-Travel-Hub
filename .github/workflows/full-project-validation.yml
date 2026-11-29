@@ -76,6 +76,16 @@ jobs:
           done
           node --test scripts/israel-events-source.test.mjs scripts/travelpayouts/registry-source.test.mjs
 
+      - name: Set up Python for image inventory verification
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify heavy image inventory and fidelity
+        run: |
+          python -m pip install --disable-pip-version-check "Pillow>=11,<13" "numpy>=2,<3"
+          python scripts/verify-heavy-images.py
+
       - name: Test rendered photo attribution audit
         run: node --test scripts/verify-photo-credits.test.mjs
 

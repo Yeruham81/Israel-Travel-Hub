@@ -1,3 +1,4 @@
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -180,7 +181,7 @@ function PrivateDriverContent({
                 className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary/40"
                 data-testid="driver-journey-card"
               >
-                <img
+                <HeavyResponsiveImage
                   src={journey.photo.src}
                   alt={journey.photo.alt}
                   width={360}
@@ -281,7 +282,7 @@ function PrivateDriverContent({
                   className="editorial-card-link group flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   data-testid="driver-guide-card"
                 >
-                  <img
+                  <HeavyResponsiveImage
                     src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                     alt={guideHeroPhotoForPath(String(guide.to))?.alt ?? guide.photo.alt}
                     width={112}
