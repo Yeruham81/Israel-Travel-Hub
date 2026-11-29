@@ -144,7 +144,7 @@ describe("ten search-intent landing pages", () => {
       expect(
         meta.filter((item) => item && "name" in item && item.name === "robots"),
         path,
-      ).toEqual([{ name: "robots", content: "noindex,nofollow" }]);
+      ).toEqual([{ name: "robots", content: "index,follow" }]);
       expect(
         head?.links?.filter((link) => link?.rel === "canonical"),
         path,

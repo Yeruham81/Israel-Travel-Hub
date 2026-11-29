@@ -213,6 +213,8 @@ jobs:
 
       - name: Run regression tests (editorial layout checks on manual runs only)
         env:
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
           CI_FUNCTIONAL_ONLY: ${{ github.event_name != 'workflow_dispatch' }}
         run: bun run test
 
@@ -221,8 +223,8 @@ jobs:
       - name: Validate Hostinger prerender before any deployment is eligible
         env:
           HOSTINGER_STATIC_BUILD: "true"
-          VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN || 'https://www.israel-taxi.com' }}
-          VITE_INDEXABLE: ${{ vars.HOSTINGER_INDEXABLE || 'false' }}
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
         run: |
           bash scripts/build-validated-static.sh
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then

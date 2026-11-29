@@ -100,9 +100,12 @@ for (const value of urlStrings) {
     "Missing or incorrect self-canonical on " + url.pathname,
   );
   const expectedRobots = indexable ? "index,follow" : "noindex,nofollow";
+  const robotsMeta = [...html.matchAll(/<meta\b[^>]*\bname="robots"[^>]*>/gi)].map(
+    (match) => match[0],
+  );
   assert(
-    html.includes('name="robots" content="' + expectedRobots + '"'),
-    "Unexpected indexability on " + url.pathname,
+    robotsMeta.length === 1 && robotsMeta[0].includes('content="' + expectedRobots + '"'),
+    "Missing, duplicate, or incorrect robots metadata on " + url.pathname,
   );
   const retiredDestinations = new Set([
     "/travel-blog/haifa/",

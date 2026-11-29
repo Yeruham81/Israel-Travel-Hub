@@ -345,7 +345,7 @@ describe("shore excursions", () => {
       expect(head).toMatchObject({
         meta: expect.arrayContaining([
           { title: expect.stringContaining(`${port.name} shore excursions`) },
-          { name: "robots", content: "noindex,nofollow" },
+          { name: "robots", content: "index,follow" },
         ]),
         links: [{ rel: "canonical", href: expect.stringContaining(port.path) }],
       });

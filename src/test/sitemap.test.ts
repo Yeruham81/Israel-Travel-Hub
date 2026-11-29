@@ -244,6 +244,10 @@ describe("generated XML sitemap and robots.txt", () => {
     const canonical = pageMeta({ title: "Test", description: "Test", path: "/travel-blog/" })
       .links[0]?.href;
     expect(canonical).toBe(expectedOrigin + "/travel-blog/");
+    expect(CANONICAL_ORIGIN).toBe(PRODUCTION_CANONICAL_ORIGIN);
+    expect(
+      pageMeta({ title: "Test", description: "Test", path: "/travel-blog/" }).meta,
+    ).toContainEqual({ name: "robots", content: "index,follow" });
     // Development/indexing policy is not changed by adding an XML sitemap.
     expect(
       pageMeta({ title: "Test", description: "Test", path: "/travel-blog/" }, siteConfig({})).meta,

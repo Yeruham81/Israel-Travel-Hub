@@ -6,6 +6,11 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    // Regression tests model the published site. Preview safety is tested explicitly.
+    env: {
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com",
+      VITE_INDEXABLE: "true",
+    },
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],

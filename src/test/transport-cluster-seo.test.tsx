@@ -62,7 +62,7 @@ describe("transport cluster: twelve editorial guides and four private landings",
       expect(page.title.length).toBeGreaterThan(20);
       expect(page.description.length).toBeGreaterThan(70);
       expect(canonical(page.head)).toMatch(new RegExp(page.path.replaceAll("/", "\\/") + "$"));
-      expect(page.head.meta).toContainEqual({ name: "robots", content: "noindex,nofollow" });
+      expect(page.head.meta).toContainEqual({ name: "robots", content: "index,follow" });
       if (page.intent === "private") {
         expect(page.title).toMatch(/^Private transfer/);
         expect(JSON.parse(page.head.scripts!.at(-1)!.children).mainEntity.serviceType).toBe(
