@@ -37,14 +37,6 @@ import pJerusalemJaffaGateMobile from "@/assets/home/hero-refresh-jerusalem-jaff
 
 export const heroSlides: HeroSlide[] = [
   {
-    src: hJerLarge,
-    srcSm: hJerSm,
-    srcMedium: hJerMedium,
-    caption: "Jerusalem Old City from the Mount of Olives",
-    alt: "Jerusalem's Old City and the Dome of the Rock seen from the Mount of Olives",
-    pos: "55% 60%",
-  },
-  {
     src: hTaLarge,
     srcSm: hTaSm,
     srcMedium: hTaMedium,
@@ -53,6 +45,14 @@ export const heroSlides: HeroSlide[] = [
     pos: "center 60%",
     width: 1800,
     height: 600,
+  },
+  {
+    src: hJerLarge,
+    srcSm: hJerSm,
+    srcMedium: hJerMedium,
+    caption: "Jerusalem Old City from the Mount of Olives",
+    alt: "Jerusalem's Old City and the Dome of the Rock seen from the Mount of Olives",
+    pos: "55% 60%",
   },
   {
     src: pHaifaGardensLarge,

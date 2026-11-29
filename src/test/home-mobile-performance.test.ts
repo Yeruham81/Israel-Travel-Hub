@@ -327,7 +327,10 @@ describe("home mobile performance optimizations", () => {
     expect(hero).toContain("hero-jerusalem-psi-mobile.webp");
     const head = read("src/route-heads/index.head.tsx");
     expect(head).toContain(
-      'import lcpHeroMobile from "@/assets/home/hero-jerusalem-psi-mobile.webp"',
+      'import lcpHeroMobile from "@/assets/home/hero-refresh-tel-aviv-coastline-v3-mobile.webp"',
+    );
+    expect(bytes("src/assets/home/hero-refresh-tel-aviv-coastline-v3-mobile.webp")).toBeLessThan(
+      bytes("src/assets/home/hero-jerusalem-psi-mobile.webp") * 0.51,
     );
     expect(head).toMatch(
       /href:\s*lcpHeroMobile,\s*media:\s*"\(max-width: 767px\)",\s*fetchPriority:\s*"high"/,

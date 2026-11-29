@@ -14,12 +14,12 @@ describe("homepage hero photo carousel", () => {
     }
   });
 
-  it("preserves Jerusalem and Akko, with sharper Tel Aviv at 2 and updated Jaffa at 10", () => {
-    expect(heroSlides[0]?.caption).toBe("Jerusalem Old City from the Mount of Olives");
-    expect(heroSlides[1]?.caption).toBe("Tel Aviv beachfront skyline");
-    expect(heroSlides[1]?.src).toContain("hero-refresh-tel-aviv-coastline-v2-large.webp");
-    expect(heroSlides[1]?.srcMedium).toContain("hero-refresh-tel-aviv-coastline-v2-medium.webp");
-    expect(heroSlides[1]?.srcSm).toContain("hero-refresh-tel-aviv-coastline-v3-mobile.webp");
+  it("starts with Tel Aviv, then Jerusalem, and preserves the other slides", () => {
+    expect(heroSlides[0]?.caption).toBe("Tel Aviv beachfront skyline");
+    expect(heroSlides[1]?.caption).toBe("Jerusalem Old City from the Mount of Olives");
+    expect(heroSlides[0]?.src).toContain("hero-refresh-tel-aviv-coastline-v2-large.webp");
+    expect(heroSlides[0]?.srcMedium).toContain("hero-refresh-tel-aviv-coastline-v2-medium.webp");
+    expect(heroSlides[0]?.srcSm).toContain("hero-refresh-tel-aviv-coastline-v3-mobile.webp");
     expect(heroSlides[2]?.caption).toBe("Haifa and the Bahá’í Gardens");
     expect(heroSlides[2]?.src).toContain("hero-refresh-haifa-gardens-v4-large.webp");
     expect(heroSlides[2]?.srcMedium).toContain("hero-refresh-haifa-gardens-v4-medium.webp");
@@ -39,8 +39,8 @@ describe("homepage hero photo carousel", () => {
     expect(heroSlides[10]?.highDensity).toBe(true);
     // Move these three existing images slightly upward in the hero frame
     // without changing or resizing the original Jerusalem image.
-    expect(heroSlides[0]?.pos).toBe("55% 60%");
-    expect(heroSlides[1]?.pos).toBe("center 60%");
+    expect(heroSlides[0]?.pos).toBe("center 60%");
+    expect(heroSlides[1]?.pos).toBe("55% 60%");
     expect(heroSlides[9]?.pos).toBe("center 18%");
     expect(heroSlides[7]?.caption).toBe("Akko Old City and harbour");
     expect(heroSlides[9]?.caption).toBe("Old Jaffa and its harbour");
@@ -51,7 +51,7 @@ describe("homepage hero photo carousel", () => {
   });
 
   it("uses 10 new compressed responsive images, without altering the other nine refreshed slides", () => {
-    const changed = heroSlides.filter((_, i) => ![0, 7].includes(i));
+    const changed = heroSlides.filter((_, i) => ![1, 7].includes(i));
     expect(changed).toHaveLength(10);
     for (const slide of changed) {
       expect(slide.src).toContain("hero-refresh-");
@@ -64,7 +64,7 @@ describe("homepage hero photo carousel", () => {
   it("uses the four new mobile-specific crops without changing desktop image sources", () => {
     const expected = [
       [
-        1,
+        0,
         "hero-refresh-tel-aviv-coastline-v3-mobile.webp",
         "hero-refresh-tel-aviv-coastline-v2-large.webp",
       ],
@@ -84,6 +84,6 @@ describe("homepage hero photo carousel", () => {
       expect(heroSlides[index]?.srcSm).toContain(mobile);
       expect(heroSlides[index]?.src).toContain(desktop);
     }
-    expect(heroSlides[0]?.srcSm).toContain("hero-jerusalem-psi-mobile.webp");
+    expect(heroSlides[1]?.srcSm).toContain("hero-jerusalem-psi-mobile.webp");
   });
 });

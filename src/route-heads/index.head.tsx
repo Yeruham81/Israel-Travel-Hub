@@ -1,6 +1,6 @@
-import lcpHeroMobile from "@/assets/home/hero-jerusalem-psi-mobile.webp";
-import lcpHeroMedium from "@/assets/home/hero-jerusalem-medium.webp";
-import lcpHeroLarge from "@/assets/home/hero-jerusalem-large.webp";
+import lcpHeroMobile from "@/assets/home/hero-refresh-tel-aviv-coastline-v3-mobile.webp";
+import lcpHeroMedium from "@/assets/home/hero-refresh-tel-aviv-coastline-v2-medium.webp";
+import lcpHeroLarge from "@/assets/home/hero-refresh-tel-aviv-coastline-v2-large.webp";
 import { CANONICAL_ORIGIN, SITE_NAME, jsonLd, organizationLd, pageMeta } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 

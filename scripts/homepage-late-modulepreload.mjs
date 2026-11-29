@@ -19,9 +19,40 @@ function inspect(html, doc, dom) {
     assert(link.getAttribute("href"), "Missing modulepreload href");
     return loc;
   });
-  const hero = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')].filter((link) =>
-    link.getAttribute("href")?.includes("hero-jerusalem"),
+  // Match the rendered first picture, rather than hard-coding a destination.
+  const first = doc.querySelector(
+    '[aria-roledescription="carousel"] [aria-roledescription="slide"][aria-hidden="false"] picture',
   );
+  assert(first, "Missing active homepage hero picture");
+  const mobile = first.querySelector('source[media="(max-width: 767px)"]');
+  const medium = first.querySelector('source[media="(max-width: 1800px)"]');
+  const large = first.querySelector("img");
+  const expected = new Map([
+    ["(max-width: 767px)", mobile?.getAttribute("srcset")],
+    ["(min-width: 768px) and (max-width: 1800px)", medium?.getAttribute("srcset")],
+    ["(min-width: 1801px)", large?.getAttribute("src")],
+  ]);
+  const imageHints = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')];
+  const hero = [];
+  for (const [media, href] of expected) {
+    assert(href, "Missing active hero source for " + media);
+    const matches = imageHints.filter((link) => link.getAttribute("media") === media);
+    assert.equal(matches.length, 1, "Expected one hero preload for " + media);
+    assert.equal(matches[0].getAttribute("href"), href, "Hero preload differs for " + media);
+    hero.push(matches[0]);
+    expected.delete(media);
+  }
+  // React may emit other image preloads without a media constraint.
+  for (const link of imageHints.filter((link) => !hero.includes(link))) {
+    const href = link.getAttribute("href") ?? "";
+    assert(
+      !/\/assets\/hero-(?:jerusalem|refresh-tel-aviv-coastline)-/.test(href) &&
+        !hero.some((hint) => hint.getAttribute("href") === href),
+      "Unexpected additional hero preload: " + href,
+    );
+  }
+  assert.equal(expected.size, 0, "Missing responsive hero preload");
+  assert.equal(large?.getAttribute("fetchpriority"), "high");
   const fonts = [...doc.head.querySelectorAll('link[rel="preload"][as="font"]')];
   assert.equal(hero.length, 3, "Expected three homepage hero preloads");
   assert.equal(fonts.length, 3, "Expected three font preloads");
