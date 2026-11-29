@@ -1,0 +1,1776 @@
+{
+  "minPSNR": 32,
+  "minSSIM": 0.96,
+  "sources": [
+    {
+      "source": "public/images/attractions/jerusalem-shopping.webp",
+      "sourceSha256": "1597199f1535188e20d218af1af72f6cb2c20cff8b88bfc69cbcc369886a4fbd",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 59334,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11764,
+          "quality": 76,
+          "psnr": 33.857,
+          "ssim": 0.98163,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-shopping-1597199f15-320-c0e94536cd6f.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 15860,
+          "quality": 76,
+          "psnr": 34.263,
+          "ssim": 0.98166,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-shopping-1597199f15-384-bea1d3ce2037.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 30404,
+          "quality": 76,
+          "psnr": 35.116,
+          "ssim": 0.97943,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-shopping-1597199f15-576-9f7af4ed06f6.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 52278,
+          "quality": 76,
+          "psnr": 38.459,
+          "ssim": 0.99041,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-shopping-1597199f15-755-7d7f94c6da96.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/jerusalem.webp",
+      "sourceSha256": "837b3d0ed9b812017ba13a44068b1bf0bd00773d60fa4c3a369db5909047773d",
+      "sourceWidth": 755,
+      "sourceHeight": 405,
+      "sourceBytes": 55190,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 384,
+          "height": 206,
+          "bytes": 12736,
+          "quality": 76,
+          "psnr": 33.661,
+          "ssim": 0.97341,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-837b3d0ed9-384-e3f3b261fe5a.webp"
+        },
+        {
+          "width": 576,
+          "height": 309,
+          "bytes": 25974,
+          "quality": 76,
+          "psnr": 34.562,
+          "ssim": 0.97275,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-837b3d0ed9-576-c7fdcd327ebe.webp"
+        },
+        {
+          "width": 755,
+          "height": 405,
+          "bytes": 44402,
+          "quality": 76,
+          "psnr": 36.578,
+          "ssim": 0.98343,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-837b3d0ed9-755-d456a2fbc265.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/mount-of-olives.webp",
+      "sourceSha256": "76ab4626d86facbc2505d0641b061f2a83aaed1ede4129c8e831583ea16aab6a",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 126000,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 28570,
+          "quality": 76,
+          "psnr": 32.095,
+          "ssim": 0.97748,
+          "path": "public/images/jerusalem-stay-responsive/mount-of-olives-76ab4626d8-384-13b6bbdd0516.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/old-jerusalem-cardo.webp",
+      "sourceSha256": "92b2af317bf6baf0f6416591230f5c12dcd7eb22eac5953db88a578530363c36",
+      "sourceWidth": 738,
+      "sourceHeight": 491,
+      "sourceBytes": 53202,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 9202,
+          "quality": 76,
+          "psnr": 33.969,
+          "ssim": 0.97109,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-cardo-92b2af317b-320-0fd06f16e777.webp"
+        },
+        {
+          "width": 384,
+          "height": 255,
+          "bytes": 12042,
+          "quality": 76,
+          "psnr": 34.254,
+          "ssim": 0.96894,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-cardo-92b2af317b-384-54cc24122c01.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 15998,
+          "quality": 76,
+          "psnr": 34.841,
+          "ssim": 0.97009,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-cardo-92b2af317b-448-497b104fd059.webp"
+        },
+        {
+          "width": 576,
+          "height": 383,
+          "bytes": 24000,
+          "quality": 76,
+          "psnr": 35.458,
+          "ssim": 0.96936,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-cardo-92b2af317b-576-30fe0529f739.webp"
+        },
+        {
+          "width": 738,
+          "height": 491,
+          "bytes": 40616,
+          "quality": 76,
+          "psnr": 37.295,
+          "ssim": 0.97885,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-cardo-92b2af317b-738-3babcbbe6ce3.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/old-jerusalem-damascus-gate.webp",
+      "sourceSha256": "06245c51490b950d6f4131b240469d037be15af6304f25d83eb0e7133db4f575",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 84248,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13902,
+          "quality": 82,
+          "psnr": 35.587,
+          "ssim": 0.96987,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-damascus-gate-06245c5149-320-4aaba714015e.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19336,
+          "quality": 82,
+          "psnr": 35.983,
+          "ssim": 0.96995,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-damascus-gate-06245c5149-384-c2013cffff39.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 42350,
+          "quality": 82,
+          "psnr": 36.626,
+          "ssim": 0.96946,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-damascus-gate-06245c5149-576-0c681e990afd.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 69856,
+          "quality": 76,
+          "psnr": 36.704,
+          "ssim": 0.97825,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-damascus-gate-06245c5149-755-3a9f55a8d1b7.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/old-jerusalem-holy-sepulchre.webp",
+      "sourceSha256": "708c36163e690fd24366aa1e0b14b30b9afbe274cafc90a87b4b1f840f014a4d",
+      "sourceWidth": 755,
+      "sourceHeight": 566,
+      "sourceBytes": 105062,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 240,
+          "bytes": 17932,
+          "quality": 76,
+          "psnr": 32.611,
+          "ssim": 0.97151,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-holy-sepulchre-708c36163e-320-cd5032ea0798.webp"
+        },
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 25190,
+          "quality": 76,
+          "psnr": 33.041,
+          "ssim": 0.97204,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-holy-sepulchre-708c36163e-384-931c2a2bf0f0.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 51774,
+          "quality": 76,
+          "psnr": 33.874,
+          "ssim": 0.9719,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-holy-sepulchre-708c36163e-576-97d0c29dd7fe.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/old-jerusalem-tower-of-david.webp",
+      "sourceSha256": "0452826d0d4140268c4262f47d049a112a8946a9dbcf58178d08b195a8f5f1c5",
+      "sourceWidth": 691,
+      "sourceHeight": 460,
+      "sourceBytes": 68076,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 12002,
+          "quality": 76,
+          "psnr": 34.294,
+          "ssim": 0.97561,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-tower-of-david-0452826d0d-320-7b1b2c625a02.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 16244,
+          "quality": 76,
+          "psnr": 34.372,
+          "ssim": 0.97413,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-tower-of-david-0452826d0d-384-42de29461454.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/old-jerusalem-via-dolorosa.webp",
+      "sourceSha256": "2b029f9eaa3875a56e3bdf1757276cafd855c13c7c20ae4918565de38f7916cf",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 119712,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16518,
+          "quality": 76,
+          "psnr": 32.255,
+          "ssim": 0.96851,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-via-dolorosa-2b029f9eaa-320-f9e90e246cfd.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23812,
+          "quality": 76,
+          "psnr": 32.691,
+          "ssim": 0.96751,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-via-dolorosa-2b029f9eaa-384-86a7c7f438b9.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 54388,
+          "quality": 76,
+          "psnr": 33.4,
+          "ssim": 0.96936,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-via-dolorosa-2b029f9eaa-576-f0cbc9ec32e5.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/old-jerusalem-western-wall.webp",
+      "sourceSha256": "dcffce08d54df4dc62f74123dbbc0bce79682defcc45107ae4dae99361c77b9c",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 111382,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 21456,
+          "quality": 82,
+          "psnr": 33.26,
+          "ssim": 0.9826,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-western-wall-dcffce08d5-320-b5906c8786fb.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23854,
+          "quality": 76,
+          "psnr": 32.118,
+          "ssim": 0.97073,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-western-wall-dcffce08d5-384-cfe628038097.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 49748,
+          "quality": 76,
+          "psnr": 32.878,
+          "ssim": 0.96729,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-western-wall-dcffce08d5-576-66283febcfe8.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 91124,
+          "quality": 76,
+          "psnr": 35.023,
+          "ssim": 0.98418,
+          "path": "public/images/jerusalem-stay-responsive/old-jerusalem-western-wall-dcffce08d5-755-1a92e627051d.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/city-stays/jerusalem-downtown.webp",
+      "sourceSha256": "874c023a4638b9471e443458f77dd1302aa958ed842962b457d16bd5444559ec",
+      "sourceWidth": 738,
+      "sourceHeight": 553,
+      "sourceBytes": 101144,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 240,
+          "bytes": 15826,
+          "quality": 76,
+          "psnr": 33.734,
+          "ssim": 0.96977,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-downtown-874c023a46-320-b70dcdae113d.webp"
+        },
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 22262,
+          "quality": 76,
+          "psnr": 34.004,
+          "ssim": 0.96825,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-downtown-874c023a46-384-68a7fe20c0f6.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 47078,
+          "quality": 76,
+          "psnr": 34.553,
+          "ssim": 0.96724,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-downtown-874c023a46-576-364d91fe9768.webp"
+        },
+        {
+          "width": 738,
+          "height": 553,
+          "bytes": 83196,
+          "quality": 76,
+          "psnr": 36.369,
+          "ssim": 0.98048,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-downtown-874c023a46-738-212fb2144e15.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/city-stays/jerusalem-german-colony.webp",
+      "sourceSha256": "e29731fba5c3b1d8987621b052e3256204c919e86c0b64b0bfa908c1598b413a",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 81212,
+      "flaggedObservations": 10,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16124,
+          "quality": 76,
+          "psnr": 32.538,
+          "ssim": 0.9775,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-german-colony-e29731fba5-320-96a092016e94.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21882,
+          "quality": 76,
+          "psnr": 33.005,
+          "ssim": 0.97647,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-german-colony-e29731fba5-384-a870e2f479cd.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 42786,
+          "quality": 76,
+          "psnr": 34.146,
+          "ssim": 0.97604,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-german-colony-e29731fba5-576-495181b34055.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 71780,
+          "quality": 76,
+          "psnr": 37.548,
+          "ssim": 0.9872,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-german-colony-e29731fba5-755-3caefa58fee9.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/city-stays/jerusalem-mamilla.webp",
+      "sourceSha256": "016f37d26901e8274ed3becead8265fb906efa4bae4eafd9cf710143ad639582",
+      "sourceWidth": 738,
+      "sourceHeight": 554,
+      "sourceBytes": 90922,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 240,
+          "bytes": 14012,
+          "quality": 76,
+          "psnr": 33.984,
+          "ssim": 0.96214,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-mamilla-016f37d269-320-8dc6f40c2238.webp"
+        },
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 19650,
+          "quality": 76,
+          "psnr": 34.248,
+          "ssim": 0.96165,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-mamilla-016f37d269-384-3fb9d488d7db.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 51514,
+          "quality": 82,
+          "psnr": 36.757,
+          "ssim": 0.97304,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-mamilla-016f37d269-576-fb1a290086d4.webp"
+        },
+        {
+          "width": 738,
+          "height": 554,
+          "bytes": 73656,
+          "quality": 76,
+          "psnr": 36.651,
+          "ssim": 0.9771,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-mamilla-016f37d269-738-33316554ff98.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/bezalel.webp",
+      "sourceSha256": "07e09064487af16f0c79debd1e00201c5a77c9cf72772157aac390eb900ec912",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 126638,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 26538,
+          "quality": 82,
+          "psnr": 32.21,
+          "ssim": 0.98807,
+          "path": "public/images/jerusalem-stay-responsive/bezalel-07e0906448-320-a1485e0f08cd.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 37688,
+          "quality": 82,
+          "psnr": 32.85,
+          "ssim": 0.98865,
+          "path": "public/images/jerusalem-stay-responsive/bezalel-07e0906448-384-9bb1ef24f6af.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 63260,
+          "quality": 76,
+          "psnr": 32.324,
+          "ssim": 0.97863,
+          "path": "public/images/jerusalem-stay-responsive/bezalel-07e0906448-576-2dd73d125f3c.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 104202,
+          "quality": 76,
+          "psnr": 34.501,
+          "ssim": 0.98752,
+          "path": "public/images/jerusalem-stay-responsive/bezalel-07e0906448-755-ebcd519c3efc.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-david-citadel.webp",
+      "sourceSha256": "82dd196a41e4aacee9c6059a980d0a0b6af1ce2211d11bc7d00151c6e59d112e",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 68990,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11458,
+          "quality": 76,
+          "psnr": 34.576,
+          "ssim": 0.96468,
+          "path": "public/images/jerusalem-stay-responsive/jlm-david-citadel-82dd196a41-320-3a448a5c3f8b.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19088,
+          "quality": 82,
+          "psnr": 36.64,
+          "ssim": 0.97263,
+          "path": "public/images/jerusalem-stay-responsive/jlm-david-citadel-82dd196a41-384-7829d7e39b9b.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 37646,
+          "quality": 82,
+          "psnr": 37.201,
+          "ssim": 0.96792,
+          "path": "public/images/jerusalem-stay-responsive/jlm-david-citadel-82dd196a41-576-18d2d00605fe.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-hashimi.webp",
+      "sourceSha256": "b8390822c6cc1d61bd13a13f145309ca8a78d5c99f21400372821ba0cb0197a2",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 106634,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 23672,
+          "quality": 82,
+          "psnr": 32.118,
+          "ssim": 0.98803,
+          "path": "public/images/jerusalem-stay-responsive/jlm-hashimi-b8390822c6-320-112404980a08.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 32428,
+          "quality": 82,
+          "psnr": 32.694,
+          "ssim": 0.98804,
+          "path": "public/images/jerusalem-stay-responsive/jlm-hashimi-b8390822c6-384-70774c474f47.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 52366,
+          "quality": 76,
+          "psnr": 32.48,
+          "ssim": 0.97736,
+          "path": "public/images/jerusalem-stay-responsive/jlm-hashimi-b8390822c6-576-d825dfb044dc.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-holy-land.webp",
+      "sourceSha256": "eeed7a2f5a6fa7911ea582149b10a07b2a8b107c9b27af59d225788f55208d40",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 85116,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13996,
+          "quality": 76,
+          "psnr": 32.976,
+          "ssim": 0.96784,
+          "path": "public/images/jerusalem-stay-responsive/jlm-holy-land-eeed7a2f5a-320-c00a289130b8.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19394,
+          "quality": 76,
+          "psnr": 33.405,
+          "ssim": 0.96797,
+          "path": "public/images/jerusalem-stay-responsive/jlm-holy-land-eeed7a2f5a-384-f690117cacfc.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 39576,
+          "quality": 76,
+          "psnr": 34.126,
+          "ssim": 0.96322,
+          "path": "public/images/jerusalem-stay-responsive/jlm-holy-land-eeed7a2f5a-576-b60cca4333ab.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-ibis-styles.webp",
+      "sourceSha256": "10c3655be8d263f155814952362e28889234d78325906fd5924a6f4f5b93c31f",
+      "sourceWidth": 732,
+      "sourceHeight": 487,
+      "sourceBytes": 114518,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 384,
+          "height": 255,
+          "bytes": 55370,
+          "quality": 94,
+          "psnr": 32.616,
+          "ssim": 0.99683,
+          "path": "public/images/jerusalem-stay-responsive/jlm-ibis-styles-10c3655be8-384-a6845367fe14.webp"
+        },
+        {
+          "width": 576,
+          "height": 383,
+          "bytes": 72396,
+          "quality": 82,
+          "psnr": 32.891,
+          "ssim": 0.98597,
+          "path": "public/images/jerusalem-stay-responsive/jlm-ibis-styles-10c3655be8-576-017bc5f5dc43.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-little-house-baka.webp",
+      "sourceSha256": "0ff50b45bfbec8650889599d75c1df7f2b386518c848e59065450a357bd47712",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 103616,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 16078,
+          "quality": 76,
+          "psnr": 32.66,
+          "ssim": 0.98343,
+          "path": "public/images/jerusalem-stay-responsive/jlm-little-house-baka-0ff50b45bf-320-6f1c5eeeef49.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 22622,
+          "quality": 76,
+          "psnr": 32.945,
+          "ssim": 0.98219,
+          "path": "public/images/jerusalem-stay-responsive/jlm-little-house-baka-0ff50b45bf-384-e117537c66cf.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 48038,
+          "quality": 76,
+          "psnr": 33.53,
+          "ssim": 0.98003,
+          "path": "public/images/jerusalem-stay-responsive/jlm-little-house-baka-0ff50b45bf-576-88ccb0d7c921.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-saladin.webp",
+      "sourceSha256": "2fbfc145a03e96f2678473909c28af2a2c66ebd42f9332c2ce7aa83572984468",
+      "sourceWidth": 755,
+      "sourceHeight": 566,
+      "sourceBytes": 72960,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 240,
+          "bytes": 13642,
+          "quality": 76,
+          "psnr": 34.241,
+          "ssim": 0.96586,
+          "path": "public/images/jerusalem-stay-responsive/jlm-saladin-2fbfc145a0-320-be4220b4fca9.webp"
+        },
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 18606,
+          "quality": 76,
+          "psnr": 34.499,
+          "ssim": 0.96512,
+          "path": "public/images/jerusalem-stay-responsive/jlm-saladin-2fbfc145a0-384-a987e52c0f12.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 35772,
+          "quality": 76,
+          "psnr": 35.095,
+          "ssim": 0.96354,
+          "path": "public/images/jerusalem-stay-responsive/jlm-saladin-2fbfc145a0-576-a6fc7b2a8644.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-st-george.webp",
+      "sourceSha256": "9120a0e60ff18f785a25d17a42ee87778d1772c5fa2b9b83d3125aa10697dfee",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 76286,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13282,
+          "quality": 76,
+          "psnr": 33.429,
+          "ssim": 0.96566,
+          "path": "public/images/jerusalem-stay-responsive/jlm-st-george-9120a0e60f-320-5402cbeff7c7.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 18676,
+          "quality": 76,
+          "psnr": 33.892,
+          "ssim": 0.96592,
+          "path": "public/images/jerusalem-stay-responsive/jlm-st-george-9120a0e60f-384-42e3da459cd5.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 37876,
+          "quality": 76,
+          "psnr": 34.576,
+          "ssim": 0.96452,
+          "path": "public/images/jerusalem-stay-responsive/jlm-st-george-9120a0e60f-576-f1711e4ebaea.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotel-cards/jlm-waldorf.webp",
+      "sourceSha256": "0ce5083048db1f5627e9cce9e247e950758ab53df0c215a1f0248693562c11e5",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 97654,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13878,
+          "quality": 76,
+          "psnr": 33.395,
+          "ssim": 0.97239,
+          "path": "public/images/jerusalem-stay-responsive/jlm-waldorf-0ce5083048-320-5fbc1cc3edc0.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19458,
+          "quality": 76,
+          "psnr": 33.786,
+          "ssim": 0.97247,
+          "path": "public/images/jerusalem-stay-responsive/jlm-waldorf-0ce5083048-384-9b6413779eae.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 42178,
+          "quality": 76,
+          "psnr": 34.359,
+          "ssim": 0.97066,
+          "path": "public/images/jerusalem-stay-responsive/jlm-waldorf-0ce5083048-576-297603dc909b.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/hotels/jerusalem-night.webp",
+      "sourceSha256": "94d38311e2758884ef8e51c933996c8f12021737c268f91dd8041f35782c4885",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 46246,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 6960,
+          "quality": 76,
+          "psnr": 33.414,
+          "ssim": 0.97379,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-night-94d38311e2-320-832b3a6e17a2.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 9662,
+          "quality": 76,
+          "psnr": 33.906,
+          "ssim": 0.97529,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-night-94d38311e2-384-ff1e51c98603.webp"
+        },
+        {
+          "width": 576,
+          "height": 323,
+          "bytes": 19702,
+          "quality": 76,
+          "psnr": 35.002,
+          "ssim": 0.97484,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-night-94d38311e2-576-768134d1b3b3.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 35172,
+          "quality": 76,
+          "psnr": 37.073,
+          "ssim": 0.98465,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-night-94d38311e2-755-c314ea1db312.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/first-station.webp",
+      "sourceSha256": "6b68b3555d14c8877404e8183a5f29cad5cd34723c25283d3a7e6effbf6ae0ba",
+      "sourceWidth": 710,
+      "sourceHeight": 400,
+      "sourceBytes": 62716,
+      "flaggedObservations": 4,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 12074,
+          "quality": 76,
+          "psnr": 32.906,
+          "ssim": 0.97201,
+          "path": "public/images/jerusalem-stay-responsive/first-station-6b68b3555d-320-2b45b01a8eef.webp"
+        },
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 16550,
+          "quality": 76,
+          "psnr": 33.431,
+          "ssim": 0.97054,
+          "path": "public/images/jerusalem-stay-responsive/first-station-6b68b3555d-384-2527852aa6e8.webp"
+        },
+        {
+          "width": 710,
+          "height": 400,
+          "bytes": 49894,
+          "quality": 76,
+          "psnr": 36.274,
+          "ssim": 0.97956,
+          "path": "public/images/jerusalem-stay-responsive/first-station-6b68b3555d-710-068537bdc641.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/jerusalem/mount-zion/mount-zion-hillside.webp",
+      "sourceSha256": "adec1b0f80f978311abe784c6d8b421703d6181641371d892366513750e474ea",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 136316,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 21590,
+          "quality": 82,
+          "psnr": 33.012,
+          "ssim": 0.98848,
+          "path": "public/images/jerusalem-stay-responsive/mount-zion-hillside-adec1b0f80-320-11b0f09a869b.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 30294,
+          "quality": 82,
+          "psnr": 33.367,
+          "ssim": 0.9886,
+          "path": "public/images/jerusalem-stay-responsive/mount-zion-hillside-adec1b0f80-384-dfedba5fcea2.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 60270,
+          "quality": 76,
+          "psnr": 32.704,
+          "ssim": 0.98413,
+          "path": "public/images/jerusalem-stay-responsive/mount-zion-hillside-adec1b0f80-576-094adb7dab32.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-airport-jerusalem.webp",
+      "sourceSha256": "2cd11a7be5c4ab2b0da339e8ecab091cdc114e62fbf64e76f600f8dce7b9464e",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 85810,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 16426,
+          "quality": 76,
+          "psnr": 34.143,
+          "ssim": 0.97144,
+          "path": "public/images/jerusalem-stay-responsive/featured-airport-jerusalem-2cd11a7be5-384-ffff6c9f3d24.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-getting-around-israel.webp",
+      "sourceSha256": "73a8d480140aab84083e3f9149b862b4996fffbdee07d0c7bafa19576c692b15",
+      "sourceWidth": 623,
+      "sourceHeight": 415,
+      "sourceBytes": 63456,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21944,
+          "quality": 76,
+          "psnr": 32.756,
+          "ssim": 0.97573,
+          "path": "public/images/jerusalem-stay-responsive/featured-getting-around-israel-73a8d48014-384-ea57ee03a39d.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-jerusalem-churches.webp",
+      "sourceSha256": "afd86c86c2dd965f6d4c08e7bf21884a3b6a5c46b179872fbd340bbce12a5da4",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 93490,
+      "flaggedObservations": 24,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 17778,
+          "quality": 82,
+          "psnr": 33.154,
+          "ssim": 0.97971,
+          "path": "public/images/jerusalem-stay-responsive/featured-jerusalem-churches-afd86c86c2-320-a34945084c97.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 19596,
+          "quality": 76,
+          "psnr": 32.058,
+          "ssim": 0.96787,
+          "path": "public/images/jerusalem-stay-responsive/featured-jerusalem-churches-afd86c86c2-384-0f72d3b6c19b.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 33944,
+          "quality": 76,
+          "psnr": 32.595,
+          "ssim": 0.96697,
+          "path": "public/images/jerusalem-stay-responsive/featured-jerusalem-churches-afd86c86c2-512-856c84003104.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/travel-blog/featured-jerusalem-travel-guide.webp",
+      "sourceSha256": "9eaeb1d293eaa248cc2d532dd29de2069dcc7f05065dacc8b293c9f161f325a1",
+      "sourceWidth": 755,
+      "sourceHeight": 500,
+      "sourceBytes": 43234,
+      "flaggedObservations": 24,
+      "variants": [
+        {
+          "width": 320,
+          "height": 212,
+          "bytes": 9752,
+          "quality": 76,
+          "psnr": 34.468,
+          "ssim": 0.98198,
+          "path": "public/images/jerusalem-stay-responsive/featured-jerusalem-travel-guide-9eaeb1d293-320-70efbdeedecf.webp"
+        },
+        {
+          "width": 384,
+          "height": 254,
+          "bytes": 12568,
+          "quality": 76,
+          "psnr": 34.869,
+          "ssim": 0.98267,
+          "path": "public/images/jerusalem-stay-responsive/featured-jerusalem-travel-guide-9eaeb1d293-384-1e6dfe0e5643.webp"
+        },
+        {
+          "width": 512,
+          "height": 339,
+          "bytes": 19044,
+          "quality": 76,
+          "psnr": 35.515,
+          "ssim": 0.982,
+          "path": "public/images/jerusalem-stay-responsive/featured-jerusalem-travel-guide-9eaeb1d293-512-17ccdf97a1a8.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/food-7.webp",
+      "sourceSha256": "3884592e4ee538ef59203be2220a11f27ca2901aaf0c08b1a5a68e255bcc0cde",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 131094,
+      "flaggedObservations": 3,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 26900,
+          "quality": 82,
+          "psnr": 32.081,
+          "ssim": 0.98753,
+          "path": "public/images/jerusalem-stay-responsive/food-7-3884592e4e-320-3cfb3eba1339.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 37888,
+          "quality": 82,
+          "psnr": 32.714,
+          "ssim": 0.98797,
+          "path": "public/images/jerusalem-stay-responsive/food-7-3884592e4e-384-81511b66e89e.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 61768,
+          "quality": 76,
+          "psnr": 32.111,
+          "ssim": 0.97797,
+          "path": "public/images/jerusalem-stay-responsive/food-7-3884592e4e-576-ba7fffe3a430.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/jerusalem-to-bethlehem.webp",
+      "sourceSha256": "3798220dad25fa311298a121f1e0b39d3156df26e33930323fb2afce61f5ced6",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 69946,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 15780,
+          "quality": 82,
+          "psnr": 36.995,
+          "ssim": 0.96869,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-to-bethlehem-3798220dad-384-8a3893d15953.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-10/jerusalem-to-the-dead-sea.webp",
+      "sourceSha256": "b6d616f7d520fc697687395825a652d3dbe1b4252f2985075876baa2cd436568",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 78310,
+      "flaggedObservations": 24,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 9760,
+          "quality": 82,
+          "psnr": 36.635,
+          "ssim": 0.97127,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-to-the-dead-sea-b6d616f7d5-320-b06fa55042d7.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 14270,
+          "quality": 82,
+          "psnr": 36.885,
+          "ssim": 0.97175,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-to-the-dead-sea-b6d616f7d5-384-35ac77483be2.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 21546,
+          "quality": 76,
+          "psnr": 35.122,
+          "ssim": 0.96205,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-to-the-dead-sea-b6d616f7d5-512-ece0a616606e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/jerusalem-jewish-quarter-stone-lane.webp",
+      "sourceSha256": "4a55c71c9c2f6e9327f80177e94b4aa0e7eb71f1d0eed3845b92314f205c6dcc",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 143066,
+      "flaggedObservations": 2,
+      "variants": [
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 65188,
+          "quality": 76,
+          "psnr": 32.96,
+          "ssim": 0.97228,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-jewish-quarter-stone-lane-4a55c71c9c-576-fdbe8bb49801.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/jerusalem-old-city-market-lanes.webp",
+      "sourceSha256": "aca741ba77a08960993d4791c1fdc4edf1687a79dd665db05b617a64401d7f5e",
+      "sourceWidth": 732,
+      "sourceHeight": 487,
+      "sourceBytes": 116376,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 59494,
+          "quality": 82,
+          "psnr": 32.231,
+          "ssim": 0.98656,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-market-lanes-aca741ba77-512-ea1c350ff223.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/2026-11/where-to-stay-jerusalem-drive.webp",
+      "sourceSha256": "2c4d065ab80cd4ae7189e9617a327f712ede480597aa58b8cf529f3717490ed3",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 127630,
+      "flaggedObservations": 9,
+      "variants": [
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 40908,
+          "quality": 76,
+          "psnr": 32.05,
+          "ssim": 0.98304,
+          "path": "public/images/jerusalem-stay-responsive/where-to-stay-jerusalem-drive-2c4d065ab8-448-a12161a3d81e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/guides/museums-in-jerusalem.jpg",
+      "sourceSha256": "d6173ae1ed2912d97e28ffa7fa3538cdb146c2182aa0f922dd8b930b71f69202",
+      "sourceWidth": 717,
+      "sourceHeight": 477,
+      "sourceBytes": 131642,
+      "flaggedObservations": 8,
+      "variants": [
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 28654,
+          "quality": 82,
+          "psnr": 36.601,
+          "ssim": 0.96687,
+          "path": "public/images/jerusalem-stay-responsive/museums-in-jerusalem-d6173ae1ed-512-a83de6b526e3.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-jerusalem-sm-optimized.webp",
+      "sourceSha256": "76143f359a53dbee0569b5aaa9702adc31ec8acf2a9ab57e473091bc0b95c429",
+      "sourceWidth": 900,
+      "sourceHeight": 600,
+      "sourceBytes": 110944,
+      "flaggedObservations": 6,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 17292,
+          "quality": 76,
+          "psnr": 32.815,
+          "ssim": 0.98142,
+          "path": "public/images/jerusalem-stay-responsive/hero-jerusalem-sm-optimized-76143f359a-320-947d9615162c.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 24462,
+          "quality": 76,
+          "psnr": 33.147,
+          "ssim": 0.98197,
+          "path": "public/images/jerusalem-stay-responsive/hero-jerusalem-sm-optimized-76143f359a-384-a11112ce7315.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 54060,
+          "quality": 76,
+          "psnr": 33.825,
+          "ssim": 0.98234,
+          "path": "public/images/jerusalem-stay-responsive/hero-jerusalem-sm-optimized-76143f359a-576-6a5c865ba32c.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 66060,
+          "quality": 76,
+          "psnr": 33.815,
+          "ssim": 0.98238,
+          "path": "public/images/jerusalem-stay-responsive/hero-jerusalem-sm-optimized-76143f359a-640-dda8d3e7de2b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/hero-refresh-jerusalem-jaffa-gate-v4-medium.webp",
+      "sourceSha256": "a28c8577b2200ea1691a01306b83e82dafea8cc4e961636cbf6c75f0f89428a5",
+      "sourceWidth": 1600,
+      "sourceHeight": 800,
+      "sourceBytes": 239512,
+      "flaggedObservations": 1,
+      "variants": [
+        {
+          "width": 576,
+          "height": 288,
+          "bytes": 32244,
+          "quality": 76,
+          "psnr": 32.392,
+          "ssim": 0.9711,
+          "path": "public/images/jerusalem-stay-responsive/hero-refresh-jerusalem-jaffa-gate-v4-medium-a28c8577b2-576-aec23751ffe0.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/jerusalem-old-city-tile.webp",
+      "sourceSha256": "f3455ecb2908a5fefb4f7cb68b3f9cc9b144bfa1b1840b89749dfb445da06ca0",
+      "sourceWidth": 720,
+      "sourceHeight": 480,
+      "sourceBytes": 70944,
+      "flaggedObservations": 18,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 17094,
+          "quality": 76,
+          "psnr": 33.243,
+          "ssim": 0.98165,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-tile-f3455ecb29-320-bd983d36be62.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 23844,
+          "quality": 76,
+          "psnr": 33.41,
+          "ssim": 0.98212,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-tile-f3455ecb29-384-6658bc264d4c.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 50886,
+          "quality": 76,
+          "psnr": 34.083,
+          "ssim": 0.98164,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-tile-f3455ecb29-576-19387ecb4ffa.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/jerusalem-old-city.webp",
+      "sourceSha256": "a2980e553afe95ad71166c4e6fd5a38db19ef277eaf63267154b0b2761f090d5",
+      "sourceWidth": 900,
+      "sourceHeight": 600,
+      "sourceBytes": 142198,
+      "flaggedObservations": 14,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 17266,
+          "quality": 76,
+          "psnr": 32.401,
+          "ssim": 0.98145,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-a2980e553a-320-c0206c3e794c.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 24082,
+          "quality": 76,
+          "psnr": 32.641,
+          "ssim": 0.98184,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-a2980e553a-384-99629463dc35.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 42428,
+          "quality": 76,
+          "psnr": 33.124,
+          "ssim": 0.98135,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-a2980e553a-512-819d3d2e8a3e.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 52670,
+          "quality": 76,
+          "psnr": 33.3,
+          "ssim": 0.98114,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-a2980e553a-576-9843a152009b.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 64966,
+          "quality": 76,
+          "psnr": 33.434,
+          "ssim": 0.98164,
+          "path": "public/images/jerusalem-stay-responsive/jerusalem-old-city-a2980e553a-640-943d9570760b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/jerusalem/downtown.webp",
+      "sourceSha256": "9cb98eee3b143df7b8310a16f69088808eb77846a0697c004f643f49bd79e363",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 85080,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13340,
+          "quality": 76,
+          "psnr": 33.509,
+          "ssim": 0.96518,
+          "path": "public/images/jerusalem-stay-responsive/downtown-9cb98eee3b-320-b25c1f4f84b7.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 18508,
+          "quality": 76,
+          "psnr": 33.914,
+          "ssim": 0.96529,
+          "path": "public/images/jerusalem-stay-responsive/downtown-9cb98eee3b-384-89df9b5adf6b.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 24652,
+          "quality": 76,
+          "psnr": 34.161,
+          "ssim": 0.96629,
+          "path": "public/images/jerusalem-stay-responsive/downtown-9cb98eee3b-448-85dd849e21ce.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 38494,
+          "quality": 76,
+          "psnr": 34.623,
+          "ssim": 0.96548,
+          "path": "public/images/jerusalem-stay-responsive/downtown-9cb98eee3b-576-53d7231c2321.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 67690,
+          "quality": 76,
+          "psnr": 35.996,
+          "ssim": 0.97942,
+          "path": "public/images/jerusalem-stay-responsive/downtown-9cb98eee3b-755-726345332a1b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/jerusalem/east-jerusalem-house.webp",
+      "sourceSha256": "9120a0e60ff18f785a25d17a42ee87778d1772c5fa2b9b83d3125aa10697dfee",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 76286,
+      "flaggedObservations": 5,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 13282,
+          "quality": 76,
+          "psnr": 33.429,
+          "ssim": 0.96566,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-house-9120a0e60f-320-5402cbeff7c7.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 18676,
+          "quality": 76,
+          "psnr": 33.892,
+          "ssim": 0.96592,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-house-9120a0e60f-384-42e3da459cd5.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 37876,
+          "quality": 76,
+          "psnr": 34.576,
+          "ssim": 0.96452,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-house-9120a0e60f-576-f1711e4ebaea.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 67528,
+          "quality": 76,
+          "psnr": 37.828,
+          "ssim": 0.98429,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-house-9120a0e60f-755-13214a9e101b.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/jerusalem/east-jerusalem.webp",
+      "sourceSha256": "bc94b83cf8a3f81e6e2aebc3862c7607190bc1be0f489f153ce19b2b1daf00a5",
+      "sourceWidth": 1200,
+      "sourceHeight": 800,
+      "sourceBytes": 196260,
+      "flaggedObservations": 11,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 12856,
+          "quality": 76,
+          "psnr": 32.57,
+          "ssim": 0.96914,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-bc94b83cf8-320-b3c043427fcb.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 17904,
+          "quality": 76,
+          "psnr": 32.939,
+          "ssim": 0.96895,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-bc94b83cf8-384-8845acd9e47d.webp"
+        },
+        {
+          "width": 448,
+          "height": 299,
+          "bytes": 23698,
+          "quality": 76,
+          "psnr": 33.216,
+          "ssim": 0.96737,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-bc94b83cf8-448-77dee272a5c0.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 37690,
+          "quality": 76,
+          "psnr": 33.693,
+          "ssim": 0.96628,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-bc94b83cf8-576-35742c3c85dc.webp"
+        },
+        {
+          "width": 640,
+          "height": 427,
+          "bytes": 46158,
+          "quality": 76,
+          "psnr": 33.853,
+          "ssim": 0.96483,
+          "path": "public/images/jerusalem-stay-responsive/east-jerusalem-bc94b83cf8-640-2208f074afcc.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/jerusalem/german-colony.webp",
+      "sourceSha256": "a0df3a3f917a00f2848648a9ccb0eec7378259231428686d59d98a7e10ec0b8a",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 83258,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 15812,
+          "quality": 76,
+          "psnr": 32.831,
+          "ssim": 0.97777,
+          "path": "public/images/jerusalem-stay-responsive/german-colony-a0df3a3f91-320-7c7ae5b34567.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21518,
+          "quality": 76,
+          "psnr": 33.331,
+          "ssim": 0.97691,
+          "path": "public/images/jerusalem-stay-responsive/german-colony-a0df3a3f91-384-3512a66ce09a.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 27892,
+          "quality": 76,
+          "psnr": 33.732,
+          "ssim": 0.9762,
+          "path": "public/images/jerusalem-stay-responsive/german-colony-a0df3a3f91-448-a67f5d727ec8.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 41238,
+          "quality": 76,
+          "psnr": 34.351,
+          "ssim": 0.97569,
+          "path": "public/images/jerusalem-stay-responsive/german-colony-a0df3a3f91-576-0a329c52cb41.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 66808,
+          "quality": 76,
+          "psnr": 36.294,
+          "ssim": 0.98465,
+          "path": "public/images/jerusalem-stay-responsive/german-colony-a0df3a3f91-755-9dd55c1ea82c.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/jerusalem/mahane-yehuda.webp",
+      "sourceSha256": "3ba0bc7d0644c940aecf082746604e968c8cc77f1a14de57c0fe9f066c8420bc",
+      "sourceWidth": 755,
+      "sourceHeight": 503,
+      "sourceBytes": 60340,
+      "flaggedObservations": 20,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 11594,
+          "quality": 76,
+          "psnr": 34.162,
+          "ssim": 0.98176,
+          "path": "public/images/jerusalem-stay-responsive/mahane-yehuda-3ba0bc7d06-320-d9199682921c.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 15640,
+          "quality": 76,
+          "psnr": 34.599,
+          "ssim": 0.98212,
+          "path": "public/images/jerusalem-stay-responsive/mahane-yehuda-3ba0bc7d06-384-76cee2477b42.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 20058,
+          "quality": 76,
+          "psnr": 34.838,
+          "ssim": 0.98143,
+          "path": "public/images/jerusalem-stay-responsive/mahane-yehuda-3ba0bc7d06-448-cd1b7a274b19.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 29416,
+          "quality": 76,
+          "psnr": 35.424,
+          "ssim": 0.97978,
+          "path": "public/images/jerusalem-stay-responsive/mahane-yehuda-3ba0bc7d06-576-ed450d8e5c4f.webp"
+        },
+        {
+          "width": 755,
+          "height": 503,
+          "bytes": 47966,
+          "quality": 76,
+          "psnr": 37.185,
+          "ssim": 0.98671,
+          "path": "public/images/jerusalem-stay-responsive/mahane-yehuda-3ba0bc7d06-755-141ae928a918.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/jerusalem/mamilla.webp",
+      "sourceSha256": "682b8bfe22815ad85be30b60ee13b75649a9f449f110a0c11e9726aa6cf752ad",
+      "sourceWidth": 755,
+      "sourceHeight": 424,
+      "sourceBytes": 79486,
+      "flaggedObservations": 18,
+      "variants": [
+        {
+          "width": 384,
+          "height": 216,
+          "bytes": 18152,
+          "quality": 76,
+          "psnr": 33.843,
+          "ssim": 0.97603,
+          "path": "public/images/jerusalem-stay-responsive/mamilla-682b8bfe22-384-1a20d8844971.webp"
+        },
+        {
+          "width": 448,
+          "height": 252,
+          "bytes": 24106,
+          "quality": 76,
+          "psnr": 34.131,
+          "ssim": 0.97577,
+          "path": "public/images/jerusalem-stay-responsive/mamilla-682b8bfe22-448-f80bd957b141.webp"
+        },
+        {
+          "width": 512,
+          "height": 288,
+          "bytes": 30028,
+          "quality": 76,
+          "psnr": 34.197,
+          "ssim": 0.97469,
+          "path": "public/images/jerusalem-stay-responsive/mamilla-682b8bfe22-512-2d592b839321.webp"
+        },
+        {
+          "width": 755,
+          "height": 424,
+          "bytes": 65486,
+          "quality": 76,
+          "psnr": 36.143,
+          "ssim": 0.9841,
+          "path": "public/images/jerusalem-stay-responsive/mamilla-682b8bfe22-755-93e90a649243.webp"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "page": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/downtown-944eb9d46b-420-Be4b0_n2.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/mahane-yehuda-c53a05ac52-420-r2kYJvuu.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/downtown-944eb9d46b-420-Be4b0_n2.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/mahane-yehuda-c53a05ac52-420-r2kYJvuu.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/jerusalem/downtown/",
+      "src": "/assets/downtown-944eb9d46b-420-Be4b0_n2.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/jerusalem/downtown/",
+      "src": "/assets/jerusalem-night-443d64981d-420-BHkMjNMp.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/jerusalem/german-colony-baka/",
+      "src": "/assets/colony-35429f7d31-420-CiaWWjpQ.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
+      "src": "/assets/mahane-yehuda-c53a05ac52-420-r2kYJvuu.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
+      "src": "/assets/food-markets-BJ9x1z4A.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/downtown-944eb9d46b-420-Be4b0_n2.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/mahane-yehuda-c53a05ac52-420-r2kYJvuu.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/downtown-944eb9d46b-420-Be4b0_n2.webp",
+      "reason": "No exact non-derived source"
+    },
+    {
+      "page": "/travel-blog/where-to-stay-in-jerusalem/",
+      "src": "/assets/mahane-yehuda-c53a05ac52-420-r2kYJvuu.webp",
+      "reason": "No exact non-derived source"
+    }
+  ],
+  "blockedSources": []
+}

@@ -7,6 +7,9 @@ import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 // Prefer the fidelity-checked, finer-grained home derivatives when available.
 export function sharedCardSrcSet(src: string | undefined): string | undefined {
   return src
-    ? jerusalemStaySrcSet(src, telAvivStaySrcSet(src, homeCardSrcSet(src) ?? stage5PhotoSrcSet(src)))
+    ? jerusalemStaySrcSet(
+        src,
+        telAvivStaySrcSet(src, homeCardSrcSet(src) ?? stage5PhotoSrcSet(src)),
+      )
     : undefined;
 }

@@ -117,7 +117,10 @@ export function JerusalemStayHub({
                   <span className="block min-w-0 overflow-hidden bg-muted">
                     <img
                       src={area.photo.src}
-                      srcSet={jerusalemStayCardSrcSet(area.photo.src, sharedCardSrcSet(area.photo.src))}
+                      srcSet={jerusalemStayCardSrcSet(
+                        area.photo.src,
+                        sharedCardSrcSet(area.photo.src),
+                      )}
                       sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                       alt={area.photo.alt}
                       width={755}
