@@ -1,15 +1,25 @@
 name: Audit Hostinger website operations (read only)
 
-# Never uploads files, sends enquiries, or changes DNS/server settings.
-# Only main branch runs receive SSH secrets.
+# Default audit is read-only. Explicit opt-in logging test creates a short-lived
+# authenticated diagnostic and emits one warning. No email or setting changes.
 on:
   workflow_dispatch:
+    inputs:
+      verify_php_logging:
+        description: "Verify private PHP logging (one harmless warning; temporary authenticated probe)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+concurrency:
+  group: hostinger-premium-website
+  cancel-in-progress: false
+
 jobs:
   audit:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/docs/php85-upgrade-completion'
     name: Check Hostinger PHP APIs and live static site
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -88,6 +98,54 @@ jobs:
           echo "READ_ONLY_WEBROOT_OK: HTML, .htaccess, marker, both PHP endpoints"
           echo "PHP_SYNTAX_OK: $count files (source not printed)"
           echo "PHP_CLI_VERSION: $(php -r 'echo PHP_VERSION;')"
+          # Permanent read-only compatibility check for the current PHP 8.5
+          # production baseline. CLI version is not proof of the web SAPI version.
+          python3 - "$root" <<'PY'
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import sys
+          root = pathlib.Path(sys.argv[1])
+          private = root.parent / "ith-hostinger-config.php"
+          if not private.is_file() or private.is_symlink():
+              raise SystemExit("Private PHP configuration missing or unsafe")
+          files = [private]
+          for directory, dirs, names in os.walk(root, followlinks=False):
+              dirs[:] = [d for d in dirs if not (pathlib.Path(directory) / d).is_symlink()]
+              for name in names:
+                  if name.lower().endswith(".php"):
+                      path = pathlib.Path(directory) / name
+                      if path.is_symlink() or not path.is_file():
+                          raise SystemExit("Unexpected PHP file type")
+                      files.append(path)
+          if len(files) < 7:
+              raise SystemExit("PHP inventory unexpectedly incomplete")
+          php = ["php", "-d", "display_errors=stderr", "-d",
+                 "error_reporting=-1", "-d", "log_errors=0"]
+          probe = subprocess.run(php + ["-r", 'echo PHP_VERSION,"\n"; echo implode("\n",get_loaded_extensions());'],
+                                 capture_output=True, text=True, timeout=30)
+          lines = probe.stdout.splitlines()
+          if probe.returncode or probe.stderr or not lines or not re.match(r"^8\.(5|[6-9]|[1-9][0-9]+)\.", lines[0]):
+              raise SystemExit("Expected PHP 8.5 or newer 8.x CLI; investigate version/settings")
+          required = {"curl", "filter", "hash", "json", "mbstring", "openssl"}
+          if required - {line.strip().lower() for line in lines[1:]}:
+              raise SystemExit("Required PHP CLI extensions missing")
+          for path in files:
+              checked = subprocess.run(php + ["-l", str(path)], capture_output=True, timeout=30)
+              if checked.returncode or checked.stderr or re.search(
+                      rb"\b(?:deprecated|warning|notice|fatal error|parse error)\b", checked.stdout, re.I):
+                  raise SystemExit("PHP compatibility lint failed; inspect privately")
+          for relative in ("api/_internal/fx.php", "api/_internal/quote.php"):
+              if re.search(rb"\bcurl_close\s*\(", (root / relative).read_bytes(), re.I):
+                  raise SystemExit("Previously removed curl_close reference returned")
+          print("PHP_BASELINE_COMPATIBILITY_OK:", lines[0], len(files), "files; required extensions loaded")
+          print("PHP_BASELINE_LIMITATION: CLI only; live GET checked separately; no email sent")
+          PY
+          # Flag potential log files even when the active probe is disabled.
+          public_logs="$(find "$root" \( -iname '*.log' -o -iname '*.log.*' -o -iname 'error_log*' -o -iname 'php_error*' -o -name '.logs' -o -name 'logs' \) | wc -l | tr -d ' ')"
+          echo "PUBLIC_LOG_CANDIDATE_COUNT: $public_logs"
+          test "$public_logs" -eq 0 || { echo "Potential public log paths; inspect privately"; exit 1; }
           # Report only counts, never configuration contents, paths or credentials.
           echo "WORLD_WRITABLE_FILE_COUNT: $(find "$root" -type f -perm -0002 | wc -l | tr -d ' ')"
           echo "WORLD_WRITABLE_DIRECTORY_COUNT: $(find "$root" -type d -perm -0002 | wc -l | tr -d ' ')"
@@ -153,3 +211,28 @@ jobs:
           console.log("EXCHANGE_API_GET_OK: status=" + fx.status);
           console.log("READ_ONLY_AUDIT_COMPLETE");
           NODE
+
+      - name: Checkout logging verification script
+        if: inputs.verify_php_logging
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify actual web PHP logging and private log destination
+        if: inputs.verify_php_logging
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HOSTINGER_ORIGIN" == "https://www.israel-taxi.com" && "$HOSTINGER_INDEXABLE" == "true" ]]
+          install -d -m 700 "$HOME/.ssh"
+          key="$HOME/.ssh/ith_log_verify_key"
+          known="$HOME/.ssh/ith_log_verify_known_hosts"
+          trap 'rm -f "$HOME/.ssh/ith_log_verify_key" "$HOME/.ssh/ith_log_verify_known_hosts"' EXIT
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$key"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$key" -o BatchMode=yes \
+            -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 - '$HOSTINGER_REMOTE_PATH'" \
+            < scripts/verify-hostinger-php-logging.py
