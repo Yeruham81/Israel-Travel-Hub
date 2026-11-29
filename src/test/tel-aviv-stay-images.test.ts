@@ -22,9 +22,9 @@ type Source = {
 
 describe("Tel Aviv stay image fidelity inventory", () => {
   it("preserves originals and verifies the generated derivative inventory", () => {
-    const report = JSON.parse(
-      readFileSync("docs/TEL_AVIV_STAY_IMAGE_REPORT.json", "utf8"),
-    ) as { sources: Source[] };
+    const report = JSON.parse(readFileSync("docs/TEL_AVIV_STAY_IMAGE_REPORT.json", "utf8")) as {
+      sources: Source[];
+    };
     const module = readFileSync("src/lib/tel-aviv-stay-variants.ts", "utf8");
     expect(report.sources).toHaveLength(47);
     expect(report.sources.flatMap((source) => source.variants)).toHaveLength(146);
