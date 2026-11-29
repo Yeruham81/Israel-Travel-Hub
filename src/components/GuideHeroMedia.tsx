@@ -146,9 +146,7 @@ export function GuideHeroMedia({
           srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
           sizes={
             sizes ??
-            ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src)))
-              ? defaultSizes
-              : undefined)
+            ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))) ? defaultSizes : undefined)
           }
           alt={alt}
           width={width}
