@@ -16,6 +16,12 @@ on:
       - "src/components/CarRentalGuide.tsx"
       - "src/components/*Footer*.tsx"
       - "src/routes/__root.tsx"
+      - "scripts/generate-guide-directory.mjs"
+      - "scripts/guide-directory-entry.ts"
+      - "scripts/guide-hero-source.ts"
+      - "src/lib/guide-hero-photos.ts"
+      - "src/components/GuideImageProvider.tsx"
+      - "src/components/GuideResponsiveImage.tsx"
       - "src/routes/car-rental*"
       - "src/routes/accommodation*"
       - "src/hooks/use-cookie-consent.ts"
@@ -59,6 +65,7 @@ jobs:
           /tmp/cookie-audit/node_modules/.bin/playwright install --with-deps chromium
       - name: Start local website
         run: |
+          node scripts/generate-guide-directory.mjs
           node scripts/generate-sitemap.mjs --mode development
           nohup ./node_modules/.bin/vite dev --host 127.0.0.1 --port 4173 > /tmp/cookie-vite.log 2>&1 &
           for i in $(seq 1 60); do
