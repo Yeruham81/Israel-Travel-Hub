@@ -21,6 +21,7 @@ import { CurrencyRatesProvider } from "@/components/CurrencyRates";
 import { FloatingContactButton } from "@/components/FloatingContactButton";
 import { Analytics } from "@/components/Analytics";
 import { PageContentSharePanel } from "@/components/PageContentSharePanel";
+import { GuideImageScope } from "@/components/GuideResponsiveImage";
 
 function NotFoundComponent() {
   return (
@@ -144,6 +145,10 @@ function RootComponent() {
   const isHome = useRouterState({
     select: (s) => s.matches.some((match) => match.routeId === "/"),
   });
+  const isGuide = useRouterState({
+    select: (s) =>
+      s.location.pathname.startsWith("/travel-blog/") || s.location.pathname === "/travel-blog",
+  });
   const Content = isHome ? "main" : "div";
 
   return (
@@ -162,7 +167,9 @@ function RootComponent() {
             <SiteSidebar />
             <div className="min-w-0 flex-1">
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-              <Outlet />
+              <GuideImageScope.Provider value={isGuide}>
+                <Outlet />
+              </GuideImageScope.Provider>
               <PageContentSharePanel />
             </div>
           </div>

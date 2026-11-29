@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { airportJourneyGuides } from "@/data/airportJourneyGuides";
@@ -20,7 +21,7 @@ export function AirportTaxiDestinationCards() {
                 to={route.to}
                 className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <img
+                <GuideResponsiveImage
                   src={photo.src}
                   srcSet={sharedCardSrcSet(photo.src)}
                   sizes="auto, (min-width: 1024px) 360px, calc(50vw - 24px)"

@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -177,7 +178,7 @@ function AreaCard({ area }: { area: ChristianArea }) {
           </p>
         </div>
         <figure className="overflow-hidden rounded-xl bg-secondary/20 lg:self-start">
-          <img
+          <GuideResponsiveImage
             src={area.image}
             alt={area.alt}
             width={700}
@@ -207,7 +208,7 @@ function Related({ item }: { item: ChristianRelated }) {
       to={item.to}
       className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
     >
-      <img
+      <GuideResponsiveImage
         src={guideHeroPhotoForPath(String(item.to))?.src ?? item.image}
         alt={guideHeroPhotoForPath(String(item.to))?.alt ?? item.alt}
         width={640}

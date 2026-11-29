@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import {
   ESIM_UPDATED,
   esimProviders,
@@ -246,7 +247,7 @@ export function travelGuideMeta(id: TravelGuideId) {
 function GuideSectionPhoto({ photo }: { photo: GuidePhoto }) {
   return (
     <figure className="max-w-3xl">
-      <img
+      <GuideResponsiveImage
         src={photo.src}
         srcSet={stage5PhotoSrcSet(photo.src)}
         sizes="(min-width: 1024px) 755px, calc(100vw - 34px)"

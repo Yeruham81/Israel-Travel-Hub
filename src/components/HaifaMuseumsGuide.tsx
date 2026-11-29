@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -148,7 +149,7 @@ function MuseumCard({ museum }: { museum: MuseumEntry }) {
         {museumPhoto && (
           <figure className="min-w-0 bg-secondary/20 lg:col-start-2 lg:row-start-1 lg:overflow-hidden lg:rounded-xl">
             <div className="overflow-hidden bg-secondary/40">
-              <img
+              <GuideResponsiveImage
                 src={museumPhoto.src}
                 srcSet={`${museumPhoto.src.replace(/\.webp$/, "")}-360.webp 360w, ${museumPhoto.src.replace(/\.webp$/, "")}-560.webp 560w, ${museumPhoto.src} ${museumPhoto.width}w`}
                 sizes="(min-width: 1024px) 270px, calc(100vw - 32px)"
@@ -861,7 +862,7 @@ export function HaifaMuseumsGuide() {
                   className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {photo && (
-                    <img
+                    <GuideResponsiveImage
                       src={photo.src}
                       alt={photo.alt}
                       width={640}

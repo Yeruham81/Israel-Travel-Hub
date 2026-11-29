@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import {
@@ -478,7 +479,7 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
                       className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       <div className="overflow-hidden bg-muted">
-                        <img
+                        <GuideResponsiveImage
                           src={photo.src}
                           srcSet={sharedCardSrcSet(photo.src)}
                           sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
@@ -572,7 +573,7 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
                       data-testid={`${cityId === "jerusalem" ? "jerusalem" : "telaviv"}-area-media`}
                     >
                       <figure className="overflow-hidden rounded-xl border bg-secondary/20">
-                        <img
+                        <GuideResponsiveImage
                           src={photo.src}
                           srcSet={sharedCardSrcSet(photo.src)}
                           sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"

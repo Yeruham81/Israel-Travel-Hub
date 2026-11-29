@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
@@ -310,7 +311,7 @@ function GuideCard({ item }: { item: (typeof related)[number] | (typeof planning
       to={item.to}
       className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary"
     >
-      <img
+      <GuideResponsiveImage
         src={guideHeroPhotoForPath(item.to)!.src}
         alt={guideHeroPhotoForPath(item.to)!.alt}
         width={560}
@@ -339,7 +340,7 @@ function ExperienceCard({ stop, num }: { stop: TelAvivExperience; num: number })
       data-detailed-card="horizontal"
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_270px] lg:items-start lg:gap-6 lg:p-5">
-        <img
+        <GuideResponsiveImage
           src={stop.image.src}
           alt={stop.image.alt}
           width={880}
@@ -443,7 +444,7 @@ function Tours() {
               data-testid="tel-aviv-curated-tour"
               className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
             >
-              <img
+              <GuideResponsiveImage
                 src={tour.image}
                 alt={tour.alt}
                 loading="lazy"

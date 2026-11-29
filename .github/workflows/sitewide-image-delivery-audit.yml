@@ -7,7 +7,16 @@ on:
         description: "Scan all sitemap pages or a targeted group"
         type: choice
         options:
-          [full, homepage, tel-aviv-stays, jerusalem-stays, attractions, tours, shore-excursions]
+          [
+            full,
+            homepage,
+            tel-aviv-stays,
+            jerusalem-stays,
+            attractions,
+            tours,
+            shore-excursions,
+            guides,
+          ]
         default: full
   pull_request:
     branches: [main]
@@ -56,7 +65,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Measure selected pages in four display profiles
         env:
-          AUDIT_SCOPE: ${{ inputs.scope || (github.head_ref == 'perf/shore-excursion-images' && 'shore-excursions' || 'homepage') }}
+          AUDIT_SCOPE: ${{ inputs.scope || (github.head_ref == 'perf/guide-images' && 'guides' || github.head_ref == 'perf/shore-excursion-images' && 'shore-excursions' || 'homepage') }}
         run: python scripts/audit-sitewide-image-delivery.py --scope "$AUDIT_SCOPE" --workers 2
       - name: Publish summary
         if: always()

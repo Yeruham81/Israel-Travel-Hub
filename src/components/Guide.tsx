@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { type LinkProps } from "@tanstack/react-router";
@@ -542,7 +543,7 @@ export function ProviderSection({
 
 function GuideCardPhoto({ photo }: { photo?: { src: string; alt: string } | null }) {
   return photo ? (
-    <img
+    <GuideResponsiveImage
       src={photo.src}
       srcSet={sharedCardSrcSet(photo.src)}
       sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, 45vw"

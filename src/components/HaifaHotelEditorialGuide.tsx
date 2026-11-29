@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Hotel, Lightbulb, MapPin } from "lucide-react";
 import type { HotelStayDestination } from "@/data/content";
@@ -253,7 +254,7 @@ function HotelCard({ id, pageId }: { id: string; pageId: string }) {
       data-testid="haifa-editorial-hotel-card"
     >
       <figure className="overflow-hidden bg-muted">
-        <img
+        <GuideResponsiveImage
           src={photo.src}
           alt={photo.alt}
           width={755}
@@ -382,7 +383,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
                   className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md"
                   data-testid="haifa-category-card"
                 >
-                  <img
+                  <GuideResponsiveImage
                     src={group.photo.src}
                     alt={group.photo.alt}
                     width={755}

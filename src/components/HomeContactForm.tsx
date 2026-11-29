@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PrivacyInformationLink } from "@/components/PrivacyInformationLink";
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { useEffect, useState, type FormEvent } from "react";
@@ -76,7 +77,7 @@ export function HomeContactForm({
               data-testid="contact-reviews-row"
             >
               {showPortrait && (
-                <img
+                <GuideResponsiveImage
                   src={airportTransferPhotos["moshe"]!.src}
                   alt={airportTransferPhotos["moshe"]!.alt}
                   data-photo-role="contact-portrait"

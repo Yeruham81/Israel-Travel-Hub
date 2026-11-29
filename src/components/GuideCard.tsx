@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link as RouterLink } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { BookOpen } from "lucide-react";
@@ -105,7 +106,7 @@ export function GuideCard({
         className="group flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
       >
         {displayedPhoto ? (
-          <img
+          <GuideResponsiveImage
             src={displayedPhoto.src}
             srcSet={responsiveSrcSet ?? sharedCardSrcSet(displayedPhoto.src)}
             sizes={

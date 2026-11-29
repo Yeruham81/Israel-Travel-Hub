@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -199,7 +200,7 @@ function GuideCard({ item }: { item: (typeof related)[number] | (typeof planning
       to={item.to}
       className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-primary"
     >
-      <img
+      <GuideResponsiveImage
         src={guideHeroPhotoForPath(String(item.to))?.src ?? item.image}
         alt={guideHeroPhotoForPath(String(item.to))?.alt ?? item.alt}
         loading="lazy"
@@ -227,7 +228,7 @@ function ExperienceCard({ experience, number }: { experience: TopTenExperience; 
       data-detailed-card="horizontal"
     >
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_270px] lg:items-start lg:gap-6 lg:p-5">
-        <img
+        <GuideResponsiveImage
           src={experience.photo.src}
           alt={experience.photo.alt}
           loading="lazy"

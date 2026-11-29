@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { Lightbulb } from "lucide-react";
@@ -121,7 +122,7 @@ function PrivateRideCta({ id }: { id: AirportJourneyId }) {
             </span>
           </a>
         </div>
-        <img
+        <GuideResponsiveImage
           src={portrait.src}
           alt="Moshe Barak"
           width={112}
@@ -223,7 +224,7 @@ function JourneyRelatedCards({ guide }: { guide: AirportJourneyGuide }) {
               >
                 {photo && (
                   <span className="aspect-[3/2] overflow-hidden bg-secondary/30">
-                    <img
+                    <GuideResponsiveImage
                       src={photo.src}
                       alt={photo.alt}
                       width={480}
@@ -257,7 +258,7 @@ function JerusalemRailDetails({ guide }: { guide: AirportJourneyGuide }) {
     <>
       {guide.photos?.onward && (
         <figure className="mt-6 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.onward.src}
             alt={guide.photos.onward.alt}
             width={755}
@@ -318,7 +319,7 @@ function JerusalemRailDetails({ guide }: { guide: AirportJourneyGuide }) {
       </p>
       {guide.photos?.station && (
         <figure className="mt-5 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.station.src}
             alt={guide.photos.station.alt}
             width={755}
@@ -360,7 +361,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
     <>
       {guide.photos?.station && (
         <figure className="mt-6 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.station.src}
             alt={guide.photos.station.alt}
             width={755}
@@ -422,7 +423,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
       </p>
       {guide.photos?.onward && (
         <figure className="mt-5 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.onward.src}
             alt={guide.photos.onward.alt}
             width={755}
@@ -479,7 +480,7 @@ function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
       </p>
       {guide.photos?.station && (
         <figure className="mt-5 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.station.src}
             alt={guide.photos.station.alt}
             width={755}
@@ -541,7 +542,7 @@ function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
       </p>
       {guide.photos?.onward && (
         <figure className="mt-5 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.onward.src}
             alt={guide.photos.onward.alt}
             width={755}
@@ -606,7 +607,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
       </p>
       {guide.photos?.station && (
         <figure className="mt-5 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.station.src}
             alt={guide.photos.station.alt}
             width={755}
@@ -688,7 +689,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
       </p>
       {guide.photos?.onward && (
         <figure className="mt-5 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={guide.photos.onward.src}
             alt={guide.photos.onward.alt}
             width={755}
@@ -945,7 +946,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
       </p>
       {g.photos?.station && (
         <figure className="mt-5 mb-6 max-w-3xl">
-          <img
+          <GuideResponsiveImage
             src={g.photos.station.src}
             alt={g.photos.station.alt}
             width={755}
@@ -1247,7 +1248,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
         )}
         {!focusedLayout && g.photos?.onward && (
           <figure className="mt-6 max-w-3xl">
-            <img
+            <GuideResponsiveImage
               src={g.photos.onward.src}
               alt={g.photos.onward.alt}
               width={755}
@@ -1263,7 +1264,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
             <OptionSection option={o} guideId={id} />
             {index === 1 && g.destinationPhoto && (
               <figure className="my-8 max-w-3xl" data-testid="airport-journey-destination-photo">
-                <img
+                <GuideResponsiveImage
                   src={g.destinationPhoto.src}
                   alt={g.destinationPhoto.alt}
                   width={960}

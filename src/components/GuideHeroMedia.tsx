@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { shoreHeroSrcSet } from "@/lib/shore-variants";
 import { tourSrcSet } from "@/lib/tour-variants";
 import { attractionSrcSet } from "@/lib/attraction-variants";
@@ -146,7 +147,7 @@ export function GuideHeroMedia({
           />
         </picture>
       ) : (
-        <img
+        <GuideResponsiveImage
           src={src}
           srcSet={responsiveSrcSet}
           sizes={sizes ?? (responsiveSrcSet ? defaultSizes : undefined)}

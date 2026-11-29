@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { recordOutboundClick } from "@/lib/outbound";
@@ -197,7 +198,7 @@ function ChurchCard({ church }: { church: JerusalemChurch }) {
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_270px] lg:items-start lg:gap-6 lg:p-5">
         <figure className="min-w-0 bg-secondary/20 lg:col-start-2 lg:row-start-1 lg:overflow-hidden lg:rounded-xl">
           {church.photo ? (
-            <img
+            <GuideResponsiveImage
               src={church.photo}
               alt={church.photoAlt}
               width={960}
@@ -762,7 +763,7 @@ export function JerusalemChurchesGuide() {
                 className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
               >
                 {guideHeroPhotoForPath(item.to) && (
-                  <img
+                  <GuideResponsiveImage
                     src={guideHeroPhotoForPath(item.to)!.src}
                     alt={guideHeroPhotoForPath(item.to)!.alt}
                     width={640}

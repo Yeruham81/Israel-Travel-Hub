@@ -1,3 +1,4 @@
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -160,7 +161,7 @@ function MuseumCard({ museum }: { museum: MuseumEntry }) {
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_270px] lg:items-start lg:gap-6 lg:p-5">
         <figure className="min-w-0 bg-secondary/20 lg:col-start-2 lg:row-start-1 lg:overflow-hidden lg:rounded-xl">
           <div className="overflow-hidden bg-secondary/40">
-            <img
+            <GuideResponsiveImage
               src={museumPhoto.src}
               alt={museumPhoto.alt}
               width={museumPhoto.width}
@@ -853,7 +854,7 @@ export function JerusalemMuseumsGuide() {
                 to={item.to}
                 className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
               >
-                <img
+                <GuideResponsiveImage
                   src={guideHeroPhotoForPath(item.to)!.src}
                   alt={guideHeroPhotoForPath(item.to)!.alt}
                   width={640}
