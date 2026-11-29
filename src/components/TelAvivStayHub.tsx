@@ -1,3 +1,4 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Lightbulb } from "lucide-react";
@@ -103,6 +104,8 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
                   <span className="block min-w-0 overflow-hidden bg-muted">
                     <img
                       src={area.photo.src}
+                      srcSet={sharedCardSrcSet(area.photo.src)}
+                      sizes="auto, (min-width: 1024px) 340px, calc(50vw - 24px)"
                       alt={area.photo.alt}
                       width={755}
                       height={503}
@@ -232,6 +235,8 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
             </div>
             <img
               src={telavivAreaGuidePhoto}
+              srcSet={sharedCardSrcSet(telavivAreaGuidePhoto)}
+              sizes="(min-width: 640px) 460px, calc(100vw - 34px)"
               alt="Tel Aviv urban streets and city neighborhoods"
               width={460}
               height={300}

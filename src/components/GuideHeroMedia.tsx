@@ -1,3 +1,4 @@
+import { telAvivStaySrcSet } from "@/lib/tel-aviv-stay-variants";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
@@ -117,10 +118,10 @@ export function GuideHeroMedia({
           <source media="(max-width: 480px)" srcSet={mobileSrc} type="image/webp" />
           <img
             src={src}
-            srcSet={srcSet ?? stage5PhotoSrcSet(src)}
+            srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
             sizes={
               sizes ??
-              ((srcSet ?? stage5PhotoSrcSet(src))
+              ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src)))
                 ? "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)"
                 : undefined)
             }
@@ -135,10 +136,10 @@ export function GuideHeroMedia({
       ) : (
         <img
           src={src}
-          srcSet={srcSet ?? stage5PhotoSrcSet(src)}
+          srcSet={srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src))}
           sizes={
             sizes ??
-            ((srcSet ?? stage5PhotoSrcSet(src))
+            ((srcSet ?? telAvivStaySrcSet(src, stage5PhotoSrcSet(src)))
               ? "(min-width: 1024px) 420px, (min-width: 640px) 600px, calc(100vw - 34px)"
               : undefined)
           }

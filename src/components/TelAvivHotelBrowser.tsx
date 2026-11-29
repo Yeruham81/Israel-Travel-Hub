@@ -1,4 +1,4 @@
-import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, RotateCcw } from "lucide-react";
@@ -346,8 +346,12 @@ export function TelAvivHotelTile({
       >
         <img
           src={image.src}
-          srcSet={stage5PhotoSrcSet(image.src)}
-          sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+          srcSet={sharedCardSrcSet(image.src)}
+          sizes={
+            verticalLayout
+              ? "auto, (min-width: 1024px) 340px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+              : "(min-width: 640px) 420px, calc(100vw - 34px)"
+          }
           alt={image.alt}
           onError={() => {
             if (!photoFailed) setPhotoFailed(true);
