@@ -16,6 +16,7 @@ export const tripadvisorSnapshot = { rating: 5, reviewCount: 11, checkedAt: "202
 export const tripadvisorReviews = [
   {
     author: "Kaye L",
+    avatarColor: "#1D4ED8",
     title: "Reliable and fair private transportation in Israel",
     period: "Aug 2025",
     rating: 5,
@@ -24,6 +25,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "Marc",
+    avatarColor: "#047857",
     title: "Strongest recommendation!",
     period: "Aug 2024",
     rating: 5,
@@ -32,6 +34,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "Lilach T",
+    avatarColor: "#9333EA",
     title: "Excellent Service, Reliable, Friendly, and Stress-Free!",
     period: "Jul 2025",
     rating: 5,
@@ -40,6 +43,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "Yaniv B",
+    avatarColor: "#B45309",
     title: "Moshe Barak is My No. 1 Choice in Israel – Every Single Trip",
     period: "May 2025",
     rating: 5,
@@ -48,6 +52,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "david",
+    avatarColor: "#0E7490",
     title: "Excellent driver for private day trips!",
     period: "Apr 2025",
     rating: 5,
@@ -56,6 +61,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "Janet",
+    avatarColor: "#BE185D",
     title: "Such good service - we used it twice!",
     period: "May 2025",
     rating: 5,
@@ -64,6 +70,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "Wendy S",
+    avatarColor: "#B91C1C",
     title: "Couldn't ask for better service",
     period: "May 2025",
     rating: null,
@@ -72,6 +79,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "Moroszka",
+    avatarColor: "#4338CA",
     title: "Best choice in Israel",
     period: "Apr 2019",
     rating: null,
@@ -80,6 +88,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "613Visit",
+    avatarColor: "#4D7C0F",
     title: "Brilliant, organised and highly reliable driver",
     period: "Jan 2019",
     rating: null,
@@ -88,6 +97,7 @@ export const tripadvisorReviews = [
   },
   {
     author: "X2550CNjohn",
+    avatarColor: "#475569",
     title: "Best value private driver for Israel tours.",
     period: "Mar 2018",
     rating: null,

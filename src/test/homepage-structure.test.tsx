@@ -89,6 +89,10 @@ describe("homepage navigation and review sources", () => {
       });
       fireEvent.click(reviewDot);
       const card = cards.querySelector("article")!;
+      const avatar = within(card).getByTestId("tripadvisor-review-avatar");
+      expect(avatar).toHaveTextContent(review.author.slice(0, 1).toUpperCase());
+      expect(avatar).toHaveStyle({ backgroundColor: review.avatarColor });
+      expect(avatar).toHaveClass("rounded-full", "text-white");
       expect(card.querySelector("h3")?.textContent).toBe(review.title);
       expect(card.querySelector("blockquote")?.textContent).toBe(review.body);
       expect(card.querySelector("a")?.textContent).toContain("Read more on TripAdvisor");

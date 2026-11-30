@@ -29,6 +29,7 @@ describe("Tripadvisor review authenticity and uniform cards", () => {
       "Jan 2019",
       "Mar 2018",
     ]);
+    expect(new Set(tripadvisorReviews.map((review) => review.avatarColor)).size).toBe(10);
     for (const review of tripadvisorReviews) {
       expect(review).not.toHaveProperty("summary");
       expect(review.title.length).toBeGreaterThan(0);

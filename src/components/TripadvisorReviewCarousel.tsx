@@ -11,7 +11,9 @@ function ReviewCard({ review }: { review: TripadvisorReview }) {
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <span
-            className="grid size-8 shrink-0 place-items-center rounded-full bg-secondary text-sm font-semibold text-foreground"
+            className="grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold text-white"
+            style={{ backgroundColor: review.avatarColor }}
+            data-testid="tripadvisor-review-avatar"
             aria-hidden
           >
             {review.author.slice(0, 1).toUpperCase()}
