@@ -411,7 +411,7 @@ def select(policy):
 def publish(browser_rows, lh_rows, failures):
     lines = ["# Stage 5d3e.5f.2 — dynamic import preload list experiment", "",
              "Two static exports from the same source commit on one runner; identical editorial content and images.",
-             "Baseline: MAIN 36f2dda. Candidate: exact permanent implementation 1185413 with versioned chunk hashes.",
+             "Baseline: MAIN c977936. Candidate: exact permanent implementation 4abd538 with versioned chunk hashes.",
              "Loopback HTTPS, HTTP/1.1, gzip, external hosts blocked; no production traffic or deployment.",
              "Fresh Chrome profiles. Simulated Lighthouse mobile and desktop. Not field data or PSI.", "",
              "| Policy | Profile | n | Score | LCP ms | LCP range | FCP ms | TBT ms | CLS | Bytes |",
