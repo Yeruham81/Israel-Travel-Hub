@@ -66,7 +66,14 @@ describe("travel-blog index responsive WebP delivery", () => {
 
   it("keeps originals, card aspect ratios, unique-photo assignment, filter UI and URLs intact", () => {
     const source = readFileSync("src/routes/travel-blog.index.tsx", "utf8");
-    const component = readFileSync("src/components/GuideCard.tsx", "utf8");
+    const component = readFileSync("src/components/GuideCardView.tsx", "utf8");
+    const wrapper = readFileSync("src/components/GuideCard.tsx", "utf8");
+    expect(wrapper).toMatch(
+      sourceFragment(
+        "responsiveSrcSet={props.responsiveSrcSet ?? sharedCardSrcSet(props.guide.photo?.src)}",
+      ),
+    );
+    expect(wrapper).toContain("<GuideCardView");
     expect(source).toMatch(
       /uniqueGuideCardPhotos\(\s*guides\.map\(\s*\(?guide\)?\s*=>\s*\(\{\s*guide\s*,?\s*\}\)\s*,?\s*\)\s*,?\s*\)/,
     );
@@ -75,11 +82,7 @@ describe("travel-blog index responsive WebP delivery", () => {
     );
     expect(source).toMatch(sourceFragment("srcSet={travelBlogExploreImageSets[item.photo.src]}"));
     expect(source).toMatch(sourceFragment("href={topicHref(item.id)}"));
-    expect(component).toMatch(
-      sourceFragment(
-        "src={displayedPhoto.src} srcSet={responsiveSrcSet ?? sharedCardSrcSet(displayedPhoto.src)}",
-      ),
-    );
+    expect(component).toMatch(sourceFragment("src={displayedPhoto.src} srcSet={responsiveSrcSet}"));
     expect(component).toMatch(sourceFragment("aspect-[3/2] w-full object-cover"));
     expect(source).toContain("<PhotoCreditsDisclosure");
     expect(source).toContain("photoCreditEntries(photos)");
