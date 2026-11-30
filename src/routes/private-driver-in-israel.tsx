@@ -26,7 +26,8 @@ import {
 import { PRIVATE_DRIVER_CHECK_DATE } from "@/data/transport-basics";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { portTransferPrefill } from "@/lib/shore-services";
-import { parsePrivateDriverSearch, privateTourPrefill } from "@/lib/private-driver-search";
+import { parsePrivateDriverSearch } from "@/lib/service-search";
+import { privateTourPrefill } from "@/lib/private-driver-search";
 
 export const Route = createFileRoute("/private-driver-in-israel")({
   validateSearch: parsePrivateDriverSearch,

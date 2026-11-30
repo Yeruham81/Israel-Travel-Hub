@@ -8,3 +8,4 @@ bun.lock
 routeTree.gen.ts
 src/data/generated/guide-directory.ts
 src/data/israelEventFeed.generated.json
+src/data/generated/service-search-index.ts
