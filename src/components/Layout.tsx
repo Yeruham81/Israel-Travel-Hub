@@ -38,29 +38,23 @@ export function Wordmark() {
   return (
     <Link to="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
       <span
-        aria-hidden
-        className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy font-serif text-sm text-navy-foreground sm:h-8 sm:w-8 sm:text-base"
-      >
-        i
-      </span>
+        data-testid="custom-taxi-icon"
+        aria-hidden="true"
+        className="inline-block h-7 w-7 shrink-0 bg-black sm:h-8 sm:w-8"
+        style={{
+          mask: "url(/images/taxi-byline.png) center / contain no-repeat",
+          WebkitMask: "url(/images/taxi-byline.png) center / contain no-repeat",
+        }}
+      />
       <span className="flex flex-col gap-1">
         <span className="whitespace-nowrap font-serif font-semibold text-[0.9rem] leading-none min-[375px]:text-base sm:text-xl">
           Israel Taxi <span className="text-primary">&amp;</span> Travel
         </span>
         <span
           data-testid="wordmark-byline"
-          className="flex w-full items-center justify-center gap-1.5 whitespace-nowrap font-sans text-[0.72rem] font-bold leading-none tracking-[0.025em] text-primary sm:text-[0.85rem]"
+          className="flex w-full items-center justify-center whitespace-nowrap font-sans text-[0.72rem] font-bold leading-none tracking-[0.025em] text-primary sm:text-[0.85rem]"
         >
-          <span
-            data-testid="custom-taxi-icon"
-            aria-hidden="true"
-            className="inline-block h-3.5 w-[18px] shrink-0 bg-primary sm:h-4 sm:w-5"
-            style={{
-              mask: "url(/images/taxi-byline.png) center / contain no-repeat",
-              WebkitMask: "url(/images/taxi-byline.png) center / contain no-repeat",
-            }}
-          />
-          <span>Moshe Barak</span>
+          Moshe Barak
         </span>
       </span>
       <span className="sr-only"> (home)</span>

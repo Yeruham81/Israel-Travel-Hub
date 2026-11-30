@@ -488,10 +488,13 @@ describe("shared sidebar navigation", () => {
       "justify-center",
       "items-center",
     );
-    expect(byline.querySelectorAll("span")).toHaveLength(2);
-    expect(byline.lastElementChild).toHaveTextContent("Moshe Barak");
-    const taxiIcon = within(byline).getByTestId("custom-taxi-icon");
-    expect(taxiIcon).toHaveClass("bg-primary");
+    expect(byline.querySelectorAll("span")).toHaveLength(0);
+    expect(byline.textContent?.trim()).toBe("Moshe Barak");
+    const taxiIcon = within(brand).getByTestId("custom-taxi-icon");
+    expect(brand.firstElementChild).toBe(taxiIcon);
+    expect(taxiIcon).toHaveClass("bg-black", "h-7", "w-7", "sm:h-8", "sm:w-8", "shrink-0");
+    expect(taxiIcon).toBeEmptyDOMElement();
+    expect(byline).not.toContainElement(taxiIcon);
     expect(taxiIcon).toHaveAttribute("aria-hidden", "true");
     expect(taxiIcon).toHaveStyle({
       mask: "url(/images/taxi-byline.png) center / contain no-repeat",

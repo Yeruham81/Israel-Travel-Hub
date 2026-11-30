@@ -139,6 +139,13 @@ assert.equal(errorHtml, readFileSync("public/404.html", "utf8"), "404 export dif
 assert(errorHtml.includes('<meta name="robots" content="noindex,follow"'), "404 must be noindex");
 assert(!paths.has("/404.html") && !paths.has("/404/"), "404 must not appear in sitemap");
 assert(!/<script\b/i.test(errorHtml), "404 must work without scripts");
+assert(
+  errorHtml.includes('<span class="brand-icon" aria-hidden="true"></span>') &&
+    errorHtml.includes('<span class="byline">Moshe Barak</span>') &&
+    errorHtml.includes('mask: url("/images/taxi-byline.png") center / contain no-repeat;') &&
+    !errorHtml.includes('class="taxi"'),
+  "404 wordmark must use the standalone taxi icon and text-only byline",
+);
 const errorLinks = new Set(
   [...errorHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((match) => match[1]),
 );
