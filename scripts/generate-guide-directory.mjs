@@ -1,4 +1,5 @@
 import { build } from "vite";
+import prettier from "prettier";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -110,8 +111,12 @@ try {
       }),
     ].join("\n") + "\n";
   const searchTarget = "src/data/generated/service-search-index.ts";
-  if (!fs.existsSync(searchTarget) || fs.readFileSync(searchTarget, "utf8") !== searchOutput)
-    fs.writeFileSync(searchTarget, searchOutput);
+  const formattedSearch = await prettier.format(searchOutput, {
+    ...(await prettier.resolveConfig(searchTarget)),
+    filepath: searchTarget,
+  });
+  if (!fs.existsSync(searchTarget) || fs.readFileSync(searchTarget, "utf8") !== formattedSearch)
+    fs.writeFileSync(searchTarget, formattedSearch);
   console.log("SERVICE_SEARCH_INDEX", JSON.stringify(serviceSearchIndex));
   console.log(
     "DIRECTORY_SNAPSHOT",

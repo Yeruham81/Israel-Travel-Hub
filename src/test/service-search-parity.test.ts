@@ -7,7 +7,10 @@ import { parsePrivateDriverSearch, parseShoreServiceSearch } from "@/lib/service
 
 it("keeps the generated service search indexes equivalent to canonical validators", () => {
   const invalid = [undefined, null, "", "invalid", 0, 42, true, {}, [], ["haifa"]];
-  const tours = [...new Set([...tourProducts.map((tour) => tour.id), ...privateTourIds]), ...invalid];
+  const tours = [
+    ...new Set([...tourProducts.map((tour) => tour.id), ...privateTourIds]),
+    ...invalid,
+  ];
   const ports = ["haifa", "ashdod", ...invalid];
   const transfers = ["airport", "city", ...invalid];
   for (const tour of tours) {
