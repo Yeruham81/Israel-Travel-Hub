@@ -25,6 +25,11 @@ describe("homepage marketing copy and service sections", () => {
       name: "Discover Israel, Travel Smarter",
     });
     expect(headline).toHaveClass("md:text-5xl", "lg:max-w-none", "lg:whitespace-nowrap");
+    expect(headline).toHaveClass(
+      "max-md:-mx-3",
+      "max-md:whitespace-nowrap",
+      "max-md:text-[length:min(2.75rem,calc((100vw_-_1.5rem)/14.5))]",
+    );
     expect(headline.nextElementSibling).toHaveClass("mt-3", "max-w-2xl", "lg:max-w-none");
     expect(headline.parentElement).toHaveClass("lg:max-w-none");
     expect(headline.nextElementSibling).not.toHaveClass("whitespace-nowrap");
