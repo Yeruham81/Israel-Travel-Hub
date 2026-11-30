@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { TourCategoryPage } from "@/components/TourCategoryPage";
-import { parseTourSearch } from "@/lib/tours";
+import { parseTourSearch } from "@/lib/tour-search";
 
 export const Route = createFileRoute("/tours/nazareth-sea-of-galilee")({
   validateSearch: parseTourSearch,
