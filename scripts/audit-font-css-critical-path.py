@@ -48,7 +48,9 @@ LOGO = """() => {
   if(!link) return null;
   const glyphs = [...link.querySelectorAll('span')].filter(e=>e.children.length===0 && ['i','&'].includes(e.textContent.trim()));
   const box = link.getBoundingClientRect();
+  const title = byline.previousElementSibling;
   return {text:link.textContent.replace(/\\s+/g,' ').trim(),width:box.width,height:box.height,
+    title:title?.textContent.replace(/\\s+/g,' ').trim(),titleStyle:title && getComputedStyle(title).fontStyle,
     glyphs:glyphs.map(e=>({text:e.textContent.trim(),style:getComputedStyle(e).fontStyle,
       family:getComputedStyle(e).fontFamily}))};
 }"""
@@ -200,10 +202,16 @@ def main():
                         if other:
                             failures.append(f"{label}: non-wordmark Newsreader italic: {other[:5]}")
                         logo=row["logo"]
-                        if not logo or sorted(x["text"] for x in logo["glyphs"])!=["&","i"]:
+                        # The current wordmark no longer wraps the final i in its own span.
+                        # Verify the complete title and its remaining styled ampersand instead.
+                        expected_glyphs = ["&", "i"] if legacy else ["&"]
+                        if not logo or sorted(x["text"] for x in logo["glyphs"]) != expected_glyphs:
                             failures.append(f"{label}: wordmark glyph inventory mismatch")
-                        elif any(x["style"]!=("italic" if legacy else "normal") for x in logo["glyphs"]):
+                        elif any(x["style"] != ("italic" if legacy else "normal") for x in logo["glyphs"]):
                             failures.append(f"{label}: unexpected wordmark style")
+                        if not legacy and (not logo or logo["title"] != "Israel Taxi & Travel"
+                                           or logo["titleStyle"] != "normal"):
+                            failures.append(f"{label}: unexpected current wordmark title or style")
                         if not legacy and any(f["family"].strip('"')=="Newsreader" and f["style"]=="italic" for f in row["faces"]):
                             failures.append(f"{label}: italic font face still defined")
                         print(f"{variant} {profile[0]} {index+1}/{len(paths)} {path}: {len(row['requests'])} fonts, {len(other)} other italic nodes",flush=True)

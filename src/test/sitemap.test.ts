@@ -160,9 +160,9 @@ describe("generated XML sitemap and robots.txt", () => {
       expect(paths).not.toContain(oldPath + "/");
       expect(paths).toContain(canonicalPath);
       expect(
-        Object.values(
-          createRouter({ routeTree }).routesById,
-        ).some((route) => route.fullPath === oldPath),
+        Object.values(createRouter({ routeTree }).routesById).some(
+          (route) => route.fullPath === oldPath,
+        ),
       ).toBe(false);
     }
     for (const slug of [
