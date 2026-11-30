@@ -5,11 +5,13 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
 import react from "@vitejs/plugin-react";
+import { staticClientRpcOptimization } from "./scripts/static-client-rpc";
 
 // Native TanStack prerender owns its client/server output during static builds.
 // Ordinary SSR builds use Nitro's Node server; the two build modes stay separate.
 export default defineConfig(({ command }) => ({
   plugins: [
+    ...(process.env["HOSTINGER_STATIC_BUILD"] === "true" ? [staticClientRpcOptimization()] : []),
     tailwindcss(),
     tsconfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
