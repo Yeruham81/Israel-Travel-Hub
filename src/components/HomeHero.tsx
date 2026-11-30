@@ -179,7 +179,7 @@ export function HomeHero() {
           </p>
           <h1
             id="home-title"
-            className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] max-md:whitespace-nowrap max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/15.5))] md:text-5xl lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(3rem,3.65vw,3.25rem)]"
+            className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] max-md:whitespace-nowrap max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/14.25))] md:text-5xl lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(3rem,3.65vw,3.25rem)]"
           >
             Discover Israel, Travel Smarter
           </h1>

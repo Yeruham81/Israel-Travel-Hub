@@ -29,7 +29,7 @@ describe("homepage marketing copy and service sections", () => {
       "mt-5",
       "font-semibold",
       "max-md:whitespace-nowrap",
-      "max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/15.5))]",
+      "max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/14.25))]",
     );
     expect(headline).not.toHaveClass("max-md:-mx-3");
     expect(headline.parentElement).toHaveClass("px-6");
