@@ -37,6 +37,8 @@ describe("Tripadvisor review authenticity and uniform cards", () => {
     expect(cards).toHaveLength(3);
     for (const [i, card] of [...cards].entries()) {
       expect(card.className).toContain("h-full");
+      expect(card.classList.contains("bg-accent")).toBe(true);
+      expect(card.classList.contains("bg-background")).toBe(false);
       const quote = card.querySelector("blockquote");
       expect(quote).not.toBeNull();
       expect(quote?.getAttribute("cite")).toBe(tripadvisorProfileUrl);

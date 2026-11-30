@@ -7,7 +7,7 @@ type TripadvisorReview = (typeof tripadvisorReviews)[number];
 
 function ReviewCard({ review }: { review: TripadvisorReview }) {
   return (
-    <article className="flex h-full flex-col rounded-xl border bg-background p-4 text-foreground">
+    <article className="flex h-full flex-col rounded-xl border border-primary/20 bg-accent p-4 text-foreground">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <span
