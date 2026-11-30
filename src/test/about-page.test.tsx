@@ -104,19 +104,22 @@ describe("one personal About Moshe Barak page", () => {
     const carousel = screen.getByRole("region", { name: "TripAdvisor traveler reviews" });
     const cards = within(carousel).getByTestId("tripadvisor-review-cards");
     expect(cards.querySelectorAll("article")).toHaveLength(3);
-    expect(cards).toHaveTextContent(tripadvisorReviews[0]!.excerpt);
+    const displayedReviews = () =>
+      [...cards.querySelectorAll("blockquote")].map((quote) => quote.textContent);
+    expect(displayedReviews()).toEqual(tripadvisorReviews.slice(0, 3).map((review) => review.body));
     act(() => vi.advanceTimersByTime(6000));
-    expect(cards).toHaveTextContent(tripadvisorReviews[3]!.excerpt);
-    expect(cards).not.toHaveTextContent(tripadvisorReviews[0]!.excerpt);
+    expect(displayedReviews()).toEqual(tripadvisorReviews.slice(1, 4).map((review) => review.body));
     const dots = within(carousel).getByRole("group", { name: "Choose a TripAdvisor review" });
-    expect(within(dots).getAllByRole("button")).toHaveLength(6);
+    expect(within(dots).getAllByRole("button")).toHaveLength(10);
     expect(
       within(carousel).queryByRole("button", { name: "Pause Tripadvisor reviews" }),
     ).not.toBeInTheDocument();
     fireEvent.click(
       within(dots).getByRole("button", { name: "Show TripAdvisor review from Marc" }),
     );
-    expect(cards).toHaveTextContent(tripadvisorReviews[4]!.excerpt);
+    expect(displayedReviews()[0]).toBe(
+      tripadvisorReviews.find((review) => review.author === "Marc")!.body,
+    );
     const paused = cards.textContent;
     act(() => vi.advanceTimersByTime(18000));
     expect(cards.textContent).toBe(paused);

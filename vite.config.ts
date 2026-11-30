@@ -45,6 +45,7 @@ export default defineConfig(({ command }) => ({
               if (chunk.name === "index" || chunk.name.startsWith("index-")) {
                 return "static-index-css-only-dynamic-preload-v1";
               }
+              return undefined;
             },
           },
         ]
