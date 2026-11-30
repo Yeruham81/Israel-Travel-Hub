@@ -130,6 +130,46 @@ for (const value of urlStrings) {
     }
   }
 }
+// Hostinger serves the standalone error document for unknown paths. It must
+// remain usable without the application bundle and must never be indexed.
+const errorPage = join(root, "404.html");
+assert(existsSync(errorPage), "Missing exported 404 error document");
+const errorHtml = readFileSync(errorPage, "utf8");
+assert.equal(errorHtml, readFileSync("public/404.html", "utf8"), "404 export differs from source");
+assert(errorHtml.includes('<meta name="robots" content="noindex,follow"'), "404 must be noindex");
+assert(!paths.has("/404.html") && !paths.has("/404/"), "404 must not appear in sitemap");
+assert(!/<script\b/i.test(errorHtml), "404 must work without scripts");
+const errorLinks = new Set(
+  [...errorHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)].map((match) => match[1]),
+);
+for (const target of [
+  "/",
+  "/airport-transfers/",
+  "/tours/",
+  "/shore-excursions/",
+  "/accommodation/",
+  "/attractions/",
+  "/travel-blog/",
+  "/private-driver-in-israel/",
+  "/car-rental/",
+  "/about-me/",
+]) {
+  assert(errorLinks.has(target), "Missing 404 recovery link: " + target);
+}
+for (const href of errorLinks) {
+  if (href.startsWith("#")) continue;
+  assert(paths.has(href), "404 recovery link is not a canonical sitemap page: " + href);
+}
+for (const asset of [
+  "fonts/instrument-sans-latin-wght-normal.woff2",
+  "fonts/newsreader-latin-400.woff2",
+  "fonts/newsreader-latin-600.woff2",
+  "images/taxi-byline.png",
+  "favicon-taxi-41111365.ico",
+]) {
+  assert(existsSync(join(root, asset)), "Missing 404 brand asset: " + asset);
+}
+
 assert(!paths.has("/tickets/"), "Removed tickets page must not appear in sitemap");
 assert(
   !existsSync(join(root, "tickets", "index.html")),
