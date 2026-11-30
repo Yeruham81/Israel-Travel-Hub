@@ -1,3 +1,4 @@
+import { tourProducts, shoreDestinations, shoreServices } from "@/data/registry";
 import { guideDirectory, travelGuides } from "@/data/travelGuides";
 import { attractionGuides } from "@/data/attractionGuides";
 import { guideHeroPhotoForPath, guideHeroPaths } from "./guide-hero-source";
@@ -18,4 +19,21 @@ export const snapshot = {
   travelGuideCardPhotos: Object.fromEntries(
     Object.entries(travelGuides).map(([id, g]) => [id, g.cardPhoto ?? g.photo]),
   ),
+};
+
+/** Build-only index of exactly the IDs accepted by the existing search validators. */
+export const serviceSearchIndex = {
+  privateTourIds: tourProducts
+    .filter((tour) => tour.operatorId === "moshe-barak" && tour.status === "published")
+    .map((tour) => tour.id),
+  shoreSearchIds: shoreDestinations
+    .filter((item) =>
+      shoreServices.some(
+        (service) =>
+          service.status === "published" &&
+          service.kind !== "transfer" &&
+          service.destinationIds.includes(item.id),
+      ),
+    )
+    .map((item) => item.id),
 };

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PortPage } from "@/components/PortPage";
-import { parseShoreServiceSearch } from "@/lib/shore-services";
+import { parseShoreServiceSearch } from "@/lib/service-search";
 
 export const Route = createFileRoute("/shore-excursions/haifa")({
   validateSearch: parseShoreServiceSearch,

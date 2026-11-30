@@ -1,4 +1,5 @@
 import { build } from "vite";
+import prettier from "prettier";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -38,7 +39,9 @@ try {
       rollupOptions: { output: { entryFileNames: "snapshot.mjs" } },
     },
   });
-  const { snapshot } = await import(pathToFileURL(path.join(temporary, "snapshot.mjs")).href);
+  const { snapshot, serviceSearchIndex } = await import(
+    pathToFileURL(path.join(temporary, "snapshot.mjs")).href
+  );
   if (!Array.isArray(snapshot.guideDirectory) || snapshot.guideDirectory.length < 30)
     throw Error("Incomplete directory");
   const assets = new Map();
@@ -92,6 +95,29 @@ try {
   const generated = output.join("\n").trimEnd() + "\n";
   if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== generated)
     fs.writeFileSync(target, generated);
+  const indexNames = ["privateTourIds", "shoreSearchIds"];
+  const searchOutput =
+    [
+      "// Generated from the canonical registry for this build; do not hand edit.",
+      ...indexNames.map((name) => {
+        const ids = serviceSearchIndex[name];
+        if (
+          !Array.isArray(ids) ||
+          ids.some((id) => typeof id !== "string" || !id) ||
+          new Set(ids).size !== ids.length
+        )
+          throw Error("Invalid service search index: " + name);
+        return "export const " + name + " = " + JSON.stringify(ids) + " as const;";
+      }),
+    ].join("\n") + "\n";
+  const searchTarget = "src/data/generated/service-search-index.ts";
+  const formattedSearch = await prettier.format(searchOutput, {
+    ...(await prettier.resolveConfig(searchTarget)),
+    filepath: searchTarget,
+  });
+  if (!fs.existsSync(searchTarget) || fs.readFileSync(searchTarget, "utf8") !== formattedSearch)
+    fs.writeFileSync(searchTarget, formattedSearch);
+  console.log("SERVICE_SEARCH_INDEX", JSON.stringify(serviceSearchIndex));
   console.log(
     "DIRECTORY_SNAPSHOT",
     JSON.stringify({
