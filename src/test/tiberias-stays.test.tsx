@@ -1,6 +1,5 @@
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -52,7 +51,6 @@ describe("Tiberias destination and distinct hotel intents", () => {
   it("resolves the new Tiberias hotel destination and both style routes", () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     expect(destination.path).toBe("/accommodation/tiberias/");

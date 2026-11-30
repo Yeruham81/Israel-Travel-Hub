@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
@@ -18,7 +17,6 @@ async function renderGuide(
 ) {
   const router = createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history: createMemoryHistory({ initialEntries: [path] }),
     trailingSlash: "always",
   });

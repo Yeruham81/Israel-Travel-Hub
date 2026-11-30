@@ -1,5 +1,4 @@
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -29,7 +28,6 @@ describe("four dedicated airport transfer routes", () => {
       const guide = getAirportRouteGuide(route.id);
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [`${route.path}?destination=unrelated`] }),
         trailingSlash: "always",
       });
@@ -337,7 +335,6 @@ describe("four dedicated airport transfer routes", () => {
     async (route) => {
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [route.path] }),
         trailingSlash: "always",
       });

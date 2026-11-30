@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -72,7 +71,6 @@ describe("homepage marketing copy and service sections", () => {
   it("shows service sections without the redundant shortcut navigation under the hero", async () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: ["/"] }),
       trailingSlash: "always",
     });

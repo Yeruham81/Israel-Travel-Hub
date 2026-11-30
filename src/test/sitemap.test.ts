@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import { createRouter } from "@tanstack/react-router";
-import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import { CANONICAL_ORIGIN, PRODUCTION_CANONICAL_ORIGIN, pageMeta, siteConfig } from "@/lib/site";
@@ -162,7 +161,7 @@ describe("generated XML sitemap and robots.txt", () => {
       expect(paths).toContain(canonicalPath);
       expect(
         Object.values(
-          createRouter({ routeTree, context: { queryClient: new QueryClient() } }).routesById,
+          createRouter({ routeTree }).routesById,
         ).some((route) => route.fullPath === oldPath),
       ).toBe(false);
     }
@@ -201,7 +200,6 @@ describe("generated XML sitemap and robots.txt", () => {
     }
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const p of paths) {

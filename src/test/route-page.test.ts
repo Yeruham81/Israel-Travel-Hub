@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
@@ -9,7 +8,6 @@ describe("registry & routes", () => {
   it("matches the route page and about", () => {
     const r = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const p of ["/airport-transfers/jerusalem/", "/about-me/"]) {

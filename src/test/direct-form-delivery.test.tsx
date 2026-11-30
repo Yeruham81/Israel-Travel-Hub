@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -32,7 +31,6 @@ async function contactForm(context: "homepage" | "about" = "homepage") {
   document.title = "SEO title | Israel Travel Hub";
   const router = createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history: createMemoryHistory({ initialEntries: [path] }),
     trailingSlash: "always",
   });
@@ -82,7 +80,6 @@ describe("one-step direct form delivery", () => {
   it("keeps guide inquiry subject blank even if the page suggests a title", async () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: ["/travel-blog/jerusalem-travel-guide/"] }),
       trailingSlash: "always",
     });
