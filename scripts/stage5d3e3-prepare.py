@@ -82,6 +82,22 @@ export function GuideCard(props: GuideCardProps) {
     patch("src/routes/index.tsx",
           'import { GuideCard } from "@/components/GuideCard";',
           'import { GuideCardView as GuideCard } from "@/components/GuideCardView";')
+    # Source-based regression checks follow the presentation to its new file.
+    # Keep the original assertions and verify the wrapper's fallback separately.
+    editorial = Path("src/test/editorial-card-cta-cleanup.test.ts")
+    assert editorial.read_text().count("src/components/GuideCard.tsx") == 2
+    editorial.write_text(editorial.read_text().replace(
+        "src/components/GuideCard.tsx", "src/components/GuideCardView.tsx"))
+    hub = "src/test/travel-blog-hub-images.test.ts"
+    patch(hub,
+          '    const component = readFileSync("src/components/GuideCard.tsx", "utf8");',
+          '    const component = readFileSync("src/components/GuideCardView.tsx", "utf8");\n'
+          '    const wrapper = readFileSync("src/components/GuideCard.tsx", "utf8");\n'
+          '    expect(wrapper).toMatch(sourceFragment("responsiveSrcSet={props.responsiveSrcSet ?? sharedCardSrcSet(props.guide.photo?.src)}"));\n'
+          '    expect(wrapper).toContain("<GuideCardView");')
+    patch(hub,
+          'src={displayedPhoto.src} srcSet={responsiveSrcSet ?? sharedCardSrcSet(displayedPhoto.src)}',
+          'src={displayedPhoto.src} srcSet={responsiveSrcSet}')
     # Verify the exact existing homepage image resolution including every
     # fallback. Fail closed if any of the six needs the full shared catalog.
     Path("src/test/stage5d3e5b-card-parity.test.ts").write_text('''import { expect, it } from "vitest";
