@@ -96,9 +96,9 @@ describe("homepage navigation and review sources", () => {
       expect(card.querySelector("h3")?.textContent).toBe(review.title);
       expect(card.querySelector("blockquote")?.textContent).toBe(review.body);
       expect(card.querySelector("a")?.textContent).toContain("Read more on TripAdvisor");
-      expect(card.querySelector("[data-testid=tripadvisor-rating-circles]") !== null).toBe(
-        review.rating !== null,
-      );
+      const rating = within(card).getByRole("img", { name: "5 out of 5 rating" });
+      expect(rating).toHaveAttribute("data-testid", "tripadvisor-rating-circles");
+      expect(rating.children).toHaveLength(5);
     }
     const dot = screen.getByRole("button", { name: "Show TripAdvisor review from Marc" });
     fireEvent.click(dot);

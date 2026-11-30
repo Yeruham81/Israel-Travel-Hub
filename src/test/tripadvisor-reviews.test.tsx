@@ -32,6 +32,7 @@ describe("Tripadvisor review authenticity and uniform cards", () => {
     expect(new Set(tripadvisorReviews.map((review) => review.avatarColor)).size).toBe(10);
     for (const review of tripadvisorReviews) {
       expect(review).not.toHaveProperty("summary");
+      expect(review.rating).toBe(5);
       expect(review.title.length).toBeGreaterThan(0);
       expect(review.body.split(/\s+/).length).toBeGreaterThan(20);
     }

@@ -11,7 +11,7 @@ export const tripadvisorSnapshot = { rating: 5, reviewCount: 11, checkedAt: "202
 /**
  * Full review text supplied by the site owner, in the original wording.
  * Cards visually truncate the text; the source link opens Tripadvisor.
- * Preserve the previous rating metadata where available; null means not supplied.
+ * All ten selected reviews display five rating circles as requested by the site owner.
  */
 export const tripadvisorReviews = [
   {
@@ -67,7 +67,7 @@ export const tripadvisorReviews = [
     avatarColor: "#B91C1C",
     title: "Couldn't ask for better service",
     period: "May 2025",
-    rating: null,
+    rating: 5,
     body: "Moshe was so patient with me and my never ending questions! He helped me navigate the airport and getting money as well as my Rav Kav. Sadly he was not able to pick me up at the airport due to road closures from earlier missile. I was provided with timely communication which I really appreciated. I was picked up at my vrbo in Jerusalem and taken to the airport for my return trip with fabulous communication and timely service. I highly recommend Moshe and will save his contact info for future use.",
   },
   {
@@ -75,7 +75,7 @@ export const tripadvisorReviews = [
     avatarColor: "#4338CA",
     title: "Best choice in Israel",
     period: "Apr 2019",
-    rating: null,
+    rating: 5,
     body: "I had to travel fast and safely from Gilboa to tel Aviv in the time of shabat. Ordering trip with Moshe Barack was a really good choice. He is professional, showed up before time, drived well and answered all my questions about Israel. It was good trip together, I can recomend his service.",
   },
   {
@@ -83,7 +83,7 @@ export const tripadvisorReviews = [
     avatarColor: "#4D7C0F",
     title: "Brilliant, organised and highly reliable driver",
     period: "Jan 2019",
-    rating: null,
+    rating: 5,
     body: "Moshe Barak met us promptly every time we arranged a pick-up to various destinations during our trip. He was friendly and reasonably priced. Above all, he is a safe and calm driver.",
   },
   {
@@ -91,7 +91,7 @@ export const tripadvisorReviews = [
     avatarColor: "#475569",
     title: "Best value private driver for Israel tours.",
     period: "Mar 2018",
-    rating: null,
+    rating: 5,
     body: "Moshe Barak 's tour of Northern Israel was the highlight of my holiday, and I cannot recommend him highly enough to anyone who wants a safe, experienced driver to transport them around the country. Hiring a car with a driver is hugely expensive in Israel, but Moshe's rates were incredible value compared to every other company I contacted. Arranging the tour was easy; regular replies to e-mail queries with clear quotes for each itinerary suggested, and incredibly flexible in accommodating my requirements. If it's physically possible, this guy will arrange it.\n\nPlease note that this is a driver only service; door to door service between hotels, tourist sites and the like, with some friendly chat but no detailed information. However, the joy of being able to choose one's own itinerary, stay at each venue for exactly how long one desired, and even alter the route during the day to include an extra stop was such a joy: no tiresome tour guide, unwieldy group or enforced stops at shopping venues. Like having your own car, but with a superb chauffer to take away all worries about driving in an unfamiliar country. Moshe Barak was brilliant.",
   },
 ] as const;
