@@ -29,6 +29,12 @@ if grep -E 'Error in renderToReadableStream:|Error while prerendering|\[prerende
   exit 1
 fi
 
+# Require the exact client-only optimization and emitted-module verification.
+if ! grep -Fq 'STATIC_CLIENT_RPC_VERIFIED:' "$log"; then
+  echo "::error::Static client RPC optimization was not verified. No files may be deployed."
+  exit 1
+fi
+
 # Publish only the native client/prerender output, never the SSR bundle.
 if [[ ! -s dist/client/index.html || ! -s dist/client/sitemap.xml || ! -s dist/client/robots.txt ]]; then
   echo "::error::Native static build did not generate the expected client export."
