@@ -1,4 +1,5 @@
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
+import { useLayoutEffect, useRef } from "react";
 import hJerSm from "@/assets/home/hero-jerusalem-psi-mobile.webp";
 import hJerMedium from "@/assets/home/hero-jerusalem-medium.webp";
 import hJerLarge from "@/assets/home/hero-jerusalem-large.webp";
@@ -166,7 +167,73 @@ export const heroSlides: HeroSlide[] = [
 ];
 
 /** Rendered by the root layout above the shared sidebar/content columns. */
+// Measure the rendered glyphs, including the actual fallback font if Newsreader
+// is unavailable. Keep the existing desktop size as a ceiling.
+function fitHeroHeadline(heading: HTMLHeadingElement, text: HTMLSpanElement) {
+  const width = heading.getBoundingClientRect().width - 1;
+  if (width <= 0) return;
+  heading.style.removeProperty("font-size");
+  const base = Number.parseFloat(getComputedStyle(heading).fontSize);
+  const measured = text.getBoundingClientRect().width;
+  if (!(base > 0 && measured > 0)) return;
+  const mobile = window.matchMedia("(max-width: 767px)").matches;
+  const maxSize = mobile ? width : base;
+  if (!mobile && measured <= width) return;
+
+  const measure = (size: number) => {
+    heading.style.fontSize = size + "px";
+    return text.getBoundingClientRect().width;
+  };
+  const estimate = Math.min(maxSize, Math.floor(((width * base) / measured) * 100) / 100);
+  const actual = measure(estimate);
+  if (actual <= width && (width - actual <= 1 || estimate === maxSize)) return;
+
+  // Usually the proportional estimate is enough. Refine only when browser
+  // rounding or font metrics make the first estimate inaccurate.
+  let low = actual <= width ? estimate : 0;
+  let high = actual <= width ? maxSize : estimate;
+  for (let i = 0; i < 14 && high - low > 0.02; i++) {
+    const size = (low + high) / 2;
+    if (measure(size) <= width) low = size;
+    else high = size;
+  }
+  measure(Math.floor(low * 100) / 100);
+}
+
 export function HomeHero() {
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const headlineTextRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const heading = headlineRef.current;
+    const text = headlineTextRef.current;
+    if (!heading || !text) return;
+    let active = true;
+    let previousWidth = -1;
+    const fit = () => {
+      if (!active) return;
+      previousWidth = heading.getBoundingClientRect().width;
+      fitHeroHeadline(heading, text);
+    };
+    fit();
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(() => {
+            if (heading.getBoundingClientRect().width !== previousWidth) fit();
+          });
+    observer?.observe(heading);
+    window.addEventListener("resize", fit);
+    document.fonts?.addEventListener("loadingdone", fit);
+    void document.fonts?.ready.then(fit);
+    return () => {
+      active = false;
+      observer?.disconnect();
+      window.removeEventListener("resize", fit);
+      document.fonts?.removeEventListener("loadingdone", fit);
+    };
+  }, []);
+
   return (
     <section aria-labelledby="home-title">
       <HeroCarousel slides={heroSlides}>
@@ -179,9 +246,12 @@ export function HomeHero() {
           </p>
           <h1
             id="home-title"
-            className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] max-md:whitespace-nowrap max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/14.25))] md:text-5xl lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(3rem,3.65vw,3.25rem)]"
+            ref={headlineRef}
+            className="mt-5 w-full whitespace-nowrap text-4xl font-semibold leading-[1.08] max-md:text-[length:calc((100vw_-_3rem)/15.5)] md:text-[length:min(3rem,calc((100vw_-_6rem)/15.5))] lg:text-[clamp(3rem,3.65vw,3.25rem)]"
           >
-            Discover Israel, Travel Smarter
+            <span ref={headlineTextRef} className="inline-block">
+              Discover Israel, Travel Smarter
+            </span>
           </h1>
           <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed opacity-100 md:text-xl lg:max-w-none">
             Find local advice on airport transfers, getting around Israel, day trips, places to stay
