@@ -1,0 +1,53 @@
+name: Stage 5d3e.5f.3 Start client runtime diagnosis (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d3e5f3-start-runtime.yml"
+      - "scripts/audit-start-client-runtime.py"
+      - "scripts/stage5d3e5f3-instrument.py"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosis:
+    if: github.head_ref == 'audit/stage5d3e5f3-start-runtime' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Build instrumented static export
+        run: |
+          python -m py_compile scripts/stage5d3e5f3-instrument.py scripts/audit-start-client-runtime.py
+          python scripts/stage5d3e5f3-instrument.py
+          bash scripts/build-validated-static.sh
+      - name: Map installed Start sources and application callers
+        run: python scripts/audit-start-client-runtime.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d3e5f3-start-runtime-evidence
+          path: server-functions-report/
+          if-no-files-found: warn
+          retention-days: 30
