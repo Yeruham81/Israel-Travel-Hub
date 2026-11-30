@@ -6,7 +6,8 @@ import { normalizePath, type Plugin } from "vite";
 const VERSION = "1.170.34";
 const ORIGINAL_SHA256 = "48c0e6df6ddb4bf27f97b00ef51dbc98e336242c3ffdd4623730f05ab104a520";
 const OPTIMIZED_SHA256 = "2d197cc07f51c501d829584488569595142a660c117b11f1e712275d82662ea7";
-const HYDRATION_MODULE = "/node_modules/@tanstack/start-client-core/dist/esm/client/hydrateStart.js";
+const HYDRATION_MODULE =
+  "/node_modules/@tanstack/start-client-core/dist/esm/client/hydrateStart.js";
 
 function sha256(source: string): string {
   return createHash("sha256").update(source).digest("hex");
@@ -15,7 +16,9 @@ function sha256(source: string): string {
 /** Exact audited edit, restricted to the locked framework version and source bytes. */
 export function optimizeStaticClientHydration(source: string, version: string): string {
   if (version !== VERSION || sha256(source) !== ORIGINAL_SHA256) {
-    throw new Error("Unexpected Start client version or source; re-audit the static RPC optimization.");
+    throw new Error(
+      "Unexpected Start client version or source; re-audit the static RPC optimization.",
+    );
   }
   const optimized = source
     .replace(
@@ -44,7 +47,9 @@ export function assertNoStaticRpcCallers(directory: string): void {
       entry.name !== "routeTree.gen.ts" &&
       /\b(?:createServerFn|useServerFn|createClientRpc)\b/.test(readFileSync(path, "utf8"))
     ) {
-      throw new Error("Static RPC optimization requires re-audit: server-function caller in " + path);
+      throw new Error(
+        "Static RPC optimization requires re-audit: server-function caller in " + path,
+      );
     }
   }
 }
