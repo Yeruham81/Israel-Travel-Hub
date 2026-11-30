@@ -57,6 +57,7 @@ def vlq(s):
 def source_spans(code, sm):
     # Generated columns and CDP offsets both use UTF-16 code units.
     lines = code.split("\n")
+    line_units = [units(line) for line in lines]
     points = [(0, None)]
     offset = 0
     src = original_line = original_col = name = 0
@@ -68,7 +69,7 @@ def source_spans(code, sm):
                 continue
             fields = vlq(seg)
             col += fields[0]
-            assert 0 <= col <= units(lines[i])
+            assert 0 <= col <= line_units[i]
             source = None
             if len(fields) >= 4:
                 src += fields[1]
@@ -78,7 +79,7 @@ def source_spans(code, sm):
                 if len(fields) == 5:
                     name += fields[4]
             points.append((offset + col, source))
-        offset += units(lines[i]) + 1
+        offset += line_units[i] + 1
         # Don't attribute unmapped prefix on a new generated line.
         if i + 1 < len(lines):
             points.append((offset, None))
