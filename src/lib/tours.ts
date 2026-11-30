@@ -16,9 +16,19 @@ import {
   type TourProduct,
   type TourBookingOffer,
 } from "@/data/tourTypes";
-import { parseTourSearch, parseTourHubSearch, type TourSearch, type TourHubSearch } from "@/lib/tour-search";
+import {
+  parseTourSearch,
+  parseTourHubSearch,
+  type TourSearch,
+  type TourHubSearch,
+} from "@/lib/tour-search";
 
-export { parseTourSearch, parseTourHubSearch, type TourSearch, type TourHubSearch } from "@/lib/tour-search";
+export {
+  parseTourSearch,
+  parseTourHubSearch,
+  type TourSearch,
+  type TourHubSearch,
+} from "@/lib/tour-search";
 
 export function placeLabel(id: TourPlaceId) {
   return tourPlaces.find((place) => place.id === id)!.label;
