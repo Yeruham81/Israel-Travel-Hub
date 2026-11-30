@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -26,7 +25,6 @@ export const landingPaths = [
 async function inspectLanding(path: string) {
   const router = createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history: createMemoryHistory({ initialEntries: [path] }),
     trailingSlash: "always",
   });

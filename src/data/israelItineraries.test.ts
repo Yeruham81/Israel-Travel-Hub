@@ -2,7 +2,6 @@ import { sourceFragment, sourceIndex } from "@/test-utils/source-fragment";
 import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { QueryClient } from "@tanstack/react-query";
 import { routeTree } from "@/routeTree.gen";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -91,7 +90,6 @@ describe("migrated Israel itineraries", () => {
   it("keeps day-by-day internal destination links resolvable", () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const guide of Object.values(itineraries)) {
@@ -406,7 +404,6 @@ describe("migrated Israel itineraries", () => {
     const g = itineraries["5"];
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     expect(g.dayInlineLinks?.length).toBeGreaterThanOrEqual(18);
@@ -593,7 +590,6 @@ describe("migrated Israel itineraries", () => {
     const g = itineraries["7"];
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     expect(g.dayInlineLinks?.length).toBeGreaterThanOrEqual(22);
@@ -705,7 +701,6 @@ describe("migrated Israel itineraries", () => {
 
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const link of [...related, ...(three.beforeYouGo ?? [])].filter((item) => item.to)) {
@@ -827,7 +822,6 @@ describe("migrated Israel itineraries", () => {
     expect(guide.logisticsInlineLinks).toHaveLength(4);
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const item of guide.dayInlineLinks ?? []) {
@@ -934,7 +928,6 @@ describe("migrated Israel itineraries", () => {
     );
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const link of expectedLinks) {

@@ -1,5 +1,4 @@
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
-import { QueryClient } from "@tanstack/react-query";
 import {
   createMemoryHistory,
   createRouter,
@@ -60,7 +59,6 @@ afterEach(() => {
 function routerAt(path: string) {
   return createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history: createMemoryHistory({ initialEntries: [path] }),
     trailingSlash: "always",
   });

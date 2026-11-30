@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -9,7 +8,6 @@ import { CANONICAL_ORIGIN } from "@/lib/site";
 function routerAt(path: string) {
   return createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history: createMemoryHistory({ initialEntries: [path] }),
     trailingSlash: "always",
   });

@@ -1,5 +1,4 @@
 import "@/test/consent-fixture";
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -34,7 +33,6 @@ async function pageAt(path: string) {
   const history = createMemoryHistory({ initialEntries: [path] });
   const router = createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history,
     trailingSlash: "always",
   });

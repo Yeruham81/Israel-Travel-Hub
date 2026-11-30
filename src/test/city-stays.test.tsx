@@ -1,6 +1,5 @@
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -65,7 +64,6 @@ describe.each([
   it("the existing city URL and every linked neighborhood resolve to their own page", () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const path of [g.path, ...areas.map((area) => area.path)]) {

@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import {
   createMemoryHistory,
   createRouter,
@@ -46,7 +45,6 @@ const ids = Object.keys({
 async function routerAt(url: string) {
   const router = createRouter({
     routeTree,
-    context: { queryClient: new QueryClient() },
     history: createMemoryHistory({ initialEntries: [url] }),
     trailingSlash: "always",
   });

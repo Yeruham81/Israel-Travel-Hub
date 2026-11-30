@@ -1,6 +1,5 @@
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -50,7 +49,6 @@ describe("Dead Sea destination → travel intent → booking", () => {
   it("preserves the original destination URL and gives both category guides independent routes", () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const path of [deadSeaStayGuide.path, ...categories.map((guide) => guide.path)]) {

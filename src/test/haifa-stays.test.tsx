@@ -1,6 +1,5 @@
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -54,7 +53,6 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
   it("uses the original destination path with two independent category routes and a global hotel shortcut", () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     expect(destination.path).toBe("/accommodation/haifa/");

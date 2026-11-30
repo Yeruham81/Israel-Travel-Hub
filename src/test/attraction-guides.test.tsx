@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { attractionGuides } from "@/data/attractionGuides";
 import { attractionIds, attractionPath, isRegionalOverview } from "@/data/attractionGuideTypes";
@@ -14,7 +13,6 @@ describe("18 attraction destination guides", () => {
     expect(new Set(attractionIds).size).toBe(18);
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       trailingSlash: "always",
     });
     for (const id of attractionIds) {

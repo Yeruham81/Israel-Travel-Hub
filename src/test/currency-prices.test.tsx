@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
@@ -102,7 +101,6 @@ describe("international price estimates", () => {
     async ({ path, route, count }) => {
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [path] }),
         trailingSlash: "always",
       });
@@ -153,7 +151,6 @@ describe("international price estimates", () => {
   it("adds a single discreet USD/EUR line below each of the eleven ILS airport hub fares", async () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: ["/airport-transfers/"] }),
       trailingSlash: "always",
     });

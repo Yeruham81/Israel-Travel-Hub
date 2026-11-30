@@ -1,6 +1,5 @@
 import "@/test/consent-fixture";
 import { readFileSync } from "node:fs";
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
@@ -17,7 +16,6 @@ describe("car rental guide and Travelpayouts search", () => {
   it("offers practical planning, real tables, six related guides and tracked comparison links", async () => {
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: ["/car-rental/"] }),
       trailingSlash: "always",
     });

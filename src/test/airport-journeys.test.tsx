@@ -1,4 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -44,7 +43,6 @@ describe("four independent airport transportation comparisons", () => {
       const path = g.path;
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [path] }),
         trailingSlash: "always",
       });
@@ -160,7 +158,6 @@ describe("four independent airport transportation comparisons", () => {
     const g = airportJourneyGuides["tel-aviv"];
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: [g.path] }),
       trailingSlash: "always",
     });
@@ -202,7 +199,6 @@ describe("four independent airport transportation comparisons", () => {
     const g = airportJourneyGuides["tel-aviv"];
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: [g.path] }),
       trailingSlash: "always",
     });
@@ -337,7 +333,6 @@ describe("four independent airport transportation comparisons", () => {
     const g = airportJourneyGuides.jerusalem;
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: [g.path] }),
       trailingSlash: "always",
     });
@@ -512,7 +507,6 @@ describe("four independent airport transportation comparisons", () => {
     const g = airportJourneyGuides.haifa;
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: [g.path] }),
       trailingSlash: "always",
     });
@@ -551,7 +545,6 @@ describe("four independent airport transportation comparisons", () => {
     const g = airportJourneyGuides["ein-bokek"];
     const router = createRouter({
       routeTree,
-      context: { queryClient: new QueryClient() },
       history: createMemoryHistory({ initialEntries: [g.path] }),
       trailingSlash: "always",
     });
@@ -634,7 +627,6 @@ describe("four independent airport transportation comparisons", () => {
       const rateId = id === "ein-bokek" ? "dead-sea" : id;
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [g.path] }),
         trailingSlash: "always",
       });
@@ -712,7 +704,6 @@ describe("four independent airport transportation comparisons", () => {
       const g = airportJourneyGuides[id];
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [g.path] }),
         trailingSlash: "always",
       });
@@ -833,7 +824,6 @@ describe("four independent airport transportation comparisons", () => {
       expect(guide.featuredRelated).toHaveLength(6);
       const router = createRouter({
         routeTree,
-        context: { queryClient: new QueryClient() },
         history: createMemoryHistory({ initialEntries: [guide.path] }),
         trailingSlash: "always",
       });
