@@ -530,7 +530,7 @@ function Home() {
                 <h2 id={`${s.id}-h`} className="mt-2 text-3xl md:text-4xl">
                   {s.title}
                 </h2>
-                <p className="mt-2 max-w-2xl text-muted-foreground">{s.text}</p>
+                <p className="mt-2 text-muted-foreground">{s.text}</p>
               </div>
             </header>
             <div
@@ -588,7 +588,7 @@ function Home() {
                 <h2 id={`${s.id}-h`} className="mt-2 text-3xl md:text-4xl">
                   {s.title}
                 </h2>
-                <p className="mt-2 max-w-2xl text-muted-foreground">{s.text}</p>
+                <p className="mt-2 text-muted-foreground">{s.text}</p>
               </div>
             </header>
             {s.id === "tours" || s.id === "attractions" ? (

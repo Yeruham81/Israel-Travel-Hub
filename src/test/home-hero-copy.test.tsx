@@ -78,6 +78,12 @@ describe("homepage marketing copy and service sections", () => {
     expect(screen.queryByRole("navigation", { name: "Services" })).not.toBeInTheDocument();
     // The first section follows the hero with compact spacing, without a second menu.
     const firstSection = document.getElementById("transfers")!;
+    for (const service of services) {
+      const section = document.getElementById(service.id)!;
+      const description = within(section).getByText(service.text, { exact: true });
+      expect(description).not.toHaveClass("max-w-2xl");
+      expect(description).not.toHaveClass("whitespace-nowrap");
+    }
     expect(firstSection).toBeInTheDocument();
     expect(firstSection.parentElement).toHaveClass("mt-8");
     const sectionHeadings = [
