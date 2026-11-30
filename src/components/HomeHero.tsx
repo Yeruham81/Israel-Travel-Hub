@@ -179,11 +179,11 @@ export function HomeHero() {
           </p>
           <h1
             id="home-title"
-            className="mt-4 max-w-2xl text-4xl leading-[1.08] max-md:-mx-3 max-md:whitespace-nowrap max-md:text-[length:min(2.75rem,calc((100vw_-_1.5rem)/14.5))] md:text-5xl lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(3rem,3.65vw,3.25rem)]"
+            className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] max-md:whitespace-nowrap max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/15.5))] md:text-5xl lg:max-w-none lg:whitespace-nowrap lg:text-[clamp(3rem,3.65vw,3.25rem)]"
           >
             Discover Israel, Travel Smarter
           </h1>
-          <p className="mt-3 max-w-2xl text-lg font-medium leading-relaxed opacity-100 md:text-xl lg:max-w-none">
+          <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed opacity-100 md:text-xl lg:max-w-none">
             Find local advice on airport transfers, getting around Israel, day trips, places to stay
             and sights to visit.
           </p>

@@ -26,11 +26,14 @@ describe("homepage marketing copy and service sections", () => {
     });
     expect(headline).toHaveClass("md:text-5xl", "lg:max-w-none", "lg:whitespace-nowrap");
     expect(headline).toHaveClass(
-      "max-md:-mx-3",
+      "mt-5",
+      "font-semibold",
       "max-md:whitespace-nowrap",
-      "max-md:text-[length:min(2.75rem,calc((100vw_-_1.5rem)/14.5))]",
+      "max-md:text-[length:min(2.75rem,calc((100vw_-_3rem)/15.5))]",
     );
-    expect(headline.nextElementSibling).toHaveClass("mt-3", "max-w-2xl", "lg:max-w-none");
+    expect(headline).not.toHaveClass("max-md:-mx-3");
+    expect(headline.parentElement).toHaveClass("px-6");
+    expect(headline.nextElementSibling).toHaveClass("mt-4", "max-w-2xl", "lg:max-w-none");
     expect(headline.parentElement).toHaveClass("lg:max-w-none");
     expect(headline.nextElementSibling).not.toHaveClass("whitespace-nowrap");
     expect(headline.nextElementSibling).not.toHaveClass("lg:whitespace-nowrap");
