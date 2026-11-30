@@ -6,7 +6,7 @@ import { authorLd } from "@/lib/author";
 
 export const routeHead = () => {
   const meta = pageMeta({
-    title: "Israel Travel Guides: Airport Transfers, Tours, Hotels & Attractions",
+    title: "Israel Taxi & Travel | Airport Transfers, Tours & Guides",
     description:
       "Plan Israel airport transfers, tours, shore excursions, accommodation and attractions with practical local travel guides and clear booking options.",
     path: "/",
