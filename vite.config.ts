@@ -35,7 +35,42 @@ export default defineConfig(({ command }) => ({
       ? [nitro({ preset: "node-server" })]
       : []),
     react(),
+    ...(process.env["HOSTINGER_STATIC_BUILD"] === "true"
+      ? [
+          {
+            name: "static-route-preload-cache-version",
+            // Vite rewrites dynamic preload lists after generating chunk hashes.
+            // Include the policy in the hash so a changed list cannot reuse the old CDN URL.
+            augmentChunkHash(chunk: { name: string }) {
+              if (chunk.name === "index" || chunk.name.startsWith("index-")) {
+                return "static-index-css-only-dynamic-preload-v1";
+              }
+              return undefined;
+            },
+          },
+        ]
+      : []),
   ],
+  ...(process.env["HOSTINGER_STATIC_BUILD"] === "true"
+    ? {
+        build: {
+          modulePreload: {
+            resolveDependencies(
+              _filename: string,
+              deps: string[],
+              { hostId, hostType }: { hostId: string; hostType: "html" | "js" },
+            ) {
+              const hostFile = hostId.split("/").at(-1) ?? "";
+              // Keep actual dynamic imports, CSS dependencies and HTML preload hints.
+              // Only omit redundant JS preload lists hosted in index chunks.
+              return hostType === "js" && hostFile.startsWith("index-") && hostFile.endsWith(".js")
+                ? deps.filter((dep) => dep.endsWith(".css"))
+                : deps;
+            },
+          },
+        },
+      }
+    : {}),
   css: { transformer: "lightningcss" },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
