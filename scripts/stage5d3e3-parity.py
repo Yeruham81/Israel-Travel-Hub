@@ -88,7 +88,6 @@ def inventory():
         print("QUERY_RUNTIME", json.dumps({"policy": policy, "chunks": query, "entry": entry["fileName"], "rawBytes": len(data), "gzipBytes": len(gzip.compress(data, compresslevel=6, mtime=0))}), flush=True)
         assert bool(query) == (policy == "baseline"), "Unexpected Query module reachability"
         # Map head preloads to actual modules and static import reachability.
-        import re
         html = (root / "index.html").read_text().split("</head>", 1)[0]
         names = [urlsplit(h).path.lstrip("/") for h in re.findall(r'<link\b[^>]*rel="modulepreload"[^>]*href="([^"]+)"', html)]
         lookup = {c["fileName"]: c for c in chunks}
