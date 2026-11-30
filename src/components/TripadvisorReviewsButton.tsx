@@ -2,7 +2,13 @@ import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { mosheBarakAuthor } from "@/data/site-identity";
 
 /** The same approved reviews link and visual treatment across the site. */
-export function TripadvisorReviewsButton({ className = "" }: { className?: string }) {
+export function TripadvisorReviewsButton({
+  className = "",
+  label,
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <a
       href={mosheBarakAuthor.reviewsUrl}
@@ -26,10 +32,16 @@ export function TripadvisorReviewsButton({ className = "" }: { className?: strin
           className="h-7 w-7 object-contain"
         />
       </span>
-      <span className="flex flex-col items-start whitespace-nowrap leading-tight">
-        <span>Read Reviews on</span> <span className="text-sm font-bold">TripAdvisor</span>
-      </span>
-      <span className="sr-only"> for Moshe Barak (opens in a new tab)</span>
+      {label ? (
+        <span className="min-w-0 text-sm font-semibold leading-tight text-black">{label}</span>
+      ) : (
+        <>
+          <span className="flex flex-col items-start whitespace-nowrap leading-tight">
+            <span>Read Reviews on</span> <span className="text-sm font-bold">TripAdvisor</span>
+          </span>
+          <span className="sr-only"> for Moshe Barak (opens in a new tab)</span>
+        </>
+      )}
     </a>
   );
 }

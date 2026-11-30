@@ -123,10 +123,10 @@ describe("one personal About Moshe Barak page", () => {
     const paused = cards.textContent;
     act(() => vi.advanceTimersByTime(18000));
     expect(cards.textContent).toBe(paused);
-    expect(screen.getByRole("link", { name: "Read all my TripAdvisor reviews" })).toHaveAttribute(
-      "href",
-      tripadvisorProfileUrl,
-    );
+    const allReviews = screen.getByRole("link", { name: "Read all my TripAdvisor reviews" });
+    expect(allReviews).toHaveAttribute("href", tripadvisorProfileUrl);
+    expect(allReviews).toHaveClass("bg-[#34E0A1]");
+    expect(allReviews.querySelector('img[src="/images/tripadvisor-owl-black.svg"]')).not.toBeNull();
   });
 
   it("removes the retired route without redirecting old addresses", async () => {

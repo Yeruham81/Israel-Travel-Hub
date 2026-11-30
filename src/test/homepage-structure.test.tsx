@@ -70,6 +70,12 @@ describe("homepage navigation and review sources", () => {
       .getByRole("heading", { name: "What Travelers Say" })
       .closest("section")!;
     expect(reviewSection.querySelector(".bg-navy")).toBeNull();
+    const allReviews = within(reviewSection).getByRole("link", {
+      name: "Read all TripAdvisor reviews",
+    });
+    expect(allReviews).toHaveAttribute("href", tripadvisorProfileUrl);
+    expect(allReviews).toHaveClass("bg-[#34E0A1]");
+    expect(allReviews.querySelector('img[src="/images/tripadvisor-owl-black.svg"]')).not.toBeNull();
     const controls = screen.getByRole("group", { name: "Choose a TripAdvisor review" });
     expect(within(controls).getAllByRole("button")).toHaveLength(tripadvisorReviews.length);
     expect(controls).toHaveClass("flex-wrap");
