@@ -18,7 +18,7 @@ import ramonCraterPhoto from "@/assets/guides/mitzpe-ramon-crater.jpg";
 import capernaumPhoto from "@/assets/guides/capernaum.jpg";
 import mountTaborPhoto from "@/assets/guides/mount-tabor.jpg";
 import { photoCredits } from "@/data/photoCredits";
-import { GuideCard } from "@/components/GuideCard";
+import { GuideCardView as GuideCard } from "@/components/GuideCardView";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { homeCardSrcSet } from "@/lib/home-card-variants";
 
