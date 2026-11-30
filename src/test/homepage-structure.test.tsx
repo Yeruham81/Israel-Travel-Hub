@@ -44,15 +44,10 @@ describe("homepage navigation and review sources", () => {
     expect(sidebar.some((x) => "to" in x && x.to === "/car-rental/")).toBe(true);
     expect(sidebar.flatMap((x) => ("to" in x ? [x.to] : []))).not.toContain("/tickets/");
   });
-  it("keeps credited review excerpts concise, balanced and linked to Tripadvisor", () => {
-    expect(tripadvisorReviews).toHaveLength(6);
-    const excerptLengths = tripadvisorReviews
-      .filter((review) => "excerpt" in review)
-      .map((review) => review.excerpt.split(/\s+/).length);
-    expect(Math.max(...excerptLengths) - Math.min(...excerptLengths)).toBeLessThanOrEqual(6);
-    expect(excerptLengths.every((length) => length >= 27 && length <= 33)).toBe(true);
+  it("keeps all supplied reviews and links to Tripadvisor", () => {
+    expect(tripadvisorReviews).toHaveLength(10);
     expect(tripadvisorReviews.filter((review) => "summary" in review)).toHaveLength(0);
-    expect(new Set(tripadvisorReviews.map((review) => review.author)).size).toBe(6);
+    expect(new Set(tripadvisorReviews.map((review) => review.author)).size).toBe(10);
     expect(customerTestimonials).toHaveLength(4);
     expect(
       customerTestimonials.every((review) => review.photo.includes("/assets/testimonials/")),
@@ -68,7 +63,7 @@ describe("homepage navigation and review sources", () => {
     expect(cards.querySelectorAll("article")).toHaveLength(3);
     expect(cards).toHaveTextContent("Kaye L");
     expect(cards).toHaveTextContent("Lilach T");
-    expect(cards).toHaveTextContent("Janet");
+    expect(cards).toHaveTextContent("Marc");
     expect(screen.getByRole("heading", { name: "What Travelers Say" })).toBeInTheDocument();
 
     const reviewSection = screen
@@ -77,6 +72,7 @@ describe("homepage navigation and review sources", () => {
     expect(reviewSection.querySelector(".bg-navy")).toBeNull();
     const controls = screen.getByRole("group", { name: "Choose a TripAdvisor review" });
     expect(within(controls).getAllByRole("button")).toHaveLength(tripadvisorReviews.length);
+    expect(controls).toHaveClass("flex-wrap");
     expect(
       screen.queryByRole("button", {
         name: /Previous Tripadvisor reviews|Next Tripadvisor reviews|Pause Tripadvisor reviews|Play Tripadvisor reviews/,
@@ -87,6 +83,19 @@ describe("homepage navigation and review sources", () => {
     expect(cards).toHaveTextContent("Yaniv B");
     expect(cards).not.toHaveTextContent("Kaye L");
 
+    for (const review of tripadvisorReviews) {
+      const reviewDot = within(controls).getByRole("button", {
+        name: "Show TripAdvisor review from " + review.author,
+      });
+      fireEvent.click(reviewDot);
+      const card = cards.querySelector("article")!;
+      expect(card.querySelector("h3")?.textContent).toBe(review.title);
+      expect(card.querySelector("blockquote")?.textContent).toBe(review.body);
+      expect(card.querySelector("a")?.textContent).toContain("Read more on TripAdvisor");
+      expect(card.querySelector("[data-testid=tripadvisor-rating-circles]") !== null).toBe(
+        review.rating !== null,
+      );
+    }
     const dot = screen.getByRole("button", { name: "Show TripAdvisor review from Marc" });
     fireEvent.click(dot);
     expect(dot).toHaveAttribute("aria-pressed", "true");

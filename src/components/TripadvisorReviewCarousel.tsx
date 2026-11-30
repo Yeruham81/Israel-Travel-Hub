@@ -21,22 +21,25 @@ function ReviewCard({ review }: { review: TripadvisorReview }) {
             <p className="text-xs text-muted-foreground">{review.period}</p>
           </div>
         </div>
-        <span
-          className="flex shrink-0 items-center gap-0.5"
-          role="img"
-          aria-label="5 out of 5 rating"
-          data-testid="tripadvisor-rating-circles"
-        >
-          {Array.from({ length: 5 }, (_, index) => (
-            <span key={index} aria-hidden="true" className="size-2.5 rounded-full bg-[#00AA6C]" />
-          ))}
-        </span>
+        {review.rating !== null && (
+          <span
+            className="flex shrink-0 items-center gap-0.5"
+            role="img"
+            aria-label={review.rating + " out of 5 rating"}
+            data-testid="tripadvisor-rating-circles"
+          >
+            {Array.from({ length: review.rating }, (_, index) => (
+              <span key={index} aria-hidden="true" className="size-2.5 rounded-full bg-[#00AA6C]" />
+            ))}
+          </span>
+        )}
       </div>
+      <h3 className="mt-3 font-sans text-base font-semibold leading-snug">{review.title}</h3>
       <blockquote
         cite={tripadvisorProfileUrl}
-        className="mt-3 flex-1 text-[0.9375rem] leading-relaxed"
+        className="mt-2 flex-1 text-[0.9375rem] leading-relaxed"
       >
-        “{review.excerpt}”
+        <p className="line-clamp-6 whitespace-pre-line">{review.body}</p>
       </blockquote>
       <a
         href={tripadvisorProfileUrl}
@@ -44,7 +47,7 @@ function ReviewCard({ review }: { review: TripadvisorReview }) {
         rel="noopener noreferrer"
         className="mt-3 inline-flex items-center gap-1 self-start text-xs font-semibold text-primary underline-offset-4 hover:underline"
       >
-        Read on TripAdvisor <ExternalLink size={12} aria-hidden />
+        Read more on TripAdvisor <ExternalLink size={12} aria-hidden />
       </a>
     </article>
   );
@@ -118,7 +121,7 @@ export function TripadvisorReviewCarousel() {
         })}
       </div>
       <div
-        className="flex justify-center gap-1 px-4 pb-2"
+        className="flex flex-wrap justify-center gap-1 px-4 pb-2"
         role="group"
         aria-label="Choose a TripAdvisor review"
       >
