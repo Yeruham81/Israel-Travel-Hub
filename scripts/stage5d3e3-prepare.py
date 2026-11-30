@@ -66,11 +66,32 @@ def candidate():
     print("CANDIDATE_APPLIED", json.dumps({"boundaries": ["TripadvisorReviewsSection", "PersonalTestimonialsSection", "HomeContactForm"], "rootMargin": "800px", "split": "default", "prefetch": False}), flush=True)
 
 
+def unit_test_adapter():
+    # These two tests mount route components into an empty jsdom container,
+    # not into server-rendered HTML. jsdom has no IntersectionObserver.
+    # Keep every assertion intact and use the real Hydrate in the static
+    # export and the browser suite; only this disposable unit test render
+    # makes the boundary transparent.
+    for file in ("src/test/home-hero-copy.test.tsx", "src/test/author-card.test.tsx"):
+        patch(file, 'import { afterEach, describe, expect, it } from "vitest";',
+              'import { afterEach, describe, expect, it, vi } from "vitest";\n'
+              'import type { ReactNode } from "react";')
+        patch(file, "afterEach(cleanup);",
+              'vi.mock("@tanstack/react-start", async (importOriginal) => ({\n'
+              '  ...(await importOriginal<typeof import("@tanstack/react-start")>()),\n'
+              '  Hydrate: ({ children }: { children: ReactNode }) => children,\n'
+              '}));\n\n'
+              'afterEach(cleanup);')
+    print("UNIT_TEST_ADAPTER: transparent Hydrate only in two jsdom content tests; all assertions retained.", flush=True)
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] == ["instrument"]:
         instrumentation()
     elif sys.argv[1:] == ["candidate"]:
         candidate()
+    elif sys.argv[1:] == ["unit-tests"]:
+        unit_test_adapter()
     else:
         raise SystemExit("Specify instrument or candidate")

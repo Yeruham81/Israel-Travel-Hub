@@ -60,11 +60,12 @@ jobs:
           python scripts/stage5d3e3-prepare.py candidate
           node scripts/generate-guide-directory.mjs
           npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
-          CI_FUNCTIONAL_ONLY=true bun run test
           bash scripts/build-validated-static.sh
           node scripts/verify-hostinger-static-export.mjs --editorial
           cp -a .output/public /tmp/homepage-js-css-variants/candidate
           python scripts/stage5d3e3-parity.py parity
+          python scripts/stage5d3e3-prepare.py unit-tests
+          CI_FUNCTIONAL_ONLY=true bun run test
           python scripts/audit-homepage-js-css.py --prepare
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/homepage-lcp-key.pem -out /tmp/homepage-lcp-cert.pem
       - name: Compare isolated homepage hydration strategies
