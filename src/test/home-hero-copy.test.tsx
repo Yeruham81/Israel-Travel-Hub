@@ -25,7 +25,10 @@ describe("homepage marketing copy and service sections", () => {
       name: "Discover Israel, Travel Smarter",
     });
     expect(headline).toHaveClass("md:text-5xl", "lg:max-w-none", "lg:whitespace-nowrap");
-    expect(headline.nextElementSibling).toHaveClass("mt-3");
+    expect(headline.nextElementSibling).toHaveClass("mt-3", "max-w-2xl", "lg:max-w-none");
+    expect(headline.parentElement).toHaveClass("lg:max-w-none");
+    expect(headline.nextElementSibling).not.toHaveClass("whitespace-nowrap");
+    expect(headline.nextElementSibling).not.toHaveClass("lg:whitespace-nowrap");
     const caption = screen.getByText("Tel Aviv beachfront skyline");
     expect(caption).not.toHaveClass("sr-only");
     expect(caption).toHaveClass(
@@ -197,6 +200,11 @@ describe("homepage marketing copy and service sections", () => {
       expect(button.textContent).not.toContain("→");
     }
     const homepageGuides = document.getElementById("guides")!;
+    const guideIntroduction = within(homepageGuides).getByText(
+      "My guides cover transport, sightseeing, accommodation and everyday travel essentials.",
+    );
+    expect(guideIntroduction).not.toHaveClass("max-w-2xl");
+    expect(guideIntroduction).not.toHaveClass("whitespace-nowrap");
     const guideCards = within(homepageGuides).getAllByTestId("guide-directory-card");
     expect(guideCards).toHaveLength(6);
     for (const card of guideCards) {

@@ -725,7 +725,7 @@ function Home() {
           <h2 id="guides-h" className="mt-2 text-3xl">
             Practical Israel Travel Guides
           </h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground">
+          <p className="mt-3 text-muted-foreground">
             My guides cover transport, sightseeing, accommodation and everyday travel essentials.
           </p>
         </div>

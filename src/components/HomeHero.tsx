@@ -171,7 +171,7 @@ export function HomeHero() {
     <section aria-labelledby="home-title">
       <HeroCarousel slides={heroSlides}>
         <div
-          className="max-w-5xl px-6 pb-8 pt-16 text-white md:px-12 md:pb-8 md:pt-16"
+          className="max-w-5xl px-6 pb-8 pt-16 text-white md:px-12 md:pb-8 md:pt-16 lg:max-w-none"
           style={{ textShadow: "0 2px 6px rgba(0,0,0,0.76), 0 4px 18px rgba(0,0,0,0.45)" }}
         >
           <p className="text-xs font-semibold uppercase tracking-[0.17em] opacity-95">
@@ -183,7 +183,7 @@ export function HomeHero() {
           >
             Discover Israel, Travel Smarter
           </h1>
-          <p className="mt-3 max-w-2xl text-lg font-medium leading-relaxed opacity-100 md:text-xl">
+          <p className="mt-3 max-w-2xl text-lg font-medium leading-relaxed opacity-100 md:text-xl lg:max-w-none">
             Find local advice on airport transfers, getting around Israel, day trips, places to stay
             and sights to visit.
           </p>
