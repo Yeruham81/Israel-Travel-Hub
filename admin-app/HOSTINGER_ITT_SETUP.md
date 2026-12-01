@@ -7,9 +7,13 @@ or site deployment is created by this document.
 
 - MySQL database: `u344762199_itt_admin`
 - MySQL user: `u344762199_itt_admin_user`
-- MySQL host: `srv1619.hstgr.io`
-- MySQL port: `3306`
+- MySQL host for PHP running on this Hostinger account: `localhost`
+- Default MySQL port: `3306`
 - Password: **do not enter in GitHub, ChatGPT, build variables or frontend files**
+
+The owner verified `SECRET: OK` and `DATABASE: CONNECTED` over SSH on
+December 1, 2026 using a private `config.php` with `localhost` as the DB host.
+No password, token or secret was copied into GitHub.
 
 These settings are prefilled in `private/config.example.php`, which is
 non-secret and may be committed. The final `config.php` is created
@@ -27,14 +31,10 @@ non-secret and may be committed. The final `config.php` is created
    The workflow uploads PHP, the schema, a non-secret config template and CSS;
    it does not initialize an owner, edit the existing root .htaccess or change
    any React pages.
-4. In Hostinger SSH, create the private config file at:
+4. The private configuration file has **already been created** on Hostinger at:
    `/home/<hosting-user>/domains/<site-domain>/private-admin/config.php`.
-   A private sample file is installed in the same directory as
-   `config.example.php`. Use your File Manager or SSH editor to copy and
-   edit it **without displaying the database password in shell history**.
-   Required: `db_dsn`, `db_user`, `db_password`,
-   `audit_hmac_secret`. Generate the HMAC secret privately with
-   `php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'`.
+   It contains the verified `localhost` connection and private HMAC secret.
+   Never replace this server-only `config.php` with a GitHub template.
    Keep `config.php` mode 600, owner-only. It must NOT be inside
    `public_html`.
 5. Verify credentials before any schema mutation:
