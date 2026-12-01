@@ -15,9 +15,11 @@ describe("homepage marketing copy and service sections", () => {
       screen.getByRole("heading", { level: 1, name: "Discover Israel, Travel Smarter" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Your journey starts here")).toBeInTheDocument();
-    expect(screen.getByText(
-      "Plan your trip to Israel with practical advice on airport transfers, local transportation, day trip suggestions, where to stay and what to see.",
-    )).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Plan your trip to Israel with practical advice on airport transfers, local transportation, day trip suggestions, where to stay and what to see.",
+      ),
+    ).toBeInTheDocument();
     const headline = screen.getByRole("heading", {
       level: 1,
       name: "Discover Israel, Travel Smarter",
