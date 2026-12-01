@@ -10,7 +10,8 @@ $lock=null;
 $exitCode=0;
 try {
     $dryRun=$argc===2 && $argv[1]==='--dry-run';
-    if (!$dryRun && $argc!==1) throw new AnalyticsRemoteError('configuration');
+    $manual=$argc===2 && $argv[1]==='--refresh';
+    if (!$dryRun && !$manual && $argc!==1) throw new AnalyticsRemoteError('configuration');
     $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
     if (!$sources) { fwrite(STDOUT,"Analytics batch: SKIPPED (disabled)\n"); exit(0); }
     $now=new \DateTimeImmutable('now',new \DateTimeZone('UTC'));
@@ -27,7 +28,7 @@ try {
     $lock=analytics_schedule_lock(dirname(__DIR__).'/analytics-batch.lock');
     if ($lock===null) { fwrite(STDOUT,"Analytics batch: SKIPPED (already running)\n"); exit(0); }
     $pdo=db();
-    $due=analytics_schedule_due($jobs,analytics_schedule_attempts($pdo,$sources),$now);
+    $due=analytics_schedule_due($jobs,analytics_schedule_attempts($pdo,$sources),$now,$manual);
     $deadline=hrtime(true)+ANALYTICS_BATCH_SECONDS*1000000000;
     // Reserve 45 seconds before starting any HTTP request (shared transport
     // has a 40-second timeout); never publish a partial paginated report.
@@ -40,7 +41,7 @@ try {
     $result=analytics_schedule_run($due,
         static fn(array $j): string=>analytics_collect($pdo,$j['source'],$j['property'],$j['day'],$http)['status'],
         $canStart,$log);
-    $log('Analytics batch: '.json_encode($result,JSON_THROW_ON_ERROR));
+    $log('Analytics '.($manual?'manual refresh':'daily batch').': '.json_encode($result,JSON_THROW_ON_ERROR));
     if ($result['failed']) $exitCode=1;
 } catch (\Throwable $error) {
     fwrite(STDERR,'Analytics batch failed ('.analytics_error_code($error)."). No credentials or response bodies printed.\n");

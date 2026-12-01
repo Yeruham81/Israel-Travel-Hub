@@ -8,8 +8,9 @@ use PDO;
 
 require_once __DIR__.'/AnalyticsCollector.php';
 
-const ANALYTICS_BATCH_LIMIT=12;
-const ANALYTICS_BATCH_SECONDS=240;
+const ANALYTICS_BATCH_LIMIT=48;
+const ANALYTICS_BATCH_SECONDS=600;
+const ANALYTICS_MANUAL_COOLDOWN=300;
 
 // The deployment does not create this private file. No implicit activation.
 function analytics_schedule_sources(array $config,?callable $cjConfig=null): array {
@@ -76,7 +77,7 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
             $date=$today->modify('-'.$age.' days')->format('Y-m-d');
             if ($date<ANALYTICS_START) break;
             analytics_identity($source,$property,$date);
-            $interval=$age<=1?21600:($age<=7?86400:604800);
+            $interval=$age<=1?86400:($age<=7?604800:2592000);
             $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>$interval];
         }
     }
@@ -100,20 +101,32 @@ function analytics_schedule_attempts(PDO $pdo,array $sources): array {
     return $attempts;
 }
 
-function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $now): array {
+function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $now,bool $manual=false): array {
     $due=[];
     $utc=new DateTimeZone('UTC');
+    $local=new DateTimeZone('Asia/Jerusalem');
+    $today=$now->setTimezone($local)->setTime(0,0);
     foreach ($jobs as $job) {
+        // On-demand refresh targets today and yesterday, not the entire history.
+        if ($manual && $job['age']>1) continue;
         $last=$attempts[$job['source'].'|'.$job['property'].'|'.$job['day']] ?? null;
         $stamp=0;
         if ($last!==null) {
             $stamp=(new DateTimeImmutable($last['finished_at'] ?? $last['started_at'],$utc))->getTimestamp();
-            $wait=match ($last['status']) {
-                'running'=>7200, // retry interrupted attempts after a conservative grace period
-                'failed'=>21600,
-                default=>$job['interval'],
-            };
-            if ($now->getTimestamp()-$stamp<$wait) continue;
+            if ($last['status']==='running') {
+                if ($now->getTimestamp()-$stamp<7200) continue;
+            } elseif ($manual) {
+                // Bypass normal cadence on request, not an active run or
+                // rapid repeat. A recent failure also has a short backoff.
+                if ($now->getTimestamp()-$stamp<($last['status']==='failed'?900:ANALYTICS_MANUAL_COOLDOWN)) continue;
+            } else {
+                // Compare local calendar days rather than 24-hour elapsed
+                // seconds, so daily cron does not drift or skip alternate days.
+                $days=$last['status']==='failed'?1:intdiv($job['interval'],86400);
+                $threshold=$today->modify('-'.$days.' days')->format('Y-m-d');
+                $lastDay=(new DateTimeImmutable('@'.$stamp))->setTimezone($local)->format('Y-m-d');
+                if ($lastDay>$threshold) continue;
+            }
         }
         $job['last_attempt']=$stamp;
         $due[]=$job;

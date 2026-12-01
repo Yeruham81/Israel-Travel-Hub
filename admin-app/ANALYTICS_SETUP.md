@@ -169,7 +169,7 @@ References:
 - https://docs.cj.com/docs/pub-commissiondetail-api
 - https://docs.cj.com/docs/pub-commissiondetail-parameters
 
-## Stage 7: private hourly scheduler
+## Stage 7: private daily scheduler
 
 After deployment create analytics-schedule.json in private-admin, mode 600.
 Absent file or explicit enabled:false means no requests. Use real property IDs:
@@ -184,27 +184,46 @@ No credentials are included in the schedule config. Run first:
 
 Dry run lists candidate dates without DB or API calls. Live run uses existing
 analytics run history to determine due reports. Schedule the absolute CLI PHP
-and absolute private script path hourly in hPanel only after the manual live
+and absolute private script path once per day in hPanel only after the manual live
 run succeeds. A private exclusive flock prevents concurrent scheduled batches.
 Manual single-source refresh remains available and existing run ordering
 protects against older results overwriting newer ones.
 
-Today and yesterday are refreshed at most every six hours; older days through
-age seven daily; age eight and older weekly within the configured window.
+Today and yesterday are refreshed once per Israel calendar day; dates aged
+two through seven days weekly, and older dates every thirty calendar days
+within the configured windows. A single daily Hostinger cron invocation
+runs independently of GitHub Actions, including when the repository is private.
+The cadence is calendar-based to avoid skipping days due to execution duration.
 Traffic sources use eight calendar dates (including today); TP statistics,
 Awin transactions and enabled CJ use ninety; TP payouts use thirty; current
 finance only today. No dates before 2026-12-01. Dates use each collector's
 existing date convention, not a global Israel-day reinterpretation. Older
-than the rolling window requires explicit manual refresh; settlement can take
-longer than ninety days. Recent due dates are prioritized, then older least
-recently attempted dates. A run attempts at most twelve reports with a
-240-second cooperative HTTP budget. A failure defers further related-provider
-requests for that batch, with six-hour retry delay for the failed report;
-other providers can continue. Interrupted running records retry after two
-hours. Existing audit tables record attempted collection; no new schema or
+than the rolling window requires explicit manual single-source refresh;
+settlement can take longer than ninety days. Recent due dates are prioritized,
+then older least recently attempted dates. A run attempts at most 48 reports
+with a 600-second cooperative HTTP budget. Deferred dates are reconsidered
+on subsequent daily runs; completion of all due dates is not guaranteed
+within one batch. A failure defers further related-provider requests for
+that batch and becomes eligible on the next Israel calendar day. Other
+providers can continue. Interrupted running records retry after two hours. Existing audit tables record attempted collection; no new schema or
 retention deletions. A skipped/deferred task is not an attempted API call.
 The batch exits nonzero if any attempted report fails. Log output is bounded
 and contains only source/day/status/error category, not keys or response data.
 Do not enable a recurring unbounded append-only log without rotation. Monitor
 via the existing run history and the forthcoming dashboard; there is no
 email alerting or monitoring UI in this stage.
+
+For an on-demand batch, independent of the daily cadence, run:
+
+    php bin/analytics-batch.php --refresh
+
+This refreshes today's and yesterday's reports for enabled sources, including
+only today's finance snapshot, using the same lock and bounded budget. It
+respects the two-hour running-record grace period, five-minute repeat cooldown
+and fifteen-minute failure cooldown. Older dates can still be explicitly
+refreshed with the existing analytics-sync CLI. A future owner-only dashboard
+Refresh data action should reuse this policy, require POST and CSRF checks,
+and show last successful collection, partial results and any deferred work.
+The web button and its execution mechanism are not implemented in this stage;
+do not expose a CLI script as a public HTTP route or run a ten-minute batch
+inside a browser request.
