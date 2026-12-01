@@ -46,7 +46,6 @@ jobs:
       - name: Verify approved fare exports are restricted to known data fields
         run: node --test scripts/admin/apply-approved-fares.test.mjs
 
-
   mysql-integration:
     name: Verify actual login and dashboard with MySQL
     runs-on: ubuntu-latest
