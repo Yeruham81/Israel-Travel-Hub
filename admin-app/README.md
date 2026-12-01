@@ -176,3 +176,32 @@ Owner/admin can approve a version-checked draft. The authenticated
 This **does not publish** to Hostinger. The GitHub validation and static build
 connection is needed before an approved fare can become live. Regulated
 meter tariffs are deliberately not editable through this panel.
+
+## Fare changes: reviewed source-only publication
+
+The Starting fares screen edits only eleven allowlisted Ben Gurion private
+transfer starting amounts (ILS, per vehicle) in a private MySQL draft register.
+It never modifies regulated taxi meter formulas or arbitrary site content.
+Editors may propose a change; only owner/admin may approve and export it.
+
+To prepare a **reviewed GitHub data change**:
+
+1. Open `/admin/?page=pricing`, save a new amount and approve it.
+2. Download `/admin/?export=pricing` (approved JSON only).
+3. In a **fresh branch based on current main**, execute:
+   `node scripts/admin/apply-approved-fares.mjs /path/to/export.json`
+   to check the proposed amounts without changing any files.
+4. Execute the same command with `--apply` in that branch. It patches ONLY
+   the existing numeric values in `src/data/transport-basics.ts` and the
+   admin allowlist `admin-app/private/src/PriceRegistry.php`.
+5. Review `git diff`, run tests and open a reviewed GitHub pull request.
+   **Only merging and deploying the verified PR updates the public site.**
+
+The validator rejects changes to route IDs, price basis/currency, noninteger
+amounts, missing or stale baseline amounts, unexpected fields and duplicate
+route records. The existing GitHub CI enforces registry consistency.
+
+This workflow deliberately does not place a GitHub write token in the admin
+application, and it does not claim that saving or approval is equivalent to
+publication. A later dedicated, authenticated bridge can automate steps 3–5
+after the security and rollback model is reviewed. No Sanity integration exists.
