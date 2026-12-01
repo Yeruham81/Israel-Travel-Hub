@@ -1,6 +1,6 @@
-# Private analytics ingestion — stages 1–5
+# Private analytics ingestion — stages 1–6
 
-This is CLI-only, read-only Google, Bing, Travelpayouts project statistics, account finance and Awin ingestion;
+This is CLI-only, read-only Google, Bing, Travelpayouts project statistics, account finance, Awin and optional CJ ingestion;
 there is no analytics UI, cron job or public endpoint in these stages. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
@@ -123,3 +123,48 @@ No database schema change. Live nonempty report shapes remain to be verified.
 References:
 - https://help.awin.com/apidocs/get-advertiser-performance-report
 - https://help.awin.com/apidocs/returns-a-list-of-transactions-for-a-given-publisher
+
+## Optional CJ Affiliate (disabled by default)
+
+The presence of private cj-token.txt never activates CJ. If cj-config.json
+is absent, CJ is disabled and its CLI command exits successfully with SKIPPED
+before reading the token, calling the API or touching the database. A private
+configuration with {"enabled":false} has the same effect. The config and token
+must stay outside public_html and Git, mode 600. To activate later, first verify
+the site's CID and PID in CJ, then create private cj-config.json containing:
+
+    {"enabled":true,"publisher_cid":"YOUR_CID","website_pid":"YOUR_PID"}
+
+Both identifiers must be actual positive numeric strings, not the placeholders.
+After approval, deploy the reviewed branch and run:
+
+    php bin/analytics-sync.php cj 2026-12-01 CID:PID
+
+While disabled, use the following no-network smoke test (the argument is
+intentionally not a real site identifier):
+
+    php bin/analytics-sync.php cj 2026-12-01 disabled
+
+Expected: CJ: SKIPPED (disabled). Future scheduler must check this configuration
+before including CJ and must not treat disabled as a failed or missing report.
+No scheduler is installed by this stage.
+
+The Commission Detail API is queried read-only by posting date in UTC, with
+both publisher CID and website PID filters. Each returned record must match
+both IDs and the requested date. Complete cursor pagination is required;
+GraphQL errors, partial data, duplicate records, invalid cursors or exceeding
+bounded response/page limits fail safely. A complete empty response is marked
+empty, not zero (CJ documents possible token/CID mismatch). Store original and
+correction record counts, status counts and signed net USD commission totals,
+with separate USD sums for new, extended, locked and closed statuses. Exact
+signed decimal string arithmetic accepts up to 24 integer and 24 fractional
+digits, rejects floats and overflow. Count records, not unique bookings; a
+correction can relate to an earlier transaction and is booked on its posting
+date. Closed means prepared for payment, not verified bank receipt. Do not
+infer clicks, impressions or payouts from the commission report. No raw IDs,
+order details, customer fields or response bodies are persisted. No live
+CJ call has been verified, and no actual CID/PID has been supplied yet.
+
+References:
+- https://docs.cj.com/docs/pub-commissiondetail-api
+- https://docs.cj.com/docs/pub-commissiondetail-parameters
