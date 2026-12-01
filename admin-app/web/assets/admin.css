@@ -100,3 +100,14 @@ dd{margin:.2rem 0;font-size:.88rem;overflow-wrap:anywhere}
 @media(max-width:1100px){.integration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.admin-layout{grid-template-columns:minmax(0,1fr)}.sidebar{min-height:0;padding:.8rem}.sidebar .brand{padding:.4rem}.sidebar nav{display:flex;overflow-x:auto;white-space:nowrap}.sidebar nav a{flex:none;padding:.5rem .65rem;font-size:.82rem}.sidebar-foot{display:none}.main-content{padding:1rem}.topbar{padding:1.2rem;flex-wrap:wrap}.dashboard-grid,.split-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.stat-grid,.stat-grid.compact,.integration-grid,.seo-grid,.detail-grid{grid-template-columns:1fr}.seo-grid .wide{grid-column:auto}.stat-card{min-height:100px}.stat-value{font-size:1.9rem;margin:.4rem 0}.topbar h1{font-size:1.5rem}.account-label{display:none}.panel{padding:1rem}.login-card{padding:1.6rem}}
+
+
+/* Inbound messages: practical filtering and readable original form fields. */
+.inbox-filters{display:grid;grid-template-columns:minmax(230px,2fr) repeat(2,minmax(150px,1fr)) auto;gap:.75rem;align-items:end;margin:1.1rem 0 1.3rem}
+.inbox-filters label{font-size:.79rem;color:var(--muted);font-weight:700;display:grid;gap:.35rem}
+.inbox-filters button{min-height:41px}
+.inbox-pager{display:flex;justify-content:flex-end;align-items:center;gap:1.5rem;margin:1rem 0 0;font-size:.85rem}
+.inbox-pager span{color:var(--muted)}
+.field-content{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1020px){.inbox-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.inbox-filters{grid-template-columns:1fr}}
