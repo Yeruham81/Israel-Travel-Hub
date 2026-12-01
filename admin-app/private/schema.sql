@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS admin_enquiries (
   subject VARCHAR(160) NOT NULL,
   body TEXT NOT NULL,
   source_path VARCHAR(500) NULL,
+  source_title VARCHAR(300) NULL,
   payload_json JSON NULL,
   delivery_status VARCHAR(40) NOT NULL DEFAULT 'accepted',
   status ENUM('new','read','replied','closed') NOT NULL DEFAULT 'new',
