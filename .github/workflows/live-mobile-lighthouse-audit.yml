@@ -1,0 +1,245 @@
+name: Live Mobile Lighthouse Audit (read only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      cdn:
+        description: "CDN configuration being measured (label only)"
+        type: choice
+        options:
+          - quic-cloud
+          - hostinger
+          - other
+        default: quic-cloud
+        required: true
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/live-mobile-lighthouse-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-mobile-lighthouse-audit
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      CDN_LABEL: ${{ inputs.cdn || 'quic-cloud' }}
+      LIGHTHOUSE_VERSION: "13.1.0"
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install pinned Lighthouse and record environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p mobile-lighthouse-report
+          npm install --global "lighthouse@$LIGHTHOUSE_VERSION" --no-audit --no-fund
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          test -x "$CHROME_PATH"
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+          {
+            echo "CDN label: $CDN_LABEL"
+            echo "UTC start: $(date -u +%FT%TZ)"
+            echo "Git ref: $GITHUB_REF"
+            echo "Git SHA: $GITHUB_SHA"
+            echo "Runner OS: $RUNNER_OS"
+            echo "Runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+            node --version
+            lighthouse --version
+            "$CHROME_PATH" --version
+          } | tee mobile-lighthouse-report/environment.txt
+      - name: Measure six live pages in three sequential mobile rounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv
+          import json
+          import math
+          import os
+          import statistics
+          import subprocess
+          import time
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          origin = "https://www.israel-taxi.com"
+          pages = {
+              "homepage": "/",
+              "airport-transfers": "/airport-transfers/",
+              "travel-blog": "/travel-blog/",
+              "masada": "/attractions/masada/",
+              "itinerary-10-days": "/travel-blog/israel-itinerary-10-days/",
+              "private-driver": "/private-driver-in-israel/",
+          }
+          metrics = {
+              "fcp_ms": "first-contentful-paint",
+              "lcp_ms": "largest-contentful-paint",
+              "tbt_ms": "total-blocking-time",
+              "cls": "cumulative-layout-shift",
+              "speed_index_ms": "speed-index",
+              "ttfb_ms": "server-response-time",
+          }
+          required = ("score", "fcp_ms", "lcp_ms", "tbt_ms", "cls", "speed_index_ms")
+          fields = ["page", "url", "round", "status", "score", *metrics, "benchmark_index", "fetch_time", "error"]
+          out = Path("mobile-lighthouse-report")
+          out.mkdir(exist_ok=True)
+          rows = []
+
+          def number(value):
+              if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value):
+                  return value
+              return None
+
+          def same_page(url, path):
+              parsed = urlsplit(url)
+              return (
+                  parsed.scheme == "https"
+                  and parsed.netloc == "www.israel-taxi.com"
+                  and parsed.path.rstrip("/") == path.rstrip("/")
+                  and not parsed.query
+                  and not parsed.fragment
+              )
+
+          def parse_report(report, path):
+              if report.get("runtimeError"):
+                  raise ValueError("Lighthouse runtime error: " + str(report["runtimeError"].get("code", "unknown")))
+              settings = report.get("configSettings", {})
+              if settings.get("formFactor") != "mobile" or settings.get("throttlingMethod") != "simulate":
+                  raise ValueError("Unexpected Lighthouse emulation or throttling")
+              final_url = report.get("finalDisplayedUrl") or report.get("finalUrl") or ""
+              if not same_page(final_url, path):
+                  raise ValueError("Unexpected final URL")
+              audits = report.get("audits", {})
+              http_audit = audits.get("http-status-code", {})
+              if http_audit.get("score") == 0:
+                  raise ValueError("HTTP status audit failed")
+              score = number(report.get("categories", {}).get("performance", {}).get("score"))
+              result = {"score": round(score * 100, 2) if score is not None else None}
+              for key, audit in metrics.items():
+                  result[key] = number(audits.get(audit, {}).get("numericValue"))
+              if any(result[key] is None for key in required):
+                  raise ValueError("Required performance metric missing")
+              result["benchmark_index"] = number(report.get("environment", {}).get("benchmarkIndex"))
+              result["fetch_time"] = report.get("fetchTime", "")
+              return result
+
+          # Offline check of parsing and missing-data rejection before live traffic.
+          fixture = {
+              "configSettings": {"formFactor": "mobile", "throttlingMethod": "simulate"},
+              "finalDisplayedUrl": origin + "/",
+              "categories": {"performance": {"score": 0.9}},
+              "audits": {audit: {"numericValue": 1} for audit in metrics.values()},
+          }
+          assert parse_report(fixture, "/")["score"] == 90
+          try:
+              parse_report(fixture, "/masada/")
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("Wrong URL accepted")
+
+          for round_no in range(1, 4):
+              for name, path in pages.items():
+                  url = origin + path
+                  stem = out / f"{name}-round-{round_no}"
+                  raw = stem.with_suffix(".json")
+                  log = stem.with_suffix(".log")
+                  row = dict.fromkeys(fields)
+                  row.update(page=name, url=url, round=round_no, status="failed")
+                  try:
+                      with log.open("w", encoding="utf-8") as stream:
+                          completed = subprocess.run([
+                              "lighthouse", url,
+                              "--only-categories=performance",
+                              "--form-factor=mobile",
+                              "--throttling-method=simulate",
+                              "--chrome-flags=--headless=new --no-sandbox",
+                              "--output=json",
+                              "--output-path=" + str(raw.resolve()),
+                              "--quiet",
+                          ], stdout=stream, stderr=subprocess.STDOUT, timeout=170, check=False)
+                      if completed.returncode != 0:
+                          raise ValueError(f"Lighthouse exit code {completed.returncode}")
+                      report = json.loads(raw.read_text(encoding="utf-8"))
+                      row.update(parse_report(report, path))
+                      row["status"] = "ok"
+                  except (OSError, ValueError, TypeError, subprocess.TimeoutExpired) as error:
+                      row["error"] = str(error)[:250]
+                  rows.append(row)
+                  print(f"Round {round_no} {name}: {row['status']} LCP={row['lcp_ms']} score={row['score']}", flush=True)
+                  time.sleep(2)
+
+          with (out / "samples.csv").open("w", newline="", encoding="utf-8") as f:
+              writer = csv.DictWriter(f, fieldnames=fields)
+              writer.writeheader()
+              writer.writerows(rows)
+          (out / "samples.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+          summaries = []
+          for name, path in pages.items():
+              group = [row for row in rows if row["page"] == name and row["status"] == "ok"]
+              summary = {"page": name, "url": origin + path, "valid_runs": len(group)}
+              for key in ("score", *metrics):
+                  values = [row[key] for row in group if row[key] is not None]
+                  summary[key] = statistics.median(values) if len(values) == 3 else None
+              summaries.append(summary)
+          with (out / "medians.csv").open("w", newline="", encoding="utf-8") as f:
+              writer = csv.DictWriter(f, fieldnames=list(summaries[0]))
+              writer.writeheader()
+              writer.writerows(summaries)
+          (out / "medians.json").write_text(json.dumps(summaries, indent=2) + "\n", encoding="utf-8")
+
+          def fmt(value):
+              return "N/A" if value is None else f"{value:.3f}".rstrip("0").rstrip(".")
+
+          lines = [
+              "# Live mobile Lighthouse benchmark",
+              "",
+              "CDN label (operator-selected, not independently verified): " + os.environ["CDN_LABEL"],
+              "",
+              "Three sequential rounds; mobile emulation, simulated throttling, fresh Lighthouse browser per run.",
+              "These are GitHub-runner lab measurements, not PageSpeed Insights field data or global CDN measurements.",
+              "A median is reported only when all three samples for that metric are available. TTFB is optional.",
+              "",
+              "| Page | Valid runs | Score | LCP (ms) | FCP (ms) | TBT (ms) | CLS | SI (ms) | TTFB (ms) |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+          ]
+          for s in summaries:
+              keys = ("score", "lcp_ms", "fcp_ms", "tbt_ms", "cls", "speed_index_ms", "ttfb_ms")
+              lines.append("| " + " | ".join([s["page"], str(s["valid_runs"]) + "/3", *(fmt(s[k]) for k in keys)]) + " |")
+          failures = [row for row in rows if row["status"] != "ok"]
+          lines.extend(["", f"Successful samples: {len(rows) - len(failures)}/{len(rows)}.", "", "## Failed samples"])
+          lines.extend(f"- {r['page']} round {r['round']}: {r['error']}" for r in failures)
+          if not failures:
+              lines.append("None.")
+          lines.extend(["", "See environment.txt, per-run JSON reports, samples.csv and medians.csv for comparison.", ""])
+          report_text = "\n".join(lines)
+          (out / "report.md").write_text(report_text, encoding="utf-8")
+          print(report_text)
+          if failures:
+              raise SystemExit(1)
+          PY
+      - name: Publish benchmark summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f mobile-lighthouse-report/report.md ]; then
+            cat mobile-lighthouse-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse-${{ inputs.cdn || 'quic-cloud' }}-${{ github.run_id }}
+          path: mobile-lighthouse-report/
+          if-no-files-found: warn
+          retention-days: 90
