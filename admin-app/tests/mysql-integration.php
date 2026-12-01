@@ -8,6 +8,7 @@ require dirname(__DIR__) . '/private/src/Actions.php';
 require dirname(__DIR__) . '/private/src/Operations.php';
 require dirname(__DIR__) . '/private/src/Ingestion.php';
 require dirname(__DIR__) . '/private/src/Views.php';
+require dirname(__DIR__) . '/private/src/PriceRegistry.php';
 
 function check(bool $value, string $message): void {
     if (!$value) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -63,6 +64,27 @@ check(str_contains($listing, 'Enquiry subject') && str_contains($listing, 'Uber 
 $_GET = [];
 
 
+// Restrict price changes to approved route keys and preserve source baseline.
+$catalog = airport_starting_fare_registry();
+check(count($catalog) === 11 && $catalog['jerusalem']['amount'] === 550, 'Exact approved route fare registry');
+check(fare_amount('650') === 650, 'Whole-NIS value accepted');
+$invalidKey = false;
+try { fare_record('arbitrary-new-route'); } catch (\RuntimeException $e) { $invalidKey = true; }
+check($invalidKey, 'Unregistered route rejects updates');
+$invalidPrice = false;
+try { fare_amount('-50'); } catch (\RuntimeException $e) { $invalidPrice = true; }
+check($invalidPrice, 'Negative price rejected');
+save_fare_draft((int)$owner['id'], 'jerusalem', 600, 0);
+$pending = query_one('SELECT * FROM admin_fare_changes WHERE route_id = ?', ['jerusalem']);
+check($pending !== null && $pending['state'] === 'draft' && (int)$pending['proposed_amount'] === 600, 'Draft stored without publishing');
+$staleVersion = false;
+try { save_fare_draft((int)$owner['id'], 'jerusalem', 620, 0); } catch (\RuntimeException $e) { $staleVersion = true; }
+check($staleVersion, 'Concurrent overwrites prevented');
+approve_fare_draft((int)$owner['id'], 'jerusalem', (int)$pending['version']);
+$approved = query_one('SELECT * FROM admin_fare_changes WHERE route_id = ?', ['jerusalem']);
+check($approved['state'] === 'approved' && (int)$approved['baseline_amount'] === 550, 'Approval preserves published baseline');
+ob_start(); render_pricing($identity); $priceHtml = ob_get_clean();
+check(str_contains($priceHtml, 'Jerusalem') && str_contains($priceHtml, '₪600'), 'Reviewed proposal displayed without live claim');
 ob_start();
 render_header('Dashboard', $identity, 'dashboard');
 render_dashboard($identity);
