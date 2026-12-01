@@ -53,6 +53,35 @@ non-secret and may be committed. The final `config.php` is created
    login, invalid login, log out and restricted viewer access. Check mobile
    layout and inspect response headers for `noindex` and `no-store`.
 
+## Secure shell input when PHP system() is disabled
+
+Use this Bash wrapper on the server if direct interactive setup cannot hide
+terminal input. The password is read silently by Bash, not printed or placed
+in the PHP command-line arguments, and is passed over standard input.
+
+```bash
+(
+set +x
+set -o pipefail
+read -r -p "Initial owner username: " owner_name || exit 1
+read -r -s -p "Initial owner password: " owner_password || exit 1
+printf '\n'
+printf '%s\n%s\n' "$owner_name" "$owner_password" | php "$HOME/domains/israel-taxi.com/private-admin/bin/install.php"
+result=$?
+unset owner_name owner_password
+exit "$result"
+)
+```
+
+Do not enable disabled PHP functions or enter passwords in a command line.
+Existing owner accounts are never reset by this installer.
+
+If the web controller encounters an unexpected failure, inspect
+`private-admin/controller-errors.log` over SSH if present, or the configured
+PHP error log. The private diagnostic contains only exception class and
+source file/line, not credentials or request contents. Do not expose it
+through the webroot.
+
 ## After the login is verified
 
 - **Incoming messages:** connect the existing Hostinger PHP form handler

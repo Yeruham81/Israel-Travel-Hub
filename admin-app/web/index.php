@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use ITH\Admin\CsrfRejected;
 use function ITH\Admin\{web_security, session_start_securely, current_user, render_login,
     render_header, render_module, render_footer, assert_post_csrf, text_input, password_input,
     login, handle_action, export_registry, export_approved_fares, require_permission, notice, redirect};
@@ -19,9 +20,9 @@ session_start_securely();
 try {
     $user = current_user();
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+        assert_post_csrf();
         $action = text_input('action', 50);
         if ($action === 'login') {
-            assert_post_csrf();
             $username = text_input('username', 64);
             $password = password_input('password');
             if (login($username, $password)) redirect('dashboard');
@@ -67,8 +68,17 @@ try {
     render_header($titles[$module], $user, $module);
     render_module($module, $user);
     render_footer($user);
+} catch (CsrfRejected $error) {
+    http_response_code(403);
+    echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Request rejected</title><body><main><h1>Request rejected</h1><p>Your security check could not be completed. Reload the administration page and try again.</p><p><a href="/admin/">Return to administration</a></p></main></body></html>';
 } catch (Throwable $error) {
-    error_log('ITH admin controller error: ' . get_class($error));
+    // Diagnostic metadata only: never log request contents, credentials or exception messages.
+    $diagnostic = 'ITH admin controller error: ' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine();
+    error_log($diagnostic);
+    $privateLog = dirname(__DIR__, 2) . '/private-admin/controller-errors.log';
+    if (!is_link($privateLog) && (!is_file($privateLog) || @filesize($privateLog) < 1_000_000)) {
+        @error_log(gmdate('c') . ' ' . $diagnostic . PHP_EOL, 3, $privateLog);
+    }
     if (!headers_sent()) http_response_code(503);
     echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Admin temporarily unavailable</title><body><main style="max-width:40rem;margin:5rem auto;font-family:system-ui"><h1>Administration temporarily unavailable</h1><p>A secure service or database configuration is unavailable. Please check the private setup and server logs.</p></main></body></html>';
 }
