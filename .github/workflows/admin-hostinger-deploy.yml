@@ -117,6 +117,10 @@ jobs:
             admin-app/private/bin/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/"
           rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/private/schema.sql "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/schema.sql"
+          # Copy only the non-secret template into the private folder.
+          # Never overwrite a server-created config.php containing credentials.
+          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            admin-app/private/config.example.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/config.example.php"
           rsync -rltvz --exclude='/.htaccess' --exclude='*.bak' \
             -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/web/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$WEB/"
