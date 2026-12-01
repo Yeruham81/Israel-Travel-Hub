@@ -17,6 +17,9 @@ function handle_action(array $user): never {
     }
     if ($action === 'enquiry') {
         require_permission($user, 'inbox');
+        if (!can_update_enquiry($user)) {
+            throw new RuntimeException('This role may view messages but cannot change their status or notes.');
+        }
         $status = allowed(text_input('status', 16), ['new','read','replied','closed']);
         $note = text_input('private_note', 4000);
         if ($id < 1 || !query_one('SELECT id FROM admin_enquiries WHERE id = ?', [$id])) {
