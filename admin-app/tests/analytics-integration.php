@@ -407,3 +407,82 @@ check((int)$cjSaved['run_id']===$cjRefresh && $cjActual===$cjExpected,'CJ precis
 check(query_count('admin_analytics_daily')===9,'CJ independent daily snapshot');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Existing project statistics unchanged');
 fwrite(STDOUT,"PASS: CJ opt-in activation, exact website scope, pagination, signed USD corrections and repeat-safe storage\n");
+
+require dirname(__DIR__).'/private/src/AnalyticsScheduler.php';
+$scheduleCfg=['enabled'=>true,'ga4'=>'123','gsc'=>'sc-domain:example.com','bing'=>'https://example.com/',
+    'tp-stats'=>'12345','awin-publisher'=>'123456','awin-regions'=>['GB'],'include-cj'=>false];
+$scheduled=analytics_schedule_sources($scheduleCfg,static function(){ throw new RuntimeException('CJ must not be read'); });
+check(count($scheduled)===8 && !in_array('cj',array_column($scheduled,0),true),'Scheduler excludes disabled CJ');
+check(analytics_schedule_sources(['enabled'=>false])===[],'Disabled scheduler makes no plan');
+check(analytics_schedule_config($cjMissing)===[],'Absent scheduler config disables collection');
+$rejected=false;
+try { analytics_schedule_sources(array_replace($scheduleCfg,['awin-regions'=>['GB','GB']])); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'Duplicate regional jobs rejected');
+$withCj=analytics_schedule_sources(array_replace($scheduleCfg,['include-cj'=>true]),static fn()=> '123456:654321');
+check(count($withCj)===9 && end($withCj)===['cj','123456:654321'],'Explicit dual CJ opt-in');
+$now=new \DateTimeImmutable('2026-12-01T22:30:00Z');
+$jobs=analytics_schedule_jobs($scheduled,$now);
+foreach ($jobs as $j) check($j['day']>=ANALYTICS_START,'Scheduler respects reporting start');
+$financeJobs=array_values(array_filter($jobs,static fn($j)=>$j['source']==='tp-finance'));
+check(count($financeJobs)===1 && $financeJobs[0]['day']==='2026-12-02','Finance only current Israel day');
+$gscJobs=array_values(array_filter($jobs,static fn($j)=>$j['source']==='gsc'));
+check(count($gscJobs)===1 && $gscJobs[0]['day']==='2026-12-01','Source-local Pacific date');
+$futureJobs=analytics_schedule_jobs($scheduled,new \DateTimeImmutable('2027-05-01T12:00:00Z'));
+check(count(array_filter($futureJobs,static fn($j)=>$j['source']==='tp-stats'))===90,'Bounded affiliate refresh dates');
+check(count(array_filter($futureJobs,static fn($j)=>$j['source']==='ga4'))===8,'Bounded traffic refresh dates');
+$sample=['source'=>'ga4','property'=>'123','day'=>'2026-12-01','age'=>0,'interval'=>43200];
+$key='ga4|123|2026-12-01';
+$attempt=['status'=>'data','started_at'=>'2026-12-01 22:05:00','finished_at'=>'2026-12-01 22:05:03'];
+check(analytics_schedule_due([$sample],[$key=>$attempt],$now)===[],'Fresh report not queried again');
+check(count(analytics_schedule_due([$sample],[$key=>array_replace($attempt,['finished_at'=>'2026-11-30 21:00:00'])],$now))===1,'Report from an earlier UTC window is due');
+check(analytics_schedule_due([$sample],[$key=>array_replace($attempt,['status'=>'failed'])],$now)===[],'Failed report backs off until next UTC window');
+check(count(analytics_schedule_due([$sample],[$key=>$attempt],$now,true))===1,'Manual refresh bypasses scheduled cadence');
+check(analytics_schedule_due([$sample],[$key=>array_replace($attempt,['finished_at'=>'2026-12-01 22:28:00'])],$now,true)===[],'Manual rapid repeat suppressed');
+check(analytics_schedule_due([array_replace($sample,['age'=>2])],[],$now,true)===[],'Manual refresh excludes older historical dates');
+check(analytics_schedule_due([$sample],[$key=>['status'=>'running','started_at'=>'2026-12-01 22:00:00','finished_at'=>null]],$now,true)===[],'Manual refresh respects active run');
+$weekly=array_replace($sample,['age'=>4,'interval'=>604800]);
+$monthly=array_replace($sample,['age'=>20,'interval'=>2592000]);
+check(analytics_schedule_due([$weekly],[$key=>array_replace($attempt,['finished_at'=>'2026-11-30 12:00:00'])],$now)===[],'Recent history weekly not daily');
+check(count(analytics_schedule_due([$weekly],[$key=>array_replace($attempt,['finished_at'=>'2026-11-25 12:00:00'])],$now))===1,'Weekly history due');
+check(analytics_schedule_due([$monthly],[$key=>array_replace($attempt,['finished_at'=>'2026-11-25 12:00:00'])],$now)===[],'Older history not refreshed weekly');
+check(count(analytics_schedule_due([$monthly],[$key=>array_replace($attempt,['finished_at'=>'2026-11-02 12:00:00'])],$now))===1,'Older history due after thirty calendar days');
+check(analytics_schedule_due([$sample],[$key=>array_replace($attempt,['finished_at'=>'2026-12-01 21:59:00'])],$now)===[],'Israel midnight does not create an extra UTC sync window');
+$morning=new \DateTimeImmutable('2026-12-02T04:00:00Z');
+$evening=new \DateTimeImmutable('2026-12-02T16:00:00Z');
+$beforeEvening=new \DateTimeImmutable('2026-12-02T15:59:59Z');
+$morningAttempt=array_replace($attempt,['started_at'=>'2026-12-02 04:00:00','finished_at'=>'2026-12-02 04:04:59']);
+check(count(analytics_schedule_due([$sample],[$key=>$attempt],$morning))===1,'Morning UTC window eligible after previous evening');
+check(analytics_schedule_due([$sample],[$key=>$morningAttempt],$beforeEvening)===[],'No additional automatic refresh within morning window');
+check(count(analytics_schedule_due([$sample],[$key=>$morningAttempt],$evening))===1,'Evening UTC window eligible despite late morning completion');
+check(count(analytics_schedule_due([array_replace($sample,['age'=>1])],[$key=>$morningAttempt],$evening))===1,'Yesterday follows same two-window cadence');
+check(count(analytics_schedule_due([$sample],[$key=>array_replace($morningAttempt,['status'=>'failed'])],$evening))===1,'Failed morning attempt eligible in evening');
+check(count(analytics_schedule_due([$weekly],[$key=>array_replace($morningAttempt,['status'=>'failed'])],$evening))===1,'Historical failure eligible in next window');
+check(analytics_schedule_due([$weekly],[$key=>$morningAttempt],$evening)===[],'Successful weekly history not refreshed in evening');
+check(analytics_schedule_due([$monthly],[$key=>$morningAttempt],$evening)===[],'Successful monthly history not refreshed in evening');
+check(analytics_schedule_slot($beforeEvening->getTimestamp())+1===analytics_schedule_slot($evening->getTimestamp()),'Exact UTC window boundary');
+check(analytics_schedule_slot($morning->getTimestamp())+1===analytics_schedule_slot($evening->getTimestamp()),'Twelve-hour UTC window spacing');
+foreach ($jobs as $j) if ($j['age']<=1) check($j['interval']===ANALYTICS_RECENT_INTERVAL,'Recent jobs use twelve-hour policy');
+check(ANALYTICS_BATCH_LIMIT===48 && ANALYTICS_BATCH_SECONDS===300,'Per-batch workload bounded');
+check(count(analytics_schedule_due([$sample],[$key=>['status'=>'running','started_at'=>'2026-12-01 20:00:00','finished_at'=>null]],$now))===1,'Interrupted run can be retried');
+$lasts=analytics_schedule_attempts($pdo,[['cj',$cjProperty]]);
+check($lasts['cj|'.$cjProperty.'|'.$day]['status']==='failed','Latest attempt from existing audit table');
+$log=[];
+$runJobs=[
+    ['source'=>'tp-stats','day'=>$day,'property'=>'12345'],
+    ['source'=>'tp-finance','day'=>$day,'property'=>'account'],
+    ['source'=>'ga4','day'=>$day,'property'=>'123'],
+    ['source'=>'gsc','day'=>$day,'property'=>'sc-domain:example.com'],
+];
+$batchResult=analytics_schedule_run($runJobs,static function($job){
+    if ($job['source']==='tp-stats') throw new AnalyticsRemoteError('http_429');
+    return 'data';
+},static fn()=>true,static function($line) use (&$log){$log[]=$line;},2);
+check($batchResult===['attempted'=>2,'data'=>1,'empty'=>0,'failed'=>1,'skipped'=>0,'deferred'=>2],'Bounded attempts; provider failure defers related source and allows unrelated provider');
+check(count($log)===2 && str_contains($log[0],'http_429'),'Safe failure log');
+$deferred=analytics_schedule_run($runJobs,static function(){throw new RuntimeException('must not run');},static fn()=>false,static function(){});
+check($deferred['attempted']===0 && $deferred['deferred']===4,'Time budget respected');
+$lockFile=tempnam(sys_get_temp_dir(),'ith-analytics-lock-');
+$first=analytics_schedule_lock($lockFile);
+check(is_resource($first) && analytics_schedule_lock($lockFile)===null,'Concurrent batch prevented');
+flock($first,LOCK_UN); fclose($first); unlink($lockFile);
+fwrite(STDOUT,"PASS: analytics scheduler opt-in, source dates, twice-daily UTC windows, bounded refresh, retry isolation and exclusive lock\n");

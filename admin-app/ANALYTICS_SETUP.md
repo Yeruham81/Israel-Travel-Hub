@@ -1,7 +1,7 @@
-# Private analytics ingestion — stages 1–6
+# Private analytics ingestion — stages 1–7
 
 This is CLI-only, read-only Google, Bing, Travelpayouts project statistics, account finance, Awin and optional CJ ingestion;
-there is no analytics UI, cron job or public endpoint in these stages. The
+there is no analytics UI or public endpoint. Cron activation is a separate manual step. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
 After separately approved admin deployment and a verified private database
@@ -40,7 +40,7 @@ GSC report is web search only, not an AI citation report.
 
 The CI uses a disposable MySQL and mock provider response only. The first
 live sync must run on Hostinger after approval. No cron is installed yet.
-Later stages: refresh scheduler/monitoring,
+Later stages: scheduler monitoring UI,
 owner-authorized UI, range-specific aggregation, AI referral vs citation
 separation and retention. Do not infer AI citations from referral traffic.
 
@@ -168,3 +168,73 @@ CJ call has been verified, and no actual CID/PID has been supplied yet.
 References:
 - https://docs.cj.com/docs/pub-commissiondetail-api
 - https://docs.cj.com/docs/pub-commissiondetail-parameters
+
+## Stage 7: private twice-daily scheduler
+
+After deployment create analytics-schedule.json in private-admin, mode 600.
+Absent file or explicit enabled:false means no requests. Use real property IDs:
+
+    {"enabled":true,"ga4":"GA4_ID","gsc":"sc-domain:EXAMPLE","bing":"https://EXAMPLE/","tp-stats":"PROJECT_ID","awin-publisher":"PUBLISHER_ID","awin-regions":["GB"],"include-cj":false}
+
+The CJ scheduler requires both include-cj:true and enabled private cj-config.json.
+No credentials are included in the schedule config. Run first:
+
+    php bin/analytics-batch.php --dry-run
+    php bin/analytics-batch.php
+
+Dry run lists candidate dates without DB or API calls. Live run uses existing
+analytics run history to determine due reports. Schedule the absolute CLI PHP
+and absolute private script path twice per day in hPanel only after the manual live
+run succeeds. A private exclusive flock prevents concurrent scheduled batches.
+Manual single-source refresh remains available and existing run ordering
+protects against older results overwriting newer ones.
+
+Today and yesterday are eligible once per twelve-hour UTC window beginning
+at 04:00 or 16:00 UTC; dates aged two through seven days retain their weekly
+Israel-calendar refresh, and older dates retain their thirty-calendar-day
+refresh within the configured windows. One Hostinger cron definition runs
+twice per day, independently of GitHub Actions, including for private repos.
+Fixed UTC window IDs avoid cadence drift caused by execution duration.
+A successful manual refresh in the same window also satisfies the recent
+report's cadence. Report dates retain their existing source time zones.
+Traffic sources use eight calendar dates (including today); TP statistics,
+Awin transactions and enabled CJ use ninety; TP payouts use thirty; current
+finance only today. No dates before 2026-12-01. Dates use each collector's
+existing date convention, not a global Israel-day reinterpretation. Older
+than the rolling window requires explicit manual single-source refresh;
+settlement can take longer than ninety days. Recent due dates are prioritized,
+then older least recently attempted dates. A run attempts at most 48 reports
+with a 300-second cooperative HTTP budget. Deferred dates are reconsidered
+on subsequent scheduled runs; completion of all due dates is not guaranteed
+within one batch. A failure defers further related-provider requests for
+that batch and becomes eligible in the next UTC window. Other
+providers can continue. Interrupted running records retry after two hours. Existing audit tables record attempted collection; no new schema or
+retention deletions. A skipped/deferred task is not an attempted API call.
+The batch exits nonzero if any attempted report fails. Log output is bounded
+and contains only source/day/status/error category, not keys or response data.
+Do not enable a recurring unbounded append-only log without rotation. Monitor
+via the existing run history and the forthcoming dashboard; there is no
+email alerting or monitoring UI in this stage.
+
+For an on-demand batch, independent of the scheduled cadence, run:
+
+    php bin/analytics-batch.php --refresh
+
+This refreshes today's and yesterday's reports for enabled sources, including
+only today's finance snapshot, using the same lock and bounded budget. It
+respects the two-hour running-record grace period, five-minute repeat cooldown
+and fifteen-minute failure cooldown. Older dates can still be explicitly
+refreshed with the existing analytics-sync CLI. A future owner-only dashboard
+Refresh data action should reuse this policy, require POST and CSRF checks,
+and show last successful collection, partial results and any deferred work.
+The web button and its execution mechanism are not implemented in this stage;
+do not expose a CLI script as a public HTTP route or run a five-minute batch
+inside a browser request.
+
+Recommended production schedule: one Hostinger cron definition using
+0 4,16 * * * in UTC, at 04:00 and 16:00 UTC (06:00 and 18:00 Israel
+winter time; 07:00 and 19:00 summer time), using the actual PHP CLI path
+and private script path. Confirm the hPanel cron timezone before activation. The five-minute cooperative HTTP budget is not a
+verified hosting-enforced CLI limit; deferred reports remain eligible on
+subsequent runs. Verify resource usage and elapsed time on Hostinger before
+revising the limit. No GitHub Actions runner is required for collection.
