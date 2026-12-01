@@ -1,6 +1,6 @@
-# Private analytics ingestion — stages 1–3
+# Private analytics ingestion — stages 1–4
 
-This is CLI-only, read-only Google, Bing and Travelpayouts project statistics ingestion;
+This is CLI-only, read-only Google, Bing, Travelpayouts project statistics and account finance ingestion;
 there is no analytics UI, cron job or public endpoint in these stages. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
@@ -13,6 +13,8 @@ backup, run over SSH (never in the public webroot):
     php bin/analytics-sync.php gsc 2026-12-01 sc-domain:EXAMPLE
     php bin/analytics-sync.php bing 2026-12-01 https://EXAMPLE/
     php bin/analytics-sync.php tp-stats 2026-12-01 PROJECT_ID
+    php bin/analytics-sync.php tp-finance "$(TZ=Asia/Jerusalem date +%F)" account
+    php bin/analytics-sync.php tp-payouts 2026-12-01 account
 
 Use the existing private google-analytics-service-account.json with
 read-only access to the two properties. File stays outside public_html and
@@ -36,8 +38,7 @@ GSC report is web search only, not an AI citation report.
 
 The CI uses a disposable MySQL and mock provider response only. The first
 live sync must run on Hostinger after approval. No cron is installed yet.
-Later stages: Travelpayouts Finance separate
-account scope, Awin publisher reporting, refresh scheduler/monitoring,
+Later stages: Awin publisher reporting, refresh scheduler/monitoring,
 owner-authorized UI, range-specific aggregation, AI referral vs citation
 separation and retention. Do not infer AI citations from referral traffic.
 
@@ -73,8 +74,28 @@ booking price totals. Money is stored as exact decimal strings, not floats.
 Report date timezone is provider-defined, not assumed to be Israel time.
 These are action counts, not necessarily unique reservations or visitors;
 widget inits are not unique impressions. Paid profit is not bank payouts.
-No campaign breakdown or account-level Finance information is collected yet.
+No campaign breakdown is collected yet. Account-level Finance is separate from these project metrics.
 The query grouping and parser are tested with fixtures; first live run
 is required to confirm actual response types and availability.
 
 Reference: https://support.travelpayouts.com/hc/en-us/articles/360019864079-API-of-affiliate-programs-booking-statistics
+
+## Travelpayouts account finance
+
+The same private token reads finance/v2/get_user_balance, get_user_next_payout
+and get_user_payments. The source key is account (token-defined, not a
+verified numeric account ID). Never attribute these totals to a project.
+Balance and next payout are current USD snapshots, dated by collection day
+in Asia/Jerusalem; only the current date is permitted and midnight crossings
+are rejected. Do not sum balance or next payout across days. Payout history
+is a separate dated source, based on the provider's paid_at calendar date
+(unknown timezone), filtered locally to the requested date starting 2026-12-01.
+USD, EUR and RUB payout counts and totals are stored independently, without
+currency conversion or float arithmetic. Unknown currencies, negative payout
+amounts, duplicate UUIDs, invalid or oversized responses fail safely rather
+than yield partial totals. Entirely empty history is recorded as empty, not
+zero; nonempty valid history with no matching date yields zero. No individual
+payment IDs, payment methods, comments, booking details or old rows are stored.
+No schema changes are required. Do not add account payouts to site commissions.
+
+Reference: https://support.travelpayouts.com/hc/en-us/articles/5169505760402-API-of-affiliates-balance-and-payment

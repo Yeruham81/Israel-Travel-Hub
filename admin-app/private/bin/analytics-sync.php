@@ -7,6 +7,7 @@ require dirname(__DIR__) . '/src/AnalyticsStorage.php';
 require dirname(__DIR__) . '/src/AnalyticsGoogle.php';
 require dirname(__DIR__) . '/src/AnalyticsBing.php';
 require dirname(__DIR__) . '/src/AnalyticsTravelpayouts.php';
+require dirname(__DIR__) . '/src/AnalyticsTravelpayoutsFinance.php';
 $run = null;
 try {
     if ($argc !== 4) throw new \RuntimeException('usage');
@@ -21,6 +22,10 @@ try {
         $report = analytics_bing_report($property,$day,analytics_bing_key(),$http);
     } elseif ($source === 'tp-stats') {
         $report = analytics_tp_report($property,$day,analytics_tp_token(),$http);
+    } elseif ($source === 'tp-finance') {
+        $report = analytics_tp_finance_report($day,analytics_tp_token(),$http);
+    } elseif ($source === 'tp-payouts') {
+        $report = analytics_tp_payouts_report($day,analytics_tp_token(),$http);
     } else {
         $token = analytics_google_token($source,$http);
         $report = analytics_google_report($source,$property,$day,$token,$http);
@@ -35,6 +40,6 @@ try {
         try { analytics_fail($pdo,$run,$code); } catch (\Throwable $ignored) {}
     }
     fwrite(STDERR, "Analytics sync failed ($code). No credentials or response bodies printed.\n");
-    fwrite(STDERR, "Usage: php analytics-sync.php ga4|gsc|bing|tp-stats YYYY-MM-DD PROPERTY\n");
+    fwrite(STDERR, "Usage: php analytics-sync.php ga4|gsc|bing|tp-stats|tp-finance|tp-payouts YYYY-MM-DD PROPERTY\n");
     exit(1);
 }
