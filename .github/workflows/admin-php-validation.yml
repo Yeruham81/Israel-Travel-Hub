@@ -3,13 +3,13 @@ name: Admin - PHP security and schema validation
 on:
   pull_request:
     paths:
-      - 'admin-app/**'
-      - 'scripts/admin/**'
-      - 'src/data/transport-basics.ts'
-      - '.github/workflows/admin-php-validation.yml'
+      - "admin-app/**"
+      - "scripts/admin/**"
+      - "src/data/transport-basics.ts"
+      - ".github/workflows/admin-php-validation.yml"
   push:
     branches:
-      - 'feature/admin-dashboard-main-sync-20261201'
+      - "feature/admin-dashboard-main-sync-20261201"
 
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
       - name: Set up supported PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: "8.3"
           extensions: pdo_mysql, mbstring
           coverage: none
       - name: PHP lint
@@ -70,7 +70,7 @@ jobs:
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: "8.3"
           extensions: pdo_mysql, mbstring
           coverage: none
       - name: Provision temporary, non-production database configuration
