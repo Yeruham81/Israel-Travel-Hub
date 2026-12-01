@@ -1,0 +1,41 @@
+name: Temporary domain inventory (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit-temporary-domain-inventory.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    if: github.head_ref == 'audit/temporary-domain-inventory' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Inventory tracked text files
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Scan all tracked text, including hidden configuration and archived documentation.
+          # Split the hostname in the scanner itself to avoid a self-match.
+          needle='saddlebrown-guanaco-454061'
+          suffix='hostinger''site.com'
+          mkdir -p /tmp/domain-inventory
+          git ls-files > /tmp/domain-inventory/tracked-files.txt
+          git grep -n -I -i -E "$needle|$suffix" -- . > /tmp/domain-inventory/matches.txt || test "$?" = 1
+          git grep -l -I -i -E "$needle|$suffix" -- . > /tmp/domain-inventory/matching-files.txt || test "$?" = 1
+          echo "Tracked files: $(wc -l < /tmp/domain-inventory/tracked-files.txt)"
+          echo "Matching lines: $(wc -l < /tmp/domain-inventory/matches.txt)"
+          echo "Matching files: $(wc -l < /tmp/domain-inventory/matching-files.txt)"
+          cat /tmp/domain-inventory/matches.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporary-domain-inventory
+          path: /tmp/domain-inventory/
+          retention-days: 30
