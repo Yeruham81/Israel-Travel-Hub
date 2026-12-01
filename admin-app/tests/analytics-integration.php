@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace ITH\Admin;
+
+use RuntimeException;
 // Loaded by the disposable MySQL integration suite only.
 require dirname(__DIR__) . '/private/src/AnalyticsStorage.php';
 require dirname(__DIR__) . '/private/src/AnalyticsGoogle.php';
