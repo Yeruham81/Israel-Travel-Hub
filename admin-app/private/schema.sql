@@ -87,6 +87,22 @@ CREATE TABLE IF NOT EXISTS admin_seo_overrides (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Approved fare changes are publication PROPOSALS; the current static
+-- site remains unchanged until a separately reviewed build is deployed.
+CREATE TABLE IF NOT EXISTS admin_fare_changes (
+  route_id VARCHAR(40) NOT NULL PRIMARY KEY,
+  baseline_amount INT UNSIGNED NOT NULL,
+  proposed_amount INT UNSIGNED NOT NULL,
+  state ENUM('draft','approved') NOT NULL DEFAULT 'draft',
+  version INT UNSIGNED NOT NULL DEFAULT 1,
+  updated_by BIGINT UNSIGNED NOT NULL,
+  approved_by BIGINT UNSIGNED NULL,
+  approved_at DATETIME NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX ix_fares_state (state, updated_at),
+  CHECK (proposed_amount BETWEEN 100 AND 15000)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE IF NOT EXISTS admin_job_events (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   job_name VARCHAR(160) NOT NULL,
