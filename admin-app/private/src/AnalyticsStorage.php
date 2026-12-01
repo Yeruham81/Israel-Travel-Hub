@@ -11,14 +11,17 @@ function analytics_source(string $source): array {
     return match ($source) {
         'ga4' => ['sessions','activeUsers','screenPageViews'],
         'gsc' => ['clicks','impressions','ctr','position'],
+        'bing' => ['clicks','impressions'],
         default => throw new RuntimeException('unsupported_source'),
     };
 }
 function analytics_identity(string $source, string $property, string $day): void {
     analytics_source($source);
-    $valid = $source === 'ga4'
-        ? preg_match('/^[1-9][0-9]{0,19}$/D', $property)
-        : preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property);
+    $valid = match ($source) {
+        'ga4' => preg_match('/^[1-9][0-9]{0,19}$/D', $property),
+        'gsc' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
+        'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
+    };
     if (!$valid) throw new RuntimeException('invalid_property');
     if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $day, $m)
         || !checkdate((int)$m[2], (int)$m[3], (int)$m[1]) || $day < ANALYTICS_START) {
@@ -67,7 +70,8 @@ function analytics_metrics(string $source, array $metrics): array {
 }
 function analytics_publish(PDO $pdo, int $run, string $timezone, ?array $metrics): void {
     if ($timezone !== 'provider-defined') {
-        if (!in_array($timezone, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true) && $timezone !== 'UTC') {
+        if (!in_array($timezone, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true) && $timezone !== 'UTC'
+            && !preg_match('~^[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00)$~D', $timezone)) {
             throw new RuntimeException('invalid_source_timezone');
         }
     }

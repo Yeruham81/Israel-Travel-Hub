@@ -1,7 +1,7 @@
-# Private analytics ingestion — stage 1
+# Private analytics ingestion — stages 1–2
 
-This is a CLI-only, read-only Google integration; there is no analytics UI,
-cron job, public endpoint, Bing or affiliate collector in this stage. The
+This is a CLI-only, read-only Google and Bing integration; there is no analytics UI,
+cron job, public endpoint or affiliate collector in these stages. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
 After separately approved admin deployment and a verified private database
@@ -11,6 +11,7 @@ backup, run over SSH (never in the public webroot):
     php bin/analytics-install.php
     php bin/analytics-sync.php ga4 2026-12-01 GA4_PROPERTY_ID
     php bin/analytics-sync.php gsc 2026-12-01 sc-domain:EXAMPLE
+    php bin/analytics-sync.php bing 2026-12-01 https://EXAMPLE/
 
 Use the existing private google-analytics-service-account.json with
 read-only access to the two properties. File stays outside public_html and
@@ -34,7 +35,7 @@ GSC report is web search only, not an AI citation report.
 
 The CI uses a disposable MySQL and mock provider response only. The first
 live sync must run on Hostinger after approval. No cron is installed yet.
-Later stages: Bing, Travelpayouts Statistics project scope, Finance separate
+Later stages: Travelpayouts Statistics project scope, Finance separate
 account scope, Awin publisher reporting, refresh scheduler/monitoring,
 owner-authorized UI, range-specific aggregation, AI referral vs citation
 separation and retention. Do not infer AI citations from referral traffic.
@@ -43,3 +44,18 @@ Google API references:
 - https://developers.google.com/identity/protocols/oauth2/service-account
 - https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport
 - https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+
+## Bing traffic
+
+Uses the already configured private bing-webmaster-token.txt (mode 600).
+The official GetRankAndTrafficStats JSON endpoint returns its own daily history;
+the collector only stores the requested date, never before the agreed start.
+It uses the date offset encoded in the response; this is not proof of an IANA
+reporting timezone. Empty dates have unknown provider timezone. No new schema
+migration is needed on an already initialized analytics installation.
+Bing traffic covers all verticals (including Chat), per Microsoft documentation.
+Keep it separate from GSC web-only data and AI citation reporting. CTR, if shown
+later, is calculated from sums of clicks and impressions; undefined for zero
+impressions. This endpoint does not provide a standalone citation count.
+
+Reference: https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.getrankandtrafficstats?view=bing-webmaster-dotnet

@@ -6,14 +6,13 @@ use RuntimeException;
 
 final class AnalyticsRemoteError extends RuntimeException {}
 
-function analytics_http(string $url, array $headers, string $body): array {
+function analytics_http(string $url, array $headers, ?string $body): array {
     if (!function_exists('curl_init')) throw new AnalyticsRemoteError('configuration');
     $handle = curl_init($url);
     if ($handle === false) throw new AnalyticsRemoteError('transport');
     $received = '';
     try {
         curl_setopt_array($handle, [
-            CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
@@ -23,7 +22,7 @@ function analytics_http(string $url, array $headers, string $body): array {
                 $received .= $chunk;
                 return strlen($chunk);
             },
-        ]);
+        ] + ($body === null ? [CURLOPT_HTTPGET => true] : [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body]));
         $ok = curl_exec($handle);
         $status = (int)curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         if ($ok === false) throw new AnalyticsRemoteError('transport');
@@ -46,7 +45,7 @@ function analytics_b64url(string $value): string {
     return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
 }
 function analytics_google_token(string $source, callable $http): string {
-    analytics_source($source);
+    if (!in_array($source, ['ga4','gsc'], true)) throw new RuntimeException('unsupported_source');
     $file = dirname(__DIR__) . '/google-analytics-service-account.json';
     if (!is_file($file) || !is_readable($file) || !function_exists('openssl_sign')) {
         throw new AnalyticsRemoteError('configuration');
@@ -81,6 +80,7 @@ function analytics_google_token(string $source, callable $http): string {
     return $token;
 }
 function analytics_google_report(string $source, string $property, string $day, string $token, callable $http): array {
+    if (!in_array($source, ['ga4','gsc'], true)) throw new RuntimeException('unsupported_source');
     analytics_identity($source,$property,$day);
     if ($source === 'ga4') {
         $url = 'https://analyticsdata.googleapis.com/v1beta/properties/' . $property . ':runReport';
@@ -96,7 +96,7 @@ function analytics_google_report(string $source, string $property, string $day, 
     return analytics_google_parse($source,$day,$response);
 }
 function analytics_google_parse(string $source, string $day, array $response): array {
-    analytics_source($source);
+    if (!in_array($source, ['ga4','gsc'], true)) throw new RuntimeException('unsupported_source');
     $rows = array_key_exists('rows', $response) ? $response['rows'] : [];
     if (!is_array($rows) || !array_is_list($rows) || count($rows) > 1) throw new AnalyticsRemoteError('invalid_response');
     if ($source === 'ga4') {
