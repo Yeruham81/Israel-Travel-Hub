@@ -162,3 +162,17 @@ processing status; **it does not send replies**. The business email account
 remains the exclusive channel for responding to customers. Messages are visible
 only after the existing trusted form PHP endpoint is connected to this
 supplemental database. Historic email content is not automatically imported.
+
+## Narrow fare editor (pilot)
+
+The `Starting fares` menu provides a closed, typed registry for the 11
+Ben Gurion Airport private-transfer starting prices already published in
+`src/data/transport-basics.ts`. It displays source values and accepts draft
+whole-NIS proposals only within ₪100–₪15,000. Editing a draft never changes
+React, layout, other prices, public HTML, or the email handler.
+
+Owner/admin can approve a version-checked draft. The authenticated
+`/admin/?export=pricing` endpoint downloads a reviewed JSON change set.
+This **does not publish** to Hostinger. The GitHub validation and static build
+connection is needed before an approved fare can become live. Regulated
+meter tariffs are deliberately not editable through this panel.
