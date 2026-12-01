@@ -33,5 +33,38 @@ verify(rejects(fn() => allowed('super_admin', ['admin','editor','viewer'])), 'Un
 verify(rejects(fn() => validate_new_user('bad name', 'a-long-test-password', 'editor')), 'Invalid user handle blocked');
 verify(rejects(fn() => validate_new_user('validname', 'short', 'editor')), 'Weak account password blocked');
 
-verify(strpos(file_get_contents(dirname(__DIR__) . '/web/.htaccess'), 'DirectoryIndex index.php') !== false, 'PHP entrypoint configured');
+$htaccess = file_get_contents(dirname(__DIR__) . '/web/.htaccess');
+verify(strpos($htaccess, 'DirectoryIndex index.php') !== false, 'PHP entrypoint configured');
+verify(ADMIN_REFERRER_POLICY === 'same-origin', 'Browser POST retains same-origin Origin');
+verify(str_contains($htaccess, 'Header always set Referrer-Policy "' . ADMIN_REFERRER_POLICY . '"'), 'Apache and PHP referrer policies agree');
+$_SESSION = ['csrf' => str_repeat('a', 64)];
+$_SERVER['REQUEST_METHOD'] = 'POST';
+$_SERVER['HTTP_HOST'] = 'www.israel-taxi.com';
+$_POST = ['csrf' => $_SESSION['csrf']];
+$_SERVER['HTTP_ORIGIN'] = 'https://www.israel-taxi.com';
+assert_post_csrf();
+foreach (['null', 'https://foreign.example', 'http://www.israel-taxi.com', 'https://www.israel-taxi.com:444'] as $origin) {
+    $_SERVER['HTTP_ORIGIN'] = $origin;
+    try {
+        assert_post_csrf();
+        verify(false, 'Untrusted Origin must be rejected');
+    } catch (CsrfRejected $error) {
+        verify(true, 'Untrusted Origin rejected');
+    }
+}
+$_SERVER['HTTP_ORIGIN'] = 'https://www.israel-taxi.com';
+$_POST['csrf'] = str_repeat('b', 64);
+try {
+    assert_post_csrf();
+    verify(false, 'Mismatched CSRF must be rejected');
+} catch (CsrfRejected $error) {
+    verify(true, 'Mismatched CSRF rejected');
+}
+unset($_SERVER['HTTP_ORIGIN']);
+$_POST['csrf'] = $_SESSION['csrf'];
+assert_post_csrf(); // Non-browser clients still require the session token.
+$_SERVER['REQUEST_METHOD'] = 'GET';
+verify(rejects(fn() => assert_post_csrf()), 'Non-POST request rejected');
+$_POST = [];
+$_SESSION = [];
 fwrite(STDOUT, "PASS: PHP admin roles, path safety, passwords and entrypoint security\n");
