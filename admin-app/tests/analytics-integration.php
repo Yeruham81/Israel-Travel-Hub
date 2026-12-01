@@ -161,7 +161,15 @@ analytics_publish($pdo,$tpEmptyRun,'provider-defined',null);
 $tpFailed=analytics_begin($pdo,'tp-stats',$tpProject,$day);
 analytics_fail($pdo,$tpFailed,'http_429');
 $tpSaved=query_one("SELECT * FROM admin_analytics_daily WHERE source='tp-stats'");
-check((int)$tpSaved['run_id']===$tpRefresh && json_decode($tpSaved['metrics_json'],true)===$tpUpdated,'Exact decimals survive refresh and errors');
+check((int)$tpSaved['run_id']===$tpRefresh && $tpSaved['status']==='data','Latest successful snapshot survives empty and failed refreshes');
+$tpActual=json_decode($tpSaved['metrics_json'],true,32,JSON_THROW_ON_ERROR);
+check(is_array($tpActual),'Saved statistics metrics are an object');
+$tpExpected=$tpUpdated;
+// MySQL JSON object key order is not preserved. Compare keys and exact
+// string values after sorting; no numeric coercion or rounding.
+ksort($tpActual,SORT_STRING);
+ksort($tpExpected,SORT_STRING);
+check($tpActual===$tpExpected,'Exact decimals survive refresh and errors');
 check(query_count('admin_analytics_daily')===4,'Independent project daily snapshot');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='bing'")['metrics_json']===$saved['metrics_json'],'Bing unchanged after affiliate ingestion');
 fwrite(STDOUT,"PASS: Travelpayouts project scope, USD precision, daily filtering, empty and repeat-safe storage\n");
