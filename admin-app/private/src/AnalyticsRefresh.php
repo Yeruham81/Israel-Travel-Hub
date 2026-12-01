@@ -33,8 +33,13 @@ function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeIm
             return analytics_http($url,$headers,$body,min(ANALYTICS_WEB_HTTP_SECONDS,$remaining));
         };
         $collect ??= static fn(array $job): string=>analytics_collect($pdo,$job['source'],$job['property'],$job['day'],$http)['status'];
-        $result=analytics_schedule_run($due,$collect,$canStart,static function(string $line): void {});
-        return ['status'=>'completed','recent'=>count($jobs),'eligible'=>count($due)]+$result;
+        $failures=[];
+        $result=analytics_schedule_run($due,$collect,$canStart,static function(string $line) use (&$failures): void {
+            if (preg_match('/^([a-z-0-9]+ \d{4}-\d{2}-\d{2}): FAILED \((http_[1-5][0-9]{2}|transport|invalid_response|configuration|internal)\)$/D',$line,$m) && count($failures)<6) {
+                $failures[]=$m[1].' ('.$m[2].')';
+            }
+        });
+        return ['status'=>'completed','recent'=>count($jobs),'eligible'=>count($due),'failures'=>$failures]+$result;
     } finally {
         flock($lock,LOCK_UN);
         fclose($lock);
@@ -44,11 +49,11 @@ function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeIm
 function analytics_refresh_message(array $result): array {
     if ($result['status']==='disabled') return ['No enabled data sources for this module.','error'];
     if ($result['status']==='busy') return ['Another collection is running. Try again after it completes.','error'];
-    if ($result['eligible']===0) return ['No eligible recent reports. They were recently attempted or are still running.','success'];
-    $text=sprintf('Refresh finished: %d data, %d empty, %d failed, %d skipped, %d deferred. %d recent reports not eligible.',
-        $result['data'],$result['empty'],$result['failed'],$result['skipped'],$result['deferred'],$result['recent']-$result['eligible']);
+    if ($result['eligible']===0) return ['Reports are up to date or already being refreshed.','success'];
+    $text=sprintf('Refreshed: %d reports (%d with data, %d empty).',$result['data']+$result['empty'],$result['data'],$result['empty']);
     if ($result['failed'] || $result['deferred'] || $result['skipped']) {
-        $text.=' Saved reports remain available. Retry eligible reports later; failures have a short cooldown.';
+        $text.=sprintf(' %d failed, %d deferred, %d skipped.',$result['failed'],$result['deferred'],$result['skipped']);
+        if (!empty($result['failures'])) $text.=' '.implode('; ',$result['failures']).'.';
         return [$text,'error'];
     }
     return [$text,'success'];

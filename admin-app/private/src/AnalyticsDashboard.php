@@ -8,6 +8,7 @@ use PDO;
 use RuntimeException;
 
 require_once __DIR__.'/AnalyticsScheduler.php';
+require_once __DIR__.'/AnalyticsCharts.php';
 
 function analytics_dashboard_range(array $query,DateTimeImmutable $now): array {
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->setTime(0,0);
@@ -147,9 +148,8 @@ function analytics_dashboard_number(?string $value): string {
 function render_analytics_source(array $entry): void {
     $s=$entry['summary']; $source=$entry['source'];
     ?><section class="panel analytics-source"><div class="panel-heading"><h2><?=escape($entry['label'])?></h2></div>
-    <p class="small-muted"><?=escape((string)$s['data'])?> / <?=escape((string)$s['days'])?> days with data · <?=escape((string)$s['empty'])?> empty · <?=escape((string)$s['missing'])?> not collected</p>
-    <?php if ($s['timezones']): ?><p class="small-muted">Reporting time zone: <?=escape(implode(', ',array_keys($s['timezones'])))?></p><?php endif; ?>
-    <?php if (!$s['data']): ?><p class="empty-state">No reported data for this range. Empty responses are not measured zeros.</p><?php else: ?>
+    <p class="report-coverage" title="Data / expected days; empty and missing reports are not measured zeros. <?=escape(implode(', ',array_keys($s['timezones'])))?>"><?=escape((string)$s['data'])?>/<?=escape((string)$s['days'])?> days with data<?php if ($s['empty'] || $s['missing']): ?> · <?=escape((string)$s['empty'])?> empty · <?=escape((string)$s['missing'])?> missing<?php endif; ?></p>
+    <?php if (!$s['data']): ?><p class="report-no-data">No data for this period</p><?php else: ?>
       <dl class="analytics-metrics"><?php foreach (analytics_dashboard_metrics($source) as $key=>$label):
         if ($key==='activeUsers' && $s['days']!==1) continue; ?>
         <div><dt><?=escape($label)?></dt><dd><?=escape(analytics_dashboard_number(isset($s['totals'][$key])?(string)$s['totals'][$key]:null))?></dd></div>
@@ -194,22 +194,26 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Unknown reporting module.');
     require_permission($user,$module);
     $affiliate=$module==='affiliate';
-    $title=$affiliate?'Affiliate':'Analytics';
     $now ??= new DateTimeImmutable('now',new DateTimeZone('UTC'));
     try { [$from,$to]=analytics_dashboard_range($_GET,$now); }
     catch (RuntimeException $error) {
-        echo '<div class="alert alert-error">'.escape($error->getMessage()).'</div>';
+        render_admin_notice($error->getMessage(),'error');
         [$from,$to]=analytics_dashboard_range([],$now);
     }
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
-    ?><div class="notice-strip"><strong><?=escape($title)?></strong> Stored provider reports only. Dates follow each source's reporting time zone. Current-day data may be provisional.</div>
-    <section class="panel"><div class="panel-heading"><h2>Reporting period</h2></div>
+    ?><div class="report-toolbar">
     <form class="analytics-filters" method="get" action="/admin/">
     <input type="hidden" name="page" value="<?=escape($module)?>">
     <label>From<input type="date" name="from" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
     <label>To<input type="date" name="to" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
-    <button class="primary" type="submit">Apply dates</button><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a></form>
-    </section><?php
+    <button class="secondary" type="submit">Apply</button><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a></form>
+    <form class="report-refresh" method="post" action="/admin/?page=<?=escape($module)?>">
+      <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
+      <input type="hidden" name="module" value="<?=escape($module)?>">
+      <input type="hidden" name="from" value="<?=escape($from)?>">
+      <input type="hidden" name="to" value="<?=escape($to)?>">
+      <button class="secondary report-refresh-button" type="submit" title="Refresh today and yesterday for this module"><span aria-hidden="true">↻</span> <span>Refresh</span><span class="sr-only"> <?= $affiliate?'affiliate':'analytics' ?> data</span></button>
+    </form></div><?php
     try {
         $sources ??= analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         $sources=analytics_dashboard_sources($sources,$module);
@@ -217,32 +221,24 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         $entries=analytics_dashboard_load(db(),$sources,$from,$to,$now);
     } catch (\Throwable $error) {
         error_log('ITH analytics dashboard read failed: '.get_class($error));
-        echo '<div class="alert alert-error">Reporting data is temporarily unavailable. Check the private configuration and database.</div>';
+        render_admin_notice('Reporting data is temporarily unavailable. Check the private configuration and database.','error');
         return;
     }
-    ?><section class="panel"><div class="panel-heading"><h2>Refresh data</h2>
-    <form method="post" action="/admin/?page=<?=escape($module)?>">
-      <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
-      <input type="hidden" name="module" value="<?=escape($module)?>">
-      <input type="hidden" name="from" value="<?=escape($from)?>">
-      <input type="hidden" name="to" value="<?=escape($to)?>">
-      <button class="primary" type="submit">Refresh <?=$affiliate?'affiliate':'analytics'?> data</button>
-    </form></div>
-    <p class="small-muted">Refreshes today and yesterday for this module only, regardless of the selected reporting period. Recent reports and active collections are protected from repeated requests. Slow or unavailable sources may need another refresh; results are saved individually.</p></section><?php
+    render_reporting_overview($entries,$module,$from,$to);
     if ($affiliate) {
         ?><h2>Partner network performance</h2>
-        <p class="small-muted">Different providers report different events and statuses. No combined revenue total or currency conversion is inferred.</p>
         <div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div>
         <h2>Account balances &amp; payments</h2>
         <div class="analytics-grid"><?php foreach ($entries as $entry) if (in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div><?php
     } else {
-        ?><h2>Website traffic &amp; search visibility</h2><div class="analytics-grid"><?php
+        ?><h2 class="report-section-heading">Reports by source</h2><div class="analytics-grid"><?php
         foreach ($entries as $entry) render_analytics_source($entry);
         ?></div><?php
     }
     render_analytics_daily($entries,$module); ?>
-    <section class="panel"><div class="panel-heading"><h2>Synchronization status</h2></div>
-    <p class="small-muted">Configured automatic cadence: 04:00 and 16:00 UTC. Times below are shown in Israel time. Latest attempts are independent of the selected reporting range.</p>
+    <details class="panel report-status"<?php if (array_filter($entries,static fn($entry)=>($entry['last']['status'] ?? '')==='failed')): ?> open<?php endif; ?>>
+    <summary>Synchronization status</summary>
+    <p class="small-muted">04:00 / 16:00 UTC · Times shown in Israel time · Latest attempts across all dates</p>
     <div class="table-scroll"><table><thead><tr><th>Source</th><th>Latest attempt</th><th>Result</th><th>Last completed collection</th></tr></thead><tbody>
     <?php foreach ($entries as $entry): $last=$entry['last']; ?><tr><td><?=escape($entry['label'])?></td>
       <td><?=escape($last?israel_time($last['started_at']):'Not recorded')?><?php if ($last): ?><br><small>Report: <?=escape($last['report_date'])?></small><?php endif; ?></td>
@@ -250,6 +246,6 @@ function render_reporting_module(array $user,string $module,?array $sources=null
       <td><?=escape(israel_time($entry['last_success']))?></td></tr><?php endforeach; ?>
     </tbody></table></div>
     <?php if ($affiliate && !in_array('cj',array_column($entries,'source'),true)): ?><p class="small-muted">CJ Affiliate is disabled for scheduled collection.</p><?php endif; ?>
-    </section>
-    <?php if (!$affiliate): ?><section class="panel"><h2>AI visibility</h2><p class="muted">No dedicated AI citation or visibility data source is connected. Search impressions and clicks are not presented as AI citations.</p></section><?php endif;
+    </details>
+    <?php if (!$affiliate): ?><details class="panel report-status"><summary>AI visibility</summary><p class="small-muted">No dedicated AI citation or visibility data source is connected.</p></details><?php endif;
 }

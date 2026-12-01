@@ -56,6 +56,32 @@ check($rejected,'Pre-start dates rejected');
 $rejected=false;
 try { analytics_google_parse('ga4',$day,['metricHeaders'=>[['name'=>'sessions']]]); } catch (AnalyticsRemoteError $e) { $rejected=true; }
 check($rejected,'Unexpected report headers rejected');
+// Reproduce the actual metadata-only response shape observed on Hostinger.
+// The kind value follows Google's documented RunReportResponse constant.
+$gaEmptyEnvelope=['metadata'=>['currencyCode'=>'ILS','timeZone'=>'Asia/Jerusalem'],'kind'=>'analyticsData#runReport'];
+check(analytics_google_parse('ga4','2026-12-02',$gaEmptyEnvelope)===['timezone'=>'Asia/Jerusalem','metrics'=>null],'GA4 metadata-only report is empty, not failed');
+check(analytics_google_parse('ga4','2026-12-02',$gaEmptyEnvelope+['rows'=>[],'rowCount'=>0])['metrics']===null,'Explicit empty row list accepted');
+check(analytics_google_parse('ga4','2026-12-02',$gaEmptyEnvelope+['metricHeaders'=>array_map(static fn($n)=>['name'=>$n],analytics_source('ga4'))])['metrics']===null,'Existing header-bearing empty shape accepted');
+foreach ([[],['metadata'=>$gaEmptyEnvelope['metadata']],array_replace($gaEmptyEnvelope,['kind'=>'unknown']),
+    array_replace($gaEmptyEnvelope,['metadata'=>['timeZone'=>'invalid']]),
+    array_replace($gaEmptyEnvelope,['metadata'=>['currencyCode'=>'ILS']]),
+    $gaEmptyEnvelope+['metricHeaders'=>null],$gaEmptyEnvelope+['metricHeaders'=>[]],
+    $gaEmptyEnvelope+['rowCount'=>1],$gaEmptyEnvelope+['rowCount'=>null],
+    $gaEmptyEnvelope+['rows'=>[['metricValues'=>[['value'=>'1'],['value'=>'2'],['value'=>'3']]]]],
+    $gaEmptyEnvelope+['error'=>['message'=>'fixture']],
+    $gaEmptyEnvelope+['totals'=>[['metricValues'=>[['value'=>'1']]]]]] as $badGaEnvelope) {
+    $rejected=false;
+    try { analytics_google_parse('ga4','2026-12-02',$badGaEnvelope); } catch (AnalyticsRemoteError $e) { $rejected=true; }
+    check($rejected,'Malformed or contradictory headerless GA4 response rejected');
+}
+$gaZero=$gaEmptyEnvelope+['metricHeaders'=>array_map(static fn($n)=>['name'=>$n],analytics_source('ga4')),
+    'rows'=>[['metricValues'=>[['value'=>'0'],['value'=>'0'],['value'=>'0']]]],'rowCount'=>1];
+check(analytics_google_parse('ga4','2026-12-02',$gaZero)['metrics']===array_fill_keys(analytics_source('ga4'),'0'),'Explicit GA4 zero remains data');
+$gaEmptyParsed=analytics_google_parse('ga4',$day,$gaEmptyEnvelope);
+$gaEmptyRetry=analytics_begin($pdo,'ga4','123',$day);
+analytics_publish($pdo,$gaEmptyRetry,$gaEmptyParsed['timezone'],$gaEmptyParsed['metrics']);
+check(query_one('SELECT status FROM admin_analytics_runs WHERE id=?',[$gaEmptyRetry])['status']==='empty','Metadata-only response logged as empty');
+check((int)query_one("SELECT run_id FROM admin_analytics_daily WHERE source='ga4'")['run_id']===$new,'Metadata-only refresh retains prior valid GA4 data');
 fwrite(STDOUT,"PASS: analytics additive schema, mock Google adapters, dates, zero/empty/failure and repeat-safe snapshots\n");
 
 require dirname(__DIR__) . '/private/src/AnalyticsBing.php';
@@ -578,7 +604,22 @@ check($deferred['attempted']===0 && $deferred['deferred']===6 && $called===[],'B
 check(analytics_refresh_message($deferred)[1]==='error','Deferred collection reported as partial');
 check(analytics_web_refresh($pdo,[],'affiliate',$dashNow,$refreshLock,$fakeCollect)===['status'=>'disabled'],'Disabled collection cannot run');
 unlink($refreshLock);
-check(str_contains($onlyAnalytics,'value="refresh_reports"') && str_contains($onlyAnalytics,'value="analytics"') && str_contains($onlyAnalytics,'Refresh analytics data'),'Analytics refresh form');
-check(str_contains($onlyAffiliate,'value="refresh_reports"') && str_contains($onlyAffiliate,'value="affiliate"') && str_contains($onlyAffiliate,'Refresh affiliate data'),'Affiliate refresh form');
+check(str_contains($onlyAnalytics,'value="refresh_reports"') && str_contains($onlyAnalytics,'value="analytics"') && str_contains($onlyAnalytics,'report-refresh-button') && str_contains($onlyAnalytics,'analytics data</span>'),'Analytics refresh form');
+check(str_contains($onlyAffiliate,'value="refresh_reports"') && str_contains($onlyAffiliate,'value="affiliate"') && str_contains($onlyAffiliate,'report-refresh-button') && str_contains($onlyAffiliate,'affiliate data</span>'),'Affiliate refresh form');
 check(ANALYTICS_WEB_REFRESH_SECONDS===25 && ANALYTICS_WEB_HTTP_SECONDS===8,'Short browser budget independent of cron');
 fwrite(STDOUT,"PASS: scoped owner web refresh, recent-only reports, shared cron lock, budget and independent forms\n");
+
+
+$chartDates=analytics_chart_dates('2026-12-01','2026-12-04');
+check(analytics_chart_segments($chartDates,['2026-12-01'=>0.0,'2026-12-03'=>4.0,'2026-12-04'=>2.0])===[[[0,0.0]],[[2,4.0],[3,2.0]]],'Measured zero plotted; missing day splits chart segments');
+check(str_contains($onlyAnalytics,'report-toolbar') && str_contains($onlyAnalytics,'report-kpis') && str_contains($onlyAnalytics,'Search clicks') && str_contains($onlyAnalytics,'report-plot'),'Compact analytics overview with real-data charts');
+check(str_contains($onlyAffiliate,'report-toolbar') && str_contains($onlyAffiliate,'Travelpayouts profit · USD') && str_contains($onlyAffiliate,'Awin transactions'),'Independent commercial charts');
+foreach ([$onlyAnalytics,$onlyAffiliate] as $markup) {
+    foreach (['Stored provider reports only','Refreshes today and yesterday for this module only','Different providers report different events and statuses'] as $oldCopy) check(!str_contains($markup,$oldCopy),'Verbose banners removed');
+}
+ob_start(); render_admin_notice('A test message <script>','error'); $noticeHtml=ob_get_clean();
+check(str_contains($noticeHtml,'data-dismiss-notice') && str_contains($noticeHtml,'aria-label="Dismiss notification"') && str_contains($noticeHtml,'&lt;script&gt;'),'Dismissible escaped alert');
+$partial=['status'=>'completed','recent'=>4,'eligible'=>4,'data'=>1,'empty'=>1,'failed'=>1,'skipped'=>0,'deferred'=>1,'failures'=>['gsc 2026-12-01 (transport)']];
+[$refreshCopy,$refreshType]=analytics_refresh_message($partial);
+check($refreshType==='error' && str_contains($refreshCopy,'gsc 2026-12-01 (transport)') && str_contains($refreshCopy,'1 deferred'),'Short refresh summary exposes safe failure context');
+fwrite(STDOUT,"PASS: compact independent reporting UI, real-data charts and missing-day gaps, dismissible notices and concise failure details\n");

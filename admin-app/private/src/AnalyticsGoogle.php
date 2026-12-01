@@ -101,13 +101,31 @@ function analytics_google_parse(string $source, string $day, array $response): a
     $rows = array_key_exists('rows', $response) ? $response['rows'] : [];
     if (!is_array($rows) || !array_is_list($rows) || count($rows) > 1) throw new AnalyticsRemoteError('invalid_response');
     if ($source === 'ga4') {
-        $headers = $response['metricHeaders'] ?? null;
-        if (!is_array($headers) || array_column($headers, 'name') !== analytics_source('ga4')
-            || (isset($response['rowCount']) && $response['rowCount'] !== count($rows))) {
+        if (array_key_exists('rowCount',$response) && $response['rowCount'] !== count($rows)) {
             throw new AnalyticsRemoteError('invalid_response');
         }
         $timezone = $response['metadata']['timeZone'] ?? 'provider-defined';
         if (!is_string($timezone)) throw new AnalyticsRemoteError('invalid_response');
+        // GA4 can omit both metricHeaders and rows for an unpopulated report.
+        // Observed live on 2026-12-02. Accept only the recognized runReport
+        // envelope, real property timezone and explicitly empty/absent rows.
+        // Do not accept an arbitrary {}, null headers or a positive rowCount.
+        if (!$rows && !array_key_exists('metricHeaders',$response)) {
+            if (($response['kind'] ?? null)!=='analyticsData#runReport'
+                || !is_array($response['metadata'] ?? null)
+                || !isset($response['metadata']['timeZone'])
+                || !in_array($timezone,\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC),true)
+                || isset($response['error'])
+                || !empty($response['dimensionHeaders'])
+                || !empty($response['totals']) || !empty($response['maximums']) || !empty($response['minimums'])) {
+                throw new AnalyticsRemoteError('invalid_response');
+            }
+            return ['timezone'=>$timezone,'metrics'=>null];
+        }
+        $headers = $response['metricHeaders'] ?? null;
+        if (!is_array($headers) || array_column($headers, 'name') !== analytics_source('ga4')) {
+            throw new AnalyticsRemoteError('invalid_response');
+        }
         if (!$rows) return ['timezone'=>$timezone,'metrics'=>null];
         $values = $rows[0]['metricValues'] ?? null;
         if (!is_array($values) || count($values) !== count($headers)) throw new AnalyticsRemoteError('invalid_response');
