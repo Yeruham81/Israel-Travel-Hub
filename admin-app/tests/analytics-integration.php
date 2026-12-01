@@ -56,6 +56,32 @@ check($rejected,'Pre-start dates rejected');
 $rejected=false;
 try { analytics_google_parse('ga4',$day,['metricHeaders'=>[['name'=>'sessions']]]); } catch (AnalyticsRemoteError $e) { $rejected=true; }
 check($rejected,'Unexpected report headers rejected');
+// Reproduce the actual metadata-only response shape observed on Hostinger.
+// The kind value follows Google's documented RunReportResponse constant.
+$gaEmptyEnvelope=['metadata'=>['currencyCode'=>'ILS','timeZone'=>'Asia/Jerusalem'],'kind'=>'analyticsData#runReport'];
+check(analytics_google_parse('ga4','2026-12-02',$gaEmptyEnvelope)===['timezone'=>'Asia/Jerusalem','metrics'=>null],'GA4 metadata-only report is empty, not failed');
+check(analytics_google_parse('ga4','2026-12-02',$gaEmptyEnvelope+['rows'=>[],'rowCount'=>0])['metrics']===null,'Explicit empty row list accepted');
+check(analytics_google_parse('ga4','2026-12-02',$gaEmptyEnvelope+['metricHeaders'=>array_map(static fn($n)=>['name'=>$n],analytics_source('ga4'))])['metrics']===null,'Existing header-bearing empty shape accepted');
+foreach ([[],['metadata'=>$gaEmptyEnvelope['metadata']],array_replace($gaEmptyEnvelope,['kind'=>'unknown']),
+    array_replace($gaEmptyEnvelope,['metadata'=>['timeZone'=>'invalid']]),
+    array_replace($gaEmptyEnvelope,['metadata'=>['currencyCode'=>'ILS']]),
+    $gaEmptyEnvelope+['metricHeaders'=>null],$gaEmptyEnvelope+['metricHeaders'=>[]],
+    $gaEmptyEnvelope+['rowCount'=>1],$gaEmptyEnvelope+['rowCount'=>null],
+    $gaEmptyEnvelope+['rows'=>[['metricValues'=>[['value'=>'1'],['value'=>'2'],['value'=>'3']]]]],
+    $gaEmptyEnvelope+['error'=>['message'=>'fixture']],
+    $gaEmptyEnvelope+['totals'=>[['metricValues'=>[['value'=>'1']]]]]] as $badGaEnvelope) {
+    $rejected=false;
+    try { analytics_google_parse('ga4','2026-12-02',$badGaEnvelope); } catch (AnalyticsRemoteError $e) { $rejected=true; }
+    check($rejected,'Malformed or contradictory headerless GA4 response rejected');
+}
+$gaZero=$gaEmptyEnvelope+['metricHeaders'=>array_map(static fn($n)=>['name'=>$n],analytics_source('ga4')),
+    'rows'=>[['metricValues'=>[['value'=>'0'],['value'=>'0'],['value'=>'0']]]],'rowCount'=>1];
+check(analytics_google_parse('ga4','2026-12-02',$gaZero)['metrics']===array_fill_keys(analytics_source('ga4'),'0'),'Explicit GA4 zero remains data');
+$gaEmptyParsed=analytics_google_parse('ga4',$day,$gaEmptyEnvelope);
+$gaEmptyRetry=analytics_begin($pdo,'ga4','123',$day);
+analytics_publish($pdo,$gaEmptyRetry,$gaEmptyParsed['timezone'],$gaEmptyParsed['metrics']);
+check(query_one('SELECT status FROM admin_analytics_runs WHERE id=?',[$gaEmptyRetry])['status']==='empty','Metadata-only response logged as empty');
+check((int)query_one("SELECT run_id FROM admin_analytics_daily WHERE source='ga4'")['run_id']===$new,'Metadata-only refresh retains prior valid GA4 data');
 fwrite(STDOUT,"PASS: analytics additive schema, mock Google adapters, dates, zero/empty/failure and repeat-safe snapshots\n");
 
 require dirname(__DIR__) . '/private/src/AnalyticsBing.php';

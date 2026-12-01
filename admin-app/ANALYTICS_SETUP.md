@@ -289,3 +289,9 @@ charts remain source/currency-specific. Detailed daily reports and sync status
 remain available. Admin flash notifications can be dismissed using a small
 same-origin script, without relaxing CSP. Refresh summaries expose bounded
 source/date/error categories; collection budgets and cron are unchanged.
+
+GA4 may return a valid `analyticsData#runReport` envelope containing only
+metadata and kind when no daily report rows are available. The parser accepts
+that recognized empty shape with a valid property timezone, preserves earlier
+usable snapshots and never converts missing rows to measured zeros. Data-bearing
+reports still require the exact metric headers and validated metrics.
