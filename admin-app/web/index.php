@@ -35,6 +35,10 @@ try {
             render_login('Your session has expired. Sign in again.');
             exit;
         }
+        if ($action==='refresh_reports') {
+            require_once $privateSrc.'AnalyticsRefresh.php';
+            \ITH\Admin\analytics_refresh_action($user);
+        }
         try {
             handle_action($user);
         } catch (RuntimeException $error) {

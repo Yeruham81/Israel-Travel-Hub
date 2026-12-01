@@ -551,3 +551,34 @@ ob_start(); render_header('Dashboard',$staffIdentity,'dashboard'); render_footer
 check(!str_contains($staffNav,'page=analytics') && !str_contains($staffNav,'page=affiliate'),'Reporting navigation hidden from staff');
 http_response_code(200); $_GET=[];
 fwrite(STDOUT,"PASS: owner-only separated Analytics and Affiliate dashboards, scoped stored reports, date range, coverage, weighted search and exact currency totals\n");
+
+
+require_once dirname(__DIR__).'/private/src/AnalyticsRefresh.php';
+$refreshSources=[['ga4','987654321'],['gsc','sc-domain:refresh.example'],['bing','https://refresh.example/'],
+    ['tp-stats','987654321'],['awin-performance','987654321:GB'],['awin-transactions','987654321']];
+$refreshLock=tempnam(sys_get_temp_dir(),'ith-web-refresh-');
+$called=[];
+$fakeCollect=static function(array $job) use (&$called): string { $called[]=$job; return 'data'; };
+$webResult=analytics_web_refresh($pdo,$refreshSources,'analytics',$dashNow,$refreshLock,$fakeCollect,static fn()=>true);
+check($webResult['status']==='completed' && $webResult['attempted']===6 && $webResult['data']===6,'Analytics manual refresh collects recent dates only');
+check(count(array_unique(array_column($called,'source')))===3 && array_diff(array_column($called,'source'),['ga4','gsc','bing'])===[],'Analytics manual scope excludes affiliate');
+check(max(array_column($called,'age'))===1,'Manual scope excludes older dates');
+$called=[];
+$webResult=analytics_web_refresh($pdo,$refreshSources,'affiliate',$dashNow,$refreshLock,$fakeCollect,static fn()=>true);
+check($webResult['attempted']===6 && array_diff(array_column($called,'source'),['tp-stats','awin-performance','awin-transactions'])===[],'Affiliate manual scope excludes analytics');
+$called=[];
+$held=analytics_schedule_lock($refreshLock);
+check(is_resource($held),'Cron lock acquired');
+try {
+    $busy=analytics_web_refresh($pdo,$refreshSources,'affiliate',$dashNow,$refreshLock,$fakeCollect,static fn()=>true);
+    check($busy===['status'=>'busy'] && $called===[],'Web refresh shares cron lock');
+} finally { flock($held,LOCK_UN); fclose($held); }
+$deferred=analytics_web_refresh($pdo,$refreshSources,'analytics',$dashNow,$refreshLock,$fakeCollect,static fn()=>false);
+check($deferred['attempted']===0 && $deferred['deferred']===6 && $called===[],'Browser budget defers safely');
+check(analytics_refresh_message($deferred)[1]==='error','Deferred collection reported as partial');
+check(analytics_web_refresh($pdo,[],'affiliate',$dashNow,$refreshLock,$fakeCollect)===['status'=>'disabled'],'Disabled collection cannot run');
+unlink($refreshLock);
+check(str_contains($onlyAnalytics,'value="refresh_reports"') && str_contains($onlyAnalytics,'value="analytics"') && str_contains($onlyAnalytics,'Refresh analytics data'),'Analytics refresh form');
+check(str_contains($onlyAffiliate,'value="refresh_reports"') && str_contains($onlyAffiliate,'value="affiliate"') && str_contains($onlyAffiliate,'Refresh affiliate data'),'Affiliate refresh form');
+check(ANALYTICS_WEB_REFRESH_SECONDS===25 && ANALYTICS_WEB_HTTP_SECONDS===8,'Short browser budget independent of cron');
+fwrite(STDOUT,"PASS: scoped owner web refresh, recent-only reports, shared cron lock, budget and independent forms\n");

@@ -258,3 +258,23 @@ exchange-rate conversion. Sync status is latest attempt and last completed
 (data or empty) collection. AI citation measurement and secure on-demand web
 refresh are separate future steps. Each future refresh action must request only
 its module's sources. Existing CLI refresh remains available.
+
+
+## Stage 8b: separate manual refresh actions
+
+Analytics and Affiliate each have a POST-only, owner-authorized refresh action
+with the existing session CSRF/origin protection. The server selects configured
+properties and today's/yesterday's eligible dates; the selected display range
+is preserved but is not an arbitrary API query. CJ stays disabled unless
+explicitly enabled. Both manual actions use the same private batch lock as
+the cron tasks. The existing five-minute success and fifteen-minute failure
+cooldowns and active-run grace period apply. The browser request uses a
+25-second cooperative budget, with at most eight seconds per HTTP request;
+cron retains its 300-second budget. Reports that cannot be started within
+the budget are deferred. Incomplete provider responses are never published.
+There is no background processing: the result is shown after the POST
+redirects to the same module. A slow run may be partial; another refresh
+can collect remaining eligible reports. Audit records contain only module
+and bounded result counters. No new schema, cron or GitHub Actions runtime
+dependency. Test the web PHP user's access to the existing private lock and
+credentials on Hostinger before accepting the feature as deployed.
