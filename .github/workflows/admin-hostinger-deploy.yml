@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       deploy:
-        description: 'Upload secure admin app files (default: audit only)'
+        description: "Upload secure admin app files (default: audit only)"
         required: true
         type: boolean
         default: false
@@ -44,7 +44,7 @@ jobs:
       - name: PHP validation
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: "8.3"
           extensions: pdo_mysql, mbstring
           coverage: none
       - name: Lint and test PHP
