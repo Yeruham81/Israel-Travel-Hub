@@ -55,13 +55,20 @@ try {
     if ($export === 'pricing') export_approved_fares($user);
     if (is_string($export)) export_registry($user, $export);
     $module = $_GET['page'] ?? 'dashboard';
-    if (!is_string($module) || !in_array($module, ['dashboard','inbox','consents','redirects','seo','pricing','jobs','backups','users','audit'], true)) {
+    if (!is_string($module) || !in_array($module, ['dashboard','analytics','affiliate','inbox','consents','redirects','seo','pricing','jobs','backups','users','audit'], true)) {
         http_response_code(404);
         $module = 'dashboard';
     }
+    if (in_array($module,['analytics','affiliate'],true) && $user['role'] !== 'owner') {
+        http_response_code(403);
+        render_header('Access denied', $user);
+        echo '<p class="empty-state">Only the account owner may access this reporting module.</p>';
+        render_footer($user);
+        exit;
+    }
     require_permission($user, $module);
     $titles = [
-        'dashboard'=>'Dashboard','inbox'=>'Messages','consents'=>'Cookie consent',
+        'dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent',
         'redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Starting fares','jobs'=>'Automation & logs',
         'backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail',
     ];

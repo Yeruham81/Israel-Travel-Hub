@@ -238,3 +238,23 @@ and private script path. Confirm the hPanel cron timezone before activation. The
 verified hosting-enforced CLI limit; deferred reports remain eligible on
 subsequent runs. Verify resource usage and elapsed time on Hostinger before
 revising the limit. No GitHub Actions runner is required for collection.
+
+## Stage 8a: separate read-only Analytics and Affiliate dashboards
+
+Both navigation items are owner-only. Analytics reads only GA4, GSC and Bing;
+Affiliate reads only Travelpayouts, Awin and enabled CJ reports, with separate
+network performance and account balance/payment sections. Each has an independent
+date filter, daily reports and synchronization status. Sources are filtered before
+database reads. Both share aggregation and rendering helpers, the existing private
+scheduler config, daily snapshots and run history. No API requests, migrations,
+cron changes or GitHub calls are made by either page.
+Date range defaults to the last 30 days clamped to collection start, maximum
+366 calendar dates. Coverage separates data, empty and missing days. GSC CTR
+uses total clicks / total impressions; position is impression-weighted. GA4
+active users are shown for single-day periods and per day, never summed across
+days. Finance uses the latest available snapshot in range. Currency amounts
+are summed exactly within each currency and provider; no combined total or
+exchange-rate conversion. Sync status is latest attempt and last completed
+(data or empty) collection. AI citation measurement and secure on-demand web
+refresh are separate future steps. Each future refresh action must request only
+its module's sources. Existing CLI refresh remains available.

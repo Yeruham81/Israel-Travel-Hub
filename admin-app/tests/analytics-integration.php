@@ -486,3 +486,68 @@ $first=analytics_schedule_lock($lockFile);
 check(is_resource($first) && analytics_schedule_lock($lockFile)===null,'Concurrent batch prevented');
 flock($first,LOCK_UN); fclose($first); unlink($lockFile);
 fwrite(STDOUT,"PASS: analytics scheduler opt-in, source dates, twice-daily UTC windows, bounded refresh, retry isolation and exclusive lock\n");
+
+
+require_once dirname(__DIR__).'/private/src/AnalyticsDashboard.php';
+$dashNow=new \DateTimeImmutable('2026-12-03T12:00:00Z');
+check(analytics_dashboard_range([],$dashNow)===['2026-12-01','2026-12-03'],'Dashboard start clamp');
+check(analytics_dashboard_range(['from'=>'2026-12-01','to'=>'2026-12-02'],$dashNow)===['2026-12-01','2026-12-02'],'Dashboard range');
+foreach ([['from'=>'2026-11-30','to'=>'2026-12-01'],['from'=>'2026-12-03','to'=>'2026-12-01'],['from'=>['bad'],'to'=>'2026-12-01'],['from'=>'2026-12-01','to'=>'2026-12-04']] as $bad) {
+    $rejected=false; try { analytics_dashboard_range($bad,$dashNow); } catch (RuntimeException $error) { $rejected=true; }
+    check($rejected,'Invalid date range rejected');
+}
+$dashRow=static fn($day,$m,$status='data')=>['report_date'=>$day,'source_timezone'=>'UTC','status'=>$status,'metrics_json'=>$m===null?null:json_encode($m,JSON_THROW_ON_ERROR)];
+$dashGa=analytics_dashboard_summary('ga4',[
+    $dashRow('2026-12-01',['sessions'=>'5','activeUsers'=>'3','screenPageViews'=>'10']),
+    $dashRow('2026-12-02',['sessions'=>'7','activeUsers'=>'4','screenPageViews'=>'13']),
+    $dashRow('2026-12-03',null,'empty')],4);
+check($dashGa['totals']===['sessions'=>'12','screenPageViews'=>'23'] && $dashGa['data']===2 && $dashGa['empty']===1 && $dashGa['missing']===1,'Coverage and nonadditive active users');
+$dashSearch=analytics_dashboard_summary('gsc',[
+    $dashRow('2026-12-01',['clicks'=>'2','impressions'=>'10','ctr'=>0.2,'position'=>2]),
+    $dashRow('2026-12-02',['clicks'=>'9','impressions'=>'90','ctr'=>0.1,'position'=>8])],2);
+check($dashSearch['totals']['ctr']==='11.00%' && $dashSearch['totals']['position']==='7.40','Weighted search metrics');
+$dashFinance=analytics_dashboard_summary('tp-finance',[
+    $dashRow('2026-12-01',['balance_usd'=>'12.345','next_payout_usd'=>'1']),
+    $dashRow('2026-12-02',['balance_usd'=>'22.345','next_payout_usd'=>'2'])],2);
+check($dashFinance['totals']['balance_usd']==='22.345' && $dashFinance['latest_date']==='2026-12-02','Latest finance snapshot not sum');
+$dashEmpty=analytics_dashboard_summary('bing',[$dashRow('2026-12-01',null,'empty')],1);
+check($dashEmpty['totals']===[] && $dashEmpty['empty']===1,'Empty is not zero');
+$dashAwin=analytics_dashboard_summary('awin-transactions',[
+    $dashRow('2026-12-01',['pending_count'=>'1','approved_count'=>'1','declined_count'=>'0','deleted_count'=>'0','commission_by_currency'=>['EUR'=>['pending'=>'1.1','approved'=>'2.01','declined'=>'0','deleted'=>'0']]]),
+    $dashRow('2026-12-02',['pending_count'=>'1','approved_count'=>'1','declined_count'=>'0','deleted_count'=>'0','commission_by_currency'=>['EUR'=>['pending'=>'-0.1','approved'=>'0.09','declined'=>'0','deleted'=>'0'],'USD'=>['pending'=>'3','approved'=>'4','declined'=>'0','deleted'=>'0']]])],2);
+check($dashAwin['currencies']['EUR']['pending']==='1' && $dashAwin['currencies']['EUR']['approved']==='2.1' && $dashAwin['currencies']['USD']['approved']==='4','Exact signed commissions and currency isolation');
+$scoped=analytics_dashboard_load($pdo,[['ga4','123'],['ga4','999']],'2026-12-01','2026-12-01',$dashNow);
+check($scoped[0]['summary']['totals']['sessions']==='4' && $scoped[1]['summary']['totals']===[],'Dashboard property scoping and retained valid snapshot');
+$_GET=['page'=>'analytics','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start(); render_header('Analytics',$identity,'analytics'); render_analytics($identity,[['ga4','123'],['gsc','sc-domain:example.com']],$dashNow); render_footer($identity); $dashHtml=ob_get_clean();
+check(str_contains($dashHtml,'Google Analytics 4') && str_contains($dashHtml,'Active users (single day)') && str_contains($dashHtml,'Synchronization status'),'Owner dashboard renders stored reports');
+check(!str_contains($dashHtml,'fixture') && !str_contains($dashHtml,'Test-Only-Secure-Passphrase'),'No secret data in dashboard');
+$blocked=false; try { render_analytics(['role'=>'admin'],[],$dashNow); } catch (RuntimeException $error) { $blocked=true; }
+check($blocked,'Non-owner dashboard rejected before querying data');
+http_response_code(200); $_GET=[];
+$splitSources=[['ga4','123'],['gsc','sc-domain:example.com'],['bing','https://www.example.com/'],
+    ['tp-stats','123'],['tp-finance','account'],['tp-payouts','account'],
+    ['awin-performance','123:GB'],['awin-transactions','123'],['cj',$cjProperty]];
+check(array_column(analytics_dashboard_sources($splitSources,'analytics'),0)===['ga4','gsc','bing'],'Analytics excludes all affiliate sources before queries');
+check(array_column(analytics_dashboard_sources($splitSources,'affiliate'),0)===['tp-stats','tp-finance','tp-payouts','awin-performance','awin-transactions','cj'],'Affiliate excludes website analytics sources before queries');
+$_GET=['page'=>'analytics','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start(); render_analytics($identity,$splitSources,$dashNow); $onlyAnalytics=ob_get_clean();
+check(str_contains($onlyAnalytics,'Google Analytics 4') && str_contains($onlyAnalytics,'AI visibility') && str_contains($onlyAnalytics,'name="page" value="analytics"'),'Analytics page and date filter');
+foreach (['Travelpayouts','Awin','CJ Affiliate','Account balances'] as $label) check(!str_contains($onlyAnalytics,$label),'No affiliate content in analytics page');
+$_GET=['page'=>'affiliate','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start(); render_affiliate($identity,$splitSources,$dashNow); $onlyAffiliate=ob_get_clean();
+check(str_contains($onlyAffiliate,'Travelpayouts') && str_contains($onlyAffiliate,'Awin') && str_contains($onlyAffiliate,'CJ Affiliate') && str_contains($onlyAffiliate,'Account balances &amp; payments') && str_contains($onlyAffiliate,'Daily affiliate reports') && str_contains($onlyAffiliate,'name="page" value="affiliate"'),'Affiliate page and independent date filter');
+foreach (['Google Analytics 4','Google Search Console','Bing Webmaster Tools','AI visibility'] as $label) check(!str_contains($onlyAffiliate,$label),'No analytics content in affiliate page');
+ob_start(); render_affiliate($identity,array_filter($splitSources,static fn($pair)=>$pair[0]!=='cj'),$dashNow); $disabledAffiliate=ob_get_clean();
+check(str_contains($disabledAffiliate,'CJ Affiliate is disabled'),'Disabled CJ status only in affiliate');
+foreach (['admin','editor','viewer'] as $role) {
+    $blocked=false; try { render_affiliate(['role'=>$role],[],$dashNow); } catch (RuntimeException $error) { $blocked=true; }
+    check($blocked,'Non-owner affiliate access rejected before queries');
+}
+ob_start(); render_header('Affiliate',$identity,'affiliate'); render_footer($identity); $ownerNav=ob_get_clean();
+check(str_contains($ownerNav,'page=analytics') && str_contains($ownerNav,'page=affiliate'),'Both navigation entries visible to owner');
+$staffIdentity=array_replace($identity,['role'=>'viewer']);
+ob_start(); render_header('Dashboard',$staffIdentity,'dashboard'); render_footer($staffIdentity); $staffNav=ob_get_clean();
+check(!str_contains($staffNav,'page=analytics') && !str_contains($staffNav,'page=affiliate'),'Reporting navigation hidden from staff');
+http_response_code(200); $_GET=[];
+fwrite(STDOUT,"PASS: owner-only separated Analytics and Affiliate dashboards, scoped stored reports, date range, coverage, weighted search and exact currency totals\n");

@@ -1,0 +1,246 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+
+use DateTimeImmutable;
+use DateTimeZone;
+use PDO;
+use RuntimeException;
+
+require_once __DIR__.'/AnalyticsScheduler.php';
+
+function analytics_dashboard_range(array $query,DateTimeImmutable $now): array {
+    $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->setTime(0,0);
+    $end=$today->format('Y-m-d');
+    $start=max(ANALYTICS_START,$today->modify('-29 days')->format('Y-m-d'));
+    if (!isset($query['from']) && !isset($query['to'])) return [$start,$end];
+    $a=$query['from'] ?? null; $b=$query['to'] ?? null;
+    foreach ([$a,$b] as $value) {
+        if (!is_string($value) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D',$value,$m)
+            || !checkdate((int)$m[2],(int)$m[3],(int)$m[1])) throw new RuntimeException('Choose valid reporting dates.');
+    }
+    if ($a<ANALYTICS_START || $b>$end || $a>$b
+        || (new DateTimeImmutable($a,new DateTimeZone('UTC')))->diff(new DateTimeImmutable($b,new DateTimeZone('UTC')))->days>365) {
+        throw new RuntimeException('Choose up to 366 days, from 1 December 2026 through today.');
+    }
+    return [$a,$b];
+}
+
+// One storage/aggregation implementation, two independent reporting scopes.
+function analytics_dashboard_sources(array $sources,string $module): array {
+    $allowed=match ($module) {
+        'analytics'=>['ga4','gsc','bing'],
+        'affiliate'=>['tp-stats','tp-finance','tp-payouts','awin-performance','awin-transactions','cj'],
+    };
+    return array_values(array_filter($sources,static fn(array $item): bool=>in_array($item[0],$allowed,true)));
+}
+
+function analytics_dashboard_label(string $source,string $property): string {
+    return match ($source) {
+        'ga4'=>'Google Analytics 4',
+        'gsc'=>'Google Search Console',
+        'bing'=>'Bing Webmaster Tools',
+        'tp-stats'=>'Travelpayouts · website statistics',
+        'tp-finance'=>'Travelpayouts · account balance',
+        'tp-payouts'=>'Travelpayouts · account payments',
+        'awin-performance'=>'Awin · regional traffic ('.explode(':',$property,2)[1].')',
+        'awin-transactions'=>'Awin · publisher transactions',
+        'cj'=>'CJ Affiliate · website commissions',
+    };
+}
+
+// Exact sums for decimal currency and counts. No floating-point monetary math.
+// Only impression-weighted search position uses floating point (provider metric).
+function analytics_dashboard_summary(string $source,array $rows,int $expected): array {
+    $out=['days'=>$expected,'data'=>0,'empty'=>0,'missing'=>$expected,'totals'=>[],'currencies'=>[],
+        'daily'=>[],'latest_date'=>null,'latest_metrics'=>null,'timezones'=>[]];
+    $weighted=0.0; $impressions=0.0;
+    foreach ($rows as $row) {
+        $day=$row['report_date'];
+        $out['timezones'][$row['source_timezone']]=true;
+        if ($row['status']==='empty') { $out['empty']++; continue; }
+        if ($row['status']!=='data') throw new RuntimeException('invalid_metrics');
+        $m=analytics_metrics($source,json_decode((string)$row['metrics_json'],true,32,JSON_THROW_ON_ERROR));
+        $out['data']++;
+        $out['daily'][$day]=$m;
+        if ($out['latest_date']===null || $day>$out['latest_date']) {
+            $out['latest_date']=$day; $out['latest_metrics']=$m;
+        }
+        if ($source==='tp-finance') continue;
+        foreach ($m as $key=>$value) {
+            if ($key==='commission_by_currency') {
+                foreach ($value as $currency=>$states) foreach ($states as $state=>$amount) {
+                    $out['currencies'][$currency][$state]=analytics_cj_decimal_add($out['currencies'][$currency][$state] ?? '0',$amount);
+                }
+            } elseif ($key==='activeUsers' || $key==='ctr' || $key==='position') {
+                continue;
+            } else {
+                $out['totals'][$key]=analytics_cj_decimal_add($out['totals'][$key] ?? '0',(string)$value);
+            }
+        }
+        if ($source==='gsc') {
+            $impressions+=(float)$m['impressions'];
+            $weighted+=(float)$m['impressions']*(float)$m['position'];
+        }
+    }
+    $out['missing']=max(0,$expected-$out['data']-$out['empty']);
+    if ($source==='gsc' && $impressions>0) {
+        $out['totals']['ctr']=number_format((float)$out['totals']['clicks']/$impressions*100,2,'.','').'%';
+        $out['totals']['position']=number_format($weighted/$impressions,2,'.','');
+    }
+    if ($source==='ga4' && $expected===1 && $out['data']===1) {
+        $out['totals']['activeUsers']=$out['latest_metrics']['activeUsers'];
+    }
+    if ($source==='tp-finance' && $out['latest_metrics']!==null) $out['totals']=$out['latest_metrics'];
+    ksort($out['currencies'],SORT_STRING);
+    return $out;
+}
+
+function analytics_dashboard_load(PDO $pdo,array $sources,string $from,string $to,DateTimeImmutable $now): array {
+    $q=$pdo->prepare('SELECT report_date,source_timezone,status,metrics_json FROM admin_analytics_daily
+        WHERE source=? AND property_key=? AND report_date BETWEEN ? AND ? ORDER BY report_date');
+    $last=$pdo->prepare('SELECT report_date,status,error_code,started_at,finished_at FROM admin_analytics_runs
+        WHERE source=? AND property_key=? ORDER BY id DESC LIMIT 1');
+    $success=$pdo->prepare("SELECT MAX(finished_at) FROM admin_analytics_runs WHERE source=? AND property_key=? AND status IN ('data','empty')");
+    $out=[];
+    foreach ($sources as [$source,$property]) {
+        analytics_identity($source,$property,$from);
+        analytics_identity($source,$property,$to);
+        $end=min($to,$now->setTimezone(analytics_zone($source))->format('Y-m-d'));
+        $days=$end<$from?0:((new DateTimeImmutable($from,new DateTimeZone('UTC')))->diff(new DateTimeImmutable($end,new DateTimeZone('UTC')))->days+1);
+        $q->execute([$source,$property,$from,$end]);
+        $summary=analytics_dashboard_summary($source,$q->fetchAll(PDO::FETCH_ASSOC),$days);
+        $last->execute([$source,$property]);
+        $success->execute([$source,$property]);
+        $out[]=['source'=>$source,'property'=>$property,'label'=>analytics_dashboard_label($source,$property),
+            'summary'=>$summary,'last'=>$last->fetch(PDO::FETCH_ASSOC) ?: null,'last_success'=>$success->fetchColumn() ?: null];
+    }
+    return $out;
+}
+
+function analytics_dashboard_metrics(string $source): array {
+    return match ($source) {
+        'ga4'=>['sessions'=>'Sessions','screenPageViews'=>'Views','activeUsers'=>'Active users (single day)'],
+        'gsc'=>['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Avg. position'],
+        'bing','awin-performance'=>['clicks'=>'Clicks','impressions'=>'Impressions'],
+        'tp-stats'=>['redirects_count'=>'Redirects','inits_count'=>'Initiated actions','paid_actions_count'=>'Paid actions',
+            'processing_actions_count'=>'Processing actions','cancelled_actions_count'=>'Cancelled actions',
+            'paid_profit_usd_sum'=>'Paid profit · USD','processing_profit_usd_sum'=>'Processing profit · USD','price_usd_sum'=>'Reported booking value · USD'],
+        'tp-finance'=>['balance_usd'=>'Balance · USD','next_payout_usd'=>'Next payout · USD'],
+        'tp-payouts'=>['payments_usd_count'=>'USD payments','payments_usd_sum'=>'USD paid','payments_eur_count'=>'EUR payments',
+            'payments_eur_sum'=>'EUR paid','payments_rub_count'=>'RUB payments','payments_rub_sum'=>'RUB paid'],
+        'awin-transactions'=>['pending_count'=>'Pending','approved_count'=>'Approved','declined_count'=>'Declined','deleted_count'=>'Deleted'],
+        'cj'=>['record_count'=>'Commission records','original_count'=>'Original records','correction_count'=>'Corrections',
+            'new_count'=>'New','extended_count'=>'Extended','locked_count'=>'Locked','closed_count'=>'Closed',
+            'net_commission_usd_sum'=>'Net commission · USD','new_commission_usd_sum'=>'New commission · USD',
+            'extended_commission_usd_sum'=>'Extended commission · USD','locked_commission_usd_sum'=>'Locked commission · USD',
+            'closed_commission_usd_sum'=>'Closed commission · USD'],
+    };
+}
+
+function analytics_dashboard_number(?string $value): string {
+    if ($value===null) return '—';
+    if (!preg_match('/^(-?)(\d+)(\.\d+)?$/D',$value,$m)) return $value;
+    return $m[1].preg_replace('/\B(?=(\d{3})+(?!\d))/D',',',$m[2]).($m[3] ?? '');
+}
+
+function render_analytics_source(array $entry): void {
+    $s=$entry['summary']; $source=$entry['source'];
+    ?><section class="panel analytics-source"><div class="panel-heading"><h2><?=escape($entry['label'])?></h2></div>
+    <p class="small-muted"><?=escape((string)$s['data'])?> / <?=escape((string)$s['days'])?> days with data · <?=escape((string)$s['empty'])?> empty · <?=escape((string)$s['missing'])?> not collected</p>
+    <?php if ($s['timezones']): ?><p class="small-muted">Reporting time zone: <?=escape(implode(', ',array_keys($s['timezones'])))?></p><?php endif; ?>
+    <?php if (!$s['data']): ?><p class="empty-state">No reported data for this range. Empty responses are not measured zeros.</p><?php else: ?>
+      <dl class="analytics-metrics"><?php foreach (analytics_dashboard_metrics($source) as $key=>$label):
+        if ($key==='activeUsers' && $s['days']!==1) continue; ?>
+        <div><dt><?=escape($label)?></dt><dd><?=escape(analytics_dashboard_number(isset($s['totals'][$key])?(string)$s['totals'][$key]:null))?></dd></div>
+      <?php endforeach; ?></dl>
+      <?php if ($source==='ga4' && $s['days']!==1): ?><p class="small-muted">Active users are not summed across days. Daily active users are available below.</p><?php endif; ?>
+      <?php if ($source==='tp-finance'): ?><p class="small-muted">Latest available balance snapshot in this range: <?=escape($s['latest_date'])?>. Balances are never added across dates.</p><?php endif; ?>
+      <?php if ($source==='awin-transactions'): ?>
+        <div class="table-scroll"><table><thead><tr><th>Currency</th><th>Pending</th><th>Approved</th><th>Declined</th><th>Deleted</th></tr></thead><tbody>
+        <?php foreach ($s['currencies'] as $currency=>$states): ?><tr><td><?=escape($currency)?></td>
+        <?php foreach (['pending','approved','declined','deleted'] as $state): ?><td><?=escape(analytics_dashboard_number($states[$state]))?></td><?php endforeach; ?></tr><?php endforeach; ?>
+        </tbody></table></div>
+      <?php endif; ?>
+    <?php endif; ?>
+    <?php if ($source==='awin-transactions'): ?><p class="small-muted">Publisher-wide, not verified website-only attribution. Commission currencies remain separate.</p><?php endif; ?>
+    <?php if (in_array($source,['tp-finance','tp-payouts'],true)): ?><p class="small-muted">Account-wide, not website-only.</p><?php endif; ?>
+    <?php if ($source==='cj'): ?><p class="small-muted">Records and corrections by posting date, not unique bookings.</p><?php endif; ?>
+    </section><?php
+}
+
+function render_analytics_daily(array $entries,string $module): void {
+    ?><section class="panel"><div class="panel-heading"><h2><?=$module==='affiliate'?'Daily affiliate reports':'Daily traffic &amp; search'?></h2></div>
+    <?php foreach ($entries as $entry): $source=$entry['source'];
+    $s=$entry['summary']; $metrics=analytics_dashboard_metrics($source); ?>
+    <details class="analytics-daily"><summary><?=escape($entry['label'])?> · <?=escape((string)$s['data'])?> days with data</summary>
+      <?php if (!$s['daily']): ?><p class="small-muted">No reported daily rows.</p><?php else: ?>
+      <div class="table-scroll"><table><thead><tr><th>Date</th><?php foreach ($metrics as $label): ?><th><?=escape($label)?></th><?php endforeach; ?></tr></thead><tbody>
+      <?php foreach (array_reverse($s['daily'],true) as $date=>$row): ?><tr><td><?=escape($date)?></td>
+      <?php foreach ($metrics as $key=>$label): $value=$key==='ctr'?number_format((float)$row[$key]*100,2,'.','').'%':(string)$row[$key]; ?><td><?=escape(analytics_dashboard_number($value))?></td><?php endforeach; ?></tr><?php endforeach; ?>
+      </tbody></table></div><?php endif; ?>
+    </details><?php endforeach; ?></section><?php
+}
+
+function render_analytics(array $user,?array $sources=null,?DateTimeImmutable $now=null): void {
+    render_reporting_module($user,'analytics',$sources,$now);
+}
+
+function render_affiliate(array $user,?array $sources=null,?DateTimeImmutable $now=null): void {
+    render_reporting_module($user,'affiliate',$sources,$now);
+}
+
+function render_reporting_module(array $user,string $module,?array $sources=null,?DateTimeImmutable $now=null): void {
+    if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Unknown reporting module.');
+    require_permission($user,$module);
+    $affiliate=$module==='affiliate';
+    $title=$affiliate?'Affiliate':'Analytics';
+    $now ??= new DateTimeImmutable('now',new DateTimeZone('UTC'));
+    try { [$from,$to]=analytics_dashboard_range($_GET,$now); }
+    catch (RuntimeException $error) {
+        echo '<div class="alert alert-error">'.escape($error->getMessage()).'</div>';
+        [$from,$to]=analytics_dashboard_range([],$now);
+    }
+    $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
+    ?><div class="notice-strip"><strong><?=escape($title)?></strong> Stored provider reports only. Dates follow each source's reporting time zone. Current-day data may be provisional.</div>
+    <section class="panel"><div class="panel-heading"><h2>Reporting period</h2></div>
+    <form class="analytics-filters" method="get" action="/admin/">
+    <input type="hidden" name="page" value="<?=escape($module)?>">
+    <label>From<input type="date" name="from" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
+    <label>To<input type="date" name="to" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
+    <button class="primary" type="submit">Apply dates</button><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a></form>
+    </section><?php
+    try {
+        $sources ??= analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
+        $sources=analytics_dashboard_sources($sources,$module);
+        if (!$sources) { echo '<p class="empty-state">No enabled data sources are configured for this module.</p>'; return; }
+        $entries=analytics_dashboard_load(db(),$sources,$from,$to,$now);
+    } catch (\Throwable $error) {
+        error_log('ITH analytics dashboard read failed: '.get_class($error));
+        echo '<div class="alert alert-error">Reporting data is temporarily unavailable. Check the private configuration and database.</div>';
+        return;
+    }
+    if ($affiliate) {
+        ?><h2>Partner network performance</h2>
+        <p class="small-muted">Different providers report different events and statuses. No combined revenue total or currency conversion is inferred.</p>
+        <div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div>
+        <h2>Account balances &amp; payments</h2>
+        <div class="analytics-grid"><?php foreach ($entries as $entry) if (in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div><?php
+    } else {
+        ?><h2>Website traffic &amp; search visibility</h2><div class="analytics-grid"><?php
+        foreach ($entries as $entry) render_analytics_source($entry);
+        ?></div><?php
+    }
+    render_analytics_daily($entries,$module); ?>
+    <section class="panel"><div class="panel-heading"><h2>Synchronization status</h2></div>
+    <p class="small-muted">Configured automatic cadence: 04:00 and 16:00 UTC. Times below are shown in Israel time. Latest attempts are independent of the selected reporting range.</p>
+    <div class="table-scroll"><table><thead><tr><th>Source</th><th>Latest attempt</th><th>Result</th><th>Last completed collection</th></tr></thead><tbody>
+    <?php foreach ($entries as $entry): $last=$entry['last']; ?><tr><td><?=escape($entry['label'])?></td>
+      <td><?=escape($last?israel_time($last['started_at']):'Not recorded')?><?php if ($last): ?><br><small>Report: <?=escape($last['report_date'])?></small><?php endif; ?></td>
+      <td><span class="status <?=$last && in_array($last['status'],['failed','running'],true)?'warn':''?>"><?=escape($last?ucfirst($last['status']):'Not collected')?></span><?php if ($last && $last['status']==='failed'): ?><br><small><?=escape($last['error_code'] ?? 'internal')?></small><?php endif; ?></td>
+      <td><?=escape(israel_time($entry['last_success']))?></td></tr><?php endforeach; ?>
+    </tbody></table></div>
+    <?php if ($affiliate && !in_array('cj',array_column($entries,'source'),true)): ?><p class="small-muted">CJ Affiliate is disabled for scheduled collection.</p><?php endif; ?>
+    </section>
+    <?php if (!$affiliate): ?><section class="panel"><h2>AI visibility</h2><p class="muted">No dedicated AI citation or visibility data source is connected. Search impressions and clicks are not presented as AI citations.</p></section><?php endif;
+}

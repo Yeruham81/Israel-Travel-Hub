@@ -5,6 +5,8 @@ namespace ITH\Admin;
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
         'dashboard' => ['Overview', '▦'],
+        'analytics' => ['Analytics', '▥'],
+        'affiliate' => ['Affiliate', '↗'],
         'inbox' => ['Messages', '✉'],
         'consents' => ['Cookie consent', '◉'],
         'redirects' => ['301 redirects', '↪'],
@@ -334,6 +336,8 @@ function render_audit(): void {
 function render_module(string $page, array $user): void {
     switch ($page) {
         case 'dashboard': render_dashboard($user); break;
+        case 'analytics': require_once __DIR__.'/AnalyticsDashboard.php'; render_analytics($user); break;
+        case 'affiliate': require_once __DIR__.'/AnalyticsDashboard.php'; render_affiliate($user); break;
         case 'inbox': render_inbox($user); break;
         case 'consents': render_consents(); break;
         case 'redirects': render_redirects(); break;
