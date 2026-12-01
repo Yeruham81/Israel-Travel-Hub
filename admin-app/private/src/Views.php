@@ -9,6 +9,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
         'consents' => ['Cookie consent', '◉'],
         'redirects' => ['301 redirects', '↪'],
         'seo' => ['SEO manager', '◎'],
+        'pricing' => ['Starting fares', '₪'],
         'backups' => ['Backups', '▤'],
         'jobs' => ['Automation & logs', '⚙'],
         'users' => ['Users & access', '♙'],
@@ -335,6 +336,7 @@ function render_module(string $page, array $user): void {
         case 'consents': render_consents(); break;
         case 'redirects': render_redirects(); break;
         case 'seo': render_seo(); break;
+        case 'pricing': render_pricing($user); break;
         case 'jobs': render_jobs(); break;
         case 'backups': render_backups(); break;
         case 'users': render_users($user); break;
