@@ -1,0 +1,59 @@
+name: Stage 5d3e.5d shared dependency inventory (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d3e5d-shared-dependencies.yml"
+      - "scripts/audit-shared-dependencies.mjs"
+      - "scripts/shared-dependency-observer.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosis:
+    if: github.head_ref == 'audit/stage5d3e5d-shared-dependencies' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked dependencies and build production reference
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          node scripts/audit-shared-dependencies.mjs --reference
+      - name: Observe client bundle in disposable checkout
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path="vite.config.ts";
+          const s=readFileSync(path,"utf8");
+          const anchor="  plugins: [";
+          assert.equal(s.split(anchor).length,2);
+          writeFileSync(path,'import { sharedDependencyObserver } from "./scripts/shared-dependency-observer.mjs";\n'+s.replace(anchor,anchor+"\n    sharedDependencyObserver(),"));
+          JS
+          bash scripts/build-validated-static.sh
+          node scripts/audit-shared-dependencies.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d3e5d-shared-dependency-inventory
+          path: shared-dependency-report/
+          if-no-files-found: warn
+          retention-days: 30
