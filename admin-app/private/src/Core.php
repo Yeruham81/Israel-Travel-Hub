@@ -7,6 +7,9 @@ use PDO;
 use RuntimeException;
 
 const APP_NAME = 'Israel Taxi & Travel · Admin';
+const ADMIN_REFERRER_POLICY = 'same-origin';
+
+final class CsrfRejected extends RuntimeException {}
 
 function config(): array {
     static $config = null;
@@ -50,7 +53,8 @@ function web_security(): void {
     header('X-Robots-Tag: noindex, nofollow, noarchive');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
-    header('Referrer-Policy: no-referrer');
+    // Preserve the Origin of same-origin browser form POSTs without leaking URLs externally.
+    header('Referrer-Policy: ' . ADMIN_REFERRER_POLICY);
     header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
     header("Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'");
     header('Content-Type: text/html; charset=utf-8');
@@ -119,17 +123,17 @@ function csrf_field(): string {
     return '<input type="hidden" name="csrf" value="' . escape(csrf_token()) . '">';
 }
 function assert_post_csrf(): void {
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') throw new RuntimeException('Invalid HTTP method.');
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') throw new CsrfRejected('Invalid HTTP method.');
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     $host = $_SERVER['HTTP_HOST'] ?? '';
     if ($origin !== '') {
-        $parts = parse_url($origin);
-        if (($parts['scheme'] ?? '') !== 'https' || ($parts['host'] ?? '') !== explode(':', $host)[0]) {
-            throw new RuntimeException('Invalid request origin.');
+        // An explicit opaque or foreign Origin is never trusted. Include the port.
+        if ($host === '' || strcasecmp($origin, 'https://' . $host) !== 0) {
+            throw new CsrfRejected('Invalid request origin.');
         }
     }
     $input = $_POST['csrf'] ?? null;
-    if (!is_string($input) || !hash_equals(csrf_token(), $input)) throw new RuntimeException('Session expired. Reload and retry.');
+    if (!is_string($input) || !hash_equals(csrf_token(), $input)) throw new CsrfRejected('Session expired. Reload and retry.');
 }
 function redirect(string $page = 'dashboard', array $params = []): never {
     header('Location: /admin/?' . http_build_query(['page' => $page] + $params), true, 303);
