@@ -173,3 +173,81 @@ check($tpActual===$tpExpected,'Exact decimals survive refresh and errors');
 check(query_count('admin_analytics_daily')===4,'Independent project daily snapshot');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='bing'")['metrics_json']===$saved['metrics_json'],'Bing unchanged after affiliate ingestion');
 fwrite(STDOUT,"PASS: Travelpayouts project scope, USD precision, daily filtering, empty and repeat-safe storage\n");
+
+require dirname(__DIR__) . '/private/src/AnalyticsTravelpayoutsFinance.php';
+$financeClock=static fn(): \DateTimeImmutable => new \DateTimeImmutable('2026-11-30T22:30:00Z');
+$financeMock=static function(string $url,array $headers,?string $body): array {
+    check($headers===['Accept: application/json','X-Access-Token: fixture'] && $body===null,'Finance read-only GET, header token');
+    return match ($url) {
+        'https://api.travelpayouts.com/finance/v2/get_user_balance'=>['balance'=>['usd'=>'-12.34000001','eur'=>'1']],
+        'https://api.travelpayouts.com/finance/v2/get_user_next_payout'=>['next_payout'=>['usd'=>'25.12345678']],
+        default=>throw new RuntimeException('unexpected_test_endpoint'),
+    };
+};
+$finance=analytics_tp_finance_report($day,'fixture',$financeMock,$financeClock);
+check($finance===['timezone'=>'Asia/Jerusalem','metrics'=>['balance_usd'=>'-12.34000001','next_payout_usd'=>'25.12345678']],'Current-day exact account balance and next payout');
+$rejected=false;
+try { analytics_tp_finance_report('2026-12-02','fixture',$financeMock,$financeClock); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+check($rejected,'Current balance cannot be mislabeled as historical or future');
+$clockCalls=0;
+$midnightClock=static function() use (&$clockCalls): \DateTimeImmutable {
+    return new \DateTimeImmutable($clockCalls++===0?'2026-12-01T21:59:59Z':'2026-12-01T22:00:00Z');
+};
+$rejected=false;
+try { analytics_tp_finance_report($day,'fixture',$financeMock,$midnightClock); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+check($rejected,'Midnight crossing does not publish stale date label');
+$rejected=false;
+try { analytics_identity('tp-finance',$tpProject,$day); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'Account data cannot be tagged as project data');
+$payoutFixture=static fn(string $d,string $id,string $currency,string $amount): array =>
+    ['paid_at'=>$d.' 13:34:42','payment_uuid'=>'4af0c247-df4c-4873-a6b6-7bbf91afa3b'.$id,'currency'=>$currency,'amount'=>$amount,'comment'=>'private fixture','payment_info_id'=>1234];
+$payoutRows=[
+    $payoutFixture('2026-11-30','1','usd','999'),
+    $payoutFixture($day,'2','usd','9007199254740993.000000000000000000000001'),
+    $payoutFixture($day,'3','usd','0.999999999999999999999999'),
+    $payoutFixture($day,'4','eur','7.25'),
+    $payoutFixture($day,'5','rub','0'),
+    $payoutFixture('2026-12-02','6','usd','999'),
+];
+$payoutMock=static function(string $url,array $headers,?string $body) use ($payoutRows): array {
+    check($url==='https://api.travelpayouts.com/finance/v2/get_user_payments' && $body===null,'Payments history GET');
+    check($headers===['Accept: application/json','X-Access-Token: fixture'],'Payments token header');
+    return $payoutRows;
+};
+$payout=analytics_tp_payouts_report($day,'fixture',$payoutMock);
+check($payout===['timezone'=>'provider-defined','metrics'=>[
+    'payments_usd_count'=>'2','payments_eur_count'=>'1','payments_rub_count'=>'1',
+    'payments_usd_sum'=>'9007199254740994','payments_eur_sum'=>'7.25','payments_rub_sum'=>'0'
+]],'Exact payout addition, historical exclusion, original currencies, no private details');
+check(analytics_tp_payout_add('0.0001','0.00002')==='0.00012','Exact fractional addition');
+check(analytics_tp_payouts_parse($day,[])['metrics']===null,'Ambiguous empty account history is not a fabricated zero');
+check(analytics_tp_payouts_parse($day,[$payoutRows[0]])['metrics']===array_fill_keys(analytics_source('tp-payouts'),'0'),'Known list without selected date has zero payments');
+foreach ([
+    [$payoutRows[1],$payoutRows[1]],
+    [array_replace($payoutRows[1],['amount'=>0.5])],
+    [array_replace($payoutRows[1],['amount'=>'-1'])],
+    [array_replace($payoutRows[1],['currency'=>'gbp'])],
+    [array_replace($payoutRows[1],['paid_at'=>'2026-11-31 00:00:00'])],
+] as $bad) {
+    $rejected=false;
+    try { analytics_tp_payouts_parse($day,$bad); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+    check($rejected,'Invalid or duplicate payout data rejected');
+}
+foreach (['tp-finance'=>$finance,'tp-payouts'=>$payout] as $financeSource=>$item) {
+    $financeRun=analytics_begin($pdo,$financeSource,'account',$day);
+    analytics_publish($pdo,$financeRun,$item['timezone'],$item['metrics']);
+    $financeRefresh=analytics_begin($pdo,$financeSource,'account',$day);
+    analytics_publish($pdo,$financeRefresh,$item['timezone'],$item['metrics']);
+    $financeFail=analytics_begin($pdo,$financeSource,'account',$day);
+    analytics_fail($pdo,$financeFail,'http_503');
+    $financeEmpty=analytics_begin($pdo,$financeSource,'account',$day);
+    analytics_publish($pdo,$financeEmpty,$item['timezone'],null);
+    $financeSaved=query_one('SELECT * FROM admin_analytics_daily WHERE source=?',[$financeSource]);
+    $financeActual=json_decode($financeSaved['metrics_json'],true,32,JSON_THROW_ON_ERROR);
+    $financeExpected=$item['metrics'];
+    ksort($financeActual,SORT_STRING); ksort($financeExpected,SORT_STRING);
+    check((int)$financeSaved['run_id']===$financeRefresh && $financeActual===$financeExpected,'Finance exact snapshot survives repeat and failure');
+}
+check(query_count('admin_analytics_daily')===6,'Separate account balance and payout snapshots');
+check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Project statistics unchanged by account finance');
+fwrite(STDOUT,"PASS: Travelpayouts account finance, dated snapshots, exact currency payout totals and project isolation\n");
