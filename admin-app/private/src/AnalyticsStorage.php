@@ -17,6 +17,7 @@ function analytics_source(string $source): array {
         'tp-payouts' => ['payments_usd_count','payments_eur_count','payments_rub_count','payments_usd_sum','payments_eur_sum','payments_rub_sum'],
         'awin-performance' => ['clicks','impressions'],
         'awin-transactions' => ['pending_count','approved_count','declined_count','deleted_count','commission_by_currency'],
+        'cj' => ['record_count','original_count','correction_count','new_count','extended_count','locked_count','closed_count','net_commission_usd_sum','new_commission_usd_sum','extended_commission_usd_sum','locked_commission_usd_sum','closed_commission_usd_sum'],
         default => throw new RuntimeException('unsupported_source'),
     };
 }
@@ -28,6 +29,7 @@ function analytics_identity(string $source, string $property, string $day): void
         'tp-finance', 'tp-payouts' => $property === 'account',
         'awin-performance' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
         'awin-transactions' => preg_match('/^[1-9][0-9]{0,18}$/D',$property),
+        'cj' => preg_match('/^[1-9][0-9]{0,19}:[1-9][0-9]{0,19}$/D',$property),
         'gsc' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
     };
@@ -75,7 +77,7 @@ function analytics_metrics(string $source, array $metrics): array {
             }
             ksort($currencies,SORT_STRING);
             $out[$key]=$currencies;
-        } elseif (($source === 'tp-stats' && str_ends_with($key, '_usd_sum'))
+        } elseif ((in_array($source,['tp-stats','cj'],true) && str_ends_with($key, '_usd_sum'))
             || $source === 'tp-finance' || ($source === 'tp-payouts' && str_ends_with($key, '_sum'))) {
             // The API reports decimal currency strings. Preserve precision, including
             // possible signed corrections. Do not round or accept float approximations.

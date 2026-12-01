@@ -319,3 +319,91 @@ foreach (['awin-performance'=>[$awinProperty,$awinPerf],'awin-transactions'=>[$a
 check(query_count('admin_analytics_daily')===8,'Independent region and publisher snapshots');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Travelpayouts unchanged');
 fwrite(STDOUT,"PASS: Awin regional traffic, publisher transactions, currency isolation and repeat-safe storage\n");
+
+require dirname(__DIR__) . '/private/src/AnalyticsCJ.php';
+$cjProperty='123456:654321';
+check(analytics_cj_config_parse(['enabled'=>false])===null,'CJ disabled explicitly');
+$cjMissing=sys_get_temp_dir().'/ith-cj-missing-'.bin2hex(random_bytes(12)).'.json';
+check(analytics_cj_config($cjMissing)===null,'CJ missing configuration defaults disabled');
+check(analytics_cj_config_parse(['enabled'=>true,'publisher_cid'=>'123456','website_pid'=>'654321'])===$cjProperty,'Exact CJ activation scope');
+foreach ([[],['enabled'=>'true'],['enabled'=>true,'publisher_cid'=>'123456'],['enabled'=>true,'publisher_cid'=>'123456','website_pid'=>'0']] as $bad) {
+    $rejected=false;
+    try { analytics_cj_config_parse($bad); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+    check($rejected,'Malformed activation rejected');
+}
+check(analytics_cj_decimal_add('9007199254740993.000000000000000000000001','0.999999999999999999999999')==='9007199254740994','Exact CJ carry');
+check(analytics_cj_decimal_add('1.852','-1.852')==='0','Exact cancelled commission');
+check(analytics_cj_decimal_add('-12.34','0.340000000000000000000001')==='-11.999999999999999999999999','Exact signed subtraction');
+check(analytics_cj_decimal_add('-1.1','-2.02')==='-3.12','Exact negative addition');
+check(analytics_cj_decimal_add('-1','2.01')==='1.01','Opposite signs crossing zero');
+$cjRow=['commissionId'=>'100','publisherId'=>'123456','websiteId'=>'654321','postingDate'=>$day.'T01:00:00Z',
+    'original'=>true,'actionStatus'=>'new','pubCommissionAmountUsd'=>'12.345678901234567890123456'];
+$cjCorrection=array_replace($cjRow,['commissionId'=>'101','original'=>false,'pubCommissionAmountUsd'=>'-2.345678901234567890123456']);
+$cjClosed=array_replace($cjRow,['commissionId'=>'102','actionStatus'=>'closed','pubCommissionAmountUsd'=>'7.01']);
+$cjEnvelope=static fn(array $rows,bool $complete,?string $cursor): array =>
+    ['data'=>['publisherCommissions'=>['count'=>count($rows),'payloadComplete'=>$complete,'maxCommissionId'=>$cursor,'records'=>$rows]]];
+$cjCalls=0;
+$cjMock=static function(string $url,array $headers,?string $body) use (&$cjCalls,$cjRow,$cjCorrection,$cjClosed,$cjEnvelope): array {
+    check($url==='https://commissions.api.cj.com/query','Official CJ endpoint');
+    check($headers===['Authorization: Bearer fixture','Content-Type: application/json','Accept: application/json'],'CJ token only in header');
+    $query=json_decode($body,true,32,JSON_THROW_ON_ERROR)['query'];
+    check(str_contains($query,'forPublishers:["123456"],websiteIds:["654321"]'),'Exact CID and website PID');
+    check(str_contains($query,'sincePostingDate:"2026-12-01T00:00:00Z",beforePostingDate:"2026-12-02T00:00:00Z"'),'Exact UTC posting day');
+    if ($cjCalls++===0) {
+        check(!str_contains($query,'sinceCommissionId:'),'First page has no cursor');
+        return $cjEnvelope([$cjRow],false,'100');
+    }
+    check(str_contains($query,'sinceCommissionId:"100"'),'Next page uses previous cursor');
+    return $cjEnvelope([$cjCorrection,$cjClosed],true,'102');
+};
+$rejected=false;
+try { analytics_cj_report($cjProperty,$day,'fixture',$cjMock,null); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+check($rejected && $cjCalls===0,'Disabled CJ sends no requests');
+$rejected=false;
+try { analytics_cj_report($cjProperty,$day,'fixture',$cjMock,'123456:999'); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+check($rejected && $cjCalls===0,'Wrong configured property sends no requests');
+$cj=analytics_cj_report($cjProperty,$day,'fixture',$cjMock,$cjProperty);
+$cjExpected=['record_count'=>'3','original_count'=>'2','correction_count'=>'1','new_count'=>'2','extended_count'=>'0',
+    'locked_count'=>'0','closed_count'=>'1','net_commission_usd_sum'=>'17.01','new_commission_usd_sum'=>'10',
+    'extended_commission_usd_sum'=>'0','locked_commission_usd_sum'=>'0','closed_commission_usd_sum'=>'7.01'];
+check($cjCalls===2 && $cj===['timezone'=>'UTC','metrics'=>$cjExpected],'Complete paginated signed commission aggregates');
+$cjEmptyMock=static fn($url,$headers,$body): array => $cjEnvelope([],true,null);
+check(analytics_cj_report($cjProperty,$day,'fixture',$cjEmptyMock,$cjProperty)['metrics']===null,'Empty response not measured zero');
+foreach ([
+    ['errors'=>[['message'=>'fixture']]]+$cjEnvelope([$cjRow],true,'100'),
+    $cjEnvelope([$cjRow,$cjRow],true,'100'),
+    $cjEnvelope([array_replace($cjRow,['websiteId'=>'999'])],true,'100'),
+    $cjEnvelope([array_replace($cjRow,['publisherId'=>'999'])],true,'100'),
+    $cjEnvelope([array_replace($cjRow,['postingDate'=>'2026-11-30T23:59:59Z'])],true,'100'),
+    $cjEnvelope([array_replace($cjRow,['actionStatus'=>'unknown'])],true,'100'),
+    $cjEnvelope([array_replace($cjRow,['pubCommissionAmountUsd'=>1.25])],true,'100'),
+    $cjEnvelope([],false,'100'),
+    $cjEnvelope([$cjRow],false,null),
+] as $bad) {
+    $rejected=false;
+    try { analytics_cj_report($cjProperty,$day,'fixture',static fn($url,$headers,$body): array=>$bad,$cjProperty); }
+    catch (AnalyticsRemoteError $error) { $rejected=true; }
+    check($rejected,'CJ rejects partial, wrong-scope, duplicate or malformed data');
+}
+$rejected=false;
+try { analytics_cj_report($cjProperty,$day,'fixture',static fn($url,$headers,$body): array=>$cjEnvelope([$cjRow],false,'100'),$cjProperty); }
+catch (AnalyticsRemoteError $error) { $rejected=true; }
+check($rejected,'CJ rejects repeated page');
+$rejected=false;
+try { analytics_cj_query($cjProperty,'2026-11-30',null); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'CJ pre-start reporting date rejected');
+$cjRun=analytics_begin($pdo,'cj',$cjProperty,$day);
+analytics_publish($pdo,$cjRun,'UTC',$cj['metrics']);
+$cjRefresh=analytics_begin($pdo,'cj',$cjProperty,$day);
+analytics_publish($pdo,$cjRefresh,'UTC',$cj['metrics']);
+$cjEmpty=analytics_begin($pdo,'cj',$cjProperty,$day);
+analytics_publish($pdo,$cjEmpty,'UTC',null);
+$cjFailed=analytics_begin($pdo,'cj',$cjProperty,$day);
+analytics_fail($pdo,$cjFailed,'http_429');
+$cjSaved=query_one("SELECT * FROM admin_analytics_daily WHERE source='cj'");
+$cjActual=json_decode($cjSaved['metrics_json'],true,32,JSON_THROW_ON_ERROR);
+ksort($cjActual,SORT_STRING); ksort($cjExpected,SORT_STRING);
+check((int)$cjSaved['run_id']===$cjRefresh && $cjActual===$cjExpected,'CJ precise snapshot survives repeat, empty and error');
+check(query_count('admin_analytics_daily')===9,'CJ independent daily snapshot');
+check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Existing project statistics unchanged');
+fwrite(STDOUT,"PASS: CJ opt-in activation, exact website scope, pagination, signed USD corrections and repeat-safe storage\n");
