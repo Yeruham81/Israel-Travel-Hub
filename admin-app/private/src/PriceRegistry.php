@@ -133,3 +133,66 @@ function export_approved_fares(array $user): never {
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
     exit;
 }
+
+
+function render_pricing(array $user): void {
+    $catalog = airport_starting_fare_registry();
+    $stored = query_all('SELECT route_id,baseline_amount,proposed_amount,state,version,updated_at,approved_at FROM admin_fare_changes');
+    $changes = [];
+    foreach ($stored as $row) $changes[(string)$row['route_id']] = $row;
+    $canApprove = in_array((string)$user['role'], ['owner','admin'], true);
+    ?>
+    <div class="notice-strip"><strong>Data-only editor</strong><span> Change an existing published starting fare without changing page layout, design or route structure. Approval creates a reviewed export; it does not update the website automatically.</span></div>
+    <section class="panel">
+      <div class="panel-heading">
+        <h2>Airport transfer starting prices · ILS per vehicle</h2>
+        <?php if ($canApprove): ?><a href="/admin/?export=pricing">Export approved changes</a><?php endif; ?>
+      </div>
+      <p class="muted">Weekday one-way starting fares, up to four passengers. The current published values below come from the website's GitHub data registry. All other text, pricing conditions, and the layout remain fixed.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Destination / guide</th><th>Published value</th><th>Proposed value</th><th>Review state</th><th>Actions</th></tr></thead>
+        <tbody>
+        <?php foreach ($catalog as $id => $rate):
+          $draft = $changes[$id] ?? null;
+          $current = (int)$rate['amount'];
+          $proposed = $draft ? (int)$draft['proposed_amount'] : null;
+          $version = $draft ? (int)$draft['version'] : 0;
+          $stale = $draft && (int)$draft['baseline_amount'] !== $current;
+        ?>
+        <tr>
+          <td><strong><?=escape($rate['label'])?></strong><small style="display:block"><code><?=escape($id)?></code> · <a href="<?=escape($rate['path'])?>" target="_blank" rel="noopener noreferrer">Guide ↗</a></small></td>
+          <td>₪<?=number_format($current)?></td>
+          <td><?= $proposed === null ? '—' : '₪' . number_format($proposed) ?></td>
+          <td><span class="status"><?= $stale ? 'Source changed — review required' : escape((string)($draft['state'] ?? 'Unchanged')) ?></span>
+          <?php if ($draft): ?><small style="display:block"><?=escape(israel_time((string)$draft['updated_at']))?></small><?php endif; ?></td>
+          <td>
+            <form method="post" class="inline-form">
+              <?=csrf_field()?>
+              <input type="hidden" name="action" value="save_fare">
+              <input type="hidden" name="route_id" value="<?=escape($id)?>">
+              <input type="hidden" name="version" value="<?=$version?>">
+              <label><span class="sr-only">New amount for <?=escape($rate['label'])?></span>
+              <input type="number" name="amount" min="100" max="15000" step="1" value="<?=$proposed ?? $current?>" required aria-label="New amount in NIS for <?=escape($rate['label'])?>"></label>
+              <button class="secondary" type="submit">Save draft</button>
+            </form>
+            <?php if ($canApprove && $draft && $draft['state'] === 'draft' && !$stale): ?>
+              <form method="post" class="inline-form">
+                <?=csrf_field()?>
+                <input type="hidden" name="action" value="approve_fare">
+                <input type="hidden" name="route_id" value="<?=escape($id)?>">
+                <input type="hidden" name="version" value="<?=$version?>">
+                <button type="submit" class="secondary">Approve for export</button>
+              </form>
+            <?php endif; ?>
+          </td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="panel">
+      <h2>Publishing safeguards</h2>
+      <p class="muted">All edits are stored as drafts with revision numbers and audit records. Owner/admin approval only prepares a JSON change set. A separate GitHub validation and deployment must apply the change and confirm the new price on the site. This panel cannot edit regulated taxi-meter tariffs, arbitrary text or React components.</p>
+    </section>
+    <?php
+}
