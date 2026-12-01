@@ -4,10 +4,12 @@ on:
   pull_request:
     paths:
       - 'admin-app/**'
+      - 'scripts/admin/**'
+      - 'src/data/transport-basics.ts'
       - '.github/workflows/admin-php-validation.yml'
   push:
     branches:
-      - 'feature/secure-admin-dashboard-20261127'
+      - 'feature/admin-dashboard-main-sync-20261201'
 
 permissions:
   contents: read
@@ -41,6 +43,8 @@ jobs:
           grep -q "password_hash" admin-app/private/src/Auth.php
           grep -q "audit" admin-app/private/src/Actions.php
           php admin-app/tests/validation.php
+      - name: Verify approved fare exports are restricted to known data fields
+        run: node --test scripts/admin/apply-approved-fares.test.mjs
 
 
   mysql-integration:
