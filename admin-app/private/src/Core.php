@@ -25,11 +25,14 @@ function db(): PDO {
     static $db = null;
     if ($db !== null) return $db;
     $cfg = config();
-    return $db = new PDO((string) $cfg['db_dsn'], (string) $cfg['db_user'], (string) $cfg['db_password'], [
+    $db = new PDO((string) $cfg['db_dsn'], (string) $cfg['db_user'], (string) $cfg['db_password'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
+    // All stored timestamps use UTC; convert only when presenting them.
+    $db->exec("SET time_zone = '+00:00'");
+    return $db;
 }
 
 function web_security(): void {
@@ -77,6 +80,16 @@ function session_start_securely(): void {
     $_SESSION['last_seen'] = time();
 }
 
+function israel_time(?string $utc): string {
+    if (!$utc) return 'Not recorded';
+    try {
+        return (new \DateTimeImmutable($utc, new \DateTimeZone('UTC')))
+            ->setTimezone(new \DateTimeZone('Asia/Jerusalem'))
+            ->format('d/m/Y H:i:s');
+    } catch (\Throwable $error) {
+        return 'Invalid timestamp';
+    }
+}
 function escape(?string $s): string {
     return htmlspecialchars($s ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
