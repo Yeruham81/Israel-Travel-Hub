@@ -155,7 +155,7 @@ function current_user(): ?array {
 }
 function role_allows(string $role, string $permission): bool {
     $rules = [
-        'owner' => ['dashboard', 'inbox', 'consents', 'redirects', 'seo', 'pricing', 'jobs', 'backups', 'users', 'audit'],
+        'owner' => ['dashboard', 'analytics', 'inbox', 'consents', 'redirects', 'seo', 'pricing', 'jobs', 'backups', 'users', 'audit'],
         'admin' => ['dashboard', 'inbox', 'consents', 'redirects', 'seo', 'pricing', 'jobs', 'backups', 'audit'],
         'editor' => ['dashboard', 'inbox', 'redirects', 'seo', 'pricing'],
         'viewer' => ['dashboard', 'inbox', 'consents', 'jobs', 'backups'],

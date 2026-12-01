@@ -13,6 +13,8 @@ function rejects(callable $callback): bool {
     catch (\RuntimeException $error) { return true; }
 }
 verify(role_allows('owner', 'users'), 'Only owners may manage users');
+verify(role_allows('owner','analytics'),'Owner can view analytics');
+foreach (['admin','editor','viewer'] as $role) verify(!role_allows($role,'analytics'),'Financial analytics restricted to owner');
 verify(!role_allows('admin', 'users'), 'Administrators cannot add owner accounts');
 verify(role_allows('editor', 'seo'), 'Editors can prepare SEO');
 verify(!role_allows('viewer', 'redirects'), 'Viewers cannot modify redirects');

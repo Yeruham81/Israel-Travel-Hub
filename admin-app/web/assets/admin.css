@@ -114,3 +114,19 @@ dd{margin:.2rem 0;font-size:.88rem;overflow-wrap:anywhere}
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .price-edit-form{min-width:18rem}
+
+
+/* Owner-only analytics: shared responsive visual language; no external scripts. */
+.analytics-filters{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}
+.analytics-filters label{display:grid;gap:.3rem;font-size:.8rem;font-weight:700;color:var(--muted);min-width:150px}
+.analytics-filters a{padding:.65rem .2rem;font-size:.85rem}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.4rem}
+.analytics-grid>.panel{margin-bottom:0}
+.analytics-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.analytics-metrics>div{border-top:1px solid var(--line);padding-top:.65rem}
+.analytics-metrics dd{font-size:1.35rem;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.analytics-daily{border-top:1px solid var(--line);padding:.8rem 0}
+.analytics-daily summary{cursor:pointer;font-size:.9rem;font-weight:650}
+.analytics-daily .table-scroll{margin-top:.8rem;max-height:420px}
+@media(max-width:900px){.analytics-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.analytics-filters label{width:100%}.analytics-metrics dd{font-size:1.1rem}}
