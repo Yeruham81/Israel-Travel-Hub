@@ -1,0 +1,79 @@
+name: Stage 5d3e.6d hero priority without homepage modulepreload (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d3e6d-hero-priority.yml"
+      - "scripts/audit-css-critical-path.py"
+      - "scripts/prepare-hero-priority-lab.py"
+      - "scripts/audit-homepage-js-css.py"
+      - "scripts/homepage-js-css-lab-server.py"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosis:
+    if: github.head_ref == 'audit/stage5d3e6d-hero-priority' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies and browser tooling
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2"
+          npm install --prefix /tmp/homepage-lcp-tools --no-save lighthouse@12.8.2
+          google-chrome --version
+          python -m py_compile scripts/audit-css-critical-path.py scripts/homepage-js-css-lab-server.py scripts/prepare-hero-priority-lab.py scripts/audit-homepage-js-css.py
+      - name: Build unchanged production reference
+        run: |
+          bash scripts/build-validated-static.sh
+          mkdir -p css-critical-path-report /tmp/homepage-js-css-variants
+          cp -a .output/public /tmp/homepage-js-css-variants/baseline
+          python scripts/prepare-hero-priority-lab.py
+          python scripts/audit-homepage-js-css.py --prepare
+          echo baseline > /tmp/homepage-js-css-active
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/homepage-lcp-key.pem -out /tmp/homepage-lcp-cert.pem
+      - name: Compare observed paint phases and Lighthouse
+        run: |
+          set -euo pipefail
+          # Lighthouse verifies that requests reached this exact local server log.
+          mkdir -p homepage-lcp-report
+          python scripts/homepage-js-css-lab-server.py > homepage-lcp-report/local-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 15); do
+            if curl --noproxy '*' --resolve www.israel-taxi.com:8443:127.0.0.1 -ksSf -o /dev/null https://www.israel-taxi.com:8443/; then break; fi
+            if [ "$attempt" = 15 ]; then exit 1; fi
+            sleep 1
+          done
+          python scripts/audit-css-critical-path.py
+          python scripts/audit-homepage-js-css.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d3e6d-hero-priority-evidence
+          path: |
+            css-critical-path-report/
+            homepage-lcp-report/
+          if-no-files-found: warn
+          retention-days: 30
