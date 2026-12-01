@@ -86,6 +86,56 @@ jobs:
       - name: Initialize owner from CLI
         run: |
           set -euo pipefail
-          printf 'siteowner\nTest-Only-Secure-Passphrase-123!\n' | php admin-app/private/bin/install.php
+          printf 'siteowner\nTest-Only-Secure-Passphrase-123!\n' | php -d disable_functions=system admin-app/private/bin/install.php
       - name: Exercise authentication, permissions, inbox and dashboard
         run: php admin-app/tests/mysql-integration.php
+
+      - name: Exercise web controller with browser-style POST requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          server_pid=""
+          trap 'if [ -n "$server_pid" ]; then kill "$server_pid" 2>/dev/null || true; fi; rm -rf "$tmp"' EXIT
+          mkdir -p "$tmp/public_html/admin" "$tmp/private-admin"
+          cp -a admin-app/web/. "$tmp/public_html/admin/"
+          cp -a admin-app/private/. "$tmp/private-admin/"
+          # Local HTTP transport only: emulate the HTTPS flag that the production
+          # web server supplies. No production credentials or server are used.
+          cat > "$tmp/router.php" <<'PHP'
+          <?php
+          $_SERVER['HTTPS'] = 'on';
+          require __DIR__ . '/public_html/admin/index.php';
+          PHP
+          php -S 127.0.0.1:8765 -t "$tmp/public_html" "$tmp/router.php" >"$tmp/server.log" 2>&1 &
+          server_pid=$!
+          url="http://localhost:8765/admin/"
+          for i in $(seq 1 20); do
+            if curl -4 -fsS -c "$tmp/cookies" -D "$tmp/headers" -o "$tmp/page" "$url"; then break; fi
+            sleep 1
+          done
+          grep -qi '^Referrer-Policy: same-origin' "$tmp/headers"
+          grep -qi '^Cache-Control: .*no-store' "$tmp/headers"
+          csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/page" | head -n 1)"
+          test -n "$csrf"
+          post() {
+            curl -4 -sS -b "$tmp/cookies" -c "$tmp/cookies" -o "$tmp/result" -w '%{http_code}' \
+              -H "Origin: $1" --data-urlencode "csrf=$2" \
+              --data-urlencode "username=siteowner" --data-urlencode "password=$3" \
+              --data "action=login" "$url"
+          }
+          test "$(post 'null' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 403
+          grep -q 'Request rejected' "$tmp/result"
+          test "$(post 'https://foreign.example' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 403
+          test "$(post 'https://localhost:8765' 'invalid' 'Test-Only-Secure-Passphrase-123!')" = 403
+          test "$(post 'https://localhost:8765' "$csrf" 'wrong-password')" = 401
+          test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
+          grep -q 'Management workspace' "$tmp/dashboard"
+          csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
+          test -n "$csrf"
+          test "$(curl -4 -sS -b "$tmp/cookies" -c "$tmp/cookies" -o /dev/null -w '%{http_code}' \
+            -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data 'action=logout' "$url")" = 303
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/page" "$url"
+          grep -q 'Sign in securely' "$tmp/page"
+          echo "PASS: same-origin login, invalid Origin/CSRF, dashboard and logout"
