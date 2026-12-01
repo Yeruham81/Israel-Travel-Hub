@@ -24,6 +24,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title><?=escape($title)?> · <?=escape(APP_NAME)?></title>
 <link rel="stylesheet" href="/admin/assets/admin.css">
+<?php if ($user): ?><script src="/admin/assets/admin.js" defer></script><?php endif; ?>
 </head>
 <body class="<?= $user ? 'logged-in' : 'login-screen' ?>">
 <?php if ($user): ?>
@@ -44,11 +45,15 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
 <form method="post" action="/admin/"><?=csrf_field()?><input type="hidden" name="action" value="logout"><button class="logout" type="submit">Sign out</button></form></div></header>
 <div class="main-content">
 <?php if ($flash = consume_notice()): ?>
-<div role="status" class="alert <?= $flash['type'] === 'error' ? 'alert-error' : '' ?>"><?=escape((string)$flash['message'])?></div>
+<?php render_admin_notice((string)$flash['message'],(string)$flash['type']); ?>
 <?php endif; ?>
 <?php else: ?>
 <?php endif; ?>
 <?php
+}
+function render_admin_notice(string $message,string $type='success'): void {
+    ?><div role="<?=$type==='error'?'alert':'status'?>" class="alert admin-notice <?=$type==='error'?'alert-error':''?>">
+    <span><?=escape($message)?></span><button type="button" class="notice-close" data-dismiss-notice aria-label="Dismiss notification" title="Dismiss notification">×</button></div><?php
 }
 function render_footer(?array $user = null): void {
     if ($user) echo '</div><footer class="site-footer">Private administration · Activity is audited · Published content requires a reviewed deployment</footer></div></div>';

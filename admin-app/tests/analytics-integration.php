@@ -578,7 +578,22 @@ check($deferred['attempted']===0 && $deferred['deferred']===6 && $called===[],'B
 check(analytics_refresh_message($deferred)[1]==='error','Deferred collection reported as partial');
 check(analytics_web_refresh($pdo,[],'affiliate',$dashNow,$refreshLock,$fakeCollect)===['status'=>'disabled'],'Disabled collection cannot run');
 unlink($refreshLock);
-check(str_contains($onlyAnalytics,'value="refresh_reports"') && str_contains($onlyAnalytics,'value="analytics"') && str_contains($onlyAnalytics,'Refresh analytics data'),'Analytics refresh form');
-check(str_contains($onlyAffiliate,'value="refresh_reports"') && str_contains($onlyAffiliate,'value="affiliate"') && str_contains($onlyAffiliate,'Refresh affiliate data'),'Affiliate refresh form');
+check(str_contains($onlyAnalytics,'value="refresh_reports"') && str_contains($onlyAnalytics,'value="analytics"') && str_contains($onlyAnalytics,'report-refresh-button') && str_contains($onlyAnalytics,'analytics data</span>'),'Analytics refresh form');
+check(str_contains($onlyAffiliate,'value="refresh_reports"') && str_contains($onlyAffiliate,'value="affiliate"') && str_contains($onlyAffiliate,'report-refresh-button') && str_contains($onlyAffiliate,'affiliate data</span>'),'Affiliate refresh form');
 check(ANALYTICS_WEB_REFRESH_SECONDS===25 && ANALYTICS_WEB_HTTP_SECONDS===8,'Short browser budget independent of cron');
 fwrite(STDOUT,"PASS: scoped owner web refresh, recent-only reports, shared cron lock, budget and independent forms\n");
+
+
+$chartDates=analytics_chart_dates('2026-12-01','2026-12-04');
+check(analytics_chart_segments($chartDates,['2026-12-01'=>0.0,'2026-12-03'=>4.0,'2026-12-04'=>2.0])===[[[0,0.0]],[[2,4.0],[3,2.0]]],'Measured zero plotted; missing day splits chart segments');
+check(str_contains($onlyAnalytics,'report-toolbar') && str_contains($onlyAnalytics,'report-kpis') && str_contains($onlyAnalytics,'Search clicks') && str_contains($onlyAnalytics,'report-plot'),'Compact analytics overview with real-data charts');
+check(str_contains($onlyAffiliate,'report-toolbar') && str_contains($onlyAffiliate,'Travelpayouts profit · USD') && str_contains($onlyAffiliate,'Awin transactions'),'Independent commercial charts');
+foreach ([$onlyAnalytics,$onlyAffiliate] as $markup) {
+    foreach (['Stored provider reports only','Refreshes today and yesterday for this module only','Different providers report different events and statuses'] as $oldCopy) check(!str_contains($markup,$oldCopy),'Verbose banners removed');
+}
+ob_start(); render_admin_notice('A test message <script>','error'); $noticeHtml=ob_get_clean();
+check(str_contains($noticeHtml,'data-dismiss-notice') && str_contains($noticeHtml,'aria-label="Dismiss notification"') && str_contains($noticeHtml,'&lt;script&gt;'),'Dismissible escaped alert');
+$partial=['status'=>'completed','recent'=>4,'eligible'=>4,'data'=>1,'empty'=>1,'failed'=>1,'skipped'=>0,'deferred'=>1,'failures'=>['gsc 2026-12-01 (transport)']];
+[$refreshCopy,$refreshType]=analytics_refresh_message($partial);
+check($refreshType==='error' && str_contains($refreshCopy,'gsc 2026-12-01 (transport)') && str_contains($refreshCopy,'1 deferred'),'Short refresh summary exposes safe failure context');
+fwrite(STDOUT,"PASS: compact independent reporting UI, real-data charts and missing-day gaps, dismissible notices and concise failure details\n");

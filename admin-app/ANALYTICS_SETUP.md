@@ -278,3 +278,14 @@ can collect remaining eligible reports. Audit records contain only module
 and bounded result counters. No new schema, cron or GitHub Actions runtime
 dependency. Test the web PHP user's access to the existing private lock and
 credentials on Hostinger before accepting the feature as deployed.
+
+## Stage 8c: compact reporting workspace
+
+Both reporting modules have a compact date toolbar and refresh control, KPI
+cards and local SVG daily charts. Missing/empty days are gaps, not zeros;
+measured zeros are plotted. Exact totals stay in the existing storage and
+aggregation layer. Search series retain provider names; affiliate monetary
+charts remain source/currency-specific. Detailed daily reports and sync status
+remain available. Admin flash notifications can be dismissed using a small
+same-origin script, without relaxing CSP. Refresh summaries expose bounded
+source/date/error categories; collection budgets and cron are unchanged.
