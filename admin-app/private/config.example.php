@@ -9,7 +9,7 @@ declare(strict_types=1);
  * or commit production credentials.
  */
 return [
-    'db_dsn' => 'mysql:host=srv1619.hstgr.io;port=3306;dbname=u344762199_itt_admin;charset=utf8mb4',
+    'db_dsn' => 'mysql:host=localhost;dbname=u344762199_itt_admin;charset=utf8mb4',
     'db_user' => 'u344762199_itt_admin_user',
     'db_password' => 'YOUR_DATABASE_PASSWORD',
     // Run: php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
