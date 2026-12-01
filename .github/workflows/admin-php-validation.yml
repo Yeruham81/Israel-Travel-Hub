@@ -134,6 +134,25 @@ jobs:
           grep -q 'Management workspace' "$tmp/dashboard"
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"
+          # No private schedule or credentials in CI: verify routing and CSRF.
+          for module in analytics affiliate; do
+            curl -4 -fsS -b "$tmp/cookies" -o "$tmp/report" "$url?page=$module"
+            grep -q 'No enabled data sources' "$tmp/report"
+            test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/result" -w '%{http_code}' \
+              -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" \
+              --data "action=refresh_reports&module=$module" "$url")" = 403
+            test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/result" -w '%{http_code}' \
+              -H 'Origin: https://localhost:8765' --data 'csrf=invalid' \
+              --data "action=refresh_reports&module=$module" "$url")" = 403
+            test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/result" -w '%{http_code}' \
+              -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" \
+              --data "action=refresh_reports&module=$module" "$url")" = 303
+            curl -4 -fsS -b "$tmp/cookies" -o "$tmp/report" "$url?page=$module"
+            grep -q 'No enabled data sources for this module' "$tmp/report"
+          done
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/result" -w '%{http_code}' \
+            -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" \
+            --data 'action=refresh_reports&module=invalid' "$url")" = 400
           test "$(curl -4 -sS -b "$tmp/cookies" -c "$tmp/cookies" -o /dev/null -w '%{http_code}' \
             -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data 'action=logout' "$url")" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/page" "$url"

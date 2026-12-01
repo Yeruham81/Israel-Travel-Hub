@@ -220,6 +220,15 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         echo '<div class="alert alert-error">Reporting data is temporarily unavailable. Check the private configuration and database.</div>';
         return;
     }
+    ?><section class="panel"><div class="panel-heading"><h2>Refresh data</h2>
+    <form method="post" action="/admin/?page=<?=escape($module)?>">
+      <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
+      <input type="hidden" name="module" value="<?=escape($module)?>">
+      <input type="hidden" name="from" value="<?=escape($from)?>">
+      <input type="hidden" name="to" value="<?=escape($to)?>">
+      <button class="primary" type="submit">Refresh <?=$affiliate?'affiliate':'analytics'?> data</button>
+    </form></div>
+    <p class="small-muted">Refreshes today and yesterday for this module only, regardless of the selected reporting period. Recent reports and active collections are protected from repeated requests. Slow or unavailable sources may need another refresh; results are saved individually.</p></section><?php
     if ($affiliate) {
         ?><h2>Partner network performance</h2>
         <p class="small-muted">Different providers report different events and statuses. No combined revenue total or currency conversion is inferred.</p>

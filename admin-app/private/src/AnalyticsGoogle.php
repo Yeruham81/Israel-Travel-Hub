@@ -6,7 +6,8 @@ use RuntimeException;
 
 final class AnalyticsRemoteError extends RuntimeException {}
 
-function analytics_http(string $url, array $headers, ?string $body): array {
+function analytics_http(string $url, array $headers, ?string $body, int $timeoutSeconds=40): array {
+    if ($timeoutSeconds<1 || $timeoutSeconds>40) throw new AnalyticsRemoteError('configuration');
     if (!function_exists('curl_init')) throw new AnalyticsRemoteError('configuration');
     $handle = curl_init($url);
     if ($handle === false) throw new AnalyticsRemoteError('transport');
@@ -16,7 +17,7 @@ function analytics_http(string $url, array $headers, ?string $body): array {
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
-            CURLOPT_CONNECTTIMEOUT => 10, CURLOPT_TIMEOUT => 40,
+            CURLOPT_CONNECTTIMEOUT => min(10,$timeoutSeconds), CURLOPT_TIMEOUT => $timeoutSeconds,
             CURLOPT_WRITEFUNCTION => static function ($ch, string $chunk) use (&$received): int {
                 if (strlen($received) + strlen($chunk) > 1048576) return 0;
                 $received .= $chunk;
