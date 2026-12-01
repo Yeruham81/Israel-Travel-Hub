@@ -26,6 +26,15 @@ function analytics_dashboard_range(array $query,DateTimeImmutable $now): array {
     return [$a,$b];
 }
 
+// One storage/aggregation implementation, two independent reporting scopes.
+function analytics_dashboard_sources(array $sources,string $module): array {
+    $allowed=match ($module) {
+        'analytics'=>['ga4','gsc','bing'],
+        'affiliate'=>['tp-stats','tp-finance','tp-payouts','awin-performance','awin-transactions','cj'],
+    };
+    return array_values(array_filter($sources,static fn(array $item): bool=>in_array($item[0],$allowed,true)));
+}
+
 function analytics_dashboard_label(string $source,string $property): string {
     return match ($source) {
         'ga4'=>'Google Analytics 4',
@@ -160,9 +169,9 @@ function render_analytics_source(array $entry): void {
     </section><?php
 }
 
-function render_analytics_daily(array $entries): void {
-    ?><section class="panel"><div class="panel-heading"><h2>Daily traffic &amp; search</h2></div>
-    <?php foreach ($entries as $entry): $source=$entry['source']; if (!in_array($source,['ga4','gsc','bing','awin-performance'],true)) continue;
+function render_analytics_daily(array $entries,string $module): void {
+    ?><section class="panel"><div class="panel-heading"><h2><?=$module==='affiliate'?'Daily affiliate reports':'Daily traffic &amp; search'?></h2></div>
+    <?php foreach ($entries as $entry): $source=$entry['source'];
     $s=$entry['summary']; $metrics=analytics_dashboard_metrics($source); ?>
     <details class="analytics-daily"><summary><?=escape($entry['label'])?> · <?=escape((string)$s['data'])?> days with data</summary>
       <?php if (!$s['daily']): ?><p class="small-muted">No reported daily rows.</p><?php else: ?>
@@ -174,7 +183,18 @@ function render_analytics_daily(array $entries): void {
 }
 
 function render_analytics(array $user,?array $sources=null,?DateTimeImmutable $now=null): void {
-    require_permission($user,'analytics');
+    render_reporting_module($user,'analytics',$sources,$now);
+}
+
+function render_affiliate(array $user,?array $sources=null,?DateTimeImmutable $now=null): void {
+    render_reporting_module($user,'affiliate',$sources,$now);
+}
+
+function render_reporting_module(array $user,string $module,?array $sources=null,?DateTimeImmutable $now=null): void {
+    if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Unknown reporting module.');
+    require_permission($user,$module);
+    $affiliate=$module==='affiliate';
+    $title=$affiliate?'Affiliate':'Analytics';
     $now ??= new DateTimeImmutable('now',new DateTimeZone('UTC'));
     try { [$from,$to]=analytics_dashboard_range($_GET,$now); }
     catch (RuntimeException $error) {
@@ -182,29 +202,36 @@ function render_analytics(array $user,?array $sources=null,?DateTimeImmutable $n
         [$from,$to]=analytics_dashboard_range([],$now);
     }
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
-    ?><div class="notice-strip"><strong>Analytics</strong> Stored provider reports only. Dates follow each source's reporting time zone. Current-day data may be provisional.</div>
+    ?><div class="notice-strip"><strong><?=escape($title)?></strong> Stored provider reports only. Dates follow each source's reporting time zone. Current-day data may be provisional.</div>
     <section class="panel"><div class="panel-heading"><h2>Reporting period</h2></div>
     <form class="analytics-filters" method="get" action="/admin/">
-    <input type="hidden" name="page" value="analytics">
+    <input type="hidden" name="page" value="<?=escape($module)?>">
     <label>From<input type="date" name="from" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
     <label>To<input type="date" name="to" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
-    <button class="primary" type="submit">Apply dates</button><a href="/admin/?page=analytics">Last 30 days</a></form>
+    <button class="primary" type="submit">Apply dates</button><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a></form>
     </section><?php
     try {
         $sources ??= analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
-        if (!$sources) { echo '<p class="empty-state">Analytics collection is not configured or is disabled.</p>'; return; }
+        $sources=analytics_dashboard_sources($sources,$module);
+        if (!$sources) { echo '<p class="empty-state">No enabled data sources are configured for this module.</p>'; return; }
         $entries=analytics_dashboard_load(db(),$sources,$from,$to,$now);
     } catch (\Throwable $error) {
         error_log('ITH analytics dashboard read failed: '.get_class($error));
-        echo '<div class="alert alert-error">Analytics data is temporarily unavailable. Check the private configuration and database.</div>';
+        echo '<div class="alert alert-error">Reporting data is temporarily unavailable. Check the private configuration and database.</div>';
         return;
     }
-    ?><h2>Website traffic &amp; search visibility</h2><div class="analytics-grid"><?php
-    foreach ($entries as $entry) if (in_array($entry['source'],['ga4','gsc','bing'],true)) render_analytics_source($entry);
-    ?></div><h2>Affiliate performance &amp; account finance</h2>
-    <p class="small-muted">Different providers report different events and statuses. No combined revenue total or currency conversion is inferred.</p>
-    <div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['ga4','gsc','bing'],true)) render_analytics_source($entry); ?></div>
-    <?php render_analytics_daily($entries); ?>
+    if ($affiliate) {
+        ?><h2>Partner network performance</h2>
+        <p class="small-muted">Different providers report different events and statuses. No combined revenue total or currency conversion is inferred.</p>
+        <div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div>
+        <h2>Account balances &amp; payments</h2>
+        <div class="analytics-grid"><?php foreach ($entries as $entry) if (in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div><?php
+    } else {
+        ?><h2>Website traffic &amp; search visibility</h2><div class="analytics-grid"><?php
+        foreach ($entries as $entry) render_analytics_source($entry);
+        ?></div><?php
+    }
+    render_analytics_daily($entries,$module); ?>
     <section class="panel"><div class="panel-heading"><h2>Synchronization status</h2></div>
     <p class="small-muted">Configured automatic cadence: 04:00 and 16:00 UTC. Times below are shown in Israel time. Latest attempts are independent of the selected reporting range.</p>
     <div class="table-scroll"><table><thead><tr><th>Source</th><th>Latest attempt</th><th>Result</th><th>Last completed collection</th></tr></thead><tbody>
@@ -213,7 +240,7 @@ function render_analytics(array $user,?array $sources=null,?DateTimeImmutable $n
       <td><span class="status <?=$last && in_array($last['status'],['failed','running'],true)?'warn':''?>"><?=escape($last?ucfirst($last['status']):'Not collected')?></span><?php if ($last && $last['status']==='failed'): ?><br><small><?=escape($last['error_code'] ?? 'internal')?></small><?php endif; ?></td>
       <td><?=escape(israel_time($entry['last_success']))?></td></tr><?php endforeach; ?>
     </tbody></table></div>
-    <?php if (!in_array('cj',array_column($entries,'source'),true)): ?><p class="small-muted">CJ Affiliate is disabled for scheduled collection.</p><?php endif; ?>
+    <?php if ($affiliate && !in_array('cj',array_column($entries,'source'),true)): ?><p class="small-muted">CJ Affiliate is disabled for scheduled collection.</p><?php endif; ?>
     </section>
-    <section class="panel"><h2>AI visibility</h2><p class="muted">No dedicated AI citation or visibility data source is connected. Search impressions and clicks are not presented as AI citations.</p></section><?php
+    <?php if (!$affiliate): ?><section class="panel"><h2>AI visibility</h2><p class="muted">No dedicated AI citation or visibility data source is connected. Search impressions and clicks are not presented as AI citations.</p></section><?php endif;
 }

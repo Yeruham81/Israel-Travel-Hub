@@ -525,4 +525,29 @@ check(!str_contains($dashHtml,'fixture') && !str_contains($dashHtml,'Test-Only-S
 $blocked=false; try { render_analytics(['role'=>'admin'],[],$dashNow); } catch (RuntimeException $error) { $blocked=true; }
 check($blocked,'Non-owner dashboard rejected before querying data');
 http_response_code(200); $_GET=[];
-fwrite(STDOUT,"PASS: owner-only analytics dashboard, scoped stored reports, date range, coverage, weighted search and exact currency totals\n");
+$splitSources=[['ga4','123'],['gsc','sc-domain:example.com'],['bing','https://www.example.com/'],
+    ['tp-stats','123'],['tp-finance','account'],['tp-payouts','account'],
+    ['awin-performance','123:GB'],['awin-transactions','123'],['cj',$cjProperty]];
+check(array_column(analytics_dashboard_sources($splitSources,'analytics'),0)===['ga4','gsc','bing'],'Analytics excludes all affiliate sources before queries');
+check(array_column(analytics_dashboard_sources($splitSources,'affiliate'),0)===['tp-stats','tp-finance','tp-payouts','awin-performance','awin-transactions','cj'],'Affiliate excludes website analytics sources before queries');
+$_GET=['page'=>'analytics','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start(); render_analytics($identity,$splitSources,$dashNow); $onlyAnalytics=ob_get_clean();
+check(str_contains($onlyAnalytics,'Google Analytics 4') && str_contains($onlyAnalytics,'AI visibility') && str_contains($onlyAnalytics,'name="page" value="analytics"'),'Analytics page and date filter');
+foreach (['Travelpayouts','Awin','CJ Affiliate','Account balances'] as $label) check(!str_contains($onlyAnalytics,$label),'No affiliate content in analytics page');
+$_GET=['page'=>'affiliate','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start(); render_affiliate($identity,$splitSources,$dashNow); $onlyAffiliate=ob_get_clean();
+check(str_contains($onlyAffiliate,'Travelpayouts') && str_contains($onlyAffiliate,'Awin') && str_contains($onlyAffiliate,'CJ Affiliate') && str_contains($onlyAffiliate,'Account balances &amp; payments') && str_contains($onlyAffiliate,'Daily affiliate reports') && str_contains($onlyAffiliate,'name="page" value="affiliate"'),'Affiliate page and independent date filter');
+foreach (['Google Analytics 4','Google Search Console','Bing Webmaster Tools','AI visibility'] as $label) check(!str_contains($onlyAffiliate,$label),'No analytics content in affiliate page');
+ob_start(); render_affiliate($identity,array_filter($splitSources,static fn($pair)=>$pair[0]!=='cj'),$dashNow); $disabledAffiliate=ob_get_clean();
+check(str_contains($disabledAffiliate,'CJ Affiliate is disabled'),'Disabled CJ status only in affiliate');
+foreach (['admin','editor','viewer'] as $role) {
+    $blocked=false; try { render_affiliate(['role'=>$role],[],$dashNow); } catch (RuntimeException $error) { $blocked=true; }
+    check($blocked,'Non-owner affiliate access rejected before queries');
+}
+ob_start(); render_header('Affiliate',$identity,'affiliate'); render_footer($identity); $ownerNav=ob_get_clean();
+check(str_contains($ownerNav,'page=analytics') && str_contains($ownerNav,'page=affiliate'),'Both navigation entries visible to owner');
+$staffIdentity=array_replace($identity,['role'=>'viewer']);
+ob_start(); render_header('Dashboard',$staffIdentity,'dashboard'); render_footer($staffIdentity); $staffNav=ob_get_clean();
+check(!str_contains($staffNav,'page=analytics') && !str_contains($staffNav,'page=affiliate'),'Reporting navigation hidden from staff');
+http_response_code(200); $_GET=[];
+fwrite(STDOUT,"PASS: owner-only separated Analytics and Affiliate dashboards, scoped stored reports, date range, coverage, weighted search and exact currency totals\n");
