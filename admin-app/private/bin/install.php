@@ -13,13 +13,20 @@ require dirname(__DIR__) . '/src/Core.php';
 require dirname(__DIR__) . '/src/Auth.php';
 
 function cli_prompt(string $message, bool $secret = false): string {
-    fwrite(STDOUT, $message);
-    $tty = function_exists('posix_isatty') && posix_isatty(STDIN);
-    if ($secret && $tty) system('stty -echo');
-    try { $s = fgets(STDIN); }
-    finally {
+    $tty = stream_isatty(STDIN);
+    if ($secret && $tty && !function_exists('system')) {
+        throw new RuntimeException('PHP shell execution is disabled. Use the secure shell-input wrapper in HOSTINGER_ITT_SETUP.md; no password was read.');
+    }
+    if ($secret && $tty) {
+        \system('stty -echo', $status);
+        if ($status !== 0) throw new RuntimeException('Could not hide terminal input. Use the secure shell-input wrapper.');
+    }
+    try {
+        fwrite(STDOUT, $message);
+        $s = fgets(STDIN);
+    } finally {
         if ($secret && $tty) {
-            system('stty echo');
+            \system('stty echo');
             fwrite(STDOUT, PHP_EOL);
         }
     }
