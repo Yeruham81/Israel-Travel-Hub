@@ -1,7 +1,7 @@
-# Private analytics ingestion — stages 1–2
+# Private analytics ingestion — stages 1–3
 
-This is a CLI-only, read-only Google and Bing integration; there is no analytics UI,
-cron job, public endpoint or affiliate collector in these stages. The
+This is CLI-only, read-only Google, Bing and Travelpayouts project statistics ingestion;
+there is no analytics UI, cron job or public endpoint in these stages. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
 After separately approved admin deployment and a verified private database
@@ -12,6 +12,7 @@ backup, run over SSH (never in the public webroot):
     php bin/analytics-sync.php ga4 2026-12-01 GA4_PROPERTY_ID
     php bin/analytics-sync.php gsc 2026-12-01 sc-domain:EXAMPLE
     php bin/analytics-sync.php bing 2026-12-01 https://EXAMPLE/
+    php bin/analytics-sync.php tp-stats 2026-12-01 PROJECT_ID
 
 Use the existing private google-analytics-service-account.json with
 read-only access to the two properties. File stays outside public_html and
@@ -19,7 +20,7 @@ Git, preferably mode 600 with private directory mode 700. No API secrets
 are passed in command arguments, returned to the browser or stored in DB.
 Requires PHP CLI cURL, OpenSSL, PDO MySQL, working HTTPS and DB permissions.
 The migration creates two tables and is safe to repeat; it does not touch
-accounts. Provider requests are HTTPS POST read-only queries, not mutations.
+accounts. Provider requests are HTTPS GET or POST read-only queries, not mutations.
 
 One daily report per provider/property/date. Dates before 2026-12-01 are
 rejected. Run timestamps are UTC. GA4 source dates follow its property
@@ -35,7 +36,7 @@ GSC report is web search only, not an AI citation report.
 
 The CI uses a disposable MySQL and mock provider response only. The first
 live sync must run on Hostinger after approval. No cron is installed yet.
-Later stages: Travelpayouts Statistics project scope, Finance separate
+Later stages: Travelpayouts Finance separate
 account scope, Awin publisher reporting, refresh scheduler/monitoring,
 owner-authorized UI, range-specific aggregation, AI referral vs citation
 separation and retention. Do not infer AI citations from referral traffic.
@@ -59,3 +60,21 @@ later, is calculated from sums of clicks and impressions; undefined for zero
 impressions. This endpoint does not provide a standalone citation count.
 
 Reference: https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.getrankandtrafficstats?view=bing-webmaster-dotnet
+
+## Travelpayouts project statistics
+
+Uses private travelpayouts-token.txt and the statistics/v1/execute_query API.
+Only the selected traffic_source project is queried and stored. Date filters
+are inclusive start and exclusive following day; bot traffic and referral
+events are excluded. Response scope and completeness are checked before storage.
+Daily project totals include redirects (affiliate clicks), widget inits,
+paid/processing/cancelled actions and USD paid profit, processing profit and
+booking price totals. Money is stored as exact decimal strings, not floats.
+Report date timezone is provider-defined, not assumed to be Israel time.
+These are action counts, not necessarily unique reservations or visitors;
+widget inits are not unique impressions. Paid profit is not bank payouts.
+No campaign breakdown or account-level Finance information is collected yet.
+The query grouping and parser are tested with fixtures; first live run
+is required to confirm actual response types and availability.
+
+Reference: https://support.travelpayouts.com/hc/en-us/articles/360019864079-API-of-affiliate-programs-booking-statistics

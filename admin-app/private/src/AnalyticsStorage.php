@@ -12,6 +12,7 @@ function analytics_source(string $source): array {
         'ga4' => ['sessions','activeUsers','screenPageViews'],
         'gsc' => ['clicks','impressions','ctr','position'],
         'bing' => ['clicks','impressions'],
+        'tp-stats' => ['redirects_count','inits_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum','price_usd_sum'],
         default => throw new RuntimeException('unsupported_source'),
     };
 }
@@ -19,6 +20,7 @@ function analytics_identity(string $source, string $property, string $day): void
     analytics_source($source);
     $valid = match ($source) {
         'ga4' => preg_match('/^[1-9][0-9]{0,19}$/D', $property),
+        'tp-stats' => preg_match('/^[1-9][0-9]{0,14}$/D', $property),
         'gsc' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
     };
@@ -50,7 +52,15 @@ function analytics_metrics(string $source, array $metrics): array {
         $value = $metrics[$key] ?? null;
         // Count values retain their exact decimal representation. No negative,
         // non-finite or implicit boolean values enter the database.
-        if ($key === 'ctr' || $key === 'position') {
+        if ($source === 'tp-stats' && str_ends_with($key, '_usd_sum')) {
+            // The API reports decimal USD strings. Preserve precision, including
+            // possible signed corrections. Do not round or accept float approximations.
+            if ((!is_string($value) && !is_int($value))
+                || !preg_match('/^-?(?:0|[1-9][0-9]{0,23})(?:\.[0-9]{1,24})?$/D', (string)$value)) {
+                throw new RuntimeException('invalid_metrics');
+            }
+            $out[$key] = (string)$value;
+        } elseif ($key === 'ctr' || $key === 'position') {
             if (!is_int($value) && !is_float($value)) throw new RuntimeException('invalid_metrics');
             if (!is_finite((float)$value) || $value < 0 || ($key === 'ctr' && $value > 1)) {
                 throw new RuntimeException('invalid_metrics');

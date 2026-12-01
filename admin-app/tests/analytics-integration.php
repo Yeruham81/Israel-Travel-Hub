@@ -105,3 +105,71 @@ check((int)$saved['run_id']===$bingRefresh && json_decode($saved['metrics_json']
 check(query_count('admin_analytics_daily')===3, 'Bing snapshot independent of Google; no duplicates or history');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='ga4'")['metrics_json']===$daily['metrics_json'], 'GA4 unchanged after Bing');
 fwrite(STDOUT,"PASS: Bing read-only report, date offsets, historical exclusion, empty and repeat-safe storage\n");
+
+require dirname(__DIR__) . '/private/src/AnalyticsTravelpayouts.php';
+$tpProject='123456';
+$tpMetrics=['redirects_count'=>'9','inits_count'=>'31','paid_actions_count'=>'1',
+    'processing_actions_count'=>'2','cancelled_actions_count'=>'0',
+    'paid_profit_usd_sum'=>'12.34567890','processing_profit_usd_sum'=>'7.25000000000000',
+    'price_usd_sum'=>'250.00'];
+$tpRequest=analytics_tp_request($tpProject,$day);
+$tpResponse=$tpRequest+['results'=>[['traffic_source'=>123456]+$tpMetrics],'total_rows'=>1];
+$mockTp=static function(string $url,array $headers,?string $body) use ($tpResponse,$tpRequest): array {
+    check($url==='https://api.travelpayouts.com/statistics/v1/execute_query','Official statistics endpoint');
+    check($headers===['Content-Type: application/json','X-Access-Token: fixture'],'Private token only in header');
+    $request=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    check($request===$tpRequest,'Exact daily project query');
+    check($request['filters']===[
+        ['field'=>'date','op'=>'ge','value'=>'2026-12-01'],
+        ['field'=>'date','op'=>'lt','value'=>'2026-12-02'],
+        ['field'=>'traffic_source','op'=>'eq','value'=>123456],
+        ['field'=>'is_bot','op'=>'eq','value'=>false],
+        ['field'=>'type','op'=>'ne','value'=>'referral'],
+    ],'Exact project, bot, referral and date scope');
+    return $tpResponse;
+};
+$tp=analytics_tp_report($tpProject,$day,'fixture',$mockTp);
+check($tp['metrics']===$tpMetrics && $tp['timezone']==='provider-defined','Exact USD decimals and provider date label');
+$tpEmpty=array_replace($tpResponse,['results'=>[],'total_rows'=>0]);
+check(analytics_tp_parse($tpProject,$day,$tpEmpty)['metrics']===null,'Empty results not fabricated as zero');
+$zero=array_fill_keys(analytics_source('tp-stats'),'0');
+$tpZero=array_replace($tpResponse,['results'=>[['traffic_source'=>'123456']+$zero]]);
+check(analytics_tp_parse($tpProject,$day,$tpZero)['metrics']===$zero,'Explicit zero retained');
+$tpWrongProject=array_replace($tpResponse,['results'=>[['traffic_source'=>654321]+$tpMetrics]]);
+$tpMissingFilter=array_replace($tpResponse,['filters'=>array_slice($tpRequest['filters'],0,2)]);
+$tpWrongScope=$tpResponse;
+$tpWrongScope['filters'][2]['value']=654321;
+$tpBotScope=$tpResponse;
+$tpBotScope['filters'][3]['value']=true;
+$tpFloat=array_replace($tpResponse,['results'=>[['traffic_source'=>123456]+array_replace($tpMetrics,['paid_profit_usd_sum'=>1.25])]]);
+foreach ([$tpWrongProject,$tpMissingFilter,$tpWrongScope,$tpBotScope,$tpFloat,
+    array_replace($tpResponse,['total_rows'=>2]),array_replace($tpResponse,['results'=>[['traffic_source'=>123456]]])] as $bad) {
+    $rejected=false;
+    try { analytics_tp_parse($tpProject,$day,$bad); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+    check($rejected,'Wrong project, scope, partial results or invalid metrics rejected');
+}
+$rejected=false;
+try { analytics_tp_request($tpProject,'2026-11-30'); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'Statistics historical date before start rejected');
+$tpRun=analytics_begin($pdo,'tp-stats',$tpProject,$day);
+analytics_publish($pdo,$tpRun,$tp['timezone'],$tp['metrics']);
+$tpRefresh=analytics_begin($pdo,'tp-stats',$tpProject,$day);
+$tpUpdated=array_replace($tpMetrics,['redirects_count'=>'12','paid_profit_usd_sum'=>'12.34567891']);
+analytics_publish($pdo,$tpRefresh,'provider-defined',$tpUpdated);
+$tpEmptyRun=analytics_begin($pdo,'tp-stats',$tpProject,$day);
+analytics_publish($pdo,$tpEmptyRun,'provider-defined',null);
+$tpFailed=analytics_begin($pdo,'tp-stats',$tpProject,$day);
+analytics_fail($pdo,$tpFailed,'http_429');
+$tpSaved=query_one("SELECT * FROM admin_analytics_daily WHERE source='tp-stats'");
+check((int)$tpSaved['run_id']===$tpRefresh && $tpSaved['status']==='data','Latest successful snapshot survives empty and failed refreshes');
+$tpActual=json_decode($tpSaved['metrics_json'],true,32,JSON_THROW_ON_ERROR);
+check(is_array($tpActual),'Saved statistics metrics are an object');
+$tpExpected=$tpUpdated;
+// MySQL JSON object key order is not preserved. Compare keys and exact
+// string values after sorting; no numeric coercion or rounding.
+ksort($tpActual,SORT_STRING);
+ksort($tpExpected,SORT_STRING);
+check($tpActual===$tpExpected,'Exact decimals survive refresh and errors');
+check(query_count('admin_analytics_daily')===4,'Independent project daily snapshot');
+check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='bing'")['metrics_json']===$saved['metrics_json'],'Bing unchanged after affiliate ingestion');
+fwrite(STDOUT,"PASS: Travelpayouts project scope, USD precision, daily filtering, empty and repeat-safe storage\n");
