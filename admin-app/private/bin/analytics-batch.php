@@ -41,7 +41,7 @@ try {
     $result=analytics_schedule_run($due,
         static fn(array $j): string=>analytics_collect($pdo,$j['source'],$j['property'],$j['day'],$http)['status'],
         $canStart,$log);
-    $log('Analytics '.($manual?'manual refresh':'daily batch').': '.json_encode($result,JSON_THROW_ON_ERROR));
+    $log('Analytics '.($manual?'manual refresh':'scheduled batch').': '.json_encode($result,JSON_THROW_ON_ERROR));
     if ($result['failed']) $exitCode=1;
 } catch (\Throwable $error) {
     fwrite(STDERR,'Analytics batch failed ('.analytics_error_code($error)."). No credentials or response bodies printed.\n");

@@ -169,7 +169,7 @@ References:
 - https://docs.cj.com/docs/pub-commissiondetail-api
 - https://docs.cj.com/docs/pub-commissiondetail-parameters
 
-## Stage 7: private daily scheduler
+## Stage 7: private twice-daily scheduler
 
 After deployment create analytics-schedule.json in private-admin, mode 600.
 Absent file or explicit enabled:false means no requests. Use real property IDs:
@@ -184,16 +184,19 @@ No credentials are included in the schedule config. Run first:
 
 Dry run lists candidate dates without DB or API calls. Live run uses existing
 analytics run history to determine due reports. Schedule the absolute CLI PHP
-and absolute private script path once per day in hPanel only after the manual live
+and absolute private script path twice per day in hPanel only after the manual live
 run succeeds. A private exclusive flock prevents concurrent scheduled batches.
 Manual single-source refresh remains available and existing run ordering
 protects against older results overwriting newer ones.
 
-Today and yesterday are refreshed once per Israel calendar day; dates aged
-two through seven days weekly, and older dates every thirty calendar days
-within the configured windows. A single daily Hostinger cron invocation
-runs independently of GitHub Actions, including when the repository is private.
-The cadence is calendar-based to avoid skipping days due to execution duration.
+Today and yesterday are eligible once per twelve-hour UTC window beginning
+at 04:00 or 16:00 UTC; dates aged two through seven days retain their weekly
+Israel-calendar refresh, and older dates retain their thirty-calendar-day
+refresh within the configured windows. One Hostinger cron definition runs
+twice per day, independently of GitHub Actions, including for private repos.
+Fixed UTC window IDs avoid cadence drift caused by execution duration.
+A successful manual refresh in the same window also satisfies the recent
+report's cadence. Report dates retain their existing source time zones.
 Traffic sources use eight calendar dates (including today); TP statistics,
 Awin transactions and enabled CJ use ninety; TP payouts use thirty; current
 finance only today. No dates before 2026-12-01. Dates use each collector's
@@ -202,9 +205,9 @@ than the rolling window requires explicit manual single-source refresh;
 settlement can take longer than ninety days. Recent due dates are prioritized,
 then older least recently attempted dates. A run attempts at most 48 reports
 with a 300-second cooperative HTTP budget. Deferred dates are reconsidered
-on subsequent daily runs; completion of all due dates is not guaranteed
+on subsequent scheduled runs; completion of all due dates is not guaranteed
 within one batch. A failure defers further related-provider requests for
-that batch and becomes eligible on the next Israel calendar day. Other
+that batch and becomes eligible in the next UTC window. Other
 providers can continue. Interrupted running records retry after two hours. Existing audit tables record attempted collection; no new schema or
 retention deletions. A skipped/deferred task is not an attempted API call.
 The batch exits nonzero if any attempted report fails. Log output is bounded
@@ -213,7 +216,7 @@ Do not enable a recurring unbounded append-only log without rotation. Monitor
 via the existing run history and the forthcoming dashboard; there is no
 email alerting or monitoring UI in this stage.
 
-For an on-demand batch, independent of the daily cadence, run:
+For an on-demand batch, independent of the scheduled cadence, run:
 
     php bin/analytics-batch.php --refresh
 
@@ -225,12 +228,13 @@ refreshed with the existing analytics-sync CLI. A future owner-only dashboard
 Refresh data action should reuse this policy, require POST and CSRF checks,
 and show last successful collection, partial results and any deferred work.
 The web button and its execution mechanism are not implemented in this stage;
-do not expose a CLI script as a public HTTP route or run a ten-minute batch
+do not expose a CLI script as a public HTTP route or run a five-minute batch
 inside a browser request.
 
-Recommended production schedule: one daily Hostinger cron at 04:00 UTC
-(06:00 Israel winter time, 07:00 summer time), using the actual PHP CLI path
-and private script path. The five-minute cooperative HTTP budget is not a
+Recommended production schedule: one Hostinger cron definition using
+0 4,16 * * * in UTC, at 04:00 and 16:00 UTC (06:00 and 18:00 Israel
+winter time; 07:00 and 19:00 summer time), using the actual PHP CLI path
+and private script path. Confirm the hPanel cron timezone before activation. The five-minute cooperative HTTP budget is not a
 verified hosting-enforced CLI limit; deferred reports remain eligible on
 subsequent runs. Verify resource usage and elapsed time on Hostinger before
 revising the limit. No GitHub Actions runner is required for collection.

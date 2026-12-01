@@ -11,6 +11,8 @@ require_once __DIR__.'/AnalyticsCollector.php';
 const ANALYTICS_BATCH_LIMIT=48;
 const ANALYTICS_BATCH_SECONDS=300;
 const ANALYTICS_MANUAL_COOLDOWN=300;
+const ANALYTICS_RECENT_INTERVAL=43200;
+const ANALYTICS_SLOT_OFFSET=14400;
 
 // The deployment does not create this private file. No implicit activation.
 function analytics_schedule_sources(array $config,?callable $cjConfig=null): array {
@@ -77,7 +79,7 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
             $date=$today->modify('-'.$age.' days')->format('Y-m-d');
             if ($date<ANALYTICS_START) break;
             analytics_identity($source,$property,$date);
-            $interval=$age<=1?86400:($age<=7?604800:2592000);
+            $interval=$age<=1?ANALYTICS_RECENT_INTERVAL:($age<=7?604800:2592000);
             $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>$interval];
         }
     }
@@ -101,6 +103,13 @@ function analytics_schedule_attempts(PDO $pdo,array $sources): array {
     return $attempts;
 }
 
+// Fixed UTC windows begin at 04:00 and 16:00. Comparing window IDs
+// avoids cadence drift when a successful report finishes a few seconds
+// after cron starts. Unix timestamps in the supported period are positive.
+function analytics_schedule_slot(int $stamp): int {
+    return intdiv($stamp-ANALYTICS_SLOT_OFFSET,ANALYTICS_RECENT_INTERVAL);
+}
+
 function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $now,bool $manual=false): array {
     $due=[];
     $utc=new DateTimeZone('UTC');
@@ -119,10 +128,14 @@ function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $n
                 // Bypass normal cadence on request, not an active run or
                 // rapid repeat. A recent failure also has a short backoff.
                 if ($now->getTimestamp()-$stamp<($last['status']==='failed'?900:ANALYTICS_MANUAL_COOLDOWN)) continue;
+            } elseif ($last['status']==='failed' || $job['age']<=1) {
+                // Recent reports and failed attempts are eligible in the
+                // next UTC window, but never twice within the same window.
+                if (analytics_schedule_slot($stamp)>=analytics_schedule_slot($now->getTimestamp())) continue;
             } else {
-                // Compare local calendar days rather than 24-hour elapsed
-                // seconds, so daily cron does not drift or skip alternate days.
-                $days=$last['status']==='failed'?1:intdiv($job['interval'],86400);
+                // Keep the weekly and 30-day Israel-calendar cadence for
+                // successful/empty historical reports unchanged.
+                $days=intdiv($job['interval'],86400);
                 $threshold=$today->modify('-'.$days.' days')->format('Y-m-d');
                 $lastDay=(new DateTimeImmutable('@'.$stamp))->setTimezone($local)->format('Y-m-d');
                 if ($lastDay>$threshold) continue;
