@@ -1,0 +1,61 @@
+name: Admin - Hostinger SSH preflight (read only)
+
+on:
+  push:
+    branches:
+      - "feature/admin-dashboard-main-sync-20261201"
+    paths:
+      - "admin-app/**"
+      - ".github/workflows/admin-hostinger-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    name: Verify remote Hostinger PHP and isolated admin paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+      HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+      HOSTINGER_SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+      HOSTINGER_SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+      HOSTINGER_REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+      HOSTINGER_SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
+    steps:
+      - name: Verify SSH inputs and known host without exposing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in HOSTINGER_SSH_HOST HOSTINGER_SSH_USER HOSTINGER_SSH_PRIVATE_KEY HOSTINGER_SSH_KNOWN_HOSTS HOSTINGER_REMOTE_PATH; do
+            [[ -n "${!name}" ]] || { echo "::error::Missing SSH configuration: $name"; exit 1; }
+          done
+          [[ "$HOSTINGER_REMOTE_PATH" =~ ^/home/[A-Za-z0-9_-]+/domains/[A-Za-z0-9.-]+/public_html/?$ ]] || {
+            echo "::error::Hostinger website webroot is not in the expected location"; exit 1;
+          }
+          [[ "$HOSTINGER_SSH_PORT" =~ ^[0-9]{2,5}$ ]] || exit 1
+          [[ "$HOSTINGER_SSH_HOST" =~ ^[A-Za-z0-9.:-]+$ ]] || exit 1
+          [[ "$HOSTINGER_SSH_USER" =~ ^[A-Za-z0-9_-]+$ ]] || exit 1
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$HOME/.ssh/hostinger_deploy"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/hostinger_deploy" "$HOME/.ssh/known_hosts"
+
+      - name: Inspect website marker, PHP and future admin directory (NO WRITES)
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only one SSH invocation; command is exclusively read-only.
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" \
+            -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "SITE='$HOSTINGER_REMOTE_PATH'; ADMIN='${HOSTINGER_REMOTE_PATH%/}/admin'; PRIVATE='$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin'; \
+            test -f \"\$SITE/index.html\" && test -f \"\$SITE/.ith-static-deploy-ok\" && \
+            test ! -L \"\$ADMIN\" && test ! -L \"\$PRIVATE\" && \
+            { test ! -e \"\$ADMIN\" || test -f \"\$ADMIN/.ith-admin-deploy-ok\"; } && \
+            php -r 'if (PHP_VERSION_ID < 80200 || !extension_loaded(\"pdo_mysql\")) exit(1); echo \"PHP and PDO_MySQL ready\\n\";' " \
+            || { echo "::error::Webroot marker, admin directory safety or PHP/MySQL support check failed"; exit 1; }
+          echo "Hostinger SSH preflight passed. No remote files or databases were modified."
