@@ -1,7 +1,7 @@
-# Private analytics ingestion — stages 1–6
+# Private analytics ingestion — stages 1–7
 
 This is CLI-only, read-only Google, Bing, Travelpayouts project statistics, account finance, Awin and optional CJ ingestion;
-there is no analytics UI, cron job or public endpoint in these stages. The
+there is no analytics UI or public endpoint. Cron activation is a separate manual step. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
 After separately approved admin deployment and a verified private database
@@ -40,7 +40,7 @@ GSC report is web search only, not an AI citation report.
 
 The CI uses a disposable MySQL and mock provider response only. The first
 live sync must run on Hostinger after approval. No cron is installed yet.
-Later stages: refresh scheduler/monitoring,
+Later stages: scheduler monitoring UI,
 owner-authorized UI, range-specific aggregation, AI referral vs citation
 separation and retention. Do not infer AI citations from referral traffic.
 
@@ -168,3 +168,43 @@ CJ call has been verified, and no actual CID/PID has been supplied yet.
 References:
 - https://docs.cj.com/docs/pub-commissiondetail-api
 - https://docs.cj.com/docs/pub-commissiondetail-parameters
+
+## Stage 7: private hourly scheduler
+
+After deployment create analytics-schedule.json in private-admin, mode 600.
+Absent file or explicit enabled:false means no requests. Use real property IDs:
+
+    {"enabled":true,"ga4":"GA4_ID","gsc":"sc-domain:EXAMPLE","bing":"https://EXAMPLE/","tp-stats":"PROJECT_ID","awin-publisher":"PUBLISHER_ID","awin-regions":["GB"],"include-cj":false}
+
+The CJ scheduler requires both include-cj:true and enabled private cj-config.json.
+No credentials are included in the schedule config. Run first:
+
+    php bin/analytics-batch.php --dry-run
+    php bin/analytics-batch.php
+
+Dry run lists candidate dates without DB or API calls. Live run uses existing
+analytics run history to determine due reports. Schedule the absolute CLI PHP
+and absolute private script path hourly in hPanel only after the manual live
+run succeeds. A private exclusive flock prevents concurrent scheduled batches.
+Manual single-source refresh remains available and existing run ordering
+protects against older results overwriting newer ones.
+
+Today and yesterday are refreshed at most every six hours; older days through
+age seven daily; age eight and older weekly within the configured window.
+Traffic sources use eight calendar dates (including today); TP statistics,
+Awin transactions and enabled CJ use ninety; TP payouts use thirty; current
+finance only today. No dates before 2026-12-01. Dates use each collector's
+existing date convention, not a global Israel-day reinterpretation. Older
+than the rolling window requires explicit manual refresh; settlement can take
+longer than ninety days. Recent due dates are prioritized, then older least
+recently attempted dates. A run attempts at most twelve reports with a
+240-second cooperative HTTP budget. A failure defers further related-provider
+requests for that batch, with six-hour retry delay for the failed report;
+other providers can continue. Interrupted running records retry after two
+hours. Existing audit tables record attempted collection; no new schema or
+retention deletions. A skipped/deferred task is not an attempted API call.
+The batch exits nonzero if any attempted report fails. Log output is bounded
+and contains only source/day/status/error category, not keys or response data.
+Do not enable a recurring unbounded append-only log without rotation. Monitor
+via the existing run history and the forthcoming dashboard; there is no
+email alerting or monitoring UI in this stage.

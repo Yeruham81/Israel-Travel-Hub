@@ -1,0 +1,167 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+
+use DateTimeImmutable;
+use DateTimeZone;
+use PDO;
+
+require_once __DIR__.'/AnalyticsCollector.php';
+
+const ANALYTICS_BATCH_LIMIT=12;
+const ANALYTICS_BATCH_SECONDS=240;
+
+// The deployment does not create this private file. No implicit activation.
+function analytics_schedule_sources(array $config,?callable $cjConfig=null): array {
+    if (($config['enabled'] ?? null)===false) return [];
+    if (($config['enabled'] ?? null)!==true) throw new AnalyticsRemoteError('configuration');
+    $sources=[];
+    foreach (['ga4','gsc','bing','tp-stats'] as $source) {
+        $property=$config[$source] ?? null;
+        if (!is_string($property)) throw new AnalyticsRemoteError('configuration');
+        analytics_identity($source,$property,ANALYTICS_START);
+        $sources[]=[$source,$property];
+    }
+    $sources[]=['tp-finance','account'];
+    $sources[]=['tp-payouts','account'];
+    $publisher=$config['awin-publisher'] ?? null;
+    $regions=$config['awin-regions'] ?? null;
+    if (!is_string($publisher) || !is_array($regions) || !array_is_list($regions)
+        || count($regions)<1 || count($regions)>5) throw new AnalyticsRemoteError('configuration');
+    analytics_identity('awin-transactions',$publisher,ANALYTICS_START);
+    foreach ($regions as $region) {
+        if (!is_string($region)) throw new AnalyticsRemoteError('configuration');
+        $property=$publisher.':'.$region;
+        analytics_identity('awin-performance',$property,ANALYTICS_START);
+        $sources[]=['awin-performance',$property];
+    }
+    $sources[]=['awin-transactions',$publisher];
+    $include=$config['include-cj'] ?? false;
+    if (!is_bool($include)) throw new AnalyticsRemoteError('configuration');
+    if ($include) {
+        $cjConfig ??= __NAMESPACE__.'\analytics_cj_config';
+        $property=$cjConfig();
+        if (!is_string($property)) throw new AnalyticsRemoteError('configuration');
+        analytics_identity('cj',$property,ANALYTICS_START);
+        $sources[]=['cj',$property];
+    }
+    $keys=array_map(static fn(array $item): string=>implode('|',$item),$sources);
+    if (count($keys)!==count(array_unique($keys))) throw new AnalyticsRemoteError('configuration');
+    return $sources;
+}
+
+function analytics_schedule_config(string $file): array {
+    if (!file_exists($file) && !is_link($file)) return [];
+    if (!is_file($file) || !is_readable($file)) throw new AnalyticsRemoteError('configuration');
+    $raw=@file_get_contents($file,false,null,0,8193);
+    if ($raw===false || strlen($raw)>8192) throw new AnalyticsRemoteError('configuration');
+    try { $config=json_decode($raw,true,16,JSON_THROW_ON_ERROR); }
+    catch (\JsonException $error) { throw new AnalyticsRemoteError('configuration'); }
+    if (!is_array($config)) throw new AnalyticsRemoteError('configuration');
+    try { return analytics_schedule_sources($config); }
+    catch (\Throwable $error) { throw new AnalyticsRemoteError('configuration'); }
+}
+
+function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
+    $jobs=[];
+    foreach ($sources as [$source,$property]) {
+        $today=$now->setTimezone(analytics_zone($source))->setTime(0,0);
+        $days=match ($source) {
+            'tp-finance'=>1,
+            'tp-stats','awin-transactions','cj'=>90,
+            'tp-payouts'=>30,
+            default=>8,
+        };
+        for ($age=0;$age<$days;$age++) {
+            $date=$today->modify('-'.$age.' days')->format('Y-m-d');
+            if ($date<ANALYTICS_START) break;
+            analytics_identity($source,$property,$date);
+            $interval=$age<=1?21600:($age<=7?86400:604800);
+            $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>$interval];
+        }
+    }
+    return $jobs;
+}
+
+// Only the latest attempt for a source/property/day determines retry time;
+// a failed refresh does not erase the older valid daily snapshot.
+function analytics_schedule_attempts(PDO $pdo,array $sources): array {
+    $q=$pdo->prepare("SELECT r.report_date,r.status,r.started_at,r.finished_at
+        FROM admin_analytics_runs r INNER JOIN
+        (SELECT report_date,MAX(id) AS id FROM admin_analytics_runs
+        WHERE source=? AND property_key=? GROUP BY report_date) x ON r.id=x.id");
+    $attempts=[];
+    foreach ($sources as [$source,$property]) {
+        $q->execute([$source,$property]);
+        foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $attempts[$source.'|'.$property.'|'.$row['report_date']]=$row;
+        }
+    }
+    return $attempts;
+}
+
+function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $now): array {
+    $due=[];
+    $utc=new DateTimeZone('UTC');
+    foreach ($jobs as $job) {
+        $last=$attempts[$job['source'].'|'.$job['property'].'|'.$job['day']] ?? null;
+        $stamp=0;
+        if ($last!==null) {
+            $stamp=(new DateTimeImmutable($last['finished_at'] ?? $last['started_at'],$utc))->getTimestamp();
+            $wait=match ($last['status']) {
+                'running'=>7200, // retry interrupted attempts after a conservative grace period
+                'failed'=>21600,
+                default=>$job['interval'],
+            };
+            if ($now->getTimestamp()-$stamp<$wait) continue;
+        }
+        $job['last_attempt']=$stamp;
+        $due[]=$job;
+    }
+    // Recent dates first, then least recently attempted historical dates.
+    // The stable final keys make repeated dry-runs and tests deterministic.
+    usort($due,static function(array $a,array $b): int {
+        return [min($a['age'],2),$a['last_attempt'],$a['age'],$a['source'],$a['property']]
+            <=> [min($b['age'],2),$b['last_attempt'],$b['age'],$b['source'],$b['property']];
+    });
+    return $due;
+}
+
+function analytics_schedule_group(string $source): string {
+    if (str_starts_with($source,'tp-')) return 'travelpayouts';
+    if (str_starts_with($source,'awin-')) return 'awin';
+    return $source;
+}
+
+// File lock is held until the process exits, never unlinked (avoids inode races).
+function analytics_schedule_lock(string $path) {
+    $handle=@fopen($path,'c');
+    if ($handle===false) throw new AnalyticsRemoteError('configuration');
+    if (!flock($handle,LOCK_EX|LOCK_NB)) { fclose($handle); return null; }
+    return $handle;
+}
+
+function analytics_schedule_run(array $jobs,callable $collect,callable $canStart,callable $log,int $limit=ANALYTICS_BATCH_LIMIT): array {
+    $result=['attempted'=>0,'data'=>0,'empty'=>0,'failed'=>0,'skipped'=>0,'deferred'=>0];
+    $blocked=[];
+    foreach ($jobs as $job) {
+        $group=analytics_schedule_group($job['source']);
+        if (isset($blocked[$group]) || $result['attempted']>=$limit || !$canStart()) {
+            $result['deferred']++;
+            continue;
+        }
+        $result['attempted']++;
+        $label=$job['source'].' '.$job['day'];
+        try {
+            $status=$collect($job);
+            if (!in_array($status,['data','empty','skipped'],true)) throw new AnalyticsRemoteError('internal');
+            $result[$status]++;
+            $log($label.': '.strtoupper($status));
+        } catch (\Throwable $error) {
+            $result['failed']++;
+            $blocked[$group]=true;
+            $log($label.': FAILED ('.analytics_error_code($error).')');
+        }
+    }
+    return $result;
+}

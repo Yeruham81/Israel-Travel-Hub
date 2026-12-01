@@ -4,3 +4,10 @@ config.php
 *.db
 *.bak
 *.log
+
+# Private analytics credentials and scheduler state
+*-token.txt
+google-analytics-service-account.json
+cj-config.json
+analytics-schedule.json
+analytics-batch.lock
