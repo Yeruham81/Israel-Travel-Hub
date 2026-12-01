@@ -1,0 +1,23 @@
+name: Verify live HSTS headers
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-live-hsts.yml"
+permissions:
+  contents: read
+jobs:
+  headers:
+    if: github.head_ref == 'audit/verify-hsts-20261129' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect public HTTP and HTTPS responses
+        run: |
+          set -eu
+          for url in https://www.israel-taxi.com/ https://www.israel-taxi.com/travel-blog/ https://www.israel-taxi.com/airport-transfers/ https://israel-taxi.com/ http://www.israel-taxi.com/ http://israel-taxi.com/; do
+            echo "URL $url"
+            curl -sS --connect-timeout 8 --max-time 15 -D - -o /dev/null "$url" | grep -Ei '^(HTTP/|strict-transport-security:|location:|x-qc-cache:|x-qc-pop:|server:)'
+          done
+          echo "REPEAT https://www.israel-taxi.com/"
+          curl -sS --connect-timeout 8 --max-time 15 -D - -o /dev/null https://www.israel-taxi.com/ | grep -Ei '^(HTTP/|strict-transport-security:|location:|x-qc-cache:|x-qc-pop:|server:)'
