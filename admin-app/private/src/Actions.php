@@ -27,6 +27,28 @@ function handle_action(array $user): never {
         notice('Enquiry updated.');
         redirect('inbox', ['id' => $id]);
     }
+    if ($action === 'save_fare') {
+        require_permission($user, 'pricing');
+        $route = text_input('route_id', 40);
+        $amount = fare_amount($_POST['amount'] ?? null);
+        $version = filter_var($_POST['version'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+        if ($version === false || $version === null) throw new RuntimeException('Reload this price before editing it.');
+        save_fare_draft($actor, $route, $amount, (int)$version);
+        notice('Draft price saved. The public site has not changed.');
+        redirect('pricing');
+    }
+    if ($action === 'approve_fare') {
+        require_permission($user, 'pricing');
+        if (!in_array($user['role'], ['owner','admin'], true)) {
+            throw new RuntimeException('Only the owner or an administrator can approve a fare.');
+        }
+        $route = text_input('route_id', 40);
+        $version = filter_var($_POST['version'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        if ($version === false || $version === null) throw new RuntimeException('Reload this price before approval.');
+        approve_fare_draft($actor, $route, (int)$version);
+        notice('Approved for reviewed export. The public site has NOT changed.');
+        redirect('pricing');
+    }
     if ($action === 'redirect') {
         require_permission($user, 'redirects');
         if ($user['role'] === 'viewer') throw new RuntimeException('Read-only role.');
