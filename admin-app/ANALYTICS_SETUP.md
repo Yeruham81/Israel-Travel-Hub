@@ -201,7 +201,7 @@ existing date convention, not a global Israel-day reinterpretation. Older
 than the rolling window requires explicit manual single-source refresh;
 settlement can take longer than ninety days. Recent due dates are prioritized,
 then older least recently attempted dates. A run attempts at most 48 reports
-with a 600-second cooperative HTTP budget. Deferred dates are reconsidered
+with a 300-second cooperative HTTP budget. Deferred dates are reconsidered
 on subsequent daily runs; completion of all due dates is not guaranteed
 within one batch. A failure defers further related-provider requests for
 that batch and becomes eligible on the next Israel calendar day. Other
@@ -227,3 +227,10 @@ and show last successful collection, partial results and any deferred work.
 The web button and its execution mechanism are not implemented in this stage;
 do not expose a CLI script as a public HTTP route or run a ten-minute batch
 inside a browser request.
+
+Recommended production schedule: one daily Hostinger cron at 04:00 UTC
+(06:00 Israel winter time, 07:00 summer time), using the actual PHP CLI path
+and private script path. The five-minute cooperative HTTP budget is not a
+verified hosting-enforced CLI limit; deferred reports remain eligible on
+subsequent runs. Verify resource usage and elapsed time on Hostinger before
+revising the limit. No GitHub Actions runner is required for collection.

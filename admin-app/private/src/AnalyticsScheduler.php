@@ -9,7 +9,7 @@ use PDO;
 require_once __DIR__.'/AnalyticsCollector.php';
 
 const ANALYTICS_BATCH_LIMIT=48;
-const ANALYTICS_BATCH_SECONDS=600;
+const ANALYTICS_BATCH_SECONDS=300;
 const ANALYTICS_MANUAL_COOLDOWN=300;
 
 // The deployment does not create this private file. No implicit activation.

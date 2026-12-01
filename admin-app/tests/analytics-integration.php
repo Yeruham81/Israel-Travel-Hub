@@ -447,7 +447,7 @@ check(count(analytics_schedule_due([$weekly],[$key=>array_replace($attempt,['fin
 check(analytics_schedule_due([$monthly],[$key=>array_replace($attempt,['finished_at'=>'2026-11-25 12:00:00'])],$now)===[],'Older history not refreshed weekly');
 check(count(analytics_schedule_due([$monthly],[$key=>array_replace($attempt,['finished_at'=>'2026-11-02 12:00:00'])],$now))===1,'Older history due after thirty calendar days');
 check(count(analytics_schedule_due([$sample],[$key=>array_replace($attempt,['finished_at'=>'2026-12-01 21:59:00'])],$now))===1,'Daily cadence does not drift across local midnight');
-check(ANALYTICS_BATCH_LIMIT===48 && ANALYTICS_BATCH_SECONDS===600,'Daily workload bounded');
+check(ANALYTICS_BATCH_LIMIT===48 && ANALYTICS_BATCH_SECONDS===300,'Daily workload bounded');
 check(count(analytics_schedule_due([$sample],[$key=>['status'=>'running','started_at'=>'2026-12-01 20:00:00','finished_at'=>null]],$now))===1,'Interrupted run can be retried');
 $lasts=analytics_schedule_attempts($pdo,[['cj',$cjProperty]]);
 check($lasts['cj|'.$cjProperty.'|'.$day]['status']==='failed','Latest attempt from existing audit table');
