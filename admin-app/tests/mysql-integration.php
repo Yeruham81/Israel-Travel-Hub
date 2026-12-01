@@ -96,3 +96,5 @@ check(!str_contains($html, 'Test-Only-Secure-Passphrase'), 'Passwords never rend
 $github = github_recent_runs();
 check($github['connected'] === false, 'Unconfigured external workflows are not reported as healthy');
 fwrite(STDOUT, "PASS: MySQL tables, owner sign-in, staff permissions, contact inbox idempotency and dashboard rendering\n");
+
+require __DIR__ . '/analytics-integration.php';

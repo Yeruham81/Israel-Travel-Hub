@@ -1,0 +1,111 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+
+use PDO;
+use RuntimeException;
+
+const ANALYTICS_START = '2026-12-01';
+
+function analytics_source(string $source): array {
+    return match ($source) {
+        'ga4' => ['sessions','activeUsers','screenPageViews'],
+        'gsc' => ['clicks','impressions','ctr','position'],
+        default => throw new RuntimeException('unsupported_source'),
+    };
+}
+function analytics_identity(string $source, string $property, string $day): void {
+    analytics_source($source);
+    $valid = $source === 'ga4'
+        ? preg_match('/^[1-9][0-9]{0,19}$/D', $property)
+        : preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property);
+    if (!$valid) throw new RuntimeException('invalid_property');
+    if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $day, $m)
+        || !checkdate((int)$m[2], (int)$m[3], (int)$m[1]) || $day < ANALYTICS_START) {
+        throw new RuntimeException('invalid_reporting_date');
+    }
+}
+function analytics_install(PDO $pdo): void {
+    // Separate additive migration: never recreate accounts or alter existing tables.
+    $schema = file_get_contents(__DIR__ . '/analytics-schema.sql');
+    if ($schema === false) throw new RuntimeException('analytics_schema_missing');
+    foreach (explode(';', $schema) as $statement) {
+        if (trim($statement) !== '') $pdo->exec($statement);
+    }
+}
+function analytics_begin(PDO $pdo, string $source, string $property, string $day): int {
+    analytics_identity($source, $property, $day);
+    $q = $pdo->prepare("INSERT INTO admin_analytics_runs (source, property_key, report_date, status) VALUES (?, ?, ?, 'running')");
+    $q->execute([$source,$property,$day]);
+    return (int)$pdo->lastInsertId();
+}
+function analytics_metrics(string $source, array $metrics): array {
+    $expected = analytics_source($source);
+    if (count($metrics) !== count($expected)) throw new RuntimeException('invalid_metrics');
+    $out = [];
+    foreach ($expected as $key) {
+        $value = $metrics[$key] ?? null;
+        // Count values retain their exact decimal representation. No negative,
+        // non-finite or implicit boolean values enter the database.
+        if ($key === 'ctr' || $key === 'position') {
+            if (!is_int($value) && !is_float($value)) throw new RuntimeException('invalid_metrics');
+            if (!is_finite((float)$value) || $value < 0 || ($key === 'ctr' && $value > 1)) {
+                throw new RuntimeException('invalid_metrics');
+            }
+            $out[$key] = $value;
+        } else {
+            if (is_float($value) && is_finite($value) && $value >= 0 && $value <= 9007199254740991 && floor($value) === $value) {
+                $value = sprintf('%.0f', $value);
+            }
+            if ((!is_int($value) && !is_string($value)) || !preg_match('/^(0|[1-9][0-9]{0,19})$/D', (string)$value)) {
+                throw new RuntimeException('invalid_metrics');
+            }
+            $out[$key] = (string)$value;
+        }
+    }
+    return $out;
+}
+function analytics_publish(PDO $pdo, int $run, string $timezone, ?array $metrics): void {
+    if ($timezone !== 'provider-defined') {
+        if (!in_array($timezone, \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true) && $timezone !== 'UTC') {
+            throw new RuntimeException('invalid_source_timezone');
+        }
+    }
+    $pdo->beginTransaction();
+    try {
+        $q = $pdo->prepare("SELECT source, property_key, report_date, status FROM admin_analytics_runs WHERE id = ? FOR UPDATE");
+        $q->execute([$run]);
+        $job = $q->fetch(PDO::FETCH_ASSOC);
+        if (!$job || $job['status'] !== 'running') throw new RuntimeException('invalid_run');
+        $status = $metrics === null ? 'empty' : 'data';
+        $json = $metrics === null ? null : json_encode(analytics_metrics($job['source'], $metrics), JSON_THROW_ON_ERROR);
+        // An empty response is not a measured zero. Preserve an older usable
+        // snapshot, and prevent an earlier concurrent run replacing a newer one.
+        // Assign run_id last: the preceding expressions inspect the old row.
+        $eligible = "(VALUES(run_id) > run_id AND (VALUES(status) = 'data' OR status = 'empty'))";
+        // Evaluate status last among payload fields so the condition is stable.
+        $sql = "INSERT INTO admin_analytics_daily
+            (source,property_key,report_date,source_timezone,status,metrics_json,run_id,collected_at)
+            VALUES (?,?,?,?,?,?,?,UTC_TIMESTAMP())
+            ON DUPLICATE KEY UPDATE
+            source_timezone=IF($eligible,VALUES(source_timezone),source_timezone),
+            metrics_json=IF($eligible,VALUES(metrics_json),metrics_json),
+            collected_at=IF($eligible,VALUES(collected_at),collected_at),
+            run_id=IF($eligible,VALUES(run_id),run_id),
+            status=IF(run_id=VALUES(run_id),VALUES(status),status)";
+        $pdo->prepare($sql)->execute([$job['source'],$job['property_key'],$job['report_date'],$timezone,$status,$json,$run]);
+        $pdo->prepare("UPDATE admin_analytics_runs SET status=?,finished_at=UTC_TIMESTAMP() WHERE id=?")
+            ->execute([$status,$run]);
+        $pdo->commit();
+    } catch (\Throwable $error) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $error;
+    }
+}
+function analytics_fail(PDO $pdo, int $run, string $code): void {
+    // Only bounded error categories; never store remote response bodies,
+    // exception messages, JWTs, service-account JSON or credentials.
+    if (!preg_match('/^(http_[1-5][0-9]{2}|transport|invalid_response|configuration|internal)$/D', $code)) $code = 'internal';
+    $pdo->prepare("UPDATE admin_analytics_runs SET status='failed',error_code=?,finished_at=UTC_TIMESTAMP() WHERE id=? AND status='running'")
+        ->execute([$code,$run]);
+}
