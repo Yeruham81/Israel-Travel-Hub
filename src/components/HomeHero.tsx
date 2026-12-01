@@ -254,8 +254,8 @@ export function HomeHero() {
             </span>
           </h1>
           <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed opacity-100 md:text-xl lg:max-w-none">
-            Find local advice on airport transfers, getting around Israel, day trips, places to stay
-            and sights to visit.
+            Plan your trip to Israel with practical advice on airport transfers, local
+            transportation, day trip suggestions, where to stay and what to see.
           </p>
         </div>
       </HeroCarousel>
