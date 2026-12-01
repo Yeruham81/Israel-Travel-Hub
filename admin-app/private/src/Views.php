@@ -116,30 +116,125 @@ function render_dashboard(array $user): void {
       <div><strong>Backups & GitHub jobs</strong><p>Read-only deployment backups and optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
     </div></section><?php
 }
+function form_field_display($value): string {
+    if (is_bool($value)) return $value ? 'Yes' : 'No';
+    if ($value === null) return 'Not provided';
+    if (is_string($value) || is_int($value) || is_float($value)) return (string)$value;
+    if (is_array($value)) return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'Unknown value';
+    return 'Unknown value';
+}
+
 function render_inbox(array $user): void {
-    $id = (int) ($_GET['id'] ?? 0);
+    // Display only: replies are sent from the business email inbox, never here.
+    $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
     if ($id > 0) {
-        $r=query_one('SELECT * FROM admin_enquiries WHERE id = ?',[$id]);
-        if (!$r) { echo '<p class="empty-state">Message not found.</p>';return; }
-        ?><p><a href="/admin/?page=inbox">← Back to all messages</a></p>
-        <section class="panel"><div class="panel-heading"><h2><?=escape($r['subject'])?></h2><span class="status"><?=escape($r['status'])?></span></div>
-        <dl class="detail-grid"><div><dt>From</dt><dd><?=escape($r['name'])?> · <a href="mailto:<?=escape($r['email'])?>"><?=escape($r['email'])?></a></dd></div>
-        <div><dt>Form</dt><dd><?=escape($r['kind'])?></dd></div>
-        <div><dt>Source page</dt><dd><?=escape($r['source_path'])?></dd></div>
-        <div><dt>Received</dt><dd><?=escape($r['received_at'])?></dd></div>
-        <div><dt>Request reference</dt><dd><code><?=escape($r['request_id'])?></code></dd></div></dl>
-        <pre class="message-body"><?=escape($r['body'])?></pre>
-        <form method="post" class="editor-form"><?=csrf_field()?><input type="hidden" name="action" value="enquiry"><input type="hidden" name="id" value="<?=$id?>">
-        <label>Workflow status<?php form_select('status',['new'=>'New','read'=>'Read','replied'=>'Replied','closed'=>'Closed'],(string)$r['status']);?></label>
-        <label>Private note<textarea name="private_note" rows="4" maxlength="4000"><?=escape($r['private_note'])?></textarea></label>
-        <button class="primary" type="submit">Save changes</button></form></section><?php
+        $r = query_one('SELECT * FROM admin_enquiries WHERE id = ?', [$id]);
+        if (!$r) { echo '<p class="empty-state">Message not found.</p>'; return; }
+        $payload = json_decode((string) ($r['payload_json'] ?? ''), true);
+        $fields = is_array($payload) && is_array($payload['request'] ?? null)
+            && is_array($payload['request']['fields'] ?? null) ? $payload['request']['fields'] : [];
+        ?><p><a href="/admin/?page=inbox">← All incoming messages</a></p>
+        <div class="notice-strip"><strong>View-only communication archive.</strong><span> Reply to the sender using your regular email account. The dashboard never sends messages.</span></div>
+        <section class="panel">
+          <div class="panel-heading"><h2><?=escape((string)$r['subject'])?></h2><span class="status"><?=escape((string)$r['status'])?></span></div>
+          <dl class="detail-grid">
+            <div><dt>Received (Israel time)</dt><dd><?=escape(israel_time((string)$r['received_at']))?></dd></div>
+            <div><dt>Form type</dt><dd><?=escape((string)$r['kind'])?></dd></div>
+            <div><dt>Source page</dt><dd><?=escape((string)$r['source_path'])?></dd></div>
+            <div><dt>Page title</dt><dd><?=escape((string)($r['source_title'] ?? 'Not recorded'))?></dd></div>
+            <div><dt>Name</dt><dd><?=escape((string)$r['name'])?></dd></div>
+            <div><dt>Email</dt><dd><?=escape((string)$r['email'])?></dd></div>
+            <div><dt>Delivery status</dt><dd><?=escape((string)$r['delivery_status'])?></dd></div>
+            <div><dt>Request reference</dt><dd><code><?=escape((string)$r['request_id'])?></code></dd></div>
+          </dl>
+          <h3>Submitted form fields</h3>
+          <?php if ($fields): ?>
+            <dl class="detail-grid">
+              <?php foreach ($fields as $key => $value):
+                if (!is_string($key)) continue;
+              ?>
+              <div><dt><?=escape(ucwords(str_replace(['_', '-'], ' ', $key)))?></dt>
+              <dd class="field-content"><?=escape(form_field_display($value))?></dd></div>
+              <?php endforeach; ?>
+            </dl>
+          <?php else: ?>
+            <p class="muted">Individual form fields were not recorded for this message.</p>
+          <?php endif; ?>
+          <h3>Message received by email delivery</h3>
+          <pre class="message-body"><?=escape((string)$r['body'])?></pre>
+          <form method="post" class="editor-form">
+            <?=csrf_field()?>
+            <input type="hidden" name="action" value="enquiry">
+            <input type="hidden" name="id" value="<?=$id?>">
+            <label>Administrative status (does not send email)
+              <?php form_select('status',['new'=>'New','read'=>'Read','replied'=>'Replied externally by email','closed'=>'Closed'],(string)$r['status']); ?>
+            </label>
+            <label>Internal note<textarea name="private_note" rows="4" maxlength="4000"><?=escape((string)($r['private_note'] ?? ''))?></textarea></label>
+            <button class="primary" type="submit">Save internal status</button>
+          </form>
+        </section><?php
         return;
     }
-    $rows=query_all('SELECT id,name,email,subject,kind,status,received_at FROM admin_enquiries ORDER BY received_at DESC LIMIT 200');
-    ?><section class="panel"><div class="panel-heading"><h2>Incoming form messages</h2><span class="small-muted">Last 200 records</span></div>
-    <?php if (!$rows): ?><p class="empty-state">No messages recorded yet. The existing quote-request PHP endpoint is not yet connected to this database; email delivery remains independent.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Date</th><th>Name</th><th>Subject</th><th>Form</th><th>Status</th></tr></thead><tbody>
-    <?php foreach($rows as $r): ?><tr><td><?=escape($r['received_at'])?></td><td><?=escape($r['name'])?></td><td><a href="/admin/?page=inbox&amp;id=<?=(int)$r['id']?>"><?=escape($r['subject'])?></a></td><td><?=escape($r['kind'])?></td><td><span class="status"><?=escape($r['status'])?></span></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
+
+    $kind = $_GET['kind'] ?? '';
+    $status = $_GET['status'] ?? '';
+    $search = $_GET['q'] ?? '';
+    $kind = is_string($kind) && in_array($kind, ['', 'contact','transfer','driver','shore'], true) ? $kind : '';
+    $status = is_string($status) && in_array($status, ['', 'new','read','replied','closed'], true) ? $status : '';
+    $search = is_string($search) ? substr(trim($search), 0, 100) : '';
+    $pageNumber = filter_var($_GET['p'] ?? 1, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 2000]]) ?: 1;
+    $where = [];
+    $params = [];
+    if ($kind !== '') { $where[] = 'kind = ?'; $params[] = $kind; }
+    if ($status !== '') { $where[] = 'status = ?'; $params[] = $status; }
+    if ($search !== '') {
+        $where[] = '(name LIKE ? OR email LIKE ? OR subject LIKE ? OR source_path LIKE ? OR source_title LIKE ? OR request_id LIKE ?)';
+        $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $search) . '%';
+        array_push($params, $like, $like, $like, $like, $like, $like);
+    }
+    $filterSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+    $offset = ($pageNumber - 1) * 50;
+    $rows = query_all('SELECT id,name,email,subject,kind,status,source_path,source_title,received_at FROM admin_enquiries'
+        . $filterSql . ' ORDER BY received_at DESC, id DESC LIMIT 51 OFFSET ' . $offset, $params);
+    $more = count($rows) > 50;
+    $rows = array_slice($rows, 0, 50);
+    $nav = fn(int $page) => '/admin/?' . http_build_query([
+        'page' => 'inbox', 'kind' => $kind, 'status' => $status, 'q' => $search, 'p' => $page,
+    ]);
+    ?><section class="panel">
+      <div class="panel-heading"><h2>Incoming form messages</h2><span class="small-muted">Israel local time · 50 per page</span></div>
+      <p class="muted">Browse submitted requests and all recorded fields. Replies are handled only through your business email account.</p>
+      <form method="get" class="inbox-filters">
+        <input type="hidden" name="page" value="inbox">
+        <label>Search<input type="search" name="q" maxlength="100" placeholder="Name, email, page, subject or reference" value="<?=escape($search)?>"></label>
+        <label>Form type<?php form_select('kind',[''=>'All forms','contact'=>'Contact','transfer'=>'Transfer','driver'=>'Private driver','shore'=>'Shore excursion'],$kind); ?></label>
+        <label>Status<?php form_select('status',[''=>'All statuses','new'=>'New','read'=>'Read','replied'=>'Replied via email','closed'=>'Closed'],$status); ?></label>
+        <button class="secondary" type="submit">Filter messages</button>
+      </form>
+      <?php if (!$rows): ?>
+        <p class="empty-state">No recorded enquiries match these filters. Historical emails are not imported automatically; connecting the existing PHP form handler is still required.</p>
+      <?php else: ?>
+        <div class="table-scroll"><table><thead><tr>
+          <th>Received (Israel)</th><th>Sender</th><th>Form</th><th>Source page</th><th>Subject / details</th><th>Status</th>
+        </tr></thead><tbody>
+        <?php foreach ($rows as $r): ?>
+          <tr>
+            <td><?=escape(israel_time((string)$r['received_at']))?></td>
+            <td><strong><?=escape((string)$r['name'])?></strong><small style="display:block"><?=escape((string)$r['email'])?></small></td>
+            <td><?=escape((string)$r['kind'])?></td>
+            <td><span><?=escape((string)($r['source_title'] ?: $r['source_path'] ?: 'Not recorded'))?></span><small style="display:block"><?=escape((string)$r['source_path'])?></small></td>
+            <td><a href="/admin/?page=inbox&amp;id=<?=(int)$r['id']?>"><?=escape((string)$r['subject'])?></a></td>
+            <td><span class="status"><?=escape((string)$r['status'])?></span></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody></table></div>
+        <nav class="inbox-pager" aria-label="Message pages">
+          <?php if ($pageNumber > 1): ?><a href="<?=escape($nav($pageNumber - 1))?>">← Previous</a><?php endif; ?>
+          <span>Page <?=$pageNumber?></span>
+          <?php if ($more): ?><a href="<?=escape($nav($pageNumber + 1))?>">Next →</a><?php endif; ?>
+        </nav>
+      <?php endif; ?>
+    </section><?php
 }
 function render_consents(): void {
     $stats=query_one('SELECT COUNT(*) AS total, SUM(analytics=1) AS analytics, SUM(external_content=1) AS external_content, SUM(marketing=1) AS marketing, SUM(advertising=1) AS advertising FROM admin_consent_events') ?: [];
