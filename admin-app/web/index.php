@@ -3,12 +3,13 @@ declare(strict_types=1);
 
 use function ITH\Admin\{web_security, session_start_securely, current_user, render_login,
     render_header, render_module, render_footer, assert_post_csrf, text_input, password_input,
-    login, handle_action, export_registry, require_permission, notice, redirect};
+    login, handle_action, export_registry, export_approved_fares, require_permission, notice, redirect};
 
 $privateSrc = dirname(__DIR__, 2) . '/private-admin/src/';
 require_once $privateSrc . 'Core.php';
 require_once $privateSrc . 'Auth.php';
 require_once $privateSrc . 'Actions.php';
+require_once $privateSrc . 'PriceRegistry.php';
 require_once $privateSrc . 'Operations.php';
 require_once $privateSrc . 'Views.php';
 
@@ -37,7 +38,7 @@ try {
             handle_action($user);
         } catch (RuntimeException $error) {
             notice($error->getMessage(), 'error');
-            redirect(in_array($_GET['page'] ?? '', ['dashboard','inbox','redirects','seo','users'], true) ? $_GET['page'] : 'dashboard');
+            redirect(in_array($_GET['page'] ?? '', ['dashboard','inbox','redirects','seo','pricing','users'], true) ? $_GET['page'] : 'dashboard');
         } catch (PDOException $error) {
             error_log('ITH admin database operation failed.');
             notice('The operation could not be saved. No changes were confirmed.', 'error');
@@ -50,16 +51,17 @@ try {
         exit;
     }
     $export = $_GET['export'] ?? null;
+    if ($export === 'pricing') export_approved_fares($user);
     if (is_string($export)) export_registry($user, $export);
     $module = $_GET['page'] ?? 'dashboard';
-    if (!is_string($module) || !in_array($module, ['dashboard','inbox','consents','redirects','seo','jobs','backups','users','audit'], true)) {
+    if (!is_string($module) || !in_array($module, ['dashboard','inbox','consents','redirects','seo','pricing','jobs','backups','users','audit'], true)) {
         http_response_code(404);
         $module = 'dashboard';
     }
     require_permission($user, $module);
     $titles = [
         'dashboard'=>'Dashboard','inbox'=>'Messages','consents'=>'Cookie consent',
-        'redirects'=>'301 redirects','seo'=>'SEO manager','jobs'=>'Automation & logs',
+        'redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Starting fares','jobs'=>'Automation & logs',
         'backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail',
     ];
     render_header($titles[$module], $user, $module);
