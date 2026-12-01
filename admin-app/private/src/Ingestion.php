@@ -23,14 +23,16 @@ function record_accepted_enquiry(array $validated, string $subject, string $mess
     if (safe_length($name) > 120 || safe_length($email) > 254 || safe_length($subject) > 160 || safe_length($messageBody) > 10000) return false;
     $path = $validated['sourcePath'] ?? null;
     if ($path !== null && (!is_string($path) || strlen($path) > 500)) $path = null;
+    $sourceTitle = $validated['sourceTitle'] ?? null;
+    if ($sourceTitle !== null && (!is_string($sourceTitle) || safe_length($sourceTitle) > 300)) $sourceTitle = null;
     try {
         $q = db()->prepare(
-            'INSERT INTO admin_enquiries (request_id,kind,name,email,subject,body,source_path,payload_json,delivery_status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            'INSERT INTO admin_enquiries (request_id,kind,name,email,subject,body,source_path,source_title,payload_json,delivery_status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON DUPLICATE KEY UPDATE request_id = request_id'
         );
         $q->execute([
-            $id, $kind, $name, $email, $subject, $messageBody, $path,
+            $id, $kind, $name, $email, $subject, $messageBody, $path, $sourceTitle,
             json_encode($validated, JSON_THROW_ON_ERROR), 'accepted',
         ]);
         return true;
