@@ -1,0 +1,82 @@
+name: Stage 5d3b mobile hero fidelity and performance (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d3b-mobile-hero-fidelity.yml"
+      - "scripts/audit-mobile-hero-fidelity.py"
+      - "scripts/mobile-hero-fidelity-lab-server.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stage5d3b-mobile-hero-fidelity
+  cancel-in-progress: true
+
+jobs:
+  diagnosis:
+    if: github.head_ref == 'audit/stage5d3b-mobile-hero-fidelity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated audit tools
+        run: |
+          npm install --prefix /tmp/homepage-lcp-tools --no-save lighthouse@12.8.2
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2" "Pillow>=12,<13" "numpy>=2,<3"
+          google-chrome --version
+          python -m py_compile scripts/audit-mobile-hero-fidelity.py scripts/mobile-hero-fidelity-lab-server.py
+          python scripts/audit-mobile-hero-fidelity.py --prepare
+          bash scripts/install-ci-dependencies.sh
+      - name: Build and verify isolated static export
+        run: |
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/homepage-lcp-key.pem -out /tmp/homepage-lcp-cert.pem
+      - name: Measure quality-qualified mobile hero variants without production traffic
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          set -euo pipefail
+          mkdir -p mobile-hero-fidelity-report
+          python scripts/mobile-hero-fidelity-lab-server.py > mobile-hero-fidelity-report/local-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 15); do
+            if curl --noproxy '*' --resolve www.israel-taxi.com:8443:127.0.0.1 -ksSf -D /tmp/homepage-lcp-headers -o /dev/null https://www.israel-taxi.com:8443/ && grep -qi '^X-Homepage-Lab: local' /tmp/homepage-lcp-headers; then break; fi
+            if [ "$attempt" = 15 ]; then exit 1; fi
+            sleep 1
+          done
+          python scripts/audit-mobile-hero-fidelity.py
+      - name: Publish findings
+        if: always()
+        run: |
+          if [ -f mobile-hero-fidelity-report/report.md ]; then
+            cat mobile-hero-fidelity-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d3b-mobile-hero-fidelity-evidence
+          path: mobile-hero-fidelity-report/
+          if-no-files-found: warn
+          retention-days: 30
