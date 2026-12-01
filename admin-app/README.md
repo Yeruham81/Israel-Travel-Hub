@@ -146,3 +146,19 @@ separately with explicit safeguards and storage limits.
 
 This repository change provides the secure foundation and working management
 screens, not yet every production data integration.
+
+## Confirmed editorial boundaries (December 2026)
+
+Sanity is no longer part of the site plan. Do not reintroduce it or create a
+page-builder in /admin. GitHub continues to own routes, design, templates and
+full-page changes. The admin may eventually edit only carefully allowlisted,
+typed and audited data values (for example, service prices). The data-editing
+publisher is **not implemented yet**. See `EDITORIAL_SCOPE.md` for requirements.
+
+The incoming-messages module is a searchable, paginated archive with
+Asia/Jerusalem receipt times, form type, source URL/title and all fields
+recorded with the request. It has private notes and manually maintained
+processing status; **it does not send replies**. The business email account
+remains the exclusive channel for responding to customers. Messages are visible
+only after the existing trusted form PHP endpoint is connected to this
+supplemental database. Historic email content is not automatically imported.
