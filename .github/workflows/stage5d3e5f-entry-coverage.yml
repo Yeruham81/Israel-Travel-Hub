@@ -1,0 +1,84 @@
+name: Stage 5d3e.5f entry JavaScript coverage (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5d3e5f-entry-coverage.yml"
+      - "scripts/audit-entry-coverage.py"
+      - "scripts/homepage-js-css-lab-server.py"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnosis:
+    if: github.head_ref == 'audit/stage5d3e5f-entry-coverage' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies and browser tooling
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          python -m pip install --disable-pip-version-check "playwright>=1.51,<2"
+          google-chrome --version
+          python -m py_compile scripts/audit-entry-coverage.py
+      - name: Inventory application imports and build unchanged reference
+        run: |
+          mkdir -p entry-coverage-report
+          git grep -nE '@tanstack/(react-query|query-core)|createServerFn|useServerFn|useQuery\(|useMutation\(' -- src ':!src/routeTree.gen.ts' > entry-coverage-report/application-imports.txt || test "$?" = 1
+          cat entry-coverage-report/application-imports.txt
+          bash scripts/build-validated-static.sh
+          python scripts/audit-entry-coverage.py reference
+      - name: Generate private source maps in disposable checkout
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("vite.config.ts")
+          s = p.read_text()
+          old = '  css: { transformer: "lightningcss" },'
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, '  build: { sourcemap: "hidden" },\n' + old))
+          PY
+          bash scripts/build-validated-static.sh
+          mkdir -p /tmp/homepage-js-css-variants
+          cp -a .output/public /tmp/homepage-js-css-variants/baseline
+          echo baseline > /tmp/homepage-js-css-active
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=www.israel-taxi.com -keyout /tmp/homepage-lcp-key.pem -out /tmp/homepage-lcp-cert.pem
+      - name: Measure precise coverage before and after interactions
+        run: |
+          set -euo pipefail
+          python scripts/homepage-js-css-lab-server.py > entry-coverage-report/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 15); do
+            if curl --noproxy '*' --resolve www.israel-taxi.com:8443:127.0.0.1 -ksSf -o /dev/null https://www.israel-taxi.com:8443/; then break; fi
+            if [ "$attempt" = 15 ]; then exit 1; fi
+            sleep 1
+          done
+          python scripts/audit-entry-coverage.py measure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5d3e5f-entry-coverage
+          path: entry-coverage-report/
+          if-no-files-found: warn
+          retention-days: 14
