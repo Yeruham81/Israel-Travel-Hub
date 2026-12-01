@@ -104,12 +104,18 @@ function approve_fare_draft(int $actor, string $id, int $expectedVersion): void 
 
 function export_approved_fares(array $user): never {
     require_permission($user, 'pricing');
+    if (!in_array((string)$user['role'], ['owner','admin'], true)) {
+        throw new \RuntimeException('Only the owner or an administrator may export approved fare changes.');
+    }
     $registry = airport_starting_fare_registry();
     $rows = query_all('SELECT route_id, baseline_amount, proposed_amount FROM admin_fare_changes WHERE state = "approved" ORDER BY route_id');
     $changes = [];
     foreach ($rows as $row) {
         $id = (string)$row['route_id'];
         $reference = fare_record($id);
+        // An earlier approved amount may already have reached GitHub source.
+        // Do not export it twice or claim the deployment itself succeeded.
+        if ((int)$row['proposed_amount'] === (int)$reference['amount']) continue;
         if ((int)$row['baseline_amount'] !== (int)$reference['amount']) {
             throw new \RuntimeException('Fare baseline differs from the site source. Export stopped for review.');
         }
@@ -157,13 +163,14 @@ function render_pricing(array $user): void {
           $current = (int)$rate['amount'];
           $proposed = $draft ? (int)$draft['proposed_amount'] : null;
           $version = $draft ? (int)$draft['version'] : 0;
-          $stale = $draft && (int)$draft['baseline_amount'] !== $current;
+          $appliedToSource = $draft && $draft['state'] === 'approved' && $proposed === $current;
+          $stale = $draft && !$appliedToSource && (int)$draft['baseline_amount'] !== $current;
         ?>
         <tr>
           <td><strong><?=escape($rate['label'])?></strong><small style="display:block"><code><?=escape($id)?></code> · <a href="<?=escape($rate['path'])?>" target="_blank" rel="noopener noreferrer">Guide ↗</a></small></td>
           <td>₪<?=number_format($current)?></td>
           <td><?= $proposed === null ? '—' : '₪' . number_format($proposed) ?></td>
-          <td><span class="status"><?= $stale ? 'Source changed — review required' : escape((string)($draft['state'] ?? 'Unchanged')) ?></span>
+          <td><span class="status"><?= $appliedToSource ? 'Merged into source · check deployment' : ($stale ? 'Source changed — review required' : escape((string)($draft['state'] ?? 'Unchanged'))) ?></span>
           <?php if ($draft): ?><small style="display:block"><?=escape(israel_time((string)$draft['updated_at']))?></small><?php endif; ?></td>
           <td>
             <form method="post" class="inline-form">
