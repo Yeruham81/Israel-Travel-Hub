@@ -163,6 +163,7 @@ function render_inbox(array $user): void {
           <?php endif; ?>
           <h3>Message received by email delivery</h3>
           <pre class="message-body"><?=escape((string)$r['body'])?></pre>
+          <?php if (can_update_enquiry($user)): ?>
           <form method="post" class="editor-form">
             <?=csrf_field()?>
             <input type="hidden" name="action" value="enquiry">
@@ -173,6 +174,7 @@ function render_inbox(array $user): void {
             <label>Internal note<textarea name="private_note" rows="4" maxlength="4000"><?=escape((string)($r['private_note'] ?? ''))?></textarea></label>
             <button class="primary" type="submit">Save internal status</button>
           </form>
+          <?php else: ?><p class="muted">Read-only access: contact status and private notes cannot be changed by this role.</p><?php endif; ?>
         </section><?php
         return;
     }
