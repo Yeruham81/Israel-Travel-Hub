@@ -251,3 +251,71 @@ foreach (['tp-finance'=>$finance,'tp-payouts'=>$payout] as $financeSource=>$item
 check(query_count('admin_analytics_daily')===6,'Separate account balance and payout snapshots');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Project statistics unchanged by account finance');
 fwrite(STDOUT,"PASS: Travelpayouts account finance, dated snapshots, exact currency payout totals and project isolation\n");
+
+require dirname(__DIR__) . '/private/src/AnalyticsAwin.php';
+$awinPublisher='123456';
+$awinProperty=$awinPublisher.':GB';
+$awinRow=['publisherId'=>123456,'advertiserId'=>345,'region'=>'GB','currency'=>'GBP','clicks'=>7,'impressions'=>11];
+$awinRow2=array_replace($awinRow,['advertiserId'=>346,'currency'=>'EUR','clicks'=>'3','impressions'=>5]);
+$awinMock=static function(string $url,array $headers,?string $body) use ($awinRow,$awinRow2): array {
+    check(str_starts_with($url,'https://api.awin.com/publishers/123456/reports/advertiser?'),'Awin regional report endpoint');
+    parse_str((string)parse_url($url,PHP_URL_QUERY),$q);
+    check($q===['startDate'=>'2026-12-01','endDate'=>'2026-12-01','region'=>'GB','dateType'=>'transaction','timezone'=>'UTC','accessToken'=>'fixture+key'],'Exact Awin region and day');
+    check($body===null && $headers===['Accept: application/json'],'Awin read-only GET');
+    return [$awinRow,$awinRow2];
+};
+$awinPerf=analytics_awin_report('awin-performance',$awinProperty,$day,'fixture+key',$awinMock);
+check($awinPerf===['timezone'=>'UTC','metrics'=>['clicks'=>'10','impressions'=>'16']],'Awin regional traffic sum');
+check(analytics_awin_parse('awin-performance',$awinProperty,$day,[])['metrics']===null,'Empty report distinct from zero');
+check(analytics_awin_parse('awin-performance',$awinProperty,$day,['statusCodeValue'=>200,'body'=>[$awinRow,$awinRow2]])===$awinPerf,'Documented report wrapper');
+foreach ([[$awinRow,$awinRow],[array_replace($awinRow,['region'=>'US'])],[array_replace($awinRow,['publisherId'=>222])],[array_replace($awinRow,['clicks'=>-1])]] as $bad) {
+    $rejected=false;
+    try { analytics_awin_parse('awin-performance',$awinProperty,$day,$bad); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+    check($rejected,'Wrong Awin scope, duplicate or invalid traffic rejected');
+}
+$awinTxn=['id'=>1,'publisherId'=>123456,'transactionDate'=>$day.'T13:30:00','commissionStatus'=>'pending','commissionAmount'=>['amount'=>5.59,'currency'=>'GBP'],'orderRef'=>'private','ipHash'=>'private'];
+$awinTxns=[$awinTxn,
+    array_replace($awinTxn,['id'=>2,'commissionAmount'=>['amount'=>'0.000001','currency'=>'GBP']]),
+    array_replace($awinTxn,['id'=>3,'commissionStatus'=>'approved','commissionAmount'=>['amount'=>12.34,'currency'=>'USD']]),
+    array_replace($awinTxn,['id'=>4,'commissionStatus'=>'declined','commissionAmount'=>['amount'=>'-1.25','currency'=>'GBP']]),
+    array_replace($awinTxn,['id'=>5,'commissionStatus'=>'deleted','commissionAmount'=>['amount'=>0,'currency'=>'EUR']])];
+$awinTxnMock=static function(string $url,array $headers,?string $body) use ($awinTxns): array {
+    check(str_starts_with($url,'https://api.awin.com/publishers/123456/transactions/?') && $body===null,'Awin transaction GET');
+    parse_str((string)parse_url($url,PHP_URL_QUERY),$q);
+    check($q===['startDate'=>'2026-12-01T00:00:00','endDate'=>'2026-12-01T23:59:59','dateType'=>'transaction','timezone'=>'UTC','showBasketProducts'=>'false','accessToken'=>'fixture'],'Awin transaction date scope');
+    return $awinTxns;
+};
+$awinTrans=analytics_awin_report('awin-transactions',$awinPublisher,$day,'fixture',$awinTxnMock);
+$awinExpected=['pending_count'=>'2','approved_count'=>'1','declined_count'=>'1','deleted_count'=>'1','commission_by_currency'=>[
+    'EUR'=>['pending'=>'0','approved'=>'0','declined'=>'0','deleted'=>'0'],
+    'GBP'=>['pending'=>'5.590001','approved'=>'0','declined'=>'-1.25','deleted'=>'0'],
+    'USD'=>['pending'=>'0','approved'=>'12.34','declined'=>'0','deleted'=>'0']]];
+check($awinTrans===['timezone'=>'UTC','metrics'=>$awinExpected],'Status totals and separate fixed-point original currencies');
+foreach ([[$awinTxn,$awinTxn],[array_replace($awinTxn,['transactionDate'=>'2026-11-30T00:00:00'])],[array_replace($awinTxn,['commissionStatus'=>'unknown'])],[array_replace($awinTxn,['commissionAmount'=>['amount'=>'0.0000001','currency'=>'GBP']])]] as $bad) {
+    $rejected=false;
+    try { analytics_awin_parse('awin-transactions',$awinPublisher,$day,$bad); } catch (AnalyticsRemoteError $error) { $rejected=true; }
+    check($rejected,'Invalid or duplicate Awin transactions rejected');
+}
+$rejected=false;
+try { analytics_identity('awin-performance','123456:ZZ',$day); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'Explicit supported region required');
+$rejected=false;
+try { analytics_identity('awin-transactions',$awinPublisher,'2026-11-30'); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'Awin pre-start data rejected');
+foreach (['awin-performance'=>[$awinProperty,$awinPerf],'awin-transactions'=>[$awinPublisher,$awinTrans]] as $awinSource=>[$awinKey,$awinItem]) {
+    $awinRun=analytics_begin($pdo,$awinSource,$awinKey,$day);
+    analytics_publish($pdo,$awinRun,'UTC',$awinItem['metrics']);
+    $awinRefresh=analytics_begin($pdo,$awinSource,$awinKey,$day);
+    analytics_publish($pdo,$awinRefresh,'UTC',$awinItem['metrics']);
+    $awinEmpty=analytics_begin($pdo,$awinSource,$awinKey,$day);
+    analytics_publish($pdo,$awinEmpty,'UTC',null);
+    $awinFailed=analytics_begin($pdo,$awinSource,$awinKey,$day);
+    analytics_fail($pdo,$awinFailed,'http_429');
+    $awinSaved=query_one('SELECT * FROM admin_analytics_daily WHERE source=?',[$awinSource]);
+    // Normalize recursively via the same schema validator; MySQL may reorder JSON keys.
+    $awinActual=analytics_metrics($awinSource,json_decode($awinSaved['metrics_json'],true,32,JSON_THROW_ON_ERROR));
+    check((int)$awinSaved['run_id']===$awinRefresh && $awinActual===$awinItem['metrics'],'Awin typed values survive refresh and failure');
+}
+check(query_count('admin_analytics_daily')===8,'Independent region and publisher snapshots');
+check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Travelpayouts unchanged');
+fwrite(STDOUT,"PASS: Awin regional traffic, publisher transactions, currency isolation and repeat-safe storage\n");

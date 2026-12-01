@@ -15,6 +15,8 @@ function analytics_source(string $source): array {
         'tp-stats' => ['redirects_count','inits_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum','price_usd_sum'],
         'tp-finance' => ['balance_usd','next_payout_usd'],
         'tp-payouts' => ['payments_usd_count','payments_eur_count','payments_rub_count','payments_usd_sum','payments_eur_sum','payments_rub_sum'],
+        'awin-performance' => ['clicks','impressions'],
+        'awin-transactions' => ['pending_count','approved_count','declined_count','deleted_count','commission_by_currency'],
         default => throw new RuntimeException('unsupported_source'),
     };
 }
@@ -24,6 +26,8 @@ function analytics_identity(string $source, string $property, string $day): void
         'ga4' => preg_match('/^[1-9][0-9]{0,19}$/D', $property),
         'tp-stats' => preg_match('/^[1-9][0-9]{0,14}$/D', $property),
         'tp-finance', 'tp-payouts' => $property === 'account',
+        'awin-performance' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
+        'awin-transactions' => preg_match('/^[1-9][0-9]{0,18}$/D',$property),
         'gsc' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
     };
@@ -55,7 +59,23 @@ function analytics_metrics(string $source, array $metrics): array {
         $value = $metrics[$key] ?? null;
         // Count values retain their exact decimal representation. No negative,
         // non-finite or implicit boolean values enter the database.
-        if (($source === 'tp-stats' && str_ends_with($key, '_usd_sum'))
+        if ($source === 'awin-transactions' && $key === 'commission_by_currency') {
+            if (!is_array($value) || count($value)>180) throw new RuntimeException('invalid_metrics');
+            $currencies=[];
+            foreach ($value as $currency=>$amounts) {
+                if (!is_string($currency) || !preg_match('/^[A-Z]{3}$/D',$currency)
+                    || !is_array($amounts) || count($amounts)!==4) throw new RuntimeException('invalid_metrics');
+                foreach (['pending','approved','declined','deleted'] as $state) {
+                    $amount=$amounts[$state] ?? null;
+                    if (!is_string($amount) || !preg_match('/^-?(?:0|[1-9][0-9]{0,12})(?:\.[0-9]{1,6})?$/D',$amount)) {
+                        throw new RuntimeException('invalid_metrics');
+                    }
+                    $currencies[$currency][$state]=$amount;
+                }
+            }
+            ksort($currencies,SORT_STRING);
+            $out[$key]=$currencies;
+        } elseif (($source === 'tp-stats' && str_ends_with($key, '_usd_sum'))
             || $source === 'tp-finance' || ($source === 'tp-payouts' && str_ends_with($key, '_sum'))) {
             // The API reports decimal currency strings. Preserve precision, including
             // possible signed corrections. Do not round or accept float approximations.

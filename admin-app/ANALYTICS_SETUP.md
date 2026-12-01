@@ -1,6 +1,6 @@
-# Private analytics ingestion — stages 1–4
+# Private analytics ingestion — stages 1–5
 
-This is CLI-only, read-only Google, Bing, Travelpayouts project statistics and account finance ingestion;
+This is CLI-only, read-only Google, Bing, Travelpayouts project statistics, account finance and Awin ingestion;
 there is no analytics UI, cron job or public endpoint in these stages. The
 existing 11 admin tables, public routes and form delivery are unchanged.
 
@@ -15,6 +15,8 @@ backup, run over SSH (never in the public webroot):
     php bin/analytics-sync.php tp-stats 2026-12-01 PROJECT_ID
     php bin/analytics-sync.php tp-finance "$(TZ=Asia/Jerusalem date +%F)" account
     php bin/analytics-sync.php tp-payouts 2026-12-01 account
+    php bin/analytics-sync.php awin-performance 2026-12-01 PUBLISHER_ID:GB
+    php bin/analytics-sync.php awin-transactions 2026-12-01 PUBLISHER_ID
 
 Use the existing private google-analytics-service-account.json with
 read-only access to the two properties. File stays outside public_html and
@@ -38,7 +40,7 @@ GSC report is web search only, not an AI citation report.
 
 The CI uses a disposable MySQL and mock provider response only. The first
 live sync must run on Hostinger after approval. No cron is installed yet.
-Later stages: Awin publisher reporting, refresh scheduler/monitoring,
+Later stages: refresh scheduler/monitoring,
 owner-authorized UI, range-specific aggregation, AI referral vs citation
 separation and retention. Do not infer AI citations from referral traffic.
 
@@ -99,3 +101,25 @@ payment IDs, payment methods, comments, booking details or old rows are stored.
 No schema changes are required. Do not add account payouts to site commissions.
 
 Reference: https://support.travelpayouts.com/hc/en-us/articles/5169505760402-API-of-affiliates-balance-and-payment
+
+## Awin publisher reporting
+
+Use the existing private awin-token.txt. Regional advertiser performance
+collects clicks and impressions for the explicitly selected publisher:region
+key, not all regions. GB was the initial live API test; additional regions
+must be selected and validated before calling any total global. Transaction
+report uses the entire publisher ID (all regions), by transaction date in UTC,
+with pending/approved/declined/deleted counts and separate currency commission
+totals. These are publisher-level reports, not proof of website attribution.
+Do not sum regional reports with transaction counts, or mix currencies. No
+FX conversion is implemented yet. Commission amounts use bounded six-decimal
+fixed-point arithmetic; JSON float inputs first use their decoded shortest
+round-trip representation. Reject unsupported precision or magnitude. No
+transaction identifiers or customer/order details are retained. Empty results
+are not fabricated zeros; older valid snapshots are preserved. Future refresh
+policy must revisit original transaction dates to capture status amendments.
+No database schema change. Live nonempty report shapes remain to be verified.
+
+References:
+- https://help.awin.com/apidocs/get-advertiser-performance-report
+- https://help.awin.com/apidocs/returns-a-list-of-transactions-for-a-given-publisher
