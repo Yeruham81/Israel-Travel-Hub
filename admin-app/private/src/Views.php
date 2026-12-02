@@ -146,7 +146,7 @@ function render_inbox(array $user): void {
         <section class="panel">
           <div class="panel-heading"><h2><?=escape((string)$r['subject'])?></h2></div>
           <dl class="detail-grid">
-            <div><dt>Received (Israel time)</dt><dd><?=escape(israel_time((string)$r['received_at']))?></dd></div>
+            <div><dt>Received</dt><dd><?=escape(israel_time((string)$r['received_at']))?></dd></div>
             <div><dt>Form type</dt><dd><?=escape((string)$r['kind'])?></dd></div>
             <div><dt>Source page</dt><dd><?php $path=(string)$r['source_path']; if (preg_match('~^/(?!/)[A-Za-z0-9/_-]*$~D', $path)): ?><a href="<?=escape($path)?>" target="_blank" rel="noopener noreferrer"><?=escape($path)?></a><?php else: ?><?=escape($path)?><?php endif; ?></dd></div>
             <div><dt>Page title</dt><dd><?=escape((string)($r['source_title'] ?? 'Not recorded'))?></dd></div>
@@ -202,7 +202,7 @@ function render_inbox(array $user): void {
     </div>
     <?php render_inbox_statistics(); ?>
     <section class="panel inbox-panel">
-      <div class="panel-heading"><h2>Incoming form messages</h2><span class="small-muted">Israel local time</span></div>
+      <div class="panel-heading"><h2>Incoming form messages</h2></div>
       <form method="get" action="/admin/" class="inbox-filters">
         <input type="hidden" name="page" value="inbox">
         <input type="hidden" name="size" value="<?=(int)$f['size']?>">
@@ -225,7 +225,7 @@ function render_inbox(array $user): void {
         <?php endif; ?>
         <div class="table-scroll"><table><thead><tr>
           <?php if (can_delete_enquiry($user)): ?><th><input type="checkbox" data-select-messages aria-label="Select all messages on this page"></th><?php endif; ?>
-          <th>Received (Israel)</th><th>Sender</th><th>Form</th><th>Source page</th><th>Subject / details</th>
+          <th>Received</th><th>Sender</th><th>Form</th><th>Source page</th><th>Subject / details</th>
         </tr></thead><tbody>
         <?php foreach ($rows as $r): ?><tr>
           <?php if (can_delete_enquiry($user)): ?><td><input type="checkbox" name="ids[]" value="<?=(int)$r['id']?>" aria-label="Select message <?=(int)$r['id']?>"></td><?php endif; ?>
@@ -326,7 +326,7 @@ function inbox_statistics(): array {
 function render_inbox_statistics(): void {
     $s=inbox_statistics();
     $peak=max(1,...array_values($s['daily']));
-    ?><details class="panel report-status inbox-statistics"><summary>Message statistics · Last 30 days (Israel time)</summary>
+    ?><details class="panel report-status inbox-statistics"><summary>Message statistics · Last 30 days</summary>
     <p class="muted">All recorded messages in this period, independent of the table filters. Deleted messages are excluded.</p>
       <div class="report-charts inbox-statistics-grid">
         <section class="report-chart inbox-daily-chart"><h2>Messages per day</h2>
