@@ -54,18 +54,17 @@ export function useQuoteSubmission() {
         attempt.current = { fingerprint, requestId: crypto.randomUUID(), accepted: false };
       const requestId = attempt.current!.requestId;
       const token = await getTurnstileToken(turnstileContainer.current);
-      const payload: QuoteRequestPayload & { turnstileToken?: string } = {
-        requestId,
-        ...snapshot,
-        ...(token ? { turnstileToken: token } : {}),
-      };
+      const payload: QuoteRequestPayload = { requestId, ...snapshot };
       timer = setTimeout(() => controller.abort(), 45_000);
       const response = await fetch(quoteRequestEndpoint, {
         method: "POST",
         credentials: "same-origin",
         cache: "no-store",
         signal: controller.signal,
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { "X-ITH-Turnstile-Token": token } : {}),
+        },
         body: JSON.stringify(payload),
       });
       if (response.status === 503 || response.status === 429) {

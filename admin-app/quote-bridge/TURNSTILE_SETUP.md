@@ -10,7 +10,9 @@ are deployed and checked.
    quote.php.patch. If they differ, stop and inspect the actual live file.
    Back up outside public_html. Apply turnstile.patch with zero fuzz to the
    archive-patched file; lint the result and replace only quote.php.
-   The existing shared.php and public API entrypoint need no changes.
+   The existing shared.php and public API entrypoint need no changes:
+   the verification token travels in the same-origin X-ITH-Turnstile-Token
+   header, leaving the original strict JSON schema and 20,000-byte cap intact.
 4. Deploy the reviewed static frontend, including turnstile-integration-v1.txt.
    Verify the public quote-request GET responds with turnstile.enabled=false,
    cache-control no-store, and that the four forms still submit while OFF.

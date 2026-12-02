@@ -13,24 +13,12 @@
      if ($method !== 'POST') return [405,['error'=>'Method not allowed'],['Allow'=>'GET, POST']];
      $host = strtolower((string)($server['HTTP_HOST'] ?? ''));
      $origin = $server['HTTP_ORIGIN'] ?? '';
-@@ -130,8 +134,11 @@
-     if (strtolower(trim(explode(';', (string)($server['CONTENT_TYPE'] ?? ''))[0])) !== 'application/json')
-         return [415,['error'=>'Expected JSON']];
-     if (!ith_quote_enabled($cfg)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
--    if (strlen($raw)>20000) return [400,['error'=>'Please check your request details.']];
-+    if (strlen($raw)>22500) return [400,['error'=>'Please check your request details.']];
-     try { $input = json_decode($raw,true,32,JSON_THROW_ON_ERROR); } catch (Throwable $e) { return [400,['error'=>'Please check your request details.']]; }
-+    // Remove verification metadata before strict schema, fingerprint, email and archive.
-+    $token=is_array($input)?($input['turnstileToken']??null):null;
-+    if (is_array($input)) unset($input['turnstileToken']);
-     $options = ith_options();
-     $payload = ith_validate_input($input, $options);
-     if (!$payload) return [400,['error'=>'Please check your request details.']];
-@@ -163,10 +170,20 @@
+@@ -163,10 +167,21 @@
          if (!empty($server['REMOTE_ADDR'])) $keys[]='ip:'.hash('sha256',$server['REMOTE_ADDR']);
          if (count($ledger['recent'])>=200 || count($ledger['limits'])>=500) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
          foreach ($keys as $key) if (($ledger['limits'][$key]['count']??0)>=5) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
 +        // Existing idempotent results above never redeem a single-use token twice.
++        $token=$server['HTTP_X_ITH_TURNSTILE_TOKEN']??null;
 +        $verification=\ITH\Admin\turnstile_check($token,$verifyTurnstile);
 +        if ($verification==='unavailable') return [503,['error'=>'Security verification temporarily unavailable.']];
 +        if ($verification==='required') return [422,['error'=>'Security verification required.']];
