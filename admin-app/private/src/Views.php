@@ -347,26 +347,47 @@ function render_redirects(array $user): void {
     try { $data=redirect_read_root(redirect_webroot()); $rows=redirect_inventory($data); }
     catch (\RuntimeException $e) { ?><p class="empty-state"><?=escape($e->getMessage())?></p><?php return; }
     $ready=redirect_write_ready($data,redirect_webroot(),redirect_private());
+    $ids=$ready?redirect_managed_ids(redirect_layout($data)):[];
+    $canWrite=can_add_redirect($user)&&$ready;
     $q=is_string($_GET['q']??null)?substr(trim($_GET['q']),0,500):'';
-    $filtered=array_values(array_filter(array_map('ITH\Admin\redirect_display_row',$rows),fn($r)=>$q===''||stripos($r['source'],$q)!==false||stripos($r['target'],$q)!==false));
+    $sort=in_array($_GET['sort']??null,['source','target'],true)?$_GET['sort']:'';
+    $dir=($_GET['dir']??null)==='desc'?'desc':'asc';
+    $editing=null;
+    $all=[];
+    foreach ($rows as $r) {
+        $row=redirect_display_row($r);
+        $row['check_id']=redirect_row_id($r);
+        $row['edit_id']=$canWrite?redirect_edit_id($r,$ids):null;
+        if ($row['edit_id']!==null && ($_GET['edit']??null)===$row['edit_id']) $editing=$row;
+        $all[]=$row;
+    }
+    $filtered=array_values(array_filter($all,fn($r)=>$q===''||stripos($r['source'],$q)!==false||stripos($r['target'],$q)!==false));
+    if ($sort!=='') usort($filtered,fn($a,$b)=>($dir==='desc'?-1:1)*strnatcasecmp($a[$sort],$b[$sort]));
+    $checkIds=array_column($all,'check_id');
+    $sortLink=fn($key)=>'/admin/?'.http_build_query(['page'=>'redirects','q'=>$q,'sort'=>$key,'dir'=>$sort===$key&&$dir==='asc'?'desc':'asc']);
     ?>
     <?php if (can_add_redirect($user)): ?>
-    <section class="panel"><h2>Add 301 redirect</h2>
+    <section class="panel"><h2><?=$editing?'Edit 301 redirect':'Add 301 redirect'?></h2>
       <?php if (!$ready): ?><p class="muted">Live writing requires the one-time server configuration check. Existing rules are unchanged.</p><?php endif; ?>
-      <form class="editor-form redirect-add-form" method="post" action="/admin/?page=redirects"><?=csrf_field()?><input type="hidden" name="action" value="add_live_redirect">
-        <label>Source URL<input name="source_path" placeholder="/old-guide/" maxlength="500" required <?=!$ready?'disabled':''?>></label>
-        <label>Destination URL<input name="target_path" placeholder="/travel-blog/new-guide/" list="site-pages" maxlength="500" required <?=!$ready?'disabled':''?>></label>
-        <?php site_paths_datalist(); ?><button class="primary" type="submit" <?=!$ready?'disabled':''?>>Add redirect</button>
-      </form>
+      <form class="editor-form redirect-add-form" method="post" action="/admin/?page=redirects"><?=csrf_field()?><input type="hidden" name="action" value="<?=$editing?'edit_live_redirect':'add_live_redirect'?>">
+        <?php if ($editing): ?><input type="hidden" name="rule_id" value="<?=escape($editing['edit_id'])?>"><?php endif; ?>
+        <label>Source URL<input name="source_path" value="<?=escape($editing['source']??'')?>" placeholder="/old-guide/" maxlength="500" required <?=!$ready?'disabled':''?>></label>
+        <label>Destination URL<input name="target_path" value="<?=escape($editing['target']??'')?>" placeholder="/travel-blog/new-guide/" list="site-pages" maxlength="500" required <?=!$ready?'disabled':''?>></label>
+        <?php site_paths_datalist(); ?><button class="primary" type="submit" <?=!$ready?'disabled':''?>><?=$editing?'Save redirect':'Add redirect'?></button>
+      </form><?php if ($editing): ?><p class="redirect-rule-note"><a href="/admin/?page=redirects">Cancel edit</a></p><?php endif; ?>
     </section>
     <?php endif; ?>
     <section class="panel"><div class="panel-heading"><h2>Server redirects</h2><span class="small-muted"><?=count($rows)?> rules</span></div>
-      <form method="get" action="/admin/" class="redirect-search"><input type="hidden" name="page" value="redirects"><input name="q" value="<?=escape($q)?>" placeholder="Search source or destination" aria-label="Search redirects" maxlength="500"><button class="secondary" type="submit">Search</button><?php if ($q!==''): ?><a href="/admin/?page=redirects">Clear</a><?php endif; ?></form>
+      <div class="redirect-toolbar">
+      <form method="get" action="/admin/" class="redirect-search"><input type="hidden" name="page" value="redirects"><input type="hidden" name="sort" value="<?=escape($sort)?>"><input type="hidden" name="dir" value="<?=escape($dir)?>"><input name="q" value="<?=escape($q)?>" placeholder="Search source or destination" aria-label="Search redirects" maxlength="500"><button class="secondary" type="submit">Search</button><?php if ($q!==''): ?><a href="/admin/?page=redirects">Clear</a><?php endif; ?></form>
+      <form data-check-redirects data-ids="<?=escape(json_encode($checkIds,JSON_THROW_ON_ERROR))?>" method="post" action="/admin/?page=redirects"><?=csrf_field()?><button class="secondary" type="submit" <?=!$checkIds?'disabled':''?>>Check all redirects</button></form></div>
+      <div data-redirect-report hidden aria-live="polite"><p data-redirect-summary class="redirect-check-summary"></p><ul data-redirect-issues class="redirect-issues"></ul></div>
       <?php if (!$filtered): ?><p class="empty-state">No matching redirects.</p>
-      <?php else: ?><div class="table-scroll"><table><thead><tr><th>Source URL</th><th>Destination URL</th></tr></thead><tbody>
-      <?php foreach ($filtered as $r): ?><tr><td><code><?=escape($r['source'])?></code><?php if ($r['exact']===null || $r['conditional']): ?><small class="redirect-rule-note"><?=escape($r['canonical']?'Domain canonicalization (all paths)':($r['conditional']?'Conditional / special rule':'Pattern / prefix rule'))?></small><?php endif; ?></td><td><code><?=escape($r['target'])?></code></td></tr><?php endforeach; ?>
+      <?php else: ?><div class="table-scroll"><table><thead><tr><th aria-sort="<?=$sort==='source'?($dir==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink('source'))?>">Source URL <?=$sort==='source'?($dir==='asc'?'↑':'↓'):'↕'?></a></th><th aria-sort="<?=$sort==='target'?($dir==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink('target'))?>">Destination URL <?=$sort==='target'?($dir==='asc'?'↑':'↓'):'↕'?></a></th><th data-redirect-check-heading hidden>Check result</th><?php if ($canWrite): ?><th>Actions</th><?php endif; ?></tr></thead><tbody>
+      <?php foreach ($filtered as $r): ?><tr><td><code><?=escape($r['source'])?></code><?php if ($r['exact']===null || $r['conditional']): ?><small class="redirect-rule-note"><?=escape($r['canonical']?'Domain canonicalization (all paths)':($r['conditional']?'Conditional / special rule':'Pattern / prefix rule'))?></small><?php endif; ?></td><td><code><?=escape($r['target'])?></code></td><td data-redirect-check-id="<?=escape($r['check_id'])?>" hidden></td>
+      <?php if ($canWrite): ?><td><?php if ($r['edit_id']!==null): ?><div class="redirect-actions"><a href="/admin/?page=redirects&amp;edit=<?=escape($r['edit_id'])?>">Edit</a><form method="post" action="/admin/?page=redirects" data-delete-redirect data-source="<?=escape($r['source'])?>"><?=csrf_field()?><input type="hidden" name="action" value="delete_live_redirect"><input type="hidden" name="rule_id" value="<?=escape($r['edit_id'])?>"><input type="hidden" name="confirmed" value="0"><button class="text-danger" type="submit">Delete</button></form></div><?php else: ?><span class="small-muted">Protected</span><?php endif; ?></td><?php endif; ?></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?>
-      <p class="small-muted redirect-rule-note">Source: root .htaccess. Other pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included.</p>
+      <p class="small-muted redirect-rule-note">Source: root .htaccess. Other pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included. Checks sample each listed URL; the domain rule is tested on /airport-transfers/.</p>
     </section><?php
 }
 function render_seo(): void {
