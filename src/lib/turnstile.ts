@@ -117,7 +117,8 @@ export async function getTurnstileToken(container: HTMLElement | null) {
         }
       }
       if (token) resolve(token);
-      else reject(new TurnstileVerificationError("Security verification failed. Please try again."));
+      else
+        reject(new TurnstileVerificationError("Security verification failed. Please try again."));
     }
     function fail() {
       finish();
