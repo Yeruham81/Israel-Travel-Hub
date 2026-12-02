@@ -201,34 +201,27 @@ function render_inbox(array $user): void {
       <?php endforeach; ?>
     </div>
     <?php render_inbox_statistics(); ?>
-    <section class="panel">
+    <section class="panel inbox-panel">
       <div class="panel-heading"><h2>Incoming form messages</h2><span class="small-muted">Israel local time</span></div>
-      <form method="get" class="inbox-filters">
+      <form method="get" action="/admin/" class="inbox-filters">
         <input type="hidden" name="page" value="inbox">
+        <input type="hidden" name="size" value="<?=(int)$f['size']?>">
         <label>Search<input type="search" name="q" maxlength="100" placeholder="Name, email, message, phone or page" value="<?=escape($f['q'])?>"></label>
         <label>Form type<?php form_select('kind',$kinds,$f['kind']); ?></label>
         <label>Source page<select name="source"><option value="">All pages</option><?php foreach ($sources as $source): ?><option value="<?=escape($source['source_path'])?>" <?=$source['source_path']===$f['source']?'selected':''?>><?=escape($source['title'] ?: $source['source_path'])?></option><?php endforeach; ?></select></label>
         <label>From<input type="date" name="from" value="<?=escape($f['from'])?>"></label>
         <label>To<input type="date" name="to" value="<?=escape($f['to'])?>"></label>
         <label>Sort<?php form_select('sort',['newest'=>'Newest first','oldest'=>'Oldest first','name'=>'Sender A–Z','kind'=>'Form type','source'=>'Source page'],$f['sort']); ?></label>
-        <label>Per page<?php form_select('size',['25'=>'25','50'=>'50','100'=>'100'],(string)$f['size']); ?></label>
-        <button class="secondary" type="submit">Filter messages</button><a href="/admin/?page=inbox">Reset filters</a>
+        <div class="inbox-filter-actions">
+          <button class="secondary" type="submit">Filter</button><a href="<?=escape('/admin/?'.http_build_query(['page'=>'inbox','size'=>$f['size']]))?>">Reset</a>
+        </div>
       </form>
-      <?php if (can_delete_enquiry($user)): ?>
-        <form method="post" action="/admin/?page=inbox" class="inbox-export">
-          <?=csrf_field()?><input type="hidden" name="action" value="export_enquiries">
-          <?php foreach ($f as $key=>$value): if ($key==='p'||$key==='size') continue; ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape((string)$value)?>"><?php endforeach; ?>
-          <button class="secondary" type="submit">Export filtered CSV</button>
-          <span class="small-muted">All matching messages, not just this page. Contains personal information.</span>
-        </form>
-      <?php endif; ?>
       <?php if (!$rows): ?>
         <p class="empty-state">No recorded messages match these filters. Historical emails are not imported automatically.</p>
       <?php else: ?>
         <?php if (can_delete_enquiry($user)): ?>
-        <form method="post" action="/admin/?page=inbox" data-delete-messages>
+        <form method="post" action="/admin/?page=inbox" id="inbox-delete-form" data-delete-messages>
           <?=csrf_field()?><input type="hidden" name="action" value="delete_enquiries"><input type="hidden" name="confirmed" value="0">
-          <button type="submit" class="secondary danger" data-delete-selected>Delete selected</button>
         <?php endif; ?>
         <div class="table-scroll"><table><thead><tr>
           <?php if (can_delete_enquiry($user)): ?><th><input type="checkbox" data-select-messages aria-label="Select all messages on this page"></th><?php endif; ?>
@@ -244,12 +237,32 @@ function render_inbox(array $user): void {
         </tr><?php endforeach; ?>
         </tbody></table></div>
         <?php if (can_delete_enquiry($user)): ?></form><?php endif; ?>
-        <nav class="inbox-pager" aria-label="Message pages">
-          <?php if ($pageNumber > 1): ?><a href="<?=escape($nav($pageNumber - 1))?>">← Previous</a><?php endif; ?>
-          <span><?=($offset+1)?>–<?=($offset+count($rows))?> of <?=$count?></span>
-          <?php if ($offset+count($rows)<$count): ?><a href="<?=escape($nav($pageNumber + 1))?>">Next →</a><?php endif; ?>
-        </nav>
       <?php endif; ?>
+      <div class="inbox-list-footer">
+        <div class="inbox-footer-actions">
+          <?php if (can_delete_enquiry($user)): ?>
+            <?php if ($rows): ?><button type="submit" form="inbox-delete-form" class="secondary danger" data-delete-selected>Delete selected</button><?php endif; ?>
+            <form method="post" action="/admin/?page=inbox" class="inbox-export">
+              <?=csrf_field()?><input type="hidden" name="action" value="export_enquiries">
+              <?php foreach ($f as $key=>$value): if ($key==='p'||$key==='size') continue; ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape((string)$value)?>"><?php endforeach; ?>
+              <button class="secondary" type="submit" title="All matching messages, not just this page. Contains personal information.">Export filtered CSV</button>
+            </form>
+          <?php endif; ?>
+        </div>
+        <div class="inbox-page-controls">
+          <nav class="inbox-pager" aria-label="Message pages">
+            <?php if ($pageNumber > 1): ?><a href="<?=escape($nav($pageNumber - 1))?>">← Previous</a><?php endif; ?>
+            <span><?php if ($count): ?><?=($offset+1)?>–<?=($offset+count($rows))?> of <?=$count?><?php else: ?>0 messages<?php endif; ?></span>
+            <?php if ($offset+count($rows)<$count): ?><a href="<?=escape($nav($pageNumber + 1))?>">Next →</a><?php endif; ?>
+          </nav>
+          <form method="get" action="/admin/" class="inbox-page-size">
+            <input type="hidden" name="page" value="inbox">
+            <?php foreach ($f as $key=>$value): if ($key==='p'||$key==='size') continue; ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape((string)$value)?>"><?php endforeach; ?>
+            <label>Per page<?php form_select('size',['25'=>'25','50'=>'50','100'=>'100'],(string)$f['size']); ?></label>
+            <button type="submit" class="secondary" aria-label="Apply messages per page">Go</button>
+          </form>
+        </div>
+      </div>
     </section><?php
 }
 function inbox_utc_date(string $local): string {
