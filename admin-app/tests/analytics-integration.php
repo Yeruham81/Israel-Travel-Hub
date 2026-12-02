@@ -50,9 +50,17 @@ $gscRun = analytics_begin($pdo,'gsc','sc-domain:example.com',$day);
 analytics_publish($pdo,$gscRun,$gsc['timezone'],$gsc['metrics']);
 check(query_count('admin_analytics_daily')===2, 'Independent property and provider snapshots');
 check(analytics_google_parse('gsc',$day,['responseAggregationType'=>'byProperty'])['metrics']===null, 'Absent rows not fabricated');
-$rejected=false;
-try { analytics_identity('ga4','123','2026-11-30'); } catch (\RuntimeException $e) { $rejected=true; }
-check($rejected,'Pre-start dates rejected');
+// Traffic history predating the affiliate attribution cutoff remains valid.
+foreach ([['ga4','123'],['gsc','sc-domain:example.com']] as [$source,$property]) {
+    $accepted=true;
+    try { analytics_identity($source,$property,'2026-11-30'); } catch (RuntimeException $e) { $accepted=false; }
+    check($accepted,'Pre-cutoff traffic date accepted for '.$source);
+}
+foreach (['2026-02-30','0999-12-31'] as $invalidDay) {
+    $rejected=false;
+    try { analytics_identity('ga4','123',$invalidDay); } catch (RuntimeException $e) { $rejected=$e->getMessage()==='invalid_reporting_date'; }
+    check($rejected,'Invalid GA4 reporting date rejected: '.$invalidDay);
+}
 $rejected=false;
 try { analytics_google_parse('ga4',$day,['metricHeaders'=>[['name'=>'sessions']]]); } catch (AnalyticsRemoteError $e) { $rejected=true; }
 check($rejected,'Unexpected report headers rejected');
