@@ -69,7 +69,16 @@ check(str_contains($listing,'data-message-open="'.(int)$stored['id'].'"') && str
 check(substr_count($listing,'<dialog')===1 && !str_contains($listing,'Submitted form fields'),'Single shared modal without duplicate fields');
 check(!str_contains($listing,'alert(1)') && !str_contains($listing,'2 suitcases'),'Full message bodies not embedded in list HTML');
 check(str_contains($listing,'Export filtered CSV'),'Owner export available');
-check(turnstile_mode()==='off' && str_contains($listing,'Enable Turnstile'),'Spam protection defaults off');
+ob_start();
+render_header('Messages',$identity,'inbox');
+$inboxHeader=ob_get_clean();
+check(turnstile_mode()==='off' && str_contains($inboxHeader,'Enable Turnstile'),'Spam protection defaults off in Messages header');
+check(substr_count($inboxHeader,'class="inbox-spam-protection"')===1 && strpos($inboxHeader,'class="inbox-spam-protection"')<strpos($inboxHeader,'</header>'),'Single Turnstile control within topbar');
+check(!str_contains($listing,'set_turnstile'),'No extra spam protection panel in message list');
+ob_start();
+render_header('Messages',array_replace($identity,['role'=>'viewer']),'inbox');
+$viewerHeader=ob_get_clean();
+check(!str_contains($viewerHeader,'set_turnstile'),'Viewer does not see Turnstile control');
 check(!turnstile_ready(),'No production keys or deployment markers in CI');
 try { turnstile_write_mode(['role'=>'viewer','id'=>1],true); check(false,'Viewer cannot change spam protection'); } catch (\RuntimeException $e) {}
 try { turnstile_write_mode($identity,true); check(false,'Owner cannot enable before installation'); } catch (\RuntimeException $e) {}
@@ -172,6 +181,7 @@ render_footer($identity);
 $html = ob_get_clean();
 check(str_contains($html, 'Dashboard') && str_contains($html, 'Messages today') && str_contains($html, 'All enquiries'), 'Dashboard renders monitoring metrics');
 check(!str_contains($html, 'New messages'), 'Dashboard no longer tracks processing status');
+check(!str_contains($html,'set_turnstile'),'Turnstile control appears only on Messages');
 check(query_count('admin_enquiries') === 0, 'Dashboard archive is empty after deleting the test message');
 check(!str_contains($html, 'Test-Only-Secure-Passphrase'), 'Passwords never render');
 

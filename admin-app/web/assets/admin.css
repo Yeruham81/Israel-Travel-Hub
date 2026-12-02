@@ -211,4 +211,9 @@ body:has(.inbox-message-dialog[open]){overflow:hidden}
 
 .inbox-chart-note{margin:.35rem 0 0;font-size:.73rem;color:var(--muted)}
 
-.inbox-spam-protection{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding:.6rem 1rem;margin-bottom:.8rem}.inbox-spam-protection button{min-height:30px;padding:.25rem .6rem;font-size:.8rem}.inbox-spam-protection button:disabled{opacity:.5;cursor:not-allowed}
+.topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:1rem;min-width:0;flex-wrap:wrap;margin-left:auto}
+.inbox-spam-protection{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;flex-wrap:wrap;margin:0}
+.inbox-spam-protection .turnstile-status{font-size:.75rem;color:var(--muted)}
+.inbox-spam-protection button{min-height:30px;padding:.25rem .6rem;font-size:.8rem;white-space:nowrap}
+.inbox-spam-protection button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){.topbar-right{gap:.6rem}.inbox-spam-protection{gap:.3rem}}
