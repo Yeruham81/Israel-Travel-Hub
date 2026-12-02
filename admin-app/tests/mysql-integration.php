@@ -72,6 +72,35 @@ check(query_count('admin_enquiries')===0,'Deleted message excluded from archive 
 $_GET = [];
 
 
+
+ // Exercise archive-before-provider without sending any real email.
+ $draft = ['subject'=>'Test-only subject','text'=>'Test-only body'];
+ foreach (['contact','transfer','driver','shore'] as $index=>$kind) {
+     $new = $input;
+     $new['requestId'] = sprintf('19e1a26c-2a3f-488c-a809-77373cf73f%02d', 20+$index);
+     $new['request']['kind'] = $kind;
+     if ($kind === 'shore') $new['request']['portId'] = 'haifa';
+     $new['website'] = 'not archived';
+     $calls=0;
+     $result=send_with_enquiry_archive($new,$draft,function(array $d,string $key) use ($new,&$calls,$kind): array {
+         $calls++;
+         $row=query_one('SELECT delivery_status,payload_json FROM admin_enquiries WHERE request_id=?',[$new['requestId']]);
+         check($row !== null && $row['delivery_status']==='pending','Archive is stored before provider runs');
+         check(!str_contains($row['payload_json'],'not archived'),'Honeypot excluded from archive');
+         return $kind==='shore' ? ['error'=>'BREVO_TIMEOUT'] : ['accepted'=>true];
+     },'test-only-key');
+     check($calls===1,'Provider called exactly once by archive wrapper');
+     $row=query_one('SELECT id,delivery_status,kind FROM admin_enquiries WHERE request_id=?',[$new['requestId']]);
+     check($row['kind']===$kind && $row['delivery_status']===($kind==='shore'?'BREVO_TIMEOUT':'accepted'),'Delivery outcome persisted for each form kind');
+     check($kind==='shore'?($result['error']??'')==='BREVO_TIMEOUT':($result['accepted']??false)===true,'Original provider response preserved');
+     check(delete_enquiries($identity,[$row['id']])===1,'Test archive cleanup');
+ }
+ $bad = $input; $bad['requestId']='invalid-reference';
+ $calls=0;
+ $result=send_with_enquiry_archive($bad,$draft,function() use (&$calls): array { $calls++; return ['accepted'=>true]; },'test-only-key');
+ check($calls===1 && $result===['accepted'=>true],'Archive refusal does not suppress existing email delivery');
+ check(query_count('admin_enquiries')===0,'No test messages remain');
+
 // Restrict price changes to approved route keys and preserve source baseline.
 $catalog = airport_starting_fare_registry();
 check(count($catalog) === 11 && $catalog['jerusalem']['amount'] === 550, 'Exact approved route fare registry');

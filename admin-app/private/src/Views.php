@@ -118,7 +118,7 @@ function render_dashboard(array $user): void {
     </div>
     <section class="panel"><div class="panel-heading"><h2>Integration status</h2></div>
     <div class="integration-grid">
-      <div><strong>Messages archive</strong><p>Records from the trusted PHP form handler. Email delivery is separate.</p><span class="status">Database ready</span></div>
+      <div><strong>Messages archive</strong><p>Archive integration requires the reviewed PHP quote bridge. Email delivery is separate.</p><span class="status">Database ready</span></div>
       <div><strong>Consent ledger</strong><p>Database ready; public consent endpoint and privacy disclosure must be connected.</p><span class="status warn">Awaiting integration</span></div>
       <div><strong>SEO & redirects</strong><p>Edit and approve proposals here; deployment integration is needed to publish them.</p><span class="status warn">Review workflow required</span></div>
       <div><strong>Backups & GitHub jobs</strong><p>Read-only deployment backups and optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
@@ -168,7 +168,7 @@ function render_inbox(array $user): void {
           <?php else: ?>
             <p class="muted">Individual form fields were not recorded for this message.</p>
           <?php endif; ?>
-          <h3>Message received by email delivery</h3>
+          <h3>Original submitted message</h3>
           <pre class="message-body"><?=escape((string)$r['body'])?></pre>
           <?php if (can_delete_enquiry($user)): ?>
           <form method="post" action="/admin/?page=inbox" data-delete-messages class="editor-form">

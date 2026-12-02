@@ -1,0 +1,29 @@
+# Production quote bridge (staged, not deployed)
+
+Owner-supplied `public_html/api/_internal/quote.php` inspected on 2026-12-02.
+Original SHA-256: `0962c2fc64cb2b997b4e7d75e3dc417190588d3fee9bc466e6b3c6a65ed8f2ee`.
+
+The patch changes only the provider invocation, after existing origin,
+JSON/schema, duplicate and rate-limit checks. It loads the already private
+admin source by filesystem path, records original validated form fields,
+source metadata and draft before sending, then records provider acceptance
+or a safe failure code. It does not change Brevo credentials, responses,
+email format, public UI, client assets, or existing file ledger.
+The existing database table is sufficient; no schema mutation required.
+
+Fail-open is deliberate for the supplemental archive: if the archive is
+unavailable, existing email delivery continues, with no personal data in logs.
+An archive outage therefore means some successfully emailed requests may
+not appear in Messages. The original sender is called once by the wrapper,
+and its result or exception is preserved. Persistent idempotency and shared
+rate-limit improvements are a later slice, not implemented here.
+
+Before enabling: inspect the actual server `shared.php` (without secrets),
+verify exact original hash, test a copy of the full handler with mocked
+provider and disposable database, review deployment separately, back up the
+original file outside webroot, lint and validate the patch against the current
+server file. Do not apply if the hash differs. The admin deploy workflow
+must install the updated private code first. No unreviewed live patching.
+After approved deployment, send controlled test requests and verify
+both Messages and inbox/Brevo. Update privacy disclosure/retention before
+production collection. No new public endpoint or extra browser request.

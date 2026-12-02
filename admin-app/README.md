@@ -83,11 +83,14 @@ The existing public forms POST to the verified Hostinger PHP quote endpoint,
 which sends via Brevo. That PHP endpoint is not currently checked into this
 repository. Do not add a duplicate client POST or interfere with acceptance.
 
-AFTER the existing endpoint validates input and Brevo confirms acceptance,
-it may call the private Ingestion.php method record_accepted_enquiry with the
-already validated request, email subject and body. The unique requestId
-deduplicates retries. A failed supplemental inbox write must not cause the
-original accepted email to be resent. Historical emails are not auto-imported.
+After validation and rate limiting, the reviewed quote bridge calls
+send_with_enquiry_archive in private Ingestion.php inside the existing file
+ledger lock. It records the message before calling Brevo and updates the
+technical delivery outcome afterward. Storage failures must not interrupt
+or repeat existing email delivery. No new client request is introduced.
+The bridge patch is staged at quote-bridge/quote.php.patch and is NOT
+applied by ordinary admin or static deployment. See quote-bridge/README.md.
+Historical emails are not auto-imported.
 
 ## Connecting consent choices
 

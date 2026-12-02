@@ -1,0 +1,24 @@
+--- a/quote.php
++++ b/quote.php
+@@ -170,7 +170,20 @@
+         // Keep the lock while sending to serialize same-request concurrent
+         // arrivals. Requests are rare; a 20-second max bounds the lock period.
+         $send = $sender ?? 'ith_brevo_send';
+-        $delivered = $send($draft,$cfg['BREVO_API_KEY']);
++        // Optional private archive: only validated, rate-allowed messages reach this point.
++        // Keep the existing Brevo response and cross-request ledger authoritative.
++        $archiveSrc = dirname(__DIR__, 3) . '/private-admin/src/';
++        try {
++            require_once $archiveSrc . 'Core.php';
++            require_once $archiveSrc . 'Ingestion.php';
++        } catch (Throwable $e) {
++            error_log('ITH quote archive bridge unavailable; email delivery continues.');
++        }
++        if (function_exists('ITH\\Admin\\send_with_enquiry_archive')) {
++            $delivered = \ITH\Admin\send_with_enquiry_archive($payload, $draft, $send, $cfg['BREVO_API_KEY']);
++        } else {
++            $delivered = $send($draft,$cfg['BREVO_API_KEY']);
++        }
+         if (($delivered['accepted']??false)===true) {
+             $status=200; $body=['accepted'=>true,'requestId'=>$id];
+         } else {
