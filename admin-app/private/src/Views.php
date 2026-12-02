@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace ITH\Admin;
 
+require_once __DIR__.'/Redirects.php';
+
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
         'dashboard' => ['Overview', '▦'],
@@ -86,7 +88,7 @@ function render_dashboard(array $user): void {
     $today = query_one('SELECT COUNT(*) AS n FROM admin_enquiries WHERE received_at >= ?', [inbox_utc_date('today')]);
     $messages = query_count('admin_enquiries');
     $consents = query_count('admin_consent_events');
-    $redirects = query_count('admin_redirects');
+    try { $redirects=count(redirect_inventory(redirect_read_root(redirect_webroot()))); } catch (\RuntimeException $e) { $redirects='—'; }
     $seo = query_count('admin_seo_overrides');
     $github = github_recent_runs();
     $failures = $github['connected'] ? count(array_filter($github['runs'], fn($run) => $run['status'] === 'failure')) : '—';
@@ -94,7 +96,7 @@ function render_dashboard(array $user): void {
         ['Messages today', (int)($today['n'] ?? 0), 'inbox','Israel local date'],
         ['All enquiries', $messages, 'inbox','From server-side form logging'],
         ['Consent events', $consents, 'consents','Recorded choices'],
-        ['Managed 301s', $redirects, 'redirects','Draft and approved'],
+        ['301 redirects', $redirects, 'redirects','Root server configuration'],
         ['SEO overrides', $seo, 'seo','Awaiting static export'],
         ['Job failures', $failures, 'jobs', $github['connected'] ? 'Last 30 GitHub runs' : 'Live monitor not connected'],
     ];
@@ -120,7 +122,7 @@ function render_dashboard(array $user): void {
     <div class="integration-grid">
       <div><strong>Messages archive</strong><p>Archive integration requires the reviewed PHP quote bridge. Email delivery is separate.</p><span class="status">Database ready</span></div>
       <div><strong>Consent ledger</strong><p>Database ready; public consent endpoint and privacy disclosure must be connected.</p><span class="status warn">Awaiting integration</span></div>
-      <div><strong>SEO & redirects</strong><p>Edit and approve proposals here; deployment integration is needed to publish them.</p><span class="status warn">Review workflow required</span></div>
+      <div><strong>SEO & redirects</strong><p>301 redirects are read from the root server configuration. SEO proposals still require a static deployment.</p></div>
       <div><strong>Backups & GitHub jobs</strong><p>Read-only deployment backups and optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
     </div></section><?php
 }
@@ -341,22 +343,31 @@ function render_consents(): void {
     <?php else: ?><div class="table-scroll"><table><thead><tr><th>Date</th><th>Policy</th><th>Analytics</th><th>External</th><th>Booking</th><th>Advertising</th><th>Page</th></tr></thead><tbody>
     <?php foreach($rows as $r): ?><tr><td><?=escape($r['recorded_at'])?></td><td><?=escape($r['policy_version'])?></td><?php foreach(['analytics','external_content','marketing','advertising'] as $key): ?><td><?= (int)$r[$key]===1 ? 'Yes' : 'No' ?></td><?php endforeach; ?><td><?=escape($r['source_path'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
 }
-function render_redirects(): void {
-    $rows=query_all('SELECT * FROM admin_redirects ORDER BY updated_at DESC LIMIT 200');
-    $choice = $_GET['edit'] ?? '';
-    $editing = is_string($choice) ? query_one('SELECT * FROM admin_redirects WHERE source_path = ?', [$choice]) : null;
-    ?><div class="notice-strip"><strong>301 rule registry</strong><span> Rules can be saved and approved here. They do not change Apache redirects until the reviewed export is applied through GitHub.</span></div>
-    <div class="split-grid"><section class="panel"><h2><?= $editing ? 'Edit 301 redirect' : 'Add 301 redirect' ?></h2>
-    <form class="editor-form" method="post"><?=csrf_field()?><input type="hidden" name="action" value="redirect">
-    <label>Old path<input name="source_path" placeholder="/old-guide/" maxlength="500" value="<?=escape($editing['source_path'] ?? '')?>" required></label>
-    <label>Destination path<input name="target_path" placeholder="/travel-blog/new-guide/" list="site-pages" maxlength="500" value="<?=escape($editing['target_path'] ?? '')?>" required></label>
-    <label>Approval<?php form_select('state',['draft'=>'Draft','approved'=>'Approved for export'],(string)($editing['state']??'draft'));?></label>
-    <?php site_paths_datalist(); ?><button type="submit" class="primary">Save redirect</button></form></section>
-    <section class="panel"><div class="panel-heading"><h2>Managed rules</h2><a href="/admin/?export=redirects">Download approved JSON</a></div>
-    <?php if (!$rows): ?><p class="empty-state">No managed rules yet. Existing server rules continue to operate unchanged.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Source</th><th>Destination</th><th>State</th><th></th></tr></thead><tbody>
-    <?php foreach($rows as $r): ?><tr><td><code><?=escape($r['source_path'])?></code></td><td><code><?=escape($r['target_path'])?></code></td><td><span class="status"><?=escape($r['state'])?></span></td>
-    <td><a href="/admin/?page=redirects&amp;edit=<?=escape(rawurlencode($r['source_path']))?>">Edit</a><form method="post" class="inline-form"><?=csrf_field()?><input type="hidden" name="action" value="delete_redirect"><input type="hidden" name="source_path" value="<?=escape($r['source_path'])?>"><button class="text-danger" type="submit">Remove</button></form></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section></div><?php
+function render_redirects(array $user): void {
+    try { $data=redirect_read_root(redirect_webroot()); $rows=redirect_inventory($data); }
+    catch (\RuntimeException $e) { ?><p class="empty-state"><?=escape($e->getMessage())?></p><?php return; }
+    $ready=redirect_write_ready($data,redirect_webroot(),redirect_private());
+    $q=is_string($_GET['q']??null)?substr(trim($_GET['q']),0,500):'';
+    $filtered=array_values(array_filter($rows,fn($r)=>$q===''||stripos($r['source'],$q)!==false||stripos($r['target'],$q)!==false));
+    ?>
+    <?php if (can_add_redirect($user)): ?>
+    <section class="panel"><h2>Add 301 redirect</h2>
+      <?php if (!$ready): ?><p class="muted">Live writing requires the one-time server configuration check. Existing rules are unchanged.</p><?php endif; ?>
+      <form class="editor-form redirect-add-form" method="post" action="/admin/?page=redirects"><?=csrf_field()?><input type="hidden" name="action" value="add_live_redirect">
+        <label>Source URL<input name="source_path" placeholder="/old-guide/" maxlength="500" required <?=!$ready?'disabled':''?>></label>
+        <label>Destination URL<input name="target_path" placeholder="/travel-blog/new-guide/" list="site-pages" maxlength="500" required <?=!$ready?'disabled':''?>></label>
+        <?php site_paths_datalist(); ?><button class="primary" type="submit" <?=!$ready?'disabled':''?>>Add redirect</button>
+      </form>
+    </section>
+    <?php endif; ?>
+    <section class="panel"><div class="panel-heading"><h2>Server redirects</h2><span class="small-muted"><?=count($rows)?> rules</span></div>
+      <form method="get" action="/admin/" class="redirect-search"><input type="hidden" name="page" value="redirects"><input name="q" value="<?=escape($q)?>" placeholder="Search source or destination" aria-label="Search redirects" maxlength="500"><button class="secondary" type="submit">Search</button><?php if ($q!==''): ?><a href="/admin/?page=redirects">Clear</a><?php endif; ?></form>
+      <?php if (!$filtered): ?><p class="empty-state">No matching redirects.</p>
+      <?php else: ?><div class="table-scroll"><table><thead><tr><th>Source URL</th><th>Destination URL</th></tr></thead><tbody>
+      <?php foreach ($filtered as $r): ?><tr><td><code><?=escape($r['source'])?></code><?php if ($r['exact']===null || $r['conditional']): ?><small class="redirect-rule-note"><?=escape($r['canonical']?'Domain canonicalization':($r['conditional']?'Conditional / special rule':'Pattern / prefix rule'))?></small><?php endif; ?></td><td><code><?=escape($r['target'])?></code></td></tr><?php endforeach; ?>
+      </tbody></table></div><?php endif; ?>
+      <p class="small-muted redirect-rule-note">Source: root .htaccess. Pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included.</p>
+    </section><?php
 }
 function render_seo(): void {
     $rows=query_all('SELECT * FROM admin_seo_overrides ORDER BY updated_at DESC LIMIT 200');
@@ -430,7 +441,7 @@ function render_module(string $page, array $user): void {
         case 'affiliate': require_once __DIR__.'/AnalyticsDashboard.php'; render_affiliate($user); break;
         case 'inbox': render_inbox($user); break;
         case 'consents': render_consents(); break;
-        case 'redirects': render_redirects(); break;
+        case 'redirects': render_redirects($user); break;
         case 'seo': render_seo(); break;
         case 'pricing': render_pricing($user); break;
         case 'jobs': render_jobs(); break;

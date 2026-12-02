@@ -4,6 +4,7 @@ namespace ITH\Admin;
 
 require dirname(__DIR__) . '/private/src/Core.php';
 require dirname(__DIR__) . '/private/src/Auth.php';
+require dirname(__DIR__) . '/private/src/Redirects.php';
 
 function verify(bool $condition, string $message): void {
     if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -72,4 +73,35 @@ $_SERVER['REQUEST_METHOD'] = 'GET';
 verify(rejects(fn() => assert_post_csrf()), 'Non-POST request rejected');
 $_POST = [];
 $_SESSION = [];
+// Live redirect tests use a disposable webroot; never the real site.
+$dir=sys_get_temp_dir().'/ith-redirect-'.bin2hex(random_bytes(8));
+$root=$dir.'/public_html';$private=$dir.'/private-admin';
+mkdir($dir,0700);mkdir($root);mkdir($private,0700);mkdir($root.'/destination');
+file_put_contents($root.'/destination/index.html','<html></html>');
+file_put_contents($root.'/sitemap.xml','<urlset><url><loc>https://www.israel-taxi.com/destination/</loc></url></urlset>');
+$original="# Preserve this header\n<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteRule ^old/?$ /destination/ [R=301,L]\n  RewriteCond %{HTTP_HOST} ^israel-taxi\\.com$ [NC]\n  RewriteRule ^(.*)$ https://www.israel-taxi.com/$1 [R=301,L]\n".REDIRECT_BEGIN."\n".REDIRECT_END."\n</IfModule>\n# Preserve this footer\n";
+file_put_contents($root.'/.htaccess',$original);chmod($root.'/.htaccess',0644);
+verify(count(redirect_inventory($original))===2,'Live inventory includes exact and conditional 301');
+verify(redirect_inventory($original)[1]['canonical'],'Canonical host redirect retained');
+verify(!redirect_write_ready($original,$root,$private),'Writes locked until layout reviewed');
+file_put_contents($private.'/redirects-layout.sha256',redirect_layout_hash($original));
+verify(redirect_write_ready($original,$root,$private),'Reviewed layout writable');
+$owner=['role'=>'owner','id'=>1];
+foreach ([['/old/','/destination/'],['/new/','/old/'],['/destination/','/destination/'],['/admin/','/destination/'],['/new/','https://foreign.example/'],['/new/','/missing/'],["/bad\nRewriteRule",'/destination/'],['/','/destination/']] as [$source,$target]) {
+    verify(rejects(fn()=>redirect_add_live($owner,$source,$target,$root,$private)),'Unsafe redirect rejected');
+}
+verify(rejects(fn()=>redirect_add_live(['role'=>'editor'],'/new/','/destination/',$root,$private)),'Editor cannot add live redirect');
+verify(file_get_contents($root.'/.htaccess')===$original,'Rejected changes preserve bytes');
+redirect_add_live($owner,'https://www.israel-taxi.com/new','/destination/',$root,$private);
+$updated=file_get_contents($root.'/.htaccess');
+verify(count(redirect_inventory($updated))===3 && str_contains($updated,'  RewriteRule ^new/?$ /destination/ [R=301,L]'),'New exact 301 written');
+verify(redirect_layout_hash($updated)===redirect_layout_hash($original),'Outside block unchanged');
+verify((fileperms($root.'/.htaccess')&0777)===0644,'Original permissions retained');
+$backups=glob($private.'/redirects-backups/*.bak');
+verify(count($backups)===1 && file_get_contents($backups[0])===$original,'Exact private backup retained');
+file_put_contents($root.'/.htaccess',$updated."# external change\n");
+verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'External change locks writer');
+foreach ($backups as $backup) unlink($backup);
+rmdir($private.'/redirects-backups');unlink($private.'/redirects.lock');unlink($private.'/redirects-layout.sha256');unlink($root.'/.htaccess');unlink($root.'/sitemap.xml');unlink($root.'/destination/index.html');rmdir($root.'/destination');rmdir($root);rmdir($private);rmdir($dir);
+fwrite(STDOUT, "PASS: live redirect inventory, permissions, safe atomic append, backup and external-edit guard\n");
 fwrite(STDOUT, "PASS: PHP admin roles, path safety, passwords and entrypoint security\n");
