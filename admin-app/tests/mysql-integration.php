@@ -40,7 +40,8 @@ $input = [
         'luggage' => ['2 suitcases', '1 backpack'],
     ]],
 ];
-check(record_accepted_enquiry($input, 'Enquiry subject', 'Test-only enquiry body'), 'Server-side inbox accepts validated records');
+$originalBody="Name: Demo\nMessage: Pickup from Ben Gurion\nLuggage: 2 suitcases\n<script>alert(1)</script>";
+check(record_accepted_enquiry($input, 'Enquiry subject', $originalBody), 'Server-side inbox accepts validated records');
 check(record_accepted_enquiry($input, 'Enquiry subject', 'Test-only enquiry body'), 'Idempotent enquiry retry');
 check(query_count('admin_enquiries') === 1, 'Retry does not duplicate inbox record');
 $stored = query_one('SELECT id,source_path,source_title,payload_json FROM admin_enquiries WHERE request_id = ?', [$input['requestId']]);
@@ -51,12 +52,11 @@ $_GET = ['page' => 'inbox', 'id' => (string)$stored['id']];
 ob_start();
 render_inbox($identity);
 $detail = ob_get_clean();
-check(str_contains($detail, 'Uber in Israel'), 'Source page title shown in message detail');
-check(str_contains($detail, 'Pickup from Ben Gurion'), 'Full submitted message field shown');
-check(str_contains($detail, '2 suitcases'), 'Array-valued form field shown');
-check(str_contains($detail, '<dt>Received</dt>'), 'Receipt timestamp retains a concise label');
-check(!str_contains($detail, 'Israel time') && !str_contains($detail, 'Israel local time'), 'Detail omits timezone labels');
-check(str_contains($detail, 'Reply to the sender using your regular email account'), 'Replies remain email-only');
+check(str_contains($detail,'Original submitted message') && str_contains($detail,'Pickup from Ben Gurion'),'Legacy direct link displays original body');
+check(!str_contains($detail,'Submitted form fields') && !str_contains($detail,'detail-grid'),'No duplicated fields in legacy view');
+check(str_contains($detail,'&lt;script&gt;alert(1)&lt;/script&gt;') && !str_contains($detail,'<script>alert(1)</script>'),'Legacy body is escaped');
+check(inbox_message($stored['id'])===['id'=>(int)$stored['id'],'subject'=>'Enquiry subject','body'=>$originalBody],'Modal endpoint reads only original message and subject');
+check(inbox_message('invalid')===null && inbox_message(-1)===null && inbox_message(['1'])===null,'Reject malformed message IDs');
 $_GET = ['page' => 'inbox', 'kind' => 'contact', 'sort' => 'oldest', 'q' => 'Pickup from Ben Gurion'];
 ob_start();
 render_inbox($identity);
@@ -64,6 +64,9 @@ $listing = ob_get_clean();
 check(str_contains($listing, '<th>Received</th>') && !preg_match('/Israel (?:local )?time|Received \\(Israel\\)/i', $listing), 'Inbox list and statistics omit timezone labels');
 check(str_contains($listing, 'Enquiry subject') && str_contains($listing, 'Uber in Israel'), 'Searchable list shows form source');
 check(!str_contains($detail, 'Save internal status'), 'No CRM status editor');
+check(str_contains($listing,'data-message-open="'.(int)$stored['id'].'"') && str_contains($listing,'id="inbox-message-dialog"'),'Message opens accessible same-page dialog');
+check(substr_count($listing,'<dialog')===1 && !str_contains($listing,'Submitted form fields'),'Single shared modal without duplicate fields');
+check(!str_contains($listing,'alert(1)') && !str_contains($listing,'2 suitcases'),'Full message bodies not embedded in list HTML');
 check(str_contains($listing,'Export filtered CSV'),'Owner export available');
 check(strpos($listing,'class="inbox-filters"') < strpos($listing,'id="inbox-delete-form"'),'Filters directly precede message table');
 check(strpos($listing,'class="inbox-list-footer"') > strpos($listing,'id="inbox-delete-form"'),'List controls are below message table');
@@ -93,13 +96,14 @@ rewind($csv);$csvText=stream_get_contents($csv);fclose($csv);
 check(str_starts_with($csvText,"\xEF\xBB\xBF") && str_contains($csvText,'Pickup from Ben Gurion'),'Unicode CSV includes original fields');
 foreach(['=1+1',' +formula','-2','@SUM','	hello'] as $danger) check(str_starts_with(inbox_csv_cell($danger),"'"),'CSV formula guarded');
 check(inbox_csv_cell('ordinary text')==='ordinary text','Ordinary text preserved');
-check(str_contains($detail, 'Delete message permanently'), 'Owner can delete');
+check(str_contains($listing, 'Delete selected'), 'Owner can delete using list selection');
 check(inbox_filters(['sort'=>'invalid','size'=>'999','from'=>'2026-02-30'])['sort']==='newest', 'Reject untrusted sorting');
 check(inbox_filters(['from'=>'2026-02-30'])['from']==='', 'Reject invalid dates');
 try { delete_enquiries(['role'=>'viewer','id'=>1], [$stored['id']]); check(false,'Viewer deletion rejected'); } catch (\RuntimeException $e) {}
 check(query_count('admin_enquiries')===1,'Rejected deletion preserves message');
 check(delete_enquiries($identity, [$stored['id'], $stored['id']])===1,'Permanent deletion deduplicates selection');
 check(query_count('admin_enquiries')===0,'Deleted message excluded from archive totals');
+check(inbox_message($stored['id'])===null,'Deleted messages are unavailable to the modal');
 check(array_sum(inbox_statistics()['daily'])===0 && count(enquiry_export_rows($identity,[]))===0,'Deletion excluded from statistics and CSV');
 $_GET = [];
 

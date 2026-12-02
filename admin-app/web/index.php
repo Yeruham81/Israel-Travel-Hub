@@ -55,6 +55,14 @@ try {
         render_login();
         exit;
     }
+    if (($_GET['page'] ?? null)==='inbox' && array_key_exists('message_detail', $_GET)) {
+        require_permission($user, 'inbox');
+        $message=\ITH\Admin\inbox_message($_GET['message_detail']);
+        header('Content-Type: application/json; charset=utf-8');
+        if ($message===null) http_response_code(404);
+        echo json_encode($message??['error'=>'Message not found.'],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
+        exit;
+    }
     $export = $_GET['export'] ?? null;
     if ($export === 'pricing') export_approved_fares($user);
     if (is_string($export)) export_registry($user, $export);

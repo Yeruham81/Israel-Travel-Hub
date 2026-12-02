@@ -124,61 +124,25 @@ function render_dashboard(array $user): void {
       <div><strong>Backups & GitHub jobs</strong><p>Read-only deployment backups and optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
     </div></section><?php
 }
-function form_field_display($value): string {
-    if (is_bool($value)) return $value ? 'Yes' : 'No';
-    if ($value === null) return 'Not provided';
-    if (is_string($value) || is_int($value) || is_float($value)) return (string)$value;
-    if (is_array($value)) return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR) ?: 'Unknown value';
-    return 'Unknown value';
+function inbox_message(mixed $rawId): ?array {
+    $id=filter_var($rawId,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+    if (!$id) return null;
+    $row=query_one('SELECT id,subject,body FROM admin_enquiries WHERE id = ?',[$id]);
+    if (!$row) return null;
+    return ['id'=>(int)$row['id'],'subject'=>(string)$row['subject'],'body'=>(string)$row['body']];
 }
 
 function render_inbox(array $user): void {
-    // Display only: replies are sent from the business email inbox, never here.
-    $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
-    if ($id > 0) {
-        $r = query_one('SELECT * FROM admin_enquiries WHERE id = ?', [$id]);
-        if (!$r) { echo '<p class="empty-state">Message not found.</p>'; return; }
-        $payload = json_decode((string) ($r['payload_json'] ?? ''), true);
-        $fields = is_array($payload) && is_array($payload['request'] ?? null)
-            && is_array($payload['request']['fields'] ?? null) ? $payload['request']['fields'] : [];
+    // Legacy direct links keep working without duplicating submitted fields.
+    $id=filter_var($_GET['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])?:0;
+    if ($id>0) {
+        $r=inbox_message($id);
         ?><p><a href="<?=escape('/admin/?'.http_build_query(['page'=>'inbox']+inbox_filters($_GET)))?>">← Back to messages</a></p>
-        <div class="notice-strip"><strong>Monitoring archive.</strong><span> Reply to the sender using your regular email account. The dashboard never sends messages.</span></div>
+        <?php if (!$r): ?><p class="empty-state">Message not found.</p><?php return; endif; ?>
         <section class="panel">
-          <div class="panel-heading"><h2><?=escape((string)$r['subject'])?></h2></div>
-          <dl class="detail-grid">
-            <div><dt>Received</dt><dd><?=escape(israel_time((string)$r['received_at']))?></dd></div>
-            <div><dt>Form type</dt><dd><?=escape((string)$r['kind'])?></dd></div>
-            <div><dt>Source page</dt><dd><?php $path=(string)$r['source_path']; if (preg_match('~^/(?!/)[A-Za-z0-9/_-]*$~D', $path)): ?><a href="<?=escape($path)?>" target="_blank" rel="noopener noreferrer"><?=escape($path)?></a><?php else: ?><?=escape($path)?><?php endif; ?></dd></div>
-            <div><dt>Page title</dt><dd><?=escape((string)($r['source_title'] ?? 'Not recorded'))?></dd></div>
-            <div><dt>Name</dt><dd><?=escape((string)$r['name'])?></dd></div>
-            <div><dt>Email</dt><dd><?=escape((string)$r['email'])?></dd></div>
-            <div><dt>Delivery status</dt><dd><?=escape((string)$r['delivery_status'])?></dd></div>
-            <div><dt>Request reference</dt><dd><code><?=escape((string)$r['request_id'])?></code></dd></div>
-          </dl>
-          <h3>Submitted form fields</h3>
-          <?php if ($fields): ?>
-            <dl class="detail-grid">
-              <?php foreach ($fields as $key => $value):
-                if (!is_string($key)) continue;
-              ?>
-              <div><dt><?=escape(ucwords(str_replace(['_', '-'], ' ', $key)))?></dt>
-              <dd class="field-content"><?=escape(form_field_display($value))?></dd></div>
-              <?php endforeach; ?>
-            </dl>
-          <?php else: ?>
-            <p class="muted">Individual form fields were not recorded for this message.</p>
-          <?php endif; ?>
+          <div class="panel-heading"><h2><?=escape($r['subject'])?></h2></div>
           <h3>Original submitted message</h3>
-          <pre class="message-body"><?=escape((string)$r['body'])?></pre>
-          <?php if (can_delete_enquiry($user)): ?>
-          <form method="post" action="/admin/?page=inbox" data-delete-messages class="editor-form">
-            <?=csrf_field()?>
-            <input type="hidden" name="action" value="delete_enquiries">
-            <input type="hidden" name="confirmed" value="0">
-            <input type="hidden" name="ids[]" value="<?=$id?>">
-            <button class="secondary danger" type="submit">Delete message permanently</button>
-          </form>
-          <?php endif; ?>
+          <pre class="message-body"><?=escape($r['body'])?></pre>
         </section><?php
         return;
     }
@@ -233,7 +197,7 @@ function render_inbox(array $user): void {
           <td><strong><?=escape((string)$r['name'])?></strong><small class="message-subline"><?=escape((string)$r['email'])?></small></td>
           <td><?=escape($kinds[$r['kind']] ?? $r['kind'])?></td>
           <td><?=escape((string)($r['source_title'] ?: $r['source_path'] ?: 'Not recorded'))?><small class="message-subline"><?=escape((string)$r['source_path'])?></small></td>
-          <td><a href="<?=escape('/admin/?'.http_build_query(['page'=>'inbox','id'=>(int)$r['id']]+$f))?>"><?=escape((string)$r['subject'])?></a></td>
+          <td><a data-message-open="<?=(int)$r['id']?>" aria-haspopup="dialog" href="<?=escape('/admin/?'.http_build_query(['page'=>'inbox','id'=>(int)$r['id']]+$f))?>"><?=escape((string)$r['subject'])?></a></td>
         </tr><?php endforeach; ?>
         </tbody></table></div>
         <?php if (can_delete_enquiry($user)): ?></form><?php endif; ?>
@@ -263,7 +227,17 @@ function render_inbox(array $user): void {
           </form>
         </div>
       </div>
-    </section><?php
+    </section>
+    <dialog class="inbox-message-dialog" id="inbox-message-dialog" aria-labelledby="inbox-message-title">
+      <header class="inbox-dialog-header">
+        <h2 id="inbox-message-title" data-message-title>Original submitted message</h2>
+        <button type="button" class="inbox-dialog-close" data-message-close aria-label="Close message" autofocus>×</button>
+      </header>
+      <div class="inbox-dialog-content" aria-live="polite" aria-busy="false">
+        <p class="muted" data-message-status hidden></p>
+        <pre class="message-body" data-message-body hidden></pre>
+      </div>
+    </dialog><?php
 }
 function inbox_utc_date(string $local): string {
     return (new \DateTimeImmutable($local, new \DateTimeZone('Asia/Jerusalem')))
