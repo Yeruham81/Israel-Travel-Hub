@@ -29,6 +29,7 @@ try {
     copy($fixtures.'/shared.php',$internal.'/shared.php');
     copy($source.'/src/Core.php',$private.'/src/Core.php');
     copy($source.'/src/Ingestion.php',$private.'/src/Ingestion.php');
+    copy($source.'/src/Turnstile.php',$private.'/src/Turnstile.php');
     copy($source.'/config.php',$private.'/config.php');
     // Synthetic metadata exercises validation and email formatting without
     // implying these are the complete live form options.
@@ -42,6 +43,9 @@ try {
     $cmd='patch --batch --fuzz=0 -p1 -d '.escapeshellarg($internal).' -i '.escapeshellarg($patch);
     exec($cmd,$output,$exit);
     verify_quote($exit===0,'Exact production patch applies: '.implode(' ',$output));
+    $patch=dirname(__DIR__).'/quote-bridge/turnstile.patch';
+    exec('patch --batch --fuzz=0 -p1 -d '.escapeshellarg($internal).' -i '.escapeshellarg($patch),$output,$exit);
+    verify_quote($exit===0,'Turnstile patch applies after archive patch: '.implode(' ',$output));
     exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg($internal.'/quote.php'),$output,$exit);
     verify_quote($exit===0,'Patched PHP syntax');
     require $private.'/src/Core.php';
@@ -107,7 +111,45 @@ try {
     $p=$make($requests[0],6);
     verify_quote($submit($p,$server)[0]===429,'Existing rate limit applied before archive');
     verify_quote($calls===5 && (int)$db->query('SELECT COUNT(*) FROM admin_enquiries')->fetchColumn()===$baseline+5,'Blocked attempt neither sent nor archived');
-    echo "PASS: exact quote patch, four validated form types, archive-before-send, provider failure, retries, honeypot, origin, schema and rate limits\n";
+    $offStatus=ith_quote_request($cfg,['REQUEST_METHOD'=>'GET'],'');
+    verify_quote($offStatus[1]['turnstile']===['enabled'=>false],'No Cloudflare key or verification by default');
+    $cfg['STORAGE_DIR']=$root.'/turnstile-ledger';
+    file_put_contents($private.'/turnstile-keys.php',"<?php return ['site_key'=>'test-site-key','secret_key'=>'test-secret-key','hostnames'=>['www.example.test']];");
+    file_put_contents($root.'/public_html/turnstile-integration-v1.txt',"ITH_TURNSTILE_FRONTEND_V1\n");
+    $owner=\ITH\Admin\query_one("SELECT id,role FROM admin_users WHERE role='owner' ORDER BY id LIMIT 1");
+    verify_quote($owner!==null && \ITH\Admin\turnstile_ready(),'Installation markers and keys enable the owner control');
+    \ITH\Admin\turnstile_write_mode($owner,true);
+    verify_quote(\ITH\Admin\turnstile_mode()==='on','Owner switch enables server verification');
+    $status=ith_quote_request($cfg,['REQUEST_METHOD'=>'GET'],'');
+    verify_quote($status[1]['turnstile']===['enabled'=>true,'siteKey'=>'test-site-key'],'Only public site key exposed');
+    $verifyCalls=0;
+    $verify=function(string $secret,string $token)use(&$verifyCalls):array {
+        $verifyCalls++;
+        verify_quote($secret==='test-secret-key','Secret used only on server');
+        return ['success'=>$token!=='invalid-token','action'=>$token==='wrong-action'?'login':'quote','hostname'=>$token==='wrong-host'?'foreign.example':'www.example.test'];
+    };
+    $protected=static fn(array $p,?string $token=null)=>ith_quote_request($cfg,$token===null?$server:array_replace($server,['HTTP_X_ITH_TURNSTILE_TOKEN'=>$token]),json_encode($p,JSON_THROW_ON_ERROR),$sender,$verify);
+    $p=$make($requests[0],21);$ids[]=$p['requestId'];
+    verify_quote($protected($p)[0]===422 && $verifyCalls===0,'Missing token blocked before provider');
+    foreach(['invalid-token','wrong-action','wrong-host'] as $token) {
+        verify_quote($protected($p,$token)[0]===422,'Invalid token/hostname/action rejected');
+    }
+    verify_quote($calls===5,'No rejected challenge sent or archived');
+    verify_quote((int)$db->query('SELECT COUNT(*) FROM admin_enquiries')->fetchColumn()===$baseline+5,'Failed verification never archived');
+    verify_quote($protected($p,'valid-token')[0]===200 && $calls===6,'Verified request reaches existing delivery');
+    $row=\ITH\Admin\query_one('SELECT payload_json,body FROM admin_enquiries WHERE request_id=?',[$p['requestId']]);
+    verify_quote($row && !str_contains($row['payload_json'],'valid-token') && !str_contains($row['body'],'valid-token'),'Token not archived or emailed');
+    $n=$verifyCalls;
+    verify_quote($protected($p)[0]===200 && $verifyCalls===$n && $calls===6,'Existing idempotent result does not redeem token again');
+    $p=$make($requests[0],22);$ids[]=$p['requestId'];
+    $unavailable=ith_quote_request($cfg,array_replace($server,['HTTP_X_ITH_TURNSTILE_TOKEN'=>'unavailable-token']),json_encode($p,JSON_THROW_ON_ERROR),$sender,static fn()=>null);
+    verify_quote($unavailable[0]===503 && $calls===6,'Provider outage fails closed when ON');
+    unlink($private.'/turnstile-keys.php');
+    verify_quote($protected($p)[0]===503 && $calls===6,'Missing keys do not silently disable active protection');
+    \ITH\Admin\turnstile_write_mode($owner,false);
+    verify_quote(\ITH\Admin\turnstile_mode()==='off','Owner can disable even when keys are missing');
+    verify_quote($protected($p)[0]===200 && $verifyCalls===$n && $calls===7,'Disabling restores original no-token delivery');
+    echo "PASS: exact quote patch, four validated form types, archive-before-send, provider failure, retries, honeypot, origin, schema, rate limits and optional Turnstile enforcement\n";
 } finally {
     if (isset($db)) {
         $delete=$db->prepare('DELETE FROM admin_enquiries WHERE request_id=?');

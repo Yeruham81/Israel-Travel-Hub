@@ -1,3 +1,4 @@
+import { quotePostCalls } from "@/test/quote-fetch-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -142,7 +143,7 @@ describe("sacred hill visit planning", () => {
       const form = screen.getByRole("form", { name: "Guide contact message" });
       expect(within(form).getByLabelText("Subject *")).toHaveValue("");
       fireEvent.submit(form);
-      expect(fetch).not.toHaveBeenCalled();
+      expect(quotePostCalls(fetch.mock.calls)).toHaveLength(0);
       expect(within(form).getByRole("alert")).toBeInTheDocument();
 
       fireEvent.change(within(form).getByLabelText("Full name *"), {
@@ -160,8 +161,8 @@ describe("sacred hill visit planning", () => {
       fireEvent.click(within(form).getByRole("checkbox"));
       fireEvent.submit(form);
       expect(await within(form).findByText("Thank you for your message")).toBeInTheDocument();
-      expect(fetch).toHaveBeenCalledOnce();
-      const payload = JSON.parse(fetch.mock.calls[0]![1].body);
+      expect(quotePostCalls(fetch.mock.calls)).toHaveLength(1);
+      const payload = JSON.parse(quotePostCalls(fetch.mock.calls)[0]![1].body);
       expect(payload.sourcePath).toBe(path);
       expect(payload.sourceTitle).toBe(title);
       expect(payload.request.kind).toBe("contact");
@@ -178,7 +179,7 @@ describe("sacred hill visit planning", () => {
       expect(send.mock.calls[0]![0].text).toContain(payload.request.fields.subject);
       expect(send.mock.calls[0]![0].text).toContain("Sent from page: " + title);
       fireEvent.submit(form);
-      await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+      await waitFor(() => expect(quotePostCalls(fetch.mock.calls)).toHaveLength(1));
     },
     15000,
   );

@@ -13,6 +13,7 @@ require_once $privateSrc . 'Actions.php';
 require_once $privateSrc . 'PriceRegistry.php';
 require_once $privateSrc . 'Operations.php';
 require_once $privateSrc . 'Views.php';
+require_once $privateSrc . 'Turnstile.php';
 
 web_security();
 session_start_securely();

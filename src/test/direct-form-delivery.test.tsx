@@ -63,6 +63,10 @@ function fill() {
   fireEvent.click(screen.getByRole("checkbox"));
 }
 
+function postCalls(mock: ReturnType<typeof vi.fn>) {
+  return mock.mock.calls.filter((call) => call[1]?.method === "POST");
+}
+
 function connectServer(service: ReturnType<typeof createQuoteDeliveryService>) {
   const mock = vi.fn().mockImplementation((url: string, options: RequestInit) =>
     service(
@@ -122,20 +126,20 @@ describe("one-step direct form delivery", () => {
         screen.getByRole("link", { name: /Read Reviews on TripAdvisor for Moshe Barak/ }),
       ).toHaveAttribute("href", expect.stringMatching(/tripadvisor/i));
       expect(screen.getByLabelText("Subject *")).toHaveValue("");
-      expect(fetch).not.toHaveBeenCalled();
+      expect(postCalls(fetch)).toHaveLength(0);
       fireEvent.click(screen.getByRole("button", { name: "Send message" }));
       expect(screen.getByRole("alert")).toBeInTheDocument();
-      expect(fetch).not.toHaveBeenCalled();
+      expect(postCalls(fetch)).toHaveLength(0);
       fill();
-      expect(fetch).not.toHaveBeenCalled();
+      expect(postCalls(fetch)).toHaveLength(0);
       fireEvent.click(screen.getByRole("button", { name: "Send message" }));
       expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
-      expect(fetch).toHaveBeenCalledOnce();
+      expect(postCalls(fetch)).toHaveLength(1);
       expect(fetch).toHaveBeenCalledWith(
         "/api/quote-request/",
         expect.objectContaining({ method: "POST", credentials: "same-origin" }),
       );
-      const payload = JSON.parse(fetch.mock.calls[0]![1].body);
+      const payload = JSON.parse(postCalls(fetch)[0]![1].body);
       expect(payload).toMatchObject({
         sourcePath: path,
         sourceTitle: title,
@@ -182,14 +186,14 @@ describe("one-step direct form delivery", () => {
     fireEvent.submit(form);
     fireEvent.submit(form);
     await waitFor(() => expect(send).toHaveBeenCalledOnce());
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(postCalls(fetch)).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Sending…" })).toBeDisabled();
     expect(screen.getByLabelText("Your message *")).toBeDisabled();
     expect(screen.queryByText("Thank you for your message")).not.toBeInTheDocument();
     finish();
     await screen.findByText("Thank you for your message");
     fireEvent.submit(form);
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(postCalls(fetch)).toHaveLength(1);
     expect(send).toHaveBeenCalledOnce();
   });
 
@@ -204,7 +208,7 @@ describe("one-step direct form delivery", () => {
     );
     expect(screen.getByLabelText("Your message *")).toHaveValue(fields.message);
     expect(screen.queryByText("Thank you for your message")).not.toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(postCalls(fetch)).toHaveLength(1);
     expect(send).not.toHaveBeenCalled();
   });
 
@@ -221,17 +225,17 @@ describe("one-step direct form delivery", () => {
     );
     expect(screen.getByRole("alert")).not.toHaveTextContent(/SMTP|password/);
     expect(screen.getByLabelText("Your message *")).toHaveValue(fields.message);
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(postCalls(fetch)).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(postCalls(fetch)).toHaveLength(2));
     await screen.findByRole("alert");
-    const first = JSON.parse(fetch.mock.calls[0]![1].body);
-    expect(JSON.parse(fetch.mock.calls[1]![1].body).requestId).toBe(first.requestId);
+    const first = JSON.parse(postCalls(fetch)[0]![1].body);
+    expect(JSON.parse(postCalls(fetch)[1]![1].body).requestId).toBe(first.requestId);
     fireEvent.change(screen.getByLabelText("Subject *"), { target: { value: "Changed journey" } });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(postCalls(fetch)).toHaveLength(3));
     await screen.findByRole("alert");
-    expect(JSON.parse(fetch.mock.calls[2]![1].body).requestId).not.toBe(first.requestId);
+    expect(JSON.parse(postCalls(fetch)[2]![1].body).requestId).not.toBe(first.requestId);
   });
 
   it("does not show success for an HTTP 200 without matching Brevo acceptance", async () => {

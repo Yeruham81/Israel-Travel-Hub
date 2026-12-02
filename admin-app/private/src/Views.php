@@ -163,6 +163,14 @@ function render_inbox(array $user): void {
       <?php foreach (['total'=>'Total messages','today'=>'Today','week'=>'Last 7 days','month'=>'Last 30 days'] as $key=>$label): ?>
       <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format((int)($stats[$key]??0))?></strong></div>
       <?php endforeach; ?>
+      <?php if (($user['role']??'')==='owner'): $mode=turnstile_mode(); $ready=turnstile_ready(); ?>
+      <form method="post" action="/admin/?page=inbox" class="inbox-spam-protection" aria-label="Turnstile spam protection">
+        <?=csrf_field()?><input type="hidden" name="action" value="set_turnstile">
+        <input type="hidden" name="enabled" value="<?=$mode==='off'?'true':'false'?>">
+        <span class="turnstile-status" title="<?=!$ready?'Setup incomplete':($mode==='on'?'Spam protection enabled':($mode==='off'?'Spam protection disabled':'Configuration unavailable'))?>"><?=escape($mode==='on'?'Enabled':($mode==='off'?'Disabled':'Unavailable'))?><?=!$ready?' · Setup incomplete':''?></span>
+        <button class="secondary" type="submit" <?=$mode==='off'&&!$ready?'disabled':''?>><?=$mode==='off'?'Enable Turnstile':'Disable Turnstile'?></button>
+      </form>
+      <?php endif; ?>
     </div>
     <?php render_inbox_statistics(); ?>
     <section class="panel inbox-panel">

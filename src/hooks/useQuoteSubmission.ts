@@ -7,6 +7,7 @@ import {
   type QuoteRequestPayload,
 } from "@/lib/quote-request";
 import { trackAcceptedEnquiry } from "@/lib/analytics";
+import { getTurnstileToken, TurnstileVerificationError } from "@/lib/turnstile";
 
 type SubmissionResult = {
   state: "idle" | "sending" | "sent" | "unavailable" | "failed";
@@ -21,6 +22,7 @@ export function useQuoteSubmission() {
   const [result, setResult] = useState<SubmissionResult>({ state: "idle" });
   const [website, setWebsite] = useState("");
   const sending = useRef(false);
+  const turnstileContainer = useRef<HTMLDivElement>(null);
   const attempt = useRef<{ fingerprint: string; requestId: string; accepted: boolean } | null>(
     null,
   );
@@ -45,19 +47,24 @@ export function useQuoteSubmission() {
     sending.current = true;
     setResult({ state: "sending" });
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 45_000);
+    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
       // Retrying unchanged details reuses the same reference, including after an ambiguous timeout.
       if (attempt.current?.fingerprint !== fingerprint)
         attempt.current = { fingerprint, requestId: crypto.randomUUID(), accepted: false };
       const requestId = attempt.current!.requestId;
+      const token = await getTurnstileToken(turnstileContainer.current);
       const payload: QuoteRequestPayload = { requestId, ...snapshot };
+      timer = setTimeout(() => controller.abort(), 45_000);
       const response = await fetch(quoteRequestEndpoint, {
         method: "POST",
         credentials: "same-origin",
         cache: "no-store",
         signal: controller.signal,
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { "X-ITH-Turnstile-Token": token } : {}),
+        },
         body: JSON.stringify(payload),
       });
       if (response.status === 503 || response.status === 429) {
@@ -68,6 +75,14 @@ export function useQuoteSubmission() {
             response.status === 429
               ? "Too many messages have been submitted. Please try again later."
               : "Message sending is temporarily unavailable. Please try again later.",
+        });
+        return;
+      }
+      if (response.status === 422) {
+        setResult({
+          state: "failed",
+          requestId,
+          error: "Security verification is required. Please try sending the form again.",
         });
         return;
       }
@@ -122,7 +137,11 @@ export function useQuoteSubmission() {
       attempt.current!.accepted = true;
       trackAcceptedEnquiry(request.kind, requestId);
       setResult({ state: "sent", requestId });
-    } catch {
+    } catch (error) {
+      if (error instanceof TurnstileVerificationError) {
+        setResult({ state: "failed", error: error.message });
+        return;
+      }
       setResult({
         state: "failed",
         ...(attempt.current ? { requestId: attempt.current.requestId } : {}),
@@ -131,13 +150,14 @@ export function useQuoteSubmission() {
           "Email delivery could not be confirmed. Please contact me before sending the same message again.",
       });
     } finally {
-      clearTimeout(timer);
+      if (timer !== undefined) clearTimeout(timer);
       sending.current = false;
     }
   }
 
   return {
     result,
+    turnstileContainer,
     website,
     setWebsite,
     submit,

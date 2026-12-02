@@ -8,6 +8,7 @@ require dirname(__DIR__) . '/private/src/Actions.php';
 require dirname(__DIR__) . '/private/src/Operations.php';
 require dirname(__DIR__) . '/private/src/Ingestion.php';
 require dirname(__DIR__) . '/private/src/Views.php';
+require dirname(__DIR__) . '/private/src/Turnstile.php';
 require dirname(__DIR__) . '/private/src/PriceRegistry.php';
 
 function check(bool $value, string $message): void {
@@ -68,6 +69,24 @@ check(str_contains($listing,'data-message-open="'.(int)$stored['id'].'"') && str
 check(substr_count($listing,'<dialog')===1 && !str_contains($listing,'Submitted form fields'),'Single shared modal without duplicate fields');
 check(!str_contains($listing,'alert(1)') && !str_contains($listing,'2 suitcases'),'Full message bodies not embedded in list HTML');
 check(str_contains($listing,'Export filtered CSV'),'Owner export available');
+ob_start();
+render_header('Messages',$identity,'inbox');
+$inboxHeader=ob_get_clean();
+check(!str_contains($inboxHeader,'set_turnstile'),'Account topbar has no Turnstile control');
+check(turnstile_mode()==='off' && str_contains($listing,'Enable Turnstile'),'Spam protection defaults off');
+$statGrid=strpos($listing,'class="stat-grid compact"');
+$lastCard=strpos($listing,'Last 30 days',$statGrid);
+$toggle=strpos($listing,'class="inbox-spam-protection"');
+$statistics=strpos($listing,'class="panel report-status inbox-statistics"');
+check($statGrid!==false && $lastCard!==false && $toggle!==false && $statistics!==false && $statGrid<$lastCard && $lastCard<$toggle && $toggle<$statistics && substr_count($listing,'class="inbox-spam-protection"')===1,'Single Turnstile control follows four summary cards before detailed statistics');
+ob_start();
+render_inbox(array_replace($identity,['role'=>'viewer']));
+$viewerListing=ob_get_clean();
+check(!str_contains($viewerListing,'set_turnstile'),'Viewer does not see Turnstile control');
+check(!turnstile_ready(),'No production keys or deployment markers in CI');
+try { turnstile_write_mode(['role'=>'viewer','id'=>1],true); check(false,'Viewer cannot change spam protection'); } catch (\RuntimeException $e) {}
+try { turnstile_write_mode($identity,true); check(false,'Owner cannot enable before installation'); } catch (\RuntimeException $e) {}
+check(turnstile_mode()==='off','Failed activation leaves forms unchanged');
 check(strpos($listing,'class="inbox-filters"') < strpos($listing,'id="inbox-delete-form"'),'Filters directly precede message table');
 check(strpos($listing,'class="inbox-list-footer"') > strpos($listing,'id="inbox-delete-form"'),'List controls are below message table');
 check(strpos($listing,'Export filtered CSV') > strpos($listing,'class="inbox-list-footer"'),'Export is in the footer');
@@ -166,6 +185,7 @@ render_footer($identity);
 $html = ob_get_clean();
 check(str_contains($html, 'Dashboard') && str_contains($html, 'Messages today') && str_contains($html, 'All enquiries'), 'Dashboard renders monitoring metrics');
 check(!str_contains($html, 'New messages'), 'Dashboard no longer tracks processing status');
+check(!str_contains($html,'set_turnstile'),'Turnstile control appears only on Messages');
 check(query_count('admin_enquiries') === 0, 'Dashboard archive is empty after deleting the test message');
 check(!str_contains($html, 'Test-Only-Secure-Passphrase'), 'Passwords never render');
 

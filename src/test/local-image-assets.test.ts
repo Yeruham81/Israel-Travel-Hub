@@ -24,7 +24,7 @@ const remoteImagePatterns = [
   /(?:images\.unsplash\.com|source\.unsplash\.com|images\.pexels\.com|cdn\.pixabay\.com)/i,
 ];
 
-/** Exempt only a literal map iframe src and the specific GA4 script assignment.
+/** Exempt only literal map iframe sources and specific GA4/Turnstile scripts.
  * All other remote image assignments and legacy image hosts remain prohibited. */
 function remoteImageViolations(file: string, source: string): number[] {
   const exempt: Array<[number, number]> = [];
@@ -55,7 +55,9 @@ function remoteImageViolations(file: string, source: string): number[] {
         node.left.expression.getText(tree) === "script" &&
         node.left.name.text === "src" &&
         ts.isStringLiteralLike(node.right) &&
-        /^https:\/\/www\.googletagmanager\.com\/gtag\/js(?:\?|$)/.test(node.right.text)
+        (/^https:\/\/www\.googletagmanager\.com\/gtag\/js(?:\?|$)/.test(node.right.text) ||
+          node.right.text ===
+            "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit")
       ) {
         exempt.push([node.getStart(tree), node.end]);
       }
@@ -111,6 +113,12 @@ describe("local-only image asset policy", () => {
     const script = 'script.src = "https://www.googletagmanager.com/gtag/js?id=G-TEST";';
     expect(remoteImageViolations("probe.tsx", map)).toEqual([]);
     expect(remoteImageViolations("probe.ts", script)).toEqual([]);
+    const turnstile = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    expect(remoteImageViolations("probe.ts", `script.src = "${turnstile}";`)).toEqual([]);
+    expect(remoteImageViolations("probe.tsx", `<img src="${turnstile}" />`)).not.toEqual([]);
+    expect(
+      remoteImageViolations("probe.ts", 'script.src = "https://challenges.cloudflare.com/a.png";'),
+    ).not.toEqual([]);
     expect(
       remoteImageViolations("probe.tsx", '<img\n src="https://maps.google.com/maps?q=Akko"\n/>'),
     ).not.toEqual([]);

@@ -1,3 +1,4 @@
+import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -404,20 +405,16 @@ describe("shore excursions", () => {
         screen.getByText(/Vans and minibuses are available for larger groups/),
       ).toBeInTheDocument();
       fireEvent.click(screen.getByRole("checkbox"));
-      const fetchSpy = vi
-        .spyOn(globalThis, "fetch")
-        .mockImplementation(async (_url, options) =>
-          Response.json({ accepted: true, requestId: JSON.parse(String(options?.body)).requestId }),
-        );
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(mockQuoteSuccess);
       fireEvent.click(screen.getByRole("button", { name: "Send excursion request" }));
       expect(screen.queryByRole("alert")).not.toBeInTheDocument();
       expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
-      expect(fetchSpy).toHaveBeenCalledOnce();
+      expect(quotePostCalls(fetchSpy.mock.calls)).toHaveLength(1);
       expect(fetchSpy).toHaveBeenCalledWith(
         "/api/quote-request/",
         expect.objectContaining({ method: "POST" }),
       );
-      expect(JSON.parse(String(fetchSpy.mock.calls[0]![1]?.body))).toMatchObject({
+      expect(JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body))).toMatchObject({
         sourceTitle: port.title,
         request: {
           kind: "shore",

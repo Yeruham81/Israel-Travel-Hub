@@ -1,0 +1,37 @@
+--- a/quote.php
++++ b/quote.php
+@@ -119,6 +119,10 @@
+-function ith_quote_request(array $cfg, array $server, string $raw, ?callable $sender = null): array {
++function ith_quote_request(array $cfg, array $server, string $raw, ?callable $sender = null, ?callable $verifyTurnstile = null): array {
++    // ITH_TURNSTILE_BRIDGE_V1
++    $guard=dirname(__DIR__,3).'/private-admin/src/Turnstile.php';
++    if (!is_file($guard)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
++    require_once $guard;
+     $method = $server['REQUEST_METHOD'] ?? 'GET';
+-    if ($method === 'GET') return [200, ['available'=>ith_quote_enabled($cfg)]];
++    if ($method === 'GET') return [200, ['available'=>ith_quote_enabled($cfg),'turnstile'=>\ITH\Admin\turnstile_public_status()]];
+     if ($method !== 'POST') return [405,['error'=>'Method not allowed'],['Allow'=>'GET, POST']];
+     $host = strtolower((string)($server['HTTP_HOST'] ?? ''));
+     $origin = $server['HTTP_ORIGIN'] ?? '';
+@@ -163,10 +167,21 @@
+         if (!empty($server['REMOTE_ADDR'])) $keys[]='ip:'.hash('sha256',$server['REMOTE_ADDR']);
+         if (count($ledger['recent'])>=200 || count($ledger['limits'])>=500) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
+         foreach ($keys as $key) if (($ledger['limits'][$key]['count']??0)>=5) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
++        // Existing idempotent results above never redeem a single-use token twice.
++        $token=$server['HTTP_X_ITH_TURNSTILE_TOKEN']??null;
++        $verification=\ITH\Admin\turnstile_check($token,$verifyTurnstile);
++        if ($verification==='unavailable') return [503,['error'=>'Security verification temporarily unavailable.']];
++        if ($verification==='required') return [422,['error'=>'Security verification required.']];
+         foreach ($keys as $key) {
+             $prior=$ledger['limits'][$key]??['count'=>0,'expires'=>$now+600];
+             $prior['count']++; $ledger['limits'][$key]=$prior;
+         }
++        if ($verification!=='ok') {
++            // Count failed verification attempts without saving a replay result.
++            rewind($file);ftruncate($file,0);
++            fwrite($file,json_encode($ledger,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));fflush($file);
++            return [422,['error'=>'Security verification failed.']];
++        }
+         // Keep the lock while sending to serialize same-request concurrent
+         // arrivals. Requests are rare; a 20-second max bounds the lock period.
+         $send = $sender ?? 'ith_brevo_send';
