@@ -320,21 +320,16 @@ function inbox_statistics(): array {
     $row=query_one('SELECT '.implode(',',$select).' FROM admin_enquiries'.$window,array_merge($params,[$start,$end])) ?: [];
     $daily=[];
     foreach($days as $i=>$date) $daily[$date]=(int)($row['d'.$i]??0);
-    $kinds=query_all('SELECT kind,COUNT(*) n FROM admin_enquiries'.$window.' GROUP BY kind ORDER BY n DESC,kind',[$start,$end]);
     $sources=query_all('SELECT source_path,MAX(source_title) title,COUNT(*) n FROM admin_enquiries'.$window." AND source_path IS NOT NULL AND source_path <> '' GROUP BY source_path ORDER BY n DESC,source_path LIMIT 10",[$start,$end]);
-    $delivery=query_one("SELECT SUM(delivery_status='accepted') accepted,SUM(delivery_status='pending') pending,SUM(delivery_status NOT IN ('accepted','pending')) unconfirmed FROM admin_enquiries".$window,[$start,$end])?:[];
-    return ['daily'=>$daily,'kinds'=>$kinds,'sources'=>$sources,'delivery'=>$delivery];
+    return ['daily'=>$daily,'sources'=>$sources];
 }
 function render_inbox_statistics(): void {
     $s=inbox_statistics();
     $peak=max(1,...array_values($s['daily']));
-    $total=array_sum($s['daily']);
-    $labels=['contact'=>'Contact','transfer'=>'Airport transfer','driver'=>'Private driver','shore'=>'Shore excursion'];
     ?><details class="panel report-status inbox-statistics"><summary>Message statistics · Last 30 days (Israel time)</summary>
     <p class="muted">All recorded messages in this period, independent of the table filters. Deleted messages are excluded.</p>
-    <?php if ($total===0): ?><p class="empty-state">No recorded messages in this period.</p><?php else: ?>
-      <div class="report-charts">
-        <section class="report-chart"><h2>Messages per day</h2>
+      <div class="report-charts inbox-statistics-grid">
+        <section class="report-chart inbox-daily-chart"><h2>Messages per day</h2>
           <svg viewBox="0 0 600 145" role="img" aria-label="Daily message counts in the last 30 days">
             <path d="M 12 114 H 590" stroke="currentColor" stroke-opacity=".3" fill="none"/>
             <?php $i=0;foreach($s['daily'] as $date=>$n):$h=100*$n/$peak;$x=12+$i*19; ?>
@@ -342,21 +337,16 @@ function render_inbox_statistics(): void {
             <?php $i++; endforeach; ?>
             <text x="12" y="133"><?=escape(array_key_first($s['daily']))?></text><text x="590" y="133" text-anchor="end"><?=escape(array_key_last($s['daily']))?></text>
           </svg>
-          <details class="analytics-daily"><summary>Daily counts</summary><div class="table-scroll"><table><thead><tr><th>Date</th><th>Messages</th></tr></thead><tbody>
-          <?php foreach(array_reverse($s['daily'],true) as $date=>$n): ?><tr><td><?=escape($date)?></td><td><?=$n?></td></tr><?php endforeach;?>
-          </tbody></table></div></details>
         </section>
-        <section class="report-chart"><h2>By form type</h2>
-          <?php foreach($s['kinds'] as $row): ?><div class="inbox-meter"><span><?=escape($labels[$row['kind']]??$row['kind'])?></span><meter min="0" max="<?=$total?>" value="<?=(int)$row['n']?>"><?=(int)$row['n']?></meter><strong><?=(int)$row['n']?></strong></div><?php endforeach;?>
-          <h2>Email delivery (technical)</h2>
-          <p>Accepted by Brevo: <?=(int)($s['delivery']['accepted']??0)?> · Pending: <?=(int)($s['delivery']['pending']??0)?> · Unconfirmed: <?=(int)($s['delivery']['unconfirmed']??0)?></p>
+        <section class="report-chart inbox-top-sources"><h2>Top 10 source pages</h2>
+          <?php if (!$s['sources']): ?><p class="muted">No source pages recorded.</p><?php else: ?>
+            <div class="table-scroll"><table><thead><tr><th>Source page</th><th>Messages</th></tr></thead><tbody>
+            <?php foreach($s['sources'] as $row): ?><tr><td><?=escape($row['title']?:$row['source_path'])?><small class="message-subline"><?=escape($row['source_path'])?></small></td><td><?=(int)$row['n']?></td></tr><?php endforeach; ?>
+            </tbody></table></div>
+          <?php endif; ?>
         </section>
       </div>
-      <h3>Top 10 source pages</h3>
-      <?php if (!$s['sources']): ?><p class="muted">No source pages recorded.</p><?php else: ?><div class="table-scroll"><table><thead><tr><th>Source page</th><th>Messages</th></tr></thead><tbody>
-      <?php foreach($s['sources'] as $row): ?><tr><td><?=escape($row['title']?:$row['source_path'])?><small class="message-subline"><?=escape($row['source_path'])?></small></td><td><?=(int)$row['n']?></td></tr><?php endforeach; ?>
-      </tbody></table></div><?php endif; ?>
-    <?php endif; ?></details><?php
+    </details><?php
 }
 
 function render_consents(): void {

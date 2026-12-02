@@ -171,7 +171,12 @@ dd{margin:.2rem 0;font-size:.88rem;overflow-wrap:anywhere}
 .danger{color:#a31b1b;border-color:#c88}
 
 .inbox-export{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
-.inbox-meter{display:grid;grid-template-columns:minmax(95px,1fr) 1fr auto;gap:.6rem;align-items:center;margin:.6rem 0}.inbox-meter meter{width:100%}.inbox-statistics .report-chart{border:1px solid var(--line);border-radius:8px}.inbox-statistics h3{margin-top:.75rem}
+.inbox-statistics .report-chart{border:1px solid var(--line);border-radius:8px}
+.inbox-statistics{container-type:inline-size;container-name:message-stats}
+.inbox-statistics-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;align-items:start}
+.inbox-top-sources th,.inbox-top-sources td{padding:.45rem .5rem}
+.inbox-top-sources th:last-child,.inbox-top-sources td:last-child{text-align:right}
+@container message-stats (max-width:620px){.inbox-statistics-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* Messages: one compact filter row when the available panel width permits. */
 .inbox-panel{container-type:inline-size;container-name:messages}

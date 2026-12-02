@@ -73,7 +73,14 @@ $footer=substr($listing,strpos($listing,'class="inbox-list-footer"'));
 check(str_contains($footer,'name="q" value="Pickup from Ben Gurion"'),'Footer forms preserve search');
 check(str_contains($footer,'name="sort" value="oldest"'),'Footer forms preserve sort');
 check(array_sum(inbox_statistics()['daily'])===1,'Daily counts include archived message');
-check((int)inbox_statistics()['kinds'][0]['n']===1,'Form breakdown includes archive');
+$statistics=inbox_statistics();
+check(count($statistics['daily'])===30,'Statistics retain the 30-day window');
+check(count($statistics['sources'])===1 && (int)$statistics['sources'][0]['n']===1,'Source ranking includes archived message');
+check(array_keys($statistics)===['daily','sources'],'Statistics only query chart and source ranking');
+check(str_contains($listing,'class="report-chart inbox-daily-chart"') && str_contains($listing,'class="report-chart inbox-top-sources"'),'Statistics contain exactly the requested chart and ranking panels');
+check(substr_count($listing,'class="report-chart inbox-')===2,'Exactly two statistics sub-panels');
+check(strpos($listing,'Messages per day')<strpos($listing,'Top 10 source pages'),'Daily chart precedes source ranking');
+check(!str_contains($listing,'By form type') && !str_contains($listing,'Daily counts') && !str_contains($listing,'Email delivery (technical)'),'Removed redundant statistics are not rendered');
 check(count(enquiry_export_rows($identity,['q'=>'Pickup from Ben Gurion']))===1,'Export uses same search filters');
 check(count(enquiry_export_rows($identity,['q'=>'not present in fixture']))===0,'Export excludes nonmatching messages');
 $denied=false;try{enquiry_export_rows(['role'=>'viewer'],[]);}catch(\RuntimeException $e){$denied=true;}
