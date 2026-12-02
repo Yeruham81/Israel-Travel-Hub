@@ -98,7 +98,9 @@ render_header('Dashboard', $identity, 'dashboard');
 render_dashboard($identity);
 render_footer($identity);
 $html = ob_get_clean();
-check(str_contains($html, 'Dashboard') && str_contains($html, 'New messages'), 'Dashboard renders live database data');
+check(str_contains($html, 'Dashboard') && str_contains($html, 'Messages today') && str_contains($html, 'All enquiries'), 'Dashboard renders monitoring metrics');
+check(!str_contains($html, 'New messages'), 'Dashboard no longer tracks processing status');
+check(query_count('admin_enquiries') === 0, 'Dashboard archive is empty after deleting the test message');
 check(!str_contains($html, 'Test-Only-Secure-Passphrase'), 'Passwords never render');
 
 $github = github_recent_runs();
