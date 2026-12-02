@@ -41,17 +41,8 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
 </aside>
 <div class="work-area">
 <header class="topbar"><div><span class="eyebrow">Site operations</span><h1><?=escape($title)?></h1></div>
-<div class="topbar-right">
-<?php if ($page==='inbox' && ($user['role']??'')==='owner'): $mode=turnstile_mode(); $ready=turnstile_ready(); ?>
-  <form method="post" action="/admin/?page=inbox" class="inbox-spam-protection" aria-label="Turnstile spam protection">
-    <?=csrf_field()?><input type="hidden" name="action" value="set_turnstile">
-    <input type="hidden" name="enabled" value="<?=$mode==='off'?'true':'false'?>">
-    <span class="turnstile-status" title="<?=!$ready?'Setup incomplete':($mode==='on'?'Spam protection enabled':($mode==='off'?'Spam protection disabled':'Configuration unavailable'))?>"><?=escape($mode==='on'?'Enabled':($mode==='off'?'Disabled':'Unavailable'))?><?=!$ready?' · Setup incomplete':''?></span>
-    <button class="secondary" type="submit" <?=$mode==='off'&&!$ready?'disabled':''?>><?=$mode==='off'?'Enable Turnstile':'Disable Turnstile'?></button>
-  </form>
-<?php endif; ?>
 <div class="account"><span class="avatar"><?=escape(strtoupper(substr((string)$user['username'],0,1)))?></span><span class="account-label"><?=escape($user['username'])?><small><?=escape(ucwords(str_replace('_',' ',(string)$user['role'])))?></small></span>
-<form method="post" action="/admin/"><?=csrf_field()?><input type="hidden" name="action" value="logout"><button class="logout" type="submit">Sign out</button></form></div></div></header>
+<form method="post" action="/admin/"><?=csrf_field()?><input type="hidden" name="action" value="logout"><button class="logout" type="submit">Sign out</button></form></div></header>
 <div class="main-content">
 <?php if ($flash = consume_notice()): ?>
 <?php render_admin_notice((string)$flash['message'],(string)$flash['type']); ?>
@@ -172,6 +163,14 @@ function render_inbox(array $user): void {
       <?php foreach (['total'=>'Total messages','today'=>'Today','week'=>'Last 7 days','month'=>'Last 30 days'] as $key=>$label): ?>
       <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format((int)($stats[$key]??0))?></strong></div>
       <?php endforeach; ?>
+      <?php if (($user['role']??'')==='owner'): $mode=turnstile_mode(); $ready=turnstile_ready(); ?>
+      <form method="post" action="/admin/?page=inbox" class="inbox-spam-protection" aria-label="Turnstile spam protection">
+        <?=csrf_field()?><input type="hidden" name="action" value="set_turnstile">
+        <input type="hidden" name="enabled" value="<?=$mode==='off'?'true':'false'?>">
+        <span class="turnstile-status" title="<?=!$ready?'Setup incomplete':($mode==='on'?'Spam protection enabled':($mode==='off'?'Spam protection disabled':'Configuration unavailable'))?>"><?=escape($mode==='on'?'Enabled':($mode==='off'?'Disabled':'Unavailable'))?><?=!$ready?' · Setup incomplete':''?></span>
+        <button class="secondary" type="submit" <?=$mode==='off'&&!$ready?'disabled':''?>><?=$mode==='off'?'Enable Turnstile':'Disable Turnstile'?></button>
+      </form>
+      <?php endif; ?>
     </div>
     <?php render_inbox_statistics(); ?>
     <section class="panel inbox-panel">

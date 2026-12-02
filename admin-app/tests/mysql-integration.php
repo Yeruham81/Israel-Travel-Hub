@@ -72,13 +72,17 @@ check(str_contains($listing,'Export filtered CSV'),'Owner export available');
 ob_start();
 render_header('Messages',$identity,'inbox');
 $inboxHeader=ob_get_clean();
-check(turnstile_mode()==='off' && str_contains($inboxHeader,'Enable Turnstile'),'Spam protection defaults off in Messages header');
-check(substr_count($inboxHeader,'class="inbox-spam-protection"')===1 && strpos($inboxHeader,'class="inbox-spam-protection"')<strpos($inboxHeader,'</header>'),'Single Turnstile control within topbar');
-check(!str_contains($listing,'set_turnstile'),'No extra spam protection panel in message list');
+check(!str_contains($inboxHeader,'set_turnstile'),'Account topbar has no Turnstile control');
+check(turnstile_mode()==='off' && str_contains($listing,'Enable Turnstile'),'Spam protection defaults off');
+$statGrid=strpos($listing,'class="stat-grid compact"');
+$lastCard=strpos($listing,'Last 30 days',$statGrid);
+$toggle=strpos($listing,'class="inbox-spam-protection"');
+$statistics=strpos($listing,'class="panel report-status inbox-statistics"');
+check($statGrid!==false && $lastCard!==false && $toggle!==false && $statistics!==false && $statGrid<$lastCard && $lastCard<$toggle && $toggle<$statistics && substr_count($listing,'class="inbox-spam-protection"')===1,'Single Turnstile control follows four summary cards before detailed statistics');
 ob_start();
-render_header('Messages',array_replace($identity,['role'=>'viewer']),'inbox');
-$viewerHeader=ob_get_clean();
-check(!str_contains($viewerHeader,'set_turnstile'),'Viewer does not see Turnstile control');
+render_inbox(array_replace($identity,['role'=>'viewer']));
+$viewerListing=ob_get_clean();
+check(!str_contains($viewerListing,'set_turnstile'),'Viewer does not see Turnstile control');
 check(!turnstile_ready(),'No production keys or deployment markers in CI');
 try { turnstile_write_mode(['role'=>'viewer','id'=>1],true); check(false,'Viewer cannot change spam protection'); } catch (\RuntimeException $e) {}
 try { turnstile_write_mode($identity,true); check(false,'Owner cannot enable before installation'); } catch (\RuntimeException $e) {}
