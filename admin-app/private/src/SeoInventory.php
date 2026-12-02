@@ -91,7 +91,7 @@ function seo_schema_types(mixed $node,array &$types): void {
 }
 
 /** Extract actual static HTML metadata. Never execute or emit source markup. */
-function seo_parse_html(string $html): array {
+function seo_parse_html(string $html,bool $summaryOnly=false): array {
     if (!class_exists(\DOMDocument::class)) throw new RuntimeException('The PHP DOM extension is required for the SEO inventory.');
     $doc=new \DOMDocument('1.0','UTF-8');
     $old=libxml_use_internal_errors(true);
@@ -104,6 +104,12 @@ function seo_parse_html(string $html): array {
     $lower=fn($attr)=>"translate(@".$attr.", 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')";
     $meta=fn($attr,$key)=>seo_attr_values($xp,'/html/head/meta['.$lower($attr)."='".$key."']",'content');
     $canonical=seo_attr_values($xp,"/html/head/link[contains(concat(' ',normalize-space(".$lower('rel')."),' '),' canonical ')]",'href');
+    if ($summaryOnly) return [
+        'title'=>seo_node_text($xp,'/html/head/title'),
+        'description'=>$meta('name','description'),
+        'robots'=>$meta('name','robots'),
+        'googlebot'=>$meta('name','googlebot'),
+    ];
     $types=[];$schemaCount=0;$schemaInvalid=0;
     foreach ($xp->query("//script[".$lower('type')."='application/ld+json']") as $script) {
         $schemaCount++;
@@ -135,4 +141,102 @@ function seo_published_page(string $root,string $path,array $paths): array {
     if (!seo_page_path($path) || !in_array($path,$paths,true)) throw new RuntimeException('Select a page from the published sitemap.');
     $relative=ltrim($path,'/').'index.html';
     return seo_parse_html(seo_read_file($root,$relative,SEO_HTML_LIMIT));
+}
+
+
+/** Categories are inferred from the actual sitemap path, never maintained as a second URL registry. */
+function seo_category(string $path): string {
+    if ($path==='/') return 'home';
+    $first=explode('/',trim($path,'/'))[0];
+    return match($first) {
+        'privacy-policy','terms-of-use'=>'legal',
+        'about-me'=>'about',
+        default=>$first,
+    };
+}
+function seo_category_label(string $category): string {
+    return match($category) {
+        'home'=>'Homepage','legal'=>'Legal pages','about'=>'About me',
+        'airport-transfers'=>'Airport transfers','private-driver-in-israel'=>'Private driver',
+        'shore-excursions'=>'Shore excursions','travel-blog'=>'Travel blog',
+        'car-rental'=>'Car rental',
+        default=>ucwords(str_replace('-',' ',$category)),
+    };
+}
+function seo_categories(array $paths): array {
+    $categories=[];
+    foreach ($paths as $path) { $key=seo_category($path);$categories[$key]=seo_category_label($key); }
+    natcasesort($categories);return $categories;
+}
+function seo_has_value(array $values): bool {
+    foreach ($values as $value) if (trim($value)!=='') return true;
+    return false;
+}
+function seo_has_noindex(array $values): bool {
+    foreach ($values as $value) if (preg_match('/(?:^|[\s,;:])(?:noindex|none)(?:$|[\s,;])/i',$value)) return true;
+    return false;
+}
+/** Read each local page once per list request; retain only small metadata arrays. No persistent cache. */
+function seo_inventory(string $root,array $paths): array {
+    $rows=[];$bytes=0;$deadline=microtime(true)+8.0;
+    foreach ($paths as $path) {
+        $row=['path'=>$path,'category'=>seo_category($path),'title'=>[],'description'=>[],'robots'=>[],'googlebot'=>[],'error'=>null];
+        if (!seo_page_path($path)) { $row['error']='Unsupported page path.'; }
+        elseif ($bytes>=96_000_000 || microtime(true)>$deadline) { $row['error']='Not read: request scan limit reached.'; }
+        else {
+            try {
+                $html=seo_read_file($root,ltrim($path,'/').'index.html',min(SEO_HTML_LIMIT,96_000_000-$bytes));
+                $bytes+=strlen($html);
+                $row=array_replace($row,seo_parse_html($html,true));
+                unset($html);
+            } catch (RuntimeException $e) { $row['error']=$e->getMessage(); }
+        }
+        $rows[]=$row;
+    }
+    return $rows;
+}
+function seo_inventory_counts(array $rows): array {
+    $counts=['total'=>count($rows),'read'=>0,'missing'=>0,'noindex'=>0,'unread'=>0];
+    foreach ($rows as $row) {
+        if ($row['error']!==null) { $counts['unread']++;continue; }
+        $counts['read']++;
+        if (!seo_has_value($row['title']) || !seo_has_value($row['description'])) $counts['missing']++;
+        if (seo_has_noindex(array_merge($row['robots'],$row['googlebot']))) $counts['noindex']++;
+    }
+    return $counts;
+}
+function seo_list_filters(array $query,array $categories): array {
+    $q=is_string($query['q']??null)?trim($query['q']):'';
+    $q=function_exists('mb_substr')?mb_substr($q,0,200,'UTF-8'):substr($q,0,200);
+    $category=is_string($query['category']??null)&&isset($categories[$query['category']])?$query['category']:'';
+    $sort=in_array($query['sort']??null,['path','title','description','robots'],true)?$query['sort']:'path';
+    $dir=($query['dir']??null)==='desc'?'desc':'asc';
+    $size=filter_var($query['size']??25,FILTER_VALIDATE_INT);
+    if (!in_array($size,[25,50,100,200],true)) $size=25;
+    $p=filter_var($query['p']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>5000]])?:1;
+    return ['q'=>$q,'category'=>$category,'sort'=>$sort,'dir'=>$dir,'size'=>$size,'p'=>$p];
+}
+function seo_sort_value(array $row,string $key): string {
+    return $key==='path'?$row['path']:implode(' · ',$key==='robots'?array_merge($row['robots'],$row['googlebot']):$row[$key]);
+}
+function seo_list_results(array $rows,array $filters): array {
+    $matches=array_values(array_filter($rows,static function($row) use ($filters) {
+        if ($filters['category']!=='' && $row['category']!==$filters['category']) return false;
+        if ($filters['q']==='') return true;
+        $haystack=implode(' ',[$row['path'],seo_category_label($row['category']),implode(' ',$row['title']),implode(' ',$row['description']),implode(' ',$row['robots']),implode(' ',$row['googlebot'])]);
+        return function_exists('mb_stripos')?mb_stripos($haystack,$filters['q'],0,'UTF-8')!==false:stripos($haystack,$filters['q'])!==false;
+    }));
+    usort($matches,static function($a,$b) use ($filters) {
+        $key=$filters['sort'];
+        $av=seo_sort_value($a,$key);$bv=seo_sort_value($b,$key);
+        if ($key!=='path') {
+            $am=$a['error']!==null||trim($av)==='';$bm=$b['error']!==null||trim($bv)==='';
+            if ($am!==$bm) return $am?1:-1;
+        }
+        $order=strnatcasecmp($av,$bv);
+        return $order!==0?($filters['dir']==='desc'?-$order:$order):strcmp($a['path'],$b['path']);
+    });
+    $total=count($matches);$pages=max(1,(int)ceil($total/$filters['size']));
+    $p=min($pages,$filters['p']);$offset=($p-1)*$filters['size'];
+    return ['rows'=>array_slice($matches,$offset,$filters['size']),'total'=>$total,'pages'=>$pages,'p'=>$p,'from'=>$total?$offset+1:0,'to'=>min($total,$offset+$filters['size'])];
 }

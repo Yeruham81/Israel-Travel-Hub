@@ -398,19 +398,60 @@ function render_seo_values(array $values): void {
     }
 }
 function render_seo(): void {
-    $root=seo_webroot();$paths=[];$error=null;$pageError=null;$data=null;$selected='';
+    $root=seo_webroot();$paths=[];$error=null;$pageError=null;$data=null;$selected=null;
     try { $paths=seo_sitemap_paths($root); }
     catch (\RuntimeException $e) { $error=$e->getMessage(); }
-    if (!$error) {
+    $categories=seo_categories($paths);
+    $filters=seo_list_filters($_GET,$categories);
+    $nav=static fn(array $changes=[])=>'/admin/?'.http_build_query(['page'=>'seo']+array_replace($filters,$changes));
+    $sortLink=static fn(string $key)=>$nav(['sort'=>$key,'dir'=>$filters['sort']===$key&&$filters['dir']==='asc'?'desc':'asc','p'=>1]);
+    if ($error===null) {
+        $inventory=seo_inventory($root,$paths);$counts=seo_inventory_counts($inventory);
+        $list=seo_list_results($inventory,$filters);$filters['p']=$list['p'];
         $choice=$_GET['inspect']??null;
-        $selected=$choice===null?(in_array('/',$paths,true)?'/':$paths[0]):(is_string($choice)?$choice:'');
-        try { $data=seo_published_page($root,$selected,$paths); }
-        catch (\RuntimeException $e) { $pageError=$e->getMessage(); }
+        if ($choice!==null) {
+            $selected=is_string($choice)?$choice:'';
+            try { $data=seo_published_page($root,$selected,$paths); }
+            catch (\RuntimeException $e) { $pageError=$e->getMessage(); }
+        }
     }
-    ?><div class="notice-strip"><strong>Published SEO</strong><span> Read directly from the deployed sitemap and static HTML on this server. No changes are made to the public website.</span></div>
-    <section class="panel"><div class="panel-heading"><h2>Published pages</h2><?php if (!$error): ?><span class="small-muted"><?=count($paths)?> sitemap URLs</span><?php endif; ?></div>
-      <?php if ($error): ?><p class="empty-state"><?=escape($error)?></p><?php else: ?>
-      <form class="seo-inspect-form" method="get" action="/admin/"><input type="hidden" name="page" value="seo"><label>Page URL<select name="inspect" required><?php if (!in_array($selected,$paths,true)): ?><option value="" selected disabled>Select a page</option><?php endif; ?><?php foreach ($paths as $path): ?><option value="<?=escape($path)?>" <?=$path===$selected?'selected':''?>><?=escape($path)?></option><?php endforeach; ?></select></label><button type="submit" class="primary">View SEO</button></form>
+    ?><div class="notice-strip"><strong>Published SEO</strong><span> Metadata read from the deployed sitemap and static HTML. No changes are made to the public website.</span></div>
+    <?php if ($error!==null): ?><section class="panel"><h2>Published pages</h2><p class="empty-state"><?=escape($error)?></p></section><?php else: ?>
+    <div class="stat-grid seo-stat-grid">
+      <?php foreach ([['Total pages',$counts['total'],'URLs in sitemap'],['Pages read',$counts['read'],'Published HTML available'],['Missing metadata',$counts['missing'],'Title or description absent / empty'],['Noindex directives',$counts['noindex'],'Robots or Googlebot meta tag']] as [$label,$value,$note]): ?>
+        <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format($value)?></strong><span class="stat-note"><?=escape($note)?></span></div>
+      <?php endforeach; ?>
+    </div>
+    <?php if ($counts['unread']): ?><p class="alert alert-error" role="status"><?=number_format($counts['unread'])?> page(s) could not be read. Metadata counts cover only the pages successfully read.</p><?php endif; ?>
+    <section class="panel seo-list-panel"><div class="panel-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span></div>
+      <form class="seo-list-filters" method="get" action="/admin/">
+        <input type="hidden" name="page" value="seo"><input type="hidden" name="sort" value="<?=escape($filters['sort'])?>"><input type="hidden" name="dir" value="<?=escape($filters['dir'])?>">
+        <label>Search<input name="q" value="<?=escape($filters['q'])?>" placeholder="URL, title or description" maxlength="200"></label>
+        <label>Category<select name="category"><option value="">All categories</option><?php foreach ($categories as $key=>$label): ?><option value="<?=escape($key)?>" <?=$filters['category']===$key?'selected':''?>><?=escape($label)?></option><?php endforeach; ?></select></label>
+        <label>Rows per page<select name="size"><?php foreach ([25,50,100,200] as $size): ?><option value="<?=$size?>" <?=$filters['size']===$size?'selected':''?>><?=$size?></option><?php endforeach; ?></select></label>
+        <div class="seo-filter-actions"><button type="submit" class="secondary">Apply</button><a href="/admin/?page=seo">Clear</a></div>
+      </form>
+      <?php if (!$list['rows']): ?><p class="empty-state">No matching pages.</p><?php else: ?><div class="table-scroll"><table class="seo-pages-table">
+        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description','robots'=>'Robots'] as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>"><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Details</th></tr></thead>
+        <tbody><?php foreach ($list['rows'] as $row): ?>
+          <tr><td><a class="seo-path-link" href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=escape($row['path'])?></a><small class="seo-category-label"><?=escape(seo_category_label($row['category']))?></small></td>
+          <?php if ($row['error']!==null): ?><td colspan="3"><span class="small-muted"><?=escape($row['error'])?></span></td><?php else: ?>
+          <td><?php render_seo_values($row['title']); ?></td><td><?php render_seo_values($row['description']); ?></td>
+          <td><?php render_seo_values($row['robots']); ?><?php if ($row['googlebot']): ?><small>Googlebot:</small><?php render_seo_values($row['googlebot']); ?><?php endif; ?></td><?php endif; ?>
+          <td><a href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>">View SEO</a></td></tr>
+        <?php endforeach; ?></tbody>
+      </table></div><?php endif; ?>
+      <div class="seo-list-footer"><span class="small-muted">Showing <?=number_format($list['from'])?>–<?=number_format($list['to'])?> of <?=number_format($list['total'])?> pages</span>
+        <div class="seo-page-controls" aria-label="SEO table pagination">
+        <?php if ($list['p']>1): ?><a class="secondary" href="<?=escape($nav(['p'=>1]))?>">First</a><a class="secondary" href="<?=escape($nav(['p'=>$list['p']-1]))?>">Previous</a><?php endif; ?>
+        <span class="small-muted">Page <?=$list['p']?> of <?=$list['pages']?></span>
+        <?php if ($list['p']<$list['pages']): ?><a class="secondary" href="<?=escape($nav(['p'=>$list['p']+1]))?>">Next</a><a class="secondary" href="<?=escape($nav(['p'=>$list['pages']]))?>">Last</a><?php endif; ?>
+        </div>
+      </div>
+      <p class="small-muted">Source: deployed HTML. Noindex is a detected meta directive, not Google indexing status. Other SEO checks will be added separately.</p>
+    </section>
+    <?php if ($selected!==null): ?><section class="panel" id="seo-details">
+      <div class="panel-heading"><h2>Page SEO details</h2><a href="<?=escape($nav(['p'=>$list['p']]))?>">Close details</a></div>
       <?php if ($pageError): ?><p class="empty-state"><?=escape($pageError)?></p><?php endif; ?>
       <?php if ($data!==null): ?>
       <div class="panel-heading seo-page-heading"><h3>Current page metadata</h3><a href="<?=escape(SEO_PUBLIC_ORIGIN.$selected)?>" target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
@@ -422,9 +463,9 @@ function render_seo(): void {
       <tr><th scope="row">Sitemap</th><td>Listed</td></tr>
       </tbody></table></div>
       <p class="small-muted">Source: deployed HTML, not a live HTTP or Google indexing check. Missing tags are reported as absent; no inferred values are substituted.</p>
-      <?php endif; ?><?php endif; ?>
-    </section>
-    <details class="panel seo-legacy"><summary>Existing SEO proposal workspace (not published)</summary><?php
+      <?php endif; ?>
+    </section><?php endif; ?><?php endif; ?>
+    <details class="panel seo-legacy" <?=is_string($_GET['edit']??null)&&$_GET['edit']!==''?'open':''?>><summary>Existing SEO proposal workspace (not published)</summary><?php
     render_seo_proposals();
     ?></details><?php
 }
