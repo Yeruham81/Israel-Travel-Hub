@@ -18,9 +18,10 @@ not appear in Messages. The original sender is called once by the wrapper,
 and its result or exception is preserved. Persistent idempotency and shared
 rate-limit improvements are a later slice, not implemented here.
 
-Before enabling: inspect the actual server `shared.php` (without secrets),
-verify exact original hash, test a copy of the full handler with mocked
-provider and disposable database, review deployment separately, back up the
+The supplied `quote.php` and `shared.php` are frozen as non-deployed test
+fixtures; CI verifies their hashes, applies the patch and exercises the full
+handler with mocked Brevo, synthetic form-options and disposable MySQL.
+Before enabling: verify exact current server hashes, review deployment separately, back up the
 original file outside webroot, lint and validate the patch against the current
 server file. Do not apply if the hash differs. The admin deploy workflow
 must install the updated private code first. No unreviewed live patching.
