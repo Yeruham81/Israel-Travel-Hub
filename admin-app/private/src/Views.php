@@ -301,7 +301,6 @@ function render_inbox_statistics(): void {
     $s=inbox_statistics();
     $peak=max(1,...array_values($s['daily']));
     ?><details class="panel report-status inbox-statistics"><summary>Message statistics · Last 30 days</summary>
-    <p class="muted">All recorded messages in this period, independent of the table filters. Deleted messages are excluded.</p>
       <div class="report-charts inbox-statistics-grid">
         <section class="report-chart inbox-daily-chart"><h2>Messages per day</h2>
           <svg viewBox="0 0 600 145" role="img" aria-label="Daily message counts in the last 30 days">
@@ -311,6 +310,7 @@ function render_inbox_statistics(): void {
             <?php $i++; endforeach; ?>
             <text x="12" y="133"><?=escape(array_key_first($s['daily']))?></text><text x="590" y="133" text-anchor="end"><?=escape(array_key_last($s['daily']))?></text>
           </svg>
+          <p class="inbox-chart-note">Deleted messages are excluded.</p>
         </section>
         <section class="report-chart inbox-top-sources"><h2>Top 10 source pages</h2>
           <?php if (!$s['sources']): ?><p class="muted">No source pages recorded.</p><?php else: ?>

@@ -85,6 +85,7 @@ check(array_keys($statistics)===['daily','sources'],'Statistics only query chart
 check(str_contains($listing,'class="report-chart inbox-daily-chart"') && str_contains($listing,'class="report-chart inbox-top-sources"'),'Statistics contain exactly the requested chart and ranking panels');
 check(substr_count($listing,'class="report-chart inbox-')===2,'Exactly two statistics sub-panels');
 check(strpos($listing,'Messages per day')<strpos($listing,'Top 10 source pages'),'Daily chart precedes source ranking');
+check(str_contains($listing,'</svg>'."\n".'          <p class="inbox-chart-note">Deleted messages are excluded.</p>') && !str_contains($listing,'independent of the table filters'),'Short exclusion note appears immediately below chart');
 check(!str_contains($listing,'By form type') && !str_contains($listing,'Daily counts') && !str_contains($listing,'Email delivery (technical)'),'Removed redundant statistics are not rendered');
 check(count(enquiry_export_rows($identity,['q'=>'Pickup from Ben Gurion']))===1,'Export uses same search filters');
 check(count(enquiry_export_rows($identity,['q'=>'not present in fixture']))===0,'Export excludes nonmatching messages');
