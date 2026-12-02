@@ -161,6 +161,8 @@ jobs:
           grep -q 'Social share preview' "$tmp/seo-details"
           grep -q 'Reset to published values' "$tmp/seo-details"
           grep -q 'Preview only' "$tmp/seo-details"
+          grep -q 'Save &amp; Publish' "$tmp/seo-details"
+          grep -q 'Configure the private GitHub SEO write token to publish' "$tmp/seo-details"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-search" "$url?page=seo&q=not-a-matching-page"
           grep -q 'No matching pages' "$tmp/seo-search"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/invalid-seo" "$url?page=seo&inspect=%2Fadmin%2F"

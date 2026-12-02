@@ -4,6 +4,7 @@ namespace ITH\Admin;
 
 require_once __DIR__.'/Redirects.php';
 require_once __DIR__.'/SeoInventory.php';
+require_once __DIR__.'/SeoPublish.php';
 
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
@@ -401,27 +402,29 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
     $fields=seo_preview_fields($metadata);
     $images=seo_image_choices($root,$inventory,$metadata['og_image']);
     $currentImage=seo_existing_image_url($root,$metadata['og_image'][0]??'');
+    $commit=seo_published_commit();
+    $canPublish=seo_publish_allowed($user)&&seo_publish_token()!==''&&$commit!==null;
     $ambiguous=false;
     foreach (['title','description','og_title','og_description','og_image','robots'] as $key) if (count($metadata[$key])>1) $ambiguous=true;
     ?><div class="seo-preview-editor" data-seo-editor id="seo-edit">
-      <div class="panel-heading"><h3>Edit SEO fields</h3><span class="small-muted">Preview only</span></div>
-      <p class="small-muted">Start from published metadata. Edits stay in this browser until you leave the page; saving and publishing will be connected in phase 5.</p>
+      <div class="panel-heading"><h3>Edit SEO fields</h3><span class="small-muted"><?=$canPublish&&!$ambiguous?'GitHub publication':'Preview only'?></span></div>
+      <p class="small-muted">Start from published metadata. Save &amp; Publish commits changed fields to MAIN; the public site changes only after successful validation and deployment.</p>
+      <?php if (!$canPublish): ?><p class="small-muted"><?=!seo_publish_allowed($user)?'Only administrators may publish.':(seo_publish_token()===''?'Configure the private GitHub SEO write token to publish.':'A verified static deployment is required before publishing.')?></p><?php endif; ?>
       <?php if ($ambiguous): ?><p class="alert alert-error">Duplicate tags detected. The editor uses the first value; the complete published values are listed below.</p><?php endif; ?>
       <div class="seo-editor-layout">
-        <div class="editor-form seo-editor-fields">
-          <label>Meta title<input type="text" data-seo-field="title" data-seo-count-min="50" data-seo-count-max="60" value="<?=escape($fields['title'])?>"><small data-seo-counter="title"><?=seo_preview_length($fields['title'])?> characters · suggested 50–60</small></label>
-          <label>Meta description<textarea data-seo-field="description" data-seo-count-min="120" data-seo-count-max="160" rows="4"><?=escape($fields['description'])?></textarea><small data-seo-counter="description"><?=seo_preview_length($fields['description'])?> characters · suggested 120–160</small></label>
-          <label>Open Graph title<input type="text" data-seo-field="og_title" data-seo-count-min="0" data-seo-count-max="60" value="<?=escape($fields['og_title'])?>"><small data-seo-counter="og_title"><?=seo_preview_length($fields['og_title'])?> characters · suggested up to 60</small></label>
-          <label>Open Graph description<textarea data-seo-field="og_description" data-seo-count-min="0" data-seo-count-max="160" rows="3"><?=escape($fields['og_description'])?></textarea><small data-seo-counter="og_description"><?=seo_preview_length($fields['og_description'])?> characters · suggested up to 160</small></label>
-          <label>Open Graph image<select data-seo-field="og_image">
-            <option value="" <?=$currentImage===null?'selected':''?>><?=$currentImage===null?'Keep current image (no local preview)':'No image in preview'?></option>
+        <form class="editor-form seo-editor-fields" method="post" action="/admin/?page=seo" data-seo-publish>
+          <?=csrf_field()?><input type="hidden" name="action" value="publish_seo"><input type="hidden" name="page_path" value="<?=escape($path)?>"><input type="hidden" name="published_commit" value="<?=escape($commit??'')?>"><input type="hidden" name="baseline" value="<?=escape(seo_metadata_fingerprint($metadata))?>">
+          <label>Meta title<input type="text" name="title" data-seo-field="title" data-seo-count-min="50" data-seo-count-max="60" value="<?=escape($fields['title'])?>"><small data-seo-counter="title"><?=seo_preview_length($fields['title'])?> characters · suggested 50–60</small></label>
+          <label>Meta description<textarea name="description" data-seo-field="description" data-seo-count-min="120" data-seo-count-max="160" rows="4"><?=escape($fields['description'])?></textarea><small data-seo-counter="description"><?=seo_preview_length($fields['description'])?> characters · suggested 120–160</small></label>
+          <label>Open Graph title<input type="text" name="og_title" data-seo-field="og_title" data-seo-count-min="0" data-seo-count-max="60" value="<?=escape($fields['og_title'])?>"><small data-seo-counter="og_title"><?=seo_preview_length($fields['og_title'])?> characters · suggested up to 60</small></label>
+          <label>Open Graph description<textarea name="og_description" data-seo-field="og_description" data-seo-count-min="0" data-seo-count-max="160" rows="3"><?=escape($fields['og_description'])?></textarea><small data-seo-counter="og_description"><?=seo_preview_length($fields['og_description'])?> characters · suggested up to 160</small></label>
+          <label>Open Graph image<select name="og_image" data-seo-field="og_image">
+            <option value="" <?=$currentImage===null?'selected':''?>>Keep current image</option>
             <?php foreach ($images as $url=>$label): ?><option value="<?=escape($url)?>" <?=$url===$currentImage?'selected':''?>><?=escape($label)?></option><?php endforeach; ?>
           </select><small>Existing local images used in published Open Graph tags.</small></label>
-          <label>Robots<select data-seo-field="robots"><?php foreach (seo_preview_robot_options($user) as $value=>$label): ?><option value="<?=escape($value)?>"><?=escape($label)?></option><?php endforeach; ?></select>
-            <small>Current: <?=escape($metadata['robots']?implode(' · ',$metadata['robots']):'Not present')?></small></label>
-          <p data-seo-noindex-warning class="seo-editor-warning" hidden>Noindex can prevent the page from appearing in search results. Sitemap and publishing consistency must be checked before applying this change.</p>
-          <div><button class="secondary" type="button" data-seo-reset>Reset to published values</button></div>
-        </div>
+          <label>Robots<input value="<?=escape($metadata['robots']?implode(' · ',$metadata['robots']):'Not present')?>" readonly><small>Protected: sitemap pages must remain indexable under the current publication policy.</small></label>
+          <div class="seo-publish-actions"><button class="primary" type="submit" <?=$canPublish&&!$ambiguous?'':'disabled'?>>Save &amp; Publish</button><button class="secondary" type="button" data-seo-reset>Reset to published values</button></div>
+        </form>
         <div class="seo-preview-column">
           <section class="seo-preview-card"><h4>Search result preview</h4><div class="seo-search-site">Israel Taxi &amp; Travel</div><div class="seo-preview-url"><?=escape(SEO_PUBLIC_ORIGIN.$path)?></div>
             <div class="seo-search-title" data-seo-preview="title"><?=escape($fields['title']?:'No title')?></div>
@@ -433,7 +436,7 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
             </div>
             <div class="seo-share-content"><div class="seo-preview-url">www.israel-taxi.com</div><strong data-seo-preview="og_title"><?=escape($fields['og_title']?:'No Open Graph title')?></strong><p data-seo-preview="og_description"><?=escape($fields['og_description']?:'No Open Graph description')?></p></div>
             <small>Illustrative only. Social platforms can render cards differently.</small></section>
-          <p class="small-muted">Character ranges are editorial guidance, not fixed search-engine limits. No field is published or saved by this preview.</p>
+          <p class="small-muted">Character ranges are editorial guidance. Production validation limits descriptions to 160 characters and checks neutral wording, unique titles and other SEO invariants.</p>
         </div>
       </div>
     </div><?php

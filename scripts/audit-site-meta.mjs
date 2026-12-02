@@ -5,7 +5,7 @@
  * Missing/duplicate head elements, long descriptions and non-neutral search
  * snippets fail the build; title length advice remains editorial guidance.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
 
@@ -15,7 +15,36 @@ const asFile = (root, pathname) =>
 const namedPageExceptions = new Set(["/about-me/", "/privacy-policy/", "/terms-of-use/"]);
 const firstPerson = /\b(?:i|my|mine|myself|me|we|our|ours|ourselves)\b/i;
 
-export function auditSiteMeta({ root, paths }) {
+export function auditSiteMeta({ root, paths, overrides = {} }) {
+  const allowedFields = new Set(["title", "description", "og_title", "og_description", "og_image"]);
+  if (!overrides || typeof overrides !== "object" || Array.isArray(overrides))
+    throw new Error("Invalid SEO override registry");
+  const knownPaths = new Set(paths);
+  for (const [path, fields] of Object.entries(overrides)) {
+    if (
+      !knownPaths.has(path) ||
+      !fields ||
+      typeof fields !== "object" ||
+      Array.isArray(fields) ||
+      !Object.keys(fields).length
+    )
+      throw new Error("Invalid SEO override path: " + path);
+    for (const [key, value] of Object.entries(fields)) {
+      if (!allowedFields.has(key) || typeof value !== "string" || !value.trim())
+        throw new Error("Invalid SEO override field: " + path + " / " + key);
+      if (key === "og_image") {
+        if (
+          !/^\/(?:images|assets)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:webp|avif|png|jpe?g|gif)$/i.test(
+            value,
+          ) ||
+          !existsSync(join(root, value.slice(1)))
+        )
+          throw new Error("SEO override image is absent from the static export: " + path);
+      } else if (value.length > (key.includes("description") ? 160 : 140)) {
+        throw new Error("SEO override text exceeds storage limit: " + path + " / " + key);
+      }
+    }
+  }
   const critical = [],
     advice = [],
     titles = new Map(),
@@ -42,10 +71,27 @@ export function auditSiteMeta({ root, paths }) {
     if (descriptionsOnPage.length !== 1 || !description)
       critical.push(pathname + ": expected one nonempty meta description");
     if (h1s.length !== 1) critical.push(pathname + ": expected one main H1; found " + h1s.length);
-    if (ogTitles.length !== 1 || ogTitles[0]?.getAttribute("content") !== title)
-      critical.push(pathname + ": og:title is missing or differs from title");
-    if (ogDescriptions.length !== 1 || ogDescriptions[0]?.getAttribute("content") !== description)
-      critical.push(pathname + ": og:description is missing or differs from description");
+    const override = overrides[pathname];
+    if (override?.title !== undefined && title !== override.title)
+      critical.push(pathname + ": published title differs from SEO override");
+    if (override?.description !== undefined && description !== override.description)
+      critical.push(pathname + ": published description differs from SEO override");
+    if (
+      ogTitles.length !== 1 ||
+      ogTitles[0]?.getAttribute("content") !== (override?.og_title ?? title)
+    )
+      critical.push(pathname + ": og:title differs from expected title");
+    if (
+      ogDescriptions.length !== 1 ||
+      ogDescriptions[0]?.getAttribute("content") !== (override?.og_description ?? description)
+    )
+      critical.push(pathname + ": og:description differs from expected description");
+    if (override?.og_image) {
+      const image = ogImages[0]?.getAttribute("content");
+      const pageUrl = doc.head.querySelector('link[rel="canonical"]')?.getAttribute("href");
+      if (!pageUrl || image !== new URL(override.og_image, pageUrl).href)
+        critical.push(pathname + ": og:image differs from SEO override");
+    }
     if (ogImages.length === 1 && ogImages[0]?.getAttribute("content")) withImages++;
     else advice.push(pathname + ": missing one social preview image");
     if (title) {

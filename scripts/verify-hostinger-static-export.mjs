@@ -945,7 +945,11 @@ console.log("Homepage and AboutPage structured data verified.");
 
 verifyStructuredData({ root, origin, paths, structuredNodes });
 if (editorial) verifyEditorialCardHeroes({ root, paths });
-auditSiteMeta({ root, paths });
+auditSiteMeta({
+  root,
+  paths,
+  overrides: JSON.parse(readFileSync("src/data/seo-overrides.json", "utf8")),
+});
 verifyPhotoCredits({ root, paths });
 verifyImageAlts({ root, paths });
 console.log(`Hostinger prerender verified: ${paths.size}/${paths.size} sitemap pages.`);

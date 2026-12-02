@@ -154,7 +154,7 @@ document.querySelectorAll('[data-seo-editor]').forEach(editor => {
   const preview = key => editor.querySelector('[data-seo-preview="' + key + '"]');
   const image = editor.querySelector('[data-seo-image]');
   const wrap = editor.querySelector('[data-seo-image-wrap]');
-  const warning = editor.querySelector('[data-seo-noindex-warning]');
+  const form = editor.querySelector('[data-seo-publish]');
   const allowedImages = new Set(Array.from(fields.get('og_image').options, option => option.value));
   const empty = {title:'No title',description:'No description',og_title:'No Open Graph title',og_description:'No Open Graph description'};
   const update = () => {
@@ -177,13 +177,20 @@ document.querySelectorAll('[data-seo-editor]').forEach(editor => {
       image.removeAttribute('src');
       wrap.hidden = true;
     }
-    warning.hidden = !fields.get('robots').value.includes('noindex');
+    // Robots directives are protected and never submitted.
   };
   editor.addEventListener('input', update);
   editor.addEventListener('change', update);
   editor.querySelector('[data-seo-reset]').addEventListener('click', () => {
     for (const [key, field] of fields) field.value = initial.get(key);
     update();
+  });
+  form.addEventListener('submit', event => {
+    if (!Array.from(fields).some(([key, field]) => field.value !== initial.get(key))) {
+      event.preventDefault();
+      return;
+    }
+    if (!window.confirm('Commit these SEO changes to MAIN and start validation and deployment?')) event.preventDefault();
   });
   image.addEventListener('error', () => { wrap.hidden = true; });
   update();

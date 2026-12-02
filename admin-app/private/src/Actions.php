@@ -6,6 +6,7 @@ use RuntimeException;
 
 require_once __DIR__.'/Redirects.php';
 require_once __DIR__.'/SeoAudit.php';
+require_once __DIR__.'/SeoPublish.php';
 
 function handle_action(array $user): never {
     assert_post_csrf();
@@ -105,6 +106,14 @@ function handle_action(array $user): never {
         session_write_close();
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(seo_audit_page($root,$path,$paths),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);exit;
+    }
+    if ($action === 'publish_seo') {
+        require_permission($user,'seo');
+        $commit=seo_publish($user,$_POST);
+        try { audit($actor,'publish_requested','seo',text_input('page_path',500),['commit'=>$commit]); }
+        catch (\Throwable $e) { error_log('ITH SEO commit created; audit unavailable.'); }
+        notice('SEO source committed to MAIN ('.substr($commit,0,12).'). Public changes require successful validation and deployment.');
+        redirect('seo',['inspect'=>text_input('page_path',500)]);
     }
     if ($action === 'seo') {
         require_permission($user, 'seo');

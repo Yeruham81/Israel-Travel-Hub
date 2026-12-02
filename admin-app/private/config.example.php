@@ -16,4 +16,6 @@ return [
     'audit_hmac_secret' => 'REPLACE_WITH_A_RANDOM_64_CHARACTER_HEX_VALUE',
     // Optional: fine-grained token limited to GitHub Actions READ-ONLY.
     'github_read_token' => '',
+    // Optional separate fine-grained token: this repository only, Contents read/write.
+    'github_seo_write_token' => '',
 ];

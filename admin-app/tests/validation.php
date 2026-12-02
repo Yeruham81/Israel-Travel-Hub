@@ -7,6 +7,7 @@ require dirname(__DIR__) . '/private/src/Auth.php';
 require dirname(__DIR__) . '/private/src/Redirects.php';
 require dirname(__DIR__) . '/private/src/SeoInventory.php';
 require dirname(__DIR__) . '/private/src/SeoAudit.php';
+require dirname(__DIR__) . '/private/src/SeoPublish.php';
 
 function verify(bool $condition, string $message): void {
     if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -198,6 +199,29 @@ verify(seo_image_choices($seoDir,$seoRows,$seo['og_image'])===[SEO_PUBLIC_ORIGIN
 symlink($seoDir.'/images/share.webp',$seoDir.'/images/linked.webp');
 foreach (['https://foreign.example/images/share.webp','//foreign.example/share.webp','/images/../share.webp','/images/share.webp?x=1','/images/linked.webp','/images/missing.webp','/admin/test.webp'] as $badImage) verify(seo_existing_image_url($seoDir,$badImage)===null,'Unsafe or absent image not previewed');
 unlink($seoDir.'/images/linked.webp');unlink($seoDir.'/images/share.webp');rmdir($seoDir.'/images');
+$cleanMeta=array_replace($seo,['googlebot'=>[],'robots'=>['index,follow']]);
+$input=['title'=>'New search title','description'=>'Actual description','og_title'=>'Social title','og_description'=>'Social description','og_image'=>'','robots'=>''];
+$changes=seo_publish_plan($seoDir,$cleanMeta,$input);
+verify($changes===['title'=>'New search title','og_title'=>'Social title'],'Only changed search title and explicit OG preservation planned');
+verify(rejects(fn()=>seo_publish_plan($seoDir,$cleanMeta,array_replace($input,['robots'=>'noindex,follow']))),'Robots publication protected');
+verify(rejects(fn()=>seo_publish_plan($seoDir,$cleanMeta,array_replace($input,['description'=>str_repeat('a',161)]))),'Existing production description cap enforced');
+verify(!seo_publish_allowed(['role'=>'editor'])&&seo_publish_allowed(['role'=>'owner']),'Publishing permission');
+$head=str_repeat('a',40);$tree=str_repeat('b',40);$newTree=str_repeat('c',40);$newCommit=str_repeat('d',40);$calls=[];
+$request=function($method,$endpoint,$body=null) use (&$calls,$head,$tree,$newTree,$newCommit) {
+    $calls[]=[$method,$endpoint,$body];
+    return match($endpoint) {
+        '/git/ref/heads/main'=>['object'=>['sha'=>$head]],
+        '/git/commits/'.$head=>['tree'=>['sha'=>$tree]],
+        '/contents/'.SEO_REGISTRY_PATH.'?ref='.$head=>['encoding'=>'base64','content'=>base64_encode("{}\n")],
+        '/git/trees'=>['sha'=>$newTree],
+        '/git/commits'=>['sha'=>$newCommit],
+        '/git/refs/heads/main'=>['object'=>['sha'=>$newCommit]],
+        default=>throw new \LogicException('Unexpected mock request'),
+    };
+};
+verify(seo_commit_changes($head,'/',$changes,$request)===$newCommit,'Mock GitHub commit successful');
+verify(count($calls)===6 && $calls[3][2]['tree'][0]['path']===SEO_REGISTRY_PATH && $calls[4][2]['parents']===[$head] && $calls[5][2]===['sha'=>$newCommit,'force'=>false],'Only registry written and non-force ref update');
+verify(rejects(fn()=>seo_commit_changes(str_repeat('e',40),'/',$changes,$request)),'Stale deployed version rejected');
 $guide=seo_published_page($seoDir,'/guide/',$seoPaths);
 verify($guide['description']===['First','Second'] && $guide['robots']===[] && $guide['canonical']===[],'Duplicate and missing tags remain visible');
 foreach (['/missing/','/linked/','/admin/','/../','/unlisted/','//foreign/'] as $path) verify(rejects(fn()=>seo_published_page($seoDir,$path,$seoPaths)),'Unsafe or absent HTML rejected');

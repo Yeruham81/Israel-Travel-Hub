@@ -1,4 +1,5 @@
 import defaultSharePhoto from "@/assets/home/jerusalem-old-city.webp";
+import seoOverrides from "@/data/seo-overrides.json";
 import { mosheBarakAuthor } from "@/data/site-identity";
 import { tourismEntities } from "@/lib/tourism-schema";
 
@@ -120,6 +121,14 @@ export function breadcrumbLd(crumbs: Crumb[], origin = CANONICAL_ORIGIN) {
   });
 }
 
+type SeoOverride = {
+  title?: string;
+  description?: string;
+  og_title?: string;
+  og_description?: string;
+  og_image?: string;
+};
+
 export function pageMeta(
   opts: {
     title: string;
@@ -133,20 +142,28 @@ export function pageMeta(
   config = SITE_CONFIG,
 ) {
   const url = config.origin + opts.path;
-  const shareImage = new URL(opts.image || defaultSharePhoto, config.origin).href;
+  const override = (seoOverrides as Record<string, SeoOverride>)[opts.path];
+  const title = override?.title ?? opts.title;
+  const description = override?.description ?? opts.description;
+  const shareImage = new URL(
+    override?.og_image || opts.image || defaultSharePhoto,
+    config.origin,
+  ).href;
   return {
     meta: [
-      { title: opts.title },
-      { name: "description", content: opts.description },
+      { title },
+      { name: "description", content: description },
       { name: "robots", content: config.indexable ? "index,follow" : "noindex,nofollow" },
-      { property: "og:title", content: opts.title },
-      { property: "og:description", content: opts.description },
+      { property: "og:title", content: override?.og_title ?? title },
+      { property: "og:description", content: override?.og_description ?? description },
       { property: "og:type", content: opts.type ?? "website" },
       { property: "og:url", content: url },
       ...(shareImage
         ? [
             { property: "og:image", content: shareImage },
-            ...(opts.imageAlt ? [{ property: "og:image:alt", content: opts.imageAlt }] : []),
+            ...(opts.imageAlt && !override?.og_image
+              ? [{ property: "og:image:alt", content: opts.imageAlt }]
+              : []),
             { name: "twitter:image", content: shareImage },
           ]
         : []),
