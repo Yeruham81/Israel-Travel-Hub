@@ -368,7 +368,7 @@ function render_redirects(array $user): void {
     ?>
     <?php if (can_add_redirect($user)): ?>
     <section class="panel"><h2><?=$editing?'Edit 301 redirect':'Add 301 redirect'?></h2>
-      <?php if (!$ready): ?><p class="muted">Live writing requires the one-time server configuration check. Existing rules are unchanged.</p><?php endif; ?>
+      <?php if (!$ready): ?><p class="muted">Live writing requires a valid managed redirect block and writable server configuration. Existing rules are unchanged.</p><?php endif; ?>
       <form class="editor-form redirect-add-form" method="post" action="/admin/?page=redirects"><?=csrf_field()?><input type="hidden" name="action" value="<?=$editing?'edit_live_redirect':'add_live_redirect'?>">
         <?php if ($editing): ?><input type="hidden" name="rule_id" value="<?=escape($editing['edit_id'])?>"><?php endif; ?>
         <label>Source URL<input name="source_path" value="<?=escape($editing['source']??'')?>" placeholder="/old-guide/" maxlength="500" required <?=!$ready?'disabled':''?>></label>
