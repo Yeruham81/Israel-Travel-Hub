@@ -31,7 +31,7 @@ No private credentials or PHP code are included in the static Vite build.
 * User management: owner creates admin/editor/viewer accounts, changes roles,
   disables accounts, resets passwords and invalidates old sessions.
 * Incoming messages: monitoring-only archive, search, date/source/form filters,
-  sorting, totals and permanent single/bulk deletion by owner/admin. The server-side
+  sorting, totals, 30-day statistics, filtered UTF-8 CSV export and permanent single/bulk deletion by owner/admin. The server-side
   recorder is CURRENTLY NOT CONNECTED to existing Hostinger PHP/Brevo service.
 * Consent: event schema and same-origin POST endpoint, no plaintext IP logging.
   CURRENTLY NOT CONNECTED to the browser consent-saving flow.

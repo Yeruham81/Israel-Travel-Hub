@@ -200,6 +200,7 @@ function render_inbox(array $user): void {
       <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format((int)($stats[$key]??0))?></strong></div>
       <?php endforeach; ?>
     </div>
+    <?php render_inbox_statistics(); ?>
     <section class="panel">
       <div class="panel-heading"><h2>Incoming form messages</h2><span class="small-muted">Israel local time</span></div>
       <form method="get" class="inbox-filters">
@@ -213,6 +214,14 @@ function render_inbox(array $user): void {
         <label>Per page<?php form_select('size',['25'=>'25','50'=>'50','100'=>'100'],(string)$f['size']); ?></label>
         <button class="secondary" type="submit">Filter messages</button><a href="/admin/?page=inbox">Reset filters</a>
       </form>
+      <?php if (can_delete_enquiry($user)): ?>
+        <form method="post" action="/admin/?page=inbox" class="inbox-export">
+          <?=csrf_field()?><input type="hidden" name="action" value="export_enquiries">
+          <?php foreach ($f as $key=>$value): if ($key==='p'||$key==='size') continue; ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape((string)$value)?>"><?php endforeach; ?>
+          <button class="secondary" type="submit">Export filtered CSV</button>
+          <span class="small-muted">All matching messages, not just this page. Contains personal information.</span>
+        </form>
+      <?php endif; ?>
       <?php if (!$rows): ?>
         <p class="empty-state">No recorded messages match these filters. Historical emails are not imported automatically.</p>
       <?php else: ?>
@@ -281,6 +290,62 @@ function inbox_where(array $f): array {
     }
     return [$where?' WHERE '.implode(' AND ',$where):'', $params];
 }
+function inbox_statistics(): array {
+    $today = new \DateTimeImmutable('today',new \DateTimeZone('Asia/Jerusalem'));
+    $first=$today->modify('-29 days');
+    $days=[]; $select=[]; $params=[];
+    for($i=0;$i<30;$i++){
+        $d=$first->modify("+$i days");
+        $days[$i]=$d->format('Y-m-d');
+        $select[]="SUM(received_at >= ? AND received_at < ?) AS d$i";
+        $params[]=inbox_utc_date($days[$i]);
+        $params[]=inbox_utc_date($d->modify('+1 day')->format('Y-m-d'));
+    }
+    $start=inbox_utc_date($first->format('Y-m-d'));
+    $end=inbox_utc_date($today->modify('+1 day')->format('Y-m-d'));
+    $window=' WHERE received_at >= ? AND received_at < ?';
+    $row=query_one('SELECT '.implode(',',$select).' FROM admin_enquiries'.$window,array_merge($params,[$start,$end])) ?: [];
+    $daily=[];
+    foreach($days as $i=>$date) $daily[$date]=(int)($row['d'.$i]??0);
+    $kinds=query_all('SELECT kind,COUNT(*) n FROM admin_enquiries'.$window.' GROUP BY kind ORDER BY n DESC,kind',[$start,$end]);
+    $sources=query_all('SELECT source_path,MAX(source_title) title,COUNT(*) n FROM admin_enquiries'.$window." AND source_path IS NOT NULL AND source_path <> '' GROUP BY source_path ORDER BY n DESC,source_path LIMIT 10",[$start,$end]);
+    $delivery=query_one("SELECT SUM(delivery_status='accepted') accepted,SUM(delivery_status='pending') pending,SUM(delivery_status NOT IN ('accepted','pending')) unconfirmed FROM admin_enquiries".$window,[$start,$end])?:[];
+    return ['daily'=>$daily,'kinds'=>$kinds,'sources'=>$sources,'delivery'=>$delivery];
+}
+function render_inbox_statistics(): void {
+    $s=inbox_statistics();
+    $peak=max(1,...array_values($s['daily']));
+    $total=array_sum($s['daily']);
+    $labels=['contact'=>'Contact','transfer'=>'Airport transfer','driver'=>'Private driver','shore'=>'Shore excursion'];
+    ?><details class="panel report-status inbox-statistics"><summary>Message statistics · Last 30 days (Israel time)</summary>
+    <p class="muted">All recorded messages in this period, independent of the table filters. Deleted messages are excluded.</p>
+    <?php if ($total===0): ?><p class="empty-state">No recorded messages in this period.</p><?php else: ?>
+      <div class="report-charts">
+        <section class="report-chart"><h2>Messages per day</h2>
+          <svg viewBox="0 0 600 145" role="img" aria-label="Daily message counts in the last 30 days">
+            <path d="M 12 114 H 590" stroke="currentColor" stroke-opacity=".3" fill="none"/>
+            <?php $i=0;foreach($s['daily'] as $date=>$n):$h=100*$n/$peak;$x=12+$i*19; ?>
+              <rect x="<?=$x?>" y="<?=114-$h?>" width="14" height="<?=$h?>" fill="#3276aa"><title><?=escape($date)?>: <?=$n?></title></rect>
+            <?php $i++; endforeach; ?>
+            <text x="12" y="133"><?=escape(array_key_first($s['daily']))?></text><text x="590" y="133" text-anchor="end"><?=escape(array_key_last($s['daily']))?></text>
+          </svg>
+          <details class="analytics-daily"><summary>Daily counts</summary><div class="table-scroll"><table><thead><tr><th>Date</th><th>Messages</th></tr></thead><tbody>
+          <?php foreach(array_reverse($s['daily'],true) as $date=>$n): ?><tr><td><?=escape($date)?></td><td><?=$n?></td></tr><?php endforeach;?>
+          </tbody></table></div></details>
+        </section>
+        <section class="report-chart"><h2>By form type</h2>
+          <?php foreach($s['kinds'] as $row): ?><div class="inbox-meter"><span><?=escape($labels[$row['kind']]??$row['kind'])?></span><meter min="0" max="<?=$total?>" value="<?=(int)$row['n']?>"><?=(int)$row['n']?></meter><strong><?=(int)$row['n']?></strong></div><?php endforeach;?>
+          <h2>Email delivery (technical)</h2>
+          <p>Accepted by Brevo: <?=(int)($s['delivery']['accepted']??0)?> · Pending: <?=(int)($s['delivery']['pending']??0)?> · Unconfirmed: <?=(int)($s['delivery']['unconfirmed']??0)?></p>
+        </section>
+      </div>
+      <h3>Top 10 source pages</h3>
+      <?php if (!$s['sources']): ?><p class="muted">No source pages recorded.</p><?php else: ?><div class="table-scroll"><table><thead><tr><th>Source page</th><th>Messages</th></tr></thead><tbody>
+      <?php foreach($s['sources'] as $row): ?><tr><td><?=escape($row['title']?:$row['source_path'])?><small class="message-subline"><?=escape($row['source_path'])?></small></td><td><?=(int)$row['n']?></td></tr><?php endforeach; ?>
+      </tbody></table></div><?php endif; ?>
+    <?php endif; ?></details><?php
+}
+
 function render_consents(): void {
     $stats=query_one('SELECT COUNT(*) AS total, SUM(analytics=1) AS analytics, SUM(external_content=1) AS external_content, SUM(marketing=1) AS marketing, SUM(advertising=1) AS advertising FROM admin_consent_events') ?: [];
     $rows=query_all('SELECT event_id,policy_version,analytics,external_content,marketing,advertising,source_path,recorded_at FROM admin_consent_events ORDER BY recorded_at DESC LIMIT 100');

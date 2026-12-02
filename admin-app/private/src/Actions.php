@@ -15,6 +15,9 @@ function handle_action(array $user): never {
         header('Location: /admin/', true, 303);
         exit;
     }
+    if ($action === 'export_enquiries') {
+        export_enquiries_csv($user, $_POST);
+    }
     if ($action === 'delete_enquiries') {
         require_permission($user, 'inbox');
         if (($_POST['confirmed'] ?? '') !== '1') throw new RuntimeException('Confirm permanent deletion first.');
@@ -177,4 +180,40 @@ function delete_enquiries(array $user, mixed $rawIds): int {
         if ($pdo->inTransaction()) $pdo->rollBack();
         throw $error;
     }
+}
+
+/** CSV text is spreadsheet-safe even when fields begin with formula prefixes. */
+function inbox_csv_cell(mixed $value): string {
+    $s=(string)($value??'');
+    return preg_match('/^(?:[\p{Z}\p{C}\s]*[=+\-@]|[\t\r\n])/u',$s)===1 ? "'".$s : $s;
+}
+function write_enquiries_csv($stream,array $rows): void {
+    fwrite($stream,"\xEF\xBB\xBF");
+    fputcsv($stream,['Request reference','Received (Israel time)','Form','Name','Email','Subject','Source page','Page title','Technical delivery','Message','Original form fields (JSON)'],',','"','');
+    foreach($rows as $row){
+        $payload=json_decode((string)($row['payload_json']??''),true);
+        $request=is_array($payload['request']??null)?$payload['request']:[];
+        $fields=is_array($request['fields']??null)?$request['fields']:[];
+        if(isset($request['portId'])) $fields['portId']=$request['portId'];
+        $values=[$row['request_id'],israel_time($row['received_at']),$row['kind'],$row['name'],$row['email'],$row['subject'],$row['source_path'],$row['source_title'],$row['delivery_status'],$row['body'],json_encode($fields,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)];
+        fputcsv($stream,array_map('ITH\Admin\inbox_csv_cell',$values),',','"','');
+    }
+}
+function enquiry_export_rows(array $user,array $input): array {
+    if(!can_delete_enquiry($user)) throw new RuntimeException('Only the owner or an administrator may export messages.');
+    [$where,$params]=inbox_where(inbox_filters($input));
+    $rows=query_all('SELECT request_id,received_at,kind,name,email,subject,source_path,source_title,delivery_status,body,payload_json FROM admin_enquiries'.$where.' ORDER BY '.inbox_orders()[inbox_filters($input)['sort']].' LIMIT 1001',$params);
+    if(count($rows)>1000) throw new RuntimeException('More than 1,000 messages match. Select a narrower date range before exporting.');
+    return $rows;
+}
+function export_enquiries_csv(array $user,array $input): never {
+    $rows=enquiry_export_rows($user,$input);
+    audit((int)$user['id'],'export','inbox',null,['count'=>count($rows)]);
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="messages-'.gmdate('Y-m-d').'.csv"');
+    header('Cache-Control: no-store, private, max-age=0');
+    $stream=fopen('php://output','wb');
+    write_enquiries_csv($stream,$rows);
+    fclose($stream);
+    exit;
 }

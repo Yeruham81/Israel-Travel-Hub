@@ -28,3 +28,7 @@ must install the updated private code first. No unreviewed live patching.
 After approved deployment, send controlled test requests and verify
 both Messages and inbox/Brevo. Update privacy disclosure/retention before
 production collection. No new public endpoint or extra browser request.
+
+Privacy policy change is included in the reviewed static build. Publish it
+before enabling the archive. Retention follows the existing purpose-based
+policy; no automatic expiry is enabled without the owner's retention decision.

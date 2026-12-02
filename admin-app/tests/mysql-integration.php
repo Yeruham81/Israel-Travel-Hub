@@ -62,6 +62,19 @@ render_inbox($identity);
 $listing = ob_get_clean();
 check(str_contains($listing, 'Enquiry subject') && str_contains($listing, 'Uber in Israel'), 'Searchable list shows form source');
 check(!str_contains($detail, 'Save internal status'), 'No CRM status editor');
+check(str_contains($listing,'Export filtered CSV'),'Owner export available');
+check(array_sum(inbox_statistics()['daily'])===1,'Daily counts include archived message');
+check((int)inbox_statistics()['kinds'][0]['n']===1,'Form breakdown includes archive');
+check(count(enquiry_export_rows($identity,['q'=>'Pickup from Ben Gurion']))===1,'Export uses same search filters');
+check(count(enquiry_export_rows($identity,['q'=>'not present in fixture']))===0,'Export excludes nonmatching messages');
+$denied=false;try{enquiry_export_rows(['role'=>'viewer'],[]);}catch(\RuntimeException $e){$denied=true;}
+check($denied,'Viewer cannot export personal data');
+$csv=fopen('php://temp','w+');
+write_enquiries_csv($csv,enquiry_export_rows($identity,[]));
+rewind($csv);$csvText=stream_get_contents($csv);fclose($csv);
+check(str_starts_with($csvText,"\xEF\xBB\xBF") && str_contains($csvText,'Pickup from Ben Gurion'),'Unicode CSV includes original fields');
+foreach(['=1+1',' +formula','-2','@SUM','	hello'] as $danger) check(str_starts_with(inbox_csv_cell($danger),"'"),'CSV formula guarded');
+check(inbox_csv_cell('ordinary text')==='ordinary text','Ordinary text preserved');
 check(str_contains($detail, 'Delete message permanently'), 'Owner can delete');
 check(inbox_filters(['sort'=>'invalid','size'=>'999','from'=>'2026-02-30'])['sort']==='newest', 'Reject untrusted sorting');
 check(inbox_filters(['from'=>'2026-02-30'])['from']==='', 'Reject invalid dates');
@@ -69,6 +82,7 @@ try { delete_enquiries(['role'=>'viewer','id'=>1], [$stored['id']]); check(false
 check(query_count('admin_enquiries')===1,'Rejected deletion preserves message');
 check(delete_enquiries($identity, [$stored['id'], $stored['id']])===1,'Permanent deletion deduplicates selection');
 check(query_count('admin_enquiries')===0,'Deleted message excluded from archive totals');
+check(array_sum(inbox_statistics()['daily'])===0 && count(enquiry_export_rows($identity,[]))===0,'Deletion excluded from statistics and CSV');
 $_GET = [];
 
 

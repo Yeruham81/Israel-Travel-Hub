@@ -176,3 +176,6 @@ dd{margin:.2rem 0;font-size:.88rem;overflow-wrap:anywhere}
 [data-delete-messages] input[type=checkbox]{width:auto}
 .danger{color:#a31b1b;border-color:#c88}
 [data-delete-selected]{margin-bottom:.65rem}
+
+.inbox-export{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+.inbox-meter{display:grid;grid-template-columns:minmax(95px,1fr) 1fr auto;gap:.6rem;align-items:center;margin:.6rem 0}.inbox-meter meter{width:100%}.inbox-statistics .report-chart{border:1px solid var(--line);border-radius:8px}.inbox-statistics h3{margin-top:.75rem}
