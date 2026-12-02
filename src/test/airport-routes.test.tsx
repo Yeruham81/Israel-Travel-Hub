@@ -1,3 +1,4 @@
+import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -292,19 +293,15 @@ describe("four dedicated airport transfer routes", () => {
         screen.getByText(/I'll provide a customized quote for a suitable vehicle/),
       ).toBeInTheDocument();
       fireEvent.click(screen.getByRole("checkbox"));
-      const fetchSpy = vi
-        .spyOn(globalThis, "fetch")
-        .mockImplementation(async (_url, options) =>
-          Response.json({ accepted: true, requestId: JSON.parse(String(options?.body)).requestId }),
-        );
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(mockQuoteSuccess);
       fireEvent.submit(form);
       expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
-      expect(fetchSpy).toHaveBeenCalledOnce();
+      expect(quotePostCalls(fetchSpy.mock.calls)).toHaveLength(1);
       expect(fetchSpy).toHaveBeenCalledWith(
         "/api/quote-request/",
         expect.objectContaining({ method: "POST" }),
       );
-      expect(JSON.parse(String(fetchSpy.mock.calls[0]![1]?.body))).toMatchObject({
+      expect(JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body))).toMatchObject({
         sourceTitle: guide.title,
         request: {
           kind: "transfer",
@@ -367,14 +364,10 @@ describe("four dedicated airport transfer routes", () => {
         target: { value: "Example Hotel" },
       });
       fireEvent.click(screen.getByRole("checkbox"));
-      const fetchSpy = vi
-        .spyOn(globalThis, "fetch")
-        .mockImplementation(async (_url, options) =>
-          Response.json({ accepted: true, requestId: JSON.parse(String(options?.body)).requestId }),
-        );
+      const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(mockQuoteSuccess);
       fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
       expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
-      const body = JSON.parse(String(fetchSpy.mock.calls[0]![1]?.body));
+      const body = JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body));
       expect(body.request.kind).toBe("contact");
       expect(body.request.fields.subject).toBe("Private transfer to Ben Gurion Airport");
       expect(body.request.fields.message).toContain(

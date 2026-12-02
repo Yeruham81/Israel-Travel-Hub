@@ -1,3 +1,4 @@
+import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -410,19 +411,15 @@ describe("private Ben Gurion transfers", () => {
     expect(screen.queryByRole("link", { name: "Open email to Moshe" })).not.toBeInTheDocument();
     chooseDestination("jerusalem");
     fillRequest();
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async (_url, options) =>
-        Response.json({ accepted: true, requestId: JSON.parse(String(options?.body)).requestId }),
-      );
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(mockQuoteSuccess);
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(quotePostCalls(fetchSpy.mock.calls)).toHaveLength(1);
     expect(fetchSpy).toHaveBeenCalledWith(
       "/api/quote-request/",
       expect.objectContaining({ method: "POST" }),
     );
-    expect(JSON.parse(String(fetchSpy.mock.calls[0]![1]?.body))).toMatchObject({
+    expect(JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body))).toMatchObject({
       sourceTitle: "Private airport transfers from Ben Gurion Airport",
       request: {
         kind: "transfer",
@@ -454,7 +451,11 @@ describe("private Ben Gurion transfers", () => {
     chooseDestination("tel-aviv");
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(Response.json({ error: "Unavailable" }, { status: 503 }));
+      .mockImplementation((url, options) =>
+        options?.method === "GET"
+          ? mockQuoteSuccess(url, options)
+          : Promise.resolve(Response.json({ error: "Unavailable" }, { status: 503 })),
+      );
     fillRequest();
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -464,7 +465,7 @@ describe("private Ben Gurion transfers", () => {
     expect(screen.queryByText("Thank you for your message")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Copy|Prepare/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Open email/ })).not.toBeInTheDocument();
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(quotePostCalls(fetchSpy.mock.calls)).toHaveLength(1);
   });
 
   it("sends a reverse airport drop-off request with the correct flight and pickup, using the existing contact delivery contract", async () => {
@@ -494,14 +495,10 @@ describe("private Ben Gurion transfers", () => {
       target: { value: "Example Hotel, Tel Aviv" },
     });
     fireEvent.click(screen.getByRole("checkbox"));
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async (_url, options) =>
-        Response.json({ accepted: true, requestId: JSON.parse(String(options?.body)).requestId }),
-      );
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(mockQuoteSuccess);
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
-    const payload = JSON.parse(String(fetchSpy.mock.calls[0]![1]?.body));
+    const payload = JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body));
     expect(payload.request.kind).toBe("contact");
     expect(payload.request.fields).toMatchObject({
       email: "jamie@example.com",

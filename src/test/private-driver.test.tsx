@@ -1,3 +1,4 @@
+import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -233,22 +234,18 @@ describe("private driver page and inquiry", () => {
     });
     expect(screen.queryByLabelText("Driver or licensed guide?")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Additional requests")).toBeInTheDocument();
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async (_url, options) =>
-        Response.json({ accepted: true, requestId: JSON.parse(String(options?.body)).requestId }),
-      );
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(mockQuoteSuccess);
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(
       "I'll reply soon to the email address you provided.",
     );
-    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(quotePostCalls(fetchSpy.mock.calls)).toHaveLength(1);
     expect(fetchSpy).toHaveBeenCalledWith(
       "/api/quote-request/",
       expect.objectContaining({ method: "POST" }),
     );
-    const data = JSON.parse(String(fetchSpy.mock.calls[0]![1]?.body));
+    const data = JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body));
     expect(data).toMatchObject({
       sourceTitle: "Private driver in Israel",
       request: {
@@ -268,7 +265,7 @@ describe("private driver page and inquiry", () => {
     expect(screen.getByRole("button", { name: "Send quote request" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     await screen.findByText("Thank you for your message");
-    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(quotePostCalls(fetchSpy.mock.calls)).toHaveLength(2);
     fireEvent.change(screen.getByLabelText("Final drop-off *"), {
       target: { value: "A different hotel" },
     });
