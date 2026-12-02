@@ -73,7 +73,7 @@ ob_start();
 render_header('Messages',$identity,'inbox');
 $inboxHeader=ob_get_clean();
 check(!str_contains($inboxHeader,'set_turnstile'),'Account topbar has no Turnstile control');
-check(turnstile_mode()==='off' && str_contains($listing,'Enable Turnstile spam protection'),'Spam protection defaults off with descriptive control');
+check(turnstile_mode()==='off' && str_contains($listing,'<span>Enable Turnstile</span> <span>spam protection</span>'),'Spam protection defaults off with descriptive two-line control');
 check(str_contains($listing,'class="turnstile-status" data-mode="off"') && str_contains($listing,'class="turnstile-status-dot" aria-hidden="true"'),'Disabled state includes status indicator');
 $statGrid=strpos($listing,'class="stat-grid compact"');
 $lastCard=strpos($listing,'Last 30 days',$statGrid);

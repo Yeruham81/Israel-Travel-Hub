@@ -168,7 +168,7 @@ function render_inbox(array $user): void {
         <?=csrf_field()?><input type="hidden" name="action" value="set_turnstile">
         <input type="hidden" name="enabled" value="<?=$mode==='off'?'true':'false'?>">
         <span class="turnstile-status" data-mode="<?=escape($mode)?>" title="<?=!$ready?'Setup incomplete':($mode==='on'?'Spam protection enabled':($mode==='off'?'Spam protection disabled':'Configuration unavailable'))?>"><span class="turnstile-status-dot" aria-hidden="true"></span><?=escape($mode==='on'?'Enabled':($mode==='off'?'Disabled':'Unavailable'))?><?=!$ready?' · Setup incomplete':''?></span>
-        <button class="secondary" type="submit" <?=$mode==='off'&&!$ready?'disabled':''?>><?=$mode==='off'?'Enable Turnstile spam protection':'Disable Turnstile spam protection'?></button>
+        <button class="secondary" type="submit" <?=$mode==='off'&&!$ready?'disabled':''?>><span><?=$mode==='off'?'Enable Turnstile':'Disable Turnstile'?></span> <span>spam protection</span></button>
       </form>
       <?php endif; ?>
     </div>

@@ -216,6 +216,7 @@ body:has(.inbox-message-dialog[open]){overflow:hidden}
 .turnstile-status-dot{display:inline-block;flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#64748b}
 .turnstile-status[data-mode="on"] .turnstile-status-dot{background:#16a34a}
 .turnstile-status[data-mode="off"] .turnstile-status-dot{background:#dc2626}
-.inbox-spam-protection button{min-height:30px;padding:.35rem .6rem;font-size:.8rem;max-width:100%}
+.inbox-spam-protection button{min-height:44px;padding:.5rem .8rem;font-size:.8rem;line-height:1.25;max-width:100%;text-align:center}
+.inbox-spam-protection button span{display:block}
 .inbox-spam-protection button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:560px){.inbox-spam-protection{align-items:flex-start;text-align:left;padding:.4rem 0}}
