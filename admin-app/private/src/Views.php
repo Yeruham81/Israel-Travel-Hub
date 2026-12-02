@@ -348,7 +348,7 @@ function render_redirects(array $user): void {
     catch (\RuntimeException $e) { ?><p class="empty-state"><?=escape($e->getMessage())?></p><?php return; }
     $ready=redirect_write_ready($data,redirect_webroot(),redirect_private());
     $q=is_string($_GET['q']??null)?substr(trim($_GET['q']),0,500):'';
-    $filtered=array_values(array_filter($rows,fn($r)=>$q===''||stripos($r['source'],$q)!==false||stripos($r['target'],$q)!==false));
+    $filtered=array_values(array_filter(array_map('ITH\Admin\redirect_display_row',$rows),fn($r)=>$q===''||stripos($r['source'],$q)!==false||stripos($r['target'],$q)!==false));
     ?>
     <?php if (can_add_redirect($user)): ?>
     <section class="panel"><h2>Add 301 redirect</h2>
@@ -364,9 +364,9 @@ function render_redirects(array $user): void {
       <form method="get" action="/admin/" class="redirect-search"><input type="hidden" name="page" value="redirects"><input name="q" value="<?=escape($q)?>" placeholder="Search source or destination" aria-label="Search redirects" maxlength="500"><button class="secondary" type="submit">Search</button><?php if ($q!==''): ?><a href="/admin/?page=redirects">Clear</a><?php endif; ?></form>
       <?php if (!$filtered): ?><p class="empty-state">No matching redirects.</p>
       <?php else: ?><div class="table-scroll"><table><thead><tr><th>Source URL</th><th>Destination URL</th></tr></thead><tbody>
-      <?php foreach ($filtered as $r): ?><tr><td><code><?=escape($r['source'])?></code><?php if ($r['exact']===null || $r['conditional']): ?><small class="redirect-rule-note"><?=escape($r['canonical']?'Domain canonicalization':($r['conditional']?'Conditional / special rule':'Pattern / prefix rule'))?></small><?php endif; ?></td><td><code><?=escape($r['target'])?></code></td></tr><?php endforeach; ?>
+      <?php foreach ($filtered as $r): ?><tr><td><code><?=escape($r['source'])?></code><?php if ($r['exact']===null || $r['conditional']): ?><small class="redirect-rule-note"><?=escape($r['canonical']?'Domain canonicalization (all paths)':($r['conditional']?'Conditional / special rule':'Pattern / prefix rule'))?></small><?php endif; ?></td><td><code><?=escape($r['target'])?></code></td></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?>
-      <p class="small-muted redirect-rule-note">Source: root .htaccess. Pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included.</p>
+      <p class="small-muted redirect-rule-note">Source: root .htaccess. Other pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included.</p>
     </section><?php
 }
 function render_seo(): void {

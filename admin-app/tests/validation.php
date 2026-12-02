@@ -83,6 +83,34 @@ $original="# Preserve this header\n<IfModule mod_rewrite.c>\n  RewriteEngine On\
 file_put_contents($root.'/.htaccess',$original);chmod($root.'/.htaccess',0644);
 verify(count(redirect_inventory($original))===2,'Live inventory includes exact and conditional 301');
 verify(redirect_inventory($original)[1]['canonical'],'Canonical host redirect retained');
+$inventory=redirect_inventory($original);
+$display=redirect_display_row($inventory[1]);
+verify($display['source']==='israel-taxi.com/*' && $display['target']==='www.israel-taxi.com/*','Friendly canonical domain labels');
+verify($inventory[1]['source']==='^(.*)
+verify(!redirect_write_ready($original,$root,$private),'Writes locked until layout reviewed');
+file_put_contents($private.'/redirects-layout.sha256',redirect_layout_hash($original));
+verify(redirect_write_ready($original,$root,$private),'Reviewed layout writable');
+$owner=['role'=>'owner','id'=>1];
+foreach ([['/old/','/destination/'],['/new/','/old/'],['/destination/','/destination/'],['/admin/','/destination/'],['/new/','https://foreign.example/'],['/new/','/missing/'],["/bad\nRewriteRule",'/destination/'],['/','/destination/']] as [$source,$target]) {
+    verify(rejects(fn()=>redirect_add_live($owner,$source,$target,$root,$private)),'Unsafe redirect rejected');
+}
+verify(rejects(fn()=>redirect_add_live(['role'=>'editor'],'/new/','/destination/',$root,$private)),'Editor cannot add live redirect');
+verify(file_get_contents($root.'/.htaccess')===$original,'Rejected changes preserve bytes');
+redirect_add_live($owner,'https://www.israel-taxi.com/new','/destination/',$root,$private);
+$updated=file_get_contents($root.'/.htaccess');
+verify(count(redirect_inventory($updated))===3 && str_contains($updated,'  RewriteRule ^new/?$ /destination/ [R=301,L]'),'New exact 301 written');
+verify(redirect_layout_hash($updated)===redirect_layout_hash($original),'Outside block unchanged');
+verify((fileperms($root.'/.htaccess')&0777)===0644,'Original permissions retained');
+$backups=glob($private.'/redirects-backups/*.bak');
+verify(count($backups)===1 && file_get_contents($backups[0])===$original,'Exact private backup retained');
+file_put_contents($root.'/.htaccess',$updated."# external change\n");
+verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'External change locks writer');
+foreach ($backups as $backup) unlink($backup);
+rmdir($private.'/redirects-backups');unlink($private.'/redirects.lock');unlink($private.'/redirects-layout.sha256');unlink($root.'/.htaccess');unlink($root.'/sitemap.xml');unlink($root.'/destination/index.html');rmdir($root.'/destination');rmdir($root);rmdir($private);rmdir($dir);
+fwrite(STDOUT, "PASS: live redirect inventory, permissions, safe atomic append, backup and external-edit guard\n");
+fwrite(STDOUT, "PASS: PHP admin roles, path safety, passwords and entrypoint security\n");
+ && $inventory[1]['target']==='https://www.israel-taxi.com/$1','Raw canonical rule remains unchanged');
+verify(redirect_display_row($inventory[0])===$inventory[0],'Other redirect labels remain unchanged');
 verify(!redirect_write_ready($original,$root,$private),'Writes locked until layout reviewed');
 file_put_contents($private.'/redirects-layout.sha256',redirect_layout_hash($original));
 verify(redirect_write_ready($original,$root,$private),'Reviewed layout writable');

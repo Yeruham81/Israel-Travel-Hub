@@ -49,6 +49,15 @@ function redirect_inventory(string $data): array {
     return $rows;
 }
 
+/** Friendly inventory labels only; raw patterns remain authoritative for validation. */
+function redirect_display_row(array $row): array {
+    if ($row['canonical']) return array_replace($row,[
+        'source'=>'israel-taxi.com/*',
+        'target'=>'www.israel-taxi.com/*',
+    ]);
+    return $row;
+}
+
 function redirect_layout(string $data): array {
     if (substr_count($data,REDIRECT_BEGIN)!==1 || substr_count($data,REDIRECT_END)!==1 ||
         !preg_match('~^'.preg_quote(REDIRECT_BEGIN,'~').'\r?\n(.*?)^'.preg_quote(REDIRECT_END,'~').'(?:\r?\n|$)~ms',$data,$m,PREG_OFFSET_CAPTURE)) {
