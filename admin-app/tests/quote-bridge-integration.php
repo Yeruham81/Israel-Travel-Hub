@@ -115,7 +115,11 @@ try {
     verify_quote($offStatus[1]['turnstile']===['enabled'=>false],'No Cloudflare key or verification by default');
     $cfg['STORAGE_DIR']=$root.'/turnstile-ledger';
     file_put_contents($private.'/turnstile-keys.php',"<?php return ['site_key'=>'test-site-key','secret_key'=>'test-secret-key','hostnames'=>['www.example.test']];");
-    file_put_contents($private.'/turnstile-state.json',"true\n");
+    file_put_contents($root.'/public_html/turnstile-integration-v1.txt',"ITH_TURNSTILE_FRONTEND_V1\n");
+    $owner=\ITH\Admin\query_one("SELECT id,role FROM admin_users WHERE role='owner' ORDER BY id LIMIT 1");
+    verify_quote($owner!==null && \ITH\Admin\turnstile_ready(),'Installation markers and keys enable the owner control');
+    \ITH\Admin\turnstile_write_mode($owner,true);
+    verify_quote(\ITH\Admin\turnstile_mode()==='on','Owner switch enables server verification');
     $status=ith_quote_request($cfg,['REQUEST_METHOD'=>'GET'],'');
     verify_quote($status[1]['turnstile']===['enabled'=>true,'siteKey'=>'test-site-key'],'Only public site key exposed');
     $verifyCalls=0;
@@ -142,7 +146,8 @@ try {
     verify_quote($unavailable[0]===503 && $calls===6,'Provider outage fails closed when ON');
     unlink($private.'/turnstile-keys.php');
     verify_quote($protected($p)[0]===503 && $calls===6,'Missing keys do not silently disable active protection');
-    file_put_contents($private.'/turnstile-state.json',"false\n");
+    \ITH\Admin\turnstile_write_mode($owner,false);
+    verify_quote(\ITH\Admin\turnstile_mode()==='off','Owner can disable even when keys are missing');
     verify_quote($protected($p)[0]===200 && $verifyCalls===$n && $calls===7,'Disabling restores original no-token delivery');
     echo "PASS: exact quote patch, four validated form types, archive-before-send, provider failure, retries, honeypot, origin, schema, rate limits and optional Turnstile enforcement\n";
 } finally {
