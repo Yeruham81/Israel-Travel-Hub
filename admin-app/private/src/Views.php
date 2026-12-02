@@ -397,7 +397,49 @@ function render_seo_values(array $values): void {
         ?><div class="seo-value"><?=trim($value)===''?'<span class="small-muted">Empty</span>':escape($value)?></div><?php
     }
 }
-function render_seo(): void {
+function render_seo_preview_editor(array $user,string $root,string $path,array $metadata,array $inventory): void {
+    $fields=seo_preview_fields($metadata);
+    $images=seo_image_choices($root,$inventory,$metadata['og_image']);
+    $currentImage=seo_existing_image_url($root,$metadata['og_image'][0]??'');
+    $ambiguous=false;
+    foreach (['title','description','og_title','og_description','og_image','robots'] as $key) if (count($metadata[$key])>1) $ambiguous=true;
+    ?><div class="seo-preview-editor" data-seo-editor id="seo-edit">
+      <div class="panel-heading"><h3>Edit SEO fields</h3><span class="small-muted">Preview only</span></div>
+      <p class="small-muted">Start from published metadata. Edits stay in this browser until you leave the page; saving and publishing will be connected in phase 5.</p>
+      <?php if ($ambiguous): ?><p class="alert alert-error">Duplicate tags detected. The editor uses the first value; the complete published values are listed below.</p><?php endif; ?>
+      <div class="seo-editor-layout">
+        <div class="editor-form seo-editor-fields">
+          <label>Meta title<input type="text" data-seo-field="title" data-seo-count-min="50" data-seo-count-max="60" value="<?=escape($fields['title'])?>"><small data-seo-counter="title"><?=seo_preview_length($fields['title'])?> characters · suggested 50–60</small></label>
+          <label>Meta description<textarea data-seo-field="description" data-seo-count-min="120" data-seo-count-max="160" rows="4"><?=escape($fields['description'])?></textarea><small data-seo-counter="description"><?=seo_preview_length($fields['description'])?> characters · suggested 120–160</small></label>
+          <label>Open Graph title<input type="text" data-seo-field="og_title" data-seo-count-min="0" data-seo-count-max="60" value="<?=escape($fields['og_title'])?>"><small data-seo-counter="og_title"><?=seo_preview_length($fields['og_title'])?> characters · suggested up to 60</small></label>
+          <label>Open Graph description<textarea data-seo-field="og_description" data-seo-count-min="0" data-seo-count-max="160" rows="3"><?=escape($fields['og_description'])?></textarea><small data-seo-counter="og_description"><?=seo_preview_length($fields['og_description'])?> characters · suggested up to 160</small></label>
+          <label>Open Graph image<select data-seo-field="og_image">
+            <option value="" <?=$currentImage===null?'selected':''?>><?=$currentImage===null?'Keep current image (no local preview)':'No image in preview'?></option>
+            <?php foreach ($images as $url=>$label): ?><option value="<?=escape($url)?>" <?=$url===$currentImage?'selected':''?>><?=escape($label)?></option><?php endforeach; ?>
+          </select><small>Existing local images used in published Open Graph tags.</small></label>
+          <label>Robots<select data-seo-field="robots"><?php foreach (seo_preview_robot_options($user) as $value=>$label): ?><option value="<?=escape($value)?>"><?=escape($label)?></option><?php endforeach; ?></select>
+            <small>Current: <?=escape($metadata['robots']?implode(' · ',$metadata['robots']):'Not present')?></small></label>
+          <p data-seo-noindex-warning class="seo-editor-warning" hidden>Noindex can prevent the page from appearing in search results. Sitemap and publishing consistency must be checked before applying this change.</p>
+          <div><button class="secondary" type="button" data-seo-reset>Reset to published values</button></div>
+        </div>
+        <div class="seo-preview-column">
+          <section class="seo-preview-card"><h4>Search result preview</h4><div class="seo-search-site">Israel Taxi &amp; Travel</div><div class="seo-preview-url"><?=escape(SEO_PUBLIC_ORIGIN.$path)?></div>
+            <div class="seo-search-title" data-seo-preview="title"><?=escape($fields['title']?:'No title')?></div>
+            <p class="seo-search-description" data-seo-preview="description"><?=escape($fields['description']?:'No description')?></p>
+            <small>Illustrative only. Search engines may rewrite or truncate the title and description.</small></section>
+          <section class="seo-preview-card"><h4>Social share preview</h4>
+            <div class="seo-share-image" data-seo-image-wrap <?=$currentImage===null?'hidden':''?>>
+              <img data-seo-image <?php if ($currentImage!==null): ?>src="<?=escape($currentImage)?>"<?php endif; ?> alt="Selected social share image" loading="lazy">
+            </div>
+            <div class="seo-share-content"><div class="seo-preview-url">www.israel-taxi.com</div><strong data-seo-preview="og_title"><?=escape($fields['og_title']?:'No Open Graph title')?></strong><p data-seo-preview="og_description"><?=escape($fields['og_description']?:'No Open Graph description')?></p></div>
+            <small>Illustrative only. Social platforms can render cards differently.</small></section>
+          <p class="small-muted">Character ranges are editorial guidance, not fixed search-engine limits. No field is published or saved by this preview.</p>
+        </div>
+      </div>
+    </div><?php
+}
+
+function render_seo(array $user): void {
     $root=seo_webroot();$paths=[];$error=null;$pageError=null;$data=null;$selected=null;
     try { $paths=seo_sitemap_paths($root); }
     catch (\RuntimeException $e) { $error=$e->getMessage(); }
@@ -432,13 +474,13 @@ function render_seo(): void {
         <div class="seo-filter-actions"><button type="submit" class="secondary">Apply</button><a href="/admin/?page=seo">Clear</a></div>
       </form>
       <?php if (!$list['rows']): ?><p class="empty-state">No matching pages.</p><?php else: ?><div class="table-scroll"><table class="seo-pages-table">
-        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description','robots'=>'Robots'] as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>"><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Details</th></tr></thead>
+        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description','robots'=>'Robots'] as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>"><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Action</th></tr></thead>
         <tbody><?php foreach ($list['rows'] as $row): ?>
           <tr><td><a class="seo-path-link" href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=escape($row['path'])?></a><small class="seo-category-label"><?=escape(seo_category_label($row['category']))?></small></td>
           <?php if ($row['error']!==null): ?><td colspan="3"><span class="small-muted"><?=escape($row['error'])?></span></td><?php else: ?>
           <td><?php render_seo_values($row['title']); ?></td><td><?php render_seo_values($row['description']); ?></td>
           <td><?php render_seo_values($row['robots']); ?><?php if ($row['googlebot']): ?><small>Googlebot:</small><?php render_seo_values($row['googlebot']); ?><?php endif; ?></td><?php endif; ?>
-          <td><a href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>">View SEO</a></td></tr>
+          <td><a href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=$row['error']===null?'Edit':'View SEO'?></a></td></tr>
         <?php endforeach; ?></tbody>
       </table></div><?php endif; ?>
       <div class="seo-list-footer"><span class="small-muted">Showing <?=number_format($list['from'])?>–<?=number_format($list['to'])?> of <?=number_format($list['total'])?> pages</span>
@@ -454,6 +496,7 @@ function render_seo(): void {
       <div class="panel-heading"><h2>Page SEO details</h2><a href="<?=escape($nav(['p'=>$list['p']]))?>">Close details</a></div>
       <?php if ($pageError): ?><p class="empty-state"><?=escape($pageError)?></p><?php endif; ?>
       <?php if ($data!==null): ?>
+      <?php render_seo_preview_editor($user,$root,$selected,$data,$inventory); ?>
       <div class="panel-heading seo-page-heading"><h3>Current page metadata</h3><a href="<?=escape(SEO_PUBLIC_ORIGIN.$selected)?>" target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
       <div class="table-scroll"><table class="seo-inventory-table"><tbody>
       <?php foreach (['Page URL'=>[$selected],'Meta title'=>$data['title'],'Meta description'=>$data['description'],'Canonical URL'=>$data['canonical'],'Robots'=>$data['robots'],'Googlebot'=>$data['googlebot'],'H1'=>$data['h1'],'Open Graph title'=>$data['og_title'],'Open Graph description'=>$data['og_description'],'Open Graph image'=>$data['og_image'],'Open Graph URL'=>$data['og_url'],'Open Graph type'=>$data['og_type'],'Twitter card'=>$data['twitter_card'],'Schema types'=>$data['schema_types']] as $label=>$values): ?>
@@ -543,7 +586,7 @@ function render_module(string $page, array $user): void {
         case 'inbox': render_inbox($user); break;
         case 'consents': render_consents(); break;
         case 'redirects': render_redirects($user); break;
-        case 'seo': render_seo(); break;
+        case 'seo': render_seo($user); break;
         case 'pricing': render_pricing($user); break;
         case 'jobs': render_jobs(); break;
         case 'backups': render_backups(); break;

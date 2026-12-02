@@ -145,3 +145,46 @@ document.addEventListener('submit', async (event) => {
     await Promise.all([worker(), worker()]);
   } finally { button.disabled = false; }
 });
+
+
+// Phase 3: browser-only SEO editor. No save endpoint, network writes or HTML injection.
+document.querySelectorAll('[data-seo-editor]').forEach(editor => {
+  const fields = new Map(Array.from(editor.querySelectorAll('[data-seo-field]'), field => [field.dataset.seoField, field]));
+  const initial = new Map(Array.from(fields, ([key, field]) => [key, field.value]));
+  const preview = key => editor.querySelector('[data-seo-preview="' + key + '"]');
+  const image = editor.querySelector('[data-seo-image]');
+  const wrap = editor.querySelector('[data-seo-image-wrap]');
+  const warning = editor.querySelector('[data-seo-noindex-warning]');
+  const allowedImages = new Set(Array.from(fields.get('og_image').options, option => option.value));
+  const empty = {title:'No title',description:'No description',og_title:'No Open Graph title',og_description:'No Open Graph description'};
+  const update = () => {
+    for (const [key, field] of fields) {
+      const output = preview(key);
+      if (output) output.textContent = field.value.trim() || empty[key];
+      const counter = editor.querySelector('[data-seo-counter="' + key + '"]');
+      if (!counter) continue;
+      const n = Array.from(field.value).length;
+      const min = Number(field.dataset.seoCountMin);
+      const max = Number(field.dataset.seoCountMax);
+      counter.textContent = n + ' characters · suggested ' + (min ? min + '–' + max : 'up to ' + max);
+      counter.dataset.lengthState = n === 0 && min > 0 ? 'missing' : n > max ? 'long' : n < min ? 'short' : 'within';
+    }
+    const selected = fields.get('og_image').value;
+    if (selected && allowedImages.has(selected)) {
+      if (image.getAttribute('src') !== selected) image.setAttribute('src', selected);
+      wrap.hidden = false;
+    } else {
+      image.removeAttribute('src');
+      wrap.hidden = true;
+    }
+    warning.hidden = !fields.get('robots').value.includes('noindex');
+  };
+  editor.addEventListener('input', update);
+  editor.addEventListener('change', update);
+  editor.querySelector('[data-seo-reset]').addEventListener('click', () => {
+    for (const [key, field] of fields) field.value = initial.get(key);
+    update();
+  });
+  image.addEventListener('error', () => { wrap.hidden = true; });
+  update();
+});

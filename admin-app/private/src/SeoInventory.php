@@ -109,6 +109,7 @@ function seo_parse_html(string $html,bool $summaryOnly=false): array {
         'description'=>$meta('name','description'),
         'robots'=>$meta('name','robots'),
         'googlebot'=>$meta('name','googlebot'),
+        'og_image'=>$meta('property','og:image'),
     ];
     $types=[];$schemaCount=0;$schemaInvalid=0;
     foreach ($xp->query("//script[".$lower('type')."='application/ld+json']") as $script) {
@@ -180,7 +181,7 @@ function seo_has_noindex(array $values): bool {
 function seo_inventory(string $root,array $paths): array {
     $rows=[];$bytes=0;$deadline=microtime(true)+8.0;
     foreach ($paths as $path) {
-        $row=['path'=>$path,'category'=>seo_category($path),'title'=>[],'description'=>[],'robots'=>[],'googlebot'=>[],'error'=>null];
+        $row=['path'=>$path,'category'=>seo_category($path),'title'=>[],'description'=>[],'robots'=>[],'googlebot'=>[],'og_image'=>[],'error'=>null];
         if (!seo_page_path($path)) { $row['error']='Unsupported page path.'; }
         elseif ($bytes>=96_000_000 || microtime(true)>$deadline) { $row['error']='Not read: request scan limit reached.'; }
         else {
@@ -239,4 +240,39 @@ function seo_list_results(array $rows,array $filters): array {
     $total=count($matches);$pages=max(1,(int)ceil($total/$filters['size']));
     $p=min($pages,$filters['p']);$offset=($p-1)*$filters['size'];
     return ['rows'=>array_slice($matches,$offset,$filters['size']),'total'=>$total,'pages'=>$pages,'p'=>$p,'from'=>$total?$offset+1:0,'to'=>min($total,$offset+$filters['size'])];
+}
+
+
+/** Image candidates come only from already published metadata and verified local image files. */
+function seo_existing_image_url(string $root,string $value): ?string {
+    if (str_starts_with($value,SEO_PUBLIC_ORIGIN.'/')) $value=substr($value,strlen(SEO_PUBLIC_ORIGIN));
+    if (strlen($value)>500 || !preg_match('~^/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:webp|avif|png|jpe?g|gif)$~iD',$value)) return null;
+    $parts=explode('/',trim($value,'/'));
+    if (in_array(strtolower($parts[0]),['admin','api','private-admin','wp-admin','wp-includes','wp-content'],true)) return null;
+    $realRoot=realpath($root);$file=$root.$value;$real=realpath($file);
+    if ($realRoot===false || is_link($root) || $real===false || $real!==$realRoot.$value || is_link($file) || !is_file($file) || !is_readable($file)) return null;
+    return SEO_PUBLIC_ORIGIN.$value;
+}
+function seo_image_choices(string $root,array $rows,array $current): array {
+    $choices=[];
+    $sources=[$current];
+    foreach ($rows as $row) if ($row['error']===null) $sources[]=$row['og_image']??[];
+    foreach ($sources as $images) foreach ($images as $image) {
+        $url=seo_existing_image_url($root,$image);
+        if ($url!==null) $choices[$url]=basename($url);
+    }
+    natcasesort($choices);return $choices;
+}
+function seo_preview_fields(array $metadata): array {
+    $fields=[];
+    foreach (['title','description','og_title','og_description'] as $key) $fields[$key]=$metadata[$key][0]??'';
+    return $fields;
+}
+function seo_preview_robot_options(array $user): array {
+    $options=[''=>'Keep current directives'];
+    if (in_array($user['role']??'', ['owner','admin'],true)) $options+=['index,follow'=>'Index, follow','noindex,follow'=>'Noindex, follow','noindex,nofollow'=>'Noindex, nofollow'];
+    return $options;
+}
+function seo_preview_length(string $value): int {
+    return function_exists('mb_strlen')?mb_strlen($value,'UTF-8'):strlen($value);
 }
