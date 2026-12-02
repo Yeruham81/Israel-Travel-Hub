@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 
 require_once __DIR__.'/Redirects.php';
+require_once __DIR__.'/SeoInventory.php';
 
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
@@ -390,7 +391,45 @@ function render_redirects(array $user): void {
       <p class="small-muted redirect-rule-note">Source: root .htaccess. Other pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included. Checks sample each listed URL; the domain rule is tested on /airport-transfers/.</p>
     </section><?php
 }
+function render_seo_values(array $values): void {
+    if (!$values) { ?><span class="small-muted">Not present</span><?php return; }
+    foreach ($values as $value) {
+        ?><div class="seo-value"><?=trim($value)===''?'<span class="small-muted">Empty</span>':escape($value)?></div><?php
+    }
+}
 function render_seo(): void {
+    $root=seo_webroot();$paths=[];$error=null;$pageError=null;$data=null;$selected='';
+    try { $paths=seo_sitemap_paths($root); }
+    catch (\RuntimeException $e) { $error=$e->getMessage(); }
+    if (!$error) {
+        $choice=$_GET['inspect']??null;
+        $selected=$choice===null?(in_array('/',$paths,true)?'/':$paths[0]):(is_string($choice)?$choice:'');
+        try { $data=seo_published_page($root,$selected,$paths); }
+        catch (\RuntimeException $e) { $pageError=$e->getMessage(); }
+    }
+    ?><div class="notice-strip"><strong>Published SEO</strong><span> Read directly from the deployed sitemap and static HTML on this server. No changes are made to the public website.</span></div>
+    <section class="panel"><div class="panel-heading"><h2>Published pages</h2><?php if (!$error): ?><span class="small-muted"><?=count($paths)?> sitemap URLs</span><?php endif; ?></div>
+      <?php if ($error): ?><p class="empty-state"><?=escape($error)?></p><?php else: ?>
+      <form class="seo-inspect-form" method="get" action="/admin/"><input type="hidden" name="page" value="seo"><label>Page URL<select name="inspect" required><?php if (!in_array($selected,$paths,true)): ?><option value="" selected disabled>Select a page</option><?php endif; ?><?php foreach ($paths as $path): ?><option value="<?=escape($path)?>" <?=$path===$selected?'selected':''?>><?=escape($path)?></option><?php endforeach; ?></select></label><button type="submit" class="primary">View SEO</button></form>
+      <?php if ($pageError): ?><p class="empty-state"><?=escape($pageError)?></p><?php endif; ?>
+      <?php if ($data!==null): ?>
+      <div class="panel-heading seo-page-heading"><h3>Current page metadata</h3><a href="<?=escape(SEO_PUBLIC_ORIGIN.$selected)?>" target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
+      <div class="table-scroll"><table class="seo-inventory-table"><tbody>
+      <?php foreach (['Page URL'=>[$selected],'Meta title'=>$data['title'],'Meta description'=>$data['description'],'Canonical URL'=>$data['canonical'],'Robots'=>$data['robots'],'Googlebot'=>$data['googlebot'],'H1'=>$data['h1'],'Open Graph title'=>$data['og_title'],'Open Graph description'=>$data['og_description'],'Open Graph image'=>$data['og_image'],'Open Graph URL'=>$data['og_url'],'Open Graph type'=>$data['og_type'],'Twitter card'=>$data['twitter_card'],'Schema types'=>$data['schema_types']] as $label=>$values): ?>
+        <tr><th scope="row"><?=escape($label)?></th><td><?php render_seo_values($values); ?></td></tr>
+      <?php endforeach; ?>
+      <tr><th scope="row">JSON-LD</th><td><?=count($data['schema_types'])?> distinct types · <?=$data['schema_count']?> script(s)<?php if ($data['schema_invalid']): ?> · <?=$data['schema_invalid']?> invalid JSON<?php endif; ?></td></tr>
+      <tr><th scope="row">Sitemap</th><td>Listed</td></tr>
+      </tbody></table></div>
+      <p class="small-muted">Source: deployed HTML, not a live HTTP or Google indexing check. Missing tags are reported as absent; no inferred values are substituted.</p>
+      <?php endif; ?><?php endif; ?>
+    </section>
+    <details class="panel seo-legacy"><summary>Existing SEO proposal workspace (not published)</summary><?php
+    render_seo_proposals();
+    ?></details><?php
+}
+
+function render_seo_proposals(): void {
     $rows=query_all('SELECT * FROM admin_seo_overrides ORDER BY updated_at DESC LIMIT 200');
     $choice = $_GET['edit'] ?? '';
     $editing = is_string($choice) ? query_one('SELECT * FROM admin_seo_overrides WHERE page_path = ?', [$choice]) : null;

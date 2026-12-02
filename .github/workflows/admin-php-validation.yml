@@ -28,7 +28,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: pdo_mysql, mbstring, curl
+          extensions: pdo_mysql, mbstring, curl, dom
           coverage: none
       - name: PHP lint
         run: |
@@ -71,7 +71,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: pdo_mysql, mbstring, curl
+          extensions: pdo_mysql, mbstring, curl, dom
           coverage: none
       - name: Provision temporary, non-production database configuration
         run: |
@@ -136,6 +136,19 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
           grep -q 'Management workspace' "$tmp/dashboard"
+          cat > "$tmp/public_html/sitemap.xml" <<'XML'
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url></urlset>
+          XML
+          printf '%s' '<html><head><title>Published SEO fixture</title><meta name="description" content="Actual HTML metadata"></head><body><h1>Fixture heading</h1></body></html>' > "$tmp/public_html/index.html"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo" "$url?page=seo"
+          grep -q 'Published SEO fixture' "$tmp/seo"
+          grep -q 'Actual HTML metadata' "$tmp/seo"
+          grep -q 'Fixture heading' "$tmp/seo"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/invalid-seo" "$url?page=seo&inspect=%2Fadmin%2F"
+          grep -q 'Select a page from the published sitemap' "$tmp/invalid-seo"
+          curl -4 -fsS -o "$tmp/anonymous-seo" "$url?page=seo"
+          grep -q 'Sign in securely' "$tmp/anonymous-seo"
+          ! grep -q 'Published SEO fixture' "$tmp/anonymous-seo"
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"
           # The message preview is authenticated and cannot expose missing or malformed records.

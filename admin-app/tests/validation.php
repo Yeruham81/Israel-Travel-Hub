@@ -5,6 +5,7 @@ namespace ITH\Admin;
 require dirname(__DIR__) . '/private/src/Core.php';
 require dirname(__DIR__) . '/private/src/Auth.php';
 require dirname(__DIR__) . '/private/src/Redirects.php';
+require dirname(__DIR__) . '/private/src/SeoInventory.php';
 
 function verify(bool $condition, string $message): void {
     if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -149,3 +150,32 @@ foreach ($backups as $backup) unlink($backup);
 rmdir($private.'/redirects-backups');unlink($private.'/redirects.lock');unlink($root.'/.htaccess');unlink($root.'/sitemap.xml');unlink($root.'/destination/index.html');rmdir($root.'/destination');rmdir($root);rmdir($private);rmdir($dir);
 fwrite(STDOUT, "PASS: live redirect inventory, permissions, safe atomic writes, backup and managed-block boundary guard\n");
 fwrite(STDOUT, "PASS: PHP admin roles, path safety, passwords and entrypoint security\n");
+
+
+// The SEO inventory reads disposable static files only; never real website or database proposals.
+$seoDir=sys_get_temp_dir().'/ith-seo-'.bin2hex(random_bytes(8));
+mkdir($seoDir,0700);mkdir($seoDir.'/guide');mkdir($seoDir.'/missing');mkdir($seoDir.'/linked');
+$seoMap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url><url><loc>https://www.israel-taxi.com/guide/</loc></url><url><loc>https://www.israel-taxi.com/missing/</loc></url><url><loc>https://www.israel-taxi.com/linked/</loc></url></urlset>';
+file_put_contents($seoDir.'/sitemap.xml',$seoMap);
+$html='<!doctype html><html><head><meta charset="utf-8"><title>Israel &amp; Travel — café</title><meta name="description" content="Actual description"><meta name="ROBOTS" content="index,follow"><meta name="googlebot" content="noindex"><link rel="CANONICAL" href="https://www.israel-taxi.com/"><meta property="og:title" content="Social title"><meta property="og:description" content="Social description"><meta property="og:image" content="https://www.israel-taxi.com/images/share.webp"><script type="application/ld+json">{"@graph":[{"@type":["WebPage","AboutPage"]},{"@type":"Person"}]}</script><script type="application/ld+json">{bad}</script></head><body><h1>Actual &amp; heading</h1><h1>Another heading</h1></body></html>';
+file_put_contents($seoDir.'/index.html',$html);
+file_put_contents($seoDir.'/guide/index.html','<!doctype html><html><head><title>Guide</title><meta name="description" content="First"><meta name="description" content="Second"></head><body><h1>Guide</h1></body></html>');
+symlink($seoDir.'/index.html',$seoDir.'/linked/index.html');
+$seoPaths=seo_sitemap_paths($seoDir);
+verify($seoPaths===['/','/guide/','/linked/','/missing/'],'Actual sitemap page list');
+$seo=seo_published_page($seoDir,'/',$seoPaths);
+verify($seo['title']===['Israel & Travel — café'] && $seo['description']===['Actual description'],'UTF-8 and HTML entities preserved');
+verify($seo['robots']===['index,follow'] && $seo['googlebot']===['noindex'] && $seo['canonical']===[SEO_PUBLIC_ORIGIN.'/'],'Actual robots and canonical');
+verify($seo['og_title']===['Social title'] && $seo['og_description']===['Social description'] && $seo['og_image']===['https://www.israel-taxi.com/images/share.webp'],'Social metadata read from HTML');
+verify($seo['h1']===['Actual & heading','Another heading'] && $seo['schema_types']===['AboutPage','Person','WebPage'] && $seo['schema_count']===2 && $seo['schema_invalid']===1,'H1 and nested JSON-LD inventory');
+$guide=seo_published_page($seoDir,'/guide/',$seoPaths);
+verify($guide['description']===['First','Second'] && $guide['robots']===[] && $guide['canonical']===[],'Duplicate and missing tags remain visible');
+foreach (['/missing/','/linked/','/admin/','/../','/unlisted/','//foreign/'] as $path) verify(rejects(fn()=>seo_published_page($seoDir,$path,$seoPaths)),'Unsafe or absent HTML rejected');
+foreach (['<urlset/>',str_replace('www.israel-taxi.com','foreign.example',$seoMap),'<!DOCTYPE urlset [<!ENTITY x SYSTEM "file:///etc/passwd">]>'.$seoMap,str_replace('/guide/','/admin/',$seoMap)] as $badMap) {
+    file_put_contents($seoDir.'/sitemap.xml',$badMap);
+    verify(rejects(fn()=>seo_sitemap_paths($seoDir)),'Malformed or unsafe sitemap rejected');
+}
+verify(file_get_contents($seoDir.'/index.html')===$html,'SEO reading leaves published HTML unchanged');
+unlink($seoDir.'/linked/index.html');unlink($seoDir.'/guide/index.html');unlink($seoDir.'/index.html');unlink($seoDir.'/sitemap.xml');
+rmdir($seoDir.'/linked');rmdir($seoDir.'/missing');rmdir($seoDir.'/guide');rmdir($seoDir);
+fwrite(STDOUT,"PASS: read-only published sitemap and HTML SEO inventory\n");
