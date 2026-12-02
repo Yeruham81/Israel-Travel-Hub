@@ -220,3 +220,5 @@ body:has(.inbox-message-dialog[open]){overflow:hidden}
 .inbox-spam-protection button span{display:block}
 .inbox-spam-protection button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:560px){.inbox-spam-protection{align-items:flex-start;text-align:left;padding:.4rem 0}}
+
+.redirect-add-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:.75rem}.redirect-add-form button:disabled{opacity:.5;cursor:not-allowed}.redirect-search{display:flex;align-items:center;gap:.65rem;margin-bottom:1rem}.redirect-search input{max-width:400px}.redirect-rule-note{display:block;margin-top:.3rem}.redirect-search a{white-space:nowrap}@media(max-width:850px){.redirect-add-form{grid-template-columns:1fr}.redirect-search{flex-wrap:wrap}}

@@ -4,6 +4,8 @@ namespace ITH\Admin;
 
 use RuntimeException;
 
+require_once __DIR__.'/Redirects.php';
+
 function handle_action(array $user): never {
     assert_post_csrf();
     $action = text_input('action', 50);
@@ -54,38 +56,14 @@ function handle_action(array $user): never {
         notice('Approved for reviewed export. The public site has NOT changed.');
         redirect('pricing');
     }
-    if ($action === 'redirect') {
-        require_permission($user, 'redirects');
-        if ($user['role'] === 'viewer') throw new RuntimeException('Read-only role.');
-        $source = assert_path(text_input('source_path', 500));
-        $dest = assert_redirect_destination($source, text_input('target_path', 500));
-        $state = allowed(text_input('state', 16), ['draft','approved']);
-        if ($state === 'approved' && !in_array($user['role'], ['owner','admin'], true)) {
-            throw new RuntimeException('Only administrators can approve publication.');
-        }
-        // Prevent direct and indirect loops within the managed redirects.
-        $visited = [$source => true];
-        $next = $dest;
-        for ($i = 0; $i < 32; $i++) {
-            if (isset($visited[$next])) throw new RuntimeException('A redirect loop was detected.');
-            $visited[$next] = true;
-            $row = query_one('SELECT target_path FROM admin_redirects WHERE source_path = ? AND state = "approved"', [$next]);
-            if (!$row) break;
-            $next = (string) $row['target_path'];
-            if ($i === 31) throw new RuntimeException('Redirect chain is too long.');
-        }
-        db()->prepare('INSERT INTO admin_redirects (source_path, target_path, state, updated_by) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE target_path = VALUES(target_path), state = VALUES(state), updated_by = VALUES(updated_by)')
-            ->execute([$source, $dest, $state, $actor]);
-        audit($actor, 'upsert', 'redirects', $source, ['target_path' => $dest, 'state' => $state]);
-        notice('Redirect saved to the management registry. Applying it to Apache requires the reviewed deployment step.');
-        redirect('redirects');
-    }
-    if ($action === 'delete_redirect') {
-        require_permission($user, 'redirects');
-        $path = assert_path(text_input('source_path', 500));
-        db()->prepare('DELETE FROM admin_redirects WHERE source_path = ?')->execute([$path]);
-        audit($actor, 'delete', 'redirects', $path);
-        notice('Redirect removed from the management registry. Publish reviewed rules to apply this change.');
+    if ($action === 'add_live_redirect') {
+        require_permission($user,'redirects');
+        $source=redirect_local_path(text_input('source_path',500),true);
+        $target=redirect_local_path(text_input('target_path',500),false);
+        redirect_add_live($user,$source,$target);
+        try { audit($actor,'add_live','redirects',$source,['target_path'=>$target]); }
+        catch (\Throwable $error) { error_log('ITH live redirect saved; audit recording unavailable.'); }
+        notice('301 redirect added to the server configuration.');
         redirect('redirects');
     }
     if ($action === 'seo') {
@@ -142,13 +120,9 @@ function handle_action(array $user): never {
 }
 
 function export_registry(array $user, string $type): never {
-    if (!in_array($type, ['redirects', 'seo'], true)) throw new RuntimeException('Unknown export.');
+    if ($type !== 'seo') throw new RuntimeException('Unknown export.');
     require_permission($user, $type);
-    if ($type === 'redirects') {
-        $rows = query_all('SELECT source_path, target_path, http_status FROM admin_redirects WHERE state = ? ORDER BY source_path', ['approved']);
-    } else {
-        $rows = query_all('SELECT page_path, meta_title, meta_description, og_title, og_description, robots FROM admin_seo_overrides WHERE state = ? ORDER BY page_path', ['approved']);
-    }
+    $rows = query_all('SELECT page_path, meta_title, meta_description, og_title, og_description, robots FROM admin_seo_overrides WHERE state = ? ORDER BY page_path', ['approved']);
     $export = [
         'format' => 'ith-admin-approved-v1',
         'module' => $type,
