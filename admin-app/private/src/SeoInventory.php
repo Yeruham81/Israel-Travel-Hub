@@ -206,11 +206,13 @@ function seo_inventory_counts(array $rows): array {
     }
     return $counts;
 }
-function seo_list_filters(array $query,array $categories): array {
+function seo_list_filters(array $query,array $categories,bool $showGsc=false): array {
     $q=is_string($query['q']??null)?trim($query['q']):'';
     $q=function_exists('mb_substr')?mb_substr($q,0,200,'UTF-8'):substr($q,0,200);
     $category=is_string($query['category']??null)&&isset($categories[$query['category']])?$query['category']:'';
-    $sort=in_array($query['sort']??null,['path','title','description','robots'],true)?$query['sort']:'path';
+    $sorts=['path','title','description','robots'];
+    if ($showGsc) $sorts=array_merge($sorts,['gsc_clicks','gsc_impressions','gsc_ctr','gsc_position']);
+    $sort=in_array($query['sort']??null,$sorts,true)?$query['sort']:'path';
     $dir=($query['dir']??null)==='desc'?'desc':'asc';
     $size=filter_var($query['size']??25,FILTER_VALIDATE_INT);
     if (!in_array($size,[25,50,100,200],true)) $size=25;
@@ -218,6 +220,11 @@ function seo_list_filters(array $query,array $categories): array {
     return ['q'=>$q,'category'=>$category,'sort'=>$sort,'dir'=>$dir,'size'=>$size,'p'=>$p];
 }
 function seo_sort_value(array $row,string $key): string {
+    if (str_starts_with($key,'gsc_')) {
+        $metric=substr($key,4);$m=$row['gsc']??null;
+        if ($m===null||!isset($m[$metric])||(in_array($metric,['ctr','position'],true)&&(float)$m['impressions']===0.0)) return '';
+        return (string)$m[$metric];
+    }
     return $key==='path'?$row['path']:implode(' · ',$key==='robots'?array_merge($row['robots'],$row['googlebot']):$row[$key]);
 }
 function seo_list_results(array $rows,array $filters): array {
@@ -230,11 +237,12 @@ function seo_list_results(array $rows,array $filters): array {
     usort($matches,static function($a,$b) use ($filters) {
         $key=$filters['sort'];
         $av=seo_sort_value($a,$key);$bv=seo_sort_value($b,$key);
+        $numeric=str_starts_with($key,'gsc_');
         if ($key!=='path') {
-            $am=$a['error']!==null||trim($av)==='';$bm=$b['error']!==null||trim($bv)==='';
+            $am=(!$numeric&&$a['error']!==null)||trim($av)==='';$bm=(!$numeric&&$b['error']!==null)||trim($bv)==='';
             if ($am!==$bm) return $am?1:-1;
         }
-        $order=strnatcasecmp($av,$bv);
+        $order=$numeric?((float)$av<=>(float)$bv):strnatcasecmp($av,$bv);
         return $order!==0?($filters['dir']==='desc'?-$order:$order):strcmp($a['path'],$b['path']);
     });
     $total=count($matches);$pages=max(1,(int)ceil($total/$filters['size']));

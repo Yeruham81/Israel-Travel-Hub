@@ -5,6 +5,7 @@ namespace ITH\Admin;
 require_once __DIR__.'/Redirects.php';
 require_once __DIR__.'/SeoInventory.php';
 require_once __DIR__.'/SeoPublish.php';
+require_once __DIR__.'/SeoSearchConsole.php';
 
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
@@ -447,11 +448,20 @@ function render_seo(array $user): void {
     try { $paths=seo_sitemap_paths($root); }
     catch (\RuntimeException $e) { $error=$e->getMessage(); }
     $categories=seo_categories($paths);
-    $filters=seo_list_filters($_GET,$categories);
-    $nav=static fn(array $changes=[])=>'/admin/?'.http_build_query(['page'=>'seo']+array_replace($filters,$changes));
+    $showGsc=seo_gsc_allowed($user);$gscDays=seo_gsc_days($_GET['gsc_days']??28);$gsc=null;$gscProblem=null;$gscProperty=null;
+    if ($showGsc) {
+        try {
+            $gscProperty=seo_gsc_property(dirname(__DIR__));
+            if ($gscProperty!==null) $gsc=seo_gsc_cache_read(dirname(__DIR__),$gscDays,$gscProperty);
+        } catch (\Throwable $e) { $gscProblem='Search Console reporting configuration is unavailable.'; }
+    }
+    $filters=seo_list_filters($_GET,$categories,$showGsc);
+    $nav=static fn(array $changes=[])=>'/admin/?'.http_build_query(['page'=>'seo']+array_replace($filters,['gsc_days'=>$gscDays],$changes));
     $sortLink=static fn(string $key)=>$nav(['sort'=>$key,'dir'=>$filters['sort']===$key&&$filters['dir']==='asc'?'desc':'asc','p'=>1]);
     if ($error===null) {
         $inventory=seo_inventory($root,$paths);$counts=seo_inventory_counts($inventory);
+        if ($showGsc) foreach ($inventory as &$row) $row['gsc']=$gsc['rows'][$row['path']]??null;
+        unset($row);
         $list=seo_list_results($inventory,$filters);$filters['p']=$list['p'];
         $choice=$_GET['inspect']??null;
         if ($choice!==null) {
@@ -468,6 +478,20 @@ function render_seo(array $user): void {
       <?php endforeach; ?>
     </div>
     <?php if ($counts['unread']): ?><p class="alert alert-error" role="status"><?=number_format($counts['unread'])?> page(s) could not be read. Metadata counts cover only the pages successfully read.</p><?php endif; ?>
+    <?php if ($showGsc): ?><section class="panel seo-gsc-panel">
+      <div class="panel-heading"><h2>Google Search Console</h2>
+        <?php if ($gscProperty!==null): ?><form method="post" action="/admin/?page=seo"><?=csrf_field()?><input type="hidden" name="action" value="refresh_seo_gsc"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><button class="primary" type="submit">Refresh search data</button></form><?php endif; ?>
+      </div>
+      <div class="seo-gsc-period"><span class="small-muted">Reporting period</span><?php foreach ([7,28,90] as $days): ?><a class="<?=$days===$gscDays?'primary':'secondary'?>" href="<?=escape($nav(['gsc_days'=>$days,'p'=>1]))?>" <?=$days===$gscDays?'aria-current="true"':''?>>Last <?=$days?> days</a><?php endforeach; ?></div>
+      <?php [$gscFrom,$gscTo]=seo_gsc_range($gscDays,new \DateTimeImmutable('now')); ?>
+      <p class="small-muted">Requested dates: <?=escape($gscFrom)?> – <?=escape($gscTo)?> (Pacific Time). Reporting starts 1 December 2026.</p>
+      <?php if ($gscProblem!==null): ?><p class="small-muted"><?=escape($gscProblem)?></p>
+      <?php elseif ($gscProperty===null): ?><p class="small-muted">Search Console is not enabled in the existing reporting configuration.</p>
+      <?php elseif ($gsc===null): ?><p class="small-muted">No saved page report for this period. Refresh search data to load it.</p>
+      <?php else: ?><p class="small-muted">Saved report: <?=escape($gsc['from'])?> – <?=escape($gsc['to'])?> · Updated <?=escape(gmdate('Y-m-d H:i',$gsc['fetched_at']))?> UTC · <?=count(array_intersect_key($gsc['rows'],array_fill_keys($paths,true)))?> current sitemap pages with returned rows.<?php if ($gsc['from']!==$gscFrom||$gsc['to']!==$gscTo): ?> Refresh to update the reporting period.<?php endif; ?><?php if ($gsc['limited']): ?> Row limit reached; results are incomplete.<?php endif; ?></p>
+      <?php endif; ?>
+      <p class="small-muted">Web search, grouped by exact canonical URL. Recent data may be incomplete. A dash means no reported value, not zero. This is performance data, not an indexing-status check.</p>
+    </section><?php endif; ?>
     <section class="panel seo-audit-panel">
       <div class="panel-heading"><h2>SEO checks</h2>
         <form method="post" action="/admin/?page=seo" data-seo-audit data-paths="<?=escape(json_encode($paths,JSON_THROW_ON_ERROR))?>"><?=csrf_field()?><button class="primary" type="submit">Check SEO</button> <button type="button" class="secondary" data-seo-stop hidden>Stop</button></form>
@@ -486,19 +510,20 @@ function render_seo(array $user): void {
     </section>
     <section class="panel seo-list-panel"><div class="panel-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span></div>
       <form class="seo-list-filters" method="get" action="/admin/">
-        <input type="hidden" name="page" value="seo"><input type="hidden" name="sort" value="<?=escape($filters['sort'])?>"><input type="hidden" name="dir" value="<?=escape($filters['dir'])?>">
+        <input type="hidden" name="page" value="seo"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><input type="hidden" name="sort" value="<?=escape($filters['sort'])?>"><input type="hidden" name="dir" value="<?=escape($filters['dir'])?>">
         <label>Search<input name="q" value="<?=escape($filters['q'])?>" placeholder="URL, title or description" maxlength="200"></label>
         <label>Category<select name="category"><option value="">All categories</option><?php foreach ($categories as $key=>$label): ?><option value="<?=escape($key)?>" <?=$filters['category']===$key?'selected':''?>><?=escape($label)?></option><?php endforeach; ?></select></label>
         <label>Rows per page<select name="size"><?php foreach ([25,50,100,200] as $size): ?><option value="<?=$size?>" <?=$filters['size']===$size?'selected':''?>><?=$size?></option><?php endforeach; ?></select></label>
         <div class="seo-filter-actions"><button type="submit" class="secondary">Apply</button><a href="/admin/?page=seo">Clear</a></div>
       </form>
-      <?php if (!$list['rows']): ?><p class="empty-state">No matching pages.</p><?php else: ?><div class="table-scroll"><table class="seo-pages-table">
-        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description','robots'=>'Robots'] as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>"><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Action</th></tr></thead>
+      <?php if (!$list['rows']): ?><p class="empty-state">No matching pages.</p><?php else: ?><div class="table-scroll"><table class="seo-pages-table <?=$showGsc?'seo-pages-gsc':''?>">
+        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description','robots'=>'Robots']+($showGsc?['gsc_clicks'=>'Clicks','gsc_impressions'=>'Impressions','gsc_ctr'=>'CTR','gsc_position'=>'Avg. position']:[]) as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>"><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Action</th></tr></thead>
         <tbody><?php foreach ($list['rows'] as $row): ?>
           <tr><td><a class="seo-path-link" href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=escape($row['path'])?></a><small class="seo-category-label"><?=escape(seo_category_label($row['category']))?></small></td>
           <?php if ($row['error']!==null): ?><td colspan="3"><span class="small-muted"><?=escape($row['error'])?></span></td><?php else: ?>
           <td><?php render_seo_values($row['title']); ?></td><td><?php render_seo_values($row['description']); ?></td>
           <td><?php render_seo_values($row['robots']); ?><?php if ($row['googlebot']): ?><small>Googlebot:</small><?php render_seo_values($row['googlebot']); ?><?php endif; ?></td><?php endif; ?>
+          <?php if ($showGsc): foreach (['clicks','impressions','ctr','position'] as $metric): ?><td class="seo-gsc-number"><?=escape(seo_gsc_format($row['gsc']??null,$metric))?></td><?php endforeach; endif; ?>
           <td><a href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=$row['error']===null?'Edit':'View SEO'?></a></td></tr>
         <?php endforeach; ?></tbody>
       </table></div><?php endif; ?>
@@ -515,6 +540,7 @@ function render_seo(array $user): void {
       <div class="panel-heading"><h2>Page SEO details</h2><a href="<?=escape($nav(['p'=>$list['p']]))?>">Close details</a></div>
       <?php if ($pageError): ?><p class="empty-state"><?=escape($pageError)?></p><?php endif; ?>
       <?php if ($data!==null): ?>
+      <?php if ($showGsc): ?><div class="seo-gsc-detail"><h3>Search performance</h3><div class="seo-gsc-detail-grid"><?php foreach (['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Avg. position'] as $key=>$label): ?><div><small><?=escape($label)?></small><strong><?=escape(seo_gsc_format($gsc['rows'][$selected]??null,$key))?></strong></div><?php endforeach; ?></div><p class="small-muted"><?=$gsc!==null?escape($gsc['from'].' – '.$gsc['to']):'No saved page report'?></p></div><?php endif; ?>
       <?php render_seo_preview_editor($user,$root,$selected,$data,$inventory); ?>
       <div class="panel-heading seo-page-heading"><h3>Current page metadata</h3><a href="<?=escape(SEO_PUBLIC_ORIGIN.$selected)?>" target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
       <div class="table-scroll"><table class="seo-inventory-table"><tbody>

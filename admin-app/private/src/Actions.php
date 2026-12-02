@@ -7,6 +7,7 @@ use RuntimeException;
 require_once __DIR__.'/Redirects.php';
 require_once __DIR__.'/SeoAudit.php';
 require_once __DIR__.'/SeoPublish.php';
+require_once __DIR__.'/SeoSearchConsole.php';
 
 function handle_action(array $user): never {
     assert_post_csrf();
@@ -106,6 +107,19 @@ function handle_action(array $user): never {
         session_write_close();
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(seo_audit_page($root,$path,$paths),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);exit;
+    }
+    if ($action === 'refresh_seo_gsc') {
+        require_permission($user,'seo');
+        require_permission($user,'analytics');
+        $days=seo_gsc_days($_POST['gsc_days']??28);
+        try {
+            $snapshot=seo_gsc_refresh(dirname(__DIR__),seo_webroot(),$days,new \DateTimeImmutable('now'));
+            notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.');
+        } catch (\Throwable $e) {
+            // Never disclose remote responses, credentials or private file locations.
+            notice('Search Console refresh unavailable. Existing saved report is unchanged. Check reporting configuration or retry after five minutes.','error');
+        }
+        redirect('seo',['gsc_days'=>$days]);
     }
     if ($action === 'publish_seo') {
         require_permission($user,'seo');

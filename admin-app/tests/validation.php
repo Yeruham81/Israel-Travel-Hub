@@ -8,6 +8,7 @@ require dirname(__DIR__) . '/private/src/Redirects.php';
 require dirname(__DIR__) . '/private/src/SeoInventory.php';
 require dirname(__DIR__) . '/private/src/SeoAudit.php';
 require dirname(__DIR__) . '/private/src/SeoPublish.php';
+require dirname(__DIR__) . '/private/src/SeoSearchConsole.php';
 
 function verify(bool $condition, string $message): void {
     if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -222,6 +223,36 @@ $request=function($method,$endpoint,$body=null) use (&$calls,$head,$tree,$newTre
 verify(seo_commit_changes($head,'/',$changes,$request)===$newCommit,'Mock GitHub commit successful');
 verify(count($calls)===6 && $calls[3][2]['tree'][0]['path']===SEO_REGISTRY_PATH && $calls[4][2]['parents']===[$head] && $calls[5][2]===['sha'=>$newCommit,'force'=>false],'Only registry written and non-force ref update');
 verify(rejects(fn()=>seo_commit_changes(str_repeat('e',40),'/',$changes,$request)),'Stale deployed version rejected');
+verify(seo_gsc_allowed(['role'=>'owner'])&&!seo_gsc_allowed(['role'=>'admin'])&&!seo_gsc_allowed(['role'=>'editor']),'Search performance preserves owner-only analytics permission');
+verify(seo_gsc_days('7')===7&&seo_gsc_days([])===28&&seo_gsc_days('1000')===28,'Allowed reporting periods');
+verify(seo_gsc_range(28,new \DateTimeImmutable('2026-12-03T02:00:00Z'))===['2026-12-01','2026-12-02'],'Search Console dates use Pacific Time and reporting start');
+$report=seo_gsc_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) {
+    $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    verify(str_contains($url,'sc-domain%3Aisrael-taxi.com/searchAnalytics/query')&&in_array('Authorization: Bearer fixture',$headers,true),'Read-only GSC request');
+    verify($q['dimensions']===['page']&&$q['aggregationType']==='auto'&&$q['type']==='web'&&$q['dataState']==='all'&&$q['rowLimit']===SEO_GSC_LIMIT,'One bounded page-aggregated query');
+    return ['responseAggregationType'=>'byPage','rows'=>[
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>10,'impressions'=>100,'ctr'=>0.1,'position'=>5.25],
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/guide/'],'clicks'=>0,'impressions'=>4,'ctr'=>0,'position'=>12],
+        ['keys'=>['https://israel-taxi.com/'],'clicks'=>3,'impressions'=>4,'ctr'=>0.75,'position'=>1],
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/unlisted/'],'clicks'=>3,'impressions'=>4,'ctr'=>0.75,'position'=>1],
+    ]];
+});
+verify(array_keys($report['rows'])===['/','/guide/']&&!$report['limited'],'Exact sitemap URLs only');
+verify(seo_gsc_format($report['rows']['/'],'ctr')==='10.00%'&&seo_gsc_format($report['rows']['/guide/'],'clicks')==='0'&&seo_gsc_format(null,'clicks')==='—','CTR and missing/zero distinction');
+verify(seo_gsc_format(['impressions'=>'0','position'=>0],'position')==='—','Position undefined without impressions');
+verify(rejects(fn()=>seo_gsc_parse(['responseAggregationType'=>'byProperty'],$seoPaths)),'Wrong GSC aggregation rejected');
+verify(rejects(fn()=>seo_gsc_parse(['responseAggregationType'=>'byPage','rows'=>[['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>-1,'impressions'=>5,'ctr'=>0,'position'=>1]]],$seoPaths)),'Invalid provider metrics rejected');
+$snapshot=['property'=>'sc-domain:israel-taxi.com','days'=>28,'from'=>'2026-12-01','to'=>'2026-12-02','fetched_at'=>time()]+$report;
+seo_gsc_cache_write($seoDir,28,$snapshot);
+verify(seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com')===$snapshot&&seo_gsc_cache_read($seoDir,7,'sc-domain:israel-taxi.com')===null,'Private period cache round trip');
+verify(seo_gsc_cache_read($seoDir,28,'sc-domain:foreign.example')===null,'Cache isolated by property');
+unlink(seo_gsc_cache_path($seoDir,28));
+$gscRows=$seoRows;
+foreach ($gscRows as &$gscRow) $gscRow['gsc']=$report['rows'][$gscRow['path']]??null;
+unset($gscRow);
+$sorted=seo_list_results($gscRows,seo_list_filters(['sort'=>'gsc_clicks','dir'=>'asc'],$cats,true));
+verify(array_column($sorted['rows'],'path')===['/guide/','/','/linked/','/missing/'],'Numeric search performance sort and missing values last');
+verify(seo_list_filters(['sort'=>'gsc_clicks'],$cats)['sort']==='path','Restricted sorting without analytics permission');
 $guide=seo_published_page($seoDir,'/guide/',$seoPaths);
 verify($guide['description']===['First','Second'] && $guide['robots']===[] && $guide['canonical']===[],'Duplicate and missing tags remain visible');
 foreach (['/missing/','/linked/','/admin/','/../','/unlisted/','//foreign/'] as $path) verify(rejects(fn()=>seo_published_page($seoDir,$path,$seoPaths)),'Unsafe or absent HTML rejected');
