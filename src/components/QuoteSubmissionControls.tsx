@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { airportTransferContact } from "@/data/transport-basics";
+import { warmTurnstile } from "@/lib/turnstile";
 import type { QuoteSubmission } from "@/hooks/useQuoteSubmission";
 
 export function QuoteSubmissionControls({
@@ -11,7 +13,35 @@ export function QuoteSubmissionControls({
   message?: boolean;
 }) {
   const noun = message ? "message" : "request";
-  const { result } = submission;
+  const { result, turnstileContainer } = submission;
+  useEffect(() => {
+    const form = turnstileContainer.current?.closest("form");
+    if (!form) return;
+    let warmed = false;
+    let observer: IntersectionObserver | undefined;
+    function prepare() {
+      if (warmed) return;
+      warmed = true;
+      observer?.disconnect();
+      void warmTurnstile();
+    }
+    form.addEventListener("focusin", prepare);
+    form.addEventListener("input", prepare);
+    if (typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) prepare();
+        },
+        { rootMargin: "400px" },
+      );
+      observer.observe(form);
+    }
+    return () => {
+      observer?.disconnect();
+      form.removeEventListener("focusin", prepare);
+      form.removeEventListener("input", prepare);
+    };
+  }, [turnstileContainer]);
   return (
     <>
       <div className="sr-only" aria-hidden="true">
@@ -26,6 +56,7 @@ export function QuoteSubmissionControls({
           />
         </label>
       </div>
+      <div ref={turnstileContainer} />
       <button
         type="submit"
         disabled={submission.isSending || submission.isSent}
