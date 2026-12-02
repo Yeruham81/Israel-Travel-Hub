@@ -145,10 +145,8 @@ export function pageMeta(
   const override = (seoOverrides as Record<string, SeoOverride>)[opts.path];
   const title = override?.title ?? opts.title;
   const description = override?.description ?? opts.description;
-  const shareImage = new URL(
-    override?.og_image || opts.image || defaultSharePhoto,
-    config.origin,
-  ).href;
+  const shareImage = new URL(override?.og_image || opts.image || defaultSharePhoto, config.origin)
+    .href;
   return {
     meta: [
       { title },
