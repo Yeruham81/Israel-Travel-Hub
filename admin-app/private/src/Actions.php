@@ -5,6 +5,7 @@ namespace ITH\Admin;
 use RuntimeException;
 
 require_once __DIR__.'/Redirects.php';
+require_once __DIR__.'/SeoAudit.php';
 
 function handle_action(array $user): never {
     assert_post_csrf();
@@ -92,6 +93,18 @@ function handle_action(array $user): never {
         catch (\Throwable $error) { error_log('ITH live redirect saved; audit recording unavailable.'); }
         notice('301 redirect added to the server configuration.');
         redirect('redirects');
+    }
+    if ($action === 'check_seo_page') {
+        require_permission($user,'seo');
+        $path=text_input('page_path',500);
+        $root=seo_webroot();$paths=seo_sitemap_paths($root);
+        if (!seo_page_path($path) || !in_array($path,$paths,true)) {
+            header('Content-Type: application/json; charset=utf-8');
+            http_response_code(409);echo json_encode(['error'=>'Sitemap changed or invalid page. Reload the SEO manager.'],JSON_THROW_ON_ERROR);exit;
+        }
+        session_write_close();
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(seo_audit_page($root,$path,$paths),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);exit;
     }
     if ($action === 'seo') {
         require_permission($user, 'seo');

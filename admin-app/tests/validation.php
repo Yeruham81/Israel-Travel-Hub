@@ -6,6 +6,7 @@ require dirname(__DIR__) . '/private/src/Core.php';
 require dirname(__DIR__) . '/private/src/Auth.php';
 require dirname(__DIR__) . '/private/src/Redirects.php';
 require dirname(__DIR__) . '/private/src/SeoInventory.php';
+require dirname(__DIR__) . '/private/src/SeoAudit.php';
 
 function verify(bool $condition, string $message): void {
     if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -200,6 +201,19 @@ unlink($seoDir.'/images/linked.webp');unlink($seoDir.'/images/share.webp');rmdir
 $guide=seo_published_page($seoDir,'/guide/',$seoPaths);
 verify($guide['description']===['First','Second'] && $guide['robots']===[] && $guide['canonical']===[],'Duplicate and missing tags remain visible');
 foreach (['/missing/','/linked/','/admin/','/../','/unlisted/','//foreign/'] as $path) verify(rejects(fn()=>seo_published_page($seoDir,$path,$seoPaths)),'Unsafe or absent HTML rejected');
+$audit=seo_audit_page($seoDir,'/',$seoPaths,fn($path)=>['code'=>200,'robots'=>['noindex']]);
+$auditCodes=array_column($audit['issues'],'code');
+verify($audit['metadata_read'] && $audit['http_code']===200 && in_array('noindex',$auditCodes,true) && in_array('header_noindex',$auditCodes,true) && in_array('schema_json',$auditCodes,true) && in_array('h1_multiple',$auditCodes,true),'Audit detects observed metadata and header findings');
+verify(in_array('title_length',$auditCodes,true) && !in_array('title_missing',$auditCodes,true),'Length is recommendation, populated title not missing');
+verify($audit['title_key']===seo_audit_key(['ISRAEL & TRAVEL — CAFÉ']),'Duplicate keys normalize case');
+$guideAudit=seo_audit_page($seoDir,'/guide/',$seoPaths,fn($path)=>['code'=>301,'robots'=>[]]);
+$guideCodes=array_column($guideAudit['issues'],'code');
+verify(in_array('description_multiple',$guideCodes,true) && in_array('canonical_missing',$guideCodes,true) && in_array('http_status',$guideCodes,true) && $guideAudit['description_key']===null,'Multiple tags, missing canonical and non-200 detected');
+$missingAudit=seo_audit_page($seoDir,'/missing/',$seoPaths,fn($path)=>['code'=>0]);
+verify(!$missingAudit['metadata_read'] && array_column($missingAudit['issues'],'severity')===['unchecked','unchecked'],'Unavailable metadata and HTTP reported as incomplete, not fabricated errors');
+verify(rejects(fn()=>seo_audit_page($seoDir,'/admin/',$seoPaths,fn($path)=>throw new \LogicException('Unsafe HTTP call'))),'Protected path rejected before HTTP');
+$goodData=array_replace($seo,['canonical'=>[SEO_PUBLIC_ORIGIN.'/guide/'],'robots'=>['index,follow'],'googlebot'=>[],'schema_invalid'=>0]);
+verify(in_array('canonical_mismatch',array_column(seo_audit_metadata('/',$goodData),'code'),true),'Wrong canonical detected');
 foreach (['<urlset/>',str_replace('www.israel-taxi.com','foreign.example',$seoMap),'<!DOCTYPE urlset [<!ENTITY x SYSTEM "file:///etc/passwd">]>'.$seoMap,str_replace('/guide/','/admin/',$seoMap)] as $badMap) {
     file_put_contents($seoDir.'/sitemap.xml',$badMap);
     verify(rejects(fn()=>seo_sitemap_paths($seoDir)),'Malformed or unsafe sitemap rejected');

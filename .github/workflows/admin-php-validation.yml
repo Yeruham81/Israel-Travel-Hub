@@ -145,6 +145,11 @@ jobs:
           grep -q 'Actual HTML metadata' "$tmp/seo"
           grep -q 'All website pages' "$tmp/seo"
           grep -q 'Noindex directives' "$tmp/seo"
+          grep -q 'Check SEO' "$tmp/seo"
+          grep -q 'data-seo-audit' "$tmp/seo"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/seo-audit-reject" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data-urlencode 'page_path=/admin/' --data 'action=check_seo_page' "$url?page=seo")" = 409
+          grep -q 'Sitemap changed or invalid page' "$tmp/seo-audit-reject"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/seo-audit-csrf" -w '%{http_code}' -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" --data 'action=check_seo_page&page_path=/' "$url?page=seo")" = 403
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-details" "$url?page=seo&inspect=%2F"
           grep -q 'Fixture heading' "$tmp/seo-details"
           grep -q 'Edit SEO fields' "$tmp/seo-details"

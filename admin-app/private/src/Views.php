@@ -465,6 +465,22 @@ function render_seo(array $user): void {
       <?php endforeach; ?>
     </div>
     <?php if ($counts['unread']): ?><p class="alert alert-error" role="status"><?=number_format($counts['unread'])?> page(s) could not be read. Metadata counts cover only the pages successfully read.</p><?php endif; ?>
+    <section class="panel seo-audit-panel">
+      <div class="panel-heading"><h2>SEO checks</h2>
+        <form method="post" action="/admin/?page=seo" data-seo-audit data-paths="<?=escape(json_encode($paths,JSON_THROW_ON_ERROR))?>"><?=csrf_field()?><button class="primary" type="submit">Check SEO</button> <button type="button" class="secondary" data-seo-stop hidden>Stop</button></form>
+      </div>
+      <p class="small-muted">Check all sitemap URLs, irrespective of the page table filters. Results are not stored.</p>
+      <div data-seo-audit-report hidden>
+        <p data-seo-audit-progress role="status" aria-live="polite"></p>
+        <progress data-seo-audit-meter value="0" max="<?=count($paths)?>"></progress>
+        <div class="seo-audit-summary" data-seo-audit-summary></div>
+        <p class="small-muted" data-seo-audit-scope></p>
+        <div class="seo-audit-filter"><label>Show results <select data-seo-audit-filter><option value="issues">Issues and incomplete checks</option><option value="error">Errors</option><option value="warning">Recommendations</option><option value="unchecked">Incomplete checks</option><option value="all">All checked pages</option></select></label></div>
+        <div class="table-scroll"><table class="seo-audit-results"><thead><tr><th>Page URL</th><th>HTTP</th><th>Findings</th></tr></thead><tbody data-seo-audit-results></tbody></table></div>
+        <p class="small-muted" data-seo-audit-empty hidden>No results match this filter.</p>
+        <p class="small-muted">Metadata checks use deployed HTML; HTTP status and X-Robots-Tag use a separate HTTPS request, without following redirects. Length and H1 checks are recommendations, not ranking guarantees. JSON-LD parsing does not validate rich-result eligibility. No Google index or robots.txt verification.</p>
+      </div>
+    </section>
     <section class="panel seo-list-panel"><div class="panel-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span></div>
       <form class="seo-list-filters" method="get" action="/admin/">
         <input type="hidden" name="page" value="seo"><input type="hidden" name="sort" value="<?=escape($filters['sort'])?>"><input type="hidden" name="dir" value="<?=escape($filters['dir'])?>">
