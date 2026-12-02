@@ -126,12 +126,12 @@ describe("one-step direct form delivery", () => {
         screen.getByRole("link", { name: /Read Reviews on TripAdvisor for Moshe Barak/ }),
       ).toHaveAttribute("href", expect.stringMatching(/tripadvisor/i));
       expect(screen.getByLabelText("Subject *")).toHaveValue("");
-      expect(fetch).not.toHaveBeenCalled();
+      expect(postCalls(fetch)).toHaveLength(0);
       fireEvent.click(screen.getByRole("button", { name: "Send message" }));
       expect(screen.getByRole("alert")).toBeInTheDocument();
-      expect(fetch).not.toHaveBeenCalled();
+      expect(postCalls(fetch)).toHaveLength(0);
       fill();
-      expect(fetch).not.toHaveBeenCalled();
+      expect(postCalls(fetch)).toHaveLength(0);
       fireEvent.click(screen.getByRole("button", { name: "Send message" }));
       expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
       expect(postCalls(fetch)).toHaveLength(1);

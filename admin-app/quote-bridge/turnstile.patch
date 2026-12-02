@@ -1,188 +1,49 @@
 --- a/quote.php
 +++ b/quote.php
-@@ -119,84 +119,101 @@
+@@ -119,6 +119,10 @@
 -function ith_quote_request(array $cfg, array $server, string $raw, ?callable $sender = null): array {
--    $method = $server['REQUEST_METHOD'] ?? 'GET';
--    if ($method === 'GET') return [200, ['available'=>ith_quote_enabled($cfg)]];
--    if ($method !== 'POST') return [405,['error'=>'Method not allowed'],['Allow'=>'GET, POST']];
--    $host = strtolower((string)($server['HTTP_HOST'] ?? ''));
--    $origin = $server['HTTP_ORIGIN'] ?? '';
--    if (!is_string($origin) || !str_starts_with($origin,'https://') ||
--        parse_url($origin, PHP_URL_HOST) !== explode(':',$host)[0] ||
--        rtrim($origin,'/') !== 'https://'.$host ||
--        ($server['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site')
--        return [403,['error'=>'Invalid request origin']];
--    if (strtolower(trim(explode(';', (string)($server['CONTENT_TYPE'] ?? ''))[0])) !== 'application/json')
--        return [415,['error'=>'Expected JSON']];
--    if (!ith_quote_enabled($cfg)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
--    if (strlen($raw)>20000) return [400,['error'=>'Please check your request details.']];
--    try { $input = json_decode($raw,true,32,JSON_THROW_ON_ERROR); } catch (Throwable $e) { return [400,['error'=>'Please check your request details.']]; }
--    $options = ith_options();
--    $payload = ith_validate_input($input, $options);
--    if (!$payload) return [400,['error'=>'Please check your request details.']];
--    $draft = ith_quote_draft($payload,$options);
--    // Writable store outside public_html is required: without a cross-request
--    // ledger, retries could produce multiple customer emails after a timeout.
--    $dir = (string)($cfg['STORAGE_DIR'] ?? '');
--    if (!$dir || (!is_dir($dir) && !@mkdir($dir,0700,true))) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
--    $file = @fopen(rtrim($dir,'/').'/quote-requests.json','c+');
--    if (!$file) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
--    @chmod(rtrim($dir,'/').'/quote-requests.json',0600);
--    try {
--        if (!flock($file,LOCK_EX)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
--        rewind($file);
--        $ledger = json_decode(stream_get_contents($file),true);
--        if (!is_array($ledger)) $ledger = ['recent'=>[],'limits'=>[]];
--        foreach (['recent','limits'] as $key) if (!isset($ledger[$key]) || !is_array($ledger[$key])) $ledger[$key]=[];
--        $now=time();
--        foreach ($ledger['recent'] as $key=>$val) if (($val['expires'] ?? 0)<=$now) unset($ledger['recent'][$key]);
--        foreach ($ledger['limits'] as $key=>$val) if (($val['expires'] ?? 0)<=$now) unset($ledger['limits'][$key]);
--        $fingerprint=hash('sha256',json_encode(['request'=>$payload['request'],'sourcePath'=>$payload['sourcePath'],'sourceTitle'=>$payload['sourceTitle']??null]));
--        $id=$payload['requestId'];
--        if (isset($ledger['recent'][$id])) {
--            $previous=$ledger['recent'][$id];
--            if ($previous['fingerprint'] !== $fingerprint) return [409,['error'=>'Edited details need a new request reference.']];
--            return [$previous['http'], $previous['body']];
--        }
--        $keys=['email:'.hash('sha256',strtolower($draft['replyTo']))];
--        if (!empty($server['REMOTE_ADDR'])) $keys[]='ip:'.hash('sha256',$server['REMOTE_ADDR']);
--        if (count($ledger['recent'])>=200 || count($ledger['limits'])>=500) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
--        foreach ($keys as $key) if (($ledger['limits'][$key]['count']??0)>=5) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
--        foreach ($keys as $key) {
--            $prior=$ledger['limits'][$key]??['count'=>0,'expires'=>$now+600];
--            $prior['count']++; $ledger['limits'][$key]=$prior;
--        }
--        // Keep the lock while sending to serialize same-request concurrent
--        // arrivals. Requests are rare; a 20-second max bounds the lock period.
--        $send = $sender ?? 'ith_brevo_send';
--        // Optional private archive: only validated, rate-allowed messages reach this point.
--        // Keep the existing Brevo response and cross-request ledger authoritative.
--        $archiveSrc = dirname(__DIR__, 3) . '/private-admin/src/';
--        try {
--            require_once $archiveSrc . 'Core.php';
--            require_once $archiveSrc . 'Ingestion.php';
--        } catch (Throwable $e) {
--            error_log('ITH quote archive bridge unavailable; email delivery continues.');
--        }
--        if (function_exists('ITH\\Admin\\send_with_enquiry_archive')) {
--            $delivered = \ITH\Admin\send_with_enquiry_archive($payload, $draft, $send, $cfg['BREVO_API_KEY']);
--        } else {
--            $delivered = $send($draft,$cfg['BREVO_API_KEY']);
--        }
--        if (($delivered['accepted']??false)===true) {
--            $status=200; $body=['accepted'=>true,'requestId'=>$id];
--        } else {
--            $status=502; $body=['error'=>'Email delivery could not be confirmed. Please contact me before sending the same message again.',
--                'requestId'=>$id,'deliveryCode'=>$delivered['error']??'BREVO_PROVIDER'];
--        }
--        $ledger['recent'][$id]=['fingerprint'=>$fingerprint,'http'=>$status,'body'=>$body,'expires'=>$now+600];
--        rewind($file);ftruncate($file,0);
--        fwrite($file,json_encode($ledger,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
--        fflush($file);
--        return [$status,$body];
--    } catch (Throwable $e) {
--        error_log('quote-delivery.failed (PHP bridge; no personal data logged)');
--        return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
--    } finally { flock($file,LOCK_UN);fclose($file); }
--}
 +function ith_quote_request(array $cfg, array $server, string $raw, ?callable $sender = null, ?callable $verifyTurnstile = null): array {
 +    // ITH_TURNSTILE_BRIDGE_V1
 +    $guard=dirname(__DIR__,3).'/private-admin/src/Turnstile.php';
 +    if (!is_file($guard)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
 +    require_once $guard;
-+    $method = $server['REQUEST_METHOD'] ?? 'GET';
+     $method = $server['REQUEST_METHOD'] ?? 'GET';
+-    if ($method === 'GET') return [200, ['available'=>ith_quote_enabled($cfg)]];
 +    if ($method === 'GET') return [200, ['available'=>ith_quote_enabled($cfg),'turnstile'=>\ITH\Admin\turnstile_public_status()]];
-+    if ($method !== 'POST') return [405,['error'=>'Method not allowed'],['Allow'=>'GET, POST']];
-+    $host = strtolower((string)($server['HTTP_HOST'] ?? ''));
-+    $origin = $server['HTTP_ORIGIN'] ?? '';
-+    if (!is_string($origin) || !str_starts_with($origin,'https://') ||
-+        parse_url($origin, PHP_URL_HOST) !== explode(':',$host)[0] ||
-+        rtrim($origin,'/') !== 'https://'.$host ||
-+        ($server['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site')
-+        return [403,['error'=>'Invalid request origin']];
-+    if (strtolower(trim(explode(';', (string)($server['CONTENT_TYPE'] ?? ''))[0])) !== 'application/json')
-+        return [415,['error'=>'Expected JSON']];
-+    if (!ith_quote_enabled($cfg)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
+     if ($method !== 'POST') return [405,['error'=>'Method not allowed'],['Allow'=>'GET, POST']];
+     $host = strtolower((string)($server['HTTP_HOST'] ?? ''));
+     $origin = $server['HTTP_ORIGIN'] ?? '';
+@@ -130,8 +134,11 @@
+     if (strtolower(trim(explode(';', (string)($server['CONTENT_TYPE'] ?? ''))[0])) !== 'application/json')
+         return [415,['error'=>'Expected JSON']];
+     if (!ith_quote_enabled($cfg)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
+-    if (strlen($raw)>20000) return [400,['error'=>'Please check your request details.']];
 +    if (strlen($raw)>22500) return [400,['error'=>'Please check your request details.']];
-+    try { $input = json_decode($raw,true,32,JSON_THROW_ON_ERROR); } catch (Throwable $e) { return [400,['error'=>'Please check your request details.']]; }
+     try { $input = json_decode($raw,true,32,JSON_THROW_ON_ERROR); } catch (Throwable $e) { return [400,['error'=>'Please check your request details.']]; }
 +    // Remove verification metadata before strict schema, fingerprint, email and archive.
 +    $token=is_array($input)?($input['turnstileToken']??null):null;
 +    if (is_array($input)) unset($input['turnstileToken']);
-+    $options = ith_options();
-+    $payload = ith_validate_input($input, $options);
-+    if (!$payload) return [400,['error'=>'Please check your request details.']];
-+    $draft = ith_quote_draft($payload,$options);
-+    // Writable store outside public_html is required: without a cross-request
-+    // ledger, retries could produce multiple customer emails after a timeout.
-+    $dir = (string)($cfg['STORAGE_DIR'] ?? '');
-+    if (!$dir || (!is_dir($dir) && !@mkdir($dir,0700,true))) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
-+    $file = @fopen(rtrim($dir,'/').'/quote-requests.json','c+');
-+    if (!$file) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
-+    @chmod(rtrim($dir,'/').'/quote-requests.json',0600);
-+    try {
-+        if (!flock($file,LOCK_EX)) return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
-+        rewind($file);
-+        $ledger = json_decode(stream_get_contents($file),true);
-+        if (!is_array($ledger)) $ledger = ['recent'=>[],'limits'=>[]];
-+        foreach (['recent','limits'] as $key) if (!isset($ledger[$key]) || !is_array($ledger[$key])) $ledger[$key]=[];
-+        $now=time();
-+        foreach ($ledger['recent'] as $key=>$val) if (($val['expires'] ?? 0)<=$now) unset($ledger['recent'][$key]);
-+        foreach ($ledger['limits'] as $key=>$val) if (($val['expires'] ?? 0)<=$now) unset($ledger['limits'][$key]);
-+        $fingerprint=hash('sha256',json_encode(['request'=>$payload['request'],'sourcePath'=>$payload['sourcePath'],'sourceTitle'=>$payload['sourceTitle']??null]));
-+        $id=$payload['requestId'];
-+        if (isset($ledger['recent'][$id])) {
-+            $previous=$ledger['recent'][$id];
-+            if ($previous['fingerprint'] !== $fingerprint) return [409,['error'=>'Edited details need a new request reference.']];
-+            return [$previous['http'], $previous['body']];
-+        }
-+        $keys=['email:'.hash('sha256',strtolower($draft['replyTo']))];
-+        if (!empty($server['REMOTE_ADDR'])) $keys[]='ip:'.hash('sha256',$server['REMOTE_ADDR']);
-+        if (count($ledger['recent'])>=200 || count($ledger['limits'])>=500) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
-+        foreach ($keys as $key) if (($ledger['limits'][$key]['count']??0)>=5) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
+     $options = ith_options();
+     $payload = ith_validate_input($input, $options);
+     if (!$payload) return [400,['error'=>'Please check your request details.']];
+@@ -163,10 +170,20 @@
+         if (!empty($server['REMOTE_ADDR'])) $keys[]='ip:'.hash('sha256',$server['REMOTE_ADDR']);
+         if (count($ledger['recent'])>=200 || count($ledger['limits'])>=500) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
+         foreach ($keys as $key) if (($ledger['limits'][$key]['count']??0)>=5) return [429,['error'=>'Too many requests. Please try later or use email.'],['Retry-After'=>'600']];
 +        // Existing idempotent results above never redeem a single-use token twice.
 +        $verification=\ITH\Admin\turnstile_check($token,$verifyTurnstile);
 +        if ($verification==='unavailable') return [503,['error'=>'Security verification temporarily unavailable.']];
 +        if ($verification==='required') return [422,['error'=>'Security verification required.']];
-+        foreach ($keys as $key) {
-+            $prior=$ledger['limits'][$key]??['count'=>0,'expires'=>$now+600];
-+            $prior['count']++; $ledger['limits'][$key]=$prior;
-+        }
+         foreach ($keys as $key) {
+             $prior=$ledger['limits'][$key]??['count'=>0,'expires'=>$now+600];
+             $prior['count']++; $ledger['limits'][$key]=$prior;
+         }
 +        if ($verification!=='ok') {
 +            // Count failed verification attempts without saving a replay result.
 +            rewind($file);ftruncate($file,0);
 +            fwrite($file,json_encode($ledger,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));fflush($file);
 +            return [422,['error'=>'Security verification failed.']];
 +        }
-+        // Keep the lock while sending to serialize same-request concurrent
-+        // arrivals. Requests are rare; a 20-second max bounds the lock period.
-+        $send = $sender ?? 'ith_brevo_send';
-+        // Optional private archive: only validated, rate-allowed messages reach this point.
-+        // Keep the existing Brevo response and cross-request ledger authoritative.
-+        $archiveSrc = dirname(__DIR__, 3) . '/private-admin/src/';
-+        try {
-+            require_once $archiveSrc . 'Core.php';
-+            require_once $archiveSrc . 'Ingestion.php';
-+        } catch (Throwable $e) {
-+            error_log('ITH quote archive bridge unavailable; email delivery continues.');
-+        }
-+        if (function_exists('ITH\\Admin\\send_with_enquiry_archive')) {
-+            $delivered = \ITH\Admin\send_with_enquiry_archive($payload, $draft, $send, $cfg['BREVO_API_KEY']);
-+        } else {
-+            $delivered = $send($draft,$cfg['BREVO_API_KEY']);
-+        }
-+        if (($delivered['accepted']??false)===true) {
-+            $status=200; $body=['accepted'=>true,'requestId'=>$id];
-+        } else {
-+            $status=502; $body=['error'=>'Email delivery could not be confirmed. Please contact me before sending the same message again.',
-+                'requestId'=>$id,'deliveryCode'=>$delivered['error']??'BREVO_PROVIDER'];
-+        }
-+        $ledger['recent'][$id]=['fingerprint'=>$fingerprint,'http'=>$status,'body'=>$body,'expires'=>$now+600];
-+        rewind($file);ftruncate($file,0);
-+        fwrite($file,json_encode($ledger,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
-+        fflush($file);
-+        return [$status,$body];
-+    } catch (Throwable $e) {
-+        error_log('quote-delivery.failed (PHP bridge; no personal data logged)');
-+        return [503,['error'=>'Message sending is temporarily unavailable. Please try again later.']];
-+    } finally { flock($file,LOCK_UN);fclose($file); }
-+}
+         // Keep the lock while sending to serialize same-request concurrent
+         // arrivals. Requests are rare; a 20-second max bounds the lock period.
+         $send = $sender ?? 'ith_brevo_send';

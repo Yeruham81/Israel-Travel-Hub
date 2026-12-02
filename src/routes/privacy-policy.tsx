@@ -235,7 +235,10 @@ const sections: LegalSection[] = [
           If spam protection is enabled, Cloudflare Turnstile checks whether a form submission is
           legitimate. The security service may receive your IP address, browser and device signals
           when you approach or interact with the form. Form contents are not sent to Turnstile.
-          Read <ExtLink href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</ExtLink>{" "}
+          Read{" "}
+          <ExtLink href="https://www.cloudflare.com/privacypolicy/">
+            Cloudflare's privacy policy
+          </ExtLink>{" "}
           for details.
         </p>
         <p>

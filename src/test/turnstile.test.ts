@@ -38,7 +38,11 @@ describe("optional Turnstile", () => {
     expect(await getTurnstileToken(document.createElement("div"))).toBe("test-token");
     expect(render).toHaveBeenCalledWith(
       expect.any(HTMLElement),
-      expect.objectContaining({ execution: "execute", appearance: "interaction-only", action: "quote" }),
+      expect.objectContaining({
+        execution: "execute",
+        appearance: "interaction-only",
+        action: "quote",
+      }),
     );
     expect(execute).toHaveBeenCalledWith("widget");
     expect(remove).toHaveBeenCalledWith("widget");
@@ -47,7 +51,9 @@ describe("optional Turnstile", () => {
   it("blocks submission if enabled without a usable public key", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockImplementation(() => Promise.resolve(Response.json({ turnstile: { enabled: true } }))),
+      vi
+        .fn()
+        .mockImplementation(() => Promise.resolve(Response.json({ turnstile: { enabled: true } }))),
     );
     await expect(getTurnstileToken(document.createElement("div"))).rejects.toThrow(
       "Security verification is temporarily unavailable",

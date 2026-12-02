@@ -111,6 +111,8 @@ try {
     $p=$make($requests[0],6);
     verify_quote($submit($p,$server)[0]===429,'Existing rate limit applied before archive');
     verify_quote($calls===5 && (int)$db->query('SELECT COUNT(*) FROM admin_enquiries')->fetchColumn()===$baseline+5,'Blocked attempt neither sent nor archived');
+    $offStatus=ith_quote_request($cfg,['REQUEST_METHOD'=>'GET'],'');
+    verify_quote($offStatus[1]['turnstile']===['enabled'=>false],'No Cloudflare key or verification by default');
     $cfg['STORAGE_DIR']=$root.'/turnstile-ledger';
     file_put_contents($private.'/turnstile-keys.php',"<?php return ['site_key'=>'test-site-key','secret_key'=>'test-secret-key','hostnames'=>['www.example.test']];");
     file_put_contents($private.'/turnstile-state.json',"true\n");
@@ -130,6 +132,7 @@ try {
         verify_quote($protected($p)[0]===422,'Invalid token/hostname/action rejected');
     }
     verify_quote($calls===5,'No rejected challenge sent or archived');
+    verify_quote((int)$db->query('SELECT COUNT(*) FROM admin_enquiries')->fetchColumn()===$baseline+5,'Failed verification never archived');
     $p['turnstileToken']='valid-token';
     verify_quote($protected($p)[0]===200 && $calls===6,'Verified request reaches existing delivery');
     $row=\ITH\Admin\query_one('SELECT payload_json,body FROM admin_enquiries WHERE request_id=?',[$p['requestId']]);
@@ -137,9 +140,15 @@ try {
     $n=$verifyCalls;unset($p['turnstileToken']);
     verify_quote($protected($p)[0]===200 && $verifyCalls===$n && $calls===6,'Existing idempotent result does not redeem token again');
     $p=$make($requests[0],22);$ids[]=$p['requestId'];
+    $p['turnstileToken']='unavailable-token';
+    $unavailable=ith_quote_request($cfg,$server,json_encode($p,JSON_THROW_ON_ERROR),$sender,static fn()=>null);
+    verify_quote($unavailable[0]===503 && $calls===6,'Provider outage fails closed when ON');
+    unlink($private.'/turnstile-keys.php');
+    verify_quote($protected($p)[0]===503 && $calls===6,'Missing keys do not silently disable active protection');
+    unset($p['turnstileToken']);
     file_put_contents($private.'/turnstile-state.json',"false\n");
     verify_quote($protected($p)[0]===200 && $verifyCalls===$n && $calls===7,'Disabling restores original no-token delivery');
-    echo "PASS: exact quote patch, four validated form types, archive-before-send, provider failure, retries, honeypot, origin, schema and rate limits\n";
+    echo "PASS: exact quote patch, four validated form types, archive-before-send, provider failure, retries, honeypot, origin, schema, rate limits and optional Turnstile enforcement\n";
 } finally {
     if (isset($db)) {
         $delete=$db->prepare('DELETE FROM admin_enquiries WHERE request_id=?');

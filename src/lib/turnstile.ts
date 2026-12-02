@@ -43,10 +43,9 @@ async function readStatus(): Promise<TurnstileStatus> {
     if (response.ok) {
       const status = (await response.json())?.turnstile;
       if (status?.enabled === true) {
-        return {
-          enabled: true,
-          siteKey: typeof status.siteKey === "string" ? status.siteKey : undefined,
-        };
+        return typeof status.siteKey === "string"
+          ? { enabled: true, siteKey: status.siteKey }
+          : { enabled: true };
       }
     }
   } catch {
@@ -98,7 +97,8 @@ export async function warmTurnstile() {
 export async function getTurnstileToken(container: HTMLElement | null) {
   const status = await readStatus();
   if (!status.enabled) return undefined;
-  if (!status.siteKey || !container)
+  const siteKey = status.siteKey;
+  if (!siteKey || !container)
     throw new TurnstileVerificationError("Security verification is temporarily unavailable.");
   const api = await loadScript();
   return new Promise<string>((resolve, reject) => {
@@ -124,7 +124,7 @@ export async function getTurnstileToken(container: HTMLElement | null) {
     }
     try {
       id = api.render(container, {
-        sitekey: status.siteKey!,
+        sitekey: siteKey,
         action: "quote",
         execution: "execute",
         appearance: "interaction-only",
