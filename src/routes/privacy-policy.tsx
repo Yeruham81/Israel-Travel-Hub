@@ -65,6 +65,14 @@ const sections: LegalSection[] = [
           confirmation.
         </p>
         <p>
+          Submitted inquiries that pass the website's validation and abuse checks may also be stored
+          in a private server-side message archive, including the information you entered, the
+          source page, submission time, request reference and technical email-delivery result. I use
+          this archive to review inquiries, monitor form operation and troubleshoot delivery
+          problems. Access is restricted to authorized administration users. Messages may be deleted
+          when no longer needed, subject to the retention criteria below.
+        </p>
+        <p>
           Before providing another person's details, make sure you have their authorization and have
           informed them how their information will be used. Please avoid sending passport copies,
           payment-card details or medical records in an ordinary inquiry. Describe practical
@@ -115,11 +123,10 @@ const sections: LegalSection[] = [
         </p>
         <p>
           For direct form delivery, the application briefly keeps request references, hashed request
-          fingerprints and hashed contact or network identifiers in server memory to limit abuse and
-          repeated submissions. These checks do not save message bodies in a database or browser
-          storage. Entries become eligible for removal after ten minutes, or are lost when the
-          server instance restarts; the hosting and email providers may keep their own operational
-          records.
+          fingerprints and hashed contact or network identifiers in a private server-side file to
+          limit abuse and repeated submissions. Entries expire after ten minutes and are removed
+          during subsequent requests. These checks do not store message bodies. The hosting and
+          email providers may keep their own operational records.
         </p>
         <p>
           The current website uses local browser storage for a cache of public currency-reference
@@ -366,7 +373,7 @@ function PrivacyPolicy() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy-policy/"
-      updatedAt="2026-11-27"
+      updatedAt="2026-12-02"
       intro={
         <p>
           This policy explains how I handle personal information when you browse Israel Taxi &amp;

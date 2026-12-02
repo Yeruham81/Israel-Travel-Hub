@@ -162,8 +162,8 @@ function role_allows(string $role, string $permission): bool {
     ];
     return in_array($permission, $rules[$role] ?? [], true);
 }
-function can_update_enquiry(array $user): bool {
-    return in_array((string)($user['role'] ?? ''), ['owner', 'admin', 'editor'], true);
+function can_delete_enquiry(array $user): bool {
+    return in_array((string)($user['role'] ?? ''), ['owner', 'admin'], true);
 }
 
 function require_permission(array $user, string $module): void {

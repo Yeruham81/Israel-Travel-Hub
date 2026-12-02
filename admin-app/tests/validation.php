@@ -21,9 +21,10 @@ verify(!role_allows('admin', 'users'), 'Administrators cannot add owner accounts
 verify(role_allows('editor', 'seo'), 'Editors can prepare SEO');
 verify(!role_allows('viewer', 'redirects'), 'Viewers cannot modify redirects');
 verify(role_allows('viewer', 'inbox'), 'Viewers may read inbox details');
-verify(!can_update_enquiry(['role'=>'viewer']), 'Viewers cannot change enquiry status or private notes');
-verify(can_update_enquiry(['role'=>'editor']), 'Editors may manage inbox status');
-verify(can_update_enquiry(['role'=>'owner']), 'Owners may manage inbox status');
+verify(!can_delete_enquiry(['role'=>'viewer']), 'Viewers cannot delete messages');
+verify(!can_delete_enquiry(['role'=>'editor']), 'Editors cannot delete messages');
+verify(can_delete_enquiry(['role'=>'owner']), 'Owners may delete messages');
+verify(can_delete_enquiry(['role'=>'admin']), 'Administrators may delete messages');
 verify(!role_allows('editor', 'backups'), 'Editors cannot access backups');
 
 verify(assert_path('/travel-blog/uber-in-israel/') === '/travel-blog/uber-in-israel/', 'Standard guide URL');

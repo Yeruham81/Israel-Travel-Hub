@@ -56,13 +56,64 @@ check(str_contains($detail, 'Pickup from Ben Gurion'), 'Full submitted message f
 check(str_contains($detail, '2 suitcases'), 'Array-valued form field shown');
 check(str_contains($detail, 'Received (Israel time)'), 'Timestamp explicitly labelled Israel time');
 check(str_contains($detail, 'Reply to the sender using your regular email account'), 'Replies remain email-only');
-$_GET = ['page' => 'inbox', 'kind' => 'contact', 'status' => 'new', 'q' => 'Uber'];
+$_GET = ['page' => 'inbox', 'kind' => 'contact', 'sort' => 'oldest', 'q' => 'Pickup from Ben Gurion'];
 ob_start();
 render_inbox($identity);
 $listing = ob_get_clean();
 check(str_contains($listing, 'Enquiry subject') && str_contains($listing, 'Uber in Israel'), 'Searchable list shows form source');
+check(!str_contains($detail, 'Save internal status'), 'No CRM status editor');
+check(str_contains($listing,'Export filtered CSV'),'Owner export available');
+check(array_sum(inbox_statistics()['daily'])===1,'Daily counts include archived message');
+check((int)inbox_statistics()['kinds'][0]['n']===1,'Form breakdown includes archive');
+check(count(enquiry_export_rows($identity,['q'=>'Pickup from Ben Gurion']))===1,'Export uses same search filters');
+check(count(enquiry_export_rows($identity,['q'=>'not present in fixture']))===0,'Export excludes nonmatching messages');
+$denied=false;try{enquiry_export_rows(['role'=>'viewer'],[]);}catch(\RuntimeException $e){$denied=true;}
+check($denied,'Viewer cannot export personal data');
+$csv=fopen('php://temp','w+');
+write_enquiries_csv($csv,enquiry_export_rows($identity,[]));
+rewind($csv);$csvText=stream_get_contents($csv);fclose($csv);
+check(str_starts_with($csvText,"\xEF\xBB\xBF") && str_contains($csvText,'Pickup from Ben Gurion'),'Unicode CSV includes original fields');
+foreach(['=1+1',' +formula','-2','@SUM','	hello'] as $danger) check(str_starts_with(inbox_csv_cell($danger),"'"),'CSV formula guarded');
+check(inbox_csv_cell('ordinary text')==='ordinary text','Ordinary text preserved');
+check(str_contains($detail, 'Delete message permanently'), 'Owner can delete');
+check(inbox_filters(['sort'=>'invalid','size'=>'999','from'=>'2026-02-30'])['sort']==='newest', 'Reject untrusted sorting');
+check(inbox_filters(['from'=>'2026-02-30'])['from']==='', 'Reject invalid dates');
+try { delete_enquiries(['role'=>'viewer','id'=>1], [$stored['id']]); check(false,'Viewer deletion rejected'); } catch (\RuntimeException $e) {}
+check(query_count('admin_enquiries')===1,'Rejected deletion preserves message');
+check(delete_enquiries($identity, [$stored['id'], $stored['id']])===1,'Permanent deletion deduplicates selection');
+check(query_count('admin_enquiries')===0,'Deleted message excluded from archive totals');
+check(array_sum(inbox_statistics()['daily'])===0 && count(enquiry_export_rows($identity,[]))===0,'Deletion excluded from statistics and CSV');
 $_GET = [];
 
+
+
+ // Exercise archive-before-provider without sending any real email.
+ $draft = ['subject'=>'Test-only subject','text'=>'Test-only body'];
+ foreach (['contact','transfer','driver','shore'] as $index=>$kind) {
+     $new = $input;
+     $new['requestId'] = sprintf('19e1a26c-2a3f-488c-a809-77373cf73f%02d', 20+$index);
+     $new['request']['kind'] = $kind;
+     if ($kind === 'shore') $new['request']['portId'] = 'haifa';
+     $new['website'] = 'not archived';
+     $calls=0;
+     $result=send_with_enquiry_archive($new,$draft,function(array $d,string $key) use ($new,&$calls,$kind): array {
+         $calls++;
+         $row=query_one('SELECT delivery_status,payload_json FROM admin_enquiries WHERE request_id=?',[$new['requestId']]);
+         check($row !== null && $row['delivery_status']==='pending','Archive is stored before provider runs');
+         check(!str_contains($row['payload_json'],'not archived'),'Honeypot excluded from archive');
+         return $kind==='shore' ? ['error'=>'BREVO_TIMEOUT'] : ['accepted'=>true];
+     },'test-only-key');
+     check($calls===1,'Provider called exactly once by archive wrapper');
+     $row=query_one('SELECT id,delivery_status,kind FROM admin_enquiries WHERE request_id=?',[$new['requestId']]);
+     check($row['kind']===$kind && $row['delivery_status']===($kind==='shore'?'BREVO_TIMEOUT':'accepted'),'Delivery outcome persisted for each form kind');
+     check($kind==='shore'?($result['error']??'')==='BREVO_TIMEOUT':($result['accepted']??false)===true,'Original provider response preserved');
+     check(delete_enquiries($identity,[$row['id']])===1,'Test archive cleanup');
+ }
+ $bad = $input; $bad['requestId']='invalid-reference';
+ $calls=0;
+ $result=send_with_enquiry_archive($bad,$draft,function() use (&$calls): array { $calls++; return ['accepted'=>true]; },'test-only-key');
+ check($calls===1 && $result===['accepted'=>true],'Archive refusal does not suppress existing email delivery');
+ check(query_count('admin_enquiries')===0,'No test messages remain');
 
 // Restrict price changes to approved route keys and preserve source baseline.
 $catalog = airport_starting_fare_registry();
@@ -90,7 +141,9 @@ render_header('Dashboard', $identity, 'dashboard');
 render_dashboard($identity);
 render_footer($identity);
 $html = ob_get_clean();
-check(str_contains($html, 'Dashboard') && str_contains($html, 'New messages'), 'Dashboard renders live database data');
+check(str_contains($html, 'Dashboard') && str_contains($html, 'Messages today') && str_contains($html, 'All enquiries'), 'Dashboard renders monitoring metrics');
+check(!str_contains($html, 'New messages'), 'Dashboard no longer tracks processing status');
+check(query_count('admin_enquiries') === 0, 'Dashboard archive is empty after deleting the test message');
 check(!str_contains($html, 'Test-Only-Secure-Passphrase'), 'Passwords never render');
 
 $github = github_recent_runs();
