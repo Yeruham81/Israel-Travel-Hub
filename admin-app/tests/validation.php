@@ -5,6 +5,10 @@ namespace ITH\Admin;
 require dirname(__DIR__) . '/private/src/Core.php';
 require dirname(__DIR__) . '/private/src/Auth.php';
 require dirname(__DIR__) . '/private/src/Redirects.php';
+require dirname(__DIR__) . '/private/src/SeoInventory.php';
+require dirname(__DIR__) . '/private/src/SeoAudit.php';
+require dirname(__DIR__) . '/private/src/SeoPublish.php';
+require dirname(__DIR__) . '/private/src/SeoSearchConsole.php';
 
 function verify(bool $condition, string $message): void {
     if (!$condition) { fwrite(STDERR, "FAIL: $message\n"); exit(1); }
@@ -149,3 +153,127 @@ foreach ($backups as $backup) unlink($backup);
 rmdir($private.'/redirects-backups');unlink($private.'/redirects.lock');unlink($root.'/.htaccess');unlink($root.'/sitemap.xml');unlink($root.'/destination/index.html');rmdir($root.'/destination');rmdir($root);rmdir($private);rmdir($dir);
 fwrite(STDOUT, "PASS: live redirect inventory, permissions, safe atomic writes, backup and managed-block boundary guard\n");
 fwrite(STDOUT, "PASS: PHP admin roles, path safety, passwords and entrypoint security\n");
+
+
+// The SEO inventory reads disposable static files only; never real website or database proposals.
+$seoDir=sys_get_temp_dir().'/ith-seo-'.bin2hex(random_bytes(8));
+mkdir($seoDir,0700);mkdir($seoDir.'/guide');mkdir($seoDir.'/missing');mkdir($seoDir.'/linked');
+$seoMap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url><url><loc>https://www.israel-taxi.com/guide/</loc></url><url><loc>https://www.israel-taxi.com/missing/</loc></url><url><loc>https://www.israel-taxi.com/linked/</loc></url></urlset>';
+file_put_contents($seoDir.'/sitemap.xml',$seoMap);
+$html='<!doctype html><html><head><meta charset="utf-8"><title>Israel &amp; Travel — café</title><meta name="description" content="Actual description"><meta name="ROBOTS" content="index,follow"><meta name="googlebot" content="noindex"><link rel="CANONICAL" href="https://www.israel-taxi.com/"><meta property="og:title" content="Social title"><meta property="og:description" content="Social description"><meta property="og:image" content="https://www.israel-taxi.com/images/share.webp"><script type="application/ld+json">{"@graph":[{"@type":["WebPage","AboutPage"]},{"@type":"Person"}]}</script><script type="application/ld+json">{bad}</script></head><body><h1>Actual &amp; heading</h1><h1>Another heading</h1></body></html>';
+file_put_contents($seoDir.'/index.html',$html);
+file_put_contents($seoDir.'/guide/index.html','<!doctype html><html><head><title>Guide</title><meta name="description" content="First"><meta name="description" content="Second"></head><body><h1>Guide</h1></body></html>');
+symlink($seoDir.'/index.html',$seoDir.'/linked/index.html');
+$seoPaths=seo_sitemap_paths($seoDir);
+verify($seoPaths===['/','/guide/','/linked/','/missing/'],'Actual sitemap page list');
+$seo=seo_published_page($seoDir,'/',$seoPaths);
+verify($seo['title']===['Israel & Travel — café'] && $seo['description']===['Actual description'],'UTF-8 and HTML entities preserved');
+verify($seo['robots']===['index,follow'] && $seo['googlebot']===['noindex'] && $seo['canonical']===[SEO_PUBLIC_ORIGIN.'/'],'Actual robots and canonical');
+verify($seo['og_title']===['Social title'] && $seo['og_description']===['Social description'] && $seo['og_image']===['https://www.israel-taxi.com/images/share.webp'],'Social metadata read from HTML');
+verify($seo['h1']===['Actual & heading','Another heading'] && $seo['schema_types']===['AboutPage','Person','WebPage'] && $seo['schema_count']===2 && $seo['schema_invalid']===1,'H1 and nested JSON-LD inventory');
+$seoRows=seo_inventory($seoDir,$seoPaths);
+$seoCounts=seo_inventory_counts($seoRows);
+verify($seoCounts===['total'=>4,'read'=>2,'missing'=>0,'noindex'=>1,'unread'=>2],'Counts distinguish unread pages and explicit noindex');
+$cats=seo_categories($seoPaths);
+verify($cats['home']==='Homepage' && $cats['guide']==='Guide' && seo_category('/terms-of-use/')==='legal','Categories derive from actual paths');
+$filtered=seo_list_results($seoRows,seo_list_filters(['q'=>'CAFÉ'],$cats));
+verify($filtered['total']===1 && $filtered['rows'][0]['path']==='/','Case-insensitive metadata search');
+$filtered=seo_list_results($seoRows,seo_list_filters(['category'=>'guide'],$cats));
+verify($filtered['total']===1 && $filtered['rows'][0]['path']==='/guide/','Category filter');
+$filtered=seo_list_results($seoRows,seo_list_filters(['sort'=>'title','dir'=>'desc'],$cats));
+verify(array_column($filtered['rows'],'path')===['/','/guide/','/linked/','/missing/'],'Title sorting keeps unavailable rows last');
+$many=[];
+for ($i=1;$i<=60;$i++) $many[]=array_replace($seoRows[0],['path'=>'/page-'.$i.'/']);
+$paged=seo_list_results($many,seo_list_filters(['p'=>2,'size'=>25],$cats));
+verify($paged['total']===60 && $paged['from']===26 && $paged['to']===50 && count($paged['rows'])===25 && $paged['rows'][0]['path']==='/page-26/','Pagination and natural URL sorting');
+$paged=seo_list_results($many,seo_list_filters(['p'=>99,'size'=>25],$cats));
+verify($paged['p']===3 && $paged['to']===60 && count($paged['rows'])===10,'Out-of-range page clamped');
+$bad=seo_list_filters(['q'=>[],'category'=>[],'sort'=>'invalid','dir'=>[],'size'=>999,'p'=>-1],$cats);
+verify($bad===['q'=>'','category'=>'','sort'=>'path','dir'=>'asc','size'=>25,'p'=>1],'Malformed filters safely normalized');
+$preview=seo_preview_fields($seo);
+verify($preview===['title'=>'Israel & Travel — café','description'=>'Actual description','og_title'=>'Social title','og_description'=>'Social description'],'Preview starts from published values');
+verify(seo_preview_length('café')===4,'Preview counter handles Unicode');
+verify(count(seo_preview_robot_options(['role'=>'editor']))===1 && isset(seo_preview_robot_options(['role'=>'owner'])['noindex,follow']),'Robots preview restricted to administrator');
+mkdir($seoDir.'/images');file_put_contents($seoDir.'/images/share.webp','fixture');
+verify(seo_existing_image_url($seoDir,'/images/share.webp')===SEO_PUBLIC_ORIGIN.'/images/share.webp','Existing same-site share image accepted');
+verify(seo_image_choices($seoDir,$seoRows,$seo['og_image'])===[SEO_PUBLIC_ORIGIN.'/images/share.webp'=>'share.webp'],'Published image candidates deduplicated');
+symlink($seoDir.'/images/share.webp',$seoDir.'/images/linked.webp');
+foreach (['https://foreign.example/images/share.webp','//foreign.example/share.webp','/images/../share.webp','/images/share.webp?x=1','/images/linked.webp','/images/missing.webp','/admin/test.webp'] as $badImage) verify(seo_existing_image_url($seoDir,$badImage)===null,'Unsafe or absent image not previewed');
+unlink($seoDir.'/images/linked.webp');unlink($seoDir.'/images/share.webp');rmdir($seoDir.'/images');
+$cleanMeta=array_replace($seo,['googlebot'=>[],'robots'=>['index,follow']]);
+$input=['title'=>'New search title','description'=>'Actual description','og_title'=>'Social title','og_description'=>'Social description','og_image'=>'','robots'=>''];
+$changes=seo_publish_plan($seoDir,$cleanMeta,$input);
+verify($changes===['title'=>'New search title','og_title'=>'Social title'],'Only changed search title and explicit OG preservation planned');
+verify(rejects(fn()=>seo_publish_plan($seoDir,$cleanMeta,array_replace($input,['robots'=>'noindex,follow']))),'Robots publication protected');
+verify(rejects(fn()=>seo_publish_plan($seoDir,$cleanMeta,array_replace($input,['description'=>str_repeat('a',161)]))),'Existing production description cap enforced');
+verify(!seo_publish_allowed(['role'=>'editor'])&&seo_publish_allowed(['role'=>'owner']),'Publishing permission');
+$head=str_repeat('a',40);$tree=str_repeat('b',40);$newTree=str_repeat('c',40);$newCommit=str_repeat('d',40);$calls=[];
+$request=function($method,$endpoint,$body=null) use (&$calls,$head,$tree,$newTree,$newCommit) {
+    $calls[]=[$method,$endpoint,$body];
+    return match($endpoint) {
+        '/git/ref/heads/main'=>['object'=>['sha'=>$head]],
+        '/git/commits/'.$head=>['tree'=>['sha'=>$tree]],
+        '/contents/'.SEO_REGISTRY_PATH.'?ref='.$head=>['encoding'=>'base64','content'=>base64_encode("{}\n")],
+        '/git/trees'=>['sha'=>$newTree],
+        '/git/commits'=>['sha'=>$newCommit],
+        '/git/refs/heads/main'=>['object'=>['sha'=>$newCommit]],
+        default=>throw new \LogicException('Unexpected mock request'),
+    };
+};
+verify(seo_commit_changes($head,'/',$changes,$request)===$newCommit,'Mock GitHub commit successful');
+verify(count($calls)===6 && $calls[3][2]['tree'][0]['path']===SEO_REGISTRY_PATH && $calls[4][2]['parents']===[$head] && $calls[5][2]===['sha'=>$newCommit,'force'=>false],'Only registry written and non-force ref update');
+verify(rejects(fn()=>seo_commit_changes(str_repeat('e',40),'/',$changes,$request)),'Stale deployed version rejected');
+verify(seo_gsc_allowed(['role'=>'owner'])&&!seo_gsc_allowed(['role'=>'admin'])&&!seo_gsc_allowed(['role'=>'editor']),'Search performance preserves owner-only analytics permission');
+verify(seo_gsc_days('7')===7&&seo_gsc_days('365')===365&&seo_gsc_days([])===28&&seo_gsc_days('1000')===28,'Allowed reporting periods');
+verify(seo_gsc_range(28,new \DateTimeImmutable('2026-12-03T02:00:00Z'))===['2026-11-05','2026-12-02'],'Search Console dates use Pacific Time without affiliate cutoff');
+$report=seo_gsc_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) {
+    $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    verify(str_contains($url,'sc-domain%3Aisrael-taxi.com/searchAnalytics/query')&&in_array('Authorization: Bearer fixture',$headers,true),'Read-only GSC request');
+    verify($q['dimensions']===['page']&&$q['aggregationType']==='auto'&&$q['type']==='web'&&$q['dataState']==='all'&&$q['rowLimit']===SEO_GSC_LIMIT,'One bounded page-aggregated query');
+    return ['responseAggregationType'=>'byPage','rows'=>[
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>10,'impressions'=>100,'ctr'=>0.1,'position'=>5.25],
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/guide/'],'clicks'=>0,'impressions'=>4,'ctr'=>0,'position'=>12],
+        ['keys'=>['https://israel-taxi.com/'],'clicks'=>3,'impressions'=>4,'ctr'=>0.75,'position'=>1],
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/unlisted/'],'clicks'=>3,'impressions'=>4,'ctr'=>0.75,'position'=>1],
+    ]];
+});
+verify(array_keys($report['rows'])===['/','/guide/']&&!$report['limited'],'Exact sitemap URLs only');
+verify(seo_gsc_format($report['rows']['/'],'ctr')==='10.00%'&&seo_gsc_format($report['rows']['/guide/'],'clicks')==='0'&&seo_gsc_format(null,'clicks')==='—','CTR and missing/zero distinction');
+verify(seo_gsc_format(['impressions'=>'0','position'=>0],'position')==='—','Position undefined without impressions');
+verify(rejects(fn()=>seo_gsc_parse(['responseAggregationType'=>'byProperty'],$seoPaths)),'Wrong GSC aggregation rejected');
+verify(rejects(fn()=>seo_gsc_parse(['responseAggregationType'=>'byPage','rows'=>[['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>-1,'impressions'=>5,'ctr'=>0,'position'=>1]]],$seoPaths)),'Invalid provider metrics rejected');
+$snapshot=['property'=>'sc-domain:israel-taxi.com','days'=>28,'from'=>'2026-12-01','to'=>'2026-12-02','fetched_at'=>time()]+$report;
+seo_gsc_cache_write($seoDir,28,$snapshot);
+verify(seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com')===$snapshot&&seo_gsc_cache_read($seoDir,7,'sc-domain:israel-taxi.com')===null,'Private period cache round trip');
+verify(seo_gsc_cache_read($seoDir,28,'sc-domain:foreign.example')===null,'Cache isolated by property');
+unlink(seo_gsc_cache_path($seoDir,28));
+$gscRows=$seoRows;
+foreach ($gscRows as &$gscRow) $gscRow['gsc']=$report['rows'][$gscRow['path']]??null;
+unset($gscRow);
+$sorted=seo_list_results($gscRows,seo_list_filters(['sort'=>'gsc_clicks','dir'=>'asc'],$cats,true));
+verify(array_column($sorted['rows'],'path')===['/guide/','/','/linked/','/missing/'],'Numeric search performance sort and missing values last');
+verify(seo_list_filters(['sort'=>'gsc_clicks'],$cats)['sort']==='path','Restricted sorting without analytics permission');
+$guide=seo_published_page($seoDir,'/guide/',$seoPaths);
+verify($guide['description']===['First','Second'] && $guide['robots']===[] && $guide['canonical']===[],'Duplicate and missing tags remain visible');
+foreach (['/missing/','/linked/','/admin/','/../','/unlisted/','//foreign/'] as $path) verify(rejects(fn()=>seo_published_page($seoDir,$path,$seoPaths)),'Unsafe or absent HTML rejected');
+$audit=seo_audit_page($seoDir,'/',$seoPaths,fn($path)=>['code'=>200,'robots'=>['noindex']]);
+$auditCodes=array_column($audit['issues'],'code');
+verify($audit['metadata_read'] && $audit['http_code']===200 && in_array('noindex',$auditCodes,true) && in_array('header_noindex',$auditCodes,true) && in_array('schema_json',$auditCodes,true) && in_array('h1_multiple',$auditCodes,true),'Audit detects observed metadata and header findings');
+verify(in_array('title_length',$auditCodes,true) && !in_array('title_missing',$auditCodes,true),'Length is recommendation, populated title not missing');
+verify($audit['title_key']===seo_audit_key(['ISRAEL & TRAVEL — CAFÉ']),'Duplicate keys normalize case');
+$guideAudit=seo_audit_page($seoDir,'/guide/',$seoPaths,fn($path)=>['code'=>301,'robots'=>[]]);
+$guideCodes=array_column($guideAudit['issues'],'code');
+verify(in_array('description_multiple',$guideCodes,true) && in_array('canonical_missing',$guideCodes,true) && in_array('http_status',$guideCodes,true) && $guideAudit['description_key']===null,'Multiple tags, missing canonical and non-200 detected');
+$missingAudit=seo_audit_page($seoDir,'/missing/',$seoPaths,fn($path)=>['code'=>0]);
+verify(!$missingAudit['metadata_read'] && array_column($missingAudit['issues'],'severity')===['unchecked','unchecked'],'Unavailable metadata and HTTP reported as incomplete, not fabricated errors');
+verify(rejects(fn()=>seo_audit_page($seoDir,'/admin/',$seoPaths,fn($path)=>throw new \LogicException('Unsafe HTTP call'))),'Protected path rejected before HTTP');
+$goodData=array_replace($seo,['canonical'=>[SEO_PUBLIC_ORIGIN.'/guide/'],'robots'=>['index,follow'],'googlebot'=>[],'schema_invalid'=>0]);
+verify(in_array('canonical_mismatch',array_column(seo_audit_metadata('/',$goodData),'code'),true),'Wrong canonical detected');
+foreach (['<urlset/>',str_replace('www.israel-taxi.com','foreign.example',$seoMap),'<!DOCTYPE urlset [<!ENTITY x SYSTEM "file:///etc/passwd">]>'.$seoMap,str_replace('/guide/','/admin/',$seoMap)] as $badMap) {
+    file_put_contents($seoDir.'/sitemap.xml',$badMap);
+    verify(rejects(fn()=>seo_sitemap_paths($seoDir)),'Malformed or unsafe sitemap rejected');
+}
+verify(file_get_contents($seoDir.'/index.html')===$html,'SEO reading leaves published HTML unchanged');
+unlink($seoDir.'/linked/index.html');unlink($seoDir.'/guide/index.html');unlink($seoDir.'/index.html');unlink($seoDir.'/sitemap.xml');
+rmdir($seoDir.'/linked');rmdir($seoDir.'/missing');rmdir($seoDir.'/guide');rmdir($seoDir);
+fwrite(STDOUT,"PASS: read-only published sitemap and HTML SEO inventory\n");

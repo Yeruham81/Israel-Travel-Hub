@@ -145,3 +145,162 @@ document.addEventListener('submit', async (event) => {
     await Promise.all([worker(), worker()]);
   } finally { button.disabled = false; }
 });
+
+
+// Phase 3: browser-only SEO editor. No save endpoint, network writes or HTML injection.
+document.querySelectorAll('[data-seo-editor]').forEach(editor => {
+  const fields = new Map(Array.from(editor.querySelectorAll('[data-seo-field]'), field => [field.dataset.seoField, field]));
+  const initial = new Map(Array.from(fields, ([key, field]) => [key, field.value]));
+  const preview = key => editor.querySelector('[data-seo-preview="' + key + '"]');
+  const image = editor.querySelector('[data-seo-image]');
+  const wrap = editor.querySelector('[data-seo-image-wrap]');
+  const form = editor.querySelector('[data-seo-publish]');
+  const allowedImages = new Set(Array.from(fields.get('og_image').options, option => option.value));
+  const empty = {title:'No title',description:'No description',og_title:'No Open Graph title',og_description:'No Open Graph description'};
+  const update = () => {
+    for (const [key, field] of fields) {
+      const output = preview(key);
+      if (output) output.textContent = field.value.trim() || empty[key];
+      const counter = editor.querySelector('[data-seo-counter="' + key + '"]');
+      if (!counter) continue;
+      const n = Array.from(field.value).length;
+      const min = Number(field.dataset.seoCountMin);
+      const max = Number(field.dataset.seoCountMax);
+      counter.textContent = n + ' characters · suggested ' + (min ? min + '–' + max : 'up to ' + max);
+      counter.dataset.lengthState = n === 0 && min > 0 ? 'missing' : n > max ? 'long' : n < min ? 'short' : 'within';
+    }
+    const selected = fields.get('og_image').value;
+    if (selected && allowedImages.has(selected)) {
+      if (image.getAttribute('src') !== selected) image.setAttribute('src', selected);
+      wrap.hidden = false;
+    } else {
+      image.removeAttribute('src');
+      wrap.hidden = true;
+    }
+    // Robots directives are protected and never submitted.
+  };
+  editor.addEventListener('input', update);
+  editor.addEventListener('change', update);
+  editor.querySelector('[data-seo-reset]').addEventListener('click', () => {
+    for (const [key, field] of fields) field.value = initial.get(key);
+    update();
+  });
+  form.addEventListener('submit', event => {
+    if (!Array.from(fields).some(([key, field]) => field.value !== initial.get(key))) {
+      event.preventDefault();
+      return;
+    }
+    if (!window.confirm('Commit these SEO changes to MAIN and start validation and deployment?')) event.preventDefault();
+  });
+  image.addEventListener('error', () => { wrap.hidden = true; });
+  update();
+});
+
+
+// Phase 4: an on-demand audit of the full sitemap, independent of table filtering.
+document.querySelectorAll('[data-seo-audit]').forEach(form => {
+  const panel = form.closest('.seo-audit-panel');
+  const report = panel.querySelector('[data-seo-audit-report]');
+  const progress = panel.querySelector('[data-seo-audit-progress]');
+  const meter = panel.querySelector('[data-seo-audit-meter]');
+  const summary = panel.querySelector('[data-seo-audit-summary]');
+  const scope = panel.querySelector('[data-seo-audit-scope]');
+  const filter = panel.querySelector('[data-seo-audit-filter]');
+  const tbody = panel.querySelector('[data-seo-audit-results]');
+  const empty = panel.querySelector('[data-seo-audit-empty]');
+  const start = form.querySelector('button[type="submit"]');
+  const stop = form.querySelector('[data-seo-stop]');
+  const paths = JSON.parse(form.dataset.paths);
+  const csrf = form.querySelector('[name="csrf"]').value;
+  let results = [], stopped = false, running = false;
+  const incomplete = path => ({path, metadata_read:false, http_code:0, title_key:null, description_key:null, issues:[{code:'request_unchecked',severity:'unchecked',message:'Check unavailable. Reload the page and retry.'}]});
+  const validResult = (value, path) => value && value.path === path &&
+    typeof value.metadata_read === 'boolean' && Number.isInteger(value.http_code) &&
+    Array.isArray(value.issues) && value.issues.every(issue => issue && ['error','warning','unchecked'].includes(issue.severity) && typeof issue.message === 'string') &&
+    ['title_key','description_key'].every(key => value[key] === null || (typeof value[key] === 'string' && /^[a-f0-9]{64}$/.test(value[key])));
+  const duplicateGroups = key => {
+    const groups = new Map();
+    for (const result of results) {
+      if (!result[key]) continue;
+      if (!groups.has(result[key])) groups.set(result[key], []);
+      groups.get(result[key]).push(result);
+    }
+    return Array.from(groups.values()).filter(group => group.length > 1);
+  };
+  const finishDuplicates = () => {
+    for (const [key,label] of [['title_key','Meta title'],['description_key','Meta description']]) {
+      for (const group of duplicateGroups(key)) {
+        for (const result of group) result.issues.push({code:key+'_duplicate', severity:'error', message:label+' duplicated across '+group.length+' checked pages. Also: '+group.filter(item => item.path !== result.path).slice(0,4).map(item => item.path).join(', ')+(group.length>5?' …':'')});
+      }
+    }
+  };
+  const stats = () => {
+    const counts = {error:0,warning:0,unchecked:0,clear:0};
+    for (const result of results) {
+      const severities = new Set(result.issues.map(issue => issue.severity));
+      for (const severity of severities) counts[severity]++;
+      if (!severities.size) counts.clear++;
+    }
+    return counts;
+  };
+  const update = () => {
+    const c = stats();
+    meter.value = results.length;
+    progress.textContent = (running ? 'Checking ' : stopped ? 'Stopped: ' : 'Completed: ') + results.length+' / '+paths.length+' pages';
+    summary.textContent = 'Errors '+c.error+' · Recommendations '+c.warning+' · Incomplete '+c.unchecked+' · No findings '+c.clear;
+    scope.textContent = running ? 'Duplicate metadata is evaluated when the scan finishes.' :
+      'Counts are pages, and categories can overlap. Duplicate detection covers successfully read metadata only. '+(results.length<paths.length ? (paths.length-results.length)+' pages were not checked.' : '');
+  };
+  const render = () => {
+    tbody.replaceChildren();
+    const mode = filter.value;
+    const sorted = results.slice().sort((a,b) => a.path.localeCompare(b.path));
+    for (const result of sorted) {
+      const issues = result.issues.filter(issue => ['all','issues'].includes(mode) || issue.severity === mode);
+      if (mode !== 'all' && issues.length === 0) continue;
+      const row = document.createElement('tr');
+      const path = document.createElement('td');
+      const link = document.createElement('a');
+      link.href = '/admin/?page=seo&inspect='+encodeURIComponent(result.path)+'#seo-details';
+      link.textContent = result.path;path.append(link);
+      const status = document.createElement('td');status.textContent = result.http_code ? String(result.http_code) : 'Not checked';
+      const findings = document.createElement('td');
+      if (!issues.length) findings.textContent = 'No findings from these checks';
+      else {
+        const ul = document.createElement('ul');ul.className = 'seo-audit-findings';
+        for (const issue of issues) {
+          const item = document.createElement('li');
+          item.dataset.severity = issue.severity;
+          item.textContent = issue.message;ul.append(item);
+        }
+        findings.append(ul);
+      }
+      row.append(path,status,findings);tbody.append(row);
+    }
+    empty.hidden = tbody.children.length > 0;
+  };
+  filter.addEventListener('change', render);
+  stop.addEventListener('click', () => { stopped = true;stop.disabled = true; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();if (running) return;
+    results=[];stopped=false;running=true;start.disabled=true;stop.hidden=false;stop.disabled=false;
+    report.hidden=false;filter.value='issues';tbody.replaceChildren();empty.hidden=true;update();
+    let next = 0;
+    const worker = async () => {
+      while (!stopped && next < paths.length) {
+        const path = paths[next++];
+        let result;
+        try {
+          const body = new URLSearchParams({action:'check_seo_page',page_path:path,csrf});
+          const response = await fetch(form.action,{method:'POST',credentials:'same-origin',cache:'no-store',body});
+          if (!response.ok || !(response.headers.get('content-type') || '').includes('application/json')) throw new Error('Check unavailable');
+          result=await response.json();if (!validResult(result,path)) throw new Error('Invalid audit result');
+        } catch (error) { result=incomplete(path); }
+        results.push(result);update();
+        if (results.length % 8 === 0) render();
+      }
+    };
+    try { await Promise.all([worker(),worker()]); }
+    finally { finishDuplicates();running=false;start.disabled=false;stop.hidden=true;update();render(); }
+  });
+});

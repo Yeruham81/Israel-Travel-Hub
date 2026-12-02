@@ -28,7 +28,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: pdo_mysql, mbstring, curl
+          extensions: pdo_mysql, mbstring, curl, dom
           coverage: none
       - name: PHP lint
         run: |
@@ -71,7 +71,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: pdo_mysql, mbstring, curl
+          extensions: pdo_mysql, mbstring, curl, dom
           coverage: none
       - name: Provision temporary, non-production database configuration
         run: |
@@ -136,8 +136,44 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
           grep -q 'Management workspace' "$tmp/dashboard"
+          # Login regenerates the session and CSRF token; use the authenticated token for all subsequent POST tests.
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"
+          cat > "$tmp/public_html/sitemap.xml" <<'XML'
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url></urlset>
+          XML
+          printf '%s' '<html><head><title>Published SEO fixture</title><meta name="description" content="Actual HTML metadata"></head><body><h1>Fixture heading</h1></body></html>' > "$tmp/public_html/index.html"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo" "$url?page=seo"
+          grep -q 'Published SEO fixture' "$tmp/seo"
+          grep -q 'Actual HTML metadata' "$tmp/seo"
+          grep -q 'All website pages' "$tmp/seo"
+          grep -q 'Noindex directives' "$tmp/seo"
+          grep -q 'Check SEO' "$tmp/seo"
+          grep -q 'Google Search Console' "$tmp/seo"
+          grep -q 'Last 28 days' "$tmp/seo"
+          grep -q 'Search Console is not enabled' "$tmp/seo"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/gsc-csrf" -w '%{http_code}' -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" --data 'action=refresh_seo_gsc&gsc_days=28' "$url?page=seo")" = 403
+          grep -q 'data-seo-audit' "$tmp/seo"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/seo-audit-reject" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data-urlencode 'page_path=/admin/' --data 'action=check_seo_page' "$url?page=seo")" = 409
+          grep -q 'Sitemap changed or invalid page' "$tmp/seo-audit-reject"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/seo-audit-csrf" -w '%{http_code}' -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" --data 'action=check_seo_page&page_path=/' "$url?page=seo")" = 403
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-details" "$url?page=seo&inspect=%2F"
+          grep -q 'Fixture heading' "$tmp/seo-details"
+          grep -q 'Edit SEO fields' "$tmp/seo-details"
+          grep -q 'data-seo-field="title".*value="Published SEO fixture"' "$tmp/seo-details"
+          grep -q 'Search result preview' "$tmp/seo-details"
+          grep -q 'Social share preview' "$tmp/seo-details"
+          grep -q 'Reset to published values' "$tmp/seo-details"
+          grep -q 'Preview only' "$tmp/seo-details"
+          grep -q 'Save &amp; Publish' "$tmp/seo-details"
+          grep -q 'Configure the private GitHub SEO write token to publish' "$tmp/seo-details"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-search" "$url?page=seo&q=not-a-matching-page"
+          grep -q 'No matching pages' "$tmp/seo-search"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/invalid-seo" "$url?page=seo&inspect=%2Fadmin%2F"
+          grep -q 'Select a page from the published sitemap' "$tmp/invalid-seo"
+          curl -4 -fsS -o "$tmp/anonymous-seo" "$url?page=seo"
+          grep -q 'Sign in securely' "$tmp/anonymous-seo"
+          ! grep -q 'Published SEO fixture' "$tmp/anonymous-seo"
           # The message preview is authenticated and cannot expose missing or malformed records.
           test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/message" -D "$tmp/message-headers" -w '%{http_code}' "$url?page=inbox&message_detail=0")" = 404
           grep -qi '^Content-Type: application/json' "$tmp/message-headers"

@@ -15,3 +15,9 @@ analytics-batch.lock
 /turnstile-keys.php
 /turnstile-state.json
 /.turnstile-*
+
+/seo-gsc-*.json
+/seo-gsc-refresh.lock
+/.seo-gsc-*
+/seo-published-commit
+/seo-publish.lock

@@ -10,19 +10,21 @@ use RuntimeException;
 require_once __DIR__.'/AnalyticsScheduler.php';
 require_once __DIR__.'/AnalyticsCharts.php';
 
-function analytics_dashboard_range(array $query,DateTimeImmutable $now): array {
+function analytics_dashboard_range(array $query,DateTimeImmutable $now,string $module='analytics'): array {
+    if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Invalid reporting module.');
+    $minimum=$module==='affiliate'?ANALYTICS_START:'1000-01-01';
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->setTime(0,0);
     $end=$today->format('Y-m-d');
-    $start=max(ANALYTICS_START,$today->modify('-29 days')->format('Y-m-d'));
+    $start=max($minimum,$today->modify('-29 days')->format('Y-m-d'));
     if (!isset($query['from']) && !isset($query['to'])) return [$start,$end];
     $a=$query['from'] ?? null; $b=$query['to'] ?? null;
     foreach ([$a,$b] as $value) {
         if (!is_string($value) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D',$value,$m)
             || !checkdate((int)$m[2],(int)$m[3],(int)$m[1])) throw new RuntimeException('Choose valid reporting dates.');
     }
-    if ($a<ANALYTICS_START || $b>$end || $a>$b
+    if ($a<$minimum || $b>$end || $a>$b
         || (new DateTimeImmutable($a,new DateTimeZone('UTC')))->diff(new DateTimeImmutable($b,new DateTimeZone('UTC')))->days>365) {
-        throw new RuntimeException('Choose up to 366 days, from 1 December 2026 through today.');
+        throw new RuntimeException($module==='affiliate'?'Choose up to 366 days, from 1 December 2026 through today.':'Choose up to 366 valid calendar dates through today.');
     }
     return [$a,$b];
 }
@@ -195,17 +197,17 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     require_permission($user,$module);
     $affiliate=$module==='affiliate';
     $now ??= new DateTimeImmutable('now',new DateTimeZone('UTC'));
-    try { [$from,$to]=analytics_dashboard_range($_GET,$now); }
+    try { [$from,$to]=analytics_dashboard_range($_GET,$now,$module); }
     catch (RuntimeException $error) {
         render_admin_notice($error->getMessage(),'error');
-        [$from,$to]=analytics_dashboard_range([],$now);
+        [$from,$to]=analytics_dashboard_range([],$now,$module);
     }
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
     ?><div class="report-toolbar">
     <form class="analytics-filters" method="get" action="/admin/">
     <input type="hidden" name="page" value="<?=escape($module)?>">
-    <label>From<input type="date" name="from" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
-    <label>To<input type="date" name="to" min="<?=ANALYTICS_START?>" max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
+    <label>From<input type="date" name="from" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
+    <label>To<input type="date" name="to" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
     <button class="secondary" type="submit">Apply</button><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a></form>
     <form class="report-refresh" method="post" action="/admin/?page=<?=escape($module)?>">
       <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
@@ -213,6 +215,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
       <input type="hidden" name="from" value="<?=escape($from)?>">
       <input type="hidden" name="to" value="<?=escape($to)?>">
       <button class="secondary report-refresh-button" type="submit" title="Refresh today and yesterday for this module"><span aria-hidden="true">↻</span> <span>Refresh</span><span class="sr-only"> <?= $affiliate?'affiliate':'analytics' ?> data</span></button>
+      <?php if (!$affiliate): ?><button class="secondary" type="submit" name="import_history" value="1" title="Import missing daily reports within the applied date range; may require several batches">Import missing dates</button><?php endif; ?>
     </form></div><?php
     try {
         $sources ??= analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');

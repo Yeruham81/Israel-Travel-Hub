@@ -195,6 +195,10 @@ jobs:
           if [[ "$DRY_RUN" == "false" ]]; then
             ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
               "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "python3 -c 'import sys; assert sys.version_info >= (3, 8)' && test ! -L '$BACKUP_ROOT' && umask 077 && mkdir -p '$BACKUP_ROOT' && mkdir '$BACKUP_DIR'"
+            # Invalidate the private deployed-commit marker before updating public files.
+            private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
+            ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "if test -d '$private_dir' && test ! -L '$private_dir'; then rm -f '$private_dir/seo-published-commit'; fi"
             args+=(--backup --backup-dir="$BACKUP_DIR")
           fi
           rsync -rltvz --delay-updates --no-perms --no-owner --no-group \
@@ -221,6 +225,16 @@ jobs:
             echo "$path -> HTTP $status"
             [[ "$status" == "200" ]] || { echo "::error::Website smoke test failed for $path"; exit 1; }
           done
+
+      - name: Record verified deployed commit privately for SEO publishing
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TARGET_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.seo-published-XXXXXX'); printf '%s\n' '$TARGET_SHA' > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/seo-published-commit'; fi"
 
       - name: Retain three successful backups and prune obsolete generated assets
         if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'
