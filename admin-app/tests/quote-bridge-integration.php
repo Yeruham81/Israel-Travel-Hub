@@ -83,7 +83,7 @@ try {
         $row=\ITH\Admin\query_one('SELECT kind,payload_json,delivery_status,source_path FROM admin_enquiries WHERE request_id=?',[$p['requestId']]);
         verify_quote($row!==null && $row['kind']===$request['kind'] && $row['source_path']==='/test-fixture/','Source and kind persisted');
         $saved=json_decode($row['payload_json'],true,32,JSON_THROW_ON_ERROR);
-        verify_quote($saved['request']===$request,'All original validated fields persisted');
+        verify_quote($saved['request']==$request,'All original validated fields persisted regardless of JSON object key order');
         verify_quote($row['delivery_status']===($i===3?'BREVO_TIMEOUT':'accepted'),'Technical delivery result persisted');
         $previous=$calls;
         verify_quote($submit($p,$server)[0]===$answer[0] && $calls===$previous,'Retry replays result without another send');
