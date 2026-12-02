@@ -11,3 +11,7 @@ google-analytics-service-account.json
 cj-config.json
 analytics-schedule.json
 analytics-batch.lock
+
+/turnstile-keys.php
+/turnstile-state.json
+/.turnstile-*

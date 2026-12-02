@@ -164,6 +164,18 @@ function render_inbox(array $user): void {
       <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format((int)($stats[$key]??0))?></strong></div>
       <?php endforeach; ?>
     </div>
+    <?php if (($user['role']??'')==='owner'): $mode=turnstile_mode(); $ready=turnstile_ready(); ?>
+      <section class="panel inbox-spam-protection">
+        <div><strong>Spam protection · Turnstile</strong>
+          <small class="message-subline"><?=escape($mode==='on'?'Enabled':($mode==='off'?'Disabled':'Configuration unavailable'))?><?=!$ready?' · Setup incomplete':''?></small>
+        </div>
+        <form method="post" action="/admin/?page=inbox">
+          <?=csrf_field()?><input type="hidden" name="action" value="set_turnstile">
+          <input type="hidden" name="enabled" value="<?=$mode==='off'?'true':'false'?>">
+          <button class="secondary" type="submit" <?=$mode==='off'&&!$ready?'disabled':''?>><?=$mode==='off'?'Enable Turnstile':'Disable Turnstile'?></button>
+        </form>
+      </section>
+    <?php endif; ?>
     <?php render_inbox_statistics(); ?>
     <section class="panel inbox-panel">
       <div class="panel-heading"><h2>Incoming form messages</h2></div>

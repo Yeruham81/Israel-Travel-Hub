@@ -8,6 +8,7 @@ require dirname(__DIR__) . '/private/src/Actions.php';
 require dirname(__DIR__) . '/private/src/Operations.php';
 require dirname(__DIR__) . '/private/src/Ingestion.php';
 require dirname(__DIR__) . '/private/src/Views.php';
+require dirname(__DIR__) . '/private/src/Turnstile.php';
 require dirname(__DIR__) . '/private/src/PriceRegistry.php';
 
 function check(bool $value, string $message): void {
@@ -68,6 +69,11 @@ check(str_contains($listing,'data-message-open="'.(int)$stored['id'].'"') && str
 check(substr_count($listing,'<dialog')===1 && !str_contains($listing,'Submitted form fields'),'Single shared modal without duplicate fields');
 check(!str_contains($listing,'alert(1)') && !str_contains($listing,'2 suitcases'),'Full message bodies not embedded in list HTML');
 check(str_contains($listing,'Export filtered CSV'),'Owner export available');
+check(turnstile_mode()==='off' && str_contains($listing,'Enable Turnstile'),'Spam protection defaults off');
+check(!turnstile_ready(),'No production keys or deployment markers in CI');
+try { turnstile_write_mode(['role'=>'viewer','id'=>1],true); check(false,'Viewer cannot change spam protection'); } catch (\RuntimeException $e) {}
+try { turnstile_write_mode($identity,true); check(false,'Owner cannot enable before installation'); } catch (\RuntimeException $e) {}
+check(turnstile_mode()==='off','Failed activation leaves forms unchanged');
 check(strpos($listing,'class="inbox-filters"') < strpos($listing,'id="inbox-delete-form"'),'Filters directly precede message table');
 check(strpos($listing,'class="inbox-list-footer"') > strpos($listing,'id="inbox-delete-form"'),'List controls are below message table');
 check(strpos($listing,'Export filtered CSV') > strpos($listing,'class="inbox-list-footer"'),'Export is in the footer');

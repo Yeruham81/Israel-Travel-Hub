@@ -15,6 +15,13 @@ function handle_action(array $user): never {
         header('Location: /admin/', true, 303);
         exit;
     }
+    if ($action === 'set_turnstile') {
+        require_permission($user,'inbox');
+        $enabled=allowed(text_input('enabled',5),['true','false'])==='true';
+        turnstile_write_mode($user,$enabled);
+        notice($enabled?'Turnstile spam protection enabled.':'Turnstile spam protection disabled.');
+        redirect('inbox');
+    }
     if ($action === 'export_enquiries') {
         export_enquiries_csv($user, $_POST);
     }
