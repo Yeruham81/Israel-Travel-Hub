@@ -16,13 +16,13 @@ function seo_gsc_allowed(array $user): bool {
     return role_allows((string)($user['role']??''),'analytics');
 }
 function seo_gsc_days(mixed $value): int {
-    return in_array($value,[7,28,90,'7','28','90'],true)?(int)$value:28;
+    return in_array($value,[7,28,90,365,'7','28','90','365'],true)?(int)$value:28;
 }
 function seo_gsc_range(int $days,DateTimeImmutable $now): array {
     require_once __DIR__.'/AnalyticsStorage.php';
     $today=$now->setTimezone(new DateTimeZone('America/Los_Angeles'))->setTime(0,0);
     $to=$today->format('Y-m-d');
-    $from=max(ANALYTICS_START,$today->modify('-'.(seo_gsc_days($days)-1).' days')->format('Y-m-d'));
+    $from=$today->modify('-'.(seo_gsc_days($days)-1).' days')->format('Y-m-d');
     return [$from,$to];
 }
 function seo_gsc_property(string $private): ?string {

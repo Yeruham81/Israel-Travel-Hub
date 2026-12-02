@@ -224,8 +224,8 @@ verify(seo_commit_changes($head,'/',$changes,$request)===$newCommit,'Mock GitHub
 verify(count($calls)===6 && $calls[3][2]['tree'][0]['path']===SEO_REGISTRY_PATH && $calls[4][2]['parents']===[$head] && $calls[5][2]===['sha'=>$newCommit,'force'=>false],'Only registry written and non-force ref update');
 verify(rejects(fn()=>seo_commit_changes(str_repeat('e',40),'/',$changes,$request)),'Stale deployed version rejected');
 verify(seo_gsc_allowed(['role'=>'owner'])&&!seo_gsc_allowed(['role'=>'admin'])&&!seo_gsc_allowed(['role'=>'editor']),'Search performance preserves owner-only analytics permission');
-verify(seo_gsc_days('7')===7&&seo_gsc_days([])===28&&seo_gsc_days('1000')===28,'Allowed reporting periods');
-verify(seo_gsc_range(28,new \DateTimeImmutable('2026-12-03T02:00:00Z'))===['2026-12-01','2026-12-02'],'Search Console dates use Pacific Time and reporting start');
+verify(seo_gsc_days('7')===7&&seo_gsc_days('365')===365&&seo_gsc_days([])===28&&seo_gsc_days('1000')===28,'Allowed reporting periods');
+verify(seo_gsc_range(28,new \DateTimeImmutable('2026-12-03T02:00:00Z'))===['2026-11-05','2026-12-02'],'Search Console dates use Pacific Time without affiliate cutoff');
 $report=seo_gsc_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) {
     $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
     verify(str_contains($url,'sc-domain%3Aisrael-taxi.com/searchAnalytics/query')&&in_array('Authorization: Bearer fixture',$headers,true),'Read-only GSC request');

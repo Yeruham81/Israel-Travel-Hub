@@ -13,6 +13,9 @@ const ANALYTICS_BATCH_SECONDS=300;
 const ANALYTICS_MANUAL_COOLDOWN=300;
 const ANALYTICS_RECENT_INTERVAL=43200;
 const ANALYTICS_SLOT_OFFSET=14400;
+// Initial automatic historical import; older ranges can be requested explicitly.
+const ANALYTICS_TRAFFIC_HISTORY_DAYS=366;
+const ANALYTICS_GSC_HISTORY_DAYS=480;
 
 // The deployment does not create this private file. No implicit activation.
 function analytics_schedule_sources(array $config,?callable $cjConfig=null): array {
@@ -77,13 +80,53 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
         };
         for ($age=0;$age<$days;$age++) {
             $date=$today->modify('-'.$age.' days')->format('Y-m-d');
-            if ($date<ANALYTICS_START) break;
+            if ($date<analytics_source_start($source)) break;
             analytics_identity($source,$property,$date);
             $interval=$age<=1?ANALYTICS_RECENT_INTERVAL:($age<=7?604800:2592000);
             $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>$interval];
         }
+        if (analytics_is_traffic($source)) {
+            $historyDays=$source==='gsc'?ANALYTICS_GSC_HISTORY_DAYS:ANALYTICS_TRAFFIC_HISTORY_DAYS;
+            for ($age=$days;$age<$historyDays;$age++) {
+                $date=$today->modify('-'.$age.' days')->format('Y-m-d');
+                $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>2592000,'history'=>true];
+            }
+        }
     }
     return $jobs;
+}
+
+/** Explicit historical traffic import for the selected dashboard dates only. */
+function analytics_history_jobs(array $sources,DateTimeImmutable $now,string $from,string $to): array {
+    if ($from>$to) throw new RuntimeException('invalid_reporting_date');
+    $start=new DateTimeImmutable($from,new DateTimeZone('UTC'));
+    $end=new DateTimeImmutable($to,new DateTimeZone('UTC'));
+    if ($start->diff($end)->days>365) throw new RuntimeException('invalid_reporting_date');
+    $jobs=[];
+    foreach ($sources as [$source,$property]) {
+        if (!analytics_is_traffic($source)) continue;
+        analytics_identity($source,$property,$from);analytics_identity($source,$property,$to);
+        $today=$now->setTimezone(analytics_zone($source))->format('Y-m-d');
+        $localToday=new DateTimeImmutable($today,new DateTimeZone('UTC'));
+        $last=min($today,$to);
+        for ($day=$start;$day->format('Y-m-d')<=$last;$day=$day->modify('+1 day')) {
+            $age=(int)$day->diff($localToday)->days;
+            $jobs[]=['source'=>$source,'property'=>$property,'day'=>$day->format('Y-m-d'),'age'=>$age,'interval'=>2592000,'history'=>true];
+        }
+    }
+    return $jobs;
+}
+
+/** Bing traffic already returns all available dates; reuse one response per run. */
+function analytics_batch_http(callable $http): callable {
+    $cachedUrl=null;$cachedResponse=null;
+    return static function(string $url,array $headers,?string $body) use ($http,&$cachedUrl,&$cachedResponse): array {
+        $bing=$body===null&&str_starts_with($url,'https://ssl.bing.com/webmaster/api.svc/json/GetRankAndTrafficStats?');
+        if ($bing&&$cachedUrl===$url&&$cachedResponse!==null) return $cachedResponse;
+        $result=$http($url,$headers,$body);
+        if ($bing) { $cachedUrl=$url;$cachedResponse=$result; }
+        return $result;
+    };
 }
 
 // Only the latest attempt for a source/property/day determines retry time;
@@ -117,8 +160,12 @@ function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $n
     $today=$now->setTimezone($local)->setTime(0,0);
     foreach ($jobs as $job) {
         // On-demand refresh targets today and yesterday, not the entire history.
-        if ($manual && $job['age']>1) continue;
+        $history=($job['history']??false)===true;
+        if ($manual && !$history && $job['age']>1) continue;
+        // Ordinary refresh still only requests today/yesterday. Explicit history
+        // imports skip successfully collected days, including provider-empty days.
         $last=$attempts[$job['source'].'|'.$job['property'].'|'.$job['day']] ?? null;
+        if ($history&&in_array($last['status']??null,['data','empty'],true)) continue;
         $stamp=0;
         if ($last!==null) {
             $stamp=(new DateTimeImmutable($last['finished_at'] ?? $last['started_at'],$utc))->getTimestamp();
@@ -147,8 +194,8 @@ function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $n
     // Recent dates first, then least recently attempted historical dates.
     // The stable final keys make repeated dry-runs and tests deterministic.
     usort($due,static function(array $a,array $b): int {
-        return [min($a['age'],2),$a['last_attempt'],$a['age'],$a['source'],$a['property']]
-            <=> [min($b['age'],2),$b['last_attempt'],$b['age'],$b['source'],$b['property']];
+        return [(int)($a['history']??false),min($a['age'],2),$a['last_attempt'],$a['age'],$a['source'],$a['property']]
+            <=> [(int)($b['history']??false),min($b['age'],2),$b['last_attempt'],$b['age'],$b['source'],$b['property']];
     });
     return $due;
 }

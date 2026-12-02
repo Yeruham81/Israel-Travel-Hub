@@ -5,7 +5,16 @@ namespace ITH\Admin;
 use PDO;
 use RuntimeException;
 
+// Commercial attribution starts at the change of affiliate identifiers.
 const ANALYTICS_START = '2026-12-01';
+
+function analytics_is_traffic(string $source): bool {
+    return in_array($source,['ga4','gsc','bing'],true);
+}
+function analytics_source_start(string $source): string {
+    // MySQL DATE's supported lower boundary, not a provider retention promise.
+    return analytics_is_traffic($source)?'1000-01-01':ANALYTICS_START;
+}
 
 function analytics_source(string $source): array {
     return match ($source) {
@@ -35,7 +44,7 @@ function analytics_identity(string $source, string $property, string $day): void
     };
     if (!$valid) throw new RuntimeException('invalid_property');
     if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $day, $m)
-        || !checkdate((int)$m[2], (int)$m[3], (int)$m[1]) || $day < ANALYTICS_START) {
+        || !checkdate((int)$m[2], (int)$m[3], (int)$m[1]) || $day < analytics_source_start($source)) {
         throw new RuntimeException('invalid_reporting_date');
     }
 }

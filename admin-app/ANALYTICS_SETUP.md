@@ -26,8 +26,7 @@ Requires PHP CLI cURL, OpenSSL, PDO MySQL, working HTTPS and DB permissions.
 The migration creates two tables and is safe to repeat; it does not touch
 accounts. Provider requests are HTTPS GET or POST read-only queries, not mutations.
 
-One daily report per provider/property/date. Dates before 2026-12-01 are
-rejected. Run timestamps are UTC. GA4 source dates follow its property
+One daily report per provider/property/date. The 2026-12-01 cutoff applies only to commercial affiliate reports. GA4, Search Console and Bing accept historical traffic dates where providers return data. Run timestamps are UTC. GA4 source dates follow its property
 timezone (recorded from metadata, or provider-defined if absent); Search
 Console web search dates follow America/Los_Angeles. Future UI should
 display collected-at in Asia/Jerusalem and label source day boundaries.
@@ -197,9 +196,9 @@ twice per day, independently of GitHub Actions, including for private repos.
 Fixed UTC window IDs avoid cadence drift caused by execution duration.
 A successful manual refresh in the same window also satisfies the recent
 report's cadence. Report dates retain their existing source time zones.
-Traffic sources use eight calendar dates (including today); TP statistics,
+Traffic sources use eight calendar dates (including today) for ordinary refresh, plus automatic missing-date history import (366 days for GA4 and Bing, 480 days for GSC). TP statistics,
 Awin transactions and enabled CJ use ninety; TP payouts use thirty; current
-finance only today. No dates before 2026-12-01. Dates use each collector's
+finance only today. Affiliate dates before 2026-12-01 remain excluded. Dates use each collector's
 existing date convention, not a global Israel-day reinterpretation. Older
 than the rolling window requires explicit manual single-source refresh;
 settlement can take longer than ninety days. Recent due dates are prioritized,
@@ -248,8 +247,7 @@ date filter, daily reports and synchronization status. Sources are filtered befo
 database reads. Both share aggregation and rendering helpers, the existing private
 scheduler config, daily snapshots and run history. No API requests, migrations,
 cron changes or GitHub calls are made by either page.
-Date range defaults to the last 30 days clamped to collection start, maximum
-366 calendar dates. Coverage separates data, empty and missing days. GSC CTR
+Date range defaults to the last 30 days (clamped to the attribution start only for Affiliate), maximum 366 calendar dates. Coverage separates data, empty and missing days. GSC CTR
 uses total clicks / total impressions; position is impression-weighted. GA4
 active users are shown for single-day periods and per day, never summed across
 days. Finance uses the latest available snapshot in range. Currency amounts
@@ -295,3 +293,7 @@ metadata and kind when no daily report rows are available. The parser accepts
 that recognized empty shape with a valid property timezone, preserves earlier
 usable snapshots and never converts missing rows to measured zeros. Data-bearing
 reports still require the exact metric headers and validated metrics.
+
+## Historical traffic import (SEO phase 6 extension)
+
+Traffic and affiliate periods are independent. The scheduler prioritizes normal refreshes of all sources before historical missing dates; its existing 48-attempt/300-second budget remains unchanged. Successfully imported historical dates, including explicitly empty reports, are not repeatedly collected as backfill. Ordinary eight-day traffic refresh remains unchanged. Bing reuses one range response per batch or web refresh. The owner-only Analytics 'Import missing dates' button uses the applied range (up to 366 days), the existing shared lock and 25-second web budget. Repeat bounded imports to complete deferred dates, including periods older than the automatic lookback. Affiliate cannot use this import. Provider availability is not guaranteed and missing/empty reports remain distinct from measured zeros. No storage migration or new credentials. No data has been imported by code deployment alone; cron or a manual request must run.

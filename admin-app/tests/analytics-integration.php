@@ -115,9 +115,16 @@ foreach (['http://example.com/','https://user@example.com/','https://example.com
     try { analytics_identity('bing',$badSite,$day); } catch (RuntimeException $error) { $rejected=true; }
     check($rejected,'Unexpected Bing site identifier rejected');
 }
-$rejected=false;
-try { analytics_identity('bing',$bingSite,'2026-11-30'); } catch (RuntimeException $error) { $rejected=true; }
-check($rejected,'Historical Bing date before start rejected');
+$historicalBing=analytics_bing_report($bingSite,'2026-11-30','fixture+key',$mockBing);
+check($historicalBing['metrics']===['clicks'=>'99','impressions'=>'999'],'Available historical Bing date accepted');
+foreach ([['ga4','123'],['gsc','sc-domain:example.com'],['bing',$bingSite]] as [$source,$property]) {
+    analytics_identity($source,$property,'2025-01-01');
+}
+foreach ([['tp-stats','123456'],['tp-finance','account'],['tp-payouts','account'],['awin-performance','123:GB'],['awin-transactions','123'],['cj','123:456']] as [$source,$property]) {
+    $rejected=false;
+    try { analytics_identity($source,$property,'2026-11-30'); } catch (RuntimeException $error) { $rejected=true; }
+    check($rejected,'Affiliate cutoff retained for '.$source);
+}
 $bingRun=analytics_begin($pdo,'bing',$bingSite,$day);
 analytics_publish($pdo,$bingRun,$bing['timezone'],$bing['metrics']);
 $bingRefresh=analytics_begin($pdo,'bing',$bingSite,$day);
@@ -130,7 +137,7 @@ $saved=query_one("SELECT * FROM admin_analytics_daily WHERE source='bing'");
 check((int)$saved['run_id']===$bingRefresh && json_decode($saved['metrics_json'],true)===['clicks'=>'2','impressions'=>'20'], 'Bing refresh safe, empty and error do not erase');
 check(query_count('admin_analytics_daily')===3, 'Bing snapshot independent of Google; no duplicates or history');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='ga4'")['metrics_json']===$daily['metrics_json'], 'GA4 unchanged after Bing');
-fwrite(STDOUT,"PASS: Bing read-only report, date offsets, historical exclusion, empty and repeat-safe storage\n");
+fwrite(STDOUT,"PASS: Bing read-only report, date offsets, historical traffic, empty and repeat-safe storage\n");
 
 require dirname(__DIR__) . '/private/src/AnalyticsTravelpayouts.php';
 $tpProject='123456';
@@ -448,14 +455,14 @@ $withCj=analytics_schedule_sources(array_replace($scheduleCfg,['include-cj'=>tru
 check(count($withCj)===9 && end($withCj)===['cj','123456:654321'],'Explicit dual CJ opt-in');
 $now=new \DateTimeImmutable('2026-12-01T22:30:00Z');
 $jobs=analytics_schedule_jobs($scheduled,$now);
-foreach ($jobs as $j) check($j['day']>=ANALYTICS_START,'Scheduler respects reporting start');
+foreach ($jobs as $j) if (!analytics_is_traffic($j['source'])) check($j['day']>=ANALYTICS_START,'Scheduler respects affiliate reporting start');
 $financeJobs=array_values(array_filter($jobs,static fn($j)=>$j['source']==='tp-finance'));
 check(count($financeJobs)===1 && $financeJobs[0]['day']==='2026-12-02','Finance only current Israel day');
 $gscJobs=array_values(array_filter($jobs,static fn($j)=>$j['source']==='gsc'));
-check(count($gscJobs)===1 && $gscJobs[0]['day']==='2026-12-01','Source-local Pacific date');
+check(count($gscJobs)===ANALYTICS_GSC_HISTORY_DAYS && $gscJobs[0]['day']==='2026-12-01' && end($gscJobs)['day']<'2026-12-01','Source-local Pacific date and history');
 $futureJobs=analytics_schedule_jobs($scheduled,new \DateTimeImmutable('2027-05-01T12:00:00Z'));
 check(count(array_filter($futureJobs,static fn($j)=>$j['source']==='tp-stats'))===90,'Bounded affiliate refresh dates');
-check(count(array_filter($futureJobs,static fn($j)=>$j['source']==='ga4'))===8,'Bounded traffic refresh dates');
+check(count(array_filter($futureJobs,static fn($j)=>$j['source']==='ga4'))===ANALYTICS_TRAFFIC_HISTORY_DAYS,'Bounded historical traffic dates');
 $sample=['source'=>'ga4','property'=>'123','day'=>'2026-12-01','age'=>0,'interval'=>43200];
 $key='ga4|123|2026-12-01';
 $attempt=['status'=>'data','started_at'=>'2026-12-01 22:05:00','finished_at'=>'2026-12-01 22:05:03'];
@@ -490,6 +497,20 @@ check(analytics_schedule_slot($morning->getTimestamp())+1===analytics_schedule_s
 foreach ($jobs as $j) if ($j['age']<=1) check($j['interval']===ANALYTICS_RECENT_INTERVAL,'Recent jobs use twelve-hour policy');
 check(ANALYTICS_BATCH_LIMIT===48 && ANALYTICS_BATCH_SECONDS===300,'Per-batch workload bounded');
 check(count(analytics_schedule_due([$sample],[$key=>['status'=>'running','started_at'=>'2026-12-01 20:00:00','finished_at'=>null]],$now))===1,'Interrupted run can be retried');
+$history=array_replace($sample,['age'=>30,'interval'=>2592000,'history'=>true]);
+check(analytics_schedule_due([$history],[$key=>$attempt],$now)===[],'Do not recollect completed historical dates');
+check(analytics_schedule_due([$history],[$key=>array_replace($attempt,['status'=>'empty'])],$now)===[],'No repeated import of provider-empty historical dates');
+check(count(analytics_schedule_due([$history],[],$now,true))===1,'Explicit missing-date import includes older dates');
+$partnerJob=['source'=>'tp-stats','property'=>'123456','day'=>'2026-12-01','age'=>1,'interval'=>43200];
+$dueHistory=analytics_schedule_due([$history,$partnerJob],[],$now);
+check($dueHistory[0]['source']==='tp-stats','Regular affiliate refresh prioritized over backfill');
+$requested=analytics_history_jobs($scheduled,$now,'2026-10-01','2026-10-03');
+check(count($requested)===9&&count(array_filter($requested,static fn($j)=>!analytics_is_traffic($j['source'])))===0,'Explicit historical range only includes traffic sources');
+$bingCalls=0;
+$cachedHttp=analytics_batch_http(static function($url,$headers,$body) use (&$bingCalls) { $bingCalls++; return ['d'=>[]]; });
+$fixtureUrl='https://ssl.bing.com/webmaster/api.svc/json/GetRankAndTrafficStats?siteUrl=fixture';
+$cachedHttp($fixtureUrl,[],null);$cachedHttp($fixtureUrl,[],null);
+check($bingCalls===1,'Bing historical collection reuses the same response');
 $lasts=analytics_schedule_attempts($pdo,[['cj',$cjProperty]]);
 check($lasts['cj|'.$cjProperty.'|'.$day]['status']==='failed','Latest attempt from existing audit table');
 $log=[];
@@ -516,12 +537,16 @@ fwrite(STDOUT,"PASS: analytics scheduler opt-in, source dates, twice-daily UTC w
 
 require_once dirname(__DIR__).'/private/src/AnalyticsDashboard.php';
 $dashNow=new \DateTimeImmutable('2026-12-03T12:00:00Z');
-check(analytics_dashboard_range([],$dashNow)===['2026-12-01','2026-12-03'],'Dashboard start clamp');
+check(analytics_dashboard_range([],$dashNow)===['2026-11-04','2026-12-03'],'Traffic dashboard shows full default range');
+check(analytics_dashboard_range([],$dashNow,'affiliate')===['2026-12-01','2026-12-03'],'Affiliate dashboard start clamp');
+check(analytics_dashboard_range(['from'=>'2026-10-01','to'=>'2026-11-30'],$dashNow)===['2026-10-01','2026-11-30'],'Historical traffic dashboard range');
 check(analytics_dashboard_range(['from'=>'2026-12-01','to'=>'2026-12-02'],$dashNow)===['2026-12-01','2026-12-02'],'Dashboard range');
-foreach ([['from'=>'2026-11-30','to'=>'2026-12-01'],['from'=>'2026-12-03','to'=>'2026-12-01'],['from'=>['bad'],'to'=>'2026-12-01'],['from'=>'2026-12-01','to'=>'2026-12-04']] as $bad) {
+foreach ([['from'=>'2025-01-01','to'=>'2026-12-01'],['from'=>'2026-12-03','to'=>'2026-12-01'],['from'=>['bad'],'to'=>'2026-12-01'],['from'=>'2026-12-01','to'=>'2026-12-04']] as $bad) {
     $rejected=false; try { analytics_dashboard_range($bad,$dashNow); } catch (RuntimeException $error) { $rejected=true; }
     check($rejected,'Invalid date range rejected');
 }
+$rejected=false; try { analytics_dashboard_range(['from'=>'2026-11-30','to'=>'2026-12-01'],$dashNow,'affiliate'); } catch (RuntimeException $error) { $rejected=true; }
+check($rejected,'Affiliate dashboard rejects pre-cutoff dates');
 $dashRow=static fn($day,$m,$status='data')=>['report_date'=>$day,'source_timezone'=>'UTC','status'=>$status,'metrics_json'=>$m===null?null:json_encode($m,JSON_THROW_ON_ERROR)];
 $dashGa=analytics_dashboard_summary('ga4',[
     $dashRow('2026-12-01',['sessions'=>'5','activeUsers'=>'3','screenPageViews'=>'10']),

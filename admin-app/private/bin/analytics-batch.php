@@ -33,10 +33,10 @@ try {
     // Reserve 45 seconds before starting any HTTP request (shared transport
     // has a 40-second timeout); never publish a partial paginated report.
     $canStart=static fn(): bool=>hrtime(true)+45000000000<$deadline;
-    $http=static function(string $url,array $headers,?string $body) use ($canStart): array {
+    $http=analytics_batch_http(static function(string $url,array $headers,?string $body) use ($canStart): array {
         if (!$canStart()) throw new AnalyticsRemoteError('transport');
         return analytics_http($url,$headers,$body);
-    };
+    });
     $log=static function(string $line): void { fwrite(STDOUT,gmdate('c').' '.$line."\n"); };
     $result=analytics_schedule_run($due,
         static fn(array $j): string=>analytics_collect($pdo,$j['source'],$j['property'],$j['day'],$http)['status'],

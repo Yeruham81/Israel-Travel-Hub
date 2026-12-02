@@ -482,9 +482,9 @@ function render_seo(array $user): void {
       <div class="panel-heading"><h2>Google Search Console</h2>
         <?php if ($gscProperty!==null): ?><form method="post" action="/admin/?page=seo"><?=csrf_field()?><input type="hidden" name="action" value="refresh_seo_gsc"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><button class="primary" type="submit">Refresh search data</button></form><?php endif; ?>
       </div>
-      <div class="seo-gsc-period"><span class="small-muted">Reporting period</span><?php foreach ([7,28,90] as $days): ?><a class="<?=$days===$gscDays?'primary':'secondary'?>" href="<?=escape($nav(['gsc_days'=>$days,'p'=>1]))?>" <?=$days===$gscDays?'aria-current="true"':''?>>Last <?=$days?> days</a><?php endforeach; ?></div>
+      <div class="seo-gsc-period"><span class="small-muted">Reporting period</span><?php foreach ([7,28,90,365] as $days): ?><a class="<?=$days===$gscDays?'primary':'secondary'?>" href="<?=escape($nav(['gsc_days'=>$days,'p'=>1]))?>" <?=$days===$gscDays?'aria-current="true"':''?>>Last <?=$days?> days</a><?php endforeach; ?></div>
       <?php [$gscFrom,$gscTo]=seo_gsc_range($gscDays,new \DateTimeImmutable('now')); ?>
-      <p class="small-muted">Requested dates: <?=escape($gscFrom)?> – <?=escape($gscTo)?> (Pacific Time). Reporting starts 1 December 2026.</p>
+      <p class="small-muted">Requested dates: <?=escape($gscFrom)?> – <?=escape($gscTo)?> (Pacific Time). Historical data depends on availability in Search Console.</p>
       <?php if ($gscProblem!==null): ?><p class="small-muted"><?=escape($gscProblem)?></p>
       <?php elseif ($gscProperty===null): ?><p class="small-muted">Search Console is not enabled in the existing reporting configuration.</p>
       <?php elseif ($gsc===null): ?><p class="small-muted">No saved page report for this period. Refresh search data to load it.</p>

@@ -35,7 +35,7 @@ function analytics_bing_date(string $date): array {
 
 function analytics_bing_parse(string $day, array $response): array {
     // GetRankAndTrafficStats has no date-range parameter: filter locally.
-    // Do not persist or import any historical row before ANALYTICS_START.
+    // Only the requested provider-local date is imported, including available historical traffic.
     $rows = $response['d'] ?? null;
     if (!is_array($rows) || !array_is_list($rows)) throw new AnalyticsRemoteError('invalid_response');
     $report = ['timezone'=>'provider-defined','metrics'=>null];

@@ -15,7 +15,8 @@ const ANALYTICS_WEB_REFRESH_SECONDS=25;
 const ANALYTICS_WEB_HTTP_SECONDS=8;
 
 function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeImmutable $now,string $lockPath,
-    ?callable $collect=null,?callable $canStart=null): array {
+    ?callable $collect=null,?callable $canStart=null,?array $historyRange=null): array {
+    if ($historyRange!==null&&$module!=='analytics') throw new RuntimeException('Historical import is for traffic only.');
     $sources=analytics_dashboard_sources($sources,$module);
     if (!$sources) return ['status'=>'disabled'];
     $oldMask=umask(0077);
@@ -24,14 +25,16 @@ function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeIm
     if ($lock===null) return ['status'=>'busy'];
     try {
         $deadline=hrtime(true)+ANALYTICS_WEB_REFRESH_SECONDS*1000000000;
-        $jobs=array_values(array_filter(analytics_schedule_jobs($sources,$now),static fn($j)=>$j['age']<=1));
+        $jobs=$historyRange===null
+            ?array_values(array_filter(analytics_schedule_jobs($sources,$now),static fn($j)=>$j['age']<=1))
+            :analytics_history_jobs($sources,$now,$historyRange[0],$historyRange[1]);
         $due=analytics_schedule_due($jobs,analytics_schedule_attempts($pdo,$sources),$now,true);
         $canStart ??= static fn(): bool=>hrtime(true)+9000000000<$deadline;
-        $http=static function(string $url,array $headers,?string $body) use ($deadline): array {
+        $http=analytics_batch_http(static function(string $url,array $headers,?string $body) use ($deadline): array {
             $remaining=(int)floor(($deadline-hrtime(true))/1000000000)-2;
             if ($remaining<1) throw new AnalyticsRemoteError('transport');
             return analytics_http($url,$headers,$body,min(ANALYTICS_WEB_HTTP_SECONDS,$remaining));
-        };
+        });
         $collect ??= static fn(array $job): string=>analytics_collect($pdo,$job['source'],$job['property'],$job['day'],$http)['status'];
         $failures=[];
         $result=analytics_schedule_run($due,$collect,$canStart,static function(string $line) use (&$failures): void {
@@ -77,7 +80,7 @@ function analytics_refresh_action(array $user): never {
     $params=[];
     try {
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
-        [$from,$to]=analytics_dashboard_range($_POST,$now);
+        [$from,$to]=analytics_dashboard_range($_POST,$now,$module);
         $params=['from'=>$from,'to'=>$to];
     } catch (RuntimeException $error) {
         notice('Choose a valid reporting period before refreshing.','error');
@@ -86,7 +89,8 @@ function analytics_refresh_action(array $user): never {
     try {
         $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         audit((int)$user['id'],'refresh_requested',$module);
-        $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock');
+        $history=$module==='analytics'&&($_POST['import_history']??null)==='1'?[$from,$to]:null;
+        $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock',null,null,$history);
         audit((int)$user['id'],'refresh_result',$module,null,$result);
         [$message,$type]=analytics_refresh_message($result);
         notice($message,$type);
