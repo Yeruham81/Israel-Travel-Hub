@@ -170,3 +170,9 @@ dd{margin:.2rem 0;font-size:.88rem;overflow-wrap:anywhere}
 .report-status[open]>summary{margin-bottom:.7rem}
 @media(max-width:900px){.report-charts{grid-template-columns:1fr}.report-toolbar{justify-content:flex-start}}
 @media(max-width:560px){.report-toolbar{gap:.45rem}.report-toolbar .analytics-filters label{width:auto}.report-toolbar .analytics-filters input{width:128px}.report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report-kpi{padding:.65rem}.report-kpi .kpi-number{font-size:1.35rem}.report-chart{padding:.8rem}}
+
+.inbox-filters{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.message-subline{display:block;overflow-wrap:anywhere}
+[data-delete-messages] input[type=checkbox]{width:auto}
+.danger{color:#a31b1b;border-color:#c88}
+[data-delete-selected]{margin-bottom:.65rem}

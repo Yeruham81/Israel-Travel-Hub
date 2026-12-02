@@ -30,8 +30,9 @@ No private credentials or PHP code are included in the static Vite build.
   secure cookies, logout and server-enforced role permissions.
 * User management: owner creates admin/editor/viewer accounts, changes roles,
   disables accounts, resets passwords and invalidates old sessions.
-* Incoming messages: inbox, status, private notes and idempotent server-side
-  recorder. CURRENTLY NOT CONNECTED to existing Hostinger PHP/Brevo service.
+* Incoming messages: monitoring-only archive, search, date/source/form filters,
+  sorting, totals and permanent single/bulk deletion by owner/admin. The server-side
+  recorder is CURRENTLY NOT CONNECTED to existing Hostinger PHP/Brevo service.
 * Consent: event schema and same-origin POST endpoint, no plaintext IP logging.
   CURRENTLY NOT CONNECTED to the browser consent-saving flow.
 * 301 rules: draft/approved registry with path validation, loop prevention,
@@ -157,8 +158,8 @@ publisher is **not implemented yet**. See `EDITORIAL_SCOPE.md` for requirements.
 
 The incoming-messages module is a searchable, paginated archive with
 Asia/Jerusalem receipt times, form type, source URL/title and all fields
-recorded with the request. It has private notes and manually maintained
-processing status; **it does not send replies**. The business email account
+recorded with the request. It has no notes or processing status controls;
+owner/admin may permanently delete messages. **It does not send replies**. The business email account
 remains the exclusive channel for responding to customers. Messages are visible
 only after the existing trusted form PHP endpoint is connected to this
 supplemental database. Historic email content is not automatically imported.

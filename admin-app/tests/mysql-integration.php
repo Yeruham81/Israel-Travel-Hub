@@ -56,11 +56,19 @@ check(str_contains($detail, 'Pickup from Ben Gurion'), 'Full submitted message f
 check(str_contains($detail, '2 suitcases'), 'Array-valued form field shown');
 check(str_contains($detail, 'Received (Israel time)'), 'Timestamp explicitly labelled Israel time');
 check(str_contains($detail, 'Reply to the sender using your regular email account'), 'Replies remain email-only');
-$_GET = ['page' => 'inbox', 'kind' => 'contact', 'status' => 'new', 'q' => 'Uber'];
+$_GET = ['page' => 'inbox', 'kind' => 'contact', 'sort' => 'oldest', 'q' => 'Pickup from Ben Gurion'];
 ob_start();
 render_inbox($identity);
 $listing = ob_get_clean();
 check(str_contains($listing, 'Enquiry subject') && str_contains($listing, 'Uber in Israel'), 'Searchable list shows form source');
+check(!str_contains($detail, 'Save internal status'), 'No CRM status editor');
+check(str_contains($detail, 'Delete message permanently'), 'Owner can delete');
+check(inbox_filters(['sort'=>'invalid','size'=>'999','from'=>'2026-02-30'])['sort']==='newest', 'Reject untrusted sorting');
+check(inbox_filters(['from'=>'2026-02-30'])['from']==='', 'Reject invalid dates');
+try { delete_enquiries(['role'=>'viewer','id'=>1], [$stored['id']]); check(false,'Viewer deletion rejected'); } catch (\RuntimeException $e) {}
+check(query_count('admin_enquiries')===1,'Rejected deletion preserves message');
+check(delete_enquiries($identity, [$stored['id'], $stored['id']])===1,'Permanent deletion deduplicates selection');
+check(query_count('admin_enquiries')===0,'Deleted message excluded from archive totals');
 $_GET = [];
 
 

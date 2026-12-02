@@ -15,20 +15,12 @@ function handle_action(array $user): never {
         header('Location: /admin/', true, 303);
         exit;
     }
-    if ($action === 'enquiry') {
+    if ($action === 'delete_enquiries') {
         require_permission($user, 'inbox');
-        if (!can_update_enquiry($user)) {
-            throw new RuntimeException('This role may view messages but cannot change their status or notes.');
-        }
-        $status = allowed(text_input('status', 16), ['new','read','replied','closed']);
-        $note = text_input('private_note', 4000);
-        if ($id < 1 || !query_one('SELECT id FROM admin_enquiries WHERE id = ?', [$id])) {
-            throw new RuntimeException('Unknown enquiry.');
-        }
-        db()->prepare('UPDATE admin_enquiries SET status = ?, private_note = ? WHERE id = ?')->execute([$status, $note, $id]);
-        audit($actor, 'update', 'inbox', (string) $id, ['status' => $status]);
-        notice('Enquiry updated.');
-        redirect('inbox', ['id' => $id]);
+        if (($_POST['confirmed'] ?? '') !== '1') throw new RuntimeException('Confirm permanent deletion first.');
+        $count = delete_enquiries($user, $_POST['ids'] ?? []);
+        notice($count . ' message(s) permanently deleted.');
+        redirect('inbox');
     }
     if ($action === 'save_fare') {
         require_permission($user, 'pricing');
@@ -159,4 +151,30 @@ function export_registry(array $user, string $type): never {
     header('Cache-Control: no-store');
     echo json_encode($export, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
     exit;
+}
+
+/** Permanent deletion; audit counts only, never sender data or message content. */
+function delete_enquiries(array $user, mixed $rawIds): int {
+    if (!can_delete_enquiry($user)) throw new RuntimeException('Only the owner or an administrator may delete messages.');
+    if (!is_array($rawIds) || count($rawIds) < 1 || count($rawIds) > 100) throw new RuntimeException('Select 1 to 100 messages.');
+    $ids = [];
+    foreach ($rawIds as $raw) {
+        if (!is_string($raw) && !is_int($raw)) throw new RuntimeException('Invalid message selection.');
+        $id = filter_var($raw, FILTER_VALIDATE_INT, ['options'=>['min_range'=>1]]);
+        if ($id === false) throw new RuntimeException('Invalid message selection.');
+        $ids[$id] = $id;
+    }
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        $q = $pdo->prepare('DELETE FROM admin_enquiries WHERE id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')');
+        $q->execute(array_values($ids));
+        $count = $q->rowCount();
+        audit((int)$user['id'], 'delete', 'inbox', null, ['count'=>$count]);
+        $pdo->commit();
+        return $count;
+    } catch (\Throwable $error) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $error;
+    }
 }
