@@ -1,6 +1,7 @@
 name: Admin - PHP security and schema validation
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "admin-app/**"
