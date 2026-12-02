@@ -56,7 +56,8 @@ function remoteImageViolations(file: string, source: string): number[] {
         node.left.name.text === "src" &&
         ts.isStringLiteralLike(node.right) &&
         (/^https:\/\/www\.googletagmanager\.com\/gtag\/js(?:\?|$)/.test(node.right.text) ||
-          node.right.text === "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit")
+          node.right.text ===
+            "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit")
       ) {
         exempt.push([node.getStart(tree), node.end]);
       }
