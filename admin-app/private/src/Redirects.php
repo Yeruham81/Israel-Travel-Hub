@@ -58,6 +58,24 @@ function redirect_display_row(array $row): array {
     return $row;
 }
 
+function redirect_managed_line(string $line): bool {
+    return preg_match('~^  RewriteRule \^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/\?\$ (?:https://www\.israel-taxi\.com)?/(?:[A-Za-z0-9_-]+/)* \[R=301,L\]$~D',$line)===1;
+}
+function redirect_row_id(array $row): string { return hash('sha256',json_encode($row,JSON_THROW_ON_ERROR)); }
+function redirect_line_id(string $line): string { return hash('sha256',$line); }
+function redirect_managed_ids(array $layout): array {
+    $ids=[];
+    foreach (preg_split('/\r?\n/',$layout['body']) as $line) {
+        if (redirect_managed_line($line)) { $id=redirect_line_id($line); $ids[$id]=($ids[$id]??0)+1; }
+    }
+    return $ids;
+}
+function redirect_edit_id(array $row,array $ids): ?string {
+    if ($row['canonical'] || $row['conditional'] || $row['kind']!=='rewrite' || $row['exact']===null) return null;
+    $line='  RewriteRule '.$row['pattern'].' '.$row['target'].' [R=301,L]';
+    $id=redirect_line_id($line);
+    return redirect_managed_line($line) && ($ids[$id]??0)===1 ? $id : null;
+}
 function redirect_layout(string $data): array {
     if (substr_count($data,REDIRECT_BEGIN)!==1 || substr_count($data,REDIRECT_END)!==1 ||
         !preg_match('~^'.preg_quote(REDIRECT_BEGIN,'~').'\r?\n(.*?)^'.preg_quote(REDIRECT_END,'~').'(?:\r?\n|$)~ms',$data,$m,PREG_OFFSET_CAPTURE)) {
@@ -65,8 +83,8 @@ function redirect_layout(string $data): array {
     }
     $start=$m[0][1]; $end=$start+strlen($m[0][0]);$body=$m[1][0];
     foreach (preg_split('/\r?\n/',$body) as $line) {
-        if (trim($line)==='') continue;
-        if (!preg_match('~^  RewriteRule \^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/\?\$ /(?:[A-Za-z0-9_-]+/)* \[R=301,L\]$~D',$line)) throw new RuntimeException('The managed redirect block contains an unrecognized line.');
+        if (trim($line)==='' || str_starts_with(ltrim($line),'#')) continue;
+        if (!redirect_managed_line($line)) throw new RuntimeException('The managed redirect block contains an unrecognized line.');
     }
     $prefix=substr($data,0,$start);$suffix=substr($data,$end);
     return ['prefix'=>$prefix,'body'=>$body,'suffix'=>$suffix,'hash'=>hash('sha256',$prefix.$suffix),'eol'=>str_contains($m[0][0],"\r\n")?"\r\n":"\n"];
@@ -114,7 +132,7 @@ function redirect_rule_matches(array $row,string $path): bool {
     }
     return false;
 }
-function redirect_candidate(string $data,array $layout,string $source,string $target,string $root): string {
+function redirect_validate_new(string $data,string $source,string $target,string $root): void {
     $source=redirect_local_path($source,true);$target=redirect_local_path($target,false);
     if (strcasecmp($source,$target)===0) throw new RuntimeException('Source and destination must differ.');
     foreach (redirect_inventory($data) as $row) {
@@ -136,15 +154,49 @@ function redirect_candidate(string $data,array $layout,string $source,string $ta
             if ($p!==null && strcasecmp($p,$source)===0) throw new RuntimeException('The source is still listed in the current sitemap. Retire the page first.');
         }
     } else throw new RuntimeException('The current sitemap could not be checked.');
-    $eol=$layout['eol'];
-    return $layout['prefix'].REDIRECT_BEGIN.$eol.$layout['body'].'  RewriteRule ^'.trim($source,'/').'/?$ '.$target.' [R=301,L]'.$eol.REDIRECT_END.$eol.$layout['suffix'];
+}
+
+function redirect_render_layout(array $layout,string $body): string {
+    return $layout['prefix'].REDIRECT_BEGIN.$layout['eol'].$body.REDIRECT_END.$layout['eol'].$layout['suffix'];
+}
+function redirect_new_line(string $source,string $target): string {
+    return '  RewriteRule ^'.trim($source,'/').'/?$ '.$target.' [R=301,L]';
+}
+function redirect_candidate(string $data,array $layout,string $source,string $target,string $root): string {
+    $source=redirect_local_path($source,true);$target=redirect_local_path($target,false);
+    redirect_validate_new($data,$source,$target,$root);
+    return redirect_render_layout($layout,$layout['body'].redirect_new_line($source,$target).$layout['eol']);
+}
+function redirect_change_candidate(array $layout,string $id,?string $source,?string $target,string $root): string {
+    if (!preg_match('/^[a-f0-9]{64}$/D',$id) || (redirect_managed_ids($layout)[$id]??0)!==1) throw new RuntimeException('This redirect is protected or has changed. Reload the page.');
+    // Preserve all untouched bytes, including comments and line endings.
+    $body=$layout['body']; $oldLine=null;
+    foreach (preg_split('/(?<=\n)/',$body,-1,PREG_SPLIT_OFFSET_CAPTURE) as [$chunk,$offset]) {
+        $line=rtrim($chunk,"\r\n");
+        if (redirect_managed_line($line) && hash_equals($id,redirect_line_id($line))) {
+            $oldLine=$line; $before=substr($body,0,$offset); $after=substr($body,$offset+strlen($chunk));
+            $eol=substr($chunk,strlen($line)); break;
+        }
+    }
+    if ($oldLine===null) throw new RuntimeException('This redirect is protected or has changed.');
+    if ($source===null && $target===null) return redirect_render_layout($layout,$before.$after);
+    if ($source===null || $target===null) throw new RuntimeException('Both URLs are required.');
+    $source=redirect_local_path($source,true);$target=redirect_local_path($target,false);
+    $without=redirect_render_layout($layout,$before.$after);
+    redirect_validate_new($without,$source,$target,$root);
+    return redirect_render_layout($layout,$before.redirect_new_line($source,$target).$eol.$after);
 }
 
 /** Locked, backed-up atomic replacement. No changes outside the reviewed block. */
 function redirect_add_live(array $user,string $source,string $target,?string $root=null,?string $private=null): void {
-    if (!can_add_redirect($user)) throw new RuntimeException('Only the owner or an administrator may add live redirects.');
+    redirect_mutate_live($user,fn($old,$layout,$root)=>redirect_candidate($old,$layout,$source,$target,$root),$root,$private);
+}
+function redirect_change_live(array $user,string $id,?string $source,?string $target,?string $root=null,?string $private=null): void {
+    redirect_mutate_live($user,fn($old,$layout,$root)=>redirect_change_candidate($layout,$id,$source,$target,$root),$root,$private);
+}
+function redirect_mutate_live(array $user,callable $mutate,?string $root=null,?string $private=null): void {
+    if (!can_add_redirect($user)) throw new RuntimeException('Only the owner or an administrator may change live redirects.');
     $root??=redirect_webroot();$private??=redirect_private();
-    $source=redirect_local_path($source,true);$target=redirect_local_path($target,false);
     if (is_link($private) || !is_dir($private) || !is_writable($private)) throw new RuntimeException('The private redirect workspace is unavailable.');
     $lockPath=$private.'/redirects.lock';
     if (is_link($lockPath)) throw new RuntimeException('The private redirect lock is unavailable.');
@@ -156,7 +208,8 @@ function redirect_add_live(array $user,string $source,string $target,?string $ro
         if (!flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('Another redirect change is in progress. Retry shortly.');
         $old=redirect_read_root($root);$layout=redirect_write_layout($old,$private);
         if (!redirect_write_ready($old,$root,$private)) throw new RuntimeException('The root redirect configuration is not writable.');
-        $new=redirect_candidate($old,$layout,$source,$target,$root);
+        $new=$mutate($old,$layout,$root);
+        if ($new===$old) return;
         redirect_write_layout($new,$private); // Verify the preserved portion and generated syntax.
         $path=$root.'/.htaccess';$mode=fileperms($path);
         if ($mode===false) throw new RuntimeException('Could not inspect redirect configuration permissions.');
@@ -175,4 +228,69 @@ function redirect_add_live(array $user,string $source,string $target,?string $ro
         if (is_string($tmp) && is_file($tmp)) @unlink($tmp);
         flock($lock,LOCK_UN);fclose($lock);
     }
+}
+
+
+/** Check only reviewed local URLs, never arbitrary user-supplied URLs or hosts. */
+function redirect_probe_url(string $url,bool $nonwww=false): ?string {
+    if (str_starts_with($url,'/') && !str_starts_with($url,'//')) $url='https://www.israel-taxi.com'.$url;
+    if (!preg_match('~^https://(www\.israel-taxi\.com|israel-taxi\.com)(/(?:[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*/?)?)$~D',$url,$m)) return null;
+    if (!$nonwww && $m[1]!=='www.israel-taxi.com') return null;
+    try { redirect_local_path($m[2],false); } catch (RuntimeException $e) { return null; }
+    return $url;
+}
+function redirect_probe_request(string $url): array {
+    if (!function_exists('curl_init') || redirect_probe_url($url,true)===null) return ['code'=>0,'location'=>null];
+    $ch=curl_init($url);
+    if (!$ch) return ['code'=>0,'location'=>null];
+    $location=null; $bytes=0; $capped=false;
+    curl_setopt_array($ch,[
+        CURLOPT_FOLLOWLOCATION=>false, CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,
+        CURLOPT_CONNECTTIMEOUT=>3, CURLOPT_TIMEOUT=>5, CURLOPT_SSL_VERIFYPEER=>true, CURLOPT_SSL_VERIFYHOST=>2,
+        CURLOPT_PROXY=>'', CURLOPT_HTTPHEADER=>['Accept: text/html','Cache-Control: no-cache'],
+        CURLOPT_USERAGENT=>'Israel Taxi & Travel redirect check',
+        CURLOPT_HEADERFUNCTION=>static function($ch,string $line) use (&$location): int {
+            if (str_starts_with($line,'HTTP/')) $location=null;
+            if (stripos($line,'Location:')===0) $location=trim(substr($line,9));
+            return strlen($line);
+        },
+        CURLOPT_WRITEFUNCTION=>static function($ch,string $chunk) use (&$bytes,&$capped): int {
+            $bytes+=strlen($chunk);
+            if ($bytes>131072) { $capped=true; return 0; }
+            return strlen($chunk);
+        },
+    ]);
+    $ok=curl_exec($ch); $code=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE); curl_close($ch);
+    return ['code'=>($ok===false&&!$capped)?0:$code,'location'=>$location];
+}
+function redirect_check_row(array $row,?callable $request=null): array {
+    $display=redirect_display_row($row); $request??='ITH\\Admin\\redirect_probe_request';
+    $out=['source'=>$display['source'],'target'=>$display['target'],'status'=>'unchecked','detail'=>'Pattern rule needs a representative URL.'];
+    if ($row['canonical']) {
+        $url='https://israel-taxi.com/airport-transfers/';
+        $expected='https://www.israel-taxi.com/airport-transfers/';
+    } elseif ($row['kind']==='rewrite' && $row['exact']!==null && !$row['conditional']) {
+        $url=redirect_probe_url($row['exact']);$expected=redirect_probe_url($row['target']);
+    } else return $out;
+    if ($url===null || $expected===null) { $out['detail']='Unsupported or protected URL.'; return $out; }
+    $seen=[];$codes=[];$wrong=false;
+    for ($i=0;$i<5;$i++) {
+        if (isset($seen[$url])) return array_replace($out,['status'=>'broken','detail'=>implode(' → ',$codes).' · Redirect loop']);
+        $seen[$url]=true;
+        $response=$request($url); $code=(int)($response['code']??0);
+        if ($code===0) return array_replace($out,['detail'=>implode(' → ',$codes).($codes?' · ':'').'Request unavailable or timed out']);
+        $codes[]=$code;$detail=implode(' → ',$codes);
+        if ($i===0 && $code!==301) return array_replace($out,['status'=>'broken','detail'=>$detail.' · Expected 301']);
+        if (in_array($code,[301,302,303,307,308],true)) {
+            $location=$response['location']??null;
+            $next=is_string($location)?redirect_probe_url($location):null;
+            if ($next===null) return array_replace($out,['status'=>'broken','detail'=>$detail.' · Missing or unsupported Location']);
+            if ($i===0 && $next!==$expected) $wrong=true;
+            $url=$next; continue;
+        }
+        if ($code===200 && count($codes)===2 && !$wrong) return array_replace($out,['status'=>'valid','detail'=>$detail]);
+        if ($code===200 && count($codes)>2 && !$wrong) return array_replace($out,['status'=>'chain','detail'=>$detail]);
+        return array_replace($out,['status'=>'broken','detail'=>$detail.($wrong?' · Unexpected destination':' · Expected 200')]);
+    }
+    return array_replace($out,['status'=>'broken','detail'=>implode(' → ',$codes).' · Too many redirects']);
 }

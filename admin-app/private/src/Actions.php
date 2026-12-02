@@ -56,6 +56,33 @@ function handle_action(array $user): never {
         notice('Approved for reviewed export. The public site has NOT changed.');
         redirect('pricing');
     }
+    if ($action === 'check_live_redirect') {
+        require_permission($user,'redirects');
+        $id=text_input('rule_id',64);
+        $row=null;
+        foreach (redirect_inventory(redirect_read_root(redirect_webroot())) as $item) {
+            if (hash_equals(redirect_row_id($item),$id)) { $row=$item; break; }
+        }
+        session_write_close();
+        header('Content-Type: application/json; charset=utf-8');
+        if ($row===null) {
+            http_response_code(409);echo json_encode(['error'=>'Redirect list changed. Reload the page.'],JSON_THROW_ON_ERROR);exit;
+        }
+        echo json_encode(redirect_check_row($row),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);exit;
+    }
+    if ($action === 'edit_live_redirect' || $action === 'delete_live_redirect') {
+        require_permission($user,'redirects');
+        $id=text_input('rule_id',64);
+        $delete=$action==='delete_live_redirect';
+        if ($delete && ($_POST['confirmed']??'')!=='1') throw new RuntimeException('Confirm deletion first.');
+        $source=$delete?null:redirect_local_path(text_input('source_path',500),true);
+        $target=$delete?null:redirect_local_path(text_input('target_path',500),false);
+        redirect_change_live($user,$id,$source,$target);
+        try { audit($actor,$delete?'delete_live':'edit_live','redirects',$id,['source_path'=>$source,'target_path'=>$target]); }
+        catch (\Throwable $error) { error_log('ITH live redirect changed; audit recording unavailable.'); }
+        notice($delete?'301 redirect removed from the server configuration.':'301 redirect updated in the server configuration.');
+        redirect('redirects');
+    }
     if ($action === 'add_live_redirect') {
         require_permission($user,'redirects');
         $source=redirect_local_path(text_input('source_path',500),true);

@@ -88,3 +88,60 @@ if (messageDialog && typeof messageDialog.showModal === 'function') {
     }
   });
 }
+
+
+// Explicit user-requested checks, no background schedules or stored results.
+document.addEventListener('submit', async (event) => {
+  const form = event.target;
+  if (form.matches('[data-delete-redirect]')) {
+    if (!window.confirm('Delete the redirect from ' + form.dataset.source + '?')) { event.preventDefault(); return; }
+    form.querySelector('[name="confirmed"]').value = '1';
+    return;
+  }
+  if (!form.matches('[data-check-redirects]')) return;
+  event.preventDefault();
+  const button = form.querySelector('button');
+  if (button.disabled) return;
+  const ids = JSON.parse(form.dataset.ids);
+  const report = document.querySelector('[data-redirect-report]');
+  const summary = report.querySelector('[data-redirect-summary]');
+  const issues = report.querySelector('[data-redirect-issues]');
+  const cells = new Map(Array.from(document.querySelectorAll('[data-redirect-check-id]'), cell => [cell.dataset.redirectCheckId, cell]));
+  const counts = {valid: 0, chain: 0, broken: 0, unchecked: 0};
+  let done = 0;
+  const update = () => {
+    summary.textContent = 'Checked ' + done + ' / ' + ids.length + ' · Valid ' + counts.valid + ' · Chains ' + counts.chain + ' · Broken ' + counts.broken + ' · Unchecked ' + counts.unchecked;
+  };
+  button.disabled = true; report.hidden = false; issues.replaceChildren();
+  document.querySelectorAll('[data-redirect-check-heading]').forEach(el => { el.hidden = false; });
+  for (const cell of cells.values()) { cell.hidden = false; cell.textContent = 'Pending'; delete cell.dataset.result; }
+  update();
+  try {
+    // At most two concurrent checks; each POST is authenticated and bounded.
+    let next = 0;
+    const worker = async () => {
+      while (next < ids.length) {
+        const id = ids[next++];
+        const cell = cells.get(id);
+        if (cell) cell.textContent = 'Checking…';
+        let result;
+        try {
+          const data = new URLSearchParams({action: 'check_live_redirect', rule_id: id, csrf: form.querySelector('[name="csrf"]').value});
+          const response = await fetch(form.action, {method:'POST', credentials:'same-origin', cache:'no-store', body:data});
+          if (!response.ok || !(response.headers.get('content-type') || '').includes('application/json')) throw new Error('Check unavailable');
+          result = await response.json();
+          if (!Object.prototype.hasOwnProperty.call(counts, result.status) || typeof result.detail !== 'string') throw new Error('Invalid result');
+        } catch (error) { result = {status:'unchecked', detail:'Check unavailable; reload and retry.'}; }
+        counts[result.status]++; done++;
+        if (cell) { cell.dataset.result = result.status; cell.textContent = result.detail; }
+        if (result.status !== 'valid' && !cell) {
+          const item = document.createElement('li');
+          item.textContent = (result.source || 'Hidden redirect') + ': ' + result.detail;
+          issues.append(item);
+        }
+        update();
+      }
+    };
+    await Promise.all([worker(), worker()]);
+  } finally { button.disabled = false; }
+});
