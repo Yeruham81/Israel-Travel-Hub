@@ -136,6 +136,9 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
           grep -q 'Management workspace' "$tmp/dashboard"
+          # Login regenerates the session and CSRF token; use the authenticated token for all subsequent POST tests.
+          csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
+          test -n "$csrf"
           cat > "$tmp/public_html/sitemap.xml" <<'XML'
           <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url></urlset>
           XML
@@ -165,8 +168,6 @@ jobs:
           curl -4 -fsS -o "$tmp/anonymous-seo" "$url?page=seo"
           grep -q 'Sign in securely' "$tmp/anonymous-seo"
           ! grep -q 'Published SEO fixture' "$tmp/anonymous-seo"
-          csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
-          test -n "$csrf"
           # The message preview is authenticated and cannot expose missing or malformed records.
           test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/message" -D "$tmp/message-headers" -w '%{http_code}' "$url?page=inbox&message_detail=0")" = 404
           grep -qi '^Content-Type: application/json' "$tmp/message-headers"
