@@ -138,6 +138,13 @@ jobs:
           grep -q 'Management workspace' "$tmp/dashboard"
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"
+          # The message preview is authenticated and cannot expose missing or malformed records.
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/message" -D "$tmp/message-headers" -w '%{http_code}' "$url?page=inbox&message_detail=0")" = 404
+          grep -qi '^Content-Type: application/json' "$tmp/message-headers"
+          grep -qi '^Cache-Control: .*no-store' "$tmp/message-headers"
+          grep -q 'Message not found' "$tmp/message"
+          curl -4 -fsS -o "$tmp/anonymous-message" "$url?page=inbox&message_detail=1"
+          grep -q 'Sign in securely' "$tmp/anonymous-message"
           # No private schedule or credentials in CI: verify routing and CSRF.
           for module in analytics affiliate; do
             curl -4 -fsS -b "$tmp/cookies" -o "$tmp/report" "$url?page=$module"
