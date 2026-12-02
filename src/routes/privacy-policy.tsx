@@ -65,12 +65,12 @@ const sections: LegalSection[] = [
           confirmation.
         </p>
         <p>
-          Submitted inquiries that pass the website's validation and abuse checks may also be
-          stored in a private server-side message archive, including the information you entered,
-          the source page, submission time, request reference and technical email-delivery result.
-          I use this archive to review inquiries, monitor form operation and troubleshoot delivery
-          problems. Access is restricted to authorized administration users. Messages may be
-          deleted when no longer needed, subject to the retention criteria below.
+          Submitted inquiries that pass the website's validation and abuse checks may also be stored
+          in a private server-side message archive, including the information you entered, the
+          source page, submission time, request reference and technical email-delivery result. I use
+          this archive to review inquiries, monitor form operation and troubleshoot delivery
+          problems. Access is restricted to authorized administration users. Messages may be deleted
+          when no longer needed, subject to the retention criteria below.
         </p>
         <p>
           Before providing another person's details, make sure you have their authorization and have
