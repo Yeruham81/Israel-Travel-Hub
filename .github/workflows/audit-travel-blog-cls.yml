@@ -7,6 +7,7 @@ on:
       - "src/routes/__root.tsx"
       - "src/routes/travel-blog.tsx"
       - "scripts/generate-sitemap.mjs"
+      - "src/test/legacy-referrals.test.tsx"
   workflow_dispatch:
 permissions:
   contents: read
@@ -44,7 +45,10 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.4.4"
+      - name: Initialize evidence directory
+        run: mkdir -p evidence/baseline/cls-evidence evidence/candidate/cls-evidence
       - name: Build both static production exports
+        id: builds
         env:
           CI: "true"
           HOSTINGER_STATIC_BUILD: "true"
@@ -81,6 +85,7 @@ jobs:
             curl -fsS "http://127.0.0.1:$port/travel-blog/" -o /dev/null
           done
       - name: Install pinned audit tools
+        id: tools
         run: |
           mkdir -p evidence/baseline/cls-evidence evidence/candidate/cls-evidence
           npm install --prefix /tmp/cls-tools --no-audit --no-fund lighthouse@13.1.0 playwright@1.56.1
@@ -159,7 +164,7 @@ jobs:
           done
           exit "$failed"
       - name: Independent Chromium layout timeline
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         shell: bash
         run: |
           failed=0
@@ -246,7 +251,7 @@ jobs:
           done
           exit "$failed"
       - name: Compare card content and browser evidence
-        if: always()
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: |
           node --input-type=commonjs <<'JS'
           const fs=require('node:fs');
@@ -278,5 +283,5 @@ jobs:
         with:
           name: travel-blog-cls-comparison-${{ matrix.device }}-${{ github.run_id }}
           path: evidence/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
