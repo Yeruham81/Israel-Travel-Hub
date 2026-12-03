@@ -18,10 +18,11 @@ function notification_runner_read(string $private): ?array {
     foreach(['finished','last_scheduled','last_scheduled_success'] as $key) {
         if(($r[$key]??null)!==null&&(!is_int($r[$key])||$r[$key]<1||$r[$key]>time()+60)) return null;
     }
+    if(($r['scheduled_status']??null)!==null&&!in_array($r['scheduled_status'],notification_runner_results(),true)) return null;
     foreach(['critical','daily'] as $key) {
         if(!in_array($r[$key]??null,['not_run','disabled','idle','accepted','configuration','authorization','rate_limit','rejected','unconfirmed','storage','storage_after_attempt','busy','internal','not_due','skipped'],true)) return null;
     }
-    return array_intersect_key($r,array_flip(['v','status','started','finished','mode','last_scheduled','last_scheduled_success','critical','daily']));
+    return array_intersect_key($r,array_flip(['v','status','started','finished','mode','last_scheduled','last_scheduled_success','scheduled_status','critical','daily']));
 }
 function notification_runner_health(?array $r,?array $settings,int $now): array {
     if($settings===null) return ['status'=>'failed','note'=>'Notification settings unavailable'];
@@ -29,11 +30,13 @@ function notification_runner_health(?array $r,?array $settings,int $now): array 
     $last=$r['last_scheduled']??null;
     if($last===null) return ['status'=>'unknown','note'=>'No recorded scheduled check'];
     if($now-$last>900) return ['status'=>'warning','note'=>'No scheduled check recorded in the last 15 minutes'];
-    if($r['status']==='running'&&$now-$r['started']>180) return ['status'=>'warning','note'=>'Scheduler has no completion record'];
-    if(in_array($r['status'],['configuration','failed','warning'],true)) return ['status'=>$r['status']==='failed'?'failed':'warning','note'=>'Latest check reported a configuration or execution issue'];
+    $scheduled=$r['scheduled_status']??($r['mode']==='scheduled'?$r['status']:null);
+    if($scheduled===null) return ['status'=>'unknown','note'=>'No recorded scheduled result'];
+    if($scheduled==='running'&&$now-$last>180) return ['status'=>'warning','note'=>'Scheduler has no completion record'];
+    if(in_array($scheduled,['configuration','failed','warning'],true)) return ['status'=>$scheduled==='failed'?'failed':'warning','note'=>'Latest check reported a configuration or execution issue'];
     if(!$settings['enabled']) return ['status'=>'not_configured','note'=>'Scheduled check recorded; automatic notifications disabled'];
-    if($r['status']==='running') return ['status'=>'running','note'=>'Notification check in progress'];
-    if($r['status']==='disabled') return ['status'=>'unknown','note'=>'Waiting for first enabled check'];
+    if($scheduled==='running') return ['status'=>'running','note'=>'Notification check in progress'];
+    if($scheduled==='disabled') return ['status'=>'unknown','note'=>'Waiting for first enabled check'];
     return ['status'=>'healthy','note'=>'Recent check completed; inbox delivery not independently verified'];
 }
 function notification_runner_summary(string $critical,string $daily): string {
@@ -52,7 +55,7 @@ function notification_run(string $private,array $mail,int $now,string $mode='sch
             $path=$private.'/notification-runner.json';$previous=notification_runner_read($private);
             $r=['v'=>1,'status'=>'running','started'=>$now,'finished'=>null,'mode'=>$mode,
                 'last_scheduled'=>$mode==='scheduled'?$now:($previous['last_scheduled']??null),
-                'last_scheduled_success'=>$previous['last_scheduled_success']??null,'critical'=>'not_run','daily'=>'not_run'];
+                'last_scheduled_success'=>$previous['last_scheduled_success']??null,'scheduled_status'=>$mode==='scheduled'?'running':($previous['scheduled_status']??null),'critical'=>'not_run','daily'=>'not_run'];
             if(!notification_state_write($path,$r)) return ['status'=>'failed','critical'=>'storage','daily'=>'not_run'];
             try {
                 if(!$settings['enabled']) {
@@ -76,7 +79,10 @@ function notification_run(string $private,array $mail,int $now,string $mode='sch
                 }
             } catch(\Throwable $e) {$r['status']='failed';}
             $r['finished']=max($now,time());
-            if($mode==='scheduled'&&in_array($r['status'],['disabled','idle','accepted'],true)) $r['last_scheduled_success']=$r['finished'];
+            if($mode==='scheduled') {
+                $r['scheduled_status']=$r['status'];
+                if(in_array($r['status'],['disabled','idle','accepted'],true)) $r['last_scheduled_success']=$r['finished'];
+            }
             if(!notification_state_write($path,$r)) return ['status'=>'failed','critical'=>'storage_after_attempt','daily'=>$r['daily']];
             return ['status'=>$r['status'],'critical'=>$r['critical'],'daily'=>$r['daily']];
         });
