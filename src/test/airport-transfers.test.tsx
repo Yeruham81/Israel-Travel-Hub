@@ -1,3 +1,4 @@
+import canonicalFares from "../../admin-app/private/src/airport-fares.json";
 import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
@@ -72,19 +73,9 @@ function fillRequest() {
 
 describe("private Ben Gurion transfers", () => {
   it("shows four homepage-matched landscape route images and eight smaller illustrated destinations", async () => {
-    expect(Object.fromEntries(airportTransferRates.map((r) => [r.id, r.price.amount]))).toEqual({
-      "tel-aviv": 330,
-      jerusalem: 550,
-      haifa: 930,
-      "dead-sea": 1300,
-      raanana: 340,
-      herzliya: 340,
-      netanya: 450,
-      ashdod: 480,
-      caesarea: 630,
-      nazareth: 950,
-      eilat: 2700,
-    });
+    expect(Object.fromEntries(airportTransferRates.map((r) => [r.id, r.price.amount]))).toEqual(
+      canonicalFares,
+    );
     const { container, router } = await renderAirport();
     const quote = container.querySelector("#request-quote")!;
     const intro = within(quote as HTMLElement).getByTestId("quote-form-intro");
