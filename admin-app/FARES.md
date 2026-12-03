@@ -55,3 +55,25 @@ must record the initiating actor/time and audit outcome; Stage E must remove
 legacy fixed-price test assumptions and verify changed-price builds before live
 activation. The deployment snapshot parser must remain available when removing
 the legacy export script.
+
+## Static fare inventory and changed-price regression
+
+Each price display on the hub, dedicated transfer page or journey comparison
+has a nonvisual data-airport-fare route marker. The static verification scans
+every canonical sitemap HTML document and the standalone 404. It verifies
+actual displayed ILS text and the ILS input to any displayed currency
+conversion, not just the marker. Unmarked matching values are logged as
+review candidates (including metadata and schema); equal numbers alone are
+not evidence of the same service. Unexpected marked pages fail verification
+until the expected-page inventory and deployment checks are updated.
+
+PR and manual validation additionally build the entire site with eleven
+unique temporary test amounts. The comparison checks that every marked
+price matches its new test amount and that monetary text outside those
+markers, metadata and JSON-LD price fields stay unchanged. Any new unmarked
+dynamic price is therefore flagged for semantic review, not silently changed.
+The normal production build retains the real registry; the CI-only probe
+restores its source and removes test exports on exit. Production pushes and
+static deployment always perform the ordinary all-page HTML verification.
+This does not measure CDN cache propagation, external partner prices or
+values that are only retrieved after client-side navigation/network requests.
