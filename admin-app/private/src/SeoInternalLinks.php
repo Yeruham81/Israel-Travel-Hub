@@ -196,3 +196,36 @@ function seo_link_notes(?array $results): array {
     }
     return $notes;
 }
+
+
+/** Reverse the existing graph once. Count distinct other sitemap sources,
+ * including slash variants, without claiming redirect destinations were verified.
+ * Zero incoming links is meaningful only for a fresh complete source scan. */
+function seo_link_incoming(?array $snapshot,array $paths,?int $now=null): array {
+    $now??=time();
+    $incoming=array_fill_keys($paths,[]);
+    $complete=$snapshot!==null && count($snapshot['sources'])===count($incoming)
+        && !array_diff_key($incoming,$snapshot['sources'])
+        && $snapshot['scanned_at']>=$now-172800;
+    if ($snapshot!==null) {
+        foreach ($snapshot['sources'] as $source=>$targets) {
+            if (!isset($incoming[$source])) continue;
+            foreach ($targets as $target) {
+                $normalized=rtrim($target,'/').'/';
+                if ($normalized!==$source&&isset($incoming[$normalized])) $incoming[$normalized][$source]=true;
+            }
+        }
+    }
+    $out=[];
+    foreach ($incoming as $path=>$sources) {
+        $sources=array_keys($sources);sort($sources,SORT_STRING);
+        $out[$path]=['sources'=>$sources,'count'=>count($sources),'complete'=>$complete,
+            'orphan'=>$complete&&$path!=='/'&&!$sources];
+    }
+    return $out;
+}
+function seo_link_incoming_notes(?array $incoming): array {
+    if ($incoming===null||!$incoming['orphan']) return [];
+    return [['code'=>'link_orphan','severity'=>'warning','label'=>'No incoming links',
+        'message'=>'No links from other sitemap pages were found in the complete static HTML scan.']];
+}
