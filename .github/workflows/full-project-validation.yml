@@ -258,5 +258,6 @@ jobs:
           trap 'cp "$backup" "$registry"; rm -f "$backup" "$capture"; rm -rf -- dist .output' EXIT
           node scripts/admin/verify-airport-fare-html.mjs --capture "$capture"
           node scripts/admin/verify-airport-fare-html.mjs --probe
+          CI_FUNCTIONAL_ONLY=true bun run test
           bash scripts/build-validated-static.sh
           node scripts/admin/verify-airport-fare-html.mjs --compare "$capture"
