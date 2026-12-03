@@ -35,7 +35,9 @@ function audit_scope(array $user): array {
     return array_keys(array_filter(audit_modules(),static fn($label,$module)=>role_allows((string)$user['role'],$module),ARRAY_FILTER_USE_BOTH));
 }
 function audit_joins(): string {
-    return " FROM admin_audit a LEFT JOIN admin_users u ON u.id=a.actor_id LEFT JOIN admin_users t ON a.module='users' AND a.item_id=CAST(t.id AS CHAR)";
+    // Account references are canonical decimal ASCII, not natural-language text.
+    // Compare exact bytes to avoid connection/table collation conflicts or numeric coercion.
+    return " FROM admin_audit a LEFT JOIN admin_users u ON u.id=a.actor_id LEFT JOIN admin_users t ON a.module='users' AND CAST(a.item_id AS BINARY)=CAST(CAST(t.id AS CHAR CHARACTER SET ascii) AS BINARY)";
 }
 function audit_where(array $user,array $f,bool $filtered=true): array {
     $scope=audit_scope($user);
@@ -59,7 +61,7 @@ function audit_where(array $user,array $f,bool $filtered=true): array {
         // Only known, non-secret detail fields participate in search, not raw JSON.
         foreach (['role','previous_role','status','commit','source_path','target_path','proposed_amount','approved_amount','records','count'] as $key)
             $fields[]="JSON_UNQUOTE(JSON_EXTRACT(a.details_json,'$.".$key."'))";
-        $conditions[]='('.implode(' OR ',array_map(static fn($field)=>$field." LIKE ? ESCAPE '!'", $fields)).')';
+        $conditions[]='('.implode(' OR ',array_map(static fn($field)=>"CONVERT(".$field." USING utf8mb4) COLLATE utf8mb4_unicode_ci LIKE CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci ESCAPE '!'", $fields)).')';
         foreach($fields as $unused) $params[]=$like;
     }
     return [' WHERE '.implode(' AND ',$conditions),$params];
