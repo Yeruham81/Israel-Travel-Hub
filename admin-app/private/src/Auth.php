@@ -6,7 +6,7 @@ namespace ITH\Admin;
 use RuntimeException;
 
 function login(string $username, string $password): bool {
-    if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/D', $username) || strlen($password) > 512) return false;
+    if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/D', $username) || strlen($password) > 200) { audit_security(null,'login_failed');return false; }
     $cfg = config();
     $subject = hash_hmac('sha256', strtolower($username) . '|' . (string) ($_SERVER['REMOTE_ADDR'] ?? ''), (string) ($cfg['audit_hmac_secret'] ?? ''));
     if (!preg_match('/^[a-f0-9]{64}$/D', (string) ($cfg['audit_hmac_secret'] ?? ''))) {
@@ -16,14 +16,14 @@ function login(string $username, string $password): bool {
         'SELECT COUNT(*) AS attempts FROM admin_login_attempts WHERE subject_hash = ? AND attempted_at > (NOW() - INTERVAL 15 MINUTE)',
         [$subject]
     );
-    if ((int) ($window['attempts'] ?? 0) >= 6) return false;
+    if ((int) ($window['attempts'] ?? 0) >= 6) { audit_security(null,'login_blocked');return false; }
     $user = query_one('SELECT * FROM admin_users WHERE username = ? AND deleted_at IS NULL LIMIT 1', [$username]);
     // Balance response timing even if no account exists.
     $fallback = '$2y$12$abcdefghijklmnopqrstuvCQJ2M3z1fv88arzyMfhJitD9VMllofW';
     $valid = password_verify($password, $user['password_hash'] ?? $fallback);
     if (!$valid || !$user || !(bool)$user['active']) {
         db()->prepare('INSERT INTO admin_login_attempts (subject_hash) VALUES (?)')->execute([$subject]);
-        if ($user) audit(null,'login_failed','users',(string)$user['id']);
+        audit_security(null,'login_failed','users',$user?(string)$user['id']:null);
         return false;
     }
     db()->prepare('DELETE FROM admin_login_attempts WHERE subject_hash = ?')->execute([$subject]);
@@ -35,13 +35,13 @@ function login(string $username, string $password): bool {
         'created' => time(), 'last_seen' => time(),
         'csrf' => bin2hex(random_bytes(32)),
     ];
-    audit((int) $user['id'], 'login', 'users', (string) $user['id']);
+    audit_best_effort((int) $user['id'], 'login', 'users', (string) $user['id']);
     return true;
 }
 
 function logout(): void {
     $id = $_SESSION['user_id'] ?? null;
-    if (is_int($id)) audit($id, 'logout', 'users', (string) $id);
+    if (is_int($id)) audit_best_effort($id, 'logout', 'users', (string) $id);
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $p = session_get_cookie_params();
@@ -126,7 +126,7 @@ function update_user(int $actor,int $targetId,string $role,bool $active,?string 
         if ($profile!==null) { $sql.=',full_name=?,email=?';$params=array_merge($params,$profile); }
         $params[]=$targetId;
         $pdo->prepare($sql.' WHERE id=?')->execute($params);
-        audit($actor,'update','users',(string)$targetId,['role'=>$role,'active'=>$active,'sessions_revoked'=>$changed]);
+        audit($actor,'update','users',(string)$targetId,['previous_role'=>$target['role'],'previous_active'=>(bool)$target['active'],'role'=>$role,'active'=>$active,'sessions_revoked'=>$changed]);
     });
 }
 function change_user_password(int $actor,int $targetId,string $password): void {
