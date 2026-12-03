@@ -435,6 +435,26 @@ verify(seo_link_cache_read($seoDir,$seoPaths,str_repeat('a',40))===null,'New dep
 $linkRows=$seoRows;$linkRows[0]['link_notes']=seo_link_notes($linkHome);
 verify(seo_list_results($linkRows,seo_list_filters(['status'=>'link_broken'],$cats))['total']===1,'Broken links filter matches affected source');
 verify(seo_link_refresh($seoDir,$seoDir,static fn()=>throw new \LogicException('Unexpected probe'),$linkNow)['checked']===0,'Fresh link results reused');
+$partialIncoming=seo_link_incoming($linkSnapshot,$seoPaths,$linkNow);
+verify($partialIncoming['/missing/']['count']===2&&!$partialIncoming['/linked/']['complete']&&!$partialIncoming['/linked/']['orphan'],'Partial scan shows observed referring pages but never asserts orphans');
+$incomingPaths=['/','/guide/','/other/','/orphan/'];
+$incomingFixture=['scanned_at'=>$linkNow,'sources'=>[
+    '/'=>['/guide/','/guide','/'],
+    '/guide/'=>['/other/','/other','/guide'],
+    '/other/'=>['/guide'],
+    '/orphan/'=>['/orphan/'],
+]];
+$incoming=seo_link_incoming($incomingFixture,$incomingPaths,$linkNow);
+verify($incoming['/guide/']['sources']===['/','/other/']&&$incoming['/guide/']['count']===2,'Incoming counts distinct referring pages; slash variants and self-links do not inflate counts');
+verify($incoming['/other/']['sources']===['/guide/']&&$incoming['/orphan/']['orphan']&&!$incoming['/']['orphan'],'Complete scan detects orphan candidates and exempts homepage');
+verify(seo_link_incoming_notes($incoming['/orphan/'])[0]['code']==='link_orphan'&&seo_link_incoming_notes($incoming['/guide/'])===[],'Only orphan candidates produce incoming-link warning');
+$stale=seo_link_incoming($incomingFixture,$incomingPaths,$linkNow+172801);
+verify(!$stale['/orphan/']['orphan']&&!$stale['/orphan/']['complete'],'Stale scan cannot assert orphan status');
+$absent=seo_link_incoming(null,$incomingPaths,$linkNow);
+verify(!$absent['/orphan/']['orphan']&&!$absent['/orphan/']['complete'],'Missing scan cannot assert orphan status');
+$orphanRows=$seoRows;$orphanRows[1]['link_notes']=seo_link_incoming_notes($incoming['/orphan/']);
+verify(seo_list_results($orphanRows,seo_list_filters(['status'=>'link_orphan'],$cats))['total']===1,'Incoming link warning filter selects candidate sources');
+
 unlink($seoDir.'/seo-internal-links.json');unlink($seoDir.'/seo-internal-links.lock');
 file_put_contents($seoDir.'/index.html',$linkOriginal);file_put_contents($seoDir.'/guide/index.html',$guideOriginal);
 
