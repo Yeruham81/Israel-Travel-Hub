@@ -174,30 +174,49 @@ export function auditFareExport(root, amounts, { report = true } = {}) {
 }
 
 /** Ordinary public GETs, without cache-busting, must show every registered fare. */
-export async function verifyPublicFares(origin, amounts, { fetcher = fetch, attempts = 3, pause = () => new Promise(resolve => setTimeout(resolve, 4000)) } = {}) {
+export async function verifyPublicFares(
+  origin,
+  amounts,
+  {
+    fetcher = fetch,
+    attempts = 3,
+    pause = () => new Promise((resolve) => setTimeout(resolve, 4000)),
+  } = {},
+) {
   const base = new URL(origin);
-  assert(base.protocol === "https:" && base.pathname === "/" && !base.search && !base.hash && !base.username && !base.password, "Invalid public origin");
+  assert(
+    base.protocol === "https:" &&
+      base.pathname === "/" &&
+      !base.search &&
+      !base.hash &&
+      !base.username &&
+      !base.password,
+    "Invalid public origin",
+  );
   const pages = [...expectedFarePages(amounts).keys()];
   let pending = pages;
   for (let attempt = 1; attempt <= attempts; attempt++) {
-    const results = await Promise.all(pending.map(async page => {
-      try {
-        const response = await fetcher(new URL(page, base), {
-          redirect: "error", signal: AbortSignal.timeout(15000),
-          headers: { Accept: "text/html" },
-        });
-        assert.equal(response.status, 200, "HTTP " + response.status);
-        assert(/^text\/html\b/i.test(response.headers.get("content-type") || ""), "Not HTML");
-        const html = await response.text();
-        assert(html.length <= 4_000_000, "HTML too large");
-        inspectFareHtml(html, page, amounts);
-        console.log("PUBLIC FARE OK " + page);
-        return null;
-      } catch {
-        console.log("PUBLIC FARE NOT VERIFIED " + page + " (attempt " + attempt + ")");
-        return page;
-      }
-    }));
+    const results = await Promise.all(
+      pending.map(async (page) => {
+        try {
+          const response = await fetcher(new URL(page, base), {
+            redirect: "error",
+            signal: AbortSignal.timeout(15000),
+            headers: { Accept: "text/html" },
+          });
+          assert.equal(response.status, 200, "HTTP " + response.status);
+          assert(/^text\/html\b/i.test(response.headers.get("content-type") || ""), "Not HTML");
+          const html = await response.text();
+          assert(html.length <= 4_000_000, "HTML too large");
+          inspectFareHtml(html, page, amounts);
+          console.log("PUBLIC FARE OK " + page);
+          return null;
+        } catch {
+          console.log("PUBLIC FARE NOT VERIFIED " + page + " (attempt " + attempt + ")");
+          return page;
+        }
+      }),
+    );
     pending = results.filter(Boolean);
     if (!pending.length) return;
     if (attempt < attempts) await pause();
@@ -234,4 +253,5 @@ async function main() {
   } else assert(!mode, "Unsupported fare HTML audit command");
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+  await main();
