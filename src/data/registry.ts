@@ -1,5 +1,6 @@
 import { isPublisherUrl } from "@/data/site-identity";
 import { airportTransferContact, PRIVATE_DRIVER_CHECK_DATE } from "@/data/transport-basics";
+import airportFares from "../../admin-app/private/src/airport-fares.json";
 export {
   airportTransferRates,
   airportTransferContact,
@@ -6144,6 +6145,8 @@ const commonConfirm = [
   "Cancellation and flight-delay policy",
 ];
 
+const jerusalemStartingFare = airportFares.jerusalem;
+
 export const offers: Offer[] = [
   {
     id: "offer-moshe-tlv-jlm",
@@ -6156,11 +6159,11 @@ export const offers: Offer[] = [
     typeLabel: "Local operator",
     summary:
       "Private pre-booked transfer from a local driver business. Quote-based, with a published weekday starting rate.",
-    priceLabel: "From ILS 550",
+    priceLabel: `From ILS ${jerusalemStartingFare}`,
     price: {
       kind: "published_starting_rate",
       currency: "ILS",
-      amount: 550,
+      amount: jerusalemStartingFare,
       basis: "per_vehicle",
       maxPartySize: 4,
       conditions:
@@ -6260,8 +6263,8 @@ export const routeFaqs: { q: string; a: string }[] = [
     a: "Pre-booking suits late-night arrivals, families with child seats, larger groups and anyone who wants a named meeting point and agreed price before landing. The licensed airport taxi rank operates around the clock with metered fares, so it is a reasonable choice for small parties with flexible plans.",
   },
   {
-    q: "Is ILS 550 the price I will pay?",
-    a: "No. ILS 550 is my published weekday starting rate for up to four passengers. Extra charges may apply for night, weekend or holiday trips. I'll confirm the final amount in a personal quote. Other providers set their own prices on their sites.",
+    q: `Is ILS ${jerusalemStartingFare} the price I will pay?`,
+    a: `No. ILS ${jerusalemStartingFare} is my published weekday starting rate for up to four passengers. Extra charges may apply for night, weekend or holiday trips. I'll confirm the final amount in a personal quote. Other providers set their own prices on their sites.`,
   },
   {
     q: "What happens if my flight is delayed?",
