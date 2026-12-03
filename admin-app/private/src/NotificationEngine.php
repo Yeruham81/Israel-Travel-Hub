@@ -76,6 +76,10 @@ function notification_task_observations(array $rows,int $now,int $enabledAt): ar
                 &&$now-$r['last_success']>$spec['interval']+$spec['grace']) {
                 $state='fault';$evidence=$r['last_success']+$spec['interval']+$spec['grace'];$reason='No recent successful scheduled completion';
             }
+            elseif (in_array($last['outcome'],['partial','busy','skipped'],true)&&$spec['interval']!==null
+                &&($r['last_success']??null)===null&&$now>$enabledAt+$spec['interval']+$spec['grace']) {
+                $state='fault';$evidence=$enabledAt+$spec['interval']+$spec['grace'];$reason='No successful scheduled completion recorded since activation';
+            }
             // Partial, busy, skipped, disabled: daily report unless overdue.
         }
         $out[$key]=notification_observation($key,'persistent',$state,$evidence,$spec['label'].' — '.$reason);
