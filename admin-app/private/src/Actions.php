@@ -41,28 +41,25 @@ function handle_action(array $user): never {
         notice($count . ' message(s) permanently deleted.');
         redirect('inbox');
     }
-    if ($action === 'save_fare') {
-        require_permission($user, 'pricing');
-        $route = text_input('route_id', 40);
-        $amount = fare_amount($_POST['amount'] ?? null);
-        $version = filter_var($_POST['version'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
-        if ($version === false || $version === null) throw new RuntimeException('Reload this price before editing it.');
-        save_fare_draft($actor, $route, $amount, (int)$version);
-        notice('Draft price saved. The public site has not changed.');
+    if ($action === 'publish_fares') {
+        require_permission($user,'pricing');
+        require_once __DIR__.'/FareViews.php';
+        if (!fare_publish_allowed($user)) {
+            audit_access_denied($user,'pricing');
+            http_response_code(403);
+            throw new RuntimeException('Only administrators can update fares.');
+        }
+        $result=fare_publish($user,fare_form_input($_POST));
+        $recorded=true;
+        foreach($result['changes'] as $route=>$change) {
+            if(!audit_best_effort($actor,'fare_saved','pricing',$route,['old_amount'=>$change['old'],'new_amount'=>$change['new'],'commit'=>$result['commit']])) $recorded=false;
+        }
+        notice('Fare changes saved to GitHub. Public prices update after successful validation and deployment.'.(!$recorded?' Last-update recording is unavailable.':''));
         redirect('pricing');
     }
-    if ($action === 'approve_fare') {
-        require_permission($user, 'pricing');
-        if (!in_array($user['role'], ['owner','admin'], true)) {
-            audit_access_denied($user,'pricing');
-            throw new RuntimeException('Only the owner or an administrator can approve a fare.');
-        }
-        $route = text_input('route_id', 40);
-        $version = filter_var($_POST['version'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-        if ($version === false || $version === null) throw new RuntimeException('Reload this price before approval.');
-        approve_fare_draft($actor, $route, (int)$version);
-        notice('Approved for reviewed export. The public site has NOT changed.');
-        redirect('pricing');
+    if (in_array($action,['save_fare','approve_fare'],true)) {
+        require_permission($user,'pricing');
+        throw new RuntimeException('The fare editor has changed. Reload Fares before saving.');
     }
     if ($action === 'check_live_redirect') {
         require_permission($user,'redirects');
