@@ -298,4 +298,18 @@ db()->prepare("INSERT INTO admin_job_events (job_name,status,details) VALUES ('l
 ob_start();render_jobs($identity);$logHtml=ob_get_clean();
 check(str_contains($logHtml,'Technical logs')&&str_contains($logHtml,'Task execution history')&&!str_contains($logHtml,'never-display-raw-event-secret'),'Technical logs and task history render without legacy raw details');
 fwrite(STDOUT,"PASS: task incidents and technical log interface without raw event details\n");
+require_once dirname(__DIR__).'/private/src/LogHistory.php';
+$history=log_history_report($identity,'tasks',log_history_filters(['th_component'=>'Bank of Israel exchange rates','th_status'=>'failure'],'th_',time()),time());
+check(count($history['rows'])>=1&&count(array_filter($history['rows'],static fn($r)=>$r['status']!=='failure'))===0,'Filtered task history');
+$old=time()-100*86400;$recentFault=time()-100*86400;$olderFault=time()-370*86400;
+$insert=db()->prepare("INSERT INTO admin_job_events (job_name,status,details,observed_at) VALUES ('fx-refresh',?,?,?)");
+$ids=[];
+foreach([[$old,'success'],[$recentFault,'failure'],[$olderFault,'failure']] as [$when,$outcome]) {
+    $insert->execute([$outcome,json_encode(['v'=>1,'mode'=>'scheduled','outcome'=>$outcome,'finished_at'=>$when+1,'duration_seconds'=>1,'metrics'=>[]]),gmdate('Y-m-d H:i:s',$when)]);
+    $ids[]=(int)db()->lastInsertId();
+}
+check(log_prune_tasks(db(),time())>=2,'Expired routine and old fault records pruned');
+$q=db()->prepare('SELECT id FROM admin_job_events WHERE id IN (?,?,?)');$q->execute($ids);
+check(array_map('intval',$q->fetchAll(\PDO::FETCH_COLUMN))===[$ids[1]],'Recent significant incident retained');
+fwrite(STDOUT,"PASS: history filters and structured task retention in MySQL\n");
 require __DIR__ . '/analytics-integration.php';
