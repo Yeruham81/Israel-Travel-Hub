@@ -35,3 +35,23 @@ structured data and test fixtures individually. Do not edit unrelated fares.
 Later stages: one-click restricted publishing via GitHub, published snapshot
 verification, Fares UI, last editor/time, audit events and removal of legacy
 draft/approval/export controls. No prices changed, no production writes.
+
+## Stage B — restricted publication backend
+
+FarePublish.php plans edits against a private verified snapshot, reads the
+canonical registry at exactly the deployed MAIN commit, and writes only that
+JSON via a non-force Git ref update. The existing private GitHub publishing
+token and SEO publication lock are reused. Owner/admin only; no client input
+can select a GitHub path. A confirmed source commit is not a live publication.
+The static deployment now checks SHA-256 hashes of the nine fare-related HTML
+files on the Hostinger origin and saves a private fare snapshot with the target
+commit, all amounts and verification time before recording the existing deployed
+commit marker. Missing or mismatched markers fail closed. This checks origin
+files, not third-party CDN cache propagation. Dry runs and IndexNow-only runs
+do not record publication. PHP tests use mocked GitHub calls and temporary
+snapshot files; no real publishing from the admin is enabled at this stage.
+Stage C must wire the authorized POST handler and replace the legacy UI. Stage D
+must record the initiating actor/time and audit outcome; Stage E must remove
+legacy fixed-price test assumptions and verify changed-price builds before live
+activation. The deployment snapshot parser must remain available when removing
+the legacy export script.
