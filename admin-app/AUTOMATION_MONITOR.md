@@ -6,7 +6,7 @@ credentials, HTTP endpoints or scheduler changes are required for telemetry.
 A missing record is unknown, not success. A failed/partial/interrupted run is
 distinct from an overdue run. Manual analytics batches cannot hide a missing
 scheduled batch; recent provider reports are shown separately to owners.
-The retention schedule is not presumed installed.
+The owner has now confirmed a daily retention Cron configuration; execution remains independently verified from telemetry.
 
 ## FX cutover (two checks per day)
 
@@ -177,6 +177,47 @@ If Brevo is unavailable, email alerts through Brevo cannot be guaranteed.
 The engine retains delivery result categories for subsequent attempts;
 a separate provider is not configured.
 
-Stage 6b will implement owner-only settings, test mail, daily reports and
-delivery history. Stage 6c will integrate the CLI runner and actual Cron,
-and verify activation. No sending is enabled by merging this library.
+Stage 6b adds the owner-only configuration, test mail, daily report library and delivery history. Stage 6c will integrate the private CLI runner and actual Cron, and verify activation. No scheduled sending is enabled by merging this change.
+
+
+## Stage 6b — notification settings and daily report
+
+Automation & Logs includes an owner-only Notification settings panel.
+Save a recipient first, request a test email, then confirm actual inbox
+receipt and explicitly enable automatic notifications. Brevo acceptance
+is not treated as receipt. Changing the address or requesting a new test
+disables automatic notifications and requires confirmation again. Test
+attempts are rate-limited to once every five minutes. A revision check
+rejects stale forms, and existing POST CSRF and owner authorization
+checks apply. Audit entries contain action labels, not recipient details.
+No automatic recipient is selected.
+
+Settings are stored privately in notification-settings.json (0600),
+and the shared notification-control.lock serializes settings changes,
+test sends, and the future runner. Do not invoke scheduled delivery
+without acquiring the control lock and reloading current settings.
+Credentials stay in private config.php and are never shown by the UI.
+
+Daily reports default to 08:00 Asia/Jerusalem (including daylight saving)
+and are skipped if there are no reported incidents or warnings.
+The daily library reports groups observed within the preceding 24 hours
+and current task/provider/workflow status, with unknown sources flagged.
+UTC daily aggregate counts crossing the 24-hour boundary may include
+earlier events; these counts are identified, not presented as exact
+rolling-window totals. A healthy workflow alone is not a confirmed upload.
+The first eligible scheduled tick after the chosen local time evaluates
+the report. A skipped, accepted, pending or uncertain result prevents
+another report on that local date. Definitive rejection may retry after
+15 minutes. There is no historical report catch-up.
+
+Private notification-history.json records type, attempt time, result
+and item count, without message bodies, recipients or provider IDs.
+The panel shows the latest 25 attempts; at most 200 attempts are retained
+and entries older than 365 days are pruned when a new attempt is reserved.
+The history is reserved before sending and may remain pending if the
+process is interrupted. Test and daily report functions are wired to
+the history library. Stage 6c must connect the critical/recovery engine
+to this history, run it with current settings under the control lock,
+install the Cron job, and verify real test receipt and scheduled behavior.
+The existing FX GitHub schedule remains unchanged until Hostinger
+execution is verified. No new scheduled email is sent by this PR.
