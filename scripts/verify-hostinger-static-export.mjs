@@ -132,10 +132,7 @@ for (const value of urlStrings) {
     }
   }
 }
-auditFareExport(
-  root,
-  readFares(readFileSync("admin-app/private/src/airport-fares.json", "utf8")),
-);
+auditFareExport(root, readFares(readFileSync("admin-app/private/src/airport-fares.json", "utf8")));
 
 // Hostinger serves the standalone error document for unknown paths. It must
 // remain usable without the application bundle and must never be indexed.
