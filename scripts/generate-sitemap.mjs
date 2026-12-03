@@ -47,6 +47,8 @@ export async function collectSitemapPaths(dir = routesDir) {
   const paths = new Set();
   for (const file of await allRouteFiles(dir)) {
     if (path.basename(file) === "__root.tsx") continue;
+    // The Travel Blog layout shares the index route URL but has no document of its own.
+    if (path.relative(dir, file) === "travel-blog.tsx") continue;
     const contents = await readFile(file, "utf8");
     const match = contents.match(/createFileRoute\s*\(\s*["'\x60](\/[^"'\x60]*)["'\x60]\s*\)/);
     if (!match) throw new Error("Missing literal createFileRoute in " + file);

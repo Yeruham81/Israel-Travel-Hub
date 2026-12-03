@@ -51,9 +51,16 @@ describe("replacement-site navigation", () => {
   );
 
   it("blocks legacy-site referrals except for the four documented itinerary bridge links", async () => {
+    // The Travel Blog parent is a layout with an Outlet, not a standalone page.
+    // Its index and all article routes must still be audited individually.
+    const hubRouter = routerAt("/travel-blog/");
+    await hubRouter.load();
+    expect(hubRouter.state.matches.map((match) => match.routeId)).toContain("/travel-blog");
+    expect(hubRouter.state.matches.at(-1)?.routeId).toBe("/travel-blog/");
     const routes = Object.values(routerAt("/").routesById).filter(
-      (route) => route.id !== "__root__" && route.options.component,
+      (route) => route.id !== "__root__" && route.id !== "/travel-blog" && route.options.component,
     );
+    expect(routes.some((route) => route.id === "/travel-blog/")).toBe(true);
     expect(routes.length).toBeGreaterThan(90);
     const currentPaths = new Set(
       routes.map((route) => (route.fullPath.endsWith("/") ? route.fullPath : route.fullPath + "/")),
