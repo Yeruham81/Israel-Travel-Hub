@@ -84,7 +84,7 @@ function handle_action(array $user): never {
         if (!can_add_redirect($user)) audit_access_denied($user,'redirects');
         redirect_change_live($user,$id,$source,$target);
         try { audit($actor,$delete?'delete_live':'edit_live','redirects',$id,['source_path'=>$source,'target_path'=>$target]); }
-        catch (\Throwable $error) { error_log('ITH live redirect changed; audit recording unavailable.'); }
+        catch (\Throwable $error) { technical_event('audit_unavailable');error_log('ITH live redirect changed; audit recording unavailable.'); }
         notice($delete?'301 redirect removed from the server configuration.':'301 redirect updated in the server configuration.');
         redirect('redirects');
     }
@@ -95,7 +95,7 @@ function handle_action(array $user): never {
         if (!can_add_redirect($user)) audit_access_denied($user,'redirects');
         redirect_add_live($user,$source,$target);
         try { audit($actor,'add_live','redirects',$source,['target_path'=>$target]); }
-        catch (\Throwable $error) { error_log('ITH live redirect saved; audit recording unavailable.'); }
+        catch (\Throwable $error) { technical_event('audit_unavailable');error_log('ITH live redirect saved; audit recording unavailable.'); }
         notice('301 redirect added to the server configuration.');
         redirect('redirects');
     }
@@ -124,6 +124,7 @@ function handle_action(array $user): never {
             echo json_encode(seo_query_display($report),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
         } catch (\Throwable $e) {
             http_response_code(409);
+            technical_event('seo_queries');
             audit_best_effort($actor,'refresh_queries','seo',seo_page_path($path)?$path:null,['status'=>'failed','days'=>$days]);
             echo json_encode(['error'=>'Search queries unavailable. Previous saved report is unchanged. Retry shortly.'],JSON_THROW_ON_ERROR);
         }
@@ -138,11 +139,12 @@ function handle_action(array $user): never {
         try {
             $result=seo_index_refresh(dirname(__DIR__),seo_webroot(),$path);
             audit_best_effort($actor,'refresh_index','seo',$path,['status'=>$result['failed']?'failed':($result['updated']?'completed':'skipped'),'updated'=>(int)$result['updated'],'failed'=>(int)$result['failed']]);
-            if ($result['failed']) notice('Google inspection unavailable. Previous result retained.','error');
+            if ($result['failed']) { technical_event('seo_inspection');notice('Google inspection unavailable. Previous result retained.','error'); }
             elseif ($result['updated']) notice('Google index inspection refreshed.');
             elseif ($result['reason']==='recent') notice('Inspection already refreshed within the last five minutes.');
             else notice('Daily inspection budget reached. Previous result retained.');
         } catch (\Throwable $e) {
+            technical_event('seo_inspection');
             audit_best_effort($actor,'refresh_index','seo',$path,['status'=>'failed']);
             notice('Index inspection unavailable. Check reporting configuration or retry later.','error');
         }
@@ -155,8 +157,10 @@ function handle_action(array $user): never {
         try {
             $snapshot=seo_gsc_refresh(dirname(__DIR__),seo_webroot(),$days,new \DateTimeImmutable('now'));
             audit_best_effort($actor,'refresh_gsc','seo',null,['status'=>isset($snapshot['previous'])&&($snapshot['sitemap_refreshed']??false)?'completed':'partial','days'=>$days,'records'=>count($snapshot['rows']),'sitemap_refreshed'=>(bool)($snapshot['sitemap_refreshed']??false)]);
+            if (!isset($snapshot['previous'])||!($snapshot['sitemap_refreshed']??false)) technical_event('seo_report_partial');
             notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.'.(isset($snapshot['previous'])?' Previous period loaded.':' Previous period unavailable.').(($snapshot['sitemap_refreshed']??false)?' Sitemap status updated.':' Sitemap status unavailable; prior result retained.'));
         } catch (\Throwable $e) {
+            technical_event('seo_report');
             audit_best_effort($actor,'refresh_gsc','seo',null,['status'=>'failed','days'=>$days]);
             // Never disclose remote responses, credentials or private file locations.
             notice('Search Console refresh unavailable. Existing saved report is unchanged. Check reporting configuration or retry after five minutes.','error');
@@ -168,7 +172,7 @@ function handle_action(array $user): never {
         if (!seo_publish_allowed($user)) audit_access_denied($user,'seo');
         $commit=seo_publish($user,$_POST);
         try { audit($actor,'publish_requested','seo',text_input('page_path',500),['commit'=>$commit]); }
-        catch (\Throwable $e) { error_log('ITH SEO commit created; audit unavailable.'); }
+        catch (\Throwable $e) { technical_event('audit_unavailable');error_log('ITH SEO commit created; audit unavailable.'); }
         notice('SEO source committed to MAIN ('.substr($commit,0,12).'). Public changes require successful validation and deployment.');
         redirect('seo',['inspect'=>text_input('page_path',500)]);
     }
