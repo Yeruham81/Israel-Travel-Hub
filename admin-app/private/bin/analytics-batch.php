@@ -4,16 +4,19 @@ namespace ITH\Admin;
 if (PHP_SAPI!=='cli') { http_response_code(404); exit; }
 require dirname(__DIR__).'/src/Core.php';
 require dirname(__DIR__).'/src/AnalyticsScheduler.php';
+require_once dirname(__DIR__).'/src/JobMonitor.php';
 ini_set('display_errors','0');
 umask(0077);
 $lock=null;
 $exitCode=0;
+$run=null;
 try {
     $dryRun=$argc===2 && $argv[1]==='--dry-run';
     $manual=$argc===2 && $argv[1]==='--refresh';
     if (!$dryRun && !$manual && $argc!==1) throw new AnalyticsRemoteError('configuration');
+    if (!$dryRun) $run=job_begin('analytics-batch',$manual?'manual':'scheduled');
     $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
-    if (!$sources) { fwrite(STDOUT,"Analytics batch: SKIPPED (disabled)\n"); exit(0); }
+    if (!$sources) { job_finish($run,'disabled',['reason'=>'disabled']);fwrite(STDOUT,"Analytics batch: SKIPPED (disabled)\n"); exit(0); }
     $now=new \DateTimeImmutable('now',new \DateTimeZone('UTC'));
     $jobs=analytics_schedule_jobs($sources,$now);
     if ($dryRun) {
@@ -26,7 +29,7 @@ try {
         exit(0);
     }
     $lock=analytics_schedule_lock(dirname(__DIR__).'/analytics-batch.lock');
-    if ($lock===null) { fwrite(STDOUT,"Analytics batch: SKIPPED (already running)\n"); exit(0); }
+    if ($lock===null) { job_finish($run,'busy',['reason'=>'busy']);fwrite(STDOUT,"Analytics batch: SKIPPED (already running)\n"); exit(0); }
     $pdo=db();
     $due=analytics_schedule_due($jobs,analytics_schedule_attempts($pdo,$sources),$now,$manual);
     $deadline=hrtime(true)+ANALYTICS_BATCH_SECONDS*1000000000;
@@ -42,8 +45,10 @@ try {
         static fn(array $j): string=>analytics_collect($pdo,$j['source'],$j['property'],$j['day'],$http)['status'],
         $canStart,$log);
     $log('Analytics '.($manual?'manual refresh':'scheduled batch').': '.json_encode($result,JSON_THROW_ON_ERROR));
+    job_finish($run,$result['failed']?($result['data']||$result['empty']?'partial':'failure'):'success',$result);
     if ($result['failed']) $exitCode=1;
 } catch (\Throwable $error) {
+    job_finish($run,'failure',['reason'=>'internal']);
     fwrite(STDERR,'Analytics batch failed ('.analytics_error_code($error)."). No credentials or response bodies printed.\n");
     $exitCode=1;
 } finally {

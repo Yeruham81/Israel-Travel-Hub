@@ -172,6 +172,7 @@ jobs:
             --exclude='/.htaccess' --exclude='/api/***' --exclude='/.well-known/***' \
             --exclude='/.user.ini' --exclude='/.ith-static-deploy-ok' \
             --exclude='/wp-content/***' --exclude='/wp-admin/***' --exclude='/wp-includes/***' \
+            --exclude='/data/boi-exchange-rates.json' \
             --exclude='*.php' \
             -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             .output/public/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$HOSTINGER_REMOTE_PATH/"
@@ -210,6 +211,7 @@ jobs:
             --exclude='/wp-content/***' \
             --exclude='/wp-admin/***' \
             --exclude='/wp-includes/***' \
+            --exclude='/data/boi-exchange-rates.json' \
             --exclude='*.php' \
             "${args[@]}" \
             -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \

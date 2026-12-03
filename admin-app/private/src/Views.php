@@ -658,7 +658,21 @@ function render_seo_proposals(): void {
     <section class="panel"><div class="panel-heading"><h2>Managed SEO changes</h2><a href="/admin/?export=seo">Download approved JSON</a></div>
     <?php if(!$rows): ?><p class="empty-state">No SEO overrides. The site's existing React metadata remains the source of truth.</p><?php else: ?><div class="table-scroll"><table><thead><tr><th>Page</th><th>Meta title</th><th>Robots</th><th>State</th><th></th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><code><?=escape($r['page_path'])?></code></td><td><?=escape($r['meta_title'])?></td><td><?=escape($r['robots'])?></td><td><span class="status"><?=escape($r['state'])?></span></td><td><a href="/admin/?page=seo&amp;edit=<?=escape(rawurlencode($r['page_path']))?>">Edit</a><form class="inline-form" method="post"><?=csrf_field()?><input type="hidden" name="action" value="delete_seo"><input type="hidden" name="page_path" value="<?=escape($r['page_path'])?>"><button class="text-danger" type="submit">Remove</button></form></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
 }
-function render_jobs(): void {
+function render_job_health_table(array $rows): void {
+    ?><div class="table-scroll"><table class="job-health-table"><thead><tr><th>Task</th><th>Frequency</th><th>Last run</th><th>Last success</th><th>Duration</th><th>Status</th><th>Details</th></tr></thead><tbody>
+    <?php foreach($rows as $r): $last=$r['last']; ?><tr><td><?=escape($r['label'])?></td><td><?=escape($r['frequency'])?></td><td><?=escape(job_time($last['started']??null))?></td><td><?=escape(job_time($r['last_success']))?></td><td><?=isset($last['duration'])?(int)$last['duration'].' s':'—'?></td><td><span class="job-state job-state-<?=escape($r['status'])?>"><?=escape(job_status_label($r['status']))?></span></td><td><?=escape($r['note'])?><?php if(!empty($last['metrics'])): ?><br><small><?=escape(job_metrics_text($last['metrics']))?></small><?php endif; ?></td></tr><?php endforeach; ?></tbody></table></div><?php
+}
+function render_jobs(array $user): void {
+    require_once __DIR__.'/JobMonitor.php';
+    $now=time();$local=job_local_status($now);
+    $providers=$user['role']==='owner'?job_provider_status($now,dirname(__DIR__)):null;
+    $summary=array_fill_keys(['healthy','warning','failed','running','not_configured','unknown'],0);
+    foreach($local as $r) $summary[$r['status']]++;
+    ?><div class="stat-grid account-stats"><?php foreach([['Monitored scheduled tasks',count($local)],['Healthy',$summary['healthy']],['Warnings',$summary['warning']],['Failed',$summary['failed']]] as [$label,$number]): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=(int)$number?></strong></div><?php endforeach; ?></div>
+    <section class="panel"><div class="panel-heading"><h2>Scheduled tasks</h2></div><p class="small-muted">Cadence reflects expected configuration. No successful run is inferred from a schedule or from an old cache. <?=($summary['running']+$summary['not_configured']+$summary['unknown'])?> running, disabled or unknown.</p>
+    <?php render_job_health_table($local); ?></section>
+    <?php if($providers!==null): ?><section class="panel"><div class="panel-heading"><h2>Recent reporting by source</h2></div><p class="small-muted">Collection history for today and yesterday in each provider's reporting time zone, including manual refreshes. Historical imports do not establish recent-report freshness.</p>
+    <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></section><?php endif;
     $github = github_recent_runs();
     ?><section class="panel"><div class="panel-heading"><h2>Live GitHub Actions</h2><a href="https://github.com/Yeruham81/Israel-Travel-Hub/actions" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a></div>
     <?php if (!$github['connected']): ?><p class="empty-state"><?=escape($github['message'])?> No workflows are assumed successful when the connection is unavailable.</p>
@@ -667,7 +681,7 @@ function render_jobs(): void {
     <?php $rows=query_all('SELECT * FROM admin_job_events ORDER BY observed_at DESC LIMIT 200'); ?>
     <section class="panel"><div class="panel-heading"><h2>Internal event archive</h2><span class="small-muted">Up to 200 imported events</span></div>
     <?php if (!$rows): ?><p class="empty-state">No internal event reports recorded. Live GitHub runs above are independent of this archive.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Observed</th><th>Job</th><th>Status</th><th>Details</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><?=escape($r['observed_at'])?></td><td><?=escape($r['job_name'])?></td><td><?=escape($r['status'])?></td><td><?=escape($r['details'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
+    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Observed</th><th>Job</th><th>Status</th><th>Details</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><?=escape(israel_time($r['observed_at']))?></td><td><?=escape($r['job_name'])?></td><td><?=escape($r['status'])?></td><td><?=escape($r['details'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
 }
 function render_backups(): void {
     $folders = local_deployment_backups();
@@ -796,7 +810,7 @@ function render_module(string $page, array $user): void {
         case 'redirects': render_redirects($user); break;
         case 'seo': render_seo($user); break;
         case 'pricing': render_pricing($user); break;
-        case 'jobs': render_jobs(); break;
+        case 'jobs': render_jobs($user); break;
         case 'backups': render_backups(); break;
         case 'users': render_users($user); break;
         case 'audit': render_audit($user); break;
