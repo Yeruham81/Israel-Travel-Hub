@@ -332,3 +332,5 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 
 /* Internal links reuse the existing table notes and page details. */
 .seo-link-summary{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.65rem 0;font-size:.79rem}.seo-link-detail{margin-bottom:.7rem}.seo-link-detail>p{margin:.6rem 0}.seo-link-table{table-layout:fixed;width:100%}.seo-link-table th:first-child{width:50%}.seo-link-table th,.seo-link-table td{padding:.4rem .3rem;font-size:.76rem;overflow-wrap:anywhere}.seo-link-broken{color:var(--red)}.seo-link-redirect,.seo-link-unverified{color:#87580c}
+
+.seo-link-incoming{margin:.65rem 0;overflow-wrap:anywhere}.seo-link-incoming .seo-related-paths{max-height:10rem;overflow:auto;margin-top:.35rem}.seo-link-incoming small{display:block;margin-top:.25rem}
