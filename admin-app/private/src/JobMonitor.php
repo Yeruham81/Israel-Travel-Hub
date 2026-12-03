@@ -10,6 +10,7 @@ function job_catalog(): array {
         'analytics-batch'=>['label'=>'Analytics & affiliate collection','frequency'=>'Twice daily (expected)','interval'=>43200,'grace'=>7200,'runtime'=>900],
         'seo-index'=>['label'=>'SEO index inspection','frequency'=>'Twice daily (expected)','interval'=>43200,'grace'=>7200,'runtime'=>900],
         'seo-links'=>['label'=>'Internal link scan','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>900],
+        'fx-refresh'=>['label'=>'Bank of Israel exchange rates','frequency'=>'Twice daily (expected)','interval'=>43200,'grace'=>7200,'runtime'=>300],
         'retention'=>['label'=>'Private retention maintenance','frequency'=>'Schedule not verified','interval'=>null,'grace'=>0,'runtime'=>900],
     ];
 }
@@ -19,7 +20,7 @@ function job_safe_metrics(array $metrics): array {
         if (isset($metrics[$key])&&is_int($metrics[$key])&&$metrics[$key]>=0&&$metrics[$key]<=1000000000) $out[$key]=$metrics[$key];
     }
     $reason=$metrics['reason']??null;
-    if (is_string($reason)&&in_array($reason,['complete','recent','not_due_or_budget','remote_failure','time_budget','disabled','busy','configuration','internal','transport'],true)) $out['reason']=$reason;
+    if (is_string($reason)&&in_array($reason,['complete','recent','not_due_or_budget','remote_failure','time_budget','disabled','busy','configuration','internal','transport','unchanged','cached_fallback','new_publication'],true)) $out['reason']=$reason;
     return $out;
 }
 /** Monitoring failure must never change the actual task or its exit status. */
