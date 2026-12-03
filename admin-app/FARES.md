@@ -94,3 +94,27 @@ with old/new amounts and commit; the UI reads the latest event for timestamp
 and account name. Origin verification is shown separately from a source save.
 Stage D will strengthen failure and pending-publication monitoring and status
 reconciliation. There is no live CDN or real admin publishing test yet.
+
+## Stage D — publication monitoring
+
+The latest confirmed source-save event for each route supplies the editor,
+save time, amount and commit. Fares compares that record with the verified
+origin snapshot. A successful validation run does not establish deployment.
+Only a fresh exact-commit MAIN push validation result is attributed to a
+fare change; unrelated PRs, stale cache and workflow_run deployment head
+references are not proof of its failure. A later rerun supersedes an earlier
+attempt. After 30 minutes without verified origin evidence the UI warns of
+an overdue update rather than claiming a failed upload. A later verified
+different amount is displayed as a difference, not an ongoing deployment.
+Automation & Logs and the existing daily report include aggregate status.
+Unconfirmed GitHub requests create a fixed-code technical incident and
+are eligible for existing critical notifications. Rejected or unconfirmed
+save attempts are audited without recording arbitrary submitted content.
+Validation failures and overdue/different states are included in the daily
+report; they are not a separate immediate-alert scheduler. Exact workflow
+attribution is limited to the existing read-token configuration and bounded
+recent GitHub metadata. Verified origin evidence works independently of it.
+No new cron, provider credentials, public endpoint or database table.
+Audit recording after a GitHub write is best effort; a failed audit write
+is explicitly reported and cannot roll back an external commit. CDN cache
+propagation and a real admin-initiated publication are still untested.
