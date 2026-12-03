@@ -15,6 +15,10 @@ function handle_action(array $user): never {
     $id = (int) ($_POST['id'] ?? 0);
     $actor = (int) $user['id'];
 
+    if (in_array($action,['notification_settings','notification_test'],true)) {
+        require_once __DIR__.'/NotificationSettings.php';
+        notification_settings_action($user,$action);
+    }
     if ($action === 'logout') {
         logout();
         header('Location: /admin/', true, 303);

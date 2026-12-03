@@ -538,3 +538,9 @@ require __DIR__.'/github-monitor-validation.php';
 require __DIR__.'/technical-log-validation.php';
 
 require __DIR__.'/log-history-validation.php';
+
+require __DIR__.'/notification-engine-validation.php';
+
+require __DIR__.'/notification-settings-validation.php';
+
+require __DIR__.'/notification-runner-validation.php';

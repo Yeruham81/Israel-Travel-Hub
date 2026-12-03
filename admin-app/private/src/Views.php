@@ -709,6 +709,7 @@ function render_jobs(array $user): void {
     render_github_monitor(github_recent_runs(),$_GET);
     render_technical_logs($user);
     render_task_history($user);
+    if($user['role']==='owner') { require_once __DIR__.'/NotificationViews.php';render_notification_settings($user); }
 }
 function render_technical_logs(array $user): void {
     render_log_history($user,'incidents');

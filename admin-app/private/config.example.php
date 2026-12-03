@@ -18,4 +18,9 @@ return [
     'github_read_token' => '',
     // Optional separate fine-grained token: this repository only, Contents read/write.
     'github_seo_write_token' => '',
+    // Optional notifications transport. Reuse a valid Brevo key if desired.
+    // Configure only in the private Hostinger config.php, never in the UI/repo.
+    // A Brevo-verified sender is required; this alone does not activate alerts.
+    'notification_brevo_api_key' => '',
+    'notification_sender_email' => '',
 ];
