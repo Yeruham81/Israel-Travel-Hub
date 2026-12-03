@@ -100,14 +100,14 @@ function render_dashboard(array $user): void {
     try { $redirects=count(redirect_inventory(redirect_read_root(redirect_webroot()))); } catch (\RuntimeException $e) { $redirects='—'; }
     $seo = query_count('admin_seo_overrides');
     $github = github_recent_runs();
-    $failures = $github['connected'] ? count(array_filter($github['runs'], fn($run) => $run['status'] === 'failure')) : '—';
+    $failures = $github['connected'] ? count(array_filter($github['runs'], fn($run) => in_array($run['status'],['failure','timed_out','startup_failure'],true) && github_monitor_scope($run)!=='development')) : '—';
     $cards = [
         ['Messages today', (int)($today['n'] ?? 0), 'inbox','Local date'],
         ['All enquiries', $messages, 'inbox','From server-side form logging'],
         ['Consent events', $consents, 'consents','Recorded choices'],
         ['301 redirects', $redirects, 'redirects','Root server configuration'],
         ['SEO overrides', $seo, 'seo','Awaiting static export'],
-        ['Job failures', $failures, 'jobs', $github['connected'] ? 'Last 30 GitHub runs' : 'Live monitor not connected'],
+        ['Main workflow failures', $failures, 'jobs', $github['connected'] ? 'Recent main runs; not site health' : 'Live monitor not connected'],
     ];
     ?><div class="notice-strip"><strong>Management workspace</strong><span> Data is shown only when its server-side source has been connected. No placeholder statistics are used.</span></div>
     <div class="stat-grid"><?php foreach ($cards as [$label,$count,$target,$note]): ?>
@@ -658,6 +658,39 @@ function render_seo_proposals(): void {
     <section class="panel"><div class="panel-heading"><h2>Managed SEO changes</h2><a href="/admin/?export=seo">Download approved JSON</a></div>
     <?php if(!$rows): ?><p class="empty-state">No SEO overrides. The site's existing React metadata remains the source of truth.</p><?php else: ?><div class="table-scroll"><table><thead><tr><th>Page</th><th>Meta title</th><th>Robots</th><th>State</th><th></th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><code><?=escape($r['page_path'])?></code></td><td><?=escape($r['meta_title'])?></td><td><?=escape($r['robots'])?></td><td><span class="status"><?=escape($r['state'])?></span></td><td><a href="/admin/?page=seo&amp;edit=<?=escape(rawurlencode($r['page_path']))?>">Edit</a><form class="inline-form" method="post"><?=csrf_field()?><input type="hidden" name="action" value="delete_seo"><input type="hidden" name="page_path" value="<?=escape($r['page_path'])?>"><button class="text-danger" type="submit">Remove</button></form></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
 }
+function render_github_monitor(array $github,array $query): void {
+    $scopeLabels=['development'=>'Development','deployment'=>'Deployment workflow','main_validation'=>'Main validation','maintenance'=>'Maintenance / other'];
+    $f=github_monitor_filters($query);
+    $available=$github['connected']||$github['stale'];
+    ?><section class="panel"><div class="panel-heading"><h2>GitHub Actions</h2><a href="https://github.com/Yeruham81/Israel-Travel-Hub/actions" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a></div>
+    <?php if(!$available): ?><p class="empty-state"><?=escape($github['message'])?> No workflow health inferred.</p><?php else: ?>
+    <p class="small-muted"><?=escape($github['stale']?$github['message']:'Connected · Cached for 2 minutes')?> · Last fetched <?=escape(job_time($github['fetched_at']))?></p>
+    <h3>Key workflows</h3><div class="table-scroll"><table class="job-health-table"><thead><tr><th>Workflow</th><th>Latest run</th><th>Branch</th><th>Result</th><th>Duration (approx.)</th><th>Last confirmed deployment</th></tr></thead><tbody>
+    <?php foreach(github_monitor_catalog() as $file=>$spec): $g=$github['groups'][$file]??[];$r=$g['latest']??null;$confirmed=$g['confirmed']??null; ?>
+    <tr><td><?=escape($spec['name'])?><?php if($spec['main']): ?><br><small>Main branch</small><?php endif; ?></td>
+    <td><?php if($r): ?><a href="<?=escape($r['url'])?>" target="_blank" rel="noopener noreferrer"><?=escape(israel_time($r['created_at']))?> ↗</a><?php else: ?><?=!empty($g['available'])?'No recent runs':'Unavailable'?><?php endif; ?></td>
+    <td><?=escape($r['branch']??'—')?></td><td><span class="job-state job-state-<?=escape($github['stale']?'unknown':github_monitor_color($r['status']??'unknown'))?>"><?=escape($r?github_monitor_result_label($r['status']):'Unknown')?></span></td><td><?=isset($r['duration'])?(int)$r['duration'].' s':'—'?></td>
+    <td><?php if($spec['type']!=='deployment'): ?>—<?php elseif($confirmed): ?><a href="<?=escape($confirmed['url'])?>" target="_blank" rel="noopener noreferrer"><?=escape(israel_time($confirmed['updated_at']??$confirmed['created_at']))?> ↗</a><?php else: ?>Not verified in recent runs<?php endif; ?></td></tr>
+    <?php endforeach; ?></tbody></table></div>
+    <p class="small-muted">A successful workflow is not necessarily a deployment. Confirmation requires the actual upload or deployment marker step; recent candidates only.</p>
+    <h3>Recent runs</h3>
+    <?php
+    $branches=[''=>'All branches'];$statuses=[''=>'All results'];$events=[''=>'All triggers'];
+    foreach($github['runs'] as $r) { if($r['branch']!=='') $branches[$r['branch']]=$r['branch'];$statuses[$r['status']]=github_monitor_result_label($r['status']);$events[$r['event']]=github_monitor_result_label($r['event']); }
+    $matches=github_monitor_matches($github['runs'],$f);$total=count($matches);$pages=max(1,(int)ceil($total/$f['gh_size']));$f['gh_p']=min($pages,$f['gh_p']);$offset=($f['gh_p']-1)*$f['gh_size'];
+    $link=static fn($p)=>'/admin/?'.http_build_query(['page'=>'jobs']+array_replace($f,['gh_p'=>$p]));
+    ?><form method="get" action="/admin/" class="audit-filters"><input type="hidden" name="page" value="jobs">
+    <label>Search<input name="gh_q" maxlength="120" value="<?=escape($f['gh_q'])?>" placeholder="Workflow or branch"></label>
+    <label>Branch<?php form_select('gh_branch',$branches,$f['gh_branch']); ?></label><label>Result<?php form_select('gh_status',$statuses,$f['gh_status']); ?></label>
+    <label>Scope<?php form_select('gh_scope',[''=>'All scopes']+$scopeLabels,$f['gh_scope']); ?></label><label>Trigger<?php form_select('gh_event',$events,$f['gh_event']); ?></label>
+    <label>From<input type="date" name="gh_from" value="<?=escape($f['gh_from'])?>"></label><label>To<input type="date" name="gh_to" value="<?=escape($f['gh_to'])?>"></label>
+    <label>Per page<?php form_select('gh_size',['25'=>'25','50'=>'50','100'=>'100'],(string)$f['gh_size']); ?></label><button type="submit" class="secondary">Filter</button><a href="/admin/?page=jobs">Reset</a></form>
+    <div class="table-scroll"><table class="job-health-table"><thead><tr><th>Created</th><th>Workflow</th><th>Branch</th><th>Scope</th><th>Trigger</th><th>Result</th><th>Duration (approx.)</th><th>Run</th></tr></thead><tbody>
+    <?php foreach(array_slice($matches,$offset,$f['gh_size']) as $r): ?><tr><td><?=escape(israel_time($r['created_at']))?></td><td><?=escape($r['name'])?></td><td><?=escape($r['branch'])?></td><td><?=escape($scopeLabels[github_monitor_scope($r)])?></td><td><?=escape(github_monitor_result_label($r['event']))?></td><td><span class="job-state job-state-<?=escape($github['stale']?'unknown':github_monitor_color($r['status']))?>"><?=escape(github_monitor_result_label($r['status']))?></span></td><td><?=isset($r['duration'])?(int)$r['duration'].' s':'—'?></td><td><a href="<?=escape($r['url'])?>" target="_blank" rel="noopener noreferrer">View ↗</a></td></tr><?php endforeach; ?></tbody></table></div>
+    <?php if(!$total): ?><p class="empty-state">No matching recent runs.</p><?php endif; ?>
+    <div class="audit-pagination"><span class="small-muted">Showing <?=$total?$offset+1:0?>–<?=min($total,$offset+$f['gh_size'])?> of <?=$total?> matching runs (latest <?=count($github['runs'])?> available)</span><div><?php if($f['gh_p']>1): ?><a href="<?=escape($link($f['gh_p']-1))?>">Previous</a><?php endif; ?><span><?=$f['gh_p']?> of <?=$pages?></span><?php if($f['gh_p']<$pages): ?><a href="<?=escape($link($f['gh_p']+1))?>">Next</a><?php endif; ?></div></div>
+    <?php endif; ?></section><?php
+}
 function render_job_health_table(array $rows): void {
     ?><div class="table-scroll"><table class="job-health-table"><thead><tr><th>Task</th><th>Frequency</th><th>Last run</th><th>Last success</th><th>Duration</th><th>Status</th><th>Details</th></tr></thead><tbody>
     <?php foreach($rows as $r): $last=$r['last']; ?><tr><td><?=escape($r['label'])?></td><td><?=escape($r['frequency'])?></td><td><?=escape(job_time($last['started']??null))?></td><td><?=escape(job_time($r['last_success']))?></td><td><?=isset($last['duration'])?(int)$last['duration'].' s':'—'?></td><td><span class="job-state job-state-<?=escape($r['status'])?>"><?=escape(job_status_label($r['status']))?></span></td><td><?=escape($r['note'])?><?php if(!empty($last['metrics'])): ?><br><small><?=escape(job_metrics_text($last['metrics']))?></small><?php endif; ?></td></tr><?php endforeach; ?></tbody></table></div><?php
@@ -673,12 +706,8 @@ function render_jobs(array $user): void {
     <?php render_job_health_table($local); ?></section>
     <?php if($providers!==null): ?><section class="panel"><div class="panel-heading"><h2>Recent reporting by source</h2></div><p class="small-muted">Collection history for today and yesterday in each provider's reporting time zone, including manual refreshes. Historical imports do not establish recent-report freshness.</p>
     <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></section><?php endif;
-    $github = github_recent_runs();
-    ?><section class="panel"><div class="panel-heading"><h2>Live GitHub Actions</h2><a href="https://github.com/Yeruham81/Israel-Travel-Hub/actions" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a></div>
-    <?php if (!$github['connected']): ?><p class="empty-state"><?=escape($github['message'])?> No workflows are assumed successful when the connection is unavailable.</p>
-    <?php else: ?><p class="muted small">Latest 30 GitHub runs, read directly using a server-only, read-only token.</p><div class="table-scroll"><table><thead><tr><th>Created</th><th>Workflow</th><th>Branch</th><th>Result</th><th>Run</th></tr></thead><tbody>
-    <?php foreach($github['runs'] as $r): ?><tr><td><?=escape($r['created_at'])?></td><td><?=escape($r['name'])?></td><td><?=escape($r['branch'])?></td><td><span class="status"><?=escape($r['status'])?></span></td><td><a href="<?=escape($r['url'])?>" target="_blank" rel="noopener noreferrer">View ↗</a></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
-    <?php $rows=query_all('SELECT * FROM admin_job_events ORDER BY observed_at DESC LIMIT 200'); ?>
+    render_github_monitor(github_recent_runs(),$_GET);
+    $rows=query_all('SELECT * FROM admin_job_events ORDER BY observed_at DESC LIMIT 200'); ?>
     <section class="panel"><div class="panel-heading"><h2>Internal event archive</h2><span class="small-muted">Up to 200 imported events</span></div>
     <?php if (!$rows): ?><p class="empty-state">No internal event reports recorded. Live GitHub runs above are independent of this archive.</p>
     <?php else: ?><div class="table-scroll"><table><thead><tr><th>Observed</th><th>Job</th><th>Status</th><th>Details</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><?=escape(israel_time($r['observed_at']))?></td><td><?=escape($r['job_name'])?></td><td><?=escape($r['status'])?></td><td><?=escape($r['details'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
