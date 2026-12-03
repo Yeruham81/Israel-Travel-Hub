@@ -1,0 +1,281 @@
+name: Mobile LCP breakdown (read only)
+
+on:
+  push:
+    branches: [audit/mobile-lcp-breakdown]
+    paths:
+      - ".github/workflows/audit-mobile-lcp-breakdown.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-lcp-breakdown
+  cancel-in-progress: false
+
+jobs:
+  local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      CHROME_PATH: /usr/bin/google-chrome
+      NODE_PATH: /tmp/lcp-tools/node_modules
+      ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Prepare diagnostics
+        run: mkdir -p lcp-evidence
+      - name: Build and verify production static export
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+      - name: Start static server and install measurement tools
+        id: ready
+        run: |
+          npm install --prefix /tmp/lcp-tools --no-audit --no-fund lighthouse@13.1.0 playwright@1.56.1
+          python3 -m pip install --disable-pip-version-check "Pillow>=11,<13"
+          echo /tmp/lcp-tools/node_modules/.bin >> "$GITHUB_PATH"
+          nohup python3 -m http.server 4173 --bind 127.0.0.1 --directory .output/public > lcp-evidence/server.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl -fsS "$ORIGIN/travel-blog/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS "$ORIGIN/travel-blog/" -o /dev/null
+          "$CHROME_PATH" --version | tee lcp-evidence/chrome.txt
+          git rev-parse HEAD | tee lcp-evidence/commit.txt
+          cat > lcp-evidence/pages.json <<'JSON'
+          [
+            {"name":"dead-sea","path":"/accommodation/dead-sea/","target":true},
+            {"name":"tiberias","path":"/accommodation/tiberias/","target":true},
+            {"name":"food-tours","path":"/tours/food-market-tours/","target":true},
+            {"name":"private-driver","path":"/private-driver-in-israel/","target":true},
+            {"name":"airport-transfers","path":"/airport-transfers/","target":true},
+            {"name":"home","path":"/","target":false},
+            {"name":"haifa","path":"/accommodation/haifa/","target":false},
+            {"name":"accommodation","path":"/accommodation/","target":false},
+            {"name":"tours","path":"/tours/","target":false},
+            {"name":"masada","path":"/attractions/masada/","target":false},
+            {"name":"shore","path":"/shore-excursions/","target":false},
+            {"name":"travel-blog","path":"/travel-blog/","target":false}
+          ]
+          JSON
+      - name: Lighthouse LCP breakdown and trace evidence
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs');
+          const {spawnSync}=require('node:child_process');
+          const pages=JSON.parse(fs.readFileSync('lcp-evidence/pages.json'));
+          const rows=[];
+          const origin=process.env.ORIGIN;
+          const median=xs=>{const a=xs.slice().sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:null;};
+          for(let round=1;round<=3;round++){
+            for(const p of pages.filter(p=>p.target||round===1)){
+              const stem='lcp-evidence/lh-'+p.name+'-'+round;
+              const row={name:p.name,round,status:'failed'};
+              try{
+                const url=origin+p.path;
+                const run=spawnSync('lighthouse',[url,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--chrome-flags=--headless=new --no-sandbox','--output=json','--output-path='+stem+'.json','--save-assets','--quiet'],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
+                fs.writeFileSync(stem+'.log',(run.stdout||'')+'\n'+(run.stderr||''));
+                if(run.error||run.status!==0)throw Error(String(run.error||run.status)+' '+(run.stderr||'').slice(-500));
+                const r=JSON.parse(fs.readFileSync(stem+'.json'));
+                if(r.runtimeError||r.audits['http-status-code']?.score===0)throw Error('Invalid navigation '+JSON.stringify(r.runtimeError||{}));
+                if((r.finalDisplayedUrl||r.finalUrl)!==url||r.configSettings.formFactor!=='mobile')throw Error('Unexpected navigation or device');
+                for(const [key,id] of Object.entries({lcp:'largest-contentful-paint',fcp:'first-contentful-paint',tbt:'total-blocking-time',cls:'cumulative-layout-shift',ttfb:'server-response-time'})){
+                  row[key]=r.audits[id]?.numericValue??null;
+                  if(key!=='ttfb'&&!Number.isFinite(row[key]))throw Error('Missing '+key);
+                }
+                const selected=Object.fromEntries(Object.entries(r.audits).filter(([k])=>/lcp|largest-contentful-paint-element|render-blocking|network-dependency-tree|image-delivery|font-display|server-response-time|document-latency/.test(k)).map(([k,v])=>[k,{title:v.title,score:v.score,numericValue:v.numericValue,displayValue:v.displayValue,details:v.details}]));
+                row.breakdown=selected['lcp-breakdown-insight']?.details??selected['largest-contentful-paint-element']?.details??null;
+                row.discovery=selected['lcp-discovery-insight']?.details??null;
+                fs.writeFileSync(stem+'-insights.json',JSON.stringify(selected,null,2));
+                row.status='ok';
+              }catch(e){row.error=String(e);}
+              rows.push(row);
+              console.log('LH_SAMPLE '+JSON.stringify(row));
+              fs.writeFileSync('lcp-evidence/lighthouse-samples.json',JSON.stringify(rows,null,2));
+            }
+          }
+          const lines=['## Local production Lighthouse (simulated mobile)','| Page | Valid | Median LCP ms | Median FCP ms | Median TBT ms |','|---|---:|---:|---:|---:|'];
+          for(const p of pages){
+            const a=rows.filter(r=>r.name===p.name&&r.status==='ok');
+            const n=p.target?3:1;
+            lines.push('| '+[p.name,a.length+'/'+n,...['lcp','fcp','tbt'].map(k=>a.length===n?Math.round(median(a.map(r=>r[k]))):'N/A')].join(' | ')+' |');
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+          console.log(lines.join('\n'));
+          if(rows.some(r=>r.status!=='ok'))process.exitCode=1;
+          JS
+      - name: Chromium LCP element and selected image audit
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const {execFileSync}=require('node:child_process');
+          const {chromium}=require('playwright');
+          const origin=process.env.ORIGIN;
+          const pages=JSON.parse(fs.readFileSync('lcp-evidence/pages.json'));
+          function asset(url){
+            try{
+              const u=new URL(url);
+              if(u.origin!==origin)return null;
+              const root=path.resolve('.output/public');
+              const file=path.resolve(root,'.'+decodeURIComponent(u.pathname));
+              if(!file.startsWith(root+path.sep)||!fs.statSync(file).isFile())return null;
+              const bytes=fs.statSync(file).size;
+              try{return {bytes,...JSON.parse(execFileSync('python3',['-c','import json,sys; from PIL import Image; im=Image.open(sys.argv[1]); print(json.dumps(dict(pixelWidth=im.width,pixelHeight=im.height,format=im.format)))',file],{encoding:'utf8'}))};}
+              catch{return {bytes};}
+            }catch{return null;}
+          }
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
+            const rows=[];
+            try{
+              for(const profile of [{name:'mobile-2x',dpr:2},{name:'mobile-3x',dpr:3}]){
+                for(const p of pages.filter(p=>p.target||profile.dpr===2)){
+                  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:profile.dpr,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+                  const page=await ctx.newPage();
+                  const external=new Set(),errors=[],requests=[];
+                  const row={name:p.name,profile:profile.name,status:'failed'};
+                  try{
+                    await ctx.route('**/*',async route=>{
+                      const u=new URL(route.request().url());
+                      if(u.origin!==origin){external.add(u.hostname);return route.abort();}
+                      if(u.pathname.startsWith('/api/'))return route.abort();
+                      return route.continue();
+                    });
+                    page.on('pageerror',e=>errors.push(String(e)));
+                    const cdp=await ctx.newCDPSession(page);
+                    await cdp.send('Network.enable');
+                    await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+                    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+                    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+                    const requestIndex=new Map();
+                    cdp.on('Network.requestWillBeSent',e=>{
+                      if(!e.request.url.startsWith(origin+'/'))return;
+                      const r={url:e.request.url,priority:e.request.initialPriority,type:e.type,time:e.timestamp,initiator:e.initiator?.type};
+                      requests.push(r);requestIndex.set(e.requestId,r);
+                    });
+                    cdp.on('Network.resourceChangedPriority',e=>{const r=requestIndex.get(e.requestId);if(r)r.finalPriority=e.newPriority;});
+                    cdp.on('Network.responseReceived',e=>{const r=requestIndex.get(e.requestId);if(r){r.status=e.response.status;r.mime=e.response.mimeType;}});
+                    cdp.on('Network.loadingFinished',e=>{const r=requestIndex.get(e.requestId);if(r){r.end=e.timestamp;r.encodedBytes=e.encodedDataLength;}});
+                    await page.addInitScript(()=>{
+                      window.__lcpAudit={entries:[],longTasks:[]};
+                      const snap=e=>{
+                        const el=e.element,r=el?.getBoundingClientRect();
+                        return {time:e.startTime,renderTime:e.renderTime,loadTime:e.loadTime,size:e.size,url:e.url,tag:el?.tagName,id:el?.id,cls:el?.getAttribute('class'),text:el?.tagName==='IMG'?el.alt:el?.textContent?.trim().slice(0,180),selected:el?.currentSrc,src:el?.getAttribute('src'),srcset:el?.getAttribute('srcset'),sizes:el?.getAttribute('sizes'),loading:el?.loading,fetchPriority:el?.fetchPriority,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height}:null};
+                      };
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__lcpAudit.entries.push(snap(e));}).observe({type:'largest-contentful-paint',buffered:true});
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__lcpAudit.longTasks.push({start:e.startTime,duration:e.duration});}).observe({type:'longtask',buffered:true});
+                    });
+                    const response=await page.goto(origin+p.path,{waitUntil:'domcontentloaded',timeout:90000});
+                    if(response?.status()!==200)throw Error('HTTP '+response?.status());
+                    await page.waitForTimeout(18000);
+                    const data=await page.evaluate(()=>{
+                      const nav=performance.getEntriesByType('navigation')[0]?.toJSON();
+                      const resources=performance.getEntriesByType('resource').map(r=>r.toJSON());
+                      const img=document.querySelector('[data-testid="guide-hero-media"] img')||document.querySelector('main img');
+                      const rect=img?.getBoundingClientRect();
+                      return {...window.__lcpAudit,nav,resources,title:document.querySelector('h1')?.textContent,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},hero:img?{src:img.getAttribute('src'),selected:img.currentSrc,srcset:img.getAttribute('srcset'),sizes:img.getAttribute('sizes'),loading:img.loading,fetchPriority:img.fetchPriority,complete:img.complete,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,rect:rect?{x:rect.x,y:rect.y,w:rect.width,h:rect.height}:null,fit:getComputedStyle(img).objectFit,picture:[...img.parentElement.querySelectorAll('source')].map(s=>({media:s.media,srcset:s.srcset}))}:null,preloads:[...document.querySelectorAll('link[rel="preload"],link[rel="modulepreload"],link[rel="stylesheet"]')].map(l=>({rel:l.rel,as:l.as,href:l.getAttribute('href'),media:l.media,imagesrcset:l.getAttribute('imagesrcset'),imagesizes:l.getAttribute('imagesizes'),fetchPriority:l.getAttribute('fetchpriority')}))};
+                    });
+                    const lcp=data.entries.at(-1);
+                    if(!data.title||!lcp||!data.nav)throw Error('Missing page or LCP evidence');
+                    const resource=lcp.url?data.resources.find(r=>r.name===lcp.url):null;
+                    const ttfb=data.nav.responseStart;
+                    const phases=resource&&resource.responseEnd<=lcp.time+5?{ttfb,resourceLoadDelay:Math.max(0,resource.startTime-ttfb),resourceLoadDuration:Math.max(0,resource.responseEnd-Math.max(ttfb,resource.startTime)),elementRenderDelay:Math.max(0,lcp.time-Math.max(ttfb,resource.responseEnd))}:!lcp.url?{ttfb,resourceLoadDelay:0,resourceLoadDuration:0,elementRenderDelay:Math.max(0,lcp.time-ttfb)}:null;
+                    Object.assign(row,{status:'ok',http:response.status(),lcp,phases,hero:data.hero,heroFile:data.hero?asset(data.hero.selected):null,lcpFile:lcp.url?asset(lcp.url):null,external:[...external],errors,requests});
+                    fs.writeFileSync('lcp-evidence/browser-'+p.name+'-'+profile.name+'.json',JSON.stringify({...row,data},null,2));
+                    await page.screenshot({path:'lcp-evidence/browser-'+p.name+'-'+profile.name+'.png'});
+                    console.log('BROWSER_SAMPLE '+JSON.stringify({...row,requests:undefined,earlyRequests:requests.slice(0,18)}));
+                  }catch(e){row.status='failed';row.error=String(e);console.error('BROWSER_FAILED '+JSON.stringify(row));}
+                  finally{rows.push(row);await ctx.close();}
+                }
+              }
+            }finally{await browser.close();}
+            fs.writeFileSync('lcp-evidence/browser-samples.json',JSON.stringify(rows,null,2));
+            const lines=['## Independent Chromium (controlled network; external requests blocked)','| Page | Profile | LCP ms | Element | Selected LCP bytes | Hero bytes |','|---|---|---:|---|---:|---:|'];
+            for(const r of rows)lines.push('| '+[r.name,r.profile,Math.round(r.lcp?.time??0),r.lcp?.tag??'N/A',r.lcpFile?.bytes??'N/A',r.heroFile?.bytes??'N/A'].join(' | ')+' |');
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+            console.log(lines.join('\n'));
+            if(rows.some(r=>r.status!=='ok'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Retain local traces and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: local-mobile-lcp-${{ github.run_id }}
+          path: lcp-evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  public-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Public PSI API probe (no secrets)
+        run: |
+          mkdir -p public-lcp-evidence
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs');
+          const origin='https://www.israel-taxi.com';
+          const paths=['/accommodation/dead-sea/','/accommodation/tiberias/','/tours/food-market-tours/','/private-driver-in-israel/','/airport-transfers/'];
+          (async()=>{
+            const rows=[];
+            for(const path of paths){
+              const row={path,status:'unavailable'};
+              try{
+                const api=new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+                api.searchParams.set('url',origin+path);
+                api.searchParams.set('strategy','mobile');
+                api.searchParams.set('category','performance');
+                const response=await fetch(api,{signal:AbortSignal.timeout(100000)});
+                row.http=response.status;
+                const body=await response.json();
+                if(!response.ok)throw Error(body.error?.message||'HTTP '+response.status);
+                const r=body.lighthouseResult;
+                if(!r||r.runtimeError||r.audits['http-status-code']?.score===0)throw Error('Invalid PSI Lighthouse result');
+                if((r.finalDisplayedUrl||r.finalUrl)!==origin+path||r.configSettings.formFactor!=='mobile')throw Error('Unexpected navigation or form factor');
+                const audits=r.audits;
+                row.lcp=audits['largest-contentful-paint']?.numericValue;
+                if(!Number.isFinite(row.lcp))throw Error('Missing LCP');
+                row.breakdown=audits['lcp-breakdown-insight']?.details??audits['largest-contentful-paint-element']?.details??null;
+                row.discovery=audits['lcp-discovery-insight']?.details??null;
+                row.ttfb=audits['server-response-time']?.numericValue;
+                row.status='ok';
+                fs.writeFileSync('public-lcp-evidence/'+path.replaceAll('/','-')+'.json',JSON.stringify(body,null,2));
+              }catch(e){row.error=String(e).slice(0,500);}
+              rows.push(row);console.log('PUBLIC_PSI '+JSON.stringify(row));
+              if([403,429].includes(row.http))break;
+            }
+            fs.writeFileSync('public-lcp-evidence/samples.json',JSON.stringify(rows,null,2));
+            const valid=rows.filter(r=>r.status==='ok').length;
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Public PSI API coverage\nValid public samples: '+valid+'/5. Unavailable results are not measurements; use separate local diagnostics and manual PSI reports if needed.\n');
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-lcp-probe-${{ github.run_id }}
+          path: public-lcp-evidence/
+          if-no-files-found: warn
+          retention-days: 30
