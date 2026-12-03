@@ -347,3 +347,5 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .job-health-table td{vertical-align:top;overflow-wrap:anywhere}.job-state{font-weight:650;white-space:nowrap}.job-state-healthy{color:var(--green)}.job-state-failed{color:#b42318}.job-state-warning{color:#87580c}.job-state-running{color:#2459a4}.job-state-unknown,.job-state-not_configured{color:var(--muted)}
 
 .fare-table .fare-amount{width:115px;min-width:95px;font-variant-numeric:tabular-nums}.fare-table td{vertical-align:middle}.fare-page-links{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;font-size:.75rem;color:var(--muted)}.fare-page-links a{white-space:nowrap}.fare-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:1rem}.fare-panel>p:last-child{margin:1rem 0 0}.fare-table button:disabled,.fare-footer button:disabled{opacity:.5;cursor:not-allowed}
+
+.fare-status-published{background:#e7f5ed;color:#17663b}.fare-status-pending{background:#e9f2ff;color:#245b9e}.fare-status-warning{background:#fff3de;color:#936014}.fare-status-failed{background:#fdebea;color:#a52626}.fare-status-unknown{background:#eef3f8;color:#4a5d71}
