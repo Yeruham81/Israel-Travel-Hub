@@ -44,8 +44,8 @@ jobs:
           grep -q "password_hash" admin-app/private/src/Auth.php
           grep -q "audit" admin-app/private/src/Actions.php
           php admin-app/tests/validation.php
-      - name: Verify approved fare exports are restricted to known data fields
-        run: node --test scripts/admin/apply-approved-fares.test.mjs
+      - name: Validate the canonical airport fare registry
+        run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates
         run: node scripts/admin/audit-fare-consumers.mjs
 
