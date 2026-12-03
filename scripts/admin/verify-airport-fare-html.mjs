@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
-import { readFares } from "./apply-approved-fares.mjs";
+import { readFares } from "./fare-registry.mjs";
 
 const registryPath = "admin-app/private/src/airport-fares.json";
 const marker = "[data-airport-fare]";
