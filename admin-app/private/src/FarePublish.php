@@ -60,11 +60,12 @@ function fare_deployed_snapshot(?string $private=null): ?array {
 }
 
 /** Exact upload target; never infer it from workflow_run's head SHA. */
-function fare_deployment_target(?string $private=null): ?string {
+function fare_deployment_info(?string $private=null): ?array {
     $file=($private??dirname(__DIR__)).'/fare-deploy-target';
     if(is_link($file)||!is_file($file)||!is_readable($file)) return null;
-    $raw=@file_get_contents($file,false,null,0,64);
-    return is_string($raw)&&preg_match('/^[a-f0-9]{40}\n?$/D',$raw)?trim($raw):null;
+    $raw=@file_get_contents($file,false,null,0,129);
+    if(!is_string($raw)||!preg_match('/^([a-f0-9]{40}) ([1-9]\d{0,15}) ([1-9]\d{0,5})\n?$/D',$raw,$m)) return null;
+    return ['commit'=>$m[1],'id'=>(int)$m[2],'attempt'=>(int)$m[3]];
 }
 
 function fare_publish_allowed(array $user): bool {
