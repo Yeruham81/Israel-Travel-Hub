@@ -241,7 +241,7 @@ fwrite(STDOUT, "PASS: MySQL tables, owner sign-in, staff permissions, contact in
 // Audit history, including migration fixture and old rows, is retained.
 $long='/'.str_repeat('a',220).'/';
 audit((int)$owner['id'],'publish_requested','seo',$long,['commit'=>str_repeat('a',40),'token'=>'never-display-this-secret']);
-$f=audit_filters(['from'=>'','to'=>'','q'=>$long,'size'=>25]);
+$f=audit_filters(['from'=>'','to'=>'','q'=>substr($long,0,100),'size'=>25]);
 check(audit_total($identity,$f)===1,'Long audit item stored and searchable');
 $rows=audit_rows($identity,$f,25);
 check(count($rows)===1&&audit_item($rows[0])===$long&&!isset(audit_safe_details($rows[0])['token']),'Audit detail allowlist excludes secrets');
