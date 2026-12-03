@@ -8,10 +8,15 @@ const digits = amounts
   .flatMap((amount) => [String(amount), amount.toLocaleString("en-US")])
   .join("|");
 const literal = new RegExp(
-  "(?:₪|ILS\\s*|NIS\\s*)\\s*(?:" + digits + ")(?![\\d.,])|\\b(?:" + digits + ")\\s*(?:ILS|NIS|₪)\\b",
+  "(?:₪|ILS\\s*|NIS\\s*)\\s*(?:" +
+    digits +
+    ")(?![\\d.,])|\\b(?:" +
+    digits +
+    ")\\s*(?:ILS|NIS|₪)\\b",
   "i",
 );
-const source = /airportTransferRates|getAirportRouteGuide|airportDestinationCards|airport-fares\.json|published_starting_rate/;
+const source =
+  /airportTransferRates|getAirportRouteGuide|airportDestinationCards|airport-fares\.json|published_starting_rate/;
 const files = execFileSync("git", ["ls-files", "-z", "src", "public", "scripts", "admin-app"])
   .toString()
   .split("\0")
@@ -33,5 +38,9 @@ for (const name of files) {
     }
   }
 }
-console.log("Fare inventory: " + consumers + " consumer references; " + candidates + " literal candidates.");
-console.log("Candidates require semantic review; public transit, meter tariffs and test fixtures may coincide.");
+console.log(
+  "Fare inventory: " + consumers + " consumer references; " + candidates + " literal candidates.",
+);
+console.log(
+  "Candidates require semantic review; public transit, meter tariffs and test fixtures may coincide.",
+);
