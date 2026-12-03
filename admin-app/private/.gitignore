@@ -25,3 +25,7 @@ analytics-batch.lock
 /seo-index-inspection.json
 /seo-index-inspection.lock
 /.seo-index-*
+
+/seo-query-*.json
+/seo-query-refresh.lock
+/.seo-query-*
