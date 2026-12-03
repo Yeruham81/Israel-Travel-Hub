@@ -737,7 +737,7 @@ function render_users(array $user): void {
     <?php if ($add): ?><form action="/admin/?page=users" method="post" class="editor-form" autocomplete="off"><?=csrf_field()?><input type="hidden" name="action" value="create_user">
     <label>Username<input name="username" minlength="3" maxlength="64" pattern="[A-Za-z][A-Za-z0-9_.\-]{2,63}" autocomplete="off" required></label>
     <label>Full name (optional)<input name="full_name" maxlength="120"></label><label>Email (optional)<input name="email" type="email" maxlength="254"></label>
-    <label>Access level<?php form_select('role',account_roles(),'owner'); ?></label><p class="small-muted">Owner grants full access, including management of other owners. Administrator, Editor and Viewer have limited access.</p>
+    <label>Access level<?php form_select('role',account_roles(),'viewer'); ?></label><p class="small-muted">Owner grants full access, including management of other owners. Administrator, Editor and Viewer have limited access.</p>
     <?php render_password_fields('Temporary password',true); ?><p class="small-muted">The new user must replace the temporary password on first sign-in.</p><button class="primary" type="submit">Create user</button></form>
     <?php else: ?>
     <p class="small-muted">Created: <?=escape(israel_time($selected['created_at']))?> · Password changed: <?=escape(israel_time($selected['password_changed_at']))?></p>
