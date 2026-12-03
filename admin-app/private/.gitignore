@@ -29,3 +29,7 @@ analytics-batch.lock
 /seo-query-*.json
 /seo-query-refresh.lock
 /.seo-query-*
+
+/seo-internal-links.json
+/seo-internal-links.lock
+/.seo-links-*
