@@ -177,7 +177,7 @@ If Brevo is unavailable, email alerts through Brevo cannot be guaranteed.
 The engine retains delivery result categories for subsequent attempts;
 a separate provider is not configured.
 
-Stage 6b adds the owner-only configuration, test mail, daily report library and delivery history. Stage 6c will integrate the private CLI runner and actual Cron, and verify activation. No scheduled sending is enabled by merging this change.
+Stage 6b adds the owner-only configuration, test mail, daily report library and delivery history. Stage 6c integrates the private CLI runner; actual Cron configuration and live activation remain operator steps after deployment. No scheduled sending is enabled by merging this change.
 
 
 ## Stage 6b — notification settings and daily report
@@ -221,3 +221,63 @@ to this history, run it with current settings under the control lock,
 install the Cron job, and verify real test receipt and scheduled behavior.
 The existing FX GitHub schedule remains unchanged until Hostinger
 execution is verified. No new scheduled email is sent by this PR.
+
+
+## Stage 6c — private notification scheduler and activation
+
+The private CLI entrypoint is private-admin/bin/notification-check.php.
+Only CLI invocation is allowed. It accepts no argument for a scheduled
+check, --check for a read-only configuration/heartbeat diagnostic (no mail
+or state mutation), and --manual for an explicit manual check that may
+send if enabled but cannot establish or replace scheduled-run evidence.
+
+The runner acquires notification-control.lock, reloads the validated
+settings, and refuses automatic delivery unless the owner has explicitly
+enabled notifications after confirming receipt of a test. The critical
+and daily engines share the existing private history reservation and
+transport. Critical batches containing any alerts are recorded as Alert
+(and may include recoveries); recovery-only batches are recorded as
+Recovery. Daily and test sends are separately recorded. No public HTTP
+scheduler, new database table, or change to inquiry delivery.
+
+The private notification-runner.json heartbeat records the last
+scheduled check, its result, the last successful scheduled check, and the
+latest manual/scheduled result, without recipient or credentials. It is
+atomically replaced rather than adding 288 database events per day.
+A manual run does not replace scheduled evidence. The owner-only panel
+shows unknown if no scheduled check is recorded, warning if the last
+scheduled check is older than 15 minutes, and warning/failed for execution
+issues. A successful check does not prove inbox delivery. The notification
+history retains delivery failures independently of subsequent idle checks.
+The scheduler cannot alert on its own total outage; independent hosting
+monitoring would be needed for that. A Brevo outage cannot be reliably
+reported through Brevo. The engine does not recursively alert on itself.
+
+### Hostinger activation checklist
+
+1. Verify CI, merge reviewed PR into main and deploy the isolated PHP admin.
+   Verify notification-check.php exists under the private-admin/bin directory.
+2. Privately edit the existing private-admin/config.php: set
+   notification_brevo_api_key to an authorized Brevo API key (the existing
+   key can be reused) and notification_sender_email to a Brevo-verified
+   sender. Never paste credentials into GitHub, chat or public files.
+3. Run /usr/bin/php /home/u344762199/domains/israel-taxi.com/private-admin/bin/notification-check.php --check
+   and confirm settings=disabled and transport=configured. Scheduler
+   may be unknown until an actual Cron run.
+4. In Automation & Logs > Notification settings, save a recipient,
+   click Send test email, verify actual receipt and confirm receipt.
+   Leave automatic notifications disabled until ready to activate.
+5. Create a Hostinger Cron with expression */5 * * * * and command
+   /usr/bin/php /home/u344762199/domains/israel-taxi.com/private-admin/bin/notification-check.php
+   (no --check or --manual flag). Verify that an automatic disabled
+   check appears in the scheduler panel. Do not add duplicate Cron jobs.
+6. Enable automatic notifications in the panel; verify the next actual
+   scheduled check and delivery history. Do not deliberately disrupt
+   production services to simulate incidents; the CI fixtures simulate
+   faults and recoveries using a mock mail transport. Confirm real daily
+   report behavior at the selected local time, noting issue-only reports
+   are skipped on healthy days. Disable via the owner settings if needed.
+
+Cron installation, production credentials, actual email receipt and live
+scheduled execution are not verified by CI or by this PR. The legacy FX
+GitHub writer is unchanged pending verified Hostinger FX execution.
