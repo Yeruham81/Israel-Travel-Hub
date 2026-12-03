@@ -127,5 +127,56 @@ analytics, affiliate, audit trail, or GitHub history retention. No new
 cron schedule is installed automatically. Actual periodic cleanup requires
 the existing retention.php command to be scheduled and verified on Hostinger.
 
-Stage 6 (approved separately): email notification settings, critical alerts,
-daily summaries and recovery notifications via Brevo. Not implemented here.
+Stage 6: email notification settings, critical alerts, daily summaries and recovery notifications via Brevo. See below.
+
+
+## Stage 6a — notification engine (not active)
+
+The notification engine is a private library only. It does not install a
+Cron task, change existing quote delivery, register a web action or send
+any real mail during CI. Later stages must provide persisted owner settings,
+a test-email action and an explicit activation, then install the private
+scheduled runner. A recipient is never inferred from an owner account.
+
+Critical observations: direct MySQL connectivity probe, failed or overdue
+scheduled tasks (including retention now configured daily), missing task
+completion after grace, selected new application faults, and failed
+main-branch deployment workflows. Ordinary partial synchronization,
+API rate limits and development/PR failures are not immediate alerts.
+A task with no recorded run is unknown until the expected interval plus
+grace has elapsed after activation. A failed deployment workflow is not
+proof that the website is down; it may be a failed dry-run or audit.
+The currently configured FX schedule and legacy GitHub writer are unchanged.
+
+Application journal events are point-in-time observations from the latest
+two UTC calendar dates after activation. No historical backlog is replayed
+and silence does not prove recovery. Persistent incidents may repeat at
+the configured interval (default six hours); new point-in-time events are
+eligible again after that interval. Database recovery requires a successful
+probe; task recovery requires a successful fresh scheduled completion;
+GitHub deployment recovery requires current evidence of actual upload.
+Missing, stale or unavailable evidence never resolves an active incident.
+
+Deduplication state lives in private-admin/notification-state.json with
+0600 permissions, a nonblocking private lock and atomic replacements.
+The engine persists a pending delivery reservation before making any
+network call. Definite rejection may retry after 15 minutes; uncertain
+acceptance uses the full repeat interval. This reduces duplicate mail
+but is not an exactly-once delivery guarantee. Invalid/corrupt state
+blocks sending instead of silently resetting history. No customer
+information, tokens, recipient addresses or raw provider responses are
+stored in this state. A single message can batch multiple incidents.
+
+Transport uses the fixed Brevo transactional endpoint with TLS validation,
+bounded timeouts and bounded response body. A 201 response with message ID
+is provider acceptance, not inbox receipt. The private admin config can
+reuse the existing valid Brevo key and a verified sender via
+notification_brevo_api_key and notification_sender_email. No production
+credentials are copied or required in CI. Credentials stay server-side.
+If Brevo is unavailable, email alerts through Brevo cannot be guaranteed.
+The engine retains delivery result categories for subsequent attempts;
+a separate provider is not configured.
+
+Stage 6b will implement owner-only settings, test mail, daily reports and
+delivery history. Stage 6c will integrate the CLI runner and actual Cron,
+and verify activation. No sending is enabled by merging this library.
