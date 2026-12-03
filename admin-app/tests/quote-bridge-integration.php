@@ -29,6 +29,7 @@ try {
     copy($fixtures.'/shared.php',$internal.'/shared.php');
     copy($source.'/src/Core.php',$private.'/src/Core.php');
     copy($source.'/src/Ingestion.php',$private.'/src/Ingestion.php');
+    copy($source.'/src/TechnicalLog.php',$private.'/src/TechnicalLog.php');
     copy($source.'/src/Turnstile.php',$private.'/src/Turnstile.php');
     copy($source.'/config.php',$private.'/config.php');
     // Synthetic metadata exercises validation and email formatting without
