@@ -201,27 +201,31 @@ $_GET = [];
  check($calls===1 && $result===['accepted'=>true],'Archive refusal does not suppress existing email delivery');
  check(query_count('admin_enquiries')===0,'No test messages remain');
 
-// Restrict price changes to approved route keys and preserve source baseline.
-$catalog = airport_starting_fare_registry();
-check(count($catalog) === 11 && $catalog['jerusalem']['amount'] === 550, 'Exact approved route fare registry');
-check(fare_amount('650') === 650, 'Whole-NIS value accepted');
-$invalidKey = false;
-try { fare_record('arbitrary-new-route'); } catch (\RuntimeException $e) { $invalidKey = true; }
-check($invalidKey, 'Unregistered route rejects updates');
-$invalidPrice = false;
-try { fare_amount('-50'); } catch (\RuntimeException $e) { $invalidPrice = true; }
-check($invalidPrice, 'Negative price rejected');
-save_fare_draft((int)$owner['id'], 'jerusalem', 600, 0);
-$pending = query_one('SELECT * FROM admin_fare_changes WHERE route_id = ?', ['jerusalem']);
-check($pending !== null && $pending['state'] === 'draft' && (int)$pending['proposed_amount'] === 600, 'Draft stored without publishing');
-$staleVersion = false;
-try { save_fare_draft((int)$owner['id'], 'jerusalem', 620, 0); } catch (\RuntimeException $e) { $staleVersion = true; }
-check($staleVersion, 'Concurrent overwrites prevented');
-approve_fare_draft((int)$owner['id'], 'jerusalem', (int)$pending['version']);
-$approved = query_one('SELECT * FROM admin_fare_changes WHERE route_id = ?', ['jerusalem']);
-check($approved['state'] === 'approved' && (int)$approved['baseline_amount'] === 550, 'Approval preserves published baseline');
-ob_start(); render_pricing($identity); $priceHtml = ob_get_clean();
-check(str_contains($priceHtml, 'Jerusalem') && str_contains($priceHtml, '₪600'), 'Reviewed proposal displayed without live claim');
+// Verify current canonical amounts, direct save audit records and historical preservation.
+require_once dirname(__DIR__).'/private/src/FareViews.php';
+$catalog=airport_starting_fare_registry();
+$canonical=fare_decode_registry(file_get_contents(dirname(__DIR__).'/private/src/airport-fares.json'));
+check(count($catalog)===11&&array_map(static fn($r)=>$r['amount'],$catalog)===$canonical,'Exact canonical fare registry');
+check(fare_amount('650')===650&&account_rejected(fn()=>fare_amount('-50')),'Whole positive ILS amount validation');
+check(account_rejected(fn()=>fare_record('arbitrary-new-route')),'Unregistered route rejected');
+$baseline=$canonical['jerusalem'];$next=$baseline===600?650:600;$commit=str_repeat('d',40);
+audit((int)$owner['id'],'save_draft','pricing','jerusalem',['proposed_amount'=>$next]);
+check(!isset(fare_last_saves()['jerusalem']),'Historical drafts are not source saves');
+audit((int)$owner['id'],'fare_saved','pricing','jerusalem',['old_amount'=>$baseline,'new_amount'=>$next,'commit'=>$commit]);
+$last=fare_last_saves();
+check($last['jerusalem']['amount']===$next&&$last['jerusalem']['commit']===$commit&&$last['jerusalem']['by']!=='','Last fare save read from audit with actor and time');
+$record=query_one("SELECT * FROM admin_audit WHERE action='fare_saved' AND item_id='jerusalem' ORDER BY id DESC LIMIT 1");
+$safe=audit_safe_details($record);
+check($safe['old_amount']===(string)$baseline&&$safe['new_amount']===(string)$next&&$safe['commit']===$commit,'Audit safe details retain exact before and after prices');
+audit((int)$owner['id'],'fare_save_failed','pricing',null,['status'=>'failed']);
+check(fare_last_saves()['jerusalem']['commit']===$commit,'Failed save does not replace successful update metadata');
+$fixtureSnapshot=['commit'=>str_repeat('a',40),'amounts'=>$canonical,'verified_at'=>gmdate('Y-m-d\TH:i:s\Z',time()-60)];
+ob_start();render_fare_table($identity,$fixtureSnapshot,$last,true);$priceHtml=ob_get_clean();
+check(str_contains($priceHtml,'Jerusalem')&&str_contains($priceHtml,'Saved: ₪'.number_format($next))&&str_contains($priceHtml,'data-fares-form'),'Saved fare distinguished from verified price');
+check(!str_contains($priceHtml,'Save draft')&&!str_contains($priceHtml,'Export approved'),'Old fare controls removed');
+check(!function_exists(__NAMESPACE__.'\\save_fare_draft')&&!function_exists(__NAMESPACE__.'\\approve_fare_draft'),'Legacy mutation functions removed');
+check(query_count('admin_fare_changes')===0,'Legacy fare table retained but no longer written by new flow');
+fwrite(STDOUT,"PASS: canonical fare registry, MySQL audit metadata, historical preservation and direct editor rendering\n");
 ob_start();
 render_header('Dashboard', $identity, 'dashboard');
 render_dashboard($identity);

@@ -1,4 +1,5 @@
 import type { IndicativePrice, ISODate } from "@/data/registry";
+import airportFares from "../../admin-app/private/src/airport-fares.json";
 
 export interface AirportTransferRate {
   id: string;
@@ -10,17 +11,17 @@ export interface AirportTransferRate {
 /** Moshe Barak's published starting rates, not live availability or a booking quote. */
 export const airportTransferRates: AirportTransferRate[] = (
   [
-    ["tel-aviv", "Tel Aviv & Jaffa", 330, true],
-    ["jerusalem", "Jerusalem", 550, true],
-    ["haifa", "Haifa", 930, true],
-    ["dead-sea", "Ein Bokek · Dead Sea", 1300, true],
-    ["raanana", "Ra’anana", 340, false],
-    ["herzliya", "Herzliya", 340, false],
-    ["netanya", "Netanya", 450, false],
-    ["ashdod", "Ashdod", 480, false],
-    ["caesarea", "Caesarea", 630, false],
-    ["nazareth", "Nazareth", 950, false],
-    ["eilat", "Eilat", 2700, false],
+    ["tel-aviv", "Tel Aviv & Jaffa", airportFares["tel-aviv"], true],
+    ["jerusalem", "Jerusalem", airportFares["jerusalem"], true],
+    ["haifa", "Haifa", airportFares["haifa"], true],
+    ["dead-sea", "Ein Bokek · Dead Sea", airportFares["dead-sea"], true],
+    ["raanana", "Ra’anana", airportFares["raanana"], false],
+    ["herzliya", "Herzliya", airportFares["herzliya"], false],
+    ["netanya", "Netanya", airportFares["netanya"], false],
+    ["ashdod", "Ashdod", airportFares["ashdod"], false],
+    ["caesarea", "Caesarea", airportFares["caesarea"], false],
+    ["nazareth", "Nazareth", airportFares["nazareth"], false],
+    ["eilat", "Eilat", airportFares["eilat"], false],
   ] as const
 ).map(([id, destination, amount, popular]) => ({
   id,

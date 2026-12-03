@@ -395,7 +395,9 @@ describe("four dedicated airport transfer routes", () => {
     expect(new Set(guides.map((guide) => guide.planningText)).size).toBe(4);
     expect(new Set(guides.map((guide) => guide.checklistTip)).size).toBe(4);
     const deadSea = getAirportRouteGuide("dead-sea");
-    expect(deadSea.rate.price.amount).toBe(1300);
+    expect(deadSea.rate.price.amount).toBe(
+      airportTransferRates.find((rate) => rate.id === "dead-sea")?.price.amount,
+    );
     expect(deadSea.areas.map((area) => area.text).join(" ")).toMatch(
       /Ein Bokek.*Neve|Ein Bokek.*every hotel/s,
     );

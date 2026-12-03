@@ -40,6 +40,7 @@ export function AirportDestinationCard({
         className="flex h-full min-w-0 flex-row items-center gap-2 rounded-2xl border bg-card p-2.5 transition-colors hover:border-primary/40 sm:flex-col sm:items-stretch sm:gap-0 sm:p-3"
         data-testid={testId}
         data-destination={id}
+        data-airport-fare={price ? id : undefined}
       >
         {route && (
           <Link
@@ -93,6 +94,7 @@ export function AirportDestinationCard({
         className="grid h-full min-h-[5.5rem] min-w-0 grid-cols-[3.5rem_minmax(0,1fr)_6.1rem] items-center gap-1.5 min-[380px]:grid-cols-[4rem_minmax(0,1fr)_6.5rem] rounded-xl border bg-card p-2.5 transition-colors hover:border-primary/40 sm:min-h-[7rem] sm:grid-cols-[7rem_minmax(0,1fr)_8.75rem] sm:gap-3 sm:p-3"
         data-testid={testId}
         data-destination={id}
+        data-airport-fare={price ? id : undefined}
       >
         <HeavyResponsiveImage
           src={photo.hubSrc ?? photo.src}
@@ -198,6 +200,7 @@ export function AirportDestinationCard({
       className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card"
       data-testid={testId}
       data-destination={id}
+      data-airport-fare={price ? id : undefined}
     >
       {route ? (
         <Link

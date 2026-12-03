@@ -296,6 +296,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
           <div
             className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border bg-secondary/35 p-3 sm:p-4"
             data-testid="route-starting-rate"
+            data-airport-fare={id}
           >
             <div className="min-w-0">
               <p className="text-xs font-medium text-muted-foreground">

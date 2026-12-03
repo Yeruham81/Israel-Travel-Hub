@@ -1122,7 +1122,10 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
                       </a>
                     </th>
                     <td className="p-3 whitespace-nowrap">{option.time}</td>
-                    <td className="p-3">
+                    <td
+                      className="p-3"
+                      data-airport-fare={option.id === "private" ? transferIdFor(id) : undefined}
+                    >
                       {option.id === "private"
                         ? `From ₪${privateRate.amount.toLocaleString("en-US")}/vehicle`
                         : option.id === "taxi"
@@ -1161,7 +1164,10 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
                       </a>
                     </th>
                     <td className="p-3">{option.time}</td>
-                    <td className="p-3">
+                    <td
+                      className="p-3"
+                      data-airport-fare={option.id === "private" ? transferIdFor(id) : undefined}
+                    >
                       {option.id === "private" ? (
                         <span>
                           From ₪{privateRate.amount.toLocaleString("en-US")}/vehicle on weekdays;

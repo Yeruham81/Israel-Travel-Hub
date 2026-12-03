@@ -70,7 +70,7 @@ function seo_registry_content(array $registry,string $path,array $changes): stri
 function seo_github_request(string $method,string $endpoint,?array $body=null): array {
     $token=seo_publish_token();
     if ($token===''||!function_exists('curl_init')) throw new RuntimeException('SEO publishing connection is not configured.');
-    if (!preg_match('~^/(?:git/(?:ref/heads/main|refs/heads/main|commits(?:/[a-f0-9]{40})?|trees)|contents/src/data/seo-overrides\.json\?ref=[a-f0-9]{40})$~D',$endpoint)) throw new RuntimeException('Unsupported GitHub request.');
+    if (!preg_match('~^/(?:git/(?:ref/heads/main|refs/heads/main|commits(?:/[a-f0-9]{40})?|trees)|contents/(?:src/data/seo-overrides\.json|admin-app/private/src/airport-fares\.json)\?ref=[a-f0-9]{40})$~D',$endpoint)) throw new RuntimeException('Unsupported GitHub request.');
     $ch=curl_init(SEO_GITHUB_REPO.$endpoint);
     if (!$ch) throw new RuntimeException('GitHub request unavailable.');
     $response='';$limit=2_000_000;

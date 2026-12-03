@@ -21,7 +21,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
         'consents' => ['Cookie consent', '◉'],
         'redirects' => ['301 redirects', '↪'],
         'seo' => ['SEO manager', '◎'],
-        'pricing' => ['Starting fares', '₪'],
+        'pricing' => ['Fares', '₪'],
         'backups' => ['Backups', '▤'],
         'jobs' => ['Automation & logs', '⚙'],
         'users' => ['Users & access', '♙'],
@@ -706,7 +706,12 @@ function render_jobs(array $user): void {
     <?php render_job_health_table($local); ?></section>
     <?php if($providers!==null): ?><section class="panel"><div class="panel-heading"><h2>Recent reporting by source</h2></div><p class="small-muted">Collection history for today and yesterday in each provider's reporting time zone, including manual refreshes. Historical imports do not establish recent-report freshness.</p>
     <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></section><?php endif;
-    render_github_monitor(github_recent_runs(),$_GET);
+    $github=github_recent_runs();
+    require_once __DIR__.'/FareMonitor.php';
+    $fare=fare_monitor_summary($github,$now);
+    ?><section class="panel" id="fare-publication"><div class="panel-heading"><h2>Fare publication</h2><span class="job-state job-state-<?=escape($fare['status'])?>"><?=escape(job_status_label($fare['status']))?></span></div>
+    <p><?=escape($fare['note'])?></p><p class="small-muted">Based on verified origin fares and available MAIN validation results. Pending changes are flagged after 30 minutes; missing evidence is not proof of failure. <?php if(role_allows((string)$user['role'],'pricing')): ?><a href="/admin/?page=pricing">View Fares</a><?php endif; ?></p></section><?php
+    render_github_monitor($github,$_GET);
     render_technical_logs($user);
     render_task_history($user);
     if($user['role']==='owner') { require_once __DIR__.'/NotificationViews.php';render_notification_settings($user); }
@@ -789,7 +794,7 @@ function render_account_password(array $user): void {
     <p class="muted small">Changing your password signs out other sessions.</p></section><?php
 }
 function render_role_guide(): void {
-    $modules=['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Starting fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
+    $modules=['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
     ?><details class="account-role-guide"><summary>Role permissions</summary><div class="table-scroll"><table><thead><tr><th>Module</th><?php foreach(account_roles() as $label): ?><th><?=escape($label)?></th><?php endforeach; ?></tr></thead><tbody>
     <?php foreach($modules as $module=>$label): ?><tr><th scope="row"><?=escape($label)?></th><?php foreach(account_roles() as $role=>$unused): ?><td><?=role_allows($role,$module)?'Yes':'—'?></td><?php endforeach; ?></tr><?php endforeach; ?>
     </tbody></table></div><small>Module access only; individual actions also enforce their existing role restrictions. All owners have equal permissions.</small></details><?php
@@ -888,7 +893,7 @@ function render_module(string $page, array $user): void {
         case 'consents': render_consents(); break;
         case 'redirects': render_redirects($user); break;
         case 'seo': render_seo($user); break;
-        case 'pricing': render_pricing($user); break;
+        case 'pricing': require_once __DIR__.'/FareViews.php'; render_fares($user); break;
         case 'jobs': render_jobs($user); break;
         case 'backups': render_backups(); break;
         case 'users': render_users($user); break;

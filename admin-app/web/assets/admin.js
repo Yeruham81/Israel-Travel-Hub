@@ -447,3 +447,45 @@ if (auditDialog && typeof auditDialog.showModal === 'function') {
   auditDialog.addEventListener('cancel', event => { event.preventDefault(); location.assign(close.href); });
   auditDialog.showModal();
 }
+
+
+// Fare changes are a single direct save. Never discard other dirty rows silently.
+for (const form of document.querySelectorAll('[data-fares-form]')) {
+  const inputs = [...form.querySelectorAll('[data-fare-input]')];
+  const rows = [...form.querySelectorAll('[data-fare-row-save]')];
+  const all = form.querySelector('[data-fare-save-all]');
+  const status = form.querySelector('[data-fare-form-status]');
+  let submitting = false;
+  const dirty = () => inputs.filter(input => input.value !== input.dataset.original);
+  const valid = () => inputs.every(input => input.validity.valid && /^\d+$/.test(input.value));
+  const update = () => {
+    const changes = dirty();
+    const okay = valid() && !submitting;
+    rows.forEach((button, index) => {
+      button.disabled = !okay || changes.length !== 1 || changes[0] !== inputs[index];
+    });
+    all.disabled = !okay || changes.length === 0;
+    status.textContent = submitting ? 'Saving fares…' :
+      changes.length ? (valid() ? changes.length + ' unsaved change(s).' : 'Enter whole prices between ₪100 and ₪15,000.') :
+      'Changes are published automatically after validation.';
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('submit', event => {
+    const changes = dirty();
+    if (submitting || !valid() || !changes.length ||
+        (changes.length > 1 && event.submitter !== all)) {
+      event.preventDefault();
+      return;
+    }
+    submitting = true;
+    form.setAttribute('aria-busy', 'true');
+    status.textContent = 'Saving fares…';
+    // Do not disable the clicked submit button before the browser serializes its value.
+  });
+  window.addEventListener('pageshow', () => {
+    submitting = false;
+    form.removeAttribute('aria-busy');
+    update();
+  });
+  update();
+}

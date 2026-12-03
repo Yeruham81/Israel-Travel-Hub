@@ -93,8 +93,8 @@ CREATE TABLE IF NOT EXISTS admin_seo_overrides (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Approved fare changes are publication PROPOSALS; the current static
--- site remains unchanged until a separately reviewed build is deployed.
+-- Retired fare proposal table retained for historical data and older installs.
+-- The active Fares module reads the verified deployment and uses admin_audit.
 CREATE TABLE IF NOT EXISTS admin_fare_changes (
   route_id VARCHAR(40) NOT NULL PRIMARY KEY,
   baseline_amount INT UNSIGNED NOT NULL,

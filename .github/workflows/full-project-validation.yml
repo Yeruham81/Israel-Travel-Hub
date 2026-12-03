@@ -63,6 +63,9 @@ jobs:
       - name: Install dependencies
         run: bash scripts/install-ci-dependencies.sh
 
+      - name: Test airport fare HTML audit fixtures
+        run: node --test scripts/admin/verify-airport-fare-html.test.mjs
+
       - name: Validate operational scripts without external API calls
         shell: bash
         env:
@@ -239,3 +242,22 @@ jobs:
           if [[ "$VITE_CANONICAL_ORIGIN" == "https://www.israel-taxi.com" && "$VITE_INDEXABLE" == "true" ]]; then
             python3 scripts/indexnow_manifest.py --output "$RUNNER_TEMP/indexnow-current.json"
           fi
+
+      - name: Prove fare propagation with an isolated changed-price static build
+        if: github.event_name != 'push'
+        env:
+          HOSTINGER_STATIC_BUILD: "true"
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
+        run: |
+          set -euo pipefail
+          registry="admin-app/private/src/airport-fares.json"
+          backup="$(mktemp)"
+          capture="$(mktemp)"
+          cp "$registry" "$backup"
+          trap 'cp "$backup" "$registry"; rm -f "$backup" "$capture"; rm -rf -- dist .output' EXIT
+          node scripts/admin/verify-airport-fare-html.mjs --capture "$capture"
+          node scripts/admin/verify-airport-fare-html.mjs --probe
+          CI_FUNCTIONAL_ONLY=true bun run test
+          bash scripts/build-validated-static.sh
+          node scripts/admin/verify-airport-fare-html.mjs --compare "$capture"

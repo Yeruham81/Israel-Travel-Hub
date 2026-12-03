@@ -14,6 +14,8 @@ import { verifyImageAlts } from "./verify-image-alts.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
+import { auditFareExport } from "./admin/verify-airport-fare-html.mjs";
+import { readFares } from "./admin/fare-registry.mjs";
 
 const root = ".output/public";
 const origin = process.env["VITE_CANONICAL_ORIGIN"];
@@ -130,6 +132,8 @@ for (const value of urlStrings) {
     }
   }
 }
+auditFareExport(root, readFares(readFileSync("admin-app/private/src/airport-fares.json", "utf8")));
+
 // Hostinger serves the standalone error document for unknown paths. It must
 // remain usable without the application bundle and must never be indexed.
 const errorPage = join(root, "404.html");

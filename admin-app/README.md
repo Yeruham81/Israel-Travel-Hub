@@ -167,45 +167,30 @@ remains the exclusive channel for responding to customers. Messages are visible
 only after the existing trusted form PHP endpoint is connected to this
 supplemental database. Historic email content is not automatically imported.
 
-## Narrow fare editor (pilot)
+## Fares — direct publication
 
-The `Starting fares` menu provides a closed, typed registry for the 11
-Ben Gurion Airport private-transfer starting prices already published in
-`src/data/transport-basics.ts`. It displays source values and accepts draft
-whole-NIS proposals only within ₪100–₪15,000. Editing a draft never changes
-React, layout, other prices, public HTML, or the email handler.
+Open the Fares module at `/admin/?page=pricing`. Owner/admin can change a
+whole-NIS starting fare (100–15000) for any of the eleven airport transfer
+destinations and save one row or all changed rows. Editors have read-only
+access; viewers have no access. There is no draft or approval step.
 
-Owner/admin can approve a version-checked draft. The authenticated
-`/admin/?export=pricing` endpoint downloads a reviewed JSON change set.
-This **does not publish** to Hostinger. The GitHub validation and static build
-connection is needed before an approved fare can become live. Regulated
-meter tariffs are deliberately not editable through this panel.
+The private GitHub publishing token already used for SEO
+(`github_seo_write_token`, repository Contents read/write) submits only the
+canonical `admin-app/private/src/airport-fares.json` to MAIN. Publication
+requires a matching verified origin snapshot and a non-force ref update.
+The normal MAIN validation and automatic Hostinger deployment follow.
+Saving is not evidence of publication: use Refresh to see the verified
+origin prices and publication state. The existing Actions read token
+enables exact validation-run attribution. Automation & Logs and the daily
+report show publication issues. The CDN may retain older cached content.
 
-## Fare changes: reviewed source-only publication
+Before first use, deploy the current static site so the nine fare-related
+HTML files can be verified and the private snapshot recorded. Deploy the
+admin application separately via its approved workflow. If either is
+missing, no changes can be submitted from the editor. Verify the current
+amounts and token configuration before the first actual price update.
+No new credentials, cron or database migration are necessary. Old
+proposal records and audit history are retained but no longer editable.
+Regulated taxi tariffs and other service prices remain independent.
 
-The Starting fares screen edits only eleven allowlisted Ben Gurion private
-transfer starting amounts (ILS, per vehicle) in a private MySQL draft register.
-It never modifies regulated taxi meter formulas or arbitrary site content.
-Editors may propose a change; only owner/admin may approve and export it.
-
-To prepare a **reviewed GitHub data change**:
-
-1. Open `/admin/?page=pricing`, save a new amount and approve it.
-2. Download `/admin/?export=pricing` (approved JSON only).
-3. In a **fresh branch based on current main**, execute:
-   `node scripts/admin/apply-approved-fares.mjs /path/to/export.json`
-   to check the proposed amounts without changing any files.
-4. Execute the same command with `--apply` in that branch. It patches ONLY
-   the existing numeric values in `src/data/transport-basics.ts` and the
-   admin allowlist `admin-app/private/src/PriceRegistry.php`.
-5. Review `git diff`, run tests and open a reviewed GitHub pull request.
-   **Only merging and deploying the verified PR updates the public site.**
-
-The validator rejects changes to route IDs, price basis/currency, noninteger
-amounts, missing or stale baseline amounts, unexpected fields and duplicate
-route records. The existing GitHub CI enforces registry consistency.
-
-This workflow deliberately does not place a GitHub write token in the admin
-application, and it does not claim that saving or approval is equivalent to
-publication. A later dedicated, authenticated bridge can automate steps 3–5
-after the security and rollback model is reviewed. No Sanity integration exists.
+See [FARES.md](FARES.md) for implementation and validation details.

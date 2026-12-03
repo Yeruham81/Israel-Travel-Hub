@@ -228,6 +228,32 @@ jobs:
             [[ "$status" == "200" ]] || { echo "::error::Website smoke test failed for $path"; exit 1; }
           done
 
+      - name: Verify fare page files and record private fare snapshot
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TARGET_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
+          ssh_args=(-p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
+          (
+            cd .output/public
+            sha256sum airport-transfers/index.html \
+              airport-transfers/{tel-aviv,jerusalem,haifa,ein-bokek}/index.html \
+              travel-blog/ben-gurion-airport-to-{tel-aviv,jerusalem,haifa,ein-bokek}/index.html
+          ) | ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+              "cd '$HOSTINGER_REMOTE_PATH' && sha256sum -c -"
+          snapshot="$(mktemp)"
+          trap 'rm -f "$snapshot"' EXIT
+          node --input-type=module - > "$snapshot" <<'JS'
+          import fs from "node:fs";
+          import { readFares } from "./scripts/admin/fare-registry.mjs";
+          const amounts = Object.fromEntries(readFares(fs.readFileSync("admin-app/private/src/airport-fares.json", "utf8")));
+          console.log(JSON.stringify({commit:process.env.TARGET_SHA,amounts,verified_at:new Date().toISOString().replace(/\.\d{3}Z$/,"Z")}));
+          JS
+          ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.fare-published-XXXXXX') && cat > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/fare-published-snapshot.json'; else cat >/dev/null; fi" < "$snapshot"
+
       - name: Record verified deployed commit privately for SEO publishing
         if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'
         shell: bash

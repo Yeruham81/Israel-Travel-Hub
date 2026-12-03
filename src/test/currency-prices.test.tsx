@@ -137,10 +137,15 @@ describe("international price estimates", () => {
         expect(other.querySelector('[data-testid="currency-price"]')).toBeNull();
       } else if (path === "/airport-transfers/jerusalem/") {
         const ratePanel = screen.getByTestId("route-starting-rate");
-        expect(ratePanel).toHaveTextContent("From ₪550");
+        const fare = airportTransferRates.find((rate) => rate.id === "jerusalem")!.price.amount;
+        expect(ratePanel).toHaveTextContent(`From ₪${fare.toLocaleString("en-US")}`);
         const estimate = within(ratePanel).getByTestId("compact-currency-estimate");
-        expect(estimate.querySelector('[data-currency="USD"]')).toHaveTextContent("≈ $138");
-        expect(estimate.querySelector('[data-currency="EUR"]')).toHaveTextContent("€110");
+        expect(estimate.querySelector('[data-currency="USD"]')).toHaveTextContent(
+          "≈ $" + Math.round(fare / 4).toLocaleString("en-US"),
+        );
+        expect(estimate.querySelector('[data-currency="EUR"]')).toHaveTextContent(
+          "€" + Math.round(fare / 5).toLocaleString("en-US"),
+        );
         expect(screen.getByTestId("airport-route-fx-note")).toHaveTextContent(
           "I confirm the full price before booking. The ILS fare includes any applicable night, weekend or holiday surcharge; USD and EUR estimates use current exchange rates.",
         );
