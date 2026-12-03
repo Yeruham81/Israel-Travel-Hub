@@ -389,6 +389,55 @@ verify(seo_query_cache_read($seoDir,28,'/',SEO_INDEX_PROPERTY)===$querySnapshot,
 unlink(seo_query_cache_path($seoDir,28,'/'));unlink($seoDir.'/seo-query-refresh.lock');unlink(seo_gsc_cache_path($seoDir,28));
 unlink($seoDir.'/seo-index-inspection.json');unlink($seoDir.'/seo-index-inspection.lock');unlink($seoDir.'/analytics-schedule.json');
 
+require_once dirname(__DIR__).'/private/src/SeoInternalLinks.php';
+foreach ([
+    ['/guide/','/','/guide/'],
+    ['../guide/?utm_source=fixture#top','/other/','/guide/'],
+    ['child','/guide/','/guide/child'],
+    ['https://www.israel-taxi.com/guide/','/','/guide/'],
+    ['//israel-taxi.com/guide/','/','/guide/'],
+    ['https://foreign.example/guide/','/',null],
+    ['https://www.israel-taxi.com@foreign.example/guide/','/',null],
+    ['https://foreign.example@www.israel-taxi.com/guide/','/',null],
+    ['https://www.israel-taxi.com:8443/guide/','/',null],
+    ['//foreign.example/guide/','/',null],
+    ['/admin/','/',null],['/api/submit/','/',null],['/logout/','/',null],
+    ['/images/map.webp','/',null],['/%2e%2e/admin/','/',null],['/private-admin/','/',null],
+    ['#top','/',null],['?x=1','/',null],['mailto:info@example.com','/',null],
+    ['javascript:alert(1)','/',null],['/guide\\other/','/',null],
+] as [$href,$source,$expected]) verify(seo_link_resolve($href,$source)===$expected,'Safe link resolution: '.$href);
+$linkHtml='<!doctype html><html><head><title>Links</title></head><body>'.
+    '<a href="/guide/">Guide</a><a href="/guide/?utm_source=x#top">Duplicate</a>'.
+    '<a href="/missing/">Missing</a><a href="/old">Old</a><a href="/blocked/">Blocked</a><a href="/slow/">Slow</a>'.
+    '<a href="https://foreign.example/">External</a><a href="/admin/">Protected</a><a href="/">Self</a></body></html>';
+verify(seo_link_extract($linkHtml,'/')===['/blocked/','/guide/','/missing/','/old','/slow/'],'Unique observed local targets only');
+verify(rejects(fn()=>seo_link_extract(str_replace('</head>','<base href="https://foreign.example/"></head>',$linkHtml),'/')),'Unsupported base URL cannot invent targets');
+$linkOriginal=file_get_contents($seoDir.'/index.html');$guideOriginal=file_get_contents($seoDir.'/guide/index.html');
+file_put_contents($seoDir.'/index.html',$linkHtml);
+file_put_contents($seoDir.'/guide/index.html','<!doctype html><html><head><title>Guide</title></head><body><a href="../missing/">Missing</a><a href="/">Home</a></body></html>');
+$linkGraph=seo_link_graph($seoDir,$seoPaths);
+verify(count($linkGraph['sources'])===2&&!array_key_exists('/missing/',$linkGraph['sources'])&&count($linkGraph['targets'])===6,'Unread sources omitted; shared targets deduplicated');
+$linkCalls=[];
+$linkNow=time();
+$linkResult=seo_link_refresh($seoDir,$seoDir,static function($url) use (&$linkCalls) {
+    verify(str_starts_with($url,SEO_PUBLIC_ORIGIN.'/'),'Probe fixed canonical host');
+    $path=substr($url,strlen(SEO_PUBLIC_ORIGIN));$linkCalls[]=$path;
+    return ['code'=>match($path){'/missing/'=>404,'/old'=>301,'/blocked/'=>403,'/slow/'=>0,default=>200}];
+},$linkNow);
+verify($linkResult['checked']===6&&count(array_unique($linkCalls))===6&&$linkResult['pending']===0,'One probe per unique target');
+$linkSnapshot=seo_link_cache_read($seoDir,$seoPaths,null);
+verify($linkSnapshot!==null&&(fileperms($seoDir.'/seo-internal-links.json')&0777)===0600,'Private link cache round trip');
+$linkHome=seo_link_page_results($linkSnapshot,'/');
+verify(array_column($linkHome['broken'],'path')===['/missing/']&&array_column($linkHome['redirect'],'path')===['/old']&&count($linkHome['unverified'])===2&&count($linkHome['available'])===1,'404, redirects, temporary and access errors remain distinct');
+verify(seo_link_state(['code'=>410])==='broken'&&seo_link_state(['code'=>500])==='unverified'&&seo_link_state(null)==='unchecked','HTTP status classification');
+verify(seo_link_page_results($linkSnapshot,'/missing/')===null,'Unscanned source is not a clean source');
+verify(seo_link_cache_read($seoDir,$seoPaths,str_repeat('a',40))===null,'New deployment invalidates old results');
+$linkRows=$seoRows;$linkRows[0]['link_notes']=seo_link_notes($linkHome);
+verify(seo_list_results($linkRows,seo_list_filters(['status'=>'link_broken'],$cats))['total']===1,'Broken links filter matches affected source');
+verify(seo_link_refresh($seoDir,$seoDir,static fn()=>throw new \LogicException('Unexpected probe'),$linkNow)['checked']===0,'Fresh link results reused');
+unlink($seoDir.'/seo-internal-links.json');unlink($seoDir.'/seo-internal-links.lock');
+file_put_contents($seoDir.'/index.html',$linkOriginal);file_put_contents($seoDir.'/guide/index.html',$guideOriginal);
+
 $gscRows=$seoRows;
 foreach ($gscRows as &$gscRow) $gscRow['gsc']=$report['rows'][$gscRow['path']]??null;
 unset($gscRow);
