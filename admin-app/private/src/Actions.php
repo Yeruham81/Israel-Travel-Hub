@@ -147,7 +147,7 @@ function handle_action(array $user): never {
         $days=seo_gsc_days($_POST['gsc_days']??28);
         try {
             $snapshot=seo_gsc_refresh(dirname(__DIR__),seo_webroot(),$days,new \DateTimeImmutable('now'));
-            notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.'.(isset($snapshot['previous'])?' Previous period loaded.':' Previous period unavailable.'));
+            notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.'.(isset($snapshot['previous'])?' Previous period loaded.':' Previous period unavailable.').(($snapshot['sitemap_refreshed']??false)?' Sitemap status updated.':' Sitemap status unavailable; prior result retained.'));
         } catch (\Throwable $e) {
             // Never disclose remote responses, credentials or private file locations.
             notice('Search Console refresh unavailable. Existing saved report is unchanged. Check reporting configuration or retry after five minutes.','error');
