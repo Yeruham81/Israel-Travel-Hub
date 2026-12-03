@@ -1,9 +1,12 @@
-name: Travel blog CLS baseline (read only)
+name: Travel blog CLS production comparison (local only)
 on:
   push:
     branches: [audit/travel-blog-cls]
     paths:
-      - '.github/workflows/audit-travel-blog-cls.yml'
+      - ".github/workflows/audit-travel-blog-cls.yml"
+      - "src/routes/__root.tsx"
+      - "src/routes/travel-blog.tsx"
+      - "scripts/generate-sitemap.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,30 +20,89 @@ jobs:
       matrix:
         device: [mobile, desktop]
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 75
     env:
       DEVICE: ${{ matrix.device }}
       CHROME_PATH: /usr/bin/google-chrome
       NODE_PATH: /tmp/cls-tools/node_modules
     steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v7
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Checkout unchanged baseline
+        uses: actions/checkout@v7
+        with:
+          ref: 986c848b166a709f48a626f57563293b87953540
+          path: baseline
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: "24"
           package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Build both static production exports
+        env:
+          CI: "true"
+          HOSTINGER_STATIC_BUILD: "true"
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
+        run: |
+          set -euo pipefail
+          for variant in baseline candidate; do
+            (
+              cd "$variant"
+              bash scripts/install-ci-dependencies.sh
+              bash scripts/build-validated-static.sh
+              node scripts/verify-hostinger-static-export.mjs
+              if [[ "$variant" == candidate ]]; then
+                npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
+                bun run lint
+                CI_FUNCTIONAL_ONLY=true bun run test
+              fi
+            )
+          done
+          cmp baseline/.output/public/sitemap.xml candidate/.output/public/sitemap.xml
+          cmp baseline/.output/public/robots.txt candidate/.output/public/robots.txt
+      - name: Serve both static production builds on loopback
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          nohup python3 -m http.server 4173 --bind 127.0.0.1 --directory baseline/.output/public > evidence/baseline-server.log 2>&1 &
+          nohup python3 -m http.server 4174 --bind 127.0.0.1 --directory candidate/.output/public > evidence/candidate-server.log 2>&1 &
+          for port in 4173 4174; do
+            for attempt in $(seq 1 20); do
+              if curl -fsS "http://127.0.0.1:$port/travel-blog/" -o /dev/null; then break; fi
+              sleep 1
+            done
+            curl -fsS "http://127.0.0.1:$port/travel-blog/" -o /dev/null
+          done
       - name: Install pinned audit tools
         run: |
-          mkdir -p cls-evidence
+          mkdir -p evidence/baseline/cls-evidence evidence/candidate/cls-evidence
           npm install --prefix /tmp/cls-tools --no-audit --no-fund lighthouse@13.1.0 playwright@1.56.1
           echo /tmp/cls-tools/node_modules/.bin >> "$GITHUB_PATH"
           test -x "$CHROME_PATH"
-          "$CHROME_PATH" --version | tee cls-evidence/chrome.txt
+          "$CHROME_PATH" --version | tee evidence/chrome.txt
       - name: Lighthouse baseline and trace files
         shell: bash
         run: |
-          node --input-type=commonjs <<'JS'
+          failed=0
+          for variant in baseline candidate; do
+          export VARIANT="$variant"
+          if [[ "$variant" == baseline ]]; then
+            export ORIGIN=http://127.0.0.1:4173
+          else
+            export ORIGIN=http://127.0.0.1:4174
+          fi
+          cd "$GITHUB_WORKSPACE/evidence/$variant"
+          node --input-type=commonjs <<'JS' || failed=1
           const fs = require('node:fs');
           const {spawnSync} = require('node:child_process');
-          const origin = 'https://www.israel-taxi.com';
+          const origin = process.env.ORIGIN;
           const device = process.env.DEVICE;
           const pages = [
             ['hub','/travel-blog/',5],
@@ -63,7 +125,7 @@ jobs:
                 else args.push('--form-factor=mobile');
                 const run=spawnSync('lighthouse',args,{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
                 fs.writeFileSync(stem+'.log',(run.stdout||'')+'\n'+(run.stderr||''));
-                if(run.error || run.status!==0) throw Error(String(run.error||run.status));
+                if(run.error || run.status!==0) throw Error(String(run.error||run.status)+' '+(run.stderr||'').slice(-500));
                 const r=JSON.parse(fs.readFileSync(stem+'.json','utf8'));
                 if(r.runtimeError) throw Error(JSON.stringify(r.runtimeError));
                 const final=new URL(r.finalDisplayedUrl||r.finalUrl);
@@ -84,7 +146,7 @@ jobs:
               console.log(JSON.stringify({...row,shiftInsight:undefined}));
             }
           }
-          const summary=['## '+device+' Lighthouse baseline','','| Page | Valid | CLS samples | Median CLS | Median LCP (ms) | Median TBT (ms) |','|---|---:|---|---:|---:|---:|'];
+          const summary=['## '+device+' '+process.env.VARIANT+' Lighthouse','','| Page | Valid | CLS samples | Median CLS | Median LCP (ms) | Median TBT (ms) |','|---|---:|---|---:|---:|---:|'];
           function med(xs){const s=[...xs].sort((a,b)=>a-b); return s.length?(s[Math.floor((s.length-1)/2)]+s[Math.ceil((s.length-1)/2)])/2:null;}
           for(const [name,,count] of pages){
             const ok=rows.filter(r=>r.name===name&&r.status==='ok');
@@ -94,11 +156,22 @@ jobs:
           console.log(summary.join('\n'));
           if(rows.some(r=>r.status!=='ok')) process.exitCode=1;
           JS
+          done
+          exit "$failed"
       - name: Independent Chromium layout timeline
-        if: always()
+        if: success() || failure()
         shell: bash
         run: |
-          node --input-type=commonjs <<'JS'
+          failed=0
+          for variant in baseline candidate; do
+          export VARIANT="$variant"
+          if [[ "$variant" == baseline ]]; then
+            export ORIGIN=http://127.0.0.1:4173
+          else
+            export ORIGIN=http://127.0.0.1:4174
+          fi
+          cd "$GITHUB_WORKSPACE/evidence/$variant"
+          node --input-type=commonjs <<'JS' || failed=1
           const fs=require('node:fs');
           const {chromium}=require('playwright');
           const device=process.env.DEVICE;
@@ -143,20 +216,26 @@ jobs:
                     }
                     requestAnimationFrame(tick);
                   });
-                  const response=await page.goto('https://www.israel-taxi.com'+path,{waitUntil:'domcontentloaded',timeout:90000});
+                  const response=await page.goto(process.env.ORIGIN+path,{waitUntil:'domcontentloaded',timeout:90000});
                   await page.waitForTimeout(12000);
                   const result=await page.evaluate(()=>{
                     const d=window.__clsAudit;
                     const shifts=d.shifts.filter(x=>!x.hadRecentInput).sort((a,b)=>a.time-b.time);
                     let max=0,sum=0,start=0,prev=0;
                     for(const x of shifts){if(!sum||x.time-prev>1000||x.time-start>5000){sum=0;start=x.time;}sum+=x.value;prev=x.time;max=Math.max(max,sum);}
-                    return {...d,cls:max,title:document.title,h1:document.querySelector('h1')?.textContent,finalCards:document.querySelectorAll('[data-testid="guide-directory-card"]').length,resources:performance.getEntriesByType('resource').filter(r=>r.initiatorType==='script'||r.name.includes('.js')||r.name.includes('.css')).map(r=>({url:r.name,start:r.startTime,end:r.responseEnd,transferSize:r.transferSize})),navigation:performance.getEntriesByType('navigation').map(r=>r.toJSON())};
+                    const cards=[...document.querySelectorAll('[data-testid="guide-directory-card"]')].map(card=>({href:card.querySelector('a')?.getAttribute('href'),title:card.querySelector('h2,h3')?.textContent,src:card.querySelector('img')?.getAttribute('src'),srcset:card.querySelector('img')?.getAttribute('srcset')}));
+                    return {...d,cards,cls:max,title:document.title,h1:document.querySelector('h1')?.textContent,finalCards:document.querySelectorAll('[data-testid="guide-directory-card"]').length,resources:performance.getEntriesByType('resource').filter(r=>r.initiatorType==='script'||r.name.includes('.js')||r.name.includes('.css')).map(r=>({url:r.name,start:r.startTime,end:r.responseEnd,transferSize:r.transferSize})),navigation:performance.getEntriesByType('navigation').map(r=>r.toJSON())};
                   });
                   const status=response?.status();
                   fs.writeFileSync(stem+'.json',JSON.stringify({status,url:page.url(),errors,...result},null,2));
                   await page.screenshot({path:stem+'.png'});
                   console.log(JSON.stringify({name,status,cls:result.cls,h1:result.h1,finalCards:result.finalCards,shifts:result.shifts,geometry:result.geometry.filter(g=>g.cards===0||g.footerY!==null).slice(0,20)}));
                   if(status!==200||!result.h1||(name.startsWith('hub')&&result.finalCards===0)) throw Error('Unexpected page response or empty content');
+                  if(process.env.VARIANT==='candidate' && name!=='home') {
+                    const first=result.geometry.findIndex(g=>g.headingY!==null);
+                    if(first<0 || result.geometry.slice(first).some(g=>g.headingY===null)) throw Error('Content disappeared after initial render');
+                    if(name.startsWith('hub') && result.geometry.slice(first).some(g=>g.cards===0)) throw Error('Guide cards disappeared after initial render');
+                  }
                 }catch(e){failed=true;fs.writeFileSync(stem+'.error.txt',String(e));console.error(name,String(e));}
                 finally{await ctx.close();}
               }
@@ -164,11 +243,40 @@ jobs:
             if(failed) process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
+          done
+          exit "$failed"
+      - name: Compare card content and browser evidence
+        if: always()
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const lines=['## Independent browser comparison','','| Page | Baseline CLS | Candidate CLS |','|---|---:|---:|'];
+          const errors=[];
+          for(const name of ['hub-1','hub-2','filtered','guide','home']){
+            try {
+              const a=JSON.parse(fs.readFileSync('evidence/baseline/cls-evidence/browser-'+name+'.json','utf8'));
+              const b=JSON.parse(fs.readFileSync('evidence/candidate/cls-evidence/browser-'+name+'.json','utf8'));
+              lines.push('| '+name+' | '+a.cls.toFixed(4)+' | '+b.cls.toFixed(4)+' |');
+              assert.equal(a.status,200);
+              assert.equal(b.status,200);
+              assert.equal(b.h1,a.h1);
+              assert.deepEqual(b.cards,a.cards,'Card content/order/responsive images changed');
+              if(name.startsWith('hub')||name==='guide'){
+                assert(b.cls<=0.1,'Candidate CLS exceeds 0.1');
+              }
+            }catch(e){errors.push(name+': '+String(e));}
+          }
+          lines.push('',...errors);
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n')+'\n');
+          console.log(lines.join('\n'));
+          if(errors.length) process.exitCode=1;
+          JS
       - name: Retain traces and measurements
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: travel-blog-cls-${{ matrix.device }}-${{ github.run_id }}
-          path: cls-evidence/
+          name: travel-blog-cls-comparison-${{ matrix.device }}-${{ github.run_id }}
+          path: evidence/
           if-no-files-found: error
           retention-days: 30
