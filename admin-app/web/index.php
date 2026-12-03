@@ -65,6 +65,17 @@ try {
         exit;
     }
     $export = $_GET['export'] ?? null;
+    if ($export === 'seo-pages-csv') {
+        if (!\ITH\Admin\role_allows((string)$user['role'],'seo')) {
+            http_response_code(403);
+            render_header('Access denied',$user);
+            echo '<p class="empty-state">You do not have permission to export this module.</p>';
+            render_footer($user);
+            exit;
+        }
+        require_once $privateSrc.'SeoPageExport.php';
+        \ITH\Admin\export_seo_pages_csv($user,$_GET);
+    }
     if ($export === 'pricing') export_approved_fares($user);
     if (is_string($export)) export_registry($user, $export);
     $module = $_GET['page'] ?? 'dashboard';
