@@ -195,21 +195,47 @@ function handle_action(array $user): never {
         redirect('seo');
     }
     if ($action === 'create_user') {
-        require_permission($user, 'users');
-        create_user($actor, text_input('username', 64), password_input('password'), text_input('role', 20));
-        notice('New user created.');
+        require_permission($user,'users');
+        $password=password_input('password');
+        if ($password!==password_input('password_confirm')) throw new RuntimeException('Passwords do not match.');
+        create_user($actor,text_input('username',64),$password,text_input('role',20),text_input('full_name',120),text_input('email',254));
+        notice('New user created. A password change is required at first sign-in.');
         redirect('users');
     }
     if ($action === 'update_user') {
-        require_permission($user, 'users');
-        update_user($actor, $id, text_input('role', 20), isset($_POST['active']) && $_POST['active'] === '1');
-        notice('User permissions updated. Previous sessions are invalidated.');
+        require_permission($user,'users');
+        update_user($actor,$id,text_input('role',20),isset($_POST['active'])&&$_POST['active']==='1',text_input('full_name',120),text_input('email',254));
+        notice('User updated. Sessions revoked if access changed.');
         redirect('users');
     }
     if ($action === 'reset_password') {
-        require_permission($user, 'users');
-        change_user_password($actor, $id, password_input('password'));
-        notice('Password changed. Previous sessions are invalidated.');
+        require_permission($user,'users');
+        if ($id===$actor) throw new RuntimeException('Use Change password for your own account.');
+        $password=password_input('password');
+        if ($password!==password_input('password_confirm')) throw new RuntimeException('Passwords do not match.');
+        change_user_password($actor,$id,$password);
+        notice('Temporary password set. Previous sessions are invalidated.');
+        redirect('users',['account'=>$id]);
+    }
+    if ($action === 'change_own_password') {
+        $password=password_input('password');
+        if ($password!==password_input('password_confirm')) throw new RuntimeException('Passwords do not match.');
+        change_user_password($actor,$actor,$password);
+        notice('Password changed. Other sessions are invalidated.');
+        redirect('dashboard');
+    }
+    if ($action === 'revoke_user_sessions') {
+        require_permission($user,'users');
+        revoke_user_sessions($actor,$id);
+        if ($id===$actor) redirect('dashboard');
+        notice('All sessions revoked.');
+        redirect('users',['account'=>$id]);
+    }
+    if ($action === 'archive_user') {
+        require_permission($user,'users');
+        if (($_POST['confirmed']??null)!=='1') throw new RuntimeException('Confirm account deletion.');
+        archive_user($actor,$id);
+        notice('Account deleted from active use. Audit history retained.');
         redirect('users');
     }
     throw new RuntimeException('Unknown administrative action.');
