@@ -188,6 +188,12 @@ jobs:
           grep -q 'Google index:' "$tmp/seo-details"
           grep -q 'No saved Google inspection' "$tmp/seo-details"
           grep -q 'data-seo-query-panel' "$tmp/seo-details"
+          grep -q 'Broken internal links' "$tmp/seo"
+          grep -q 'No scan for current deployment' "$tmp/seo"
+          grep -q 'Internal links' "$tmp/seo-details"
+          grep -q 'No link scan available for this page and deployment' "$tmp/seo-details"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-link-filter" "$url?page=seo&status=link_broken"
+          grep -q 'No matching pages' "$tmp/seo-link-filter"
           grep -q 'Search queries' "$tmp/seo-details"
           ! grep -q 'data-seo-query-panel' "$tmp/seo"
           test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/query-csrf" -w '%{http_code}' -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" --data 'action=refresh_seo_queries&page_path=/&gsc_days=28' "$url?page=seo")" = 403
