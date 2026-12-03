@@ -39,7 +39,7 @@ seven-day validity policy remains unchanged. No public site rebuild is needed
 for each subsequent FX update. The public JSON may be absent on a new
 installation until the private script has first published it.
 
-Technical log normalization, retention of technical events and technical-log export are planned for subsequent stages.
+Technical event retention and technical-log export are planned for stage 5.
 
 
 ## Stage 3 — GitHub Actions monitoring
@@ -70,3 +70,34 @@ Actual GitHub API access in production still requires the existing configured
 read token. The legacy FX workflow remains enabled until its Hostinger Cron
 replacement has been verified. The user's chosen server schedule is
 20 0,12 * * *.
+
+
+## Stage 4 — structured technical incident journal
+
+Application incidents use private-admin/technical-events/YYYY-MM-DD.json,
+created lazily with restricted permissions. Each UTC day aggregates a closed
+list of fault codes with first/last observation and occurrence count.
+This file-based journal remains independent of MySQL during database
+outages. Writes use an atomic replacement and nonblocking lock; monitoring
+is best effort, so concurrent or storage-failed events can be missed.
+Existing application behavior and error handling are preserved.
+
+Instrumented events include administration/consent storage faults, audit
+and task telemetry write faults, message archive and Brevo delivery faults,
+manual SEO/reporting refresh failures, and failed GitHub metadata fetches.
+The public quote handler must already use the existing private Ingestion
+bridge; no changes to the public quote handler are required here.
+
+Task and reporting incident history is read from existing recorded
+execution data, separately from application incidents. Provider-specific
+reporting failures are owner-only. Task and provider errors may describe
+different layers of one incident and their counts must not be added as
+unique incidents. No raw logs, customer fields, credentials, or exception
+messages are shown. Unstructured old job details are retained in storage
+but not displayed. The initial screen shows up to 100 daily incident groups
+from 30 UTC calendar days, plus 200 recent structured task executions.
+Application incidents are captured prospectively; no historical PHP log
+import, no new cron job, no database schema change. History may be incomplete
+and missing events do not prove health. Production permissions and live
+capture still require verification. Retention, advanced filtering, details,
+pagination and CSV export remain for stage 5.
