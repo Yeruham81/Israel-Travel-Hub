@@ -197,6 +197,25 @@ verify(seo_list_filters(['sort'=>'robots'],seo_categories($seoPaths))['sort']===
 verify(file_get_contents($seoDir.'/index.html')===$hydratedHtml,'SEO inventory preserves exact published HTML bytes');
 $cats=seo_categories($seoPaths);
 verify($cats['home']==='Homepage' && $cats['guide']==='Guide' && seo_category('/terms-of-use/')==='legal','Categories derive from actual paths');
+verify($seoRows[0]['canonical']===[SEO_PUBLIC_ORIGIN.'/'],'Summary extracts canonical without a second HTML read');
+verify(in_array('canonical_missing',array_column(seo_list_notes($seoRows[1]),'code'),true),'Missing canonical flagged inline');
+verify(in_array('canonical_mismatch',array_column(seo_list_notes(array_replace($seoRows[0],['canonical'=>[SEO_PUBLIC_ORIGIN.'/guide/']])),'code'),true),'Mismatched canonical flagged inline');
+$shared=seo_list_cross_page_notes([
+    $seoRows[0],
+    array_replace($seoRows[1],['title'=>['ISRAEL & TRAVEL — CAFÉ'],'description'=>['Actual   description'],'canonical'=>[SEO_PUBLIC_ORIGIN.'/guide/']]),
+    $seoRows[2],
+    array_replace($seoRows[1],['path'=>'/ambiguous/','title'=>['ISRAEL & TRAVEL — CAFÉ','Other'],'description'=>[''],'canonical'=>[SEO_PUBLIC_ORIGIN.'/ambiguous/']]),
+]);
+verify(array_column($shared[0]['cross_page_notes'],'code')===['title_shared','description_shared'] && $shared[0]['cross_page_notes'][0]['related_paths']===['/guide/'],'Case and whitespace normalized across readable pages only');
+verify($shared[2]['cross_page_notes']===[] && $shared[3]['cross_page_notes']===[],'Unread and ambiguous values do not generate cross-page duplicates');
+$duplicateFiltered=seo_list_results($shared,seo_list_filters(['status'=>'duplicate','category'=>'guide'],$cats));
+verify($duplicateFiltered['total']===2,'Duplicate filter combines with category and covers shared and multiple tags');
+$unreadFiltered=seo_list_results($seoRows,seo_list_filters(['status'=>'unread'],$cats));
+verify($unreadFiltered['total']===2,'Unread status excludes readable pages');
+$noindexFiltered=seo_list_results($seoRows,seo_list_filters(['status'=>'noindex'],$cats));
+verify($noindexFiltered['total']===1 && $noindexFiltered['rows'][0]['path']==='/','Noindex status uses HTML directives only');
+verify(seo_list_filters(['status'=>['invalid']],$cats)['status']==='','Malformed status safely normalized');
+verify(seo_list_filters(['status'=>'invented'],$cats)['status']==='','Unknown status safely normalized');
 $filtered=seo_list_results($seoRows,seo_list_filters(['q'=>'CAFÉ'],$cats));
 verify($filtered['total']===1 && $filtered['rows'][0]['path']==='/','Case-insensitive metadata search');
 $filtered=seo_list_results($seoRows,seo_list_filters(['category'=>'guide'],$cats));
@@ -210,7 +229,7 @@ verify($paged['total']===60 && $paged['from']===26 && $paged['to']===50 && count
 $paged=seo_list_results($many,seo_list_filters(['p'=>99,'size'=>25],$cats));
 verify($paged['p']===3 && $paged['to']===60 && count($paged['rows'])===10,'Out-of-range page clamped');
 $bad=seo_list_filters(['q'=>[],'category'=>[],'sort'=>'invalid','dir'=>[],'size'=>999,'p'=>-1],$cats);
-verify($bad===['q'=>'','category'=>'','sort'=>'path','dir'=>'asc','size'=>25,'p'=>1],'Malformed filters safely normalized');
+verify($bad===['q'=>'','category'=>'','sort'=>'path','dir'=>'asc','size'=>25,'p'=>1,'status'=>''],'Malformed filters safely normalized');
 $preview=seo_preview_fields($seo);
 verify($preview===['title'=>'Israel & Travel — café','description'=>'Actual description','og_title'=>'Social title','og_description'=>'Social description'],'Preview starts from published values');
 verify(seo_preview_length('café')===4,'Preview counter handles Unicode');
