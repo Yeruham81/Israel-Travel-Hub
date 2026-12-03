@@ -302,3 +302,38 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
   .seo-pages-table td:last-child::before{content:none}
 }
 @media(max-width:560px){.seo-edit-dialog{width:calc(100vw - 1rem);max-width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem)}.seo-dialog-content{padding:.7rem}.seo-stat-grid .stat-card{padding:.55rem}.seo-stat-grid .stat-value{font-size:1.4rem}}
+
+/* SEO status selector uses the existing responsive filter area. */
+.seo-list-filters{grid-template-columns:minmax(130px,1.6fr) minmax(110px,1fr) minmax(125px,1fr) minmax(85px,.65fr) auto}
+.seo-related-paths{display:flex;flex-wrap:wrap;gap:.2rem .6rem;font-size:.78rem;overflow-wrap:anywhere}
+@media(max-width:1100px){.seo-list-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.seo-list-filters label:first-of-type,.seo-filter-actions{grid-column:1/-1}}
+
+/* Cached index result is independent of the HTML notes. */
+.seo-index-summary{display:flex;align-items:center;gap:.45rem;font-size:.79rem}
+.seo-index-state{font-size:.69rem;font-weight:650;overflow-wrap:anywhere}
+.seo-index-indexed{color:var(--green)}.seo-index-excluded{color:#87580c}.seo-index-error{color:var(--red)}.seo-index-unknown,.seo-index-unchecked{color:var(--muted)}
+.seo-index-stale{display:block;font-size:.64rem;color:#87580c}
+.seo-pages-gsc .seo-col-path{width:15%}.seo-pages-gsc .seo-col-title{width:20%}.seo-pages-gsc .seo-col-description{width:24%}.seo-pages-gsc .seo-col-clicks{width:5%}.seo-pages-gsc .seo-col-impressions{width:6%}.seo-pages-gsc .seo-col-ctr{width:5%}.seo-pages-gsc .seo-col-position{width:5%}.seo-pages-gsc .seo-col-index{width:8%}.seo-pages-gsc .seo-col-notes{width:7%}.seo-pages-gsc .seo-col-action{width:5%}
+.seo-list-filters:has(select[name=index_status]){grid-template-columns:minmax(115px,1.4fr) repeat(3,minmax(100px,1fr)) minmax(80px,.6fr) auto}
+.seo-index-detail{margin-bottom:.75rem}.seo-index-detail dl{margin:.7rem 0}.seo-index-detail form{margin:.6rem 0}
+@media(max-width:1250px){.seo-list-filters:has(select[name=index_status]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.seo-list-filters:has(select[name=index_status]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:720px){.seo-pages-gsc td[data-label=Index]{grid-column:1/-1}}
+
+/* Period changes use a second line inside each existing metric cell. */
+.seo-gsc-delta{display:block;font-size:.65rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.seo-gsc-delta-positive{color:var(--green)}.seo-gsc-delta-negative{color:var(--red)}.seo-gsc-delta-neutral{color:var(--muted)}
+.seo-gsc-comparison{font-size:.75rem;color:var(--muted)}
+.seo-gsc-detail-grid .seo-gsc-delta{font-size:.8rem}.seo-gsc-previous{display:block;margin-top:.15rem}
+
+/* On-demand search queries stay inside the page editor. */
+.seo-query-panel{margin-bottom:.75rem}.seo-query-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.seo-query-toolbar button{font-size:.78rem;padding:.35rem .6rem}.seo-query-panel [data-seo-query-status]{margin-bottom:.5rem}.seo-query-results{max-height:19rem;overflow:auto;margin-bottom:.5rem}.seo-query-table{table-layout:fixed;width:100%}.seo-query-table th,.seo-query-table td{font-size:.76rem;padding:.4rem .3rem;overflow-wrap:anywhere}.seo-query-table th:first-child{width:44%}.seo-query-table th:not(:first-child),.seo-query-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.seo-query-table th{position:sticky;top:0}.seo-query-panel [hidden]{display:none}
+
+/* Internal links reuse the existing table notes and page details. */
+.seo-link-summary{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.65rem 0;font-size:.79rem}.seo-link-detail{margin-bottom:.7rem}.seo-link-detail>p{margin:.6rem 0}.seo-link-table{table-layout:fixed;width:100%}.seo-link-table th:first-child{width:50%}.seo-link-table th,.seo-link-table td{padding:.4rem .3rem;font-size:.76rem;overflow-wrap:anywhere}.seo-link-broken{color:var(--red)}.seo-link-redirect,.seo-link-unverified{color:#87580c}
+
+.seo-link-incoming{margin:.65rem 0;overflow-wrap:anywhere}.seo-link-incoming .seo-related-paths{max-height:10rem;overflow:auto;margin-top:.35rem}.seo-link-incoming small{display:block;margin-top:.25rem}
+
+/* Sitemap status and CSV export remain in the compact table toolbar. */
+.seo-sitemap-summary{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;font-size:.79rem}.seo-sitemap-summary>span{font-weight:650}.seo-sitemap-ok{color:var(--green)}.seo-sitemap-error{color:var(--red)}.seo-sitemap-warning{color:#87580c}.seo-sitemap-unknown{color:var(--muted)}.seo-csv-export{font-size:.78rem;padding:.35rem .65rem;white-space:nowrap}

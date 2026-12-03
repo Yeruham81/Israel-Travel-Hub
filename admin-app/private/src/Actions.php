@@ -108,13 +108,46 @@ function handle_action(array $user): never {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(seo_audit_page($root,$path,$paths),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);exit;
     }
+    if ($action === 'refresh_seo_queries') {
+        require_permission($user,'seo');
+        require_permission($user,'analytics');
+        require_once __DIR__.'/SeoSearchQueries.php';
+        $path=text_input('page_path',500);$days=seo_gsc_days($_POST['gsc_days']??28);
+        session_write_close();
+        header('Content-Type: application/json; charset=utf-8');
+        try {
+            $report=seo_query_refresh(dirname(__DIR__),seo_webroot(),$days,$path);
+            echo json_encode(seo_query_display($report),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
+        } catch (\Throwable $e) {
+            http_response_code(409);
+            echo json_encode(['error'=>'Search queries unavailable. Previous saved report is unchanged. Retry shortly.'],JSON_THROW_ON_ERROR);
+        }
+        exit;
+    }
+    if ($action === 'refresh_seo_index') {
+        require_permission($user,'seo');
+        require_permission($user,'analytics');
+        require_once __DIR__.'/SeoIndexInspection.php';
+        $path=text_input('page_path',500);
+        if (!seo_page_path($path)) throw new RuntimeException('Invalid inspection page.');
+        try {
+            $result=seo_index_refresh(dirname(__DIR__),seo_webroot(),$path);
+            if ($result['failed']) notice('Google inspection unavailable. Previous result retained.','error');
+            elseif ($result['updated']) notice('Google index inspection refreshed.');
+            elseif ($result['reason']==='recent') notice('Inspection already refreshed within the last five minutes.');
+            else notice('Daily inspection budget reached. Previous result retained.');
+        } catch (\Throwable $e) {
+            notice('Index inspection unavailable. Check reporting configuration or retry later.','error');
+        }
+        redirect('seo',['inspect'=>$path,'gsc_days'=>seo_gsc_days($_POST['gsc_days']??28)]);
+    }
     if ($action === 'refresh_seo_gsc') {
         require_permission($user,'seo');
         require_permission($user,'analytics');
         $days=seo_gsc_days($_POST['gsc_days']??28);
         try {
             $snapshot=seo_gsc_refresh(dirname(__DIR__),seo_webroot(),$days,new \DateTimeImmutable('now'));
-            notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.');
+            notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.'.(isset($snapshot['previous'])?' Previous period loaded.':' Previous period unavailable.').(($snapshot['sitemap_refreshed']??false)?' Sitemap status updated.':' Sitemap status unavailable; prior result retained.'));
         } catch (\Throwable $e) {
             // Never disclose remote responses, credentials or private file locations.
             notice('Search Console refresh unavailable. Existing saved report is unchanged. Check reporting configuration or retry after five minutes.','error');

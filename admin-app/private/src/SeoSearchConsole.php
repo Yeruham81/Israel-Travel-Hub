@@ -7,9 +7,10 @@ use DateTimeZone;
 use RuntimeException;
 
 require_once __DIR__.'/SeoInventory.php';
+require_once __DIR__.'/SeoSitemapStatus.php';
 
 const SEO_GSC_LIMIT=2500;
-const SEO_GSC_CACHE_LIMIT=1_048_576;
+const SEO_GSC_CACHE_LIMIT=2_097_152;
 
 function seo_gsc_allowed(array $user): bool {
     // Preserve the existing owner-only analytics access policy.
@@ -24,6 +25,14 @@ function seo_gsc_range(int $days,DateTimeImmutable $now): array {
     $to=$today->format('Y-m-d');
     $from=$today->modify('-'.(seo_gsc_days($days)-1).' days')->format('Y-m-d');
     return [$from,$to];
+}
+/** Compare adjacent inclusive calendar ranges in the provider timezone. */
+function seo_gsc_previous_range(string $from,string $to): array {
+    $zone=new DateTimeZone('America/Los_Angeles');
+    $start=new DateTimeImmutable($from,$zone);$end=new DateTimeImmutable($to,$zone);
+    if ($start>$end) throw new RuntimeException('Invalid comparison range.');
+    $days=(int)$start->diff($end)->days+1;
+    return [$start->modify('-'.$days.' days')->format('Y-m-d'),$start->modify('-1 day')->format('Y-m-d')];
 }
 function seo_gsc_property(string $private): ?string {
     require_once __DIR__.'/AnalyticsScheduler.php';
@@ -86,6 +95,20 @@ function seo_gsc_cache_read(string $private,int $days,string $property): ?array 
             if (!is_string($path)||!seo_page_path($path)||!is_array($m)) return null;
             $s['rows'][$path]=analytics_metrics('gsc',$m);
         }
+        // Old snapshots remain usable; a malformed comparison must never hide current data.
+        if (array_key_exists('previous',$s)) {
+            try {
+                $p=$s['previous'];[$expectedFrom,$expectedTo]=seo_gsc_previous_range($s['from'],$s['to']);
+                if (!is_array($p)||($p['from']??null)!==$expectedFrom||($p['to']??null)!==$expectedTo
+                    ||!is_bool($p['limited']??null)||!is_array($p['rows']??null)||count($p['rows'])>SEO_GSC_LIMIT) throw new RuntimeException('Invalid comparison.');
+                foreach ($p['rows'] as $path=>$m) {
+                    if (!is_string($path)||!seo_page_path($path)||!is_array($m)) throw new RuntimeException('Invalid comparison row.');
+                    $p['rows'][$path]=analytics_metrics('gsc',$m);
+                    if ((float)$p['rows'][$path]['clicks']>(float)$p['rows'][$path]['impressions']) throw new RuntimeException('Invalid comparison metrics.');
+                }
+                $s['previous']=$p;
+            } catch (\Throwable $e) { unset($s['previous']); }
+        }
         return $s;
     } catch (\Throwable $e) { return null; }
 }
@@ -103,6 +126,19 @@ function seo_gsc_cache_write(string $private,int $days,array $snapshot): void {
             throw new RuntimeException('Private GSC cache unavailable.');
         }
     } finally { if (is_file($temp)) @unlink($temp); }
+}
+/** One current and one adjacent previous query with a shared token. If the
+ * comparison fails, publish only the valid current report, never unrelated deltas. */
+function seo_gsc_paired_report(string $property,string $from,string $to,array $paths,string $token,callable $http): array {
+    $report=seo_gsc_report($property,$from,$to,$paths,$token,$http);
+    [$prevFrom,$prevTo]=seo_gsc_previous_range($from,$to);
+    try {
+        $report['previous']=['from'=>$prevFrom,'to'=>$prevTo]+seo_gsc_report($property,$prevFrom,$prevTo,$paths,$token,$http);
+    } catch (\Throwable $e) {
+        // A provider may not have history for the earlier interval.
+        $report['comparison_unavailable']=true;
+    }
+    return $report;
 }
 function seo_gsc_refresh(string $private,string $root,int $days,DateTimeImmutable $now): array {
     require_once __DIR__.'/AnalyticsScheduler.php';
@@ -124,9 +160,12 @@ function seo_gsc_refresh(string $private,string $root,int $days,DateTimeImmutabl
         rewind($lock);ftruncate($lock,0);fwrite($lock,(string)$now->getTimestamp());fflush($lock);
         $http=static fn(string $url,array $headers,?string $body): array=>analytics_http($url,$headers,$body,8);
         $token=analytics_google_token('gsc',$http);
-        $report=seo_gsc_report($property,$from,$to,$paths,$token,$http);
+        $report=seo_gsc_paired_report($property,$from,$to,$paths,$token,$http);
         $snapshot=['property'=>$property,'days'=>seo_gsc_days($days),'from'=>$from,'to'=>$to,'fetched_at'=>time()]+$report;
         seo_gsc_cache_write($private,$days,$snapshot);
+        // Sitemap status has its own cache and is not tied to the reporting period.
+        $snapshot['sitemap_refreshed']=seo_sitemap_status_refresh($private,$property,$token,
+            static fn(string $url,array $headers,?string $body): array=>analytics_http($url,$headers,$body,5));
         return $snapshot;
     } finally { flock($lock,LOCK_UN);fclose($lock); }
 }
@@ -137,4 +176,27 @@ function seo_gsc_format(?array $metrics,string $key): string {
         return number_format((float)$metrics[$key]*($key==='ctr'?100:1),2,'.',',').($key==='ctr'?'%':'');
     }
     return preg_replace('/\B(?=(\d{3})+(?!\d))/D',',',(string)$metrics[$key]);
+}
+
+
+/** Changes are relative for counts, percentage points for CTR, and raw position
+ * difference (lower is better). No reported row is not a measured zero. */
+function seo_gsc_delta(?array $current,?array $previous,string $key): ?array {
+    if ($current===null||$previous===null||!isset($current[$key],$previous[$key])) return null;
+    $a=(float)$current[$key];$b=(float)$previous[$key];
+    if (in_array($key,['ctr','position'],true)) {
+        if ((float)($current['impressions']??0)<=0||(float)($previous['impressions']??0)<=0) return null;
+        $delta=($a-$b)*($key==='ctr'?100:1);
+        $precision=$key==='ctr'?2:1;$unit=$key==='ctr'?' pp':'';
+    } elseif (in_array($key,['clicks','impressions'],true)) {
+        if ($b===0.0) {
+            if ($a===0.0) return ['label'=>'0%','state'=>'neutral','previous'=>seo_gsc_format($previous,$key)];
+            return ['label'=>'New','state'=>'positive','previous'=>seo_gsc_format($previous,$key)];
+        }
+        $delta=100*($a-$b)/$b;$precision=1;$unit='%';
+    } else return null;
+    $rounded=round($delta,$precision);
+    $label=($rounded>0?'+':($rounded<0?'−':'')).number_format(abs($rounded),$precision,'.',',').$unit;
+    $state=$rounded==0?'neutral':(($key==='position'?$rounded<0:$rounded>0)?'positive':'negative');
+    return ['label'=>$label,'state'=>$state,'previous'=>seo_gsc_format($previous,$key)];
 }

@@ -196,6 +196,55 @@ function initSeoEditor(editor) {
   update();
 }
 
+// Delegated handler also covers editors loaded into the dialog after initial page load.
+document.addEventListener('submit', async event => {
+  const form = event.target;
+  if (!form.matches('[data-seo-query-refresh]')) return;
+  event.preventDefault();
+  const panel = form.closest('[data-seo-query-panel]');
+  const button = form.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  const status = panel.querySelector('[data-seo-query-status]');
+  const tbody = panel.querySelector('[data-seo-query-rows]');
+  const results = panel.querySelector('[data-seo-query-results]');
+  const empty = panel.querySelector('[data-seo-query-empty]');
+  const metrics = ['query','clicks','impressions','ctr','position'];
+  button.disabled = true;
+  status.textContent = 'Loading search queries…';
+  panel.setAttribute('aria-busy','true');
+  try {
+    const response = await fetch('/admin/?page=seo', {method:'POST',body:new FormData(form),credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}});
+    if (!response.ok || !(response.headers.get('content-type') || '').includes('application/json')) throw new Error('Report unavailable');
+    const report = await response.json();
+    if (report.path !== panel.dataset.path || String(report.days) !== panel.dataset.days ||
+      typeof report.from !== 'string' || typeof report.to !== 'string' || typeof report.updated !== 'string' ||
+      typeof report.limited !== 'boolean' || !Array.isArray(report.rows) || report.rows.length > 50 ||
+      !report.rows.every(row => row && metrics.every(key => typeof row[key] === 'string'))) throw new Error('Invalid report');
+    const fragment = document.createDocumentFragment();
+    for (const row of report.rows) {
+      const tr = document.createElement('tr');
+      for (const key of metrics) {
+        const td = document.createElement('td');
+        td.textContent = row[key];
+        tr.append(td);
+      }
+      fragment.append(tr);
+    }
+    tbody.replaceChildren(fragment);
+    results.hidden = report.rows.length === 0;
+    empty.hidden = report.rows.length !== 0;
+    panel.querySelector('summary').textContent = 'Search queries (' + report.rows.length + ')';
+    panel.querySelector('[data-seo-query-period]').textContent = 'Reporting period: ' + report.from + ' – ' + report.to;
+    status.textContent = 'Updated ' + report.updated + (report.limited ? ' · Top 50 returned' : '');
+    button.textContent = 'Refresh queries';
+  } catch (error) {
+    status.textContent = 'Search queries unavailable. Existing displayed results retained. Retry shortly.';
+  } finally {
+    button.disabled = false;
+    panel.setAttribute('aria-busy','false');
+  }
+});
+
 let activeSeoDialog = null;
 let seoDialogRequest = null;
 function showSeoDialog(dialog, opener = null, direct = false) {

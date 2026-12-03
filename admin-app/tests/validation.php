@@ -197,6 +197,25 @@ verify(seo_list_filters(['sort'=>'robots'],seo_categories($seoPaths))['sort']===
 verify(file_get_contents($seoDir.'/index.html')===$hydratedHtml,'SEO inventory preserves exact published HTML bytes');
 $cats=seo_categories($seoPaths);
 verify($cats['home']==='Homepage' && $cats['guide']==='Guide' && seo_category('/terms-of-use/')==='legal','Categories derive from actual paths');
+verify($seoRows[0]['canonical']===[SEO_PUBLIC_ORIGIN.'/'],'Summary extracts canonical without a second HTML read');
+verify(in_array('canonical_missing',array_column(seo_list_notes($seoRows[1]),'code'),true),'Missing canonical flagged inline');
+verify(in_array('canonical_mismatch',array_column(seo_list_notes(array_replace($seoRows[0],['canonical'=>[SEO_PUBLIC_ORIGIN.'/guide/']])),'code'),true),'Mismatched canonical flagged inline');
+$shared=seo_list_cross_page_notes([
+    $seoRows[0],
+    array_replace($seoRows[1],['title'=>['ISRAEL & TRAVEL — CAFÉ'],'description'=>['Actual   description'],'canonical'=>[SEO_PUBLIC_ORIGIN.'/guide/']]),
+    $seoRows[2],
+    array_replace($seoRows[1],['path'=>'/ambiguous/','title'=>['ISRAEL & TRAVEL — CAFÉ','Other'],'description'=>[''],'canonical'=>[SEO_PUBLIC_ORIGIN.'/ambiguous/']]),
+]);
+verify(array_column($shared[0]['cross_page_notes'],'code')===['title_shared','description_shared'] && $shared[0]['cross_page_notes'][0]['related_paths']===['/guide/'],'Case and whitespace normalized across readable pages only');
+verify($shared[2]['cross_page_notes']===[] && $shared[3]['cross_page_notes']===[],'Unread and ambiguous values do not generate cross-page duplicates');
+$duplicateFiltered=seo_list_results($shared,seo_list_filters(['status'=>'duplicate','category'=>'guide'],$cats));
+verify($duplicateFiltered['total']===2,'Duplicate filter combines with category and covers shared and multiple tags');
+$unreadFiltered=seo_list_results($seoRows,seo_list_filters(['status'=>'unread'],$cats));
+verify($unreadFiltered['total']===2,'Unread status excludes readable pages');
+$noindexFiltered=seo_list_results($seoRows,seo_list_filters(['status'=>'noindex'],$cats));
+verify($noindexFiltered['total']===1 && $noindexFiltered['rows'][0]['path']==='/','Noindex status uses HTML directives only');
+verify(seo_list_filters(['status'=>['invalid']],$cats)['status']==='','Malformed status safely normalized');
+verify(seo_list_filters(['status'=>'invented'],$cats)['status']==='','Unknown status safely normalized');
 $filtered=seo_list_results($seoRows,seo_list_filters(['q'=>'CAFÉ'],$cats));
 verify($filtered['total']===1 && $filtered['rows'][0]['path']==='/','Case-insensitive metadata search');
 $filtered=seo_list_results($seoRows,seo_list_filters(['category'=>'guide'],$cats));
@@ -210,7 +229,7 @@ verify($paged['total']===60 && $paged['from']===26 && $paged['to']===50 && count
 $paged=seo_list_results($many,seo_list_filters(['p'=>99,'size'=>25],$cats));
 verify($paged['p']===3 && $paged['to']===60 && count($paged['rows'])===10,'Out-of-range page clamped');
 $bad=seo_list_filters(['q'=>[],'category'=>[],'sort'=>'invalid','dir'=>[],'size'=>999,'p'=>-1],$cats);
-verify($bad===['q'=>'','category'=>'','sort'=>'path','dir'=>'asc','size'=>25,'p'=>1],'Malformed filters safely normalized');
+verify($bad===['q'=>'','category'=>'','sort'=>'path','dir'=>'asc','size'=>25,'p'=>1,'status'=>''],'Malformed filters safely normalized');
 $preview=seo_preview_fields($seo);
 verify($preview===['title'=>'Israel & Travel — café','description'=>'Actual description','og_title'=>'Social title','og_description'=>'Social description'],'Preview starts from published values');
 verify(seo_preview_length('café')===4,'Preview counter handles Unicode');
@@ -267,7 +286,210 @@ $snapshot=['property'=>'sc-domain:israel-taxi.com','days'=>28,'from'=>'2026-12-0
 seo_gsc_cache_write($seoDir,28,$snapshot);
 verify(seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com')===$snapshot&&seo_gsc_cache_read($seoDir,7,'sc-domain:israel-taxi.com')===null,'Private period cache round trip');
 verify(seo_gsc_cache_read($seoDir,28,'sc-domain:foreign.example')===null,'Cache isolated by property');
+verify(seo_gsc_previous_range('2026-11-05','2026-12-02')===['2026-10-08','2026-11-04'],'Adjacent equal-length 28 day comparison');
+verify(seo_gsc_previous_range('2024-02-29','2024-03-06')===['2024-02-22','2024-02-28'],'Leap day and calendar comparison');
+$periodCalls=[];
+$paired=seo_gsc_paired_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) use (&$periodCalls) {
+    $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    $periodCalls[]=[$q['startDate'],$q['endDate']];
+    $previous=$q['startDate']==='2026-11-29';
+    return ['responseAggregationType'=>'byPage','rows'=>[
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>$previous?8:10,'impressions'=>$previous?80:100,'ctr'=>0.1,'position'=>$previous?7.25:5.25],
+    ]];
+});
+verify($periodCalls===[['2026-12-01','2026-12-02'],['2026-11-29','2026-11-30']],'Two bounded queries use adjacent non-overlapping periods');
+$pairedSnapshot=['property'=>'sc-domain:israel-taxi.com','days'=>28,'from'=>'2026-12-01','to'=>'2026-12-02','fetched_at'=>time()]+$paired;
+seo_gsc_cache_write($seoDir,28,$pairedSnapshot);
+verify(seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com')===$pairedSnapshot,'Paired cache round trip');
+$badComparison=$pairedSnapshot;$badComparison['previous']['from']='2026-11-28';
+seo_gsc_cache_write($seoDir,28,$badComparison);
+$readComparison=seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com');
+verify($readComparison['rows']===$pairedSnapshot['rows']&&!isset($readComparison['previous']),'Invalid comparison cannot hide current data');
+$current=$paired['rows']['/'];$previous=$paired['previous']['rows']['/'];
+verify(seo_gsc_delta($current,$previous,'clicks')===['label'=>'+25.0%','state'=>'positive','previous'=>'8'],'Relative click change');
+verify(seo_gsc_delta($current,$previous,'position')['label']==='−2.0'&&seo_gsc_delta($current,$previous,'position')['state']==='positive','Lower position is an improvement');
+verify(seo_gsc_delta(['ctr'=>0.125,'impressions'=>100],['ctr'=>0.1,'impressions'=>100],'ctr')['label']==='+2.50 pp','CTR uses percentage points');
+verify(seo_gsc_delta(['clicks'=>10],['clicks'=>0],'clicks')['label']==='New'&&seo_gsc_delta(['clicks'=>0],['clicks'=>0],'clicks')['label']==='0%','Explicit zero baseline handled without division by zero');
+verify(seo_gsc_delta(['clicks'=>0],['clicks'=>10],'clicks')['label']==='−100.0%'&&seo_gsc_delta(['clicks'=>0],['clicks'=>10],'clicks')['state']==='negative','Explicit decline');
+verify(seo_gsc_delta($current,null,'clicks')===null&&seo_gsc_delta(null,$previous,'impressions')===null&&seo_gsc_delta(['ctr'=>0,'impressions'=>0],$previous,'ctr')===null,'Missing rows and undefined CTR never fabricate deltas');
+$partial=seo_gsc_paired_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) {
+    $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    if ($q['startDate']==='2026-11-29') throw new AnalyticsRemoteError('http_400');
+    return ['responseAggregationType'=>'byPage','rows'=>[['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>10,'impressions'=>100,'ctr'=>0.1,'position'=>5.25]]];
+});
+verify($partial['comparison_unavailable']===true&&!isset($partial['previous'])&&$partial['rows']===$paired['rows'],'Previous period failure preserves valid current report');
+verify(seo_gsc_previous_range('2025-12-03','2026-12-02')===['2024-12-03','2025-12-02'],'365-day previous period remains adjacent');
+verify(seo_gsc_delta(['position'=>12,'impressions'=>100],['position'=>10,'impressions'=>100],'position')['state']==='negative','Higher numeric position is a decline');
 unlink(seo_gsc_cache_path($seoDir,28));
+require_once dirname(__DIR__).'/private/src/SeoIndexInspection.php';
+$indexFixture=['inspectionResult'=>['indexStatusResult'=>['verdict'=>'PASS','coverageState'=>'Submitted and indexed','googleCanonical'=>SEO_PUBLIC_ORIGIN.'/','indexingState'=>'INDEXING_ALLOWED','lastCrawlTime'=>'2026-12-02T10:00:00Z']]];
+$indexParsed=seo_index_parse($indexFixture);
+verify(seo_index_status($indexParsed)==='indexed' && seo_index_status(['verdict'=>'NEUTRAL'])==='excluded' && seo_index_status(['verdict'=>'NEUTRAL','robotsTxtState'=>'DISALLOWED'])==='error' && seo_index_status(['verdict'=>'FAIL'])==='error' && seo_index_status(['verdict'=>'VERDICT_UNSPECIFIED'])==='unknown' && seo_index_status(null)==='unchecked','Google index verdict distinct from HTML indexability and missing results');
+verify(rejects(fn()=>seo_index_parse([])) && rejects(fn()=>seo_index_parse(['inspectionResult'=>['indexStatusResult'=>['verdict'=>[]]]])),'Malformed inspection result rejected');
+$indexMock=static function($url,$headers,$body) use ($indexFixture) {
+    $request=json_decode($body,true,16,JSON_THROW_ON_ERROR);
+    verify($url===SEO_INDEX_ENDPOINT && $request['siteUrl']===SEO_INDEX_PROPERTY && str_starts_with($request['inspectionUrl'],SEO_PUBLIC_ORIGIN.'/') && in_array('Authorization: Bearer fixture',$headers,true),'Fixed inspection endpoint, property and OAuth scope');
+    return $indexFixture;
+};
+verify(seo_index_inspect(SEO_INDEX_PROPERTY,'/',$seoPaths,'fixture',$indexMock)===$indexParsed,'Inspection request parsed');
+verify(rejects(fn()=>seo_index_inspect(SEO_INDEX_PROPERTY,'/admin/',$seoPaths,'fixture',static fn()=>throw new \LogicException('Unexpected remote request'))),'Invalid page rejected before network');
+verify(rejects(fn()=>seo_index_inspect('sc-domain:foreign.example','/',$seoPaths,'fixture',static fn()=>throw new \LogicException('Unexpected remote request'))),'Foreign property rejected before network');
+file_put_contents($seoDir.'/analytics-schedule.json',json_encode(['enabled'=>true,'ga4'=>'123','gsc'=>SEO_INDEX_PROPERTY,'bing'=>'https://israel-taxi.com/','tp-stats'=>'12345','awin-publisher'=>'123456','awin-regions'=>['GB']],JSON_THROW_ON_ERROR));
+$indexNow=new \DateTimeImmutable('now');
+$indexRefresh=seo_index_refresh($seoDir,$seoDir,null,$indexMock,static fn($http)=>'fixture',$indexNow);
+$indexCache=seo_index_cache_read($seoDir);
+verify($indexRefresh['updated']===4 && $indexCache['attempts']===4 && count($indexCache['rows'])===4,'Daily batch stores only current sitemap snapshots and persists attempt budget');
+verify((fileperms($seoDir.'/seo-index-inspection.json')&0777)===0600,'Index cache private file permissions');
+$indexRecent=seo_index_refresh($seoDir,$seoDir,'/',static fn()=>throw new \LogicException('Unexpected refresh'),static fn()=>throw new \LogicException('Unexpected token'),$indexNow);
+verify($indexRecent['reason']==='recent','Manual refresh cooldown');
+$oldIndex=$indexCache['rows']['/'];
+$future=$indexNow->modify('+10 minutes');
+$indexFailure=seo_index_refresh($seoDir,$seoDir,'/',static fn()=>throw new AnalyticsRemoteError('http_429'),static fn()=> 'fixture',$future);
+$indexAfter=seo_index_cache_read($seoDir);
+verify($indexFailure['failed']===1 && $indexAfter['rows']['/']===$oldIndex,'Remote failure preserves last known index result');
+$indexAfter['day']=seo_index_budget_day($future);$indexAfter['attempts']=SEO_INDEX_DAILY_LIMIT;seo_index_cache_write($seoDir,$indexAfter);
+$budget=seo_index_refresh($seoDir,$seoDir,'/',static fn()=>throw new \LogicException('Unexpected request'),static fn()=>throw new \LogicException('Unexpected token'),$future);
+verify($budget['updated']===0,'Exhausted daily budget stops refresh');
+$indexRows=$seoRows;$indexRows[0]['index_status']='indexed';
+$indexFilters=seo_list_filters([],$cats);$indexFilters['index_status']='indexed';
+verify(seo_list_results($indexRows,$indexFilters)['total']===1 && seo_index_filter(['indexed'])==='','Index filter applied before pagination');
+require_once dirname(__DIR__).'/private/src/SeoSearchQueries.php';
+$queryFixture=['responseAggregationType'=>'byPage','rows'=>[
+    ['keys'=>['airport taxi'], 'clicks'=>4,'impressions'=>80,'ctr'=>0.05,'position'=>12.3],
+    ['keys'=>['<example> café'], 'clicks'=>12,'impressions'=>120,'ctr'=>0.1,'position'=>6.4],
+    ['keys'=>['ben gurion transfer'], 'clicks'=>4,'impressions'=>90,'ctr'=>4/90,'position'=>9],
+]];
+$queryParsed=seo_query_parse($queryFixture);
+verify(array_column($queryParsed['rows'],'query')===['<example> café','ben gurion transfer','airport taxi']&&!$queryParsed['limited'],'Queries sorted by clicks then impressions, Unicode and literal markup retained as text');
+verify(seo_query_parse(['responseAggregationType'=>'byPage'])===['rows'=>[],'limited'=>false],'Empty query report distinct from failure');
+verify(rejects(fn()=>seo_query_parse(['responseAggregationType'=>'byProperty','rows'=>[]])),'Wrong query aggregation rejected');
+verify(rejects(fn()=>seo_query_parse(['responseAggregationType'=>'byPage','rows'=>[$queryFixture['rows'][0],$queryFixture['rows'][0]]])),'Duplicate query rejected');
+$badQuery=$queryFixture;$badQuery['rows'][0]['clicks']=81;
+verify(rejects(fn()=>seo_query_parse($badQuery)),'Impossible query metrics rejected');
+$queryMock=static function($url,$headers,$body) use ($queryFixture) {
+    $q=json_decode($body,true,16,JSON_THROW_ON_ERROR);
+    verify(str_contains($url,'sc-domain%3Aisrael-taxi.com/searchAnalytics/query')&&in_array('Authorization: Bearer fixture',$headers,true),'Existing fixed property and token');
+    verify($q['dimensions']===['query']&&$q['type']==='web'&&$q['aggregationType']==='auto'&&$q['dataState']==='all'&&$q['rowLimit']===50,'Bounded query request');
+    verify($q['dimensionFilterGroups']===[['groupType'=>'and','filters'=>[['dimension'=>'page','operator'=>'equals','expression'=>SEO_PUBLIC_ORIGIN.'/']]]],'Exact sitemap page filter');
+    verify($q['startDate']==='2026-12-01'&&$q['endDate']==='2026-12-02','Query dates match saved performance report');
+    return $queryFixture;
+};
+verify(rejects(fn()=>seo_query_report(SEO_INDEX_PROPERTY,'/admin/',$seoPaths,'2026-12-01','2026-12-02','fixture',static fn()=>throw new \LogicException('Unexpected network'))),'Unlisted query page rejected before network');
+verify(rejects(fn()=>seo_query_report('sc-domain:foreign.example','/',$seoPaths,'2026-12-01','2026-12-02','fixture',static fn()=>throw new \LogicException('Unexpected network'))),'Foreign query property rejected before network');
+seo_gsc_cache_write($seoDir,28,$pairedSnapshot);
+$queryNow=new \DateTimeImmutable('now');
+$querySnapshot=seo_query_refresh($seoDir,$seoDir,28,'/',$queryMock,static fn()=> 'fixture',$queryNow);
+verify($querySnapshot['rows']===$queryParsed['rows']&&seo_query_cache_read($seoDir,28,'/',SEO_INDEX_PROPERTY)===$querySnapshot,'Query snapshot round trip');
+verify(seo_query_cache_read($seoDir,7,'/',SEO_INDEX_PROPERTY)===null&&seo_query_cache_read($seoDir,28,'/guide/',SEO_INDEX_PROPERTY)===null,'Cache isolated by period and path');
+verify((fileperms(seo_query_cache_path($seoDir,28,'/'))&0777)===0600,'Query cache is private');
+verify(seo_query_display($querySnapshot)['rows'][0]===['query'=>'<example> café','clicks'=>'12','impressions'=>'120','ctr'=>'10.00%','position'=>'6.40'],'Query display metrics and literal text');
+verify(seo_query_refresh($seoDir,$seoDir,28,'/',static fn()=>throw new \LogicException('Unexpected request'),static fn()=>throw new \LogicException('Unexpected token'),$queryNow)===$querySnapshot,'Fresh query cache reused without network');
+verify(rejects(fn()=>seo_query_refresh($seoDir,$seoDir,28,'/',static fn()=>throw new AnalyticsRemoteError('http_429'),static fn()=> 'fixture',$queryNow->modify('+10 minutes'))),'Remote query refresh failure reported');
+verify(seo_query_cache_read($seoDir,28,'/',SEO_INDEX_PROPERTY)===$querySnapshot,'Remote failure preserves previous query snapshot');
+unlink(seo_query_cache_path($seoDir,28,'/'));unlink($seoDir.'/seo-query-refresh.lock');unlink(seo_gsc_cache_path($seoDir,28));
+unlink($seoDir.'/seo-index-inspection.json');unlink($seoDir.'/seo-index-inspection.lock');unlink($seoDir.'/analytics-schedule.json');
+
+require_once dirname(__DIR__).'/private/src/SeoInternalLinks.php';
+foreach ([
+    ['/guide/','/','/guide/'],
+    ['../guide/?utm_source=fixture#top','/other/','/guide/'],
+    ['child','/guide/','/guide/child'],
+    ['https://www.israel-taxi.com/guide/','/','/guide/'],
+    ['//israel-taxi.com/guide/','/','/guide/'],
+    ['https://foreign.example/guide/','/',null],
+    ['https://www.israel-taxi.com@foreign.example/guide/','/',null],
+    ['https://foreign.example@www.israel-taxi.com/guide/','/',null],
+    ['https://www.israel-taxi.com:8443/guide/','/',null],
+    ['//foreign.example/guide/','/',null],
+    ['/admin/','/',null],['/api/submit/','/',null],['/logout/','/',null],
+    ['/images/map.webp','/',null],['/%2e%2e/admin/','/',null],['/private-admin/','/',null],
+    ['#top','/',null],['?x=1','/',null],['mailto:info@example.com','/',null],
+    ['javascript:alert(1)','/',null],['/guide\\other/','/',null],
+] as [$href,$source,$expected]) verify(seo_link_resolve($href,$source)===$expected,'Safe link resolution: '.$href);
+$linkHtml='<!doctype html><html><head><title>Links</title></head><body>'.
+    '<a href="/guide/">Guide</a><a href="/guide/?utm_source=x#top">Duplicate</a>'.
+    '<a href="/missing/">Missing</a><a href="/old">Old</a><a href="/blocked/">Blocked</a><a href="/slow/">Slow</a>'.
+    '<a href="https://foreign.example/">External</a><a href="/admin/">Protected</a><a href="/">Self</a></body></html>';
+verify(seo_link_extract($linkHtml,'/')===['/blocked/','/guide/','/missing/','/old','/slow/'],'Unique observed local targets only');
+verify(rejects(fn()=>seo_link_extract(str_replace('</head>','<base href="https://foreign.example/"></head>',$linkHtml),'/')),'Unsupported base URL cannot invent targets');
+$linkOriginal=file_get_contents($seoDir.'/index.html');$guideOriginal=file_get_contents($seoDir.'/guide/index.html');
+file_put_contents($seoDir.'/index.html',$linkHtml);
+file_put_contents($seoDir.'/guide/index.html','<!doctype html><html><head><title>Guide</title></head><body><a href="../missing/">Missing</a><a href="/">Home</a></body></html>');
+$linkGraph=seo_link_graph($seoDir,$seoPaths);
+verify(count($linkGraph['sources'])===2&&!array_key_exists('/missing/',$linkGraph['sources'])&&count($linkGraph['targets'])===6,'Unread sources omitted; shared targets deduplicated');
+$linkCalls=[];
+$linkNow=time();
+$linkResult=seo_link_refresh($seoDir,$seoDir,static function($url) use (&$linkCalls) {
+    verify(str_starts_with($url,SEO_PUBLIC_ORIGIN.'/'),'Probe fixed canonical host');
+    $path=substr($url,strlen(SEO_PUBLIC_ORIGIN));$linkCalls[]=$path;
+    return ['code'=>match($path){'/missing/'=>404,'/old'=>301,'/blocked/'=>403,'/slow/'=>0,default=>200}];
+},$linkNow);
+verify($linkResult['checked']===6&&count(array_unique($linkCalls))===6&&$linkResult['pending']===0,'One probe per unique target');
+$linkSnapshot=seo_link_cache_read($seoDir,$seoPaths,null);
+verify($linkSnapshot!==null&&(fileperms($seoDir.'/seo-internal-links.json')&0777)===0600,'Private link cache round trip');
+$linkHome=seo_link_page_results($linkSnapshot,'/');
+verify(array_column($linkHome['broken'],'path')===['/missing/']&&array_column($linkHome['redirect'],'path')===['/old']&&count($linkHome['unverified'])===2&&count($linkHome['available'])===1,'404, redirects, temporary and access errors remain distinct');
+verify(seo_link_state(['code'=>410])==='broken'&&seo_link_state(['code'=>500])==='unverified'&&seo_link_state(null)==='unchecked','HTTP status classification');
+verify(seo_link_page_results($linkSnapshot,'/missing/')===null,'Unscanned source is not a clean source');
+verify(seo_link_cache_read($seoDir,$seoPaths,str_repeat('a',40))===null,'New deployment invalidates old results');
+$linkRows=$seoRows;$linkRows[0]['link_notes']=seo_link_notes($linkHome);
+verify(seo_list_results($linkRows,seo_list_filters(['status'=>'link_broken'],$cats))['total']===1,'Broken links filter matches affected source');
+verify(seo_link_refresh($seoDir,$seoDir,static fn()=>throw new \LogicException('Unexpected probe'),$linkNow)['checked']===0,'Fresh link results reused');
+$partialIncoming=seo_link_incoming($linkSnapshot,$seoPaths,$linkNow);
+verify($partialIncoming['/missing/']['count']===2&&!$partialIncoming['/linked/']['complete']&&!$partialIncoming['/linked/']['orphan'],'Partial scan shows observed referring pages but never asserts orphans');
+$incomingPaths=['/','/guide/','/other/','/orphan/'];
+$incomingFixture=['scanned_at'=>$linkNow,'sources'=>[
+    '/'=>['/guide/','/guide','/'],
+    '/guide/'=>['/other/','/other','/guide'],
+    '/other/'=>['/guide'],
+    '/orphan/'=>['/orphan/'],
+]];
+$incoming=seo_link_incoming($incomingFixture,$incomingPaths,$linkNow);
+verify($incoming['/guide/']['sources']===['/','/other/']&&$incoming['/guide/']['count']===2,'Incoming counts distinct referring pages; slash variants and self-links do not inflate counts');
+verify($incoming['/other/']['sources']===['/guide/']&&$incoming['/orphan/']['orphan']&&!$incoming['/']['orphan'],'Complete scan detects orphan candidates and exempts homepage');
+verify(seo_link_incoming_notes($incoming['/orphan/'])[0]['code']==='link_orphan'&&seo_link_incoming_notes($incoming['/guide/'])===[],'Only orphan candidates produce incoming-link warning');
+$stale=seo_link_incoming($incomingFixture,$incomingPaths,$linkNow+172801);
+verify(!$stale['/orphan/']['orphan']&&!$stale['/orphan/']['complete'],'Stale scan cannot assert orphan status');
+$absent=seo_link_incoming(null,$incomingPaths,$linkNow);
+verify(!$absent['/orphan/']['orphan']&&!$absent['/orphan/']['complete'],'Missing scan cannot assert orphan status');
+$orphanRows=$seoRows;$orphanRows[1]['link_notes']=seo_link_incoming_notes($incoming['/orphan/']);
+verify(seo_list_results($orphanRows,seo_list_filters(['status'=>'link_orphan'],$cats))['total']===1,'Incoming link warning filter selects candidate sources');
+
+unlink($seoDir.'/seo-internal-links.json');unlink($seoDir.'/seo-internal-links.lock');
+file_put_contents($seoDir.'/index.html',$linkOriginal);file_put_contents($seoDir.'/guide/index.html',$guideOriginal);
+
+require_once dirname(__DIR__).'/private/src/SeoSitemapStatus.php';
+require_once dirname(__DIR__).'/private/src/SeoPageExport.php';
+$sitemapFixture=['path'=>SEO_SITEMAP_URL,'isPending'=>false,'isSitemapsIndex'=>false,'lastDownloaded'=>'2026-12-02T11:22:33.123Z','errors'=>'0','warnings'=>'0','contents'=>[['type'=>'web','submitted'=>'120','indexed'=>'999'],['type'=>'image','submitted'=>'30']]];
+$sitemapParsed=seo_sitemap_status_parse($sitemapFixture);
+verify($sitemapParsed===['pending'=>false,'last_downloaded'=>'2026-12-02T11:22:33Z','errors'=>0,'warnings'=>0,'submitted'=>120]&&seo_sitemap_status_label($sitemapParsed)['label']==='Success','Sitemap reports web submissions, not deprecated indexed count');
+verify(seo_sitemap_status_label(array_replace($sitemapParsed,['pending'=>true]))['label']==='Pending'&&seo_sitemap_status_label(array_replace($sitemapParsed,['errors'=>1]))['label']==='Errors'&&seo_sitemap_status_label(array_replace($sitemapParsed,['warnings'=>1]))['label']==='Warnings'&&seo_sitemap_status_label(null)['label']==='Not checked','Sitemap status distinctions');
+verify(rejects(fn()=>seo_sitemap_status_parse(array_replace($sitemapFixture,['path'=>'https://foreign.example/sitemap.xml'])))&&rejects(fn()=>seo_sitemap_status_parse(array_replace($sitemapFixture,['errors'=>'-1']))),'Foreign sitemap and invalid counts rejected');
+verify(seo_sitemap_status_parse(array_replace($sitemapFixture,['contents'=>[]]))['submitted']===null,'Missing web count not zero');
+$sitemapMock=static function($url,$headers,$body) use ($sitemapFixture) {
+    verify($url==='https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aisrael-taxi.com/sitemaps/'.rawurlencode(SEO_SITEMAP_URL)&&$body===null&&in_array('Authorization: Bearer fixture',$headers,true),'Read-only exact sitemap GET');
+    return $sitemapFixture;
+};
+verify(seo_sitemap_status_refresh($seoDir,SEO_SITEMAP_PROPERTY,'fixture',$sitemapMock),'Sitemap status refresh');
+$sitemapSaved=seo_sitemap_status_cache_read($seoDir,SEO_SITEMAP_PROPERTY);
+verify($sitemapSaved['submitted']===120&&(fileperms($seoDir.'/seo-sitemap-status.json')&0777)===0600,'Private sitemap cache');
+verify(!seo_sitemap_status_refresh($seoDir,SEO_SITEMAP_PROPERTY,'fixture',static fn()=>throw new AnalyticsRemoteError('http_503'))&&seo_sitemap_status_cache_read($seoDir,SEO_SITEMAP_PROPERTY)===$sitemapSaved,'Failed sitemap refresh preserves previous status');
+unlink($seoDir.'/seo-sitemap-status.json');
+$exportRows=seo_list_enrich($seoRows,null,seo_link_incoming(null,$seoPaths),true,$pairedSnapshot,null);
+$csvRows=seo_list_matches($exportRows,seo_list_filters(['sort'=>'path','dir'=>'asc'],$cats,true));
+verify(count($csvRows)===count($seoRows),'CSV matching uses full filtered inventory');
+verify(count(seo_list_matches($exportRows,seo_list_filters(['q'=>'no-such-test-page'],$cats,true)))===0,'CSV respects text filters');
+$csvRows[0]['title']=['=HYPERLINK("https://example.com")'];$csvRows[0]['description']=['café, quoted "text"'];
+$csv= fopen('php://temp','w+b');write_seo_pages_csv($csv,$csvRows,true,$pairedSnapshot);rewind($csv);
+verify(fread($csv,3)==="\xEF\xBB\xBF",'CSV UTF-8 BOM');
+$csvHeader=fgetcsv($csv,0,',','"','');$csvFirst=fgetcsv($csv,0,',','"','');
+verify(count($csvHeader)===count($csvFirst)&&$csvFirst[2]==="'".'=HYPERLINK("https://example.com")'&&$csvFirst[4]==='café, quoted "text"','CSV formula protection and quoting');
+$csvMap=array_combine($csvHeader,$csvFirst);
+verify($csvMap['Clicks']==='10'&&$csvMap['Previous Clicks']==='8'&&$csvMap['CTR (%)']==='10'&&$csvMap['Google index status']==='Not checked','CSV numeric values and previous period');
+fclose($csv);
+$restricted=fopen('php://temp','w+b');write_seo_pages_csv($restricted,$csvRows,false,null);rewind($restricted);fread($restricted,3);$restrictedHeader=fgetcsv($restricted,0,',','"','');verify(!in_array('Clicks',$restrictedHeader,true)&&!in_array('Google index status',$restrictedHeader,true),'CSV excludes owner-only data for other SEO roles');fclose($restricted);
+verify(seo_csv_metric(null,'clicks')===''&&seo_csv_metric(['clicks'=>0],'clicks')==='0','Missing and zero CSV metrics distinct');
+
 $gscRows=$seoRows;
 foreach ($gscRows as &$gscRow) $gscRow['gsc']=$report['rows'][$gscRow['path']]??null;
 unset($gscRow);
