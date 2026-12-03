@@ -116,6 +116,12 @@ $originOnly=$fareViewSnapshot;unset($originOnly['public_status'],$originOnly['pu
 verify(fare_publication_state($originOnly,'jerusalem',null,[],$fareNow)['state']==='unknown','Origin-only snapshot cannot establish public publication');
 $publicFailure=$publishedFare;$publicFailure['amounts']['jerusalem']=$newFare;$publicFailure['public_status']='failed';unset($publicFailure['public_verified_at']);
 verify(fare_publication_state($publicFailure,'jerusalem',$fareSaved,[],$fareNow+120)['label']==='Public verification failed','Public mismatch prevents Published despite verified origin');
-verify(fare_publication_state(null,'jerusalem',$fareSaved,['fare_deploy_target'=>$newFareCommit],$fareNow)['label']==='Deploying','Exact upload marker identifies deployment');
-verify(fare_publication_state(null,'jerusalem',$fareSaved,['fare_deploy_target'=>$fareHead],$fareNow)['label']!=='Deploying','Unrelated upload marker ignored');
+verify(fare_publication_state(null,'jerusalem',$fareSaved,['fare_deploy'=>['commit'=>$newFareCommit,'id'=>123,'attempt'=>1]],$fareNow)['label']==='Deploying','Exact upload marker identifies deployment');
+verify(fare_publication_state(null,'jerusalem',$fareSaved,['fare_deploy'=>['commit'=>$fareHead,'id'=>123,'attempt'=>1]],$fareNow)['label']!=='Deploying','Unrelated upload marker ignored');
 verify(str_contains($fareOwnerHtml,'fare-status-published')&&str_contains($fareOwnerHtml,'Verified at')&&str_contains($fareOwnerHtml,'data-fare-poll="0"'),'Verified public status is green and stops polling');
+
+$deployFailed=$fareRun;$deployFailed['file']='deploy-hostinger-premium.yml';
+$deployEvidence=['fare_deploy'=>['commit'=>$newFareCommit,'id'=>123,'attempt'=>1],'connected'=>true,'stale'=>false,'runs'=>[$deployFailed]];
+verify(fare_publication_state(null,'jerusalem',$fareSaved,$deployEvidence,$fareNow)['label']==='Deployment failed or stopped','Exact deployment failure identified');
+$deployEvidence['runs'][0]['attempt']=2;
+verify(fare_publication_state(null,'jerusalem',$fareSaved,$deployEvidence,$fareNow)['label']==='Deploying','Unmatched deployment attempt does not establish failure');
