@@ -94,6 +94,13 @@ jobs:
           php -r 'require "admin-app/private/src/Core.php"; \ITH\Admin\db()->exec("ALTER TABLE admin_users DROP COLUMN full_name, DROP COLUMN email, DROP COLUMN must_change_password, DROP COLUMN password_changed_at, DROP COLUMN deleted_at");'
           php admin-app/private/bin/migrate-user-access.php
           php admin-app/private/bin/migrate-user-access.php
+      - name: Verify audit migration preserves historical records
+        run: |
+          set -euo pipefail
+          php -r 'require "admin-app/private/src/Core.php"; $p=\ITH\Admin\db(); $p->exec("ALTER TABLE admin_audit MODIFY COLUMN item_id VARCHAR(100) NULL, DROP INDEX ix_audit_action"); \ITH\Admin\audit(null,"upsert","seo","/migration-fixture/");'
+          php admin-app/private/bin/migrate-audit-trail.php
+          php admin-app/private/bin/migrate-audit-trail.php
+          php -r 'require "admin-app/private/src/Core.php"; if (!\ITH\Admin\query_one("SELECT id FROM admin_audit WHERE item_id=?",["/migration-fixture/"])) exit(1);'
       - name: Exercise authentication, permissions, inbox and dashboard
         run: php admin-app/tests/mysql-integration.php
 
