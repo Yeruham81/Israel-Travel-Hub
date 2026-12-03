@@ -266,7 +266,7 @@ function notification_tick(string $private,array $rawSettings,array $mailConfig,
         $state=notification_reserve($state,$actions,$now);
         if (!notification_state_write($path,$state)) return ['status'=>'storage','count'=>0];
         [$subject,$body]=notification_message($actions,$now);
-        try {$result=$send($mailConfig,$settings['recipient'],$subject,$body);}
+        try {$result=$send($mailConfig,$settings['recipient'],$subject,$body,$actions);}
         catch (\Throwable $e) {$result='unconfirmed';}
         if (!is_string($result)) $result='unconfirmed';
         $state=notification_complete($state,$actions,$result,$now);
