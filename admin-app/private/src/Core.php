@@ -11,6 +11,16 @@ const ADMIN_REFERRER_POLICY = 'same-origin';
 
 final class CsrfRejected extends RuntimeException {}
 
+/** Best-effort fixed-code journal; safe during a database outage or rolling deploy. */
+function technical_event(string $code): void {
+    try {
+        $file=__DIR__.'/TechnicalLog.php';
+        if (!is_file($file)) return;
+        require_once $file;
+        if (!technical_record($code)) error_log('ITH technical incident journal unavailable.');
+    } catch (\Throwable $e) { error_log('ITH technical incident journal unavailable.'); }
+}
+
 function config(): array {
     static $config = null;
     if ($config !== null) return $config;
@@ -180,7 +190,7 @@ function audit(?int $userId, string $action, string $module, ?string $item = nul
 /** External writes cannot be rolled back by MySQL. Never misreport their outcome. */
 function audit_best_effort(?int $actor,string $action,string $module,?string $item=null,array $details=[]): bool {
     try { audit($actor,$action,$module,$item,$details);return true; }
-    catch (\Throwable $e) { error_log('ITH audit recording unavailable: '.$module.'/'.$action);return false; }
+    catch (\Throwable $e) { technical_event('audit_unavailable');error_log('ITH audit recording unavailable: '.$module.'/'.$action);return false; }
 }
 /** Bound anonymous/security traffic globally; only fixed codes and known account IDs are recorded. */
 function audit_security(?int $actor,string $action,string $module='users',?string $target=null): void {
@@ -199,7 +209,7 @@ function audit_security(?int $actor,string $action,string $module='users',?strin
             }
             audit($actor,$action,$module,$target);
         } finally { $pdo->query("SELECT RELEASE_LOCK('ith_admin_security_audit')"); }
-    } catch (\Throwable $e) { error_log('ITH security audit unavailable.'); }
+    } catch (\Throwable $e) { technical_event('audit_unavailable');error_log('ITH security audit unavailable.'); }
 }
 function audit_access_denied(array $user,string $module): void {
     audit_security(isset($user['id'])?(int)$user['id']:null,'access_denied',$module);
