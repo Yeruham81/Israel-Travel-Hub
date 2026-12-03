@@ -6,25 +6,34 @@ namespace ITH\Admin;
  * Explicit, closed allowlist of edit-ready values.
  *
  * Layout, route structure, and published fallback amounts are owned by
- * src/data/transport-basics.ts in GitHub. The admin never executes arbitrary
+ * airport-fares.json in this directory, also imported by transport-basics.ts.
+ * The admin never executes arbitrary
  * content, changes markup, or modifies files in public_html.
  *
  * CI checks that these baseline amounts exactly match the current website.
  */
 function airport_starting_fare_registry(): array {
-    return [
-        'tel-aviv' => ['label' => 'Tel Aviv & Jaffa', 'amount' => 330, 'path' => '/travel-blog/ben-gurion-airport-to-tel-aviv/'],
-        'jerusalem' => ['label' => 'Jerusalem', 'amount' => 550, 'path' => '/travel-blog/ben-gurion-airport-to-jerusalem/'],
-        'haifa' => ['label' => 'Haifa', 'amount' => 930, 'path' => '/travel-blog/ben-gurion-airport-to-haifa/'],
-        'dead-sea' => ['label' => 'Ein Bokek · Dead Sea', 'amount' => 1300, 'path' => '/travel-blog/ben-gurion-airport-to-ein-bokek/'],
-        'raanana' => ['label' => 'Ra’anana', 'amount' => 340, 'path' => '/airport-transfers/'],
-        'herzliya' => ['label' => 'Herzliya', 'amount' => 340, 'path' => '/airport-transfers/'],
-        'netanya' => ['label' => 'Netanya', 'amount' => 450, 'path' => '/airport-transfers/'],
-        'ashdod' => ['label' => 'Ashdod', 'amount' => 480, 'path' => '/airport-transfers/'],
-        'caesarea' => ['label' => 'Caesarea', 'amount' => 630, 'path' => '/airport-transfers/'],
-        'nazareth' => ['label' => 'Nazareth', 'amount' => 950, 'path' => '/airport-transfers/'],
-        'eilat' => ['label' => 'Eilat', 'amount' => 2700, 'path' => '/airport-transfers/'],
+    $file=__DIR__.'/airport-fares.json';
+    $raw=is_file($file)&&!is_link($file)?file_get_contents($file,false,null,0,4097):false;
+    if(!is_string($raw)||strlen($raw)>4096) throw new \RuntimeException('Airport fare registry unavailable.');
+    try {$amounts=json_decode($raw,true,4,JSON_THROW_ON_ERROR);}
+    catch (\Throwable $e) {throw new \RuntimeException('Airport fare registry invalid.');}
+    $catalog = [
+        'tel-aviv' => ['label' => 'Tel Aviv & Jaffa', 'amount' => $amounts['tel-aviv'] ?? null, 'path' => '/travel-blog/ben-gurion-airport-to-tel-aviv/'],
+        'jerusalem' => ['label' => 'Jerusalem', 'amount' => $amounts['jerusalem'] ?? null, 'path' => '/travel-blog/ben-gurion-airport-to-jerusalem/'],
+        'haifa' => ['label' => 'Haifa', 'amount' => $amounts['haifa'] ?? null, 'path' => '/travel-blog/ben-gurion-airport-to-haifa/'],
+        'dead-sea' => ['label' => 'Ein Bokek · Dead Sea', 'amount' => $amounts['dead-sea'] ?? null, 'path' => '/travel-blog/ben-gurion-airport-to-ein-bokek/'],
+        'raanana' => ['label' => 'Ra’anana', 'amount' => $amounts['raanana'] ?? null, 'path' => '/airport-transfers/'],
+        'herzliya' => ['label' => 'Herzliya', 'amount' => $amounts['herzliya'] ?? null, 'path' => '/airport-transfers/'],
+        'netanya' => ['label' => 'Netanya', 'amount' => $amounts['netanya'] ?? null, 'path' => '/airport-transfers/'],
+        'ashdod' => ['label' => 'Ashdod', 'amount' => $amounts['ashdod'] ?? null, 'path' => '/airport-transfers/'],
+        'caesarea' => ['label' => 'Caesarea', 'amount' => $amounts['caesarea'] ?? null, 'path' => '/airport-transfers/'],
+        'nazareth' => ['label' => 'Nazareth', 'amount' => $amounts['nazareth'] ?? null, 'path' => '/airport-transfers/'],
+        'eilat' => ['label' => 'Eilat', 'amount' => $amounts['eilat'] ?? null, 'path' => '/airport-transfers/'],
     ];
+    if(!is_array($amounts)||count($amounts)!==count($catalog)||array_diff_key($amounts,$catalog)||array_diff_key($catalog,$amounts)) throw new \RuntimeException('Airport fare registry route set invalid.');
+    foreach($catalog as $r) if(!is_int($r['amount'])||$r['amount']<100||$r['amount']>15000) throw new \RuntimeException('Airport fare registry amount invalid.');
+    return $catalog;
 }
 
 function fare_record(string $id): array {
