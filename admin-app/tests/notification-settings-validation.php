@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 require_once dirname(__DIR__).'/private/src/NotificationReport.php';
 
-$now=time()-86400;
+$now=(new \DateTimeImmutable('today',new \DateTimeZone('Asia/Jerusalem')))->modify('-2 days')->setTime(12,0)->getTimestamp();
 $defaults=notification_defaults();
 verify(!$defaults['enabled']&&$defaults['only_errors']&&$defaults['report_time']==='08:00','Automatic notifications default off');
 $input=['revision'=>'0','recipient'=>'owner@example.test','interval_hours'=>'6','report_time'=>'00:00','critical'=>'1','daily'=>'1','recovery'=>'1','only_errors'=>'1','enabled'=>'1'];
