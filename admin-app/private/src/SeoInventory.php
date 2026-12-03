@@ -263,7 +263,7 @@ function seo_list_cross_page_notes(array $rows): array {
     return $rows;
 }
 function seo_list_status_options(): array {
-    return [''=>'All pages','issues'=>'Any issue','ok'=>'No detected issues','title_length'=>'Title length','description_length'=>'Description length','missing'=>'Missing metadata','duplicate'=>'Duplicate metadata','canonical'=>'Canonical issues','link_broken'=>'Broken internal links','link_redirect'=>'Redirected internal links','link_unverified'=>'Unverified internal links','link_unchecked'=>'Pending link checks','noindex'=>'Noindex','unread'=>'Unreadable pages'];
+    return [''=>'All pages','issues'=>'Any issue','ok'=>'No detected issues','title_length'=>'Title length','description_length'=>'Description length','missing'=>'Missing metadata','duplicate'=>'Duplicate metadata','canonical'=>'Canonical issues','link_broken'=>'Broken internal links','link_redirect'=>'Redirected internal links','link_unverified'=>'Unverified internal links','link_unchecked'=>'Pending link checks','link_orphan'=>'No incoming internal links','noindex'=>'Noindex','unread'=>'Unreadable pages'];
 }
 function seo_list_notes(array $row): array {
     if ($row['error']!==null) return [['code'=>'unread','severity'=>'error','label'=>'Unread','message'=>$row['error']]];
@@ -290,7 +290,7 @@ function seo_list_status_matches(array $row,string $status): bool {
     return match($status) {
         'issues'=>count($codes)>0,
         'ok'=>!$codes,
-        'title_length','description_length','noindex','unread','link_broken','link_redirect','link_unverified','link_unchecked'=>in_array($status,$codes,true),
+        'title_length','description_length','noindex','unread','link_broken','link_redirect','link_unverified','link_unchecked','link_orphan'=>in_array($status,$codes,true),
         'missing'=>count(array_intersect($codes,['title_missing','description_missing']))>0,
         'duplicate'=>count(array_intersect($codes,['title_multiple','description_multiple','title_shared','description_shared']))>0,
         'canonical'=>count(array_intersect($codes,['canonical_missing','canonical_multiple','canonical_mismatch']))>0,
