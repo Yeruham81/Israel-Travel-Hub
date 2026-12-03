@@ -706,7 +706,12 @@ function render_jobs(array $user): void {
     <?php render_job_health_table($local); ?></section>
     <?php if($providers!==null): ?><section class="panel"><div class="panel-heading"><h2>Recent reporting by source</h2></div><p class="small-muted">Collection history for today and yesterday in each provider's reporting time zone, including manual refreshes. Historical imports do not establish recent-report freshness.</p>
     <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></section><?php endif;
-    render_github_monitor(github_recent_runs(),$_GET);
+    $github=github_recent_runs();
+    require_once __DIR__.'/FareMonitor.php';
+    $fare=fare_monitor_summary($github,$now);
+    ?><section class="panel" id="fare-publication"><div class="panel-heading"><h2>Fare publication</h2><span class="job-state job-state-<?=escape($fare['status'])?>"><?=escape(job_status_label($fare['status']))?></span></div>
+    <p><?=escape($fare['note'])?></p><p class="small-muted">Based on verified origin fares and available MAIN validation results. Pending changes are flagged after 30 minutes; missing evidence is not proof of failure. <?php if(role_allows((string)$user['role'],'pricing')): ?><a href="/admin/?page=pricing">View Fares</a><?php endif; ?></p></section><?php
+    render_github_monitor($github,$_GET);
     render_technical_logs($user);
     render_task_history($user);
     if($user['role']==='owner') { require_once __DIR__.'/NotificationViews.php';render_notification_settings($user); }
