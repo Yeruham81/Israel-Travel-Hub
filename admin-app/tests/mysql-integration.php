@@ -30,6 +30,47 @@ update_user((int)$owner['id'], (int)$editor['id'], 'viewer', false);
 $editor = query_one('SELECT * FROM admin_users WHERE id = ?', [$editor['id']]);
 check($editor['role'] === 'viewer' && (int)$editor['active'] === 0, 'Owner can disable access');
 
+$ownerId=(int)$owner['id'];
+function account_rejected(callable $fn): bool { try { $fn(); return false; } catch (\RuntimeException $e) { return true; } }
+check(account_rejected(fn()=>update_user($ownerId,$ownerId,'viewer',false)),'Owner cannot disable or demote own account');
+create_user($ownerId,'secondowner','Temporary-Owner-Password-123','owner','Second Owner','owner2@example.com');
+$second=query_one('SELECT * FROM admin_users WHERE username=?',['secondowner']);$secondId=(int)$second['id'];
+check($second['role']==='owner'&&(int)$second['must_change_password']===1&&$second['email']==='owner2@example.com','Second owner created with optional profile and temporary password');
+check(account_rejected(fn()=>create_user($ownerId,'SECONDOWNER','Another-Password-12345','admin')),'Duplicate username rejected');
+check(login('secondowner','Temporary-Owner-Password-123'),'Second owner can sign in');
+check((bool)current_user()['must_change_password'],'Temporary password gate flag');
+check(account_rejected(fn()=>create_user($secondId,'premature','Another-Password-12345','admin')),'Pending owner cannot manage accounts');
+check(account_rejected(fn()=>change_user_password($secondId,$secondId,'Temporary-Owner-Password-123')),'Temporary password cannot be reused');
+change_user_password($secondId,$secondId,'Personal-Owner-Password-456');
+check(current_user()['role']==='owner'&&!(bool)current_user()['must_change_password'],'Second owner retains full access after personal password change');
+check(!login('secondowner','Temporary-Owner-Password-123'),'Temporary password no longer works');
+create_user($secondId,'testadministrator','Temporary-Admin-Password-123','admin');
+$admin=query_one('SELECT * FROM admin_users WHERE username=?',['testadministrator']);$adminId=(int)$admin['id'];
+check(login('testadministrator','Temporary-Admin-Password-123'),'Administrator signs in');
+change_user_password($adminId,$adminId,'Personal-Admin-Password-456');
+check(current_user()['role']==='admin'&&!role_allows('admin','users'),'Administrator has limited role');
+check(account_rejected(fn()=>create_user($adminId,'unauthorized','Another-Password-12345','owner')),'Administrator cannot create owner even through direct function');
+$adminSession=$_SESSION;
+check(login('siteowner','Test-Only-Secure-Passphrase-123!'),'Original owner remains accessible');
+revoke_user_sessions($ownerId,$adminId);
+$ownerSession=$_SESSION;$_SESSION=$adminSession;
+check(current_user()===null,'Revoked administrator session is invalid');
+$_SESSION=$ownerSession;
+change_user_password($ownerId,$secondId,'Reset-Owner-Password-789');
+check(login('secondowner','Reset-Owner-Password-789')&&(bool)current_user()['must_change_password'],'Other owner can reset password with mandatory change');
+change_user_password($secondId,$secondId,'Final-Owner-Password-999');
+check(login('siteowner','Test-Only-Secure-Passphrase-123!'),'Original owner still signs in after second owner reset');
+check(!login('testadministrator','incorrect-password'),'Failed login rejected');
+check(in_array('login_failed',array_column(user_activity($adminId),'action'),true),'Known-account failed login recorded without credentials');
+archive_user($ownerId,$adminId);
+$archived=query_one('SELECT * FROM admin_users WHERE id=?',[$adminId]);
+check($archived['deleted_at']!==null&&(int)$archived['active']===0&&!login('testadministrator','Personal-Admin-Password-456'),'Archived account cannot sign in');
+check(in_array('archive',array_column(user_activity($adminId),'action'),true),'Archived identity retains activity history');
+check(account_rejected(fn()=>archive_user($ownerId,$ownerId)),'Self deletion rejected');
+$identity=current_user();$_GET=['page'=>'users','account'=>(string)$secondId];
+ob_start();render_users($identity);$usersHtml=ob_get_clean();
+check(str_contains($usersHtml,'secondowner')&&str_contains($usersHtml,'Revoke all sessions')&&str_contains($usersHtml,'Recent account activity')&&!str_contains($usersHtml,'Final-Owner-Password-999'),'Account UI shows controls but never credentials');
+$_GET=[];
 $input = [
     'requestId' => '19e1a26c-2a3f-488c-a809-77373cf73f12',
     'sourcePath' => '/travel-blog/uber-in-israel/',
