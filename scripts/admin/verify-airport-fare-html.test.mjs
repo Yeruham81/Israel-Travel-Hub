@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { inspectFareHtml, compareFareProbe, verifyPublicFares } from "./verify-airport-fare-html.mjs";
+import {
+  inspectFareHtml,
+  compareFareProbe,
+  verifyPublicFares,
+} from "./verify-airport-fare-html.mjs";
 
 const old = new Map([["jerusalem", 550]]);
 const changed = new Map([["jerusalem", 13701]]);
@@ -45,21 +49,38 @@ test("detects changes outside marked private fares in text, metadata and schema"
 });
 
 test("public verification checks all nine URLs, retries stale HTML and rejects persistent mismatches", async () => {
-  const amounts = new Map([["jerusalem", 550], ["tel-aviv", 500], ["haifa", 700], ["dead-sea", 800]]);
+  const amounts = new Map([
+    ["jerusalem", 550],
+    ["tel-aviv", 500],
+    ["haifa", 700],
+    ["dead-sea", 800],
+  ]);
   const calls = [];
-  const response = (body) => new Response("<html><body>" + body + "</body></html>", {headers: {"content-type": "text/html"}});
-  const marked = (id, amount) => '<div data-airport-fare="' + id + '">₪' + amount + '</div>';
+  const response = (body) =>
+    new Response("<html><body>" + body + "</body></html>", {
+      headers: { "content-type": "text/html" },
+    });
+  const marked = (id, amount) => '<div data-airport-fare="' + id + '">₪' + amount + "</div>";
   const fake = async (url, options) => {
     assert.equal(url.search, "");
     assert.equal(options.redirect, "error");
     calls.push(url.pathname);
-    if (url.pathname === "/airport-transfers/") return response([...amounts].map(([id, amount]) => marked(id, amount)).join(""));
-    const id = [...amounts.keys()].find(id => url.pathname.endsWith((id === "dead-sea" ? "ein-bokek" : id) + "/"));
-    const stale = url.pathname === page && calls.filter(p => p === page).length === 1;
+    if (url.pathname === "/airport-transfers/")
+      return response([...amounts].map(([id, amount]) => marked(id, amount)).join(""));
+    const id = [...amounts.keys()].find((id) =>
+      url.pathname.endsWith((id === "dead-sea" ? "ein-bokek" : id) + "/"),
+    );
+    const stale = url.pathname === page && calls.filter((p) => p === page).length === 1;
     return response(marked(id, stale ? 551 : amounts.get(id)));
   };
-  await verifyPublicFares("https://example.com", amounts, {fetcher: fake, pause: async () => {}});
+  await verifyPublicFares("https://example.com", amounts, { fetcher: fake, pause: async () => {} });
   assert.equal(new Set(calls).size, 9);
   assert.equal(calls.length, 10);
-  await assert.rejects(verifyPublicFares("https://example.com", amounts, {fetcher: async () => response("stale"), attempts: 1}), /Public fares not verified/);
+  await assert.rejects(
+    verifyPublicFares("https://example.com", amounts, {
+      fetcher: async () => response("stale"),
+      attempts: 1,
+    }),
+    /Public fares not verified/,
+  );
 });
