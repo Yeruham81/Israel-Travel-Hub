@@ -43,14 +43,24 @@ function fare_validation_run(string $commit,array $github): ?array {
 
 function fare_publication_state(?array $snapshot,string $id,?array $save,array $github,int $now): array {
     $out=static fn(string $state,string $label,?array $run=null)=>['state'=>$state,'label'=>$label,'run'=>$run];
-    if($save===null) return $snapshot===null?$out('unknown','Unverified'):$out('published','Published');
+    $public=($snapshot['public_status']??null)==='verified'&&!empty($snapshot['public_verified_at']);
+    $publicFailed=($snapshot['public_status']??null)==='failed';
+    if($save===null) {
+        if($public) return $out('published','Published');
+        if($publicFailed) return $out('failed','Public verification failed');
+        return $out('unknown','Unverified');
+    }
     $at=strtotime((string)$save['at'].' UTC');
     $verifiedAt=$snapshot===null?false:strtotime($snapshot['verified_at']);
-    if($at!==false&&$verifiedAt!==false&&$verifiedAt>=$at&&($snapshot['amounts'][$id]??null)===$save['amount']) return $out('published','Published');
+    if($at!==false&&$verifiedAt!==false&&$verifiedAt>=$at&&($snapshot['amounts'][$id]??null)===$save['amount']) {
+        if($public) return $out('published','Published');
+        if($publicFailed) return $out('failed','Public verification failed');
+        return $now-$at>FARE_PUBLICATION_GRACE?$out('overdue','Public verification overdue'):$out('pending','Awaiting public verification');
+    }
     // A different later verified snapshot may include an independent edit or rollback.
     // Do not call it an ongoing deployment or pretend to know its author.
     if($at!==false&&$verifiedAt!==false&&$verifiedAt>$at&&($snapshot['amounts'][$id]??null)!==$save['amount'])
-        return $out('different','Different published fare');
+        return $out('different',$public?'Different published fare':'Different origin fare');
     $run=fare_validation_run($save['commit'],$github);
     if($run!==null) {
         if(in_array($run['status'],['failure','timed_out','startup_failure','cancelled','action_required'],true)) return $out('failed','Validation failed or stopped',$run);
@@ -58,7 +68,8 @@ function fare_publication_state(?array $snapshot,string $id,?array $save,array $
             return $out('pending','Validating',$run);
     }
     if($at!==false&&$now-$at>FARE_PUBLICATION_GRACE) return $out('overdue','Not yet verified — overdue',$run);
-    return $out('pending',$run!==null&&$run['status']==='success'?'Awaiting verified deployment':'Not yet verified',$run);
+    if(($github['fare_deploy_target']??null)===$save['commit']) return $out('pending','Deploying',$run);
+    return $out('pending',$run!==null&&$run['status']==='success'?'Awaiting deployment':'Not yet verified',$run);
 }
 
 function fare_publication_summary(?array $snapshot,array $last,array $github,int $now): array {
@@ -68,11 +79,11 @@ function fare_publication_summary(?array $snapshot,array $last,array $github,int
         $counts[$state['state']]++;
     }
     $status=$counts['failed']?'failed':(($counts['overdue']||$counts['different'])?'warning':($counts['pending']?'running':($counts['unknown']?'unknown':'healthy')));
-    $note=$counts['failed'].' validation failed/stopped; '.$counts['overdue'].' overdue; '.$counts['different'].' different published fare(s); '.$counts['pending'].' pending; '.$counts['unknown'].' unverified.';
+    $note=$counts['failed'].' publication failed/stopped; '.$counts['overdue'].' overdue; '.$counts['different'].' different published fare(s); '.$counts['pending'].' pending; '.$counts['unknown'].' unverified.';
     return ['status'=>$status,'note'=>$note,'counts'=>$counts];
 }
 
 function fare_monitor_summary(array $github,int $now): array {
-    try {return fare_publication_summary(fare_deployed_snapshot(),fare_last_saves(),$github,$now);}
+    try {$github['fare_deploy_target']=fare_deployment_target();return fare_publication_summary(fare_deployed_snapshot(),fare_last_saves(),$github,$now);}
     catch (\Throwable $e) {return ['status'=>'unknown','note'=>'Fare publication status unavailable.','counts'=>[]];}
 }
