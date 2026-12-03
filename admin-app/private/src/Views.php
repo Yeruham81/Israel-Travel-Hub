@@ -9,6 +9,7 @@ require_once __DIR__.'/SeoSearchConsole.php';
 require_once __DIR__.'/SeoIndexInspection.php';
 require_once __DIR__.'/SeoSearchQueries.php';
 require_once __DIR__.'/SeoInternalLinks.php';
+require_once __DIR__.'/SeoPageExport.php';
 
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
@@ -513,6 +514,7 @@ function render_seo(array $user): void {
         } catch (\Throwable $e) { $gscProblem='Search Console reporting configuration is unavailable.'; }
     }
     $indexCache=$showGsc&&$gscProperty!==null?seo_index_cache_read(dirname(__DIR__)):null;
+    $sitemapStatus=$showGsc&&$gscProperty!==null?seo_sitemap_status_cache_read(dirname(__DIR__),$gscProperty):null;
     $filters=seo_list_filters($_GET,$categories,$showGsc);
     if ($showGsc) $filters['index_status']=seo_index_filter($_GET['index_status']??null);
     $nav=static fn(array $changes=[])=>'/admin/?'.http_build_query(['page'=>'seo']+array_replace($filters,['gsc_days'=>$gscDays],$changes));
@@ -521,13 +523,7 @@ function render_seo(array $user): void {
         $inventory=seo_inventory($root,$paths);$counts=seo_inventory_counts($inventory);
         $linkSnapshot=seo_link_cache_read(dirname(__DIR__),$paths,seo_published_commit());
         $incomingLinks=seo_link_incoming($linkSnapshot,$paths);
-        foreach ($inventory as &$row) $row['link_notes']=array_merge(
-            seo_link_notes(seo_link_page_results($linkSnapshot,$row['path'])),
-            seo_link_incoming_notes($incomingLinks[$row['path']]??null)
-        );
-        unset($row);
-        if ($showGsc) foreach ($inventory as &$row) { $row['gsc']=$gsc['rows'][$row['path']]??null; $row['gsc_previous']=$gsc['previous']['rows'][$row['path']]??null; $row['index_inspection']=$indexCache['rows'][$row['path']]??null; $row['index_status']=seo_index_status($row['index_inspection']); }
-        unset($row);
+        $inventory=seo_list_enrich($inventory,$linkSnapshot,$incomingLinks,$showGsc,$gsc,$indexCache);
         $list=seo_list_results($inventory,$filters);$filters['p']=$list['p'];
         $choice=$_GET['inspect']??null;
         if ($choice!==null) {
@@ -544,7 +540,7 @@ function render_seo(array $user): void {
     </div>
     <?php if ($counts['unread']): ?><p class="alert alert-error" role="status"><?=number_format($counts['unread'])?> page(s) could not be read. Metadata counts cover only the pages successfully read.</p><?php endif; ?>
     <section class="panel seo-list-panel">
-      <div class="panel-heading seo-list-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span><?php if (query_count('admin_seo_overrides')>0): ?><a class="small-muted" href="/admin/?page=seo&amp;legacy=1">Saved legacy proposals</a><?php endif; ?></div>
+      <div class="panel-heading seo-list-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span><a class="secondary seo-csv-export" href="<?=escape($nav(['export'=>'seo-pages-csv','p'=>1]))?>" title="Export all matching pages, including other table pages">Export CSV</a><?php if (query_count('admin_seo_overrides')>0): ?><a class="small-muted" href="/admin/?page=seo&amp;legacy=1">Saved legacy proposals</a><?php endif; ?></div>
       <div class="seo-table-toolbar">
         <?php if ($showGsc): ?><div class="seo-gsc-inline">
           <strong>Google Search Console</strong>
@@ -556,6 +552,7 @@ function render_seo(array $user): void {
           <?php elseif ($gsc===null): ?><small title="<?=escape($gscFrom.' – '.$gscTo)?>">No saved report</small>
           <?php else: ?><small title="Updated <?=escape(gmdate('Y-m-d H:i',$gsc['fetched_at']))?> UTC; Pacific Time; missing rows are not zeros."><?=escape($gsc['from'])?> – <?=escape($gsc['to'])?> · <?=count(array_intersect_key($gsc['rows'],array_fill_keys($paths,true)))?> pages<?php if ($gsc['from']!==$gscFrom||$gsc['to']!==$gscTo): ?> · Refresh needed<?php endif; ?><?php if ($gsc['limited']||($gsc['previous']['limited']??false)): ?> · Row limit reached<?php endif; ?></small><?php if (isset($gsc['previous'])): ?><small class="seo-gsc-comparison" title="Compared with the immediately preceding equal-length period. Recent data may be incomplete.">vs. <?=escape($gsc['previous']['from'].' – '.$gsc['previous']['to'])?></small><?php else: ?><small class="seo-gsc-comparison">Comparison unavailable · Refresh data</small><?php endif; ?><?php endif; ?>
         </div>
+        <div class="seo-sitemap-summary"><strong>Sitemap</strong> <?php $sitemapLabel=seo_sitemap_status_label($sitemapStatus); ?><span class="seo-sitemap-<?=escape($sitemapLabel['state'])?>"><?=escape($sitemapLabel['label'])?></span><?php if ($sitemapStatus!==null): ?><small title="Status refreshed <?=escape(gmdate('Y-m-d H:i',$sitemapStatus['fetched_at']))?> UTC; submitted URLs are not indexed URLs."><?=$sitemapStatus['submitted']!==null?number_format($sitemapStatus['submitted']).' submitted URLs':'Submitted count unavailable'?> · <?=number_format($sitemapStatus['errors'])?> errors · <?=number_format($sitemapStatus['warnings'])?> warnings<?php if ($sitemapStatus['last_downloaded']!==null): ?> · Last read: <?=escape(substr($sitemapStatus['last_downloaded'],0,10))?><?php endif; ?><?=$sitemapStatus['fetched_at']<time()-172800?' · Stale':''?></small><?php elseif ($gscProperty!==null): ?><small>Refresh data</small><?php endif; ?></div>
         <div class="seo-index-summary"><strong>Google index</strong> <?php $checked=count(array_intersect_key($indexCache['rows']??[],array_fill_keys($paths,true))); ?><small><?=$checked?> / <?=count($paths)?> checked<?php if ($checked): ?> · <?=count(array_filter($inventory,static fn($r)=>($r['index_status']??'')==='indexed'))?> indexed<?php endif; ?></small></div>
         <?php endif; ?>
         <details class="seo-audit-panel seo-advanced-checks">
