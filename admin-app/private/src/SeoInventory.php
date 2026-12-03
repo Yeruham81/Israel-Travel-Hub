@@ -17,7 +17,7 @@ function seo_page_path(string $path): bool {
 }
 
 /** Read bounded regular files only, inside the exact public directory; reject symlink traversal. */
-function seo_read_file(string $root,string $relative,int $limit): string {
+function seo_read_file(string $root,string $relative,int $limit,bool $html=false): string {
     $realRoot=realpath($root);
     if ($realRoot===false || is_link($root) || !is_dir($root)) throw new RuntimeException('The published website directory is unavailable.');
     $file=$root.'/'.$relative;
@@ -29,9 +29,10 @@ function seo_read_file(string $root,string $relative,int $limit): string {
     if (!$handle) throw new RuntimeException('The published file could not be opened.');
     try { $data=stream_get_contents($handle,$limit+1); }
     finally { fclose($handle); }
-    if (!is_string($data) || $data==='' || strlen($data)>$limit || str_contains($data,"\0")) {
-        throw new RuntimeException('The published file is empty or exceeds the safe reading limit.');
-    }
+    if (!is_string($data)) throw new RuntimeException('The published file could not be read.');
+    if ($data==='') throw new RuntimeException('The published file is empty.');
+    if (strlen($data)>$limit) throw new RuntimeException('The published file exceeds the safe reading limit.');
+    if (!$html && str_contains($data,"\0")) throw new RuntimeException('The published file contains unexpected NULL bytes.');
     return $data;
 }
 
@@ -90,9 +91,26 @@ function seo_schema_types(mixed $node,array &$types): void {
     foreach ($node as $value) if (is_array($value)) seo_schema_types($value,$types);
 }
 
+/** Mask router hydration separators in the parser copy only; never modify published bytes. */
+function seo_html_parser_copy(string $html): string {
+    if (!str_contains($html,"\0")) return $html;
+    // TanStack SSR serializes route match IDs with literal NUL separators.
+    // Only the recognized inline hydration script is irrelevant to SEO extraction.
+    $copy=preg_replace_callback('~(<script\b[^>]*>)(.*?)(</script\s*>)~is',static function(array $m): string {
+        if (!str_contains($m[2],"\0") || !str_contains($m[2],'$R["tsr"]') ||
+            !str_contains($m[2],'$_TSR.e()') || stripos($m[1],'application/ld+json')!==false) return $m[0];
+        return $m[1].str_replace("\0"," ",$m[2]).$m[3];
+    },$html);
+    if (!is_string($copy) || str_contains($copy,"\0")) {
+        throw new RuntimeException('The published HTML contains NULL bytes outside recognized router hydration data.');
+    }
+    return $copy;
+}
+
 /** Extract actual static HTML metadata. Never execute or emit source markup. */
 function seo_parse_html(string $html,bool $summaryOnly=false): array {
     if (!class_exists(\DOMDocument::class)) throw new RuntimeException('The PHP DOM extension is required for the SEO inventory.');
+    $html=seo_html_parser_copy($html);
     $doc=new \DOMDocument('1.0','UTF-8');
     $old=libxml_use_internal_errors(true);
     try { $ok=$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING); }
@@ -141,7 +159,7 @@ function seo_parse_html(string $html,bool $summaryOnly=false): array {
 function seo_published_page(string $root,string $path,array $paths): array {
     if (!seo_page_path($path) || !in_array($path,$paths,true)) throw new RuntimeException('Select a page from the published sitemap.');
     $relative=ltrim($path,'/').'index.html';
-    return seo_parse_html(seo_read_file($root,$relative,SEO_HTML_LIMIT));
+    return seo_parse_html(seo_read_file($root,$relative,SEO_HTML_LIMIT,true));
 }
 
 
@@ -186,7 +204,7 @@ function seo_inventory(string $root,array $paths): array {
         elseif ($bytes>=96_000_000 || microtime(true)>$deadline) { $row['error']='Not read: request scan limit reached.'; }
         else {
             try {
-                $html=seo_read_file($root,ltrim($path,'/').'index.html',min(SEO_HTML_LIMIT,96_000_000-$bytes));
+                $html=seo_read_file($root,ltrim($path,'/').'index.html',min(SEO_HTML_LIMIT,96_000_000-$bytes),true);
                 $bytes+=strlen($html);
                 $row=array_replace($row,seo_parse_html($html,true));
                 unset($html);
