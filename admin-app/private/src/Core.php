@@ -144,7 +144,7 @@ function current_user(): ?array {
     $id = $_SESSION['user_id'] ?? null;
     $sessionVersion = $_SESSION['auth_version'] ?? null;
     if (!is_int($id) || !is_int($sessionVersion)) return null;
-    $q = db()->prepare('SELECT id, username, role, active, auth_version FROM admin_users WHERE id = ? LIMIT 1');
+    $q = db()->prepare('SELECT id, username, role, active, auth_version, must_change_password FROM admin_users WHERE id = ? AND deleted_at IS NULL LIMIT 1');
     $q->execute([$id]);
     $user = $q->fetch();
     if (!$user || !(bool) $user['active'] || (int) $user['auth_version'] !== $sessionVersion) {
