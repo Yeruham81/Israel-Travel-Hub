@@ -39,5 +39,34 @@ seven-day validity policy remains unchanged. No public site rebuild is needed
 for each subsequent FX update. The public JSON may be absent on a new
 installation until the private script has first published it.
 
-The GitHub monitor, technical log normalization, retention of technical
-events, richer filtering and export are planned for subsequent stages.
+Technical log normalization, retention of technical events and technical-log export are planned for subsequent stages.
+
+
+## Stage 3 — GitHub Actions monitoring
+
+The existing private github_read_token retains repository-scoped Actions
+read-only permission. No new credentials or public endpoint are required.
+A two-minute private atomic cache reduces API traffic across dashboard and
+Automation & Logs views; refreshes share a nonblocking lock. Failed refreshes
+may display explicitly stale metadata for up to 24 hours; no token means no
+cache is displayed. No raw GitHub logs, response bodies or secrets are stored.
+
+The key-workflow list independently queries main validation, PHP validation,
+static deployment, admin deployment and the temporary legacy FX workflow.
+The recent-runs table filters up to 100 API results, with local dates, branch,
+scope, trigger, status, text search and pagination. Workflow durations are
+approximate, based on run_started_at and updated_at. Older runs remain linked
+in GitHub rather than being represented as a complete local history.
+
+A successful workflow can be an audit-only, dry-run, skipped or IndexNow-only
+run. Confirmed deployment requires a successful actual upload (admin) or
+verified deployed-commit marker (public website) in the exact run attempt.
+Only the three latest successful candidates per deployment workflow are
+checked. Missing evidence is shown as not verified, not as a failed upload.
+Development/PR failures do not contribute to the dashboard main-workflow
+failure count. The count is not a live website health check.
+
+Actual GitHub API access in production still requires the existing configured
+read token. The legacy FX workflow remains enabled until its Hostinger Cron
+replacement has been verified. The user's chosen server schedule is
+20 0,12 * * *.
