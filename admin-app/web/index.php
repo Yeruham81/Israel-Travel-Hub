@@ -4,7 +4,7 @@ declare(strict_types=1);
 use ITH\Admin\CsrfRejected;
 use function ITH\Admin\{web_security, session_start_securely, current_user, render_login,
     render_header, render_module, render_footer, assert_post_csrf, text_input, password_input,
-    login, handle_action, export_registry, export_approved_fares, require_permission, notice, redirect};
+    login, handle_action, export_registry, require_permission, notice, redirect};
 
 $privateSrc = dirname(__DIR__, 2) . '/private-admin/src/';
 require_once $privateSrc . 'Core.php';
@@ -106,7 +106,7 @@ try {
         require_once $privateSrc.'SeoPageExport.php';
         \ITH\Admin\export_seo_pages_csv($user,$_GET);
     }
-    if ($export === 'pricing') export_approved_fares($user);
+    if ($export === 'pricing') { require_permission($user,'pricing'); redirect('pricing'); }
     if (is_string($export)) export_registry($user, $export);
     $module = $_GET['page'] ?? 'dashboard';
     if (!is_string($module) || !in_array($module, ['dashboard','analytics','affiliate','inbox','consents','redirects','seo','pricing','jobs','backups','users','audit'], true)) {
@@ -131,7 +131,7 @@ try {
     require_permission($user, $module);
     $titles = [
         'dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent',
-        'redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Starting fares','jobs'=>'Automation & logs',
+        'redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Fares','jobs'=>'Automation & logs',
         'backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail',
     ];
     render_header($titles[$module], $user, $module);
