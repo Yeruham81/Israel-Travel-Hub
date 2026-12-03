@@ -50,6 +50,7 @@ function handle_action(array $user): never {
     if ($action === 'approve_fare') {
         require_permission($user, 'pricing');
         if (!in_array($user['role'], ['owner','admin'], true)) {
+            audit_access_denied($user,'pricing');
             throw new RuntimeException('Only the owner or an administrator can approve a fare.');
         }
         $route = text_input('route_id', 40);
@@ -80,6 +81,7 @@ function handle_action(array $user): never {
         if ($delete && ($_POST['confirmed']??'')!=='1') throw new RuntimeException('Confirm deletion first.');
         $source=$delete?null:redirect_local_path(text_input('source_path',500),true);
         $target=$delete?null:redirect_local_path(text_input('target_path',500),false);
+        if (!can_add_redirect($user)) audit_access_denied($user,'redirects');
         redirect_change_live($user,$id,$source,$target);
         try { audit($actor,$delete?'delete_live':'edit_live','redirects',$id,['source_path'=>$source,'target_path'=>$target]); }
         catch (\Throwable $error) { error_log('ITH live redirect changed; audit recording unavailable.'); }
@@ -90,6 +92,7 @@ function handle_action(array $user): never {
         require_permission($user,'redirects');
         $source=redirect_local_path(text_input('source_path',500),true);
         $target=redirect_local_path(text_input('target_path',500),false);
+        if (!can_add_redirect($user)) audit_access_denied($user,'redirects');
         redirect_add_live($user,$source,$target);
         try { audit($actor,'add_live','redirects',$source,['target_path'=>$target]); }
         catch (\Throwable $error) { error_log('ITH live redirect saved; audit recording unavailable.'); }
@@ -117,9 +120,11 @@ function handle_action(array $user): never {
         header('Content-Type: application/json; charset=utf-8');
         try {
             $report=seo_query_refresh(dirname(__DIR__),seo_webroot(),$days,$path);
+            audit_best_effort($actor,'refresh_queries','seo',$path,['status'=>'completed','days'=>$days]);
             echo json_encode(seo_query_display($report),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
         } catch (\Throwable $e) {
             http_response_code(409);
+            audit_best_effort($actor,'refresh_queries','seo',seo_page_path($path)?$path:null,['status'=>'failed','days'=>$days]);
             echo json_encode(['error'=>'Search queries unavailable. Previous saved report is unchanged. Retry shortly.'],JSON_THROW_ON_ERROR);
         }
         exit;
@@ -132,11 +137,13 @@ function handle_action(array $user): never {
         if (!seo_page_path($path)) throw new RuntimeException('Invalid inspection page.');
         try {
             $result=seo_index_refresh(dirname(__DIR__),seo_webroot(),$path);
+            audit_best_effort($actor,'refresh_index','seo',$path,['status'=>$result['failed']?'failed':($result['updated']?'completed':'skipped'),'updated'=>(int)$result['updated'],'failed'=>(int)$result['failed']]);
             if ($result['failed']) notice('Google inspection unavailable. Previous result retained.','error');
             elseif ($result['updated']) notice('Google index inspection refreshed.');
             elseif ($result['reason']==='recent') notice('Inspection already refreshed within the last five minutes.');
             else notice('Daily inspection budget reached. Previous result retained.');
         } catch (\Throwable $e) {
+            audit_best_effort($actor,'refresh_index','seo',$path,['status'=>'failed']);
             notice('Index inspection unavailable. Check reporting configuration or retry later.','error');
         }
         redirect('seo',['inspect'=>$path,'gsc_days'=>seo_gsc_days($_POST['gsc_days']??28)]);
@@ -147,8 +154,10 @@ function handle_action(array $user): never {
         $days=seo_gsc_days($_POST['gsc_days']??28);
         try {
             $snapshot=seo_gsc_refresh(dirname(__DIR__),seo_webroot(),$days,new \DateTimeImmutable('now'));
+            audit_best_effort($actor,'refresh_gsc','seo',null,['status'=>isset($snapshot['previous'])&&($snapshot['sitemap_refreshed']??false)?'completed':'partial','days'=>$days,'records'=>count($snapshot['rows']),'sitemap_refreshed'=>(bool)($snapshot['sitemap_refreshed']??false)]);
             notice('Search Console page report refreshed: '.count($snapshot['rows']).' reported pages.'.(isset($snapshot['previous'])?' Previous period loaded.':' Previous period unavailable.').(($snapshot['sitemap_refreshed']??false)?' Sitemap status updated.':' Sitemap status unavailable; prior result retained.'));
         } catch (\Throwable $e) {
+            audit_best_effort($actor,'refresh_gsc','seo',null,['status'=>'failed','days'=>$days]);
             // Never disclose remote responses, credentials or private file locations.
             notice('Search Console refresh unavailable. Existing saved report is unchanged. Check reporting configuration or retry after five minutes.','error');
         }
@@ -156,6 +165,7 @@ function handle_action(array $user): never {
     }
     if ($action === 'publish_seo') {
         require_permission($user,'seo');
+        if (!seo_publish_allowed($user)) audit_access_denied($user,'seo');
         $commit=seo_publish($user,$_POST);
         try { audit($actor,'publish_requested','seo',text_input('page_path',500),['commit'=>$commit]); }
         catch (\Throwable $e) { error_log('ITH SEO commit created; audit unavailable.'); }
@@ -176,6 +186,7 @@ function handle_action(array $user): never {
         $robots = allowed(text_input('robots', 30), ['index,follow','noindex,follow','noindex,nofollow']);
         $state = allowed(text_input('state', 16), ['draft','approved']);
         if ($state === 'approved' && !in_array($user['role'], ['owner','admin'], true)) {
+            audit_access_denied($user,'seo');
             throw new RuntimeException('Only administrators can approve publication.');
         }
         db()->prepare(
@@ -252,6 +263,7 @@ function export_registry(array $user, string $type): never {
         'records' => $rows,
         'warning' => 'Export is review input only. Publishing to the live static site requires a validated GitHub deployment.',
     ];
+    audit_best_effort((int)$user['id'],'export_approved','seo',null,['records'=>count($rows)]);
     header('Content-Type: application/json; charset=utf-8');
     header('Content-Disposition: attachment; filename="ith-approved-' . $type . '.json"');
     header('Cache-Control: no-store');
