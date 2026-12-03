@@ -450,7 +450,9 @@ if (auditDialog && typeof auditDialog.showModal === 'function') {
 
 
 // Fare changes are a single direct save. Never discard other dirty rows silently.
-for (const form of document.querySelectorAll('[data-fares-form]')) {
+function initFareForm(form) {
+  if (!form || form.dataset.fareInitialized) return;
+  form.dataset.fareInitialized = 'true';
   const inputs = [...form.querySelectorAll('[data-fare-input]')];
   const rows = [...form.querySelectorAll('[data-fare-row-save]')];
   const all = form.querySelector('[data-fare-save-all]');
@@ -489,3 +491,60 @@ for (const form of document.querySelectorAll('[data-fares-form]')) {
   });
   update();
 }
+
+for (const form of document.querySelectorAll('[data-fares-form]')) initFareForm(form);
+
+// Only the authenticated Fares panel is refreshed, never the entire page.
+// Stop on terminal status; preserve any unsaved edits and avoid concurrent requests.
+let farePanel = document.querySelector('[data-fare-panel]');
+function scheduleFareRefresh() {
+  if (!farePanel) return;
+  const seconds = Number(farePanel.dataset.farePoll);
+  if (![15, 60].includes(seconds)) return;
+  window.setTimeout(refreshFarePanel, seconds * 1000);
+}
+async function refreshFarePanel() {
+  if (!farePanel || !farePanel.isConnected) return;
+  if (document.hidden) { scheduleFareRefresh(); return; }
+  const dirty = () => [...farePanel.querySelectorAll('[data-fare-input]')]
+    .some(input => input.value !== input.dataset.original);
+  if (dirty() || farePanel.querySelector('form[aria-busy="true"]')) {
+    scheduleFareRefresh(); return;
+  }
+  try {
+    const response = await fetch('/admin/?page=pricing', {
+      credentials: 'same-origin', cache: 'no-store', redirect: 'error',
+      signal: AbortSignal.timeout(15000),
+    });
+    if (response.status === 401 || response.status === 403) {
+      farePanel.dataset.farePoll = '0';
+      farePanel.querySelector('[data-fare-refresh-note]').textContent = 'Session or access expired. Reload to continue.';
+      return;
+    }
+    if (!response.ok) throw new Error('Status unavailable');
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const next = doc.querySelector('[data-fare-panel]');
+    if (!next) {
+      farePanel.dataset.farePoll = '0';
+      farePanel.querySelector('[data-fare-refresh-note]').textContent = 'Session or access expired. Reload to continue.';
+      return;
+    }
+    if (!dirty() && !farePanel.querySelector('form[aria-busy="true"]')) {
+      const imported = document.importNode(next, true);
+      farePanel.replaceWith(imported);
+      farePanel = imported;
+      initFareForm(farePanel.querySelector('[data-fares-form]'));
+    }
+  } catch {
+    const note = farePanel.querySelector('[data-fare-refresh-note]');
+    if (note && !note.querySelector('[data-fare-retry-note]')) {
+      const warning = document.createElement('span');
+      warning.dataset.fareRetryNote = 'true';
+      warning.textContent = ' · Status temporarily unavailable; retrying automatically.';
+      note.append(warning);
+    }
+  } finally {
+    scheduleFareRefresh();
+  }
+}
+scheduleFareRefresh();
