@@ -25,3 +25,16 @@ Owner-only, preserving the existing analytics permission boundary. Uses the exis
 ## Compact SEO workspace
 
 The page table fits its container and switches to stacked rows on narrow containers. Title and description character counts and editorial length exceptions are calculated from already-read HTML, without extra HTTP requests. The Notes column replaces the redundant Robots column and identifies HTML noindex, unreadable pages and missing/multiple tags; Robots remains visible in page details. Search Console controls are in the table toolbar; full HTTP/schema/duplicate audit is an optional collapsed advanced check. The authenticated editor is loaded into a native dialog with a regular GET fallback; closing it retains the current list. Save & Publish uses the same existing authenticated POST, validation and non-force commit workflow. Legacy proposals are not published by this mechanism; the old database workspace is hidden from the main list and remains accessible separately, with a link if saved proposals exist. No data deletion or migration.
+
+## Stage 2: Google URL Inspection (index status)
+
+Owner-only, consistent with the existing Search Console reporting permission. Uses the existing domain property and Google service-account credentials with webmasters.readonly scope. Requests only current sitemap paths under the fixed public HTTPS origin, at the official Google URL Inspection endpoint. Indexed / Not indexed / Blocked or error / Unknown / Not checked reflect the returned verdict and available diagnostics; no inference from impressions or local Robots metadata. This is Google's last-known index information, not a live URL test or an indexing request. Coverage reason, last crawl, Google-selected and declared canonicals, crawler, robots and fetch state are available in the page editor. The table reads private cached snapshots only, with a separate status filter and stale indicator after 48 hours.
+
+After isolated admin deployment, run the first batch from Hostinger CLI:
+
+```sh
+cd ~/domains/israel-taxi.com
+php private-admin/bin/seo-index-refresh.php
+```
+
+For unattended collection, configure a separate Hostinger cron job to execute that CLI command hourly (using the server PHP CLI path if required). Only URLs missing a snapshot or checked over 23 hours earlier are due, oldest first. Each batch is limited to 250 requests and a 240-second soft deadline; next invocation resumes remaining due URLs. Private atomic cache and a shared nonblocking lock coordinate CLI and owner-only per-page refresh. A successful manual refresh has a five-minute cooldown. Maximum 500 attempted inspections per Pacific calendar day within this application, below Google's published site quota; a failed remote request stops the batch without replacing prior valid snapshots. No API calls on normal table load, no new credentials or SQL migrations, no writes to website HTML or Google index. Actual Google access, first collection, and cron scheduling must be verified on Hostinger after deployment. A failed remote request does not mean the page is unindexed.
