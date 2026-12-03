@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { readFares } from "./apply-approved-fares.mjs";
+import { readFares } from "./fare-registry.mjs";
 
 const registry = fs.readFileSync("admin-app/private/src/airport-fares.json", "utf8");
 const amounts = [...new Set(readFares(registry).values())];
