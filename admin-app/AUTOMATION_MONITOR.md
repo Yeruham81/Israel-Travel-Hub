@@ -101,3 +101,31 @@ import, no new cron job, no database schema change. History may be incomplete
 and missing events do not prove health. Production permissions and live
 capture still require verification. Retention, advanced filtering, details,
 pagination and CSV export remain for stage 5.
+
+
+## Stage 5 — history, export and retention
+
+Technical incident and task history have independent search, date,
+component, severity/result and source/mode filters, ordering and
+25/50/100-row pagination. Defaults cover the last 30 UTC calendar days;
+the maximum selectable range is 365 UTC calendar days. Times are displayed
+in local time. Details are scoped to filtered, permitted records.
+CSV exports use the same filters and role permissions, not the current
+page only; spreadsheet formula-leading cells are neutralized. GitHub CSV
+uses the recent snapshot (up to 100 runs) and explicitly labels staleness.
+Task history is capped at 5,000 newest records in the selected date range;
+incident task history has its existing 5,000-record cap. Partial history
+is labeled. CSV export of partial history sets X-ITH-History-Partial.
+
+The existing private retention.php maintenance command now also removes
+valid daily private application journals older than 365 UTC calendar days,
+routine structured task records older than 90 days, and significant
+structured task records older than 365 days. It preserves the most recent
+scheduled record and last scheduled success per task, as well as legacy
+unstructured events, malformed files and unrelated files. No changes to
+analytics, affiliate, audit trail, or GitHub history retention. No new
+cron schedule is installed automatically. Actual periodic cleanup requires
+the existing retention.php command to be scheduled and verified on Hostinger.
+
+Stage 6 (approved separately): email notification settings, critical alerts,
+daily summaries and recovery notifications via Brevo. Not implemented here.
