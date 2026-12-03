@@ -161,7 +161,20 @@ mkdir($seoDir,0700);mkdir($seoDir.'/guide');mkdir($seoDir.'/missing');mkdir($seo
 $seoMap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url><url><loc>https://www.israel-taxi.com/guide/</loc></url><url><loc>https://www.israel-taxi.com/missing/</loc></url><url><loc>https://www.israel-taxi.com/linked/</loc></url></urlset>';
 file_put_contents($seoDir.'/sitemap.xml',$seoMap);
 $html='<!doctype html><html><head><meta charset="utf-8"><title>Israel &amp; Travel — café</title><meta name="description" content="Actual description"><meta name="ROBOTS" content="index,follow"><meta name="googlebot" content="noindex"><link rel="CANONICAL" href="https://www.israel-taxi.com/"><meta property="og:title" content="Social title"><meta property="og:description" content="Social description"><meta property="og:image" content="https://www.israel-taxi.com/images/share.webp"><script type="application/ld+json">{"@graph":[{"@type":["WebPage","AboutPage"]},{"@type":"Person"}]}</script><script type="application/ld+json">{bad}</script></head><body><h1>Actual &amp; heading</h1><h1>Another heading</h1></body></html>';
-file_put_contents($seoDir.'/index.html',$html);
+// Hostinger's actual prerendered HTML contains three literal NUL bytes in router match IDs.
+$hydration='<script>($R["tsr"]);matches:$R[10]=[$R[11]={i:"__root__'."\0".'",s:"success"},$R[12]={i:"'."\0\0".'",s:"success"}];$_TSR.e();</script>';
+$hydratedHtml=str_replace('</body>',$hydration.'</body>',$html);
+verify(substr_count($hydratedHtml,"\0")===3,'Production-shaped hydration fixture');
+file_put_contents($seoDir.'/index.html',$hydratedHtml);
+verify(seo_parse_html($hydratedHtml)===seo_parse_html($html),'Hydration NUL bytes do not affect metadata, H1 or schema');
+verify(seo_parse_html($hydratedHtml,true)===seo_parse_html($html,true),'Hydration NUL bytes do not affect summary');
+verify(rejects(fn()=>seo_parse_html(str_replace('Actual description',"Actual\0 description",$hydratedHtml))),'Unexpected NUL in metadata remains rejected');
+verify(rejects(fn()=>seo_parse_html(str_replace('{bad}',"{\0bad}",$hydratedHtml))),'Unexpected NUL in JSON-LD remains rejected');
+verify(rejects(fn()=>seo_read_file($seoDir,'index.html',SEO_HTML_LIMIT)),'Strict non-HTML reader rejects NUL');
+verify(rejects(fn()=>seo_read_file($seoDir,'index.html',100,true)),'HTML byte limit remains enforced');
+file_put_contents($seoDir.'/sitemap.xml',$seoMap."\0");
+verify(rejects(fn()=>seo_sitemap_paths($seoDir)),'Sitemap XML with NUL rejected');
+file_put_contents($seoDir.'/sitemap.xml',$seoMap);
 file_put_contents($seoDir.'/guide/index.html','<!doctype html><html><head><title>Guide</title><meta name="description" content="First"><meta name="description" content="Second"></head><body><h1>Guide</h1></body></html>');
 symlink($seoDir.'/index.html',$seoDir.'/linked/index.html');
 $seoPaths=seo_sitemap_paths($seoDir);
@@ -174,6 +187,7 @@ verify($seo['h1']===['Actual & heading','Another heading'] && $seo['schema_types
 $seoRows=seo_inventory($seoDir,$seoPaths);
 $seoCounts=seo_inventory_counts($seoRows);
 verify($seoCounts===['total'=>4,'read'=>2,'missing'=>0,'noindex'=>1,'unread'=>2],'Counts distinguish unread pages and explicit noindex');
+verify(file_get_contents($seoDir.'/index.html')===$hydratedHtml,'SEO inventory preserves exact published HTML bytes');
 $cats=seo_categories($seoPaths);
 verify($cats['home']==='Homepage' && $cats['guide']==='Guide' && seo_category('/terms-of-use/')==='legal','Categories derive from actual paths');
 $filtered=seo_list_results($seoRows,seo_list_filters(['q'=>'CAFÉ'],$cats));
