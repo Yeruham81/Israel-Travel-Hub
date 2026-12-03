@@ -409,3 +409,33 @@ document.querySelectorAll('[data-seo-audit]').forEach(form => {
     finally { finishDuplicates();running=false;start.disabled=false;stop.hidden=true;update();render(); }
   });
 });
+
+const accountDialog = document.querySelector('[data-account-dialog]');
+if (accountDialog && typeof accountDialog.showModal === 'function') {
+  const close = accountDialog.querySelector('.seo-dialog-close');
+  accountDialog.removeAttribute('open');
+  accountDialog.addEventListener('cancel', event => { event.preventDefault(); location.assign(close.href); });
+  accountDialog.showModal();
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-generate-account-password]');
+  if (!button) return;
+  const form = button.closest('form');
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  const password = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+  form.elements.password.value = password;
+  form.elements.password_confirm.value = password;
+  const output = form.querySelector('[data-generated-account-password]');
+  output.textContent = password;
+  output.hidden = false;
+});
+document.addEventListener('input', event => {
+  if (!event.target.matches('[name="password"],[name="password_confirm"]')) return;
+  const output = event.target.closest('form')?.querySelector('[data-generated-account-password]');
+  if (output) { output.textContent = ''; output.hidden = true; }
+});
+document.addEventListener('submit', event => {
+  const message = event.target.dataset.accountConfirm;
+  if (message && !window.confirm(message)) event.preventDefault();
+});
