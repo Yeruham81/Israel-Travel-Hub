@@ -108,6 +108,22 @@ function handle_action(array $user): never {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(seo_audit_page($root,$path,$paths),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);exit;
     }
+    if ($action === 'refresh_seo_queries') {
+        require_permission($user,'seo');
+        require_permission($user,'analytics');
+        require_once __DIR__.'/SeoSearchQueries.php';
+        $path=text_input('page_path',500);$days=seo_gsc_days($_POST['gsc_days']??28);
+        session_write_close();
+        header('Content-Type: application/json; charset=utf-8');
+        try {
+            $report=seo_query_refresh(dirname(__DIR__),seo_webroot(),$days,$path);
+            echo json_encode(seo_query_display($report),JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
+        } catch (\Throwable $e) {
+            http_response_code(409);
+            echo json_encode(['error'=>'Search queries unavailable. Previous saved report is unchanged. Retry shortly.'],JSON_THROW_ON_ERROR);
+        }
+        exit;
+    }
     if ($action === 'refresh_seo_index') {
         require_permission($user,'seo');
         require_permission($user,'analytics');
