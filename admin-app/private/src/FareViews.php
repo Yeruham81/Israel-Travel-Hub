@@ -41,7 +41,7 @@ function render_fares(array $user): void {
         try {$github=github_recent_runs();} catch (\Throwable $e) {}
         break;
     }
-    $github['fare_deploy_target']=fare_deployment_target();
+    $github['fare_deploy']=fare_deployment_info();
     render_fare_table($user,$snapshot,$last,seo_publish_token()!=='',$historyAvailable,$github);
 }
 
@@ -78,7 +78,7 @@ function render_fare_table(array $user,?array $snapshot,array $last,bool $config
         <td><?php if($canEdit): ?><input type="hidden" name="baselines[<?=escape($id)?>]" value="<?=$amount?>"><input type="number" class="fare-amount" name="amounts[<?=escape($id)?>]" min="100" max="15000" step="1" value="<?=$amount?>" data-fare-input data-original="<?=$amount?>" aria-label="Fare in ILS for <?=escape($rate['label'])?>" required><?php elseif($snapshot===null&&$save!==null): ?>—<?php else: ?>₪<?=number_format($amount)?><?php endif; ?></td>
         <td><?=$save===null?'—':'₪'.number_format($save['amount'])?></td>
         <td><?= $save===null?'—':escape(israel_time((string)$save['at']))?></td><td><?= $save===null?'—':escape($save['by'])?></td>
-        <td><span class="status fare-status fare-status-<?=$color?>"><?=escape($status)?></span><?php if($publication['run']!==null): ?><small class="fare-page-links"><a href="<?=escape($publication['run']['url'])?>" target="_blank" rel="noopener noreferrer">Validation run ↗</a></small><?php endif; ?></td>
+        <td><span class="status fare-status fare-status-<?=$color?>"><?=escape($status)?></span><?php if($publication['run']!==null): ?><small class="fare-page-links"><a href="<?=escape($publication['run']['url'])?>" target="_blank" rel="noopener noreferrer" ><?=($publication['run']['file']??null)==='deploy-hostinger-premium.yml'?'Deployment run':'Validation run'?> ↗</a></small><?php endif; ?></td>
         <td><?=$verified?escape(israel_time($snapshot['public_verified_at'])):'—'?></td>
         <?php if($canEdit): ?><td><button type="submit" class="secondary" name="save_route" value="<?=escape($id)?>" data-fare-row-save>Save</button></td><?php endif; ?></tr>
       <?php endforeach; ?></tbody></table></div>
