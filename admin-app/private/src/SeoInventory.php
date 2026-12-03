@@ -128,6 +128,7 @@ function seo_parse_html(string $html,bool $summaryOnly=false): array {
         'robots'=>$meta('name','robots'),
         'googlebot'=>$meta('name','googlebot'),
         'og_image'=>$meta('property','og:image'),
+        'canonical'=>$canonical,
     ];
     $types=[];$schemaCount=0;$schemaInvalid=0;
     foreach ($xp->query("//script[".$lower('type')."='application/ld+json']") as $script) {
@@ -199,7 +200,7 @@ function seo_has_noindex(array $values): bool {
 function seo_inventory(string $root,array $paths): array {
     $rows=[];$bytes=0;$deadline=microtime(true)+8.0;
     foreach ($paths as $path) {
-        $row=['path'=>$path,'category'=>seo_category($path),'title'=>[],'description'=>[],'robots'=>[],'googlebot'=>[],'og_image'=>[],'error'=>null];
+        $row=['path'=>$path,'category'=>seo_category($path),'title'=>[],'description'=>[],'robots'=>[],'googlebot'=>[],'og_image'=>[],'canonical'=>[],'error'=>null];
         if (!seo_page_path($path)) { $row['error']='Unsupported page path.'; }
         elseif ($bytes>=96_000_000 || microtime(true)>$deadline) { $row['error']='Not read: request scan limit reached.'; }
         else {
@@ -212,7 +213,7 @@ function seo_inventory(string $root,array $paths): array {
         }
         $rows[]=$row;
     }
-    return $rows;
+    return seo_list_cross_page_notes($rows);
 }
 function seo_inventory_counts(array $rows): array {
     $counts=['total'=>count($rows),'read'=>0,'missing'=>0,'noindex'=>0,'unread'=>0];
@@ -231,20 +232,69 @@ function seo_list_length_state(string $key,string $value): string {
     if (trim($value)==='') return 'missing';
     return $length<$min?'short':($length>$max?'long':'within');
 }
-function seo_list_notes(array $row): array {
-    if ($row['error']!==null) return [['severity'=>'error','label'=>'Unread','message'=>$row['error']]];
-    $notes=[];
-    if (seo_has_noindex(array_merge($row['robots'],$row['googlebot']))) $notes[]=['severity'=>'error','label'=>'Noindex','message'=>'Noindex directive in HTML (not Google indexing status).'];
-    foreach (['title'=>'Title','description'=>'Description'] as $key=>$label) {
-        $values=$row[$key];
-        if (!seo_has_value($values)) $notes[]=['severity'=>'error','label'=>$label.' missing','message'=>$label.' is absent or empty.'];
-        if (count($values)>1) $notes[]=['severity'=>'error','label'=>$label.' duplicate','message'=>'Multiple '.$label.' tags.'];
-        if (count($values)===1 && seo_has_value($values) && seo_list_length_state($key,$values[0])!=='within') {
-            $state=seo_list_length_state($key,$values[0]);
-            $notes[]=['severity'=>'warning','label'=>$label.' '.$state,'message'=>$label.' is outside the suggested character range.'];
+/** Compare only unambiguous, nonempty values across successfully read sitemap pages. */
+function seo_list_duplicate_key(array $values): ?string {
+    if (count($values)!==1 || trim($values[0])==='') return null;
+    $value=seo_text($values[0]);
+    return hash('sha256',function_exists('mb_strtolower')?mb_strtolower($value,'UTF-8'):strtolower($value));
+}
+function seo_list_cross_page_notes(array $rows): array {
+    $groups=['title'=>[],'description'=>[]];
+    foreach ($rows as $row) {
+        if ($row['error']!==null) continue;
+        foreach ($groups as $key=>$_) {
+            $hash=seo_list_duplicate_key($row[$key]);
+            if ($hash!==null) $groups[$key][$hash][]=$row['path'];
         }
     }
-    return $notes;
+    foreach ($rows as &$row) {
+        $row['cross_page_notes']=[];
+        if ($row['error']!==null) continue;
+        foreach (['title'=>'Title','description'=>'Description'] as $key=>$label) {
+            $hash=seo_list_duplicate_key($row[$key]);
+            if ($hash===null || count($groups[$key][$hash]??[])<2) continue;
+            $other=array_values(array_filter($groups[$key][$hash],static fn($path)=>$path!==$row['path']));
+            if (!$other) continue;
+            $row['cross_page_notes'][]=['code'=>$key.'_shared','severity'=>'warning','label'=>$label.' shared','message'=>$label.' also used on '.count($other).' other sitemap page(s): '.implode(', ',array_slice($other,0,5)).(count($other)>5?' …':''),'related_paths'=>$other];
+        }
+    }
+    unset($row);
+    return $rows;
+}
+function seo_list_status_options(): array {
+    return [''=>'All pages','issues'=>'Any issue','ok'=>'No detected issues','title_length'=>'Title length','description_length'=>'Description length','missing'=>'Missing metadata','duplicate'=>'Duplicate metadata','canonical'=>'Canonical issues','noindex'=>'Noindex','unread'=>'Unreadable pages'];
+}
+function seo_list_notes(array $row): array {
+    if ($row['error']!==null) return [['code'=>'unread','severity'=>'error','label'=>'Unread','message'=>$row['error']]];
+    $notes=[];
+    if (seo_has_noindex(array_merge($row['robots'],$row['googlebot']))) $notes[]=['code'=>'noindex','severity'=>'error','label'=>'Noindex','message'=>'Noindex directive in HTML (not Google indexing status).'];
+    foreach (['title'=>'Title','description'=>'Description'] as $key=>$label) {
+        $values=$row[$key];
+        if (!seo_has_value($values)) $notes[]=['code'=>$key.'_missing','severity'=>'error','label'=>$label.' missing','message'=>$label.' is absent or empty.'];
+        if (count($values)>1) $notes[]=['code'=>$key.'_multiple','severity'=>'error','label'=>$label.' duplicate','message'=>'Multiple '.$label.' tags.'];
+        if (count($values)===1 && seo_has_value($values) && seo_list_length_state($key,$values[0])!=='within') {
+            $state=seo_list_length_state($key,$values[0]);
+            $notes[]=['code'=>$key.'_length','severity'=>'warning','label'=>$label.' '.$state,'message'=>$label.' is outside the suggested character range.'];
+        }
+    }
+    $canonical=$row['canonical']??[];
+    if (!seo_has_value($canonical)) $notes[]=['code'=>'canonical_missing','severity'=>'error','label'=>'Canonical missing','message'=>'Canonical link absent or empty.'];
+    if (count($canonical)>1) $notes[]=['code'=>'canonical_multiple','severity'=>'error','label'=>'Canonical duplicate','message'=>'Multiple canonical links.'];
+    if (count($canonical)===1 && seo_has_value($canonical) && $canonical[0]!==SEO_PUBLIC_ORIGIN.$row['path']) $notes[]=['code'=>'canonical_mismatch','severity'=>'warning','label'=>'Canonical differs','message'=>'Expected '.SEO_PUBLIC_ORIGIN.$row['path'].'; found '.$canonical[0]];
+    return array_merge($notes,$row['cross_page_notes']??[]);
+}
+function seo_list_status_matches(array $row,string $status): bool {
+    if ($status==='') return true;
+    $codes=array_column(seo_list_notes($row),'code');
+    return match($status) {
+        'issues'=>count($codes)>0,
+        'ok'=>!$codes,
+        'title_length','description_length','noindex','unread'=>in_array($status,$codes,true),
+        'missing'=>count(array_intersect($codes,['title_missing','description_missing']))>0,
+        'duplicate'=>count(array_intersect($codes,['title_multiple','description_multiple','title_shared','description_shared']))>0,
+        'canonical'=>count(array_intersect($codes,['canonical_missing','canonical_multiple','canonical_mismatch']))>0,
+        default=>true,
+    };
 }
 function seo_list_filters(array $query,array $categories,bool $showGsc=false): array {
     $q=is_string($query['q']??null)?trim($query['q']):'';
@@ -257,7 +307,8 @@ function seo_list_filters(array $query,array $categories,bool $showGsc=false): a
     $size=filter_var($query['size']??25,FILTER_VALIDATE_INT);
     if (!in_array($size,[25,50,100,200],true)) $size=25;
     $p=filter_var($query['p']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>5000]])?:1;
-    return ['q'=>$q,'category'=>$category,'sort'=>$sort,'dir'=>$dir,'size'=>$size,'p'=>$p];
+    $status=is_string($query['status']??null)&&isset(seo_list_status_options()[$query['status']])?$query['status']:'';
+    return ['q'=>$q,'category'=>$category,'sort'=>$sort,'dir'=>$dir,'size'=>$size,'p'=>$p,'status'=>$status];
 }
 function seo_sort_value(array $row,string $key): string {
     if (str_starts_with($key,'gsc_')) {
@@ -270,6 +321,7 @@ function seo_sort_value(array $row,string $key): string {
 function seo_list_results(array $rows,array $filters): array {
     $matches=array_values(array_filter($rows,static function($row) use ($filters) {
         if ($filters['category']!=='' && $row['category']!==$filters['category']) return false;
+        if (!seo_list_status_matches($row,$filters['status']??'')) return false;
         if ($filters['q']==='') return true;
         $haystack=implode(' ',[$row['path'],seo_category_label($row['category']),implode(' ',$row['title']),implode(' ',$row['description']),implode(' ',$row['robots']),implode(' ',$row['googlebot'])]);
         return function_exists('mb_stripos')?mb_stripos($haystack,$filters['q'],0,'UTF-8')!==false:stripos($haystack,$filters['q'])!==false;
