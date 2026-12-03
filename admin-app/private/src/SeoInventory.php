@@ -319,7 +319,7 @@ function seo_sort_value(array $row,string $key): string {
     }
     return $key==='path'?$row['path']:implode(' · ',$key==='robots'?array_merge($row['robots'],$row['googlebot']):$row[$key]);
 }
-function seo_list_results(array $rows,array $filters): array {
+function seo_list_matches(array $rows,array $filters): array {
     $matches=array_values(array_filter($rows,static function($row) use ($filters) {
         if ($filters['category']!=='' && $row['category']!==$filters['category']) return false;
         if (!seo_list_status_matches($row,$filters['status']??'')) return false;
@@ -339,6 +339,10 @@ function seo_list_results(array $rows,array $filters): array {
         $order=$numeric?((float)$av<=>(float)$bv):strnatcasecmp($av,$bv);
         return $order!==0?($filters['dir']==='desc'?-$order:$order):strcmp($a['path'],$b['path']);
     });
+    return $matches;
+}
+function seo_list_results(array $rows,array $filters): array {
+    $matches=seo_list_matches($rows,$filters);
     $total=count($matches);$pages=max(1,(int)ceil($total/$filters['size']));
     $p=min($pages,$filters['p']);$offset=($p-1)*$filters['size'];
     return ['rows'=>array_slice($matches,$offset,$filters['size']),'total'=>$total,'pages'=>$pages,'p'=>$p,'from'=>$total?$offset+1:0,'to'=>min($total,$offset+$filters['size'])];
