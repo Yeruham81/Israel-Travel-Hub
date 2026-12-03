@@ -33,3 +33,6 @@ analytics-batch.lock
 /seo-internal-links.json
 /seo-internal-links.lock
 /.seo-links-*
+
+/seo-sitemap-status.json
+/.seo-sitemap-*
