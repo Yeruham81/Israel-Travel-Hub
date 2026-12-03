@@ -17,12 +17,13 @@ function login(string $username, string $password): bool {
         [$subject]
     );
     if ((int) ($window['attempts'] ?? 0) >= 6) return false;
-    $user = query_one('SELECT * FROM admin_users WHERE username = ? AND active = 1 LIMIT 1', [$username]);
+    $user = query_one('SELECT * FROM admin_users WHERE username = ? AND deleted_at IS NULL LIMIT 1', [$username]);
     // Balance response timing even if no account exists.
     $fallback = '$2y$12$abcdefghijklmnopqrstuvCQJ2M3z1fv88arzyMfhJitD9VMllofW';
     $valid = password_verify($password, $user['password_hash'] ?? $fallback);
-    if (!$valid || !$user) {
+    if (!$valid || !$user || !(bool)$user['active']) {
         db()->prepare('INSERT INTO admin_login_attempts (subject_hash) VALUES (?)')->execute([$subject]);
+        if ($user) audit(null,'login_failed','users',(string)$user['id']);
         return false;
     }
     db()->prepare('DELETE FROM admin_login_attempts WHERE subject_hash = ?')->execute([$subject]);
@@ -49,46 +50,114 @@ function logout(): void {
     session_destroy();
 }
 
-function validate_new_user(string $username, string $password, string $role): void {
-    if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/D', $username)) {
-        throw new RuntimeException('Username must be 3–64 characters, starting with a letter.');
+function validate_account_password(string $password): void {
+    // Explicit bcrypt boundary; legacy hashes continue to verify on login.
+    if (strlen($password)<14||strlen($password)>72||str_contains($password,"\0")) {
+        throw new RuntimeException('Use a unique password of 14–72 bytes (ASCII characters recommended).');
     }
-    if (strlen($password) < 14 || strlen($password) > 200) {
-        throw new RuntimeException('Use a unique password of 14–200 characters.');
-    }
-    allowed($role, ['admin','editor','viewer']);
 }
-
-function create_user(int $actor, string $username, string $password, string $role): void {
-    validate_new_user($username, $password, $role);
-    $hash = password_hash($password, PASSWORD_DEFAULT);
-    db()->prepare('INSERT INTO admin_users (username, password_hash, role) VALUES (?, ?, ?)')->execute([$username, $hash, $role]);
-    audit($actor, 'create', 'users', (string) db()->lastInsertId(), ['role' => $role]);
+function account_roles(): array {
+    return ['owner'=>'Owner','admin'=>'Administrator','editor'=>'Editor','viewer'=>'Viewer'];
 }
-
-function update_user(int $actor, int $targetId, string $role, bool $active): void {
-    if ($actor === $targetId) throw new RuntimeException('You cannot change your own administrative access.');
-    allowed($role, ['admin','editor','viewer']);
-    $target = query_one('SELECT id, role FROM admin_users WHERE id = ?', [$targetId]);
-    if (!$target || $target['role'] === 'owner') throw new RuntimeException('The owner account cannot be modified here.');
-    db()->prepare('UPDATE admin_users SET role = ?, active = ?, auth_version = auth_version + 1 WHERE id = ?')
-        ->execute([$role, $active ? 1 : 0, $targetId]);
-    audit($actor, 'update', 'users', (string) $targetId, ['role' => $role, 'active' => $active]);
+function validate_new_user(string $username,string $password,string $role): void {
+    if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/D',$username)) throw new RuntimeException('Username must be 3–64 characters, starting with a letter.');
+    validate_account_password($password);
+    allowed($role,array_keys(account_roles()));
 }
-
-function change_user_password(int $actor, int $targetId, string $password): void {
-    if (strlen($password) < 14 || strlen($password) > 200) {
-        throw new RuntimeException('Use a unique password of 14–200 characters.');
+function account_profile(string $name,string $email): array {
+    if (safe_length($name)>120||preg_match('/[\x00-\x1f\x7f]/',$name)) throw new RuntimeException('Invalid full name.');
+    if ($email!==''&&(strlen($email)>254||!filter_var($email,FILTER_VALIDATE_EMAIL))) throw new RuntimeException('Enter a valid email address.');
+    return [$name===''?null:$name,$email===''?null:$email];
+}
+/** Serialize all account changes, recheck the actor and target under lock. */
+function account_transaction(int $actor,callable $operation,bool $ownerOnly=true): void {
+    $pdo=db();$pdo->beginTransaction();
+    try {
+        $rows=query_all('SELECT id,username,role,active,deleted_at,must_change_password,auth_version FROM admin_users ORDER BY id FOR UPDATE');
+        $accounts=[];foreach($rows as $row) $accounts[(int)$row['id']]=$row;
+        $identity=$accounts[$actor]??null;
+        if (!$identity||!(bool)$identity['active']||$identity['deleted_at']!==null
+            ||($ownerOnly&&($identity['role']!=='owner'||(bool)$identity['must_change_password']))) throw new RuntimeException('You do not have permission to manage accounts.');
+        if (isset($_SESSION['user_id'])&&($_SESSION['user_id']!==$actor||($_SESSION['auth_version']??null)!==(int)$identity['auth_version'])) throw new RuntimeException('Your session has expired. Sign in again.');
+        $operation($pdo,$accounts);
+        $pdo->commit();
+    } catch (\Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
     }
-    $target = query_one('SELECT id, role FROM admin_users WHERE id = ?', [$targetId]);
-    if (!$target || ($target['role'] === 'owner' && $targetId !== $actor)) {
-        throw new RuntimeException('Unknown user or protected owner account.');
+}
+function account_target(array $accounts,int $id): array {
+    $target=$accounts[$id]??null;
+    if (!$target||$target['deleted_at']!==null) throw new RuntimeException('Unknown or archived account.');
+    return $target;
+}
+function account_protect_owner(array $accounts,array $target,string $newRole,bool $active): void {
+    if ($target['role']!=='owner'||!(bool)$target['active']||($newRole==='owner'&&$active)) return;
+    foreach ($accounts as $other) {
+        if ($other['id']!==$target['id']&&$other['role']==='owner'&&(bool)$other['active']&&$other['deleted_at']===null) return;
     }
-    db()->prepare('UPDATE admin_users SET password_hash = ?, auth_version = auth_version + 1 WHERE id = ?')
-        ->execute([password_hash($password, PASSWORD_DEFAULT), $targetId]);
-    audit($actor, 'reset_password', 'users', (string) $targetId);
-    if ($targetId === $actor) {
-        $_SESSION['auth_version'] = (int) $_SESSION['auth_version'] + 1;
+    throw new RuntimeException('At least one active owner must remain.');
+}
+function create_user(int $actor,string $username,string $password,string $role,string $name='',string $email=''): void {
+    validate_new_user($username,$password,$role);[$name,$email]=account_profile($name,$email);
+    $hash=password_hash($password,PASSWORD_BCRYPT);
+    account_transaction($actor,static function($pdo,$accounts) use ($actor,$username,$hash,$role,$name,$email) {
+        // Preserve the unique identifier even after archival.
+        foreach ($accounts as $account) if (strcasecmp($account['username'],$username)===0) throw new RuntimeException('That username is already in use.');
+        try {
+            $pdo->prepare('INSERT INTO admin_users (username,password_hash,role,full_name,email,must_change_password,password_changed_at) VALUES (?,?,?,?,?,1,NOW())')->execute([$username,$hash,$role,$name,$email]);
+        } catch (\PDOException $e) {
+            if (($e->errorInfo[1]??null)===1062) throw new RuntimeException('That username is already in use.');
+            throw $e;
+        }
+        audit($actor,'create','users',(string)$pdo->lastInsertId(),['role'=>$role]);
+    });
+}
+function update_user(int $actor,int $targetId,string $role,bool $active,?string $name=null,?string $email=null): void {
+    allowed($role,array_keys(account_roles()));
+    $profile=$name!==null&&$email!==null?account_profile($name,$email):null;
+    account_transaction($actor,static function($pdo,$accounts) use ($actor,$targetId,$role,$active,$profile) {
+        $target=account_target($accounts,$targetId);
+        if ($actor===$targetId&&($role!==$target['role']||!$active)) throw new RuntimeException('You cannot change your own administrative access.');
+        account_protect_owner($accounts,$target,$role,$active);
+        $changed=$role!==$target['role']||$active!==(bool)$target['active'];
+        $sql='UPDATE admin_users SET role=?,active=?,auth_version=auth_version+?';
+        $params=[$role,$active?1:0,$changed?1:0];
+        if ($profile!==null) { $sql.=',full_name=?,email=?';$params=array_merge($params,$profile); }
+        $params[]=$targetId;
+        $pdo->prepare($sql.' WHERE id=?')->execute($params);
+        audit($actor,'update','users',(string)$targetId,['role'=>$role,'active'=>$active,'sessions_revoked'=>$changed]);
+    });
+}
+function change_user_password(int $actor,int $targetId,string $password): void {
+    validate_account_password($password);
+    $self=$actor===$targetId;$hash=password_hash($password,PASSWORD_BCRYPT);
+    account_transaction($actor,static function($pdo,$accounts) use ($actor,$targetId,$hash,$self) {
+        account_target($accounts,$targetId);
+        $pdo->prepare('UPDATE admin_users SET password_hash=?,must_change_password=?,password_changed_at=NOW(),auth_version=auth_version+1 WHERE id=?')->execute([$hash,$self?0:1,$targetId]);
+        audit($actor,$self?'change_password':'reset_password','users',(string)$targetId);
+    },!$self);
+    if ($self) {
+        $_SESSION['auth_version']=(int)$_SESSION['auth_version']+1;
         session_regenerate_id(true);
+        $_SESSION['csrf']=bin2hex(random_bytes(32));
     }
+}
+function revoke_user_sessions(int $actor,int $targetId): void {
+    account_transaction($actor,static function($pdo,$accounts) use ($actor,$targetId) {
+        account_target($accounts,$targetId);
+        $pdo->prepare('UPDATE admin_users SET auth_version=auth_version+1 WHERE id=?')->execute([$targetId]);
+        audit($actor,'revoke_sessions','users',(string)$targetId);
+    });
+}
+function archive_user(int $actor,int $targetId): void {
+    if ($actor===$targetId) throw new RuntimeException('You cannot delete your own account.');
+    account_transaction($actor,static function($pdo,$accounts) use ($actor,$targetId) {
+        $target=account_target($accounts,$targetId);account_protect_owner($accounts,$target,$target['role'],false);
+        $pdo->prepare('UPDATE admin_users SET active=0,deleted_at=NOW(),full_name=NULL,email=NULL,password_hash=?,must_change_password=0,auth_version=auth_version+1 WHERE id=?')->execute([password_hash(bin2hex(random_bytes(32)),PASSWORD_BCRYPT),$targetId]);
+        audit($actor,'archive','users',(string)$targetId);
+    });
+}
+function user_activity(int $id): array {
+    return query_all("SELECT a.occurred_at,a.action,u.username AS actor FROM admin_audit a LEFT JOIN admin_users u ON u.id=a.actor_id WHERE a.module='users' AND a.item_id=? ORDER BY a.id DESC LIMIT 50",[(string)$id]);
 }
