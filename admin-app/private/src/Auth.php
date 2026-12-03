@@ -132,8 +132,12 @@ function update_user(int $actor,int $targetId,string $role,bool $active,?string 
 function change_user_password(int $actor,int $targetId,string $password): void {
     validate_account_password($password);
     $self=$actor===$targetId;$hash=password_hash($password,PASSWORD_BCRYPT);
-    account_transaction($actor,static function($pdo,$accounts) use ($actor,$targetId,$hash,$self) {
+    account_transaction($actor,static function($pdo,$accounts) use ($actor,$targetId,$hash,$self,$password) {
         account_target($accounts,$targetId);
+        if ($self) {
+            $existing=query_one('SELECT password_hash FROM admin_users WHERE id=?',[$targetId]);
+            if ($existing&&password_verify($password,$existing['password_hash'])) throw new RuntimeException('Choose a different password.');
+        }
         $pdo->prepare('UPDATE admin_users SET password_hash=?,must_change_password=?,password_changed_at=NOW(),auth_version=auth_version+1 WHERE id=?')->execute([$hash,$self?0:1,$targetId]);
         audit($actor,$self?'change_password':'reset_password','users',(string)$targetId);
     },!$self);
