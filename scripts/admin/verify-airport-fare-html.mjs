@@ -82,7 +82,11 @@ export function inspectFareHtml(html, page, amounts) {
       element.remove();
     }
     const expected = expectedFarePages(amounts).get(page) || [];
-    assert.deepEqual(marked.sort(), expected, page + ": unexpected or missing private fare displays");
+    assert.deepEqual(
+      marked.sort(),
+      expected,
+      page + ": unexpected or missing private fare displays",
+    );
 
     const metadata = [
       doc.title,
@@ -121,13 +125,18 @@ export function inspectFareHtml(html, page, amounts) {
 }
 
 export function compareFareProbe(baseline, probe) {
-  assert.deepEqual(Object.keys(probe).sort(), Object.keys(baseline).sort(), "Probe page set changed");
+  assert.deepEqual(
+    Object.keys(probe).sort(),
+    Object.keys(baseline).sort(),
+    "Probe page set changed",
+  );
   for (const page of Object.keys(baseline)) {
     assert.deepEqual(probe[page].marked, baseline[page].marked, page + ": fare route set changed");
     assert.deepEqual(
       probe[page].outside,
       baseline[page].outside,
-      page + ": price outside registered private-fare displays changed; review text, metadata or schema",
+      page +
+        ": price outside registered private-fare displays changed; review text, metadata or schema",
     );
   }
 }
@@ -155,7 +164,11 @@ export function auditFareExport(root, amounts, { report = true } = {}) {
     }
   }
   console.log(
-    "Fare HTML audit: " + pages.length + " sitemap pages + 404; " + occurrences + " verified displays.",
+    "Fare HTML audit: " +
+      pages.length +
+      " sitemap pages + 404; " +
+      occurrences +
+      " verified displays.",
   );
   return result;
 }
@@ -179,7 +192,9 @@ function main() {
   if (mode === "--capture" && file) fs.writeFileSync(file, JSON.stringify(result));
   else if (mode === "--compare" && file) {
     compareFareProbe(JSON.parse(fs.readFileSync(file, "utf8")), result);
-    console.log("PASS: changed fare build updates registered pages and preserves other monetary content.");
+    console.log(
+      "PASS: changed fare build updates registered pages and preserves other monetary content.",
+    );
   } else assert(!mode, "Unsupported fare HTML audit command");
 }
 
