@@ -89,6 +89,7 @@ function export_seo_pages_csv(array $user,array $query): never {
     $linkSnapshot=seo_link_cache_read($private,$paths,seo_published_commit($private));
     $rows=seo_list_matches(seo_list_enrich(seo_inventory($root,$paths),$linkSnapshot,
         seo_link_incoming($linkSnapshot,$paths),$showGsc,$gsc,$indexCache),$filters);
+    audit_best_effort((int)$user['id'],'export','seo',null,['records'=>count($rows)]);
     session_write_close();
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="seo-pages-'.gmdate('Y-m-d').'.csv"');
