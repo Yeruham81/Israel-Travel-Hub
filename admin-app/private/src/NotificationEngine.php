@@ -23,7 +23,7 @@ function notification_settings(array $raw,int $now): ?array {
 }
 function notification_critical_codes(): array {
     return ['admin_controller','inbox_storage','inbox_delivery_update','brevo_timeout','brevo_network',
-        'brevo_auth','brevo_provider','brevo_unconfirmed','consent_storage'];
+        'brevo_auth','brevo_provider','brevo_unconfirmed','consent_storage','fare_publication_request'];
 }
 function notification_key_allowed(string $key): bool {
     if ($key==='database') return true;
