@@ -477,9 +477,15 @@ function render_seo_queries(string $path,int $days,?string $property,?array $gsc
       <small>Top queries by clicks; Google may omit anonymized or low-volume queries.</small>
     </details><?php
 }
-function render_seo_link_details(?array $snapshot,string $path): void {
+function render_seo_link_details(?array $snapshot,string $path,?array $incoming,callable $nav): void {
     $results=seo_link_page_results($snapshot,$path);
     ?><details class="seo-current-metadata seo-link-detail"><summary>Internal links<?php if ($results!==null): ?> (<?=count($results['broken'])?> broken)<?php endif; ?></summary>
+    <?php if ($incoming!==null&&$snapshot!==null): ?>
+      <div class="seo-link-incoming"><strong>Incoming links</strong> · <?=number_format($incoming['count'])?> referring sitemap pages<?=$incoming['complete']?'':' (partial or stale scan)'?>
+      <?php if ($incoming['orphan']): ?><span class="seo-note seo-note-warning">No incoming internal links found.</span><?php elseif (!$incoming['count']&&!$incoming['complete']): ?><small>Cannot determine absence of incoming links until a complete fresh scan is available.</small><?php elseif ($path==='/'&&!$incoming['count']): ?><small>Homepage excluded from orphan alerts.</small><?php endif; ?>
+      <?php if ($incoming['sources']): ?><div class="seo-related-paths"><?php foreach ($incoming['sources'] as $source): ?><a href="<?=escape($nav(['inspect'=>$source]))?>"><?=escape($source)?></a><?php endforeach; ?></div><?php endif; ?>
+      </div>
+    <?php endif; ?>
     <?php if ($results===null): ?><p class="small-muted">No link scan available for this page and deployment.</p><?php else: ?>
       <p class="small-muted"><?=count($results['available'])?> available · <?=count($results['broken'])?> broken · <?=count($results['redirect'])?> redirected · <?=count($results['unverified'])?> unverified · <?=count($results['unchecked'])?> pending</p>
       <?php if ($snapshot['scanned_at']<time()-172800): ?><p class="small-muted">Scan is stale.</p><?php endif; ?>
@@ -514,7 +520,11 @@ function render_seo(array $user): void {
     if ($error===null) {
         $inventory=seo_inventory($root,$paths);$counts=seo_inventory_counts($inventory);
         $linkSnapshot=seo_link_cache_read(dirname(__DIR__),$paths,seo_published_commit());
-        foreach ($inventory as &$row) $row['link_notes']=seo_link_notes(seo_link_page_results($linkSnapshot,$row['path']));
+        $incomingLinks=seo_link_incoming($linkSnapshot,$paths);
+        foreach ($inventory as &$row) $row['link_notes']=array_merge(
+            seo_link_notes(seo_link_page_results($linkSnapshot,$row['path'])),
+            seo_link_incoming_notes($incomingLinks[$row['path']]??null)
+        );
         unset($row);
         if ($showGsc) foreach ($inventory as &$row) { $row['gsc']=$gsc['rows'][$row['path']]??null; $row['gsc_previous']=$gsc['previous']['rows'][$row['path']]??null; $row['index_inspection']=$indexCache['rows'][$row['path']]??null; $row['index_status']=seo_index_status($row['index_inspection']); }
         unset($row);
@@ -550,7 +560,7 @@ function render_seo(array $user): void {
         <?php endif; ?>
         <details class="seo-audit-panel seo-advanced-checks">
           <summary>Advanced SEO checks</summary>
-          <div class="seo-link-summary"><strong>Internal links</strong> <?php if ($linkSnapshot===null): ?><small>No scan for current deployment</small><?php else: $linkStates=array_count_values(array_map('ITH\\Admin\\seo_link_state',$linkSnapshot['targets'])); ?><small><?=count($linkSnapshot['sources'])?> / <?=count($paths)?> pages scanned · <?=$linkStates['broken']??0?> broken targets · <?=$linkStates['unchecked']??0?> pending · <?=escape(gmdate('Y-m-d H:i',$linkSnapshot['scanned_at']))?> UTC<?=$linkSnapshot['scanned_at']<time()-172800?' · Stale':''?></small><?php endif; ?></div>
+          <div class="seo-link-summary"><strong>Internal links</strong> <?php if ($linkSnapshot===null): ?><small>No scan for current deployment</small><?php else: $linkStates=array_count_values(array_map('ITH\\Admin\\seo_link_state',$linkSnapshot['targets'])); ?><small><?=count($linkSnapshot['sources'])?> / <?=count($paths)?> pages scanned · <?=$linkStates['broken']??0?> broken targets · <?=$linkStates['unchecked']??0?> pending · <?php if (($incomingLinks['/']['complete']??false)): ?><?=count(array_filter($incomingLinks,static fn($r)=>$r['orphan']))?> without incoming links<?php else: ?>Incoming-link coverage incomplete or stale<?php endif; ?> · <?=escape(gmdate('Y-m-d H:i',$linkSnapshot['scanned_at']))?> UTC<?=$linkSnapshot['scanned_at']<time()-172800?' · Stale':''?></small><?php endif; ?></div>
           <div class="seo-audit-controls">
             <form method="post" action="/admin/?page=seo" data-seo-audit data-paths="<?=escape(json_encode($paths,JSON_THROW_ON_ERROR))?>"><?=csrf_field()?><button class="primary" type="submit">Check SEO</button> <button type="button" class="secondary" data-seo-stop hidden>Stop</button></form>
             <small>HTTP, canonical, duplicate metadata, H1, Open Graph and Schema.</small>
@@ -614,7 +624,7 @@ function render_seo(array $user): void {
       </details><?php endif; ?>
       <?php if ($showGsc) render_seo_queries($selected,$gscDays,$gscProperty,$gsc); ?>
       <?php render_seo_preview_editor($user,$root,$selected,$data,$inventory); ?>
-      <?php render_seo_link_details($linkSnapshot,$selected); ?>
+      <?php render_seo_link_details($linkSnapshot,$selected,$incomingLinks[$selected]??null,$nav); ?>
       <?php foreach ($inventory as $selectedRow): if ($selectedRow['path']!==$selected) continue; $pageNotes=seo_list_notes($selectedRow); if ($pageNotes): ?>
       <details class="seo-current-metadata"><summary>SEO notes (<?=count($pageNotes)?>)</summary><ul class="seo-audit-findings"><?php foreach ($pageNotes as $note): ?><li data-severity="<?=escape($note['severity'])?>"><?=escape($note['message'])?><?php if (!empty($note['related_paths'])): ?><div class="seo-related-paths"><?php foreach ($note['related_paths'] as $related): ?><a href="<?=escape($nav(['inspect'=>$related]))?>"><?=escape($related)?></a><?php endforeach; ?></div><?php endif; ?></li><?php endforeach; ?></ul></details>
       <?php endif; break; endforeach; ?>
