@@ -292,7 +292,7 @@ function inbox_csv_cell(mixed $value): string {
 }
 function write_enquiries_csv($stream,array $rows): void {
     fwrite($stream,"\xEF\xBB\xBF");
-    fputcsv($stream,['Request reference','Received (Israel time)','Form','Name','Email','Subject','Source page','Page title','Technical delivery','Message','Original form fields (JSON)'],',','"','');
+    fputcsv($stream,['Request reference','Received','Form','Name','Email','Subject','Source page','Page title','Technical delivery','Message','Original form fields (JSON)'],',','"','');
     foreach($rows as $row){
         $payload=json_decode((string)($row['payload_json']??''),true);
         $request=is_array($payload['request']??null)?$payload['request']:[];

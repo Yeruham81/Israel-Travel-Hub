@@ -101,7 +101,7 @@ function render_dashboard(array $user): void {
     $github = github_recent_runs();
     $failures = $github['connected'] ? count(array_filter($github['runs'], fn($run) => $run['status'] === 'failure')) : '—';
     $cards = [
-        ['Messages today', (int)($today['n'] ?? 0), 'inbox','Israel local date'],
+        ['Messages today', (int)($today['n'] ?? 0), 'inbox','Local date'],
         ['All enquiries', $messages, 'inbox','From server-side form logging'],
         ['Consent events', $consents, 'consents','Recorded choices'],
         ['301 redirects', $redirects, 'redirects','Root server configuration'],
@@ -117,7 +117,7 @@ function render_dashboard(array $user): void {
       <section class="panel"><div class="panel-heading"><h2>Recent enquiries</h2><a href="/admin/?page=inbox">View all</a></div>
       <?php $rows=query_all('SELECT id,subject,kind,received_at FROM admin_enquiries ORDER BY received_at DESC LIMIT 6');
       if (!$rows): ?><p class="empty-state">No enquiry records yet. Existing Brevo email delivery is separate and must be connected server-side.</p>
-      <?php else: ?><div class="table-scroll"><table><thead><tr><th>Subject</th><th>Form</th><th>Received (Israel)</th></tr></thead><tbody>
+      <?php else: ?><div class="table-scroll"><table><thead><tr><th>Subject</th><th>Form</th><th>Received</th></tr></thead><tbody>
       <?php foreach ($rows as $row): ?><tr><td><a href="/admin/?page=inbox&amp;id=<?=(int)$row['id']?>"><?=escape($row['subject'])?></a></td><td><?=escape($row['kind'])?></td><td><?=escape(israel_time((string)$row['received_at']))?></td></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?></section>
       <section class="panel"><div class="panel-heading"><h2>Operational health</h2><a href="/admin/?page=jobs">All workflows</a></div>
@@ -727,7 +727,7 @@ function render_users(array $user): void {
     <label>Role<?php form_select('role',[''=>'All roles']+account_roles(),$role); ?></label>
     <label>Status<?php form_select('status',[''=>'Current accounts','active'=>'Active','disabled'=>'Disabled','archived'=>'Deleted / archived'],$status); ?></label>
     <button type="submit" class="secondary">Filter</button><a href="/admin/?page=users">Reset</a></form>
-    <div class="table-scroll"><table class="account-table"><thead><tr><th>Username</th><th>Full name</th><th>Role</th><th>Status</th><th>Created (Israel)</th><th>Last sign-in (Israel)</th><th>Action</th></tr></thead><tbody>
+    <div class="table-scroll"><table class="account-table"><thead><tr><th>Username</th><th>Full name</th><th>Role</th><th>Status</th><th>Created</th><th>Last sign-in</th><th>Action</th></tr></thead><tbody>
     <?php foreach($filtered as $r): ?><tr><td><strong><?=escape($r['username'])?></strong><?php if ((int)$r['id']===(int)$user['id']): ?> <small>(You)</small><?php endif; ?></td><td><?=escape($r['full_name']??'—')?></td><td><?=escape(account_roles()[$r['role']])?></td><td><?= $r['deleted_at']!==null?'Deleted':((bool)$r['active']?'Active':'Disabled') ?><?php if ((bool)$r['must_change_password']&&$r['deleted_at']===null): ?><small class="account-pending">Password change required</small><?php endif; ?></td><td><?=escape(israel_time($r['created_at']))?></td><td><?=escape($r['last_login_at']?israel_time($r['last_login_at']):'Never')?></td><td><a href="<?=escape($nav(['account'=>(int)$r['id']]))?>">Manage</a></td></tr><?php endforeach; ?>
     </tbody></table></div><?php if (!$filtered): ?><p class="empty-state">No matching accounts.</p><?php endif; ?>
     <?php render_role_guide(); ?><p class="small-muted">Only owners can manage accounts. There is no public registration.</p></section>
@@ -752,7 +752,7 @@ function render_users(array $user): void {
     <form method="post" action="/admin/?page=users" class="account-security-action" data-account-confirm="Revoke every existing session for this account?"><?=csrf_field()?><input type="hidden" name="action" value="revoke_user_sessions"><input type="hidden" name="id" value="<?=(int)$selected['id']?>"><button type="submit" class="secondary">Revoke all sessions</button></form>
     <?php if (!$self): ?><form method="post" action="/admin/?page=users" class="account-security-action" data-account-confirm="Delete this account from active use? Audit history and username will be retained."><?=csrf_field()?><input type="hidden" name="action" value="archive_user"><input type="hidden" name="id" value="<?=(int)$selected['id']?>"><label class="inline-check"><input type="checkbox" name="confirmed" value="1" required> Confirm account deletion</label><button type="submit" class="secondary account-delete">Delete account</button></form><?php endif; ?>
     <?php endif; ?>
-    <details class="account-role-guide"><summary>Recent account activity (last 50)</summary><div class="table-scroll"><table><thead><tr><th>Time (Israel)</th><th>Action</th><th>Actor</th></tr></thead><tbody><?php foreach(user_activity((int)$selected['id']) as $event): ?><tr><td><?=escape(israel_time($event['occurred_at']))?></td><td><?=escape(str_replace('_',' ',$event['action']))?></td><td><?=escape($event['actor']??'System')?></td></tr><?php endforeach; ?></tbody></table></div></details>
+    <details class="account-role-guide"><summary>Recent account activity (last 50)</summary><div class="table-scroll"><table><thead><tr><th>Time</th><th>Action</th><th>Actor</th></tr></thead><tbody><?php foreach(user_activity((int)$selected['id']) as $event): ?><tr><td><?=escape(israel_time($event['occurred_at']))?></td><td><?=escape(str_replace('_',' ',$event['action']))?></td><td><?=escape($event['actor']??'System')?></td></tr><?php endforeach; ?></tbody></table></div></details>
     <?php endif; ?></div></dialog><?php endif; ?><?php
 }
 function render_audit(): void {

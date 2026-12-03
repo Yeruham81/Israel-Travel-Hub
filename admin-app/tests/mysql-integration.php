@@ -69,6 +69,7 @@ check(in_array('archive',array_column(user_activity($adminId),'action'),true),'A
 check(account_rejected(fn()=>archive_user($ownerId,$ownerId)),'Self deletion rejected');
 $identity=current_user();$_GET=['page'=>'users','account'=>(string)$secondId];
 ob_start();render_users($identity);$usersHtml=ob_get_clean();
+check(str_contains($usersHtml,'<th>Created</th>')&&str_contains($usersHtml,'<th>Last sign-in</th>')&&str_contains($usersHtml,'<th>Time</th>')&&!str_contains($usersHtml,'(Israel)'), 'Users timestamp labels omit Israel');
 check(str_contains($usersHtml,'secondowner')&&str_contains($usersHtml,'Revoke all sessions')&&str_contains($usersHtml,'Recent account activity')&&!str_contains($usersHtml,'Final-Owner-Password-999'),'Account UI shows controls but never credentials');
 $_GET=[];
 $input = [
@@ -156,6 +157,7 @@ $csv=fopen('php://temp','w+');
 write_enquiries_csv($csv,enquiry_export_rows($identity,[]));
 rewind($csv);$csvText=stream_get_contents($csv);fclose($csv);
 check(str_starts_with($csvText,"\xEF\xBB\xBF") && str_contains($csvText,'Pickup from Ben Gurion'),'Unicode CSV includes original fields');
+check(!str_contains(strtok($csvText,"\n"),'(Israel time)'), 'CSV timestamp heading omits Israel');
 foreach(['=1+1',' +formula','-2','@SUM','	hello'] as $danger) check(str_starts_with(inbox_csv_cell($danger),"'"),'CSV formula guarded');
 check(inbox_csv_cell('ordinary text')==='ordinary text','Ordinary text preserved');
 check(str_contains($listing, 'Delete selected'), 'Owner can delete using list selection');
@@ -227,6 +229,7 @@ render_footer($identity);
 $html = ob_get_clean();
 check(str_contains($html, 'Dashboard') && str_contains($html, 'Messages today') && str_contains($html, 'All enquiries'), 'Dashboard renders monitoring metrics');
 check(!str_contains($html, 'New messages'), 'Dashboard no longer tracks processing status');
+check(!str_contains($html,'Israel local date')&&!str_contains($html,'Received (Israel)'), 'Dashboard timestamp captions omit Israel');
 check(!str_contains($html,'set_turnstile'),'Turnstile control appears only on Messages');
 check(query_count('admin_enquiries') === 0, 'Dashboard archive is empty after deleting the test message');
 check(!str_contains($html, 'Test-Only-Secure-Passphrase'), 'Passwords never render');
