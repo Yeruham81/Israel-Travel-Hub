@@ -69,6 +69,7 @@ check(in_array('archive',array_column(user_activity($adminId),'action'),true),'A
 check(account_rejected(fn()=>archive_user($ownerId,$ownerId)),'Self deletion rejected');
 $identity=current_user();$_GET=['page'=>'users','account'=>(string)$secondId];
 ob_start();render_users($identity);$usersHtml=ob_get_clean();
+check(str_contains($usersHtml,'<th>Created</th>')&&str_contains($usersHtml,'<th>Last sign-in</th>')&&str_contains($usersHtml,'<th>Time</th>')&&!str_contains($usersHtml,'(Israel)'), 'Users timestamp labels omit Israel');
 check(str_contains($usersHtml,'secondowner')&&str_contains($usersHtml,'Revoke all sessions')&&str_contains($usersHtml,'Recent account activity')&&!str_contains($usersHtml,'Final-Owner-Password-999'),'Account UI shows controls but never credentials');
 $_GET=[];
 $input = [
