@@ -42,6 +42,16 @@ verify(rejects(fn() => assert_redirect_destination('/foo/', '/api/secret/')), 'A
 verify(rejects(fn() => allowed('super_admin', ['admin','editor','viewer'])), 'Unsupported role blocked');
 verify(rejects(fn() => validate_new_user('bad name', 'a-long-test-password', 'editor')), 'Invalid user handle blocked');
 verify(rejects(fn() => validate_new_user('validname', 'short', 'editor')), 'Weak account password blocked');
+validate_new_user('secondowner',str_repeat('x',72),'owner');
+verify(rejects(fn()=>validate_new_user('secondowner',str_repeat('x',73),'owner')),'bcrypt byte limit enforced before hashing');
+verify(rejects(fn()=>validate_account_password(str_repeat('a',14)."\0")),'NUL password rejected');
+verify(account_profile('','')===[null,null]&&account_profile('Example Name','name@example.com')===['Example Name','name@example.com'],'Optional account profile');
+verify(rejects(fn()=>account_profile('Name','invalid')),'Invalid account email rejected');
+$onlyOwner=['id'=>1,'role'=>'owner','active'=>1,'deleted_at'=>null];
+verify(rejects(fn()=>account_protect_owner([1=>$onlyOwner],$onlyOwner,'admin',true)),'Last active owner cannot be demoted');
+verify(rejects(fn()=>account_protect_owner([1=>$onlyOwner],$onlyOwner,'owner',false)),'Last active owner cannot be disabled');
+account_protect_owner([1=>$onlyOwner,2=>array_replace($onlyOwner,['id'=>2])],$onlyOwner,'owner',false);
+
 
 $htaccess = file_get_contents(dirname(__DIR__) . '/web/.htaccess');
 verify(strpos($htaccess, 'DirectoryIndex index.php') !== false, 'PHP entrypoint configured');

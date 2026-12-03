@@ -41,7 +41,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
 <aside class="sidebar" aria-label="Administration navigation">
   <div class="brand"><span class="brand-mark">IT</span><span>Israel Taxi & Travel<small>Administration</small></span></div>
   <nav>
-    <?php foreach ($navigation as $id => [$label,$symbol]): if (!role_allows((string) $user['role'], $id)) continue; ?>
+    <?php foreach ($navigation as $id => [$label,$symbol]): if (!empty($user['must_change_password']) || !role_allows((string) $user['role'], $id)) continue; ?>
       <a href="/admin/?page=<?=escape($id)?>" class="<?= $id === $page ? 'current' : '' ?>" <?= $id === $page ? 'aria-current="page"' : '' ?>>
       <span class="nav-icon" aria-hidden="true"><?=escape($symbol)?></span><span><?=escape($label)?></span></a>
     <?php endforeach; ?>
@@ -51,6 +51,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
 <div class="work-area">
 <header class="topbar"><div><span class="eyebrow">Site operations</span><h1><?=escape($title)?></h1></div>
 <div class="account"><span class="avatar"><?=escape(strtoupper(substr((string)$user['username'],0,1)))?></span><span class="account-label"><?=escape($user['username'])?><small><?=escape(ucwords(str_replace('_',' ',(string)$user['role'])))?></small></span>
+<?php if (empty($user['must_change_password'])): ?><a class="account-password-link" href="/admin/?page=password">Change password</a><?php endif; ?>
 <form method="post" action="/admin/"><?=csrf_field()?><input type="hidden" name="action" value="logout"><button class="logout" type="submit">Sign out</button></form></div></header>
 <div class="main-content">
 <?php if ($flash = consume_notice()): ?>
@@ -680,24 +681,79 @@ function render_backups(): void {
     <?php else: ?><div class="table-scroll"><table><thead><tr><th>Created</th><th>Name</th><th>Type</th><th>Status</th><th>Last verified</th></tr></thead><tbody>
     <?php foreach($rows as $r): ?><tr><td><?=escape($r['created_at'])?></td><td><?=escape($r['backup_name'])?></td><td><?=escape($r['backup_kind'])?></td><td><span class="status"><?=escape($r['status'])?></span></td><td><?=escape($r['verified_at'] ?: 'Not verified')?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
 }
+function render_password_fields(string $label='New password',bool $generate=false): void {
+    ?><label><?=escape($label)?><input name="password" type="password" minlength="14" maxlength="72" autocomplete="new-password" required></label>
+    <label>Confirm password<input name="password_confirm" type="password" minlength="14" maxlength="72" autocomplete="new-password" required></label>
+    <?php if ($generate): ?><button type="button" class="secondary" data-generate-account-password>Generate password</button><output class="generated-password" data-generated-account-password hidden></output><?php endif; ?>
+    <small class="muted">14–72 bytes. Use a unique password; ASCII passphrases are recommended.</small><?php
+}
+function render_account_password(array $user): void {
+    ?><section class="panel account-password-panel"><h2><?=!empty($user['must_change_password'])?'Set your personal password':'Change your password'?></h2>
+    <?php if (!empty($user['must_change_password'])): ?><p>Your temporary password must be replaced before you can access the administration.</p><?php endif; ?>
+    <form method="post" action="/admin/?page=password" class="editor-form"><?=csrf_field()?><input type="hidden" name="action" value="change_own_password">
+    <?php render_password_fields(); ?><button class="primary" type="submit">Save password</button></form>
+    <p class="muted small">Changing your password signs out other sessions.</p></section><?php
+}
+function render_role_guide(): void {
+    $modules=['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Starting fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
+    ?><details class="account-role-guide"><summary>Role permissions</summary><div class="table-scroll"><table><thead><tr><th>Module</th><?php foreach(account_roles() as $label): ?><th><?=escape($label)?></th><?php endforeach; ?></tr></thead><tbody>
+    <?php foreach($modules as $module=>$label): ?><tr><th scope="row"><?=escape($label)?></th><?php foreach(account_roles() as $role=>$unused): ?><td><?=role_allows($role,$module)?'Yes':'—'?></td><?php endforeach; ?></tr><?php endforeach; ?>
+    </tbody></table></div><small>Module access only; individual actions also enforce their existing role restrictions. All owners have equal permissions.</small></details><?php
+}
 function render_users(array $user): void {
-    $rows=query_all('SELECT id,username,role,active,created_at,last_login_at FROM admin_users ORDER BY id');
-    ?><div class="split-grid"><section class="panel"><h2>Create administrator</h2><form method="post" class="editor-form" autocomplete="off">
-    <?=csrf_field()?><input type="hidden" name="action" value="create_user">
-    <label>Username<input name="username" autocomplete="off" minlength="3" maxlength="64" required></label>
-    <label>Temporary password<input name="password" type="password" minlength="14" maxlength="200" autocomplete="new-password" required></label>
-    <label>Access level<?php form_select('role',['admin'=>'Administrator','editor'=>'Editor','viewer'=>'Viewer'],'editor');?></label>
-    <button type="submit" class="primary">Create user</button></form>
-    <p class="muted small">Only the owner can manage accounts. Users are not allowed to sign up publicly.</p></section>
-    <section class="panel"><h2>Existing accounts</h2><div class="account-list"><?php foreach($rows as $r): ?><div class="user-row">
-    <div><strong><?=escape($r['username'])?></strong><small><?=escape($r['role'])?> · <?=((int)$r['active']===1?'Active':'Disabled')?> · Last sign-in: <?=escape($r['last_login_at']?:'Never')?></small></div>
-    <?php if ((int)$r['id'] !== (int)$user['id'] && $r['role']!=='owner'): ?>
-    <form method="post" class="inline-form"><?=csrf_field()?><input type="hidden" name="action" value="update_user"><input type="hidden" name="id" value="<?=(int)$r['id']?>">
-    <?php form_select('role',['admin'=>'Admin','editor'=>'Editor','viewer'=>'Viewer'],(string)$r['role']); ?>
-    <label class="inline-check"><input type="checkbox" name="active" value="1" <?=((int)$r['active']===1?'checked':'')?>> Active</label>
-    <button type="submit" class="secondary">Update</button></form>
-    <form method="post" class="inline-form"><?=csrf_field()?><input type="hidden" name="action" value="reset_password"><input type="hidden" name="id" value="<?=(int)$r['id']?>"><input name="password" type="password" autocomplete="new-password" placeholder="New password (14+)" minlength="14" maxlength="200" required><button class="secondary" type="submit">Reset</button></form>
-    <?php endif; ?></div><?php endforeach; ?></div></section></div><?php
+    require_permission($user,'users');
+    $rows=query_all('SELECT id,username,role,active,created_at,last_login_at,full_name,email,must_change_password,password_changed_at,deleted_at FROM admin_users ORDER BY deleted_at IS NOT NULL, id');
+    $live=array_values(array_filter($rows,static fn($r)=>$r['deleted_at']===null));
+    $active=count(array_filter($live,static fn($r)=>(bool)$r['active']));
+    $owners=count(array_filter($live,static fn($r)=>$r['role']==='owner'&&(bool)$r['active']));
+    $q=is_string($_GET['q']??null)?substr(trim($_GET['q']),0,200):'';
+    $role=is_string($_GET['role']??null)&&isset(account_roles()[$_GET['role']])?$_GET['role']:'';
+    $status=is_string($_GET['status']??null)&&in_array($_GET['status'],['active','disabled','archived'],true)?$_GET['status']:'';
+    $filtered=array_values(array_filter($rows,static function($r) use ($q,$role,$status) {
+        if ($role!==''&&$r['role']!==$role) return false;
+        $state=$r['deleted_at']!==null?'archived':((bool)$r['active']?'active':'disabled');
+        if ($status===''?$state==='archived':$state!==$status) return false;
+        return $q===''||mb_stripos(implode(' ',[$r['username'],$r['full_name'],$r['email']]),$q,0,'UTF-8')!==false;
+    }));
+    $nav=static fn(array $more=[])=>'/admin/?'.http_build_query(['page'=>'users']+array_replace(['q'=>$q,'role'=>$role,'status'=>$status],$more));
+    $selected=null;
+    $id=filter_var($_GET['account']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+    if ($id) foreach($rows as $r) if ((int)$r['id']===$id) {$selected=$r;break;}
+    $add=($_GET['add']??null)==='1';
+    ?><div class="stat-grid account-stats"><?php foreach([['Total users',count($live)],['Active',$active],['Disabled',count($live)-$active],['Active owners',$owners]] as [$label,$value]): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=$value?></strong></div><?php endforeach; ?></div>
+    <section class="panel"><div class="panel-heading"><h2>Existing accounts</h2><a class="primary" href="<?=escape($nav(['add'=>'1']))?>">Add user</a></div>
+    <form method="get" action="/admin/" class="account-filters"><input type="hidden" name="page" value="users">
+    <label>Search<input name="q" value="<?=escape($q)?>" placeholder="Username, name or email"></label>
+    <label>Role<?php form_select('role',[''=>'All roles']+account_roles(),$role); ?></label>
+    <label>Status<?php form_select('status',[''=>'Current accounts','active'=>'Active','disabled'=>'Disabled','archived'=>'Deleted / archived'],$status); ?></label>
+    <button type="submit" class="secondary">Filter</button><a href="/admin/?page=users">Reset</a></form>
+    <div class="table-scroll"><table class="account-table"><thead><tr><th>Username</th><th>Full name</th><th>Role</th><th>Status</th><th>Created (Israel)</th><th>Last sign-in (Israel)</th><th>Action</th></tr></thead><tbody>
+    <?php foreach($filtered as $r): ?><tr><td><strong><?=escape($r['username'])?></strong><?php if ((int)$r['id']===(int)$user['id']): ?> <small>(You)</small><?php endif; ?></td><td><?=escape($r['full_name']??'—')?></td><td><?=escape(account_roles()[$r['role']])?></td><td><?= $r['deleted_at']!==null?'Deleted':((bool)$r['active']?'Active':'Disabled') ?><?php if ((bool)$r['must_change_password']&&$r['deleted_at']===null): ?><small class="account-pending">Password change required</small><?php endif; ?></td><td><?=escape(israel_time($r['created_at']))?></td><td><?=escape($r['last_login_at']?israel_time($r['last_login_at']):'Never')?></td><td><a href="<?=escape($nav(['account'=>(int)$r['id']]))?>">Manage</a></td></tr><?php endforeach; ?>
+    </tbody></table></div><?php if (!$filtered): ?><p class="empty-state">No matching accounts.</p><?php endif; ?>
+    <?php render_role_guide(); ?><p class="small-muted">Only owners can manage accounts. There is no public registration.</p></section>
+    <?php if ($add||$selected!==null): $self=$selected!==null&&(int)$selected['id']===(int)$user['id'];$archived=$selected!==null&&$selected['deleted_at']!==null; ?>
+    <dialog class="account-dialog" data-account-dialog open aria-labelledby="account-dialog-title">
+    <header class="seo-dialog-header"><h2 id="account-dialog-title"><?=$add?'Add user':escape($selected['username'])?></h2><a class="seo-dialog-close" href="<?=escape($nav())?>" aria-label="Close details">×</a></header><div class="account-dialog-content">
+    <?php if ($add): ?><form action="/admin/?page=users" method="post" class="editor-form" autocomplete="off"><?=csrf_field()?><input type="hidden" name="action" value="create_user">
+    <label>Username<input name="username" minlength="3" maxlength="64" pattern="[A-Za-z][A-Za-z0-9_.\-]{2,63}" autocomplete="off" required></label>
+    <label>Full name (optional)<input name="full_name" maxlength="120"></label><label>Email (optional)<input name="email" type="email" maxlength="254"></label>
+    <label>Access level<?php form_select('role',account_roles(),'viewer'); ?></label><p class="small-muted">Owner grants full access, including management of other owners. Administrator, Editor and Viewer have limited access.</p>
+    <?php render_password_fields('Temporary password',true); ?><p class="small-muted">The new user must replace the temporary password on first sign-in.</p><button class="primary" type="submit">Create user</button></form>
+    <?php else: ?>
+    <p class="small-muted">Created: <?=escape(israel_time($selected['created_at']))?> · Password changed: <?=escape(israel_time($selected['password_changed_at']))?></p>
+    <?php if (!$archived): ?>
+    <form method="post" action="/admin/?page=users" class="editor-form"><?=csrf_field()?><input type="hidden" name="action" value="update_user"><input type="hidden" name="id" value="<?=(int)$selected['id']?>">
+    <label>Full name (optional)<input name="full_name" maxlength="120" value="<?=escape($selected['full_name'])?>"></label><label>Email (optional)<input name="email" type="email" maxlength="254" value="<?=escape($selected['email'])?>"></label>
+    <?php if ($self): ?><input type="hidden" name="role" value="owner"><input type="hidden" name="active" value="1"><p>Owner · Your account</p><?php else: ?><label>Access level<?php form_select('role',account_roles(),$selected['role']); ?></label><label class="inline-check"><input type="checkbox" name="active" value="1" <?=$selected['active']?'checked':''?>> Active</label><?php endif; ?>
+    <button type="submit" class="primary">Save changes</button></form>
+    <hr><h3>Account security</h3>
+    <?php if ($self): ?><a class="secondary" href="/admin/?page=password">Change password</a><?php else: ?>
+    <form method="post" action="/admin/?page=users" class="editor-form"><?=csrf_field()?><input type="hidden" name="action" value="reset_password"><input type="hidden" name="id" value="<?=(int)$selected['id']?>"><?php render_password_fields('Temporary password',true); ?><button type="submit" class="secondary">Reset password</button></form><?php endif; ?>
+    <form method="post" action="/admin/?page=users" class="account-security-action" data-account-confirm="Revoke every existing session for this account?"><?=csrf_field()?><input type="hidden" name="action" value="revoke_user_sessions"><input type="hidden" name="id" value="<?=(int)$selected['id']?>"><button type="submit" class="secondary">Revoke all sessions</button></form>
+    <?php if (!$self): ?><form method="post" action="/admin/?page=users" class="account-security-action" data-account-confirm="Delete this account from active use? Audit history and username will be retained."><?=csrf_field()?><input type="hidden" name="action" value="archive_user"><input type="hidden" name="id" value="<?=(int)$selected['id']?>"><label class="inline-check"><input type="checkbox" name="confirmed" value="1" required> Confirm account deletion</label><button type="submit" class="secondary account-delete">Delete account</button></form><?php endif; ?>
+    <?php endif; ?>
+    <details class="account-role-guide"><summary>Recent account activity (last 50)</summary><div class="table-scroll"><table><thead><tr><th>Time (Israel)</th><th>Action</th><th>Actor</th></tr></thead><tbody><?php foreach(user_activity((int)$selected['id']) as $event): ?><tr><td><?=escape(israel_time($event['occurred_at']))?></td><td><?=escape(str_replace('_',' ',$event['action']))?></td><td><?=escape($event['actor']??'System')?></td></tr><?php endforeach; ?></tbody></table></div></details>
+    <?php endif; ?></div></dialog><?php endif; ?><?php
 }
 function render_audit(): void {
     $rows=query_all('SELECT a.occurred_at,a.action,a.module,a.item_id,a.details_json,u.username FROM admin_audit a LEFT JOIN admin_users u ON u.id=a.actor_id ORDER BY a.occurred_at DESC LIMIT 200');

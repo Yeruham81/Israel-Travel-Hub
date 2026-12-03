@@ -88,6 +88,12 @@ jobs:
         run: |
           set -euo pipefail
           printf 'siteowner\nTest-Only-Secure-Passphrase-123!\n' | php -d disable_functions=system admin-app/private/bin/install.php
+      - name: Verify additive account migration against legacy schema
+        run: |
+          set -euo pipefail
+          php -r 'require "admin-app/private/src/Core.php"; \ITH\Admin\db()->exec("ALTER TABLE admin_users DROP COLUMN full_name, DROP COLUMN email, DROP COLUMN must_change_password, DROP COLUMN password_changed_at, DROP COLUMN deleted_at");'
+          php admin-app/private/bin/migrate-user-access.php
+          php admin-app/private/bin/migrate-user-access.php
       - name: Exercise authentication, permissions, inbox and dashboard
         run: php admin-app/tests/mysql-integration.php
 
@@ -136,6 +142,26 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
           grep -q 'Management workspace' "$tmp/dashboard"
+          # Independent browser sessions exercise owner creation and mandatory-password gate.
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/users" "$url?page=users&add=1"
+          grep -q 'Add user' "$tmp/users"
+          grep -q 'value="owner"' "$tmp/users"
+          owner_csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/users" | head -n 1)"
+          test -n "$owner_csrf"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/create-owner" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$owner_csrf" --data-urlencode 'password=Browser-Temporary-Password-123' --data-urlencode 'password_confirm=Browser-Temporary-Password-123' --data 'action=create_user&username=browserowner&role=owner' "$url?page=users")" = 303
+          curl -4 -fsS -c "$tmp/second-cookies" -o "$tmp/second-login" "$url"
+          second_csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/second-login" | head -n 1)"
+          test "$(curl -4 -sS -b "$tmp/second-cookies" -c "$tmp/second-cookies" -o "$tmp/second-result" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$second_csrf" --data-urlencode 'password=Browser-Temporary-Password-123' --data 'action=login&username=browserowner' "$url")" = 303
+          curl -4 -fsS -b "$tmp/second-cookies" -o "$tmp/second-gate" "$url?page=seo&export=seo-pages-csv"
+          grep -q 'Set your personal password' "$tmp/second-gate"
+          ! grep -q 'Export CSV' "$tmp/second-gate"
+          second_csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/second-gate" | head -n 1)"
+          test "$(curl -4 -sS -b "$tmp/second-cookies" -o "$tmp/second-denied" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$second_csrf" --data 'action=create_user&username=blockedowner&role=owner' "$url?page=users")" = 303
+          test "$(curl -4 -sS -b "$tmp/second-cookies" -c "$tmp/second-cookies" -o "$tmp/second-changed" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$second_csrf" --data-urlencode 'password=Browser-Personal-Password-456' --data-urlencode 'password_confirm=Browser-Personal-Password-456' --data 'action=change_own_password' "$url?page=password")" = 303
+          curl -4 -fsS -b "$tmp/second-cookies" -o "$tmp/second-users" "$url?page=users"
+          grep -q 'Existing accounts' "$tmp/second-users"
+          grep -q 'browserowner' "$tmp/second-users"
+
           # Login regenerates the session and CSRF token; use the authenticated token for all subsequent POST tests.
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"

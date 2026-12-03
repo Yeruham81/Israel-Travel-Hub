@@ -110,6 +110,11 @@ jobs:
             "umask 077 && mkdir -p '$PRIVATE/src' '$PRIVATE/bin' && chmod 700 '$PRIVATE' '$PRIVATE/src' '$PRIVATE/bin' && mkdir -p '$WEB/assets'"
           rsync -rlptvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/web/.htaccess "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$WEB/.htaccess"
+          # Additive account migration must succeed BEFORE new PHP reads new columns.
+          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            admin-app/private/bin/migrate-user-access.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/migrate-user-access.php"
+          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "if test -f '$PRIVATE/config.php'; then /usr/bin/php '$PRIVATE/bin/migrate-user-access.php'; fi"
           # Private code and schema never go under public_html.
           rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/private/src/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/src/"
