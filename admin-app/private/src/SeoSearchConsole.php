@@ -7,6 +7,7 @@ use DateTimeZone;
 use RuntimeException;
 
 require_once __DIR__.'/SeoInventory.php';
+require_once __DIR__.'/SeoSitemapStatus.php';
 
 const SEO_GSC_LIMIT=2500;
 const SEO_GSC_CACHE_LIMIT=2_097_152;
@@ -162,6 +163,9 @@ function seo_gsc_refresh(string $private,string $root,int $days,DateTimeImmutabl
         $report=seo_gsc_paired_report($property,$from,$to,$paths,$token,$http);
         $snapshot=['property'=>$property,'days'=>seo_gsc_days($days),'from'=>$from,'to'=>$to,'fetched_at'=>time()]+$report;
         seo_gsc_cache_write($private,$days,$snapshot);
+        // Sitemap status has its own cache and is not tied to the reporting period.
+        $snapshot['sitemap_refreshed']=seo_sitemap_status_refresh($private,$property,$token,
+            static fn(string $url,array $headers,?string $body): array=>analytics_http($url,$headers,$body,5));
         return $snapshot;
     } finally { flock($lock,LOCK_UN);fclose($lock); }
 }
