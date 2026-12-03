@@ -119,8 +119,12 @@ describe("booking honesty", () => {
     }
     expect(offers.every((o) => o.mode !== "live_quote")).toBe(true);
   });
-  it("Jerusalem ILS 550 rate is not reused on the Tel Aviv route", () => {
-    expect(JSON.stringify(linksForPage("tlv-telaviv"))).not.toMatch(/550/);
+  it("Tel Aviv provider links refer to the correct route without publishing a fixed fare", () => {
+    const links = linksForPage("tlv-telaviv");
+    const local = links.find((link) => link.id === "tlv-ta-moshe");
+    expect(local?.url).toBe("/airport-transfers/tel-aviv/#request-quote");
+    expect(JSON.stringify(links)).not.toMatch(/\/airport-transfers\/jerusalem\//);
+    expect(JSON.stringify(links)).not.toMatch(/(?:ILS|NIS|₪)\s*\d/);
   });
   it("Bethlehem referral is labeled as a combined Jerusalem and Bethlehem tour", () => {
     const b = linksForPage("bethlehem").find((l) => l.operatorId === "bein-harim")!;
