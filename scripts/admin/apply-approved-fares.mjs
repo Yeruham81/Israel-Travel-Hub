@@ -91,7 +91,9 @@ export function planApprovedChanges(payload, registrySource) {
 async function main() {
   const [input, flag] = process.argv.slice(2);
   if (!input || (flag !== undefined && flag !== "--apply")) {
-    throw new Error("Usage: node scripts/admin/apply-approved-fares.mjs <approved-export.json> [--apply]");
+    throw new Error(
+      "Usage: node scripts/admin/apply-approved-fares.mjs <approved-export.json> [--apply]",
+    );
   }
   const [source, registry] = await Promise.all([
     fs.readFile(path.resolve(input), "utf8"),
@@ -110,7 +112,9 @@ async function main() {
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((err) => {
-    console.error("Fare export rejected: " + (err instanceof Error ? err.message : "Unknown error"));
+    console.error(
+      "Fare export rejected: " + (err instanceof Error ? err.message : "Unknown error"),
+    );
     process.exitCode = 1;
   });
 }
