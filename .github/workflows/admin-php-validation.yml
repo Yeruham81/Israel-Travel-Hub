@@ -174,6 +174,25 @@ jobs:
           # Login regenerates the session and CSRF token; use the authenticated token for all subsequent POST tests.
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"
+          # Fares must fail closed with no verified snapshot or write token.
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/fares" "$url?page=pricing"
+          grep -q '<h1>Fares</h1>' "$tmp/fares"
+          grep -q 'Reference fare' "$tmp/fares"
+          grep -q 'Verified publication is unavailable' "$tmp/fares"
+          ! grep -q 'data-fares-form' "$tmp/fares"
+          ! grep -q 'Save draft' "$tmp/fares"
+          ! grep -q 'Export approved' "$tmp/fares"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/fare-csrf" -w '%{http_code}' -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" --data 'action=publish_fares' "$url?page=pricing")" = 403
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/fare-save" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data-urlencode 'amounts[jerusalem]=600' --data-urlencode 'baselines[jerusalem]=550' --data 'action=publish_fares&save_route=jerusalem' "$url?page=pricing")" = 303
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/fare-unconfigured" "$url?page=pricing"
+          grep -q 'Configure the private GitHub publishing connection first' "$tmp/fare-unconfigured"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/fare-legacy" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data 'action=save_fare&route_id=jerusalem&amount=700&version=0' "$url?page=pricing")" = 303
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/fare-legacy-notice" "$url?page=pricing"
+          grep -q 'The fare editor has changed' "$tmp/fare-legacy-notice"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/fare-export" -w '%{http_code}' "$url?export=pricing")" = 303
+          curl -4 -fsS -o "$tmp/fare-anonymous" "$url?page=pricing"
+          grep -q 'Sign in securely' "$tmp/fare-anonymous"
+          ! grep -q 'Airport transfer fares' "$tmp/fare-anonymous"
           cat > "$tmp/public_html/sitemap.xml" <<'XML'
           <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url></urlset>
           XML
