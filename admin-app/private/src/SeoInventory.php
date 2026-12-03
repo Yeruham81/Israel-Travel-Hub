@@ -224,11 +224,33 @@ function seo_inventory_counts(array $rows): array {
     }
     return $counts;
 }
+/** Editorial length guidance, not a search ranking or indexing test. */
+function seo_list_length_state(string $key,string $value): string {
+    [$min,$max]=$key==='title'?[50,60]:[120,160];
+    $length=seo_preview_length($value);
+    if (trim($value)==='') return 'missing';
+    return $length<$min?'short':($length>$max?'long':'within');
+}
+function seo_list_notes(array $row): array {
+    if ($row['error']!==null) return [['severity'=>'error','label'=>'Unread','message'=>$row['error']]];
+    $notes=[];
+    if (seo_has_noindex(array_merge($row['robots'],$row['googlebot']))) $notes[]=['severity'=>'error','label'=>'Noindex','message'=>'Noindex directive in HTML (not Google indexing status).'];
+    foreach (['title'=>'Title','description'=>'Description'] as $key=>$label) {
+        $values=$row[$key];
+        if (!seo_has_value($values)) $notes[]=['severity'=>'error','label'=>$label.' missing','message'=>$label.' is absent or empty.'];
+        if (count($values)>1) $notes[]=['severity'=>'error','label'=>$label.' duplicate','message'=>'Multiple '.$label.' tags.'];
+        if (count($values)===1 && seo_has_value($values) && seo_list_length_state($key,$values[0])!=='within') {
+            $state=seo_list_length_state($key,$values[0]);
+            $notes[]=['severity'=>'warning','label'=>$label.' '.$state,'message'=>$label.' is outside the suggested character range.'];
+        }
+    }
+    return $notes;
+}
 function seo_list_filters(array $query,array $categories,bool $showGsc=false): array {
     $q=is_string($query['q']??null)?trim($query['q']):'';
     $q=function_exists('mb_substr')?mb_substr($q,0,200,'UTF-8'):substr($q,0,200);
     $category=is_string($query['category']??null)&&isset($categories[$query['category']])?$query['category']:'';
-    $sorts=['path','title','description','robots'];
+    $sorts=['path','title','description'];
     if ($showGsc) $sorts=array_merge($sorts,['gsc_clicks','gsc_impressions','gsc_ctr','gsc_position']);
     $sort=in_array($query['sort']??null,$sorts,true)?$query['sort']:'path';
     $dir=($query['dir']??null)==='desc'?'desc':'asc';

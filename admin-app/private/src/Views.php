@@ -399,6 +399,14 @@ function render_seo_values(array $values): void {
         ?><div class="seo-value"><?=trim($value)===''?'<span class="small-muted">Empty</span>':escape($value)?></div><?php
     }
 }
+function render_seo_counted_values(array $values,string $key): void {
+    if (!$values) { ?><span class="small-muted">Not present</span> <small class="seo-length" data-length-state="missing">0 chars</small><?php return; }
+    foreach ($values as $value) {
+        $state=seo_list_length_state($key,$value);
+        $range=$key==='title'?'50–60':'120–160';
+        ?><div class="seo-value"><?=trim($value)===''?'<span class="small-muted">Empty</span>':escape($value)?> <small class="seo-length" data-length-state="<?=escape($state)?>" title="Suggested <?=$range?> characters"><?=seo_preview_length($value)?> chars</small></div><?php
+    }
+}
 function render_seo_preview_editor(array $user,string $root,string $path,array $metadata,array $inventory): void {
     $fields=seo_preview_fields($metadata);
     $images=seo_image_choices($root,$inventory,$metadata['og_image']);
@@ -409,7 +417,7 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
     foreach (['title','description','og_title','og_description','og_image','robots'] as $key) if (count($metadata[$key])>1) $ambiguous=true;
     ?><div class="seo-preview-editor" data-seo-editor id="seo-edit">
       <div class="panel-heading"><h3>Edit SEO fields</h3><span class="small-muted"><?=$canPublish&&!$ambiguous?'GitHub publication':'Preview only'?></span></div>
-      <p class="small-muted">Start from published metadata. Save &amp; Publish commits changed fields to MAIN; the public site changes only after successful validation and deployment.</p>
+      <p class="small-muted">Changes go live after validation and deployment.</p>
       <?php if (!$canPublish): ?><p class="small-muted"><?=!seo_publish_allowed($user)?'Only administrators may publish.':(seo_publish_token()===''?'Configure the private GitHub SEO write token to publish.':'A verified static deployment is required before publishing.')?></p><?php endif; ?>
       <?php if ($ambiguous): ?><p class="alert alert-error">Duplicate tags detected. The editor uses the first value; the complete published values are listed below.</p><?php endif; ?>
       <div class="seo-editor-layout">
@@ -424,7 +432,7 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
             <?php foreach ($images as $url=>$label): ?><option value="<?=escape($url)?>" <?=$url===$currentImage?'selected':''?>><?=escape($label)?></option><?php endforeach; ?>
           </select><small>Existing local images used in published Open Graph tags.</small></label>
           <label>Robots<input value="<?=escape($metadata['robots']?implode(' · ',$metadata['robots']):'Not present')?>" readonly><small>Protected: sitemap pages must remain indexable under the current publication policy.</small></label>
-          <div class="seo-publish-actions"><button class="primary" type="submit" <?=$canPublish&&!$ambiguous?'':'disabled'?>>Save &amp; Publish</button><button class="secondary" type="button" data-seo-reset>Reset to published values</button></div>
+          <div class="seo-publish-actions"><button class="primary" type="submit" <?=$canPublish&&!$ambiguous?'':'disabled'?>>Save &amp; Publish</button><button class="secondary" type="button" data-seo-reset>Reset to published values</button> <button class="secondary" type="button" data-seo-dialog-close>Cancel</button></div>
         </form>
         <div class="seo-preview-column">
           <section class="seo-preview-card"><h4>Search result preview</h4><div class="seo-search-site">Israel Taxi &amp; Travel</div><div class="seo-preview-url"><?=escape(SEO_PUBLIC_ORIGIN.$path)?></div>
@@ -444,6 +452,10 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
 }
 
 function render_seo(array $user): void {
+    if (($_GET['legacy']??null)==='1' || (is_string($_GET['edit']??null)&&$_GET['edit']!=='')) {
+        ?><section class="panel"><div class="panel-heading"><h2>Saved legacy proposals</h2><a href="/admin/?page=seo">Back to website pages</a></div><?php render_seo_proposals(); ?></section><?php
+        return;
+    }
     $root=seo_webroot();$paths=[];$error=null;$pageError=null;$data=null;$selected=null;
     try { $paths=seo_sitemap_paths($root); }
     catch (\RuntimeException $e) { $error=$e->getMessage(); }
@@ -470,45 +482,44 @@ function render_seo(array $user): void {
             catch (\RuntimeException $e) { $pageError=$e->getMessage(); }
         }
     }
-    ?><div class="notice-strip"><strong>Published SEO</strong><span> Metadata read from the deployed sitemap and static HTML. No changes are made to the public website.</span></div>
-    <?php if ($error!==null): ?><section class="panel"><h2>Published pages</h2><p class="empty-state"><?=escape($error)?></p></section><?php else: ?>
+    if ($error!==null): ?><section class="panel"><h2>Published pages</h2><p class="empty-state"><?=escape($error)?></p></section><?php else: ?>
     <div class="stat-grid seo-stat-grid">
-      <?php foreach ([['Total pages',$counts['total'],'URLs in sitemap'],['Pages read',$counts['read'],'Published HTML available'],['Missing metadata',$counts['missing'],'Title or description absent / empty'],['Noindex directives',$counts['noindex'],'Robots or Googlebot meta tag']] as [$label,$value,$note]): ?>
-        <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format($value)?></strong><span class="stat-note"><?=escape($note)?></span></div>
+      <?php foreach ([['Total pages',$counts['total'],''],['Pages read',$counts['read'],''],['Missing metadata',$counts['missing'],''],['Noindex directives',$counts['noindex'],'HTML meta directives']] as [$label,$value,$note]): ?>
+        <div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format($value)?></strong><span class="stat-note"<?=$note===''?' hidden':''?>><?=escape($note)?></span></div>
       <?php endforeach; ?>
     </div>
     <?php if ($counts['unread']): ?><p class="alert alert-error" role="status"><?=number_format($counts['unread'])?> page(s) could not be read. Metadata counts cover only the pages successfully read.</p><?php endif; ?>
-    <?php if ($showGsc): ?><section class="panel seo-gsc-panel">
-      <div class="panel-heading"><h2>Google Search Console</h2>
-        <?php if ($gscProperty!==null): ?><form method="post" action="/admin/?page=seo"><?=csrf_field()?><input type="hidden" name="action" value="refresh_seo_gsc"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><button class="primary" type="submit">Refresh search data</button></form><?php endif; ?>
+    <section class="panel seo-list-panel">
+      <div class="panel-heading seo-list-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span><?php if (query_count('admin_seo_overrides')>0): ?><a class="small-muted" href="/admin/?page=seo&amp;legacy=1">Saved legacy proposals</a><?php endif; ?></div>
+      <div class="seo-table-toolbar">
+        <?php if ($showGsc): ?><div class="seo-gsc-inline">
+          <strong>Google Search Console</strong>
+          <div class="seo-gsc-period" aria-label="Reporting period"><?php foreach ([7,28,90,365] as $days): ?><a class="<?=$days===$gscDays?'primary':'secondary'?>" href="<?=escape($nav(['gsc_days'=>$days,'p'=>1]))?>" <?=$days===$gscDays?'aria-current="true"':''?>>Last <?=$days?> days</a><?php endforeach; ?></div>
+          <?php if ($gscProperty!==null): ?><form method="post" action="/admin/?page=seo"><?=csrf_field()?><input type="hidden" name="action" value="refresh_seo_gsc"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><button class="primary" type="submit">Refresh data</button></form><?php endif; ?>
+          <?php [$gscFrom,$gscTo]=seo_gsc_range($gscDays,new \DateTimeImmutable('now')); ?>
+          <?php if ($gscProblem!==null): ?><small role="status"><?=escape($gscProblem)?></small>
+          <?php elseif ($gscProperty===null): ?><small>Search Console is not enabled.</small>
+          <?php elseif ($gsc===null): ?><small title="<?=escape($gscFrom.' – '.$gscTo)?>">No saved report</small>
+          <?php else: ?><small title="Updated <?=escape(gmdate('Y-m-d H:i',$gsc['fetched_at']))?> UTC; Pacific Time; missing rows are not zeros."><?=escape($gsc['from'])?> – <?=escape($gsc['to'])?> · <?=count(array_intersect_key($gsc['rows'],array_fill_keys($paths,true)))?> pages<?php if ($gsc['from']!==$gscFrom||$gsc['to']!==$gscTo): ?> · Refresh needed<?php endif; ?><?php if ($gsc['limited']): ?> · Row limit reached<?php endif; ?></small><?php endif; ?>
+        </div><?php endif; ?>
+        <details class="seo-audit-panel seo-advanced-checks">
+          <summary>Advanced SEO checks</summary>
+          <div class="seo-audit-controls">
+            <form method="post" action="/admin/?page=seo" data-seo-audit data-paths="<?=escape(json_encode($paths,JSON_THROW_ON_ERROR))?>"><?=csrf_field()?><button class="primary" type="submit">Check SEO</button> <button type="button" class="secondary" data-seo-stop hidden>Stop</button></form>
+            <small>HTTP, canonical, duplicate metadata, H1, Open Graph and Schema.</small>
+          </div>
+          <div data-seo-audit-report hidden>
+            <p data-seo-audit-progress role="status" aria-live="polite"></p>
+            <progress data-seo-audit-meter value="0" max="<?=count($paths)?>"></progress>
+            <div class="seo-audit-summary" data-seo-audit-summary></div>
+            <p class="small-muted" data-seo-audit-scope></p>
+            <div class="seo-audit-filter"><label>Show results <select data-seo-audit-filter><option value="issues">Issues and incomplete checks</option><option value="error">Errors</option><option value="warning">Recommendations</option><option value="unchecked">Incomplete checks</option><option value="all">All checked pages</option></select></label></div>
+            <div class="table-scroll"><table class="seo-audit-results"><thead><tr><th>Page URL</th><th>HTTP</th><th>Findings</th></tr></thead><tbody data-seo-audit-results></tbody></table></div>
+            <p class="small-muted" data-seo-audit-empty hidden>No results match this filter.</p>
+            <small>HTTP and HTML checks, not Google indexing or rich-result eligibility.</small>
+          </div>
+        </details>
       </div>
-      <div class="seo-gsc-period"><span class="small-muted">Reporting period</span><?php foreach ([7,28,90,365] as $days): ?><a class="<?=$days===$gscDays?'primary':'secondary'?>" href="<?=escape($nav(['gsc_days'=>$days,'p'=>1]))?>" <?=$days===$gscDays?'aria-current="true"':''?>>Last <?=$days?> days</a><?php endforeach; ?></div>
-      <?php [$gscFrom,$gscTo]=seo_gsc_range($gscDays,new \DateTimeImmutable('now')); ?>
-      <p class="small-muted">Requested dates: <?=escape($gscFrom)?> – <?=escape($gscTo)?> (Pacific Time). Historical data depends on availability in Search Console.</p>
-      <?php if ($gscProblem!==null): ?><p class="small-muted"><?=escape($gscProblem)?></p>
-      <?php elseif ($gscProperty===null): ?><p class="small-muted">Search Console is not enabled in the existing reporting configuration.</p>
-      <?php elseif ($gsc===null): ?><p class="small-muted">No saved page report for this period. Refresh search data to load it.</p>
-      <?php else: ?><p class="small-muted">Saved report: <?=escape($gsc['from'])?> – <?=escape($gsc['to'])?> · Updated <?=escape(gmdate('Y-m-d H:i',$gsc['fetched_at']))?> UTC · <?=count(array_intersect_key($gsc['rows'],array_fill_keys($paths,true)))?> current sitemap pages with returned rows.<?php if ($gsc['from']!==$gscFrom||$gsc['to']!==$gscTo): ?> Refresh to update the reporting period.<?php endif; ?><?php if ($gsc['limited']): ?> Row limit reached; results are incomplete.<?php endif; ?></p>
-      <?php endif; ?>
-      <p class="small-muted">Web search, grouped by exact canonical URL. Recent data may be incomplete. A dash means no reported value, not zero. This is performance data, not an indexing-status check.</p>
-    </section><?php endif; ?>
-    <section class="panel seo-audit-panel">
-      <div class="panel-heading"><h2>SEO checks</h2>
-        <form method="post" action="/admin/?page=seo" data-seo-audit data-paths="<?=escape(json_encode($paths,JSON_THROW_ON_ERROR))?>"><?=csrf_field()?><button class="primary" type="submit">Check SEO</button> <button type="button" class="secondary" data-seo-stop hidden>Stop</button></form>
-      </div>
-      <p class="small-muted">Check all sitemap URLs, irrespective of the page table filters. Results are not stored.</p>
-      <div data-seo-audit-report hidden>
-        <p data-seo-audit-progress role="status" aria-live="polite"></p>
-        <progress data-seo-audit-meter value="0" max="<?=count($paths)?>"></progress>
-        <div class="seo-audit-summary" data-seo-audit-summary></div>
-        <p class="small-muted" data-seo-audit-scope></p>
-        <div class="seo-audit-filter"><label>Show results <select data-seo-audit-filter><option value="issues">Issues and incomplete checks</option><option value="error">Errors</option><option value="warning">Recommendations</option><option value="unchecked">Incomplete checks</option><option value="all">All checked pages</option></select></label></div>
-        <div class="table-scroll"><table class="seo-audit-results"><thead><tr><th>Page URL</th><th>HTTP</th><th>Findings</th></tr></thead><tbody data-seo-audit-results></tbody></table></div>
-        <p class="small-muted" data-seo-audit-empty hidden>No results match this filter.</p>
-        <p class="small-muted">Metadata checks use deployed HTML; HTTP status and X-Robots-Tag use a separate HTTPS request, without following redirects. Length and H1 checks are recommendations, not ranking guarantees. JSON-LD parsing does not validate rich-result eligibility. No Google index or robots.txt verification.</p>
-      </div>
-    </section>
-    <section class="panel seo-list-panel"><div class="panel-heading"><h2>All website pages</h2><span class="small-muted"><?=number_format($counts['total'])?> sitemap URLs</span></div>
       <form class="seo-list-filters" method="get" action="/admin/">
         <input type="hidden" name="page" value="seo"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><input type="hidden" name="sort" value="<?=escape($filters['sort'])?>"><input type="hidden" name="dir" value="<?=escape($filters['dir'])?>">
         <label>Search<input name="q" value="<?=escape($filters['q'])?>" placeholder="URL, title or description" maxlength="200"></label>
@@ -516,15 +527,19 @@ function render_seo(array $user): void {
         <label>Rows per page<select name="size"><?php foreach ([25,50,100,200] as $size): ?><option value="<?=$size?>" <?=$filters['size']===$size?'selected':''?>><?=$size?></option><?php endforeach; ?></select></label>
         <div class="seo-filter-actions"><button type="submit" class="secondary">Apply</button><a href="/admin/?page=seo">Clear</a></div>
       </form>
-      <?php if (!$list['rows']): ?><p class="empty-state">No matching pages.</p><?php else: ?><div class="table-scroll"><table class="seo-pages-table <?=$showGsc?'seo-pages-gsc':''?>">
-        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description','robots'=>'Robots']+($showGsc?['gsc_clicks'=>'Clicks','gsc_impressions'=>'Impressions','gsc_ctr'=>'CTR','gsc_position'=>'Avg. position']:[]) as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>"><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Action</th></tr></thead>
-        <tbody><?php foreach ($list['rows'] as $row): ?>
-          <tr><td><a class="seo-path-link" href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=escape($row['path'])?></a><small class="seo-category-label"><?=escape(seo_category_label($row['category']))?></small></td>
-          <?php if ($row['error']!==null): ?><td colspan="3"><span class="small-muted"><?=escape($row['error'])?></span></td><?php else: ?>
-          <td><?php render_seo_values($row['title']); ?></td><td><?php render_seo_values($row['description']); ?></td>
-          <td><?php render_seo_values($row['robots']); ?><?php if ($row['googlebot']): ?><small>Googlebot:</small><?php render_seo_values($row['googlebot']); ?><?php endif; ?></td><?php endif; ?>
-          <?php if ($showGsc): foreach (['clicks','impressions','ctr','position'] as $metric): ?><td class="seo-gsc-number"><?=escape(seo_gsc_format($row['gsc']??null,$metric))?></td><?php endforeach; endif; ?>
-          <td><a href="<?=escape($nav(['p'=>$list['p'],'inspect'=>$row['path']]).'#seo-details')?>"><?=$row['error']===null?'Edit':'View SEO'?></a></td></tr>
+      <?php if (!$list['rows']): ?><p class="empty-state">No matching pages.</p><?php else: ?><div class="seo-table-wrap"><table class="seo-pages-table <?=$showGsc?'seo-pages-gsc':''?>">
+        <colgroup><col class="seo-col-path"><col class="seo-col-title"><col class="seo-col-description"><?php if ($showGsc): ?><col class="seo-col-clicks"><col class="seo-col-impressions"><col class="seo-col-ctr"><col class="seo-col-position"><?php endif; ?><col class="seo-col-notes"><col class="seo-col-action"></colgroup>
+        <thead><tr><?php foreach (['path'=>'Page URL','title'=>'Meta title','description'=>'Meta description']+($showGsc?['gsc_clicks'=>'Clicks','gsc_impressions'=>'Impressions','gsc_ctr'=>'CTR','gsc_position'=>'Avg. position']:[]) as $key=>$label): ?><th scope="col" aria-sort="<?=$filters['sort']===$key?($filters['dir']==='asc'?'ascending':'descending'):'none'?>"><a href="<?=escape($sortLink($key))?>" <?=str_starts_with($key,'gsc_')?'title="Search Console: dash means no reported value, not zero."':''?>><?=escape($label)?> <?=$filters['sort']===$key?($filters['dir']==='asc'?'↑':'↓'):'↕'?></a></th><?php endforeach; ?><th scope="col">Notes</th><th scope="col">Action</th></tr></thead>
+        <tbody><?php foreach ($list['rows'] as $row):
+            $notes=seo_list_notes($row);$severity=in_array('error',array_column($notes,'severity'),true)?'error':($notes?'warning':'ok');
+            $editUrl=$nav(['p'=>$list['p'],'inspect'=>$row['path']]);
+        ?>
+          <tr class="seo-row-<?=$severity?>"><td data-label="Page URL"><a class="seo-path-link" data-seo-dialog-open href="<?=escape($editUrl)?>"><?=escape($row['path'])?></a><small class="seo-category-label"><?=escape(seo_category_label($row['category']))?></small></td>
+          <td data-label="Meta title"><?php if ($row['error']===null) render_seo_counted_values($row['title'],'title'); else echo '—'; ?></td>
+          <td data-label="Meta description"><?php if ($row['error']===null) render_seo_counted_values($row['description'],'description'); else echo '—'; ?></td>
+          <?php if ($showGsc): foreach (['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Avg. position'] as $metric=>$label): ?><td class="seo-gsc-number" data-label="<?=escape($label)?>"><?=escape(seo_gsc_format($row['gsc']??null,$metric))?></td><?php endforeach; endif; ?>
+          <td data-label="Notes"><?php if (!$notes): ?><span class="small-muted">—</span><?php else: foreach ($notes as $note): ?><span class="seo-note seo-note-<?=escape($note['severity'])?>" title="<?=escape($note['message'])?>"><span aria-hidden="true">⚠</span> <?=escape($note['label'])?></span><?php endforeach; endif; ?><?php if ($row['error']!==null): ?><small><?=escape($row['error'])?></small><?php endif; ?></td>
+          <td data-label="Action"><a class="seo-edit-link" data-seo-dialog-open href="<?=escape($editUrl)?>"><?=$row['error']===null?'Edit':'View'?></a></td></tr>
         <?php endforeach; ?></tbody>
       </table></div><?php endif; ?>
       <div class="seo-list-footer"><span class="small-muted">Showing <?=number_format($list['from'])?>–<?=number_format($list['to'])?> of <?=number_format($list['total'])?> pages</span>
@@ -534,15 +549,15 @@ function render_seo(array $user): void {
         <?php if ($list['p']<$list['pages']): ?><a class="secondary" href="<?=escape($nav(['p'=>$list['p']+1]))?>">Next</a><a class="secondary" href="<?=escape($nav(['p'=>$list['pages']]))?>">Last</a><?php endif; ?>
         </div>
       </div>
-      <p class="small-muted">Source: deployed HTML. Noindex is a detected meta directive, not Google indexing status. Other SEO checks will be added separately.</p>
     </section>
-    <?php if ($selected!==null): ?><section class="panel" id="seo-details">
-      <div class="panel-heading"><h2>Page SEO details</h2><a href="<?=escape($nav(['p'=>$list['p']]))?>">Close details</a></div>
+    <?php if ($selected!==null): ?><dialog class="seo-edit-dialog" id="seo-details" open aria-labelledby="seo-dialog-title">
+      <header class="seo-dialog-header"><div><h2 id="seo-dialog-title">Page SEO details</h2><small><?=escape($selected)?></small></div><a class="seo-dialog-close" data-seo-dialog-close href="<?=escape($nav(['p'=>$list['p']]))?>" aria-label="Close details">×</a></header>
+      <div class="seo-dialog-content">
       <?php if ($pageError): ?><p class="empty-state"><?=escape($pageError)?></p><?php endif; ?>
       <?php if ($data!==null): ?>
       <?php if ($showGsc): ?><div class="seo-gsc-detail"><h3>Search performance</h3><div class="seo-gsc-detail-grid"><?php foreach (['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Avg. position'] as $key=>$label): ?><div><small><?=escape($label)?></small><strong><?=escape(seo_gsc_format($gsc['rows'][$selected]??null,$key))?></strong></div><?php endforeach; ?></div><p class="small-muted"><?=$gsc!==null?escape($gsc['from'].' – '.$gsc['to']):'No saved page report'?></p></div><?php endif; ?>
       <?php render_seo_preview_editor($user,$root,$selected,$data,$inventory); ?>
-      <div class="panel-heading seo-page-heading"><h3>Current page metadata</h3><a href="<?=escape(SEO_PUBLIC_ORIGIN.$selected)?>" target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
+      <details class="seo-current-metadata"><summary>Current page metadata</summary><div class="panel-heading seo-page-heading"><h3>Published fields</h3><a href="<?=escape(SEO_PUBLIC_ORIGIN.$selected)?>" target="_blank" rel="noopener noreferrer">Open page ↗</a></div>
       <div class="table-scroll"><table class="seo-inventory-table"><tbody>
       <?php foreach (['Page URL'=>[$selected],'Meta title'=>$data['title'],'Meta description'=>$data['description'],'Canonical URL'=>$data['canonical'],'Robots'=>$data['robots'],'Googlebot'=>$data['googlebot'],'H1'=>$data['h1'],'Open Graph title'=>$data['og_title'],'Open Graph description'=>$data['og_description'],'Open Graph image'=>$data['og_image'],'Open Graph URL'=>$data['og_url'],'Open Graph type'=>$data['og_type'],'Twitter card'=>$data['twitter_card'],'Schema types'=>$data['schema_types']] as $label=>$values): ?>
         <tr><th scope="row"><?=escape($label)?></th><td><?php render_seo_values($values); ?></td></tr>
@@ -550,12 +565,10 @@ function render_seo(array $user): void {
       <tr><th scope="row">JSON-LD</th><td><?=count($data['schema_types'])?> distinct types · <?=$data['schema_count']?> script(s)<?php if ($data['schema_invalid']): ?> · <?=$data['schema_invalid']?> invalid JSON<?php endif; ?></td></tr>
       <tr><th scope="row">Sitemap</th><td>Listed</td></tr>
       </tbody></table></div>
-      <p class="small-muted">Source: deployed HTML, not a live HTTP or Google indexing check. Missing tags are reported as absent; no inferred values are substituted.</p>
+      </details>
       <?php endif; ?>
-    </section><?php endif; ?><?php endif; ?>
-    <details class="panel seo-legacy" <?=is_string($_GET['edit']??null)&&$_GET['edit']!==''?'open':''?>><summary>Existing SEO proposal workspace (not published)</summary><?php
-    render_seo_proposals();
-    ?></details><?php
+      </div>
+    </dialog><?php endif; ?><?php endif; ?><?php
 }
 
 function render_seo_proposals(): void {

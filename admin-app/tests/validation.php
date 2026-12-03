@@ -187,6 +187,13 @@ verify($seo['h1']===['Actual & heading','Another heading'] && $seo['schema_types
 $seoRows=seo_inventory($seoDir,$seoPaths);
 $seoCounts=seo_inventory_counts($seoRows);
 verify($seoCounts===['total'=>4,'read'=>2,'missing'=>0,'noindex'=>1,'unread'=>2],'Counts distinguish unread pages and explicit noindex');
+verify(seo_list_length_state('title',str_repeat('é',50))==='within' && seo_list_length_state('title',str_repeat('a',61))==='long','Unicode title counts and upper guidance');
+verify(seo_list_length_state('description',str_repeat('a',119))==='short' && seo_list_length_state('description',str_repeat('a',160))==='within' && seo_list_length_state('description','')==='missing','Description guidance and empty values');
+verify(in_array('Noindex',array_column(seo_list_notes($seoRows[0]),'label'),true),'Noindex exception shown inline');
+verify(in_array('Description duplicate',array_column(seo_list_notes($seoRows[1]),'label'),true),'Duplicate description noted inline');
+verify(seo_list_notes($seoRows[2])[0]['label']==='Unread','Unread page not treated as missing metadata');
+verify(seo_list_notes(array_replace($seoRows[0],['title'=>[str_repeat('a',55)],'description'=>[str_repeat('a',145)],'robots'=>['index,follow'],'googlebot'=>[]]))===[],'Normal SEO row has no warning');
+verify(seo_list_filters(['sort'=>'robots'],seo_categories($seoPaths))['sort']==='path','Obsolete Robots sort safely falls back');
 verify(file_get_contents($seoDir.'/index.html')===$hydratedHtml,'SEO inventory preserves exact published HTML bytes');
 $cats=seo_categories($seoPaths);
 verify($cats['home']==='Homepage' && $cats['guide']==='Guide' && seo_category('/terms-of-use/')==='legal','Categories derive from actual paths');

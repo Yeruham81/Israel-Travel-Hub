@@ -147,8 +147,8 @@ document.addEventListener('submit', async (event) => {
 });
 
 
-// Phase 3: browser-only SEO editor. No save endpoint, network writes or HTML injection.
-document.querySelectorAll('[data-seo-editor]').forEach(editor => {
+// SEO preview uses textContent; authenticated publication stays on the existing POST endpoint.
+function initSeoEditor(editor) {
   const fields = new Map(Array.from(editor.querySelectorAll('[data-seo-field]'), field => [field.dataset.seoField, field]));
   const initial = new Map(Array.from(fields, ([key, field]) => [key, field.value]));
   const preview = key => editor.querySelector('[data-seo-preview="' + key + '"]');
@@ -194,8 +194,64 @@ document.querySelectorAll('[data-seo-editor]').forEach(editor => {
   });
   image.addEventListener('error', () => { wrap.hidden = true; });
   update();
-});
+}
 
+let activeSeoDialog = null;
+let seoDialogRequest = null;
+function showSeoDialog(dialog, opener = null, direct = false) {
+  if (typeof dialog.showModal !== 'function') return false;
+  dialog.removeAttribute('open');
+  activeSeoDialog = dialog;
+  dialog.querySelectorAll('[data-seo-editor]').forEach(initSeoEditor);
+  const closeUrl = dialog.querySelector('.seo-dialog-close').href;
+  dialog.querySelectorAll('[data-seo-dialog-close]').forEach(control => {
+    control.addEventListener('click', event => {
+      event.preventDefault();
+      dialog.close();
+    });
+  });
+  dialog.addEventListener('close', () => {
+    if (activeSeoDialog === dialog) activeSeoDialog = null;
+    dialog.remove();
+    if (direct) history.replaceState(null, '', closeUrl);
+    if (opener) opener.focus({preventScroll:true});
+  }, {once:true});
+  dialog.showModal();
+  return true;
+}
+const initialSeoDialog = document.getElementById('seo-details');
+if (initialSeoDialog) {
+  if (!showSeoDialog(initialSeoDialog, null, true)) initialSeoDialog.querySelectorAll('[data-seo-editor]').forEach(initSeoEditor);
+}
+document.addEventListener('click', async event => {
+  const link = event.target.closest('[data-seo-dialog-open]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin || url.pathname !== '/admin/' || url.searchParams.get('page') !== 'seo' || !url.searchParams.has('inspect')) return;
+  event.preventDefault();
+  if (activeSeoDialog) return;
+  if (seoDialogRequest) seoDialogRequest.abort();
+  const request = new AbortController();
+  seoDialogRequest = request;
+  link.setAttribute('aria-busy','true');
+  try {
+    const response = await fetch(url.href, {credentials:'same-origin',cache:'no-store',signal:request.signal});
+    if (!response.ok || new URL(response.url).origin !== location.origin) throw new Error('Editor unavailable');
+    const parsed = new DOMParser().parseFromString(await response.text(),'text/html');
+    const fragment = parsed.querySelector('dialog#seo-details');
+    if (!fragment || fragment.querySelector('script,iframe,object,embed')) throw new Error('Editor unavailable');
+    if (seoDialogRequest !== request || request.signal.aborted) return;
+    const dialog = document.importNode(fragment,true);
+    document.body.append(dialog);
+    if (!showSeoDialog(dialog,link)) throw new Error('Editor unavailable');
+  } catch (error) {
+    if (seoDialogRequest === request && !request.signal.aborted) location.assign(url.href);
+  } finally {
+    link.removeAttribute('aria-busy');
+    if (seoDialogRequest === request) seoDialogRequest = null;
+  }
+});
 
 // Phase 4: an on-demand audit of the full sitemap, independent of table filtering.
 document.querySelectorAll('[data-seo-audit]').forEach(form => {
@@ -261,7 +317,7 @@ document.querySelectorAll('[data-seo-audit]').forEach(form => {
       const row = document.createElement('tr');
       const path = document.createElement('td');
       const link = document.createElement('a');
-      link.href = '/admin/?page=seo&inspect='+encodeURIComponent(result.path)+'#seo-details';
+      link.href = '/admin/?page=seo&inspect='+encodeURIComponent(result.path);link.setAttribute('data-seo-dialog-open','');
       link.textContent = result.path;path.append(link);
       const status = document.createElement('td');status.textContent = result.http_code ? String(result.http_code) : 'Not checked';
       const findings = document.createElement('td');
