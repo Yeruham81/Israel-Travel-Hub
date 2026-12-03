@@ -127,8 +127,9 @@ function seo_index_refresh(string $private,string $root,?string $only=null,?call
         if (!$targets) return ['updated'=>0,'failed'=>0,'remaining'=>count($paths)-count($saved['rows']),'reason'=>'not_due_or_budget'];
         $http??=static fn(string $url,array $headers,?string $body): array=>analytics_http($url,$headers,$body,8);
         $token=$tokenProvider!==null?$tokenProvider($http):analytics_google_token('gsc',$http);
-        $updated=0;$failed=0;
+        $updated=0;$failed=0;$deadline=microtime(true)+240.0;
         foreach ($targets as $path) {
+            if (microtime(true)>$deadline) break;
             // Persist the attempted request before contacting Google, even if the process crashes.
             $saved['attempts']++;
             seo_index_cache_write($private,$saved);
@@ -143,6 +144,6 @@ function seo_index_refresh(string $private,string $root,?string $only=null,?call
             seo_index_cache_write($private,$saved);
             $updated++;
         }
-        return ['updated'=>$updated,'failed'=>$failed,'remaining'=>count($paths)-count($saved['rows']),'reason'=>$failed?'remote_failure':'complete'];
+        return ['updated'=>$updated,'failed'=>$failed,'remaining'=>count($paths)-count($saved['rows']),'reason'=>$failed?'remote_failure':($updated<count($targets)?'time_budget':'complete')];
     } finally { flock($lock,LOCK_UN);fclose($lock); }
 }
