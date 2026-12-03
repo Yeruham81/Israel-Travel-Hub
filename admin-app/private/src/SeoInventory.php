@@ -253,9 +253,10 @@ function seo_list_cross_page_notes(array $rows): array {
         foreach (['title'=>'Title','description'=>'Description'] as $key=>$label) {
             $hash=seo_list_duplicate_key($row[$key]);
             if ($hash===null || count($groups[$key][$hash]??[])<2) continue;
-            $other=array_values(array_filter($groups[$key][$hash],static fn($path)=>$path!==$row['path']));
+            $total=count($groups[$key][$hash])-1;
+            $other=array_slice(array_values(array_filter(array_slice($groups[$key][$hash],0,21),static fn($path)=>$path!==$row['path'])),0,20);
             if (!$other) continue;
-            $row['cross_page_notes'][]=['code'=>$key.'_shared','severity'=>'warning','label'=>$label.' shared','message'=>$label.' also used on '.count($other).' other sitemap page(s): '.implode(', ',array_slice($other,0,5)).(count($other)>5?' …':''),'related_paths'=>$other];
+            $row['cross_page_notes'][]=['code'=>$key.'_shared','severity'=>'warning','label'=>$label.' shared','message'=>$label.' also used on '.$total.' other sitemap page(s): '.implode(', ',array_slice($other,0,5)).($total>5?' …':''),'related_paths'=>$other,'related_total'=>$total];
         }
     }
     unset($row);
