@@ -286,6 +286,38 @@ $snapshot=['property'=>'sc-domain:israel-taxi.com','days'=>28,'from'=>'2026-12-0
 seo_gsc_cache_write($seoDir,28,$snapshot);
 verify(seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com')===$snapshot&&seo_gsc_cache_read($seoDir,7,'sc-domain:israel-taxi.com')===null,'Private period cache round trip');
 verify(seo_gsc_cache_read($seoDir,28,'sc-domain:foreign.example')===null,'Cache isolated by property');
+verify(seo_gsc_previous_range('2026-11-05','2026-12-02')===['2026-10-08','2026-11-04'],'Adjacent equal-length 28 day comparison');
+verify(seo_gsc_previous_range('2024-02-29','2024-03-06')===['2024-02-22','2024-02-28'],'Leap day and calendar comparison');
+$periodCalls=[];
+$paired=seo_gsc_paired_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) use (&$periodCalls) {
+    $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    $periodCalls[]=[$q['startDate'],$q['endDate']];
+    $previous=$q['startDate']==='2026-11-29';
+    return ['responseAggregationType'=>'byPage','rows'=>[
+        ['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>$previous?8:10,'impressions'=>$previous?80:100,'ctr'=>0.1,'position'=>$previous?7.25:5.25],
+    ]];
+});
+verify($periodCalls===[['2026-12-01','2026-12-02'],['2026-11-29','2026-11-30']],'Two bounded queries use adjacent non-overlapping periods');
+$pairedSnapshot=['property'=>'sc-domain:israel-taxi.com','days'=>28,'from'=>'2026-12-01','to'=>'2026-12-02','fetched_at'=>time()]+$paired;
+seo_gsc_cache_write($seoDir,28,$pairedSnapshot);
+verify(seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com')===$pairedSnapshot,'Paired cache round trip');
+$badComparison=$pairedSnapshot;$badComparison['previous']['from']='2026-11-28';
+seo_gsc_cache_write($seoDir,28,$badComparison);
+$readComparison=seo_gsc_cache_read($seoDir,28,'sc-domain:israel-taxi.com');
+verify($readComparison['rows']===$pairedSnapshot['rows']&&!isset($readComparison['previous']),'Invalid comparison cannot hide current data');
+$current=$paired['rows']['/'];$previous=$paired['previous']['rows']['/'];
+verify(seo_gsc_delta($current,$previous,'clicks')===['label'=>'+25.0%','state'=>'positive','previous'=>'8'],'Relative click change');
+verify(seo_gsc_delta($current,$previous,'position')['label']==='−2.0'&&seo_gsc_delta($current,$previous,'position')['state']==='positive','Lower position is an improvement');
+verify(seo_gsc_delta(['ctr'=>0.125,'impressions'=>100],['ctr'=>0.1,'impressions'=>100],'ctr')['label']==='+2.50 pp','CTR uses percentage points');
+verify(seo_gsc_delta(['clicks'=>10],['clicks'=>0],'clicks')['label']==='New'&&seo_gsc_delta(['clicks'=>0],['clicks'=>0],'clicks')['label']==='0%','Explicit zero baseline handled without division by zero');
+verify(seo_gsc_delta(['clicks'=>0],['clicks'=>10],'clicks')['label']==='−100.0%'&&seo_gsc_delta(['clicks'=>0],['clicks'=>10],'clicks')['state']==='negative','Explicit decline');
+verify(seo_gsc_delta($current,null,'clicks')===null&&seo_gsc_delta(null,$previous,'impressions')===null&&seo_gsc_delta(['ctr'=>0,'impressions'=>0],$previous,'ctr')===null,'Missing rows and undefined CTR never fabricate deltas');
+$partial=seo_gsc_paired_report('sc-domain:israel-taxi.com','2026-12-01','2026-12-02',$seoPaths,'fixture',static function($url,$headers,$body) {
+    $q=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    if ($q['startDate']==='2026-11-29') throw new AnalyticsRemoteError('http_400');
+    return ['responseAggregationType'=>'byPage','rows'=>[['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>10,'impressions'=>100,'ctr'=>0.1,'position'=>5.25]]];
+});
+verify($partial['comparison_unavailable']===true&&!isset($partial['previous'])&&$partial['rows']===$paired['rows'],'Previous period failure preserves valid current report');
 unlink(seo_gsc_cache_path($seoDir,28));
 require_once dirname(__DIR__).'/private/src/SeoIndexInspection.php';
 $indexFixture=['inspectionResult'=>['indexStatusResult'=>['verdict'=>'PASS','coverageState'=>'Submitted and indexed','googleCanonical'=>SEO_PUBLIC_ORIGIN.'/','indexingState'=>'INDEXING_ALLOWED','lastCrawlTime'=>'2026-12-02T10:00:00Z']]];
