@@ -8,7 +8,12 @@ CREATE TABLE IF NOT EXISTS admin_users (
   active TINYINT(1) NOT NULL DEFAULT 1,
   auth_version INT UNSIGNED NOT NULL DEFAULT 1,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  last_login_at DATETIME NULL
+  last_login_at DATETIME NULL,
+  full_name VARCHAR(120) NULL,
+  email VARCHAR(254) NULL,
+  must_change_password TINYINT(1) NOT NULL DEFAULT 0,
+  password_changed_at DATETIME NULL,
+  deleted_at DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS admin_login_attempts (
