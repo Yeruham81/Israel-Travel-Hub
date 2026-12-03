@@ -45,6 +45,7 @@ try {
         try {
             handle_action($user);
         } catch (PDOException $error) {
+            \ITH\Admin\technical_event('admin_database');
             error_log('ITH admin database operation failed.');
             notice('The operation could not be saved. No changes were confirmed.', 'error');
             redirect(in_array($_GET['page']??'', ['users','password'],true)?$_GET['page']:'dashboard');
@@ -135,6 +136,7 @@ try {
 } catch (Throwable $error) {
     // Diagnostic metadata only: never log request contents, credentials or exception messages.
     $diagnostic = 'ITH admin controller error: ' . get_class($error) . ' at ' . basename($error->getFile()) . ':' . $error->getLine();
+    \ITH\Admin\technical_event('admin_controller');
     error_log($diagnostic);
     $privateLog = dirname(__DIR__, 2) . '/private-admin/controller-errors.log';
     if (!is_link($privateLog) && (!is_file($privateLog) || @filesize($privateLog) < 1_000_000)) {
