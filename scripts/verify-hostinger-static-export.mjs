@@ -15,7 +15,7 @@ import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
 import { auditFareExport } from "./admin/verify-airport-fare-html.mjs";
-import { readFares } from "./admin/apply-approved-fares.mjs";
+import { readFares } from "./admin/fare-registry.mjs";
 
 const root = ".output/public";
 const origin = process.env["VITE_CANONICAL_ORIGIN"];
