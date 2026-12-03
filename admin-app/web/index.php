@@ -36,24 +36,37 @@ try {
             render_login('Your session has expired. Sign in again.');
             exit;
         }
+        if (!empty($user['must_change_password']) && !in_array($action,['change_own_password','logout'],true)) redirect('password');
         if ($action==='refresh_reports') {
             require_once $privateSrc.'AnalyticsRefresh.php';
             \ITH\Admin\analytics_refresh_action($user);
         }
         try {
             handle_action($user);
-        } catch (RuntimeException $error) {
-            notice($error->getMessage(), 'error');
-            redirect(in_array($_GET['page'] ?? '', ['dashboard','inbox','redirects','seo','pricing','users'], true) ? $_GET['page'] : 'dashboard');
         } catch (PDOException $error) {
             error_log('ITH admin database operation failed.');
             notice('The operation could not be saved. No changes were confirmed.', 'error');
-            redirect('dashboard');
+            redirect(in_array($_GET['page']??'', ['users','password'],true)?$_GET['page']:'dashboard');
+        } catch (RuntimeException $error) {
+            if (http_response_code()===403) {
+                render_header('Access denied',$user);
+                echo '<p class="empty-state">You do not have permission to perform this action.</p>';
+                render_footer($user);exit;
+            }
+            notice($error->getMessage(), 'error');
+            redirect(in_array($_GET['page'] ?? '', ['dashboard','inbox','redirects','seo','pricing','users','password'], true) ? $_GET['page'] : 'dashboard');
         }
     }
 
     if (!$user) {
         render_login();
+        exit;
+    }
+    // Before any module or export, restrict temporary-password sessions.
+    if (!empty($user['must_change_password']) || ($_GET['page']??null)==='password') {
+        render_header('Change password',$user,'password');
+        \ITH\Admin\render_account_password($user);
+        render_footer($user);
         exit;
     }
     if (($_GET['page'] ?? null)==='inbox' && array_key_exists('message_detail', $_GET)) {
@@ -89,6 +102,12 @@ try {
         echo '<p class="empty-state">Only the account owner may access this reporting module.</p>';
         render_footer($user);
         exit;
+    }
+    if (!\ITH\Admin\role_allows((string)$user['role'],$module)) {
+        http_response_code(403);
+        render_header('Access denied',$user);
+        echo '<p class="empty-state">You do not have permission to access this module.</p>';
+        render_footer($user);exit;
     }
     require_permission($user, $module);
     $titles = [
