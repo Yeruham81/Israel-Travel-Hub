@@ -39,7 +39,7 @@ function audit_joins(): string {
 }
 function audit_where(array $user,array $f,bool $filtered=true): array {
     $scope=audit_scope($user);
-    if (!$scope) return [' WHERE 1=0',[]];
+    if (!role_allows((string)$user['role'],'audit')||!$scope) return [' WHERE 1=0',[]];
     $conditions=['a.module IN ('.implode(',',array_fill(0,count($scope),'?')).')'];$params=$scope;
     if (!$filtered) return [' WHERE '.implode(' AND ',$conditions),$params];
     foreach (['from','to'] as $key) {
