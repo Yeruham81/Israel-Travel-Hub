@@ -312,4 +312,12 @@ check(log_prune_tasks(db(),time())>=2,'Expired routine and old fault records pru
 $q=db()->prepare('SELECT id FROM admin_job_events WHERE id IN (?,?,?)');$q->execute($ids);
 check(array_map('intval',$q->fetchAll(\PDO::FETCH_COLUMN))===[$ids[1]],'Recent significant incident retained');
 fwrite(STDOUT,"PASS: history filters and structured task retention in MySQL\n");
+require_once dirname(__DIR__).'/private/src/NotificationViews.php';
+ob_start();render_notification_settings($identity);$ownerNotificationHtml=ob_get_clean();
+check(str_contains($ownerNotificationHtml,'Notification settings')&&str_contains($ownerNotificationHtml,'Send test email')&&str_contains($ownerNotificationHtml,'Disabled'),'Owner sees disabled notification settings and test control');
+ob_start();render_notification_settings(array_replace($identity,['role'=>'viewer']));$viewerNotificationHtml=ob_get_clean();
+check($viewerNotificationHtml==='','Viewer cannot access notification settings');
+try { notification_require_owner(array_replace($identity,['role'=>'admin']));check(false,'Nonowner notification action rejected'); } catch (\RuntimeException $e) {}
+http_response_code(200);
+fwrite(STDOUT,"PASS: owner-only notification settings interface and access checks\n");
 require __DIR__ . '/analytics-integration.php';
