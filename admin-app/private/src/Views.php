@@ -10,6 +10,7 @@ require_once __DIR__.'/SeoIndexInspection.php';
 require_once __DIR__.'/SeoSearchQueries.php';
 require_once __DIR__.'/SeoInternalLinks.php';
 require_once __DIR__.'/SeoPageExport.php';
+require_once __DIR__.'/AuditTrail.php';
 
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
@@ -755,10 +756,35 @@ function render_users(array $user): void {
     <details class="account-role-guide"><summary>Recent account activity (last 50)</summary><div class="table-scroll"><table><thead><tr><th>Time</th><th>Action</th><th>Actor</th></tr></thead><tbody><?php foreach(user_activity((int)$selected['id']) as $event): ?><tr><td><?=escape(israel_time($event['occurred_at']))?></td><td><?=escape(str_replace('_',' ',$event['action']))?></td><td><?=escape($event['actor']??'System')?></td></tr><?php endforeach; ?></tbody></table></div></details>
     <?php endif; ?></div></dialog><?php endif; ?><?php
 }
-function render_audit(): void {
-    $rows=query_all('SELECT a.occurred_at,a.action,a.module,a.item_id,a.details_json,u.username FROM admin_audit a LEFT JOIN admin_users u ON u.id=a.actor_id ORDER BY a.occurred_at DESC LIMIT 200');
-    ?><section class="panel"><div class="panel-heading"><h2>Security and management audit</h2><span class="small-muted">Last 200 events</span></div>
-    <?php if(!$rows): ?><p class="empty-state">No administrative changes yet.</p><?php else: ?><div class="table-scroll"><table><thead><tr><th>Date</th><th>User</th><th>Module</th><th>Action</th><th>Item</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><?=escape($r['occurred_at'])?></td><td><?=escape($r['username']?:'System')?></td><td><?=escape($r['module'])?></td><td><?=escape($r['action'])?></td><td><?=escape($r['item_id'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
+function render_audit(array $user): void {
+    require_permission($user,'audit');
+    $f=audit_filters($_GET);$summary=audit_summary($user);$total=audit_total($user,$f);
+    $pages=max(1,(int)ceil($total/$f['size']));$f['p']=min($pages,$f['p']);
+    $offset=($f['p']-1)*$f['size'];$rows=audit_rows($user,$f,$f['size'],$offset);
+    $url=static fn(array $extra=[])=>'/admin/?'.http_build_query(['page'=>'audit']+array_replace($f,$extra));
+    $actors=[''=>'All users','none'=>'Unauthenticated / system'];foreach(audit_actor_options($user) as $actor) $actors[(string)$actor['id']]=$actor['username'];
+    $modules=[''=>'All modules'];foreach(audit_scope($user) as $module) $modules[$module]=audit_modules()[$module];
+    ?><div class="stat-grid account-stats"><?php foreach([['Total events','total'],['Last 24 hours','recent'],['Sign-ins (24h)','signins'],['Failed sign-ins recorded (24h)','failed']] as [$label,$key]): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=(int)($summary[$key]??0)?></strong></div><?php endforeach; ?></div>
+    <section class="panel"><div class="panel-heading"><h2>Security and management audit</h2><a class="secondary" href="<?=escape($url(['export'=>'audit-csv']))?>">Export CSV</a></div>
+    <form method="get" action="/admin/" class="audit-filters"><input type="hidden" name="page" value="audit">
+    <label>Search<input name="q" maxlength="120" value="<?=escape($f['q'])?>" placeholder="User, item or action"></label>
+    <label>From<input type="date" name="from" value="<?=escape($f['from'])?>"></label><label>To<input type="date" name="to" value="<?=escape($f['to'])?>"></label>
+    <label>User<?php form_select('actor',$actors,$f['actor']); ?></label><label>Module<?php form_select('module',$modules,$f['module']); ?></label><label>Action<?php form_select('action',[''=>'All actions']+audit_actions(),$f['action']); ?></label>
+    <label>Order<?php form_select('dir',['desc'=>'Newest first','asc'=>'Oldest first'],$f['dir']); ?></label><label>Per page<?php form_select('size',['25'=>'25','50'=>'50','100'=>'100'],(string)$f['size']); ?></label>
+    <button class="secondary" type="submit">Filter</button><a href="/admin/?page=audit">Reset</a><a href="/admin/?page=audit&amp;from=&amp;to=">All dates</a></form>
+    <?php if($f['from']!==''&&$f['to']!==''&&$f['from']>$f['to']): ?><p class="alert alert-error">Choose a valid date range.</p><?php endif; ?>
+    <div class="table-scroll"><table class="audit-table"><thead><tr><th><a href="<?=escape($url(['dir'=>$f['dir']==='asc'?'desc':'asc','p'=>1]))?>">Date &amp; time <?=$f['dir']==='asc'?'↑':'↓'?></a></th><th>User</th><th>Module</th><th>Action</th><th>Item</th><th>Details</th></tr></thead><tbody>
+    <?php foreach($rows as $row): ?><tr><td><?=escape(israel_time($row['occurred_at']))?></td><td><?=escape(audit_actor($row))?></td><td><?=escape(audit_modules()[$row['module']]??'Other module')?></td><td class="<?=in_array($row['action'],audit_security_actions(),true)?'audit-security':($row['action']==='login'?'audit-signin':'')?>"><?=escape(audit_event_label($row))?></td><td><?=escape(audit_item($row)?:'—')?></td><td><a href="<?=escape($url(['event'=>(int)$row['id']]))?>">View</a></td></tr><?php endforeach; ?></tbody></table></div>
+    <?php if(!$rows): ?><p class="empty-state">No matching events.</p><?php endif; ?>
+    <div class="audit-pagination"><span class="small-muted">Showing <?=$total?$offset+1:0?>–<?=min($offset+count($rows),$total)?> of <?=$total?> events</span><div><?php if($f['p']>1): ?><a href="<?=escape($url(['p'=>$f['p']-1]))?>">Previous</a><?php endif; ?> <span><?=$f['p']?> of <?=$pages?></span> <?php if($f['p']<$pages): ?><a href="<?=escape($url(['p'=>$f['p']+1]))?>">Next</a><?php endif; ?></div></div>
+    <p class="small-muted">Security counters reflect recorded events; repeated rejected requests may be sampled. Routine page views and scheduled jobs are not included.</p></section>
+    <?php $event=filter_var($_GET['event']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+    if($event): $row=audit_rows($user,$f,1,0,$event)[0]??null; ?>
+    <dialog class="account-dialog audit-dialog" data-audit-dialog open aria-labelledby="audit-dialog-title"><header class="seo-dialog-header"><h2 id="audit-dialog-title">Activity details</h2><a class="seo-dialog-close" href="<?=escape($url())?>" aria-label="Close details">×</a></header><div class="account-dialog-content">
+    <?php if(!$row): ?><p class="empty-state">Event not available.</p><?php else: ?><h3><?=escape(audit_event_label($row))?></h3><dl class="audit-details">
+    <?php foreach(['Date & time'=>israel_time($row['occurred_at']),'Performed by'=>audit_actor($row),'Module'=>audit_modules()[$row['module']]??'Other module','Item'=>audit_item($row)?:'—'] as $key=>$value): ?><dt><?=escape($key)?></dt><dd><?=escape($value)?></dd><?php endforeach; ?>
+    <?php foreach(audit_safe_details($row) as $key=>$value): ?><dt><?=escape(audit_detail_label($key))?></dt><dd><?=escape($value)?></dd><?php endforeach; ?></dl>
+    <?php if(!audit_safe_details($row)): ?><p class="small-muted">No additional recorded details.</p><?php endif; endif; ?></div></dialog><?php endif;
 }
 function render_module(string $page, array $user): void {
     switch ($page) {
@@ -773,7 +799,7 @@ function render_module(string $page, array $user): void {
         case 'jobs': render_jobs(); break;
         case 'backups': render_backups(); break;
         case 'users': render_users($user); break;
-        case 'audit': render_audit(); break;
+        case 'audit': render_audit($user); break;
         default: echo '<p class="empty-state">Unknown page.</p>';
     }
 }
