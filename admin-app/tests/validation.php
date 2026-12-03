@@ -458,6 +458,38 @@ verify(seo_list_results($orphanRows,seo_list_filters(['status'=>'link_orphan'],$
 unlink($seoDir.'/seo-internal-links.json');unlink($seoDir.'/seo-internal-links.lock');
 file_put_contents($seoDir.'/index.html',$linkOriginal);file_put_contents($seoDir.'/guide/index.html',$guideOriginal);
 
+require_once dirname(__DIR__).'/private/src/SeoSitemapStatus.php';
+require_once dirname(__DIR__).'/private/src/SeoPageExport.php';
+$sitemapFixture=['path'=>SEO_SITEMAP_URL,'isPending'=>false,'isSitemapsIndex'=>false,'lastDownloaded'=>'2026-12-02T11:22:33.123Z','errors'=>'0','warnings'=>'0','contents'=>[['type'=>'web','submitted'=>'120','indexed'=>'999'],['type'=>'image','submitted'=>'30']]];
+$sitemapParsed=seo_sitemap_status_parse($sitemapFixture);
+verify($sitemapParsed===['pending'=>false,'last_downloaded'=>'2026-12-02T11:22:33Z','errors'=>0,'warnings'=>0,'submitted'=>120]&&seo_sitemap_status_label($sitemapParsed)['label']==='Success','Sitemap reports web submissions, not deprecated indexed count');
+verify(seo_sitemap_status_label(array_replace($sitemapParsed,['pending'=>true]))['label']==='Pending'&&seo_sitemap_status_label(array_replace($sitemapParsed,['errors'=>1]))['label']==='Errors'&&seo_sitemap_status_label(array_replace($sitemapParsed,['warnings'=>1]))['label']==='Warnings'&&seo_sitemap_status_label(null)['label']==='Not checked','Sitemap status distinctions');
+verify(rejects(fn()=>seo_sitemap_status_parse(array_replace($sitemapFixture,['path'=>'https://foreign.example/sitemap.xml'])))&&rejects(fn()=>seo_sitemap_status_parse(array_replace($sitemapFixture,['errors'=>'-1']))),'Foreign sitemap and invalid counts rejected');
+verify(seo_sitemap_status_parse(array_replace($sitemapFixture,['contents'=>[]]))['submitted']===null,'Missing web count not zero');
+$sitemapMock=static function($url,$headers,$body) use ($sitemapFixture) {
+    verify($url==='https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aisrael-taxi.com/sitemaps/'.rawurlencode(SEO_SITEMAP_URL)&&$body===null&&in_array('Authorization: Bearer fixture',$headers,true),'Read-only exact sitemap GET');
+    return $sitemapFixture;
+};
+verify(seo_sitemap_status_refresh($seoDir,SEO_SITEMAP_PROPERTY,'fixture',$sitemapMock),'Sitemap status refresh');
+$sitemapSaved=seo_sitemap_status_cache_read($seoDir,SEO_SITEMAP_PROPERTY);
+verify($sitemapSaved['submitted']===120&&(fileperms($seoDir.'/seo-sitemap-status.json')&0777)===0600,'Private sitemap cache');
+verify(!seo_sitemap_status_refresh($seoDir,SEO_SITEMAP_PROPERTY,'fixture',static fn()=>throw new AnalyticsRemoteError('http_503'))&&seo_sitemap_status_cache_read($seoDir,SEO_SITEMAP_PROPERTY)===$sitemapSaved,'Failed sitemap refresh preserves previous status');
+unlink($seoDir.'/seo-sitemap-status.json');
+$exportRows=seo_list_enrich($seoRows,null,seo_link_incoming(null,$seoPaths),true,$pairedSnapshot,null);
+$csvRows=seo_list_matches($exportRows,seo_list_filters(['sort'=>'path','dir'=>'asc'],$cats,true));
+verify(count($csvRows)===count($seoRows),'CSV matching uses full filtered inventory');
+verify(count(seo_list_matches($exportRows,seo_list_filters(['q'=>'no-such-test-page'],$cats,true)))===0,'CSV respects text filters');
+$csvRows[0]['title']=['=HYPERLINK("https://example.com")'];$csvRows[0]['description']=['café, quoted "text"'];
+$csv= fopen('php://temp','w+b');write_seo_pages_csv($csv,$csvRows,true,$pairedSnapshot);rewind($csv);
+verify(fread($csv,3)==="\xEF\xBB\xBF",'CSV UTF-8 BOM');
+$csvHeader=fgetcsv($csv,0,',','"','');$csvFirst=fgetcsv($csv,0,',','"','');
+verify(count($csvHeader)===count($csvFirst)&&$csvFirst[2]==="'".'=HYPERLINK("https://example.com")'&&$csvFirst[4]==='café, quoted "text"','CSV formula protection and quoting');
+$csvMap=array_combine($csvHeader,$csvFirst);
+verify($csvMap['Clicks']==='10'&&$csvMap['Previous Clicks']==='8'&&$csvMap['CTR (%)']==='10'&&$csvMap['Google index status']==='Not checked','CSV numeric values and previous period');
+fclose($csv);
+$restricted=fopen('php://temp','w+b');write_seo_pages_csv($restricted,$csvRows,false,null);rewind($restricted);fread($restricted,3);$restrictedHeader=fgetcsv($restricted,0,',','"','');verify(!in_array('Clicks',$restrictedHeader,true)&&!in_array('Google index status',$restrictedHeader,true),'CSV excludes owner-only data for other SEO roles');fclose($restricted);
+verify(seo_csv_metric(null,'clicks')===''&&seo_csv_metric(['clicks'=>0],'clicks')==='0','Missing and zero CSV metrics distinct');
+
 $gscRows=$seoRows;
 foreach ($gscRows as &$gscRow) $gscRow['gsc']=$report['rows'][$gscRow['path']]??null;
 unset($gscRow);
