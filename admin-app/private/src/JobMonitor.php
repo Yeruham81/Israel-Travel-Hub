@@ -16,7 +16,7 @@ function job_catalog(): array {
 }
 function job_safe_metrics(array $metrics): array {
     $out=[];
-    foreach (['attempted','data','empty','failed','skipped','deferred','updated','remaining','sources','total_sources','targets','checked','pending','unverified','consent_receipts','rate_limit_hashes','login_attempt_hashes'] as $key) {
+    foreach (['attempted','data','empty','failed','skipped','deferred','updated','remaining','sources','total_sources','targets','checked','pending','unverified','consent_receipts','rate_limit_hashes','login_attempt_hashes','technical_days','job_history'] as $key) {
         if (isset($metrics[$key])&&is_int($metrics[$key])&&$metrics[$key]>=0&&$metrics[$key]<=1000000000) $out[$key]=$metrics[$key];
     }
     $reason=$metrics['reason']??null;

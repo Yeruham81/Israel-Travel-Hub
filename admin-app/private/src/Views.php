@@ -673,7 +673,7 @@ function render_github_monitor(array $github,array $query): void {
     <td><?php if($spec['type']!=='deployment'): ?>—<?php elseif($confirmed): ?><a href="<?=escape($confirmed['url'])?>" target="_blank" rel="noopener noreferrer"><?=escape(israel_time($confirmed['updated_at']??$confirmed['created_at']))?> ↗</a><?php else: ?>Not verified in recent runs<?php endif; ?></td></tr>
     <?php endforeach; ?></tbody></table></div>
     <p class="small-muted">A successful workflow is not necessarily a deployment. Confirmation requires the actual upload or deployment marker step; recent candidates only.</p>
-    <h3>Recent runs</h3>
+    <div class="panel-heading"><h3>Recent runs</h3><a class="secondary" href="<?=escape('/admin/?'.http_build_query(['page'=>'jobs','export'=>'github-csv']+$f))?>">Export CSV</a></div>
     <?php
     $branches=[''=>'All branches'];$statuses=[''=>'All results'];$events=[''=>'All triggers'];
     foreach($github['runs'] as $r) { if($r['branch']!=='') $branches[$r['branch']]=$r['branch'];$statuses[$r['status']]=github_monitor_result_label($r['status']);$events[$r['event']]=github_monitor_result_label($r['event']); }
@@ -708,31 +708,58 @@ function render_jobs(array $user): void {
     <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></section><?php endif;
     render_github_monitor(github_recent_runs(),$_GET);
     render_technical_logs($user);
-    render_task_history();
+    render_task_history($user);
 }
 function render_technical_logs(array $user): void {
-    require_once __DIR__.'/TechnicalLog.php';
-    $report=technical_log_rows($user,time());$rows=$report['rows'];
-    ?><section class="panel"><div class="panel-heading"><h2>Technical logs</h2><span class="small-muted">Last 30 UTC calendar days</span></div>
-    <p class="small-muted">Repeated incidents grouped by day, component and category. Task and provider records describe different layers and may refer to the same underlying fault. Times are displayed in local time.</p>
-    <?php foreach($report['warnings'] as $warning): ?><p class="empty-state"><?=escape($warning)?></p><?php endforeach; ?>
-    <?php if(!$rows): ?><p class="empty-state">No recorded technical incidents in the available history. This is not a guarantee that every service is healthy.</p><?php else: ?>
-    <div class="table-scroll"><table class="job-health-table"><thead><tr><th>Last observed</th><th>Component</th><th>Severity</th><th>Description</th><th>Occurrences</th><th>First observed</th><th>Source</th></tr></thead><tbody>
-    <?php foreach(array_slice($rows,0,100) as $r): ?><tr><td><?=escape(job_time($r['last']))?></td><td><?=escape($r['component'])?></td><td><span class="job-state job-state-<?=$r['severity']==='error'?'failed':'warning'?>"><?=escape(ucfirst($r['severity']))?></span></td><td><?=escape($r['message'])?></td><td><?=number_format((int)$r['count'])?></td><td><?=escape(job_time($r['first']))?></td><td><?=escape($r['source'])?></td></tr><?php endforeach; ?>
-    </tbody></table></div>
-    <p class="small-muted">Showing <?=min(100,count($rows))?> of <?=count($rows)?> incident groups in the available period.</p><?php endif; ?>
-    <p class="small-muted">Application incidents are recorded from the new monitor onward, on a best-effort basis. Raw PHP logs, request content and provider response bodies are not imported.</p></section><?php
+    render_log_history($user,'incidents');
 }
-function render_task_history(): void {
-    $rows=query_all('SELECT job_name,status,details,observed_at FROM admin_job_events ORDER BY observed_at DESC,id DESC LIMIT 200');
-    $catalog=job_catalog();
-    ?><section class="panel"><div class="panel-heading"><h2>Task execution history</h2><span class="small-muted">Latest 200 recorded events</span></div>
-    <?php if(!$rows): ?><p class="empty-state">No internal task reports recorded.</p><?php else: ?><div class="table-scroll"><table class="job-health-table"><thead><tr><th>Started</th><th>Task</th><th>Mode</th><th>Result</th><th>Duration</th><th>Details</th></tr></thead><tbody>
-    <?php foreach($rows as $r): $spec=$catalog[$r['job_name']]??null;$d=$spec?job_decode($r):null;
-        $outcome=$d['outcome']??'unknown';
-        $color=match($outcome){'success'=>'healthy','failure'=>'failed','partial','busy','skipped'=>'warning','running'=>'running',default=>'unknown'};
-        ?><tr><td><?=escape(israel_time($r['observed_at']))?></td><td><?=escape($spec['label']??'Legacy event')?></td><td><?=escape($d?ucfirst($d['mode']):'—')?></td><td><span class="job-state job-state-<?=$color?>"><?=escape(ucfirst($outcome))?></span></td><td><?=isset($d['duration'])?(int)$d['duration'].' s':'—'?></td><td><?=escape($d?job_metrics_text($d['metrics']):'Unstructured historical details not displayed.')?></td></tr><?php endforeach; ?>
-    </tbody></table></div><?php endif; ?></section><?php
+function render_task_history(array $user): void {
+    render_log_history($user,'tasks');
+}
+function render_log_history(array $user,string $type): void {
+    require_once __DIR__.'/LogHistory.php';
+    $incident=$type==='incidents';$prefix=$incident?'tl_':'th_';$now=time();
+    $f=log_history_filters($_GET,$prefix,$now);
+    $report=log_history_report($user,$type,$f,$now);$rows=$report['rows'];$total=count($rows);
+    $pages=max(1,(int)ceil($total/$f['size']));$f['p']=min($f['p'],$pages);$offset=($f['p']-1)*$f['size'];
+    $anchor=$incident?'technical-logs':'task-history';
+    // Independent filters; preserve only recognized fields from the other history.
+    $other=log_history_query(log_history_filters($_GET,$incident?'th_':'tl_',$now),$incident?'th_':'tl_');
+    $other+=github_monitor_filters($_GET);
+    $url=static fn(array $extra=[])=>'/admin/?'.http_build_query(['page'=>'jobs']+array_replace($other,log_history_query($f,$prefix),$extra)).'#'.$anchor;
+    $selected=is_string($_GET[$prefix.'detail']??null)?$_GET[$prefix.'detail']:'';
+    $detail=null;foreach($rows as $row) if($row['key']===$selected) {$detail=$row;break;}
+    ?><section class="panel" id="<?=escape($anchor)?>"><div class="panel-heading"><h2><?=$incident?'Technical logs':'Task execution history'?></h2><a class="secondary" href="<?=escape($url(['export'=>$incident?'technical-csv':'tasks-csv']))?>">Export CSV</a></div>
+    <p class="small-muted"><?=$incident?'Daily incident groups. Task and provider records may describe the same underlying fault.':'Structured task outcomes, including failed, partial and manual runs.'?> Date filters use UTC calendar dates; times are displayed in local time.</p>
+    <form method="get" action="/admin/#<?=escape($anchor)?>" class="audit-filters"><input type="hidden" name="page" value="jobs">
+    <?php foreach($other as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape((string)$value)?>"><?php endforeach; ?>
+    <label>Search<input name="<?=$prefix?>q" maxlength="120" value="<?=escape($f['q'])?>" placeholder="Component or description"></label>
+    <label>From<input type="date" name="<?=$prefix?>from" value="<?=escape($f['from'])?>"></label>
+    <label>To<input type="date" name="<?=$prefix?>to" value="<?=escape($f['to'])?>"></label>
+    <label><?=$incident?'Component':'Task'?><?php form_select($prefix.'component',$report['options']['component']??[''=>'All'],$f['component']); ?></label>
+    <label><?=$incident?'Severity':'Result'?><?php form_select($prefix.'status',$report['options']['status']??[''=>'All'],$f['status']); ?></label>
+    <label><?=$incident?'Source':'Mode'?><?php form_select($prefix.'source',$report['options']['source']??[''=>'All'],$f['source']); ?></label>
+    <label>Order<?php form_select($prefix.'dir',['desc'=>'Newest first','asc'=>'Oldest first'],$f['dir']); ?></label>
+    <label>Per page<?php form_select($prefix.'size',['25'=>'25','50'=>'50','100'=>'100'],(string)$f['size']); ?></label>
+    <button type="submit" class="secondary">Filter</button><a href="<?=escape('/admin/?'.http_build_query(['page'=>'jobs']+$other).'#'.$anchor)?>">Reset</a>
+    <a href="<?=escape($url([$prefix.'from'=>'',$prefix.'to'=>'',$prefix.'p'=>1]))?>">All retained dates</a></form>
+    <?php foreach($report['warnings'] as $warning): ?><p class="empty-state"><?=escape($warning)?></p><?php endforeach; ?>
+    <div class="table-scroll"><table class="job-health-table"><thead><tr><th><?=$incident?'Last observed':'Started'?></th><th><?=$incident?'Component':'Task'?></th><th><?=$incident?'Severity':'Result'?></th><th><?=$incident?'Source':'Mode'?></th><th><?=$incident?'Occurrences':'Duration'?></th><th>Details</th></tr></thead><tbody>
+    <?php foreach(array_slice($rows,$offset,$f['size']) as $r):
+        $color=match($r['status']){'error','failure'=>'failed','warning','partial','skipped','busy'=>'warning','success'=>'healthy','running'=>'running',default=>'unknown'}; ?>
+        <tr><td><?=escape(job_time($r['last']))?></td><td><?=escape($r['component'])?></td><td><span class="job-state job-state-<?=$color?>"><?=escape(ucfirst($r['status']))?></span></td><td><?=escape(ucfirst($r['source']))?></td>
+        <td><?=$incident?number_format((int)$r['count']):(isset($r['duration'])?(int)$r['duration'].' s':'—')?></td>
+        <td><a href="<?=escape($url([$prefix.'detail'=>$r['key']]))?>">View</a></td></tr><?php endforeach; ?>
+    </tbody></table></div>
+    <?php if(!$rows): ?><p class="empty-state">No matching records in available history.</p><?php endif; ?>
+    <div class="audit-pagination"><span class="small-muted">Showing <?=$total?$offset+1:0?>–<?=min($offset+$f['size'],$total)?> of <?=$total?> records</span><div>
+    <?php if($f['p']>1): ?><a href="<?=escape($url([$prefix.'p'=>$f['p']-1]))?>">Previous</a><?php endif; ?><span><?=$f['p']?> of <?=$pages?></span>
+    <?php if($f['p']<$pages): ?><a href="<?=escape($url([$prefix.'p'=>$f['p']+1]))?>">Next</a><?php endif; ?></div></div>
+    <p class="small-muted"><?=$incident?'Application incidents are best-effort observations, not proof of overall service health. Raw logs and private payloads are not shown.':'Routine task history is retained for 90 days; failures and incomplete runs for 365 days, subject to maintenance. Last-known scheduled results are preserved.'?> CSV includes all filtered available rows, not just the displayed page.</p></section>
+    <?php if($selected!==''): ?><dialog class="account-dialog audit-dialog" data-audit-dialog open aria-labelledby="<?=escape($prefix.'dialog-title')?>"><header class="seo-dialog-header"><h2 id="<?=escape($prefix.'dialog-title')?>"><?=$incident?'Incident details':'Task details'?></h2><a class="seo-dialog-close" href="<?=escape($url())?>" aria-label="Close details">×</a></header><div class="account-dialog-content">
+    <?php if($detail===null): ?><p class="empty-state">Record not available in the selected history.</p><?php else: ?><h3><?=escape($detail['component'])?></h3><dl class="audit-details">
+    <?php $fields=$incident?['Last observed','First observed','UTC group date','Component','Severity','Source','Description','Occurrences']:['Started','Finished','Task','Result','Mode','Duration seconds','Details'];
+    foreach(array_combine($fields,log_history_values($detail,$type)) as $key=>$value): ?><dt><?=escape($key)?></dt><dd><?=escape($value===''?'—':$value)?></dd><?php endforeach; ?></dl><?php endif; ?></div></dialog><?php endif;
 }
 function render_backups(): void {
     $folders = local_deployment_backups();

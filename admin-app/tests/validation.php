@@ -536,3 +536,5 @@ require __DIR__.'/job-monitor-validation.php';
 require __DIR__.'/github-monitor-validation.php';
 
 require __DIR__.'/technical-log-validation.php';
+
+require __DIR__.'/log-history-validation.php';
