@@ -48,11 +48,9 @@ try {
     }
     $name = cli_prompt('Initial owner username: ');
     $password = cli_prompt('Initial owner password (minimum 14 characters; hidden): ', true);
-    if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_.-]{2,63}$/D', $name) || strlen($password) < 14 || strlen($password) > 200) {
-        throw new RuntimeException('Invalid owner username or password.');
-    }
+    validate_new_user($name,$password,'owner');
     $stmt = $conn->prepare('INSERT INTO admin_users (username, password_hash, role, active) VALUES (?, ?, ?, 1)');
-    $stmt->execute([$name, password_hash($password, PASSWORD_DEFAULT), 'owner']);
+    $stmt->execute([$name, password_hash($password, PASSWORD_BCRYPT), 'owner']);
     unset($password);
     fwrite(STDOUT, "Initial owner created. Next: open https://<site>/admin/ over HTTPS.\n");
 } catch (\Throwable $error) {
