@@ -1,120 +1,98 @@
-# Fares — stage A: shared registry and source inventory
+# Fares — direct publication of airport transfer prices
 
-The eleven existing starting amounts are unchanged. The single source of
-amounts is admin-app/private/src/airport-fares.json. The public build reads
-it through src/data/transport-basics.ts; PHP PriceRegistry.php reads the
-same tracked file. The legacy reviewed export remains transitional and now
-patches only the canonical JSON. No live publishing behavior is introduced.
+## Operating model
+
+The visible module name is Fares; its existing URL is /admin/?page=pricing.
+The eleven existing starting amounts are unchanged by this implementation.
+Owner/admin can save one row or all changed rows directly, without approvals
+or drafts. Editors are read-only; viewers have no access. The server requires
+authentication, CSRF, the allowed role, valid whole-NIS amounts (100–15000),
+a current verified deployment and a matching baseline.
+
+The single source of amounts is admin-app/private/src/airport-fares.json.
+The public build reads it through src/data/transport-basics.ts and registry.ts.
+PHP reads the verified private deployed snapshot for editing, and the bundled
+registry is only a clearly labeled reference fallback when verification is
+unavailable. No changes are written to public_html by the admin application.
 
 ## Verified consumers
-- Airport transfers hub: src/routes/airport-transfers.index.tsx,
-  src/data/airportTransfers.ts and AirportDestinationCard.
-- Four dedicated service pages: src/routes/airport-transfers.{tel-aviv,
-  jerusalem,haifa,ein-bokek}.tsx, through airportRoutes.ts and AirportRoutePage.
-- Four journey guides: AirportJourneyPage gets the rate via
-  getAirportRouteGuide and uses it in desktop and mobile comparison tables.
-- USD/EUR equivalents consume the same ILS amount through CurrencyRates.
 
-Public transit fares, regulated metered taxi estimates, Shabbat estimates
-and other provider prices are distinct products and must not be changed
-merely because a numeric amount coincides.
+- Airport transfers hub: eleven destination prices.
+- Four dedicated service pages: Tel Aviv, Jerusalem, Haifa and Ein Bokek.
+- Four journey guides: the private transfer in the comparison tables.
+- USD/EUR equivalents use the same ILS input.
 
-The source registry must contain exactly eleven allowlisted IDs, with
-integer ILS amounts from 100 to 15000. CI verifies the data contract and
-public page consumers. The static site still requires build and deployment.
-The admin private copy is currently uploaded by the isolated admin deployment.
-Stage B must read and verify the actual deployed snapshot rather than assuming
-the private copy remains synchronized on subsequent public-only deployments.
-Stage B will also need to remove any remaining literal baseline assertions
-in legacy MySQL fixtures before allowing arbitrary valid fare updates.
+All 120 sitemap pages and the standalone 404 were scanned in the initial
+audit. Nineteen registered displays were identified across nine pages.
+The additional ₪630 value in the airport taxi guide is an independently
+calculated meter-fare estimate, not the Caesarea private transfer fare.
+Public transit fares, regulated taxi estimates, Shabbat estimates, tours
+and other providers' prices remain independent.
 
-The repository-wide candidate inventory is an audit, not a blind replacement:
-check any remaining literal amounts in editorial text, page metadata,
-structured data and test fixtures individually. Do not edit unrelated fares.
+## Publication and verification
 
-Later stages: one-click restricted publishing via GitHub, published snapshot
-verification, Fares UI, last editor/time, audit events and removal of legacy
-draft/approval/export controls. No prices changed, no production writes.
+FarePublish.php uses the existing private github_seo_write_token and the
+shared SEO publication lock. The exact deployed MAIN parent must still
+match the source; only the canonical numeric JSON may change. The Git ref
+update is never forced. Normal MAIN validation and automatic static
+deployment follow. A commit is not proof of publication.
 
-## Stage B — restricted publication backend
+The static deployment compares SHA-256 hashes of the nine fare-related
+HTML files on the Hostinger origin and records a private fare snapshot
+(commit, amounts, verification time) before recording the existing deployed
+commit marker. Missing/mismatched markers disable saving. Dry runs and
+IndexNow-only runs do not record publication. A fresh static deployment and
+separate approved admin deployment are required before activation.
 
-FarePublish.php plans edits against a private verified snapshot, reads the
-canonical registry at exactly the deployed MAIN commit, and writes only that
-JSON via a non-force Git ref update. The existing private GitHub publishing
-token and SEO publication lock are reused. Owner/admin only; no client input
-can select a GitHub path. A confirmed source commit is not a live publication.
-The static deployment now checks SHA-256 hashes of the nine fare-related HTML
-files on the Hostinger origin and saves a private fare snapshot with the target
-commit, all amounts and verification time before recording the existing deployed
-commit marker. Missing or mismatched markers fail closed. This checks origin
-files, not third-party CDN cache propagation. Dry runs and IndexNow-only runs
-do not record publication. PHP tests use mocked GitHub calls and temporary
-snapshot files; no real publishing from the admin is enabled at this stage.
-Stage C must wire the authorized POST handler and replace the legacy UI. Stage D
-must record the initiating actor/time and audit outcome; Stage E must remove
-legacy fixed-price test assumptions and verify changed-price builds before live
-activation. The deployment snapshot parser must remain available when removing
-the legacy export script.
+## Static audit and regression
 
-## Static fare inventory and changed-price regression
+Nonvisual data-airport-fare markers identify actual displayed amounts.
+Every static verification checks the complete sitemap export and the 404,
+visible ILS amounts and foreign-currency input bases. Unexpected marked
+pages fail validation until the inventory and deployment checks are updated.
+Coincident unmarked values are review candidates, not evidence that they
+represent the same service.
 
-Each price display on the hub, dedicated transfer page or journey comparison
-has a nonvisual data-airport-fare route marker. The static verification scans
-every canonical sitemap HTML document and the standalone 404. It verifies
-actual displayed ILS text and the ILS input to any displayed currency
-conversion, not just the marker. Unmarked matching values are logged as
-review candidates (including metadata and schema); equal numbers alone are
-not evidence of the same service. Unexpected marked pages fail verification
-until the expected-page inventory and deployment checks are updated.
+PR and manual validation also use eleven temporary unique test amounts in
+an isolated checkout, rerun functional tests and build the entire site.
+The comparison requires that all registered displays reflect the temporary
+amounts and monetary text outside markers, metadata and JSON-LD price fields
+stay unchanged. Test amounts are restored on exit; test exports are removed
+and never deployed. Production pushes do not perform the additional build.
 
-PR and manual validation additionally build the entire site with eleven
-unique temporary test amounts. The comparison checks that every marked
-price matches its new test amount and that monetary text outside those
-markers, metadata and JSON-LD price fields stay unchanged. Any new unmarked
-dynamic price is therefore flagged for semantic review, not silently changed.
-The normal production build retains the real registry; the CI-only probe
-restores its source and removes test exports on exit. Production pushes and
-static deployment always perform the ordinary all-page HTML verification.
-This does not measure CDN cache propagation, external partner prices or
-values that are only retrieved after client-side navigation/network requests.
+## Update history and monitoring
 
-## Stage C — Fares screen
+Each confirmed source save produces a fare_saved audit event per changed
+destination with old/new amounts, actor, time and commit. Failed or
+unconfirmed attempts are recorded separately. The panel shows the latest
+save and the currently verified origin amount. Missing last-update metadata
+is reported; recording the audit after the external commit is best effort.
 
-The existing pricing module URL and access scope stay stable; its visible name
-is Fares. Owner/admin can save one row or all changed rows with one POST and
-no approval/draft workflow. Editors see prices without editable inputs;
-viewers retain no access. Server authorization, CSRF, route allowlist and
-verified deployed commit checks remain mandatory. The old web save/approve
-and export routes are disabled; legacy code and records are retained until
-stage E. The table uses the verified private snapshot, or clearly labeled
-reference amounts with saving disabled when verification is unavailable.
-Each route links to the hub and any specific transfer/guide pages.
-Successful source saves record one fare_saved audit event per changed route,
-with old/new amounts and commit; the UI reads the latest event for timestamp
-and account name. Origin verification is shown separately from a source save.
-Stage D will strengthen failure and pending-publication monitoring and status
-reconciliation. There is no live CDN or real admin publishing test yet.
+Only fresh exact-commit MAIN push validation evidence is used to attribute
+validation failures to a fare change. A newer attempt supersedes an earlier
+one. A change without verified origin evidence after 30 minutes is overdue,
+not necessarily a failed upload. A later differing verified value is shown
+as different rather than assumed to be pending. The existing GitHub Actions
+read token enables workflow attribution. The bounded recent history can
+omit older runs; unavailable evidence is not a confirmed failure.
 
-## Stage D — publication monitoring
+Automation & Logs and the existing daily report include publication status.
+Unconfirmed GitHub requests enter the sanitized technical incident journal
+and are eligible for existing critical notifications. No new cron, database
+table, credentials or public endpoint is introduced.
 
-The latest confirmed source-save event for each route supplies the editor,
-save time, amount and commit. Fares compares that record with the verified
-origin snapshot. A successful validation run does not establish deployment.
-Only a fresh exact-commit MAIN push validation result is attributed to a
-fare change; unrelated PRs, stale cache and workflow_run deployment head
-references are not proof of its failure. A later rerun supersedes an earlier
-attempt. After 30 minutes without verified origin evidence the UI warns of
-an overdue update rather than claiming a failed upload. A later verified
-different amount is displayed as a difference, not an ongoing deployment.
-Automation & Logs and the existing daily report include aggregate status.
-Unconfirmed GitHub requests create a fixed-code technical incident and
-are eligible for existing critical notifications. Rejected or unconfirmed
-save attempts are audited without recording arbitrary submitted content.
-Validation failures and overdue/different states are included in the daily
-report; they are not a separate immediate-alert scheduler. Exact workflow
-attribution is limited to the existing read-token configuration and bounded
-recent GitHub metadata. Verified origin evidence works independently of it.
-No new cron, provider credentials, public endpoint or database table.
-Audit recording after a GitHub write is best effort; a failed audit write
-is explicitly reported and cannot roll back an external commit. CDN cache
-propagation and a real admin-initiated publication are still untested.
+## Retirement and activation
+
+Legacy draft/approval/export mutation functions and manual export scripts
+are removed. The old web endpoints reject writes or redirect to Fares.
+The existing admin_fare_changes table and historical audit entries remain
+untouched for compatibility and historical retention. The standalone
+fare-registry.mjs parser is read-only and validates the canonical JSON.
+
+After successful validation and authorized merge, verify the static
+deployment (including nine origin hashes and private snapshot), then run
+the existing approved admin deployment workflow. Check all eleven amounts,
+role permissions and the save status in the authenticated live panel.
+A real admin-initiated publication and CDN cache propagation have not yet
+been tested. Do not infer those from passing offline CI. No production
+price should be changed solely for testing without authorization.
