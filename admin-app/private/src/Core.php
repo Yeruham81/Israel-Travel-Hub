@@ -168,6 +168,7 @@ function can_delete_enquiry(array $user): bool {
 
 function require_permission(array $user, string $module): void {
     if (!role_allows((string) $user['role'], $module)) {
+        audit_access_denied($user,$module);
         http_response_code(403);
         throw new RuntimeException('You do not have permission to access this module.');
     }
@@ -175,6 +176,33 @@ function require_permission(array $user, string $module): void {
 function audit(?int $userId, string $action, string $module, ?string $item = null, array $details = []): void {
     $q = db()->prepare('INSERT INTO admin_audit (actor_id, action, module, item_id, details_json) VALUES (?, ?, ?, ?, ?)');
     $q->execute([$userId, $action, $module, $item, json_encode($details, JSON_THROW_ON_ERROR)]);
+}
+/** External writes cannot be rolled back by MySQL. Never misreport their outcome. */
+function audit_best_effort(?int $actor,string $action,string $module,?string $item=null,array $details=[]): bool {
+    try { audit($actor,$action,$module,$item,$details);return true; }
+    catch (\Throwable $e) { error_log('ITH audit recording unavailable: '.$module.'/'.$action);return false; }
+}
+/** Bound anonymous/security traffic globally; only fixed codes and known account IDs are recorded. */
+function audit_security(?int $actor,string $action,string $module='users',?string $target=null): void {
+    if (!in_array($action,['login_failed','login_blocked','access_denied','csrf_rejected'],true)) return;
+    if (!in_array($module,['users','dashboard','analytics','affiliate','inbox','consents','redirects','seo','pricing','jobs','backups','audit'],true)) $module='users';
+    try {
+        $pdo=db();
+        if ((int)$pdo->query("SELECT GET_LOCK('ith_admin_security_audit',0)")->fetchColumn()!==1) return;
+        try {
+            $limit=query_one("SELECT COUNT(*) AS n FROM admin_audit WHERE action IN ('login_failed','login_blocked','access_denied','csrf_rejected') AND occurred_at > NOW()-INTERVAL 1 MINUTE");
+            if ((int)($limit['n']??0)>=20) return;
+            // Anonymous and blocked/rejected events are sampled at most once per matching minute.
+            if ($target===null||$action!=='login_failed') {
+                $duplicate=query_one('SELECT id FROM admin_audit WHERE action=? AND module=? AND actor_id <=> ? AND item_id <=> ? AND occurred_at > NOW()-INTERVAL 1 MINUTE LIMIT 1',[$action,$module,$actor,$target]);
+                if ($duplicate) return;
+            }
+            audit($actor,$action,$module,$target);
+        } finally { $pdo->query("SELECT RELEASE_LOCK('ith_admin_security_audit')"); }
+    } catch (\Throwable $e) { error_log('ITH security audit unavailable.'); }
+}
+function audit_access_denied(array $user,string $module): void {
+    audit_security(isset($user['id'])?(int)$user['id']:null,'access_denied',$module);
 }
 function notice(string $message, string $type = 'success'): void {
     $_SESSION['flash'] = ['message' => $message, 'type' => $type];
