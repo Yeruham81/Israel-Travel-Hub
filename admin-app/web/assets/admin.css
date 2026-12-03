@@ -320,3 +320,9 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 @media(max-width:1250px){.seo-list-filters:has(select[name=index_status]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.seo-list-filters:has(select[name=index_status]){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container (max-width:720px){.seo-pages-gsc td[data-label=Index]{grid-column:1/-1}}
+
+/* Period changes use a second line inside each existing metric cell. */
+.seo-gsc-delta{display:block;font-size:.65rem;font-weight:650;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.seo-gsc-delta-positive{color:var(--green)}.seo-gsc-delta-negative{color:var(--red)}.seo-gsc-delta-neutral{color:var(--muted)}
+.seo-gsc-comparison{font-size:.75rem;color:var(--muted)}
+.seo-gsc-detail-grid .seo-gsc-delta{font-size:.8rem}.seo-gsc-previous{display:block;margin-top:.15rem}
