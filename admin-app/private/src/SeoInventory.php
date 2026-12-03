@@ -323,6 +323,7 @@ function seo_list_results(array $rows,array $filters): array {
     $matches=array_values(array_filter($rows,static function($row) use ($filters) {
         if ($filters['category']!=='' && $row['category']!==$filters['category']) return false;
         if (!seo_list_status_matches($row,$filters['status']??'')) return false;
+        if (($filters['index_status']??'')!=='' && ($row['index_status']??'unchecked')!==$filters['index_status']) return false;
         if ($filters['q']==='') return true;
         $haystack=implode(' ',[$row['path'],seo_category_label($row['category']),implode(' ',$row['title']),implode(' ',$row['description']),implode(' ',$row['robots']),implode(' ',$row['googlebot'])]);
         return function_exists('mb_stripos')?mb_stripos($haystack,$filters['q'],0,'UTF-8')!==false:stripos($haystack,$filters['q'])!==false;
