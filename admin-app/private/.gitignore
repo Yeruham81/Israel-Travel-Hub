@@ -21,3 +21,7 @@ analytics-batch.lock
 /.seo-gsc-*
 /seo-published-commit
 /seo-publish.lock
+
+/seo-index-inspection.json
+/seo-index-inspection.lock
+/.seo-index-*
