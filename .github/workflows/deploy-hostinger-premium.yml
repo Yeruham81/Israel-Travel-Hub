@@ -247,7 +247,7 @@ jobs:
           trap 'rm -f "$snapshot"' EXIT
           node --input-type=module - > "$snapshot" <<'JS'
           import fs from "node:fs";
-          import { readFares } from "./scripts/admin/apply-approved-fares.mjs";
+          import { readFares } from "./scripts/admin/fare-registry.mjs";
           const amounts = Object.fromEntries(readFares(fs.readFileSync("admin-app/private/src/airport-fares.json", "utf8")));
           console.log(JSON.stringify({commit:process.env.TARGET_SHA,amounts,verified_at:new Date().toISOString().replace(/\.\d{3}Z$/,"Z")}));
           JS
