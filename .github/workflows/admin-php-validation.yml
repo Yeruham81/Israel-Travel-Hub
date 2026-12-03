@@ -142,7 +142,7 @@ jobs:
           cat > "$tmp/public_html/sitemap.xml" <<'XML'
           <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.israel-taxi.com/</loc></url></urlset>
           XML
-          printf '%s' '<html><head><title>Published SEO fixture</title><meta name="description" content="Actual HTML metadata"></head><body><h1>Fixture heading</h1></body></html>' > "$tmp/public_html/index.html"
+          printf '%s' '<html><head><title>Published SEO fixture</title><meta name="description" content="Actual HTML metadata"><link rel="canonical" href="https://www.israel-taxi.com/"></head><body><h1>Fixture heading</h1></body></html>' > "$tmp/public_html/index.html"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo" "$url?page=seo"
           grep -q 'Published SEO fixture' "$tmp/seo"
           grep -q 'Actual HTML metadata' "$tmp/seo"
@@ -150,6 +150,11 @@ jobs:
           grep -q 'class="seo-table-toolbar"' "$tmp/seo"
           grep -q 'class="seo-audit-panel seo-advanced-checks"' "$tmp/seo"
           grep -q 'data-label="Notes"' "$tmp/seo"
+          grep -q 'name="status"' "$tmp/seo"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-filter-status" "$url?page=seo&status=title_length"
+          grep -q 'Published SEO fixture' "$tmp/seo-filter-status"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/seo-filter-canonical" "$url?page=seo&status=canonical"
+          grep -q 'No matching pages' "$tmp/seo-filter-canonical"
           grep -q 'data-length-state="short"' "$tmp/seo"
           grep -q 'seo-row-warning' "$tmp/seo"
           grep -q 'data-seo-dialog-open' "$tmp/seo"
