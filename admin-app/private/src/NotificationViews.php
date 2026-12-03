@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace ITH\Admin;
-require_once __DIR__.'/NotificationSettings.php';
+require_once __DIR__.'/NotificationRunner.php';
 
 function notification_result_label(?string $result): string {
     return match($result) {
@@ -17,6 +17,11 @@ function render_notification_settings(array $user): void {
     $mail=notification_mail_config(config())!==null;
     ?><p class="small-muted">Configure the recipient, send a test, confirm receipt, then enable. Automatic sending also requires the private scheduled runner.</p>
     <p><span class="job-state job-state-<?=$s['enabled']?'healthy':'unknown'?>"><?=$s['enabled']?'Enabled in settings':'Disabled'?></span> <span class="small-muted">Brevo transport: <?=$mail?'Configured (not proof of delivery)':'Not configured'?></span></p>
+    <?php $runner=notification_runner_read($private);$health=notification_runner_health($runner,$s,time()); ?>
+    <h3>Notification scheduler</h3>
+    <p><span class="job-state job-state-<?=$health['status']==='healthy'?'healthy':($health['status']==='failed'?'failed':($health['status']==='warning'?'warning':'unknown'))?>"><?=escape(job_status_label($health['status']))?></span> <?=escape($health['note'])?></p>
+    <p class="small-muted">Expected cadence: every five minutes. Last scheduled check: <?=escape(job_time($runner['last_scheduled']??null))?> · Last successful scheduled check: <?=escape(job_time($runner['last_scheduled_success']??null))?>.</p>
+    <?php if($runner!==null): ?><p class="small-muted">Latest <?=escape($runner['mode'])?> check: <?=escape(job_time($runner['started']))?> · <?=escape(ucfirst($runner['status']))?> · Critical: <?=escape(str_replace('_',' ',$runner['critical']))?> · Daily: <?=escape(str_replace('_',' ',$runner['daily']))?>.</p><?php endif; ?>
     <form method="post" action="/admin/?page=jobs" class="form-grid">
       <?=csrf_field()?><input type="hidden" name="action" value="notification_settings"><input type="hidden" name="revision" value="<?=$s['revision']?>">
       <label>Notification email<input type="email" name="recipient" maxlength="254" value="<?=escape($s['recipient'])?>"></label>
@@ -38,6 +43,6 @@ function render_notification_settings(array $user): void {
     <?php if($history===null): ?><p class="empty-state">Notification delivery history unavailable.</p><?php elseif(!$history): ?><p class="empty-state">No notification attempts recorded.</p><?php else: ?>
     <div class="table-scroll"><table class="job-health-table"><thead><tr><th>Attempted</th><th>Type</th><th>Result</th><th>Items</th></tr></thead><tbody>
     <?php foreach(array_slice($history,0,25) as $r): ?><tr><td><?=escape(job_time($r['at']))?></td><td><?=escape(ucfirst($r['type']))?></td><td><span class="job-state job-state-<?=$r['result']==='accepted'?'healthy':($r['result']==='pending'?'unknown':'warning')?>"><?=escape(notification_result_label($r['result']))?></span></td><td><?=(int)$r['count']?></td></tr><?php endforeach; ?>
-    </tbody></table></div><p class="small-muted">Latest <?=min(25,count($history))?> attempts. Private history retains up to 200 attempts, with records older than 365 days removed on new attempts.</p><?php endif; ?>
+    </tbody></table></div><p class="small-muted">Latest <?=min(25,count($history))?> attempts. Alert batches may include confirmed recovery notices. Private history retains up to 200 attempts, with records older than 365 days removed on new attempts.</p><?php endif; ?>
     </section><?php
 }
