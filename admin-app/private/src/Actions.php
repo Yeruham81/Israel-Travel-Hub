@@ -49,7 +49,11 @@ function handle_action(array $user): never {
             http_response_code(403);
             throw new RuntimeException('Only administrators can update fares.');
         }
-        $result=fare_publish($user,fare_form_input($_POST));
+        try {$result=fare_publish($user,fare_form_input($_POST));}
+        catch (RuntimeException $e) {
+            audit_best_effort($actor,'fare_save_failed','pricing',null,['status'=>'failed']);
+            throw $e;
+        }
         $recorded=true;
         foreach($result['changes'] as $route=>$change) {
             if(!audit_best_effort($actor,'fare_saved','pricing',$route,['old_amount'=>$change['old'],'new_amount'=>$change['new'],'commit'=>$result['commit']])) $recorded=false;
