@@ -93,6 +93,26 @@ After successful validation and authorized merge, verify the static
 deployment (including nine origin hashes and private snapshot), then run
 the existing approved admin deployment workflow. Check all eleven amounts,
 role permissions and the save status in the authenticated live panel.
-A real admin-initiated publication and CDN cache propagation have not yet
-been tested. Do not infer those from passing offline CI. No production
-price should be changed solely for testing without authorization.
+A real admin-initiated fare change has not yet been tested. Do not infer it from offline CI. No production price should be changed solely for testing without authorization.
+
+## Public verification and live feedback
+
+Each real static deployment checks the nine public URLs with normal HTTPS
+GET requests (no cache busting, no purge) and verifies all registered
+visible ILS amounts and currency bases with the same HTML checker used
+in CI. Failed pages are retried up to three attempts. A public failure
+is recorded in the private snapshot and surfaced in Automation & Logs;
+it does not erase successful origin verification or block the SEO marker.
+Only a snapshot with positive public evidence is labeled Published.
+Legacy origin-only snapshots remain unverified publicly.
+
+During upload a private exact-target marker identifies Deploying without
+guessing from the workflow_run head SHA. The panel shows saved and
+verified amounts separately and the latest public verification time.
+Pending panels refresh every 15 seconds, overdue panels every 60 seconds,
+only while visible, using authenticated same-origin GETs to the existing
+admin page. Existing GitHub monitoring has a 120-second provider cache.
+Terminal results stop polling; manual refresh remains available.
+Editing is temporarily unavailable during pending/overdue publication;
+the client also guards against replacing unsaved input. No additional
+credentials, public endpoint or cache configuration are needed.
