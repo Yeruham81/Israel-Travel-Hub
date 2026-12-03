@@ -54,6 +54,7 @@ function record_enquiry_delivery(string $id, array $result): void {
         db()->prepare("UPDATE admin_enquiries SET delivery_status = ? WHERE request_id = ? AND delivery_status <> 'accepted'")
             ->execute([$status,$id]);
     } catch (\Throwable $error) {
+        technical_event('inbox_delivery_update');
         error_log('ITH admin inbox delivery update failed; existing email delivery remains authoritative.');
     }
 }
@@ -67,15 +68,20 @@ function send_with_enquiry_archive(array $validated, array $draft, callable $sen
     $stored = false;
     try {
         $stored = record_enquiry($validated, $draft['subject'], $draft['text'], 'pending');
-        if (!$stored) error_log('ITH quote archive could not record validated message; email delivery continues.');
+        if (!$stored) { technical_event('inbox_storage');error_log('ITH quote archive could not record validated message; email delivery continues.'); }
     } catch (\Throwable $error) {
+        technical_event('inbox_storage');
         error_log('ITH quote archive unavailable; email delivery continues.');
     }
     try {
         $result = $sender($draft, $apiKey);
     } catch (\Throwable $error) {
+        technical_event('brevo_unconfirmed');
         if ($stored) record_enquiry_delivery($validated['requestId'], []);
         throw $error;
+    }
+    if (is_array($result)) {
+        try { require_once __DIR__.'/TechnicalLog.php';$code=technical_brevo_code($result);if ($code!==null) technical_event($code); } catch (\Throwable $ignored) {}
     }
     if ($stored) record_enquiry_delivery($validated['requestId'], $result);
     return $result;

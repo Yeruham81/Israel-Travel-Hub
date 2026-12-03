@@ -31,7 +31,7 @@ function job_begin(string $key,string $mode='scheduled'): ?array {
         $details=json_encode(['v'=>1,'mode'=>$mode,'outcome'=>'running'],JSON_THROW_ON_ERROR);
         db()->prepare("INSERT INTO admin_job_events (job_name,run_id,status,details) VALUES (?,?,'running',?)")->execute([$key,$id,$details]);
         return ['key'=>$key,'id'=>$id,'mode'=>$mode,'start'=>$start,'clock'=>$clock];
-    } catch (\Throwable $e) { error_log('ITH job monitor: start unavailable.');return null; }
+    } catch (\Throwable $e) { technical_event('job_record');error_log('ITH job monitor: start unavailable.');return null; }
 }
 function job_finish(?array $run,string $outcome,array $metrics=[]): void {
     if ($run===null) return;
@@ -43,7 +43,7 @@ function job_finish(?array $run,string $outcome,array $metrics=[]): void {
         // The legacy table permits 500 characters; the typed payload is bounded.
         if (strlen($details)>500) throw new \RuntimeException('Job summary exceeds limit.');
         db()->prepare("UPDATE admin_job_events SET status=?,details=? WHERE job_name=? AND run_id=? AND status='running'")->execute([$status,$details,$run['key'],$run['id']]);
-    } catch (\Throwable $e) { error_log('ITH job monitor: completion unavailable.'); }
+    } catch (\Throwable $e) { technical_event('job_record');error_log('ITH job monitor: completion unavailable.'); }
 }
 function job_decode(array $row): ?array {
     $raw=$row['details']??null;

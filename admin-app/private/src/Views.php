@@ -707,10 +707,32 @@ function render_jobs(array $user): void {
     <?php if($providers!==null): ?><section class="panel"><div class="panel-heading"><h2>Recent reporting by source</h2></div><p class="small-muted">Collection history for today and yesterday in each provider's reporting time zone, including manual refreshes. Historical imports do not establish recent-report freshness.</p>
     <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></section><?php endif;
     render_github_monitor(github_recent_runs(),$_GET);
-    $rows=query_all('SELECT * FROM admin_job_events ORDER BY observed_at DESC LIMIT 200'); ?>
-    <section class="panel"><div class="panel-heading"><h2>Internal event archive</h2><span class="small-muted">Up to 200 imported events</span></div>
-    <?php if (!$rows): ?><p class="empty-state">No internal event reports recorded. Live GitHub runs above are independent of this archive.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Observed</th><th>Job</th><th>Status</th><th>Details</th></tr></thead><tbody><?php foreach($rows as $r): ?><tr><td><?=escape(israel_time($r['observed_at']))?></td><td><?=escape($r['job_name'])?></td><td><?=escape($r['status'])?></td><td><?=escape($r['details'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
+    render_technical_logs($user);
+    render_task_history();
+}
+function render_technical_logs(array $user): void {
+    require_once __DIR__.'/TechnicalLog.php';
+    $report=technical_log_rows($user,time());$rows=$report['rows'];
+    ?><section class="panel"><div class="panel-heading"><h2>Technical logs</h2><span class="small-muted">Last 30 UTC calendar days</span></div>
+    <p class="small-muted">Repeated incidents grouped by day, component and category. Task and provider records describe different layers and may refer to the same underlying fault. Times are displayed in local time.</p>
+    <?php foreach($report['warnings'] as $warning): ?><p class="empty-state"><?=escape($warning)?></p><?php endforeach; ?>
+    <?php if(!$rows): ?><p class="empty-state">No recorded technical incidents in the available history. This is not a guarantee that every service is healthy.</p><?php else: ?>
+    <div class="table-scroll"><table class="job-health-table"><thead><tr><th>Last observed</th><th>Component</th><th>Severity</th><th>Description</th><th>Occurrences</th><th>First observed</th><th>Source</th></tr></thead><tbody>
+    <?php foreach(array_slice($rows,0,100) as $r): ?><tr><td><?=escape(job_time($r['last']))?></td><td><?=escape($r['component'])?></td><td><span class="job-state job-state-<?=$r['severity']==='error'?'failed':'warning'?>"><?=escape(ucfirst($r['severity']))?></span></td><td><?=escape($r['message'])?></td><td><?=number_format((int)$r['count'])?></td><td><?=escape(job_time($r['first']))?></td><td><?=escape($r['source'])?></td></tr><?php endforeach; ?>
+    </tbody></table></div>
+    <p class="small-muted">Showing <?=min(100,count($rows))?> of <?=count($rows)?> incident groups in the available period.</p><?php endif; ?>
+    <p class="small-muted">Application incidents are recorded from the new monitor onward, on a best-effort basis. Raw PHP logs, request content and provider response bodies are not imported.</p></section><?php
+}
+function render_task_history(): void {
+    $rows=query_all('SELECT job_name,status,details,observed_at FROM admin_job_events ORDER BY observed_at DESC,id DESC LIMIT 200');
+    $catalog=job_catalog();
+    ?><section class="panel"><div class="panel-heading"><h2>Task execution history</h2><span class="small-muted">Latest 200 recorded events</span></div>
+    <?php if(!$rows): ?><p class="empty-state">No internal task reports recorded.</p><?php else: ?><div class="table-scroll"><table class="job-health-table"><thead><tr><th>Started</th><th>Task</th><th>Mode</th><th>Result</th><th>Duration</th><th>Details</th></tr></thead><tbody>
+    <?php foreach($rows as $r): $spec=$catalog[$r['job_name']]??null;$d=$spec?job_decode($r):null;
+        $outcome=$d['outcome']??'unknown';
+        $color=match($outcome){'success'=>'healthy','failure'=>'failed','partial','busy','skipped'=>'warning','running'=>'running',default=>'unknown'};
+        ?><tr><td><?=escape(israel_time($r['observed_at']))?></td><td><?=escape($spec['label']??'Legacy event')?></td><td><?=escape($d?ucfirst($d['mode']):'—')?></td><td><span class="job-state job-state-<?=$color?>"><?=escape(ucfirst($outcome))?></span></td><td><?=isset($d['duration'])?(int)$d['duration'].' s':'—'?></td><td><?=escape($d?job_metrics_text($d['metrics']):'Unstructured historical details not displayed.')?></td></tr><?php endforeach; ?>
+    </tbody></table></div><?php endif; ?></section><?php
 }
 function render_backups(): void {
     $folders = local_deployment_backups();

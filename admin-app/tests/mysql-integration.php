@@ -291,4 +291,11 @@ check($statuses['fx-refresh']['status']==='failed'&&$statuses['fx-refresh']['las
 ob_start();render_jobs($identity);$jobHtml=ob_get_clean();
 check(str_contains($jobHtml,'Scheduled tasks')&&str_contains($jobHtml,'Bank of Israel exchange rates')&&str_contains($jobHtml,'Last success')&&!str_contains($jobHtml,'do not retain'),'Job overview renders safe observed health');
 fwrite(STDOUT,"PASS: observed scheduled jobs, previous success, manual isolation and task overview\n");
+require_once dirname(__DIR__).'/private/src/TechnicalLog.php';
+$log=technical_log_rows($identity,time());
+check(count(array_filter($log['rows'],static fn($r)=>$r['code']==='fx-refresh_failure'))>=1,'Existing job failure appears in technical log');
+db()->prepare("INSERT INTO admin_job_events (job_name,status,details) VALUES ('legacy','failure',?)")->execute(['never-display-raw-event-secret']);
+ob_start();render_jobs($identity);$logHtml=ob_get_clean();
+check(str_contains($logHtml,'Technical logs')&&str_contains($logHtml,'Task execution history')&&!str_contains($logHtml,'never-display-raw-event-secret'),'Technical logs and task history render without legacy raw details');
+fwrite(STDOUT,"PASS: task incidents and technical log interface without raw event details\n");
 require __DIR__ . '/analytics-integration.php';

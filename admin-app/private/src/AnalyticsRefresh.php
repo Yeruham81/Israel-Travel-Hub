@@ -97,6 +97,7 @@ function analytics_refresh_action(array $user): never {
         notice($message,$type);
     } catch (\Throwable $error) {
         audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>'failed']);
+        technical_event('analytics_refresh');
         error_log('ITH reporting refresh failed: '.analytics_error_code($error));
         notice('Refresh could not be completed or confirmed. Existing saved reports remain available. Check synchronization status.','error');
     }
