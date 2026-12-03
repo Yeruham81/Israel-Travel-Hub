@@ -61,6 +61,17 @@ function fare_publication_state(?array $snapshot,string $id,?array $save,array $
     // Do not call it an ongoing deployment or pretend to know its author.
     if($at!==false&&$verifiedAt!==false&&$verifiedAt>$at&&($snapshot['amounts'][$id]??null)!==$save['amount'])
         return $out('different',$public?'Different published fare':'Different origin fare');
+    $deployment=$github['fare_deploy']??null;
+    $deployMatches=is_array($deployment)&&($deployment['commit']??null)===$save['commit'];
+    if($deployMatches&&($github['connected']??false)===true&&($github['stale']??false)!==true) {
+        foreach($github['runs']??[] as $candidate) {
+            if(($candidate['id']??null)!==$deployment['id']||($candidate['attempt']??null)!==$deployment['attempt']
+                ||($candidate['file']??null)!=='deploy-hostinger-premium.yml'||($candidate['branch']??null)!=='main') continue;
+            if(in_array($candidate['status'],['failure','timed_out','startup_failure','cancelled','action_required'],true))
+                return $out('failed','Deployment failed or stopped',$candidate);
+        }
+    }
+    if($deployMatches&&$at!==false&&$now-$at<=FARE_PUBLICATION_GRACE) return $out('pending','Deploying');
     $run=fare_validation_run($save['commit'],$github);
     if($run!==null) {
         if(in_array($run['status'],['failure','timed_out','startup_failure','cancelled','action_required'],true)) return $out('failed','Validation failed or stopped',$run);
@@ -68,7 +79,6 @@ function fare_publication_state(?array $snapshot,string $id,?array $save,array $
             return $out('pending','Validating',$run);
     }
     if($at!==false&&$now-$at>FARE_PUBLICATION_GRACE) return $out('overdue','Not yet verified — overdue',$run);
-    if(($github['fare_deploy_target']??null)===$save['commit']) return $out('pending','Deploying',$run);
     return $out('pending',$run!==null&&$run['status']==='success'?'Awaiting deployment':'Not yet verified',$run);
 }
 
@@ -84,6 +94,6 @@ function fare_publication_summary(?array $snapshot,array $last,array $github,int
 }
 
 function fare_monitor_summary(array $github,int $now): array {
-    try {$github['fare_deploy_target']=fare_deployment_target();return fare_publication_summary(fare_deployed_snapshot(),fare_last_saves(),$github,$now);}
+    try {$github['fare_deploy']=fare_deployment_info();return fare_publication_summary(fare_deployed_snapshot(),fare_last_saves(),$github,$now);}
     catch (\Throwable $e) {return ['status'=>'unknown','note'=>'Fare publication status unavailable.','counts'=>[]];}
 }
