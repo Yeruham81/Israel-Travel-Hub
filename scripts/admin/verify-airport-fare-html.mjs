@@ -99,6 +99,13 @@ export function inspectFareHtml(html, page, amounts) {
     const candidates = [...visible, ...meta]
       .filter((item) => /₪|ILS|NIS/.test(item.token) && matches.has(item.amount))
       .map((item) => item.token);
+    for (const item of schema) {
+      const value = item.slice(item.lastIndexOf(":") + 1);
+      const numeric = /^"?\d+"?$/.test(value) ? Number(value.replaceAll('"', "")) : NaN;
+      if (matches.has(numeric) || ilsTokens(value).some((token) => matches.has(token.amount))) {
+        candidates.push("schema " + item);
+      }
+    }
     return {
       marked,
       outside: {
@@ -158,8 +165,13 @@ function main() {
   const amounts = readFares(fs.readFileSync(registryPath, "utf8"));
   if (mode === "--probe") {
     // Only called in an isolated CI checkout with a shell restoration trap.
-    const values = [...amounts.keys()].map((id, i) => [id, 13701 + i * 13]);
-    assert(values.every(([id, amount]) => amounts.get(id) !== amount), "Probe amount collision");
+    const occupied = new Set(amounts.values());
+    let candidate = 13701;
+    const values = [...amounts.keys()].map((id) => {
+      while (occupied.has(candidate)) candidate++;
+      const amount = candidate++;
+      return [id, amount];
+    });
     fs.writeFileSync(registryPath, JSON.stringify(Object.fromEntries(values), null, 2) + "\n");
     return;
   }
