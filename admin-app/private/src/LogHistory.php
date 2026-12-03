@@ -146,3 +146,27 @@ function log_prune_tasks(\PDO $pdo,int $now): int {
     }
     return $removed;
 }
+
+function write_github_history_csv($stream,array $rows,bool $stale,?int $fetched): int {
+    fwrite($stream,"\xEF\xBB\xBF");fputcsv($stream,['Created','Workflow','Branch','Scope','Trigger','Result','Approx. duration seconds','Run URL','Snapshot state','Fetched'],',','"','');
+    foreach($rows as $r) {
+        $values=[israel_time($r['created_at']),$r['name'],$r['branch'],github_monitor_scope($r),$r['event'],$r['status'],$r['duration']===null?'':(string)$r['duration'],$r['url'],$stale?'Stale':'Current',job_time($fetched)];
+        fputcsv($stream,array_map(__NAMESPACE__.'\\log_history_csv_cell',$values),',','"','');
+    }
+    return count($rows);
+}
+function export_github_history(array $user,array $q): never {
+    require_permission($user,'jobs');
+    $snapshot=github_recent_runs();
+    if(!$snapshot['connected']&&!$snapshot['stale']) {
+        http_response_code(503);echo 'GitHub history unavailable.';exit;
+    }
+    $rows=github_monitor_matches($snapshot['runs'],github_monitor_filters($q));
+    session_write_close();
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="github-actions-'.gmdate('Y-m-d').'.csv"');
+    header('Cache-Control: private, no-store, max-age=0');
+    $stream=fopen('php://output','wb');if(!$stream) throw new \RuntimeException('CSV export unavailable.');
+    $count=write_github_history_csv($stream,$rows,$snapshot['stale'],$snapshot['fetched_at']);fclose($stream);
+    audit_best_effort((int)$user['id'],'export','jobs',null,['records'=>$count]);exit;
+}
