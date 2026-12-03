@@ -80,6 +80,13 @@ try {
         exit;
     }
     $export = $_GET['export'] ?? null;
+    if (in_array($export,['technical-csv','tasks-csv'],true)) {
+        if (!\ITH\Admin\role_allows((string)$user['role'],'jobs')) {
+            \ITH\Admin\audit_access_denied($user,'jobs');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">You do not have permission to export this module.</p>';render_footer($user);exit;
+        }
+        require_once $privateSrc.'LogHistory.php';
+        \ITH\Admin\export_log_history($user,$export==='technical-csv'?'incidents':'tasks',$_GET);
+    }
     if ($export === 'audit-csv') {
         if (!\ITH\Admin\role_allows((string)$user['role'],'audit')) {
             \ITH\Admin\audit_access_denied($user,'audit');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">You do not have permission to export this module.</p>';render_footer($user);exit;
