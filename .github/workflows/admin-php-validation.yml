@@ -187,6 +187,12 @@ jobs:
           grep -q 'Current page metadata' "$tmp/seo-details"
           grep -q 'Google index:' "$tmp/seo-details"
           grep -q 'No saved Google inspection' "$tmp/seo-details"
+          grep -q 'data-seo-query-panel' "$tmp/seo-details"
+          grep -q 'Search queries' "$tmp/seo-details"
+          ! grep -q 'data-seo-query-panel' "$tmp/seo"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/query-csrf" -w '%{http_code}' -H 'Origin: https://foreign.example' --data-urlencode "csrf=$csrf" --data 'action=refresh_seo_queries&page_path=/&gsc_days=28' "$url?page=seo")" = 403
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/query-invalid" -w '%{http_code}' -H 'Origin: https://localhost:8765' --data-urlencode "csrf=$csrf" --data 'action=refresh_seo_queries&page_path=/admin/&gsc_days=28' "$url?page=seo")" = 409
+          grep -q 'Search queries unavailable' "$tmp/query-invalid"
           grep -q 'data-seo-field="title".*value="Published SEO fixture"' "$tmp/seo-details"
           grep -q 'Search result preview' "$tmp/seo-details"
           grep -q 'Social share preview' "$tmp/seo-details"
