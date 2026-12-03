@@ -24,6 +24,7 @@ function technical_catalog(): array {
         'seo_report_partial'=>['SEO / Search Console','warning','Page report refreshed with incomplete comparison or sitemap status',true],
         'analytics_refresh'=>['Reporting','error','Manual reporting refresh could not be completed',true],
         'job_record'=>['Automation','warning','Task monitoring record unavailable',false],
+        'fare_publication_request'=>['Fares','error','GitHub fare publication request was not confirmed',false],
         'github_connection'=>['GitHub Actions','warning','Workflow metadata refresh failed',false],
     ];
 }
