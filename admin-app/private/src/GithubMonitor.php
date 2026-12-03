@@ -39,6 +39,7 @@ function github_monitor_run(array $r): ?array {
     $catalog=github_monitor_catalog();
     $type=$catalog[$file]['type']??'other';
     return ['id'=>$id,'attempt'=>$attempt,'file'=>$file,'name'=>is_string($name)&&$name!==''?mb_substr($name,0,160):($catalog[$file]['name']??'Workflow'),
+        'head_sha'=>is_string($r['head_sha']??null)&&preg_match('/^[a-f0-9]{40}$/D',$r['head_sha'])?$r['head_sha']:null,
         'status'=>$result,'branch'=>is_string($branch)?mb_substr($branch,0,160):'','created_at'=>$created,
         'started_at'=>$start,'updated_at'=>$updated,'duration'=>$duration,'event'=>$event,'type'=>$type,
         'url'=>'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'.$id];
@@ -157,6 +158,7 @@ function github_monitor_cache_read(string $file,int $now): ?array {
 function github_monitor_cached_run_valid($r): bool {
     return is_array($r)&&is_int($r['id']??null)&&$r['id']>0&&is_int($r['attempt']??null)&&$r['attempt']>0
         &&($r['url']??null)==='https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'.$r['id']
+        &&(($r['head_sha']??null)===null||(is_string($r['head_sha'])&&preg_match('/^[a-f0-9]{40}$/D',$r['head_sha'])))
         &&github_monitor_time($r['created_at']??null)!==null
         &&isset($r['name'],$r['status'],$r['branch'],$r['event'],$r['file'],$r['type'])
         &&is_string($r['name'])&&is_string($r['status'])&&is_string($r['branch'])&&is_string($r['event'])&&is_string($r['file'])&&is_string($r['type'])
