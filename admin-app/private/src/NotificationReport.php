@@ -33,6 +33,10 @@ function notification_report_data(int $now): array {
     } catch(\Throwable $e) {$issues[]='Technical incident history unavailable.';}
     try {
         $snapshot=github_recent_runs();
+        require_once __DIR__.'/FareMonitor.php';
+        $fare=fare_monitor_summary($snapshot,$now);
+        $health[]=['Fare publication',job_status_label($fare['status'])];
+        if(in_array($fare['status'],['failed','warning','unknown'],true)) $issues[]='Fare publication — '.$fare['note'];
         if(!$snapshot['connected']||$snapshot['stale']) $issues[]='Current GitHub metadata unavailable.';
         else foreach(['deploy-hostinger-premium.yml','admin-hostinger-deploy.yml','full-project-validation.yml'] as $file) {
             $g=$snapshot['groups'][$file]??[];$r=$g['latest']??null;$label=github_monitor_catalog()[$file]['name'];
