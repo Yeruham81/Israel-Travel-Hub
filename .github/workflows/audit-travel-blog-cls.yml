@@ -1,0 +1,174 @@
+name: Travel blog CLS baseline (read only)
+on:
+  push:
+    branches: [audit/travel-blog-cls]
+    paths:
+      - '.github/workflows/audit-travel-blog-cls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: travel-blog-cls-baseline
+  cancel-in-progress: false
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DEVICE: ${{ matrix.device }}
+      CHROME_PATH: /usr/bin/google-chrome
+      NODE_PATH: /tmp/cls-tools/node_modules
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned audit tools
+        run: |
+          mkdir -p cls-evidence
+          npm install --prefix /tmp/cls-tools --no-audit --no-fund lighthouse@13.1.0 playwright@1.56.1
+          echo /tmp/cls-tools/node_modules/.bin >> "$GITHUB_PATH"
+          test -x "$CHROME_PATH"
+          "$CHROME_PATH" --version | tee cls-evidence/chrome.txt
+      - name: Lighthouse baseline and trace files
+        shell: bash
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs = require('node:fs');
+          const {spawnSync} = require('node:child_process');
+          const origin = 'https://www.israel-taxi.com';
+          const device = process.env.DEVICE;
+          const pages = [
+            ['hub','/travel-blog/',5],
+            ['filtered','/travel-blog/?topic=transportation',1],
+            ['guide-7-days','/travel-blog/israel-itinerary-7-days/',1],
+            ['guide-10-days','/travel-blog/israel-itinerary-10-days/',1],
+            ['guide-transport','/travel-blog/getting-around-israel/',1],
+            ['home','/',1],
+            ['accommodation','/accommodation/',1],
+          ];
+          const rows = [];
+          for (const [name,path,count] of pages) {
+            for (let round=1;round<=count;round++) {
+              const url=origin+path;
+              const stem='cls-evidence/'+name+'-'+round;
+              const row={name,round,device,url,status:'failed'};
+              try {
+                const args=[url,'--only-categories=performance','--throttling-method=simulate','--chrome-flags=--headless=new --no-sandbox','--output=json','--output-path='+stem+'.json','--save-assets','--quiet'];
+                if(device==='desktop') args.push('--preset=desktop');
+                else args.push('--form-factor=mobile');
+                const run=spawnSync('lighthouse',args,{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
+                fs.writeFileSync(stem+'.log',(run.stdout||'')+'\n'+(run.stderr||''));
+                if(run.error || run.status!==0) throw Error(String(run.error||run.status));
+                const r=JSON.parse(fs.readFileSync(stem+'.json','utf8'));
+                if(r.runtimeError) throw Error(JSON.stringify(r.runtimeError));
+                const final=new URL(r.finalDisplayedUrl||r.finalUrl);
+                const requested=new URL(url);
+                if(final.origin!==requested.origin || final.pathname!==requested.pathname || final.search!==requested.search) throw Error('Unexpected URL: '+final.href);
+                if(r.configSettings.formFactor!==device) throw Error('Unexpected form factor');
+                if(r.audits['http-status-code']?.score===0) throw Error('HTTP audit failed');
+                for(const [key,audit] of Object.entries({cls:'cumulative-layout-shift',lcp:'largest-contentful-paint',tbt:'total-blocking-time',fcp:'first-contentful-paint'})) {
+                  row[key]=r.audits[audit]?.numericValue;
+                  if(!Number.isFinite(row[key])) throw Error('Missing '+key);
+                }
+                row.score=r.categories.performance.score*100;
+                row.shiftInsight=r.audits['cls-culprits-insight']?.details ?? r.audits['layout-shift-elements']?.details ?? null;
+                row.status='ok';
+              } catch(e) {row.error=String(e);}
+              rows.push(row);
+              fs.writeFileSync('cls-evidence/lighthouse-samples.json',JSON.stringify(rows,null,2));
+              console.log(JSON.stringify({...row,shiftInsight:undefined}));
+            }
+          }
+          const summary=['## '+device+' Lighthouse baseline','','| Page | Valid | CLS samples | Median CLS | Median LCP (ms) | Median TBT (ms) |','|---|---:|---|---:|---:|---:|'];
+          function med(xs){const s=[...xs].sort((a,b)=>a-b); return s.length?(s[Math.floor((s.length-1)/2)]+s[Math.ceil((s.length-1)/2)])/2:null;}
+          for(const [name,,count] of pages){
+            const ok=rows.filter(r=>r.name===name&&r.status==='ok');
+            summary.push('| '+[name,ok.length+'/'+count,ok.map(r=>r.cls.toFixed(4)).join(', '),ok.length===count?med(ok.map(r=>r.cls)).toFixed(4):'N/A',ok.length===count?Math.round(med(ok.map(r=>r.lcp))):'N/A',ok.length===count?Math.round(med(ok.map(r=>r.tbt))):'N/A'].join(' | ')+' |');
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join('\n')+'\n');
+          console.log(summary.join('\n'));
+          if(rows.some(r=>r.status!=='ok')) process.exitCode=1;
+          JS
+      - name: Independent Chromium layout timeline
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs');
+          const {chromium}=require('playwright');
+          const device=process.env.DEVICE;
+          const mobile=device==='mobile';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true,args:['--no-sandbox']});
+            let failed=false;
+            try{
+              for(const [name,path] of [['hub-1','/travel-blog/'],['hub-2','/travel-blog/'],['filtered','/travel-blog/?topic=transportation'],['guide','/travel-blog/israel-itinerary-10-days/'],['home','/']]){
+                const ctx=await browser.newContext(mobile?{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}:{viewport:{width:1365,height:768}});
+                const page=await ctx.newPage();
+                const stem='cls-evidence/browser-'+name;
+                const errors=[];
+                page.on('pageerror',e=>errors.push(String(e)));
+                try{
+                  const cdp=await ctx.newCDPSession(page);
+                  await cdp.send('Network.enable');
+                  await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+                  if(mobile){
+                    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+                    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+                  }
+                  await page.addInitScript(()=>{
+                    const data=window.__clsAudit={shifts:[],geometry:[]};
+                    function rect(r){return r?{x:r.x,y:r.y,width:r.width,height:r.height}:null;}
+                    const obs=new PerformanceObserver(list=>{
+                      for(const e of list.getEntries()){
+                        data.shifts.push({time:e.startTime,value:e.value,hadRecentInput:e.hadRecentInput,sources:(e.sources||[]).map(s=>({node:s.node?.nodeName,cls:s.node?.getAttribute?.('class'),previous:rect(s.previousRect),current:rect(s.currentRect)}))});
+                      }
+                    });
+                    obs.observe({type:'layout-shift',buffered:true});
+                    let last='';
+                    function tick(){
+                      const footer=document.querySelector('footer');
+                      const heading=document.querySelector('h1');
+                      const f=footer?.getBoundingClientRect();
+                      const h=heading?.getBoundingClientRect();
+                      const state={footerY:f?Math.round(f.y):null,headingY:h?Math.round(h.y):null,headingHeight:h?Math.round(h.height):null,cards:document.querySelectorAll('[data-testid="guide-directory-card"]').length,docHeight:document.documentElement?.scrollHeight||0};
+                      const key=JSON.stringify(state);
+                      if(key!==last&&data.geometry.length<500){data.geometry.push({time:performance.now(),...state});last=key;}
+                      if(performance.now()<18000) requestAnimationFrame(tick);
+                    }
+                    requestAnimationFrame(tick);
+                  });
+                  const response=await page.goto('https://www.israel-taxi.com'+path,{waitUntil:'domcontentloaded',timeout:90000});
+                  await page.waitForTimeout(12000);
+                  const result=await page.evaluate(()=>{
+                    const d=window.__clsAudit;
+                    const shifts=d.shifts.filter(x=>!x.hadRecentInput).sort((a,b)=>a.time-b.time);
+                    let max=0,sum=0,start=0,prev=0;
+                    for(const x of shifts){if(!sum||x.time-prev>1000||x.time-start>5000){sum=0;start=x.time;}sum+=x.value;prev=x.time;max=Math.max(max,sum);}
+                    return {...d,cls:max,title:document.title,h1:document.querySelector('h1')?.textContent,finalCards:document.querySelectorAll('[data-testid="guide-directory-card"]').length,resources:performance.getEntriesByType('resource').filter(r=>r.initiatorType==='script'||r.name.includes('.js')||r.name.includes('.css')).map(r=>({url:r.name,start:r.startTime,end:r.responseEnd,transferSize:r.transferSize})),navigation:performance.getEntriesByType('navigation').map(r=>r.toJSON())};
+                  });
+                  const status=response?.status();
+                  fs.writeFileSync(stem+'.json',JSON.stringify({status,url:page.url(),errors,...result},null,2));
+                  await page.screenshot({path:stem+'.png'});
+                  console.log(JSON.stringify({name,status,cls:result.cls,h1:result.h1,finalCards:result.finalCards,shifts:result.shifts,geometry:result.geometry.filter(g=>g.cards===0||g.footerY!==null).slice(0,20)}));
+                  if(status!==200||!result.h1||(name.startsWith('hub')&&result.finalCards===0)) throw Error('Unexpected page response or empty content');
+                }catch(e){failed=true;fs.writeFileSync(stem+'.error.txt',String(e));console.error(name,String(e));}
+                finally{await ctx.close();}
+              }
+            }finally{await browser.close();}
+            if(failed) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Retain traces and measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: travel-blog-cls-${{ matrix.device }}-${{ github.run_id }}
+          path: cls-evidence/
+          if-no-files-found: error
+          retention-days: 30
