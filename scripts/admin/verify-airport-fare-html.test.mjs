@@ -5,7 +5,7 @@ import { inspectFareHtml, compareFareProbe } from "./verify-airport-fare-html.mj
 const old = new Map([["jerusalem", 550]]);
 const changed = new Map([["jerusalem", 13701]]);
 const page = "/airport-transfers/jerusalem/";
-const html = (amount, other = "₪25", meta = "Taxi information", schema = 25) => (
+const html = (amount, other = "₪25", meta = "Taxi information", schema = 25) =>
   '<html><head><meta name="description" content="' +
   meta +
   '"><script type="application/ld+json">{"price":' +
@@ -16,8 +16,7 @@ const html = (amount, other = "₪25", meta = "Taxi information", schema = 25) =
   amount +
   '">≈ $123</span></div><p>' +
   other +
-  "</p></body></html>"
-);
+  "</p></body></html>";
 
 test("verifies rendered ILS text and FX basis, not just a marker", () => {
   assert.deepEqual(inspectFareHtml(html(550), page, old).marked, ["jerusalem"]);
