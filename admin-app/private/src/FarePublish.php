@@ -48,8 +48,24 @@ function fare_deployed_snapshot(?string $private=null): ?array {
             ||!is_string($data['verified_at']??null)||!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/D',$data['verified_at'])) return null;
         $amounts=fare_decode_registry(json_encode($data['amounts'],JSON_THROW_ON_ERROR));
         if(seo_published_commit($private)!==$commit) return null;
-        return ['commit'=>$commit,'amounts'=>$amounts,'verified_at'=>$data['verified_at']];
+        $snapshot=['commit'=>$commit,'amounts'=>$amounts,'verified_at'=>$data['verified_at']];
+        if(($data['public_status']??null)==='failed') $snapshot['public_status']='failed';
+        if(($data['public_status']??null)==='verified'&&is_string($data['public_verified_at']??null)
+            &&preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/D',$data['public_verified_at'])
+            &&$data['public_verified_at'] >= $data['verified_at']) {
+            $snapshot['public_status']='verified';$snapshot['public_verified_at']=$data['public_verified_at'];
+        }
+        return $snapshot;
     } catch (\Throwable $e) {return null;}
+}
+
+/** Exact upload target; never infer it from workflow_run's head SHA. */
+function fare_deployment_info(?string $private=null): ?array {
+    $file=($private??dirname(__DIR__)).'/fare-deploy-target';
+    if(is_link($file)||!is_file($file)||!is_readable($file)) return null;
+    $raw=@file_get_contents($file,false,null,0,129);
+    if(!is_string($raw)||!preg_match('/^([a-f0-9]{40}) ([1-9]\d{0,15}) ([1-9]\d{0,5})\n?$/D',$raw,$m)) return null;
+    return ['commit'=>$m[1],'id'=>(int)$m[2],'attempt'=>(int)$m[3]];
 }
 
 function fare_publish_allowed(array $user): bool {

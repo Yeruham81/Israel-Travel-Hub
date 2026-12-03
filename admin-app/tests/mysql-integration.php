@@ -221,7 +221,7 @@ audit((int)$owner['id'],'fare_save_failed','pricing',null,['status'=>'failed']);
 check(fare_last_saves()['jerusalem']['commit']===$commit,'Failed save does not replace successful update metadata');
 $fixtureSnapshot=['commit'=>str_repeat('a',40),'amounts'=>$canonical,'verified_at'=>gmdate('Y-m-d\TH:i:s\Z',time()-60)];
 ob_start();render_fare_table($identity,$fixtureSnapshot,$last,true);$priceHtml=ob_get_clean();
-check(str_contains($priceHtml,'Jerusalem')&&str_contains($priceHtml,'Saved: ₪'.number_format($next))&&str_contains($priceHtml,'data-fares-form'),'Saved fare distinguished from verified price');
+check(str_contains($priceHtml,'Jerusalem')&&str_contains($priceHtml,'Saved fare')&&str_contains($priceHtml,'₪'.number_format($next))&&!str_contains($priceHtml,'data-fares-form'),'Saved fare distinguished from verified price');
 check(!str_contains($priceHtml,'Save draft')&&!str_contains($priceHtml,'Export approved'),'Old fare controls removed');
 check(!function_exists(__NAMESPACE__.'\\save_fare_draft')&&!function_exists(__NAMESPACE__.'\\approve_fare_draft'),'Legacy mutation functions removed');
 check(query_count('admin_fare_changes')===0,'Legacy fare table retained but no longer written by new flow');

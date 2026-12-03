@@ -68,7 +68,7 @@ verify(rejects(fn()=>fare_form_input(array_replace($fareForm,['save_route'=>'unk
 verify(rejects(fn()=>fare_form_input(array_replace($fareForm,['amounts'=>['unknown'=>'600']]))),'Unknown submitted fare rejected');
 verify(fare_page_links('dead-sea')===['All transfers'=>'/airport-transfers/','Transfer'=>'/airport-transfers/ein-bokek/','Guide'=>'/travel-blog/ben-gurion-airport-to-ein-bokek/'],'Ein Bokek links use correct slug');
 verify(count(fare_page_links('raanana'))===1,'Hub-only destinations have only valid links');
-$fareViewSnapshot=['commit'=>$fareHead,'amounts'=>$fareAmounts,'verified_at'=>'2026-12-03T10:00:00Z'];
+$fareViewSnapshot=['commit'=>$fareHead,'amounts'=>$fareAmounts,'verified_at'=>'2026-12-03T10:00:00Z','public_status'=>'verified','public_verified_at'=>'2026-12-03T10:00:00Z'];
 $fareViewLast=['jerusalem'=>['amount'=>$oldFare,'commit'=>$fareHead,'at'=>'2026-12-03 09:00:00','by'=>'Example <editor>']];
 ob_start();render_fare_table(['role'=>'owner'],$fareViewSnapshot,$fareViewLast,true);$fareOwnerHtml=ob_get_clean();
 verify(substr_count($fareOwnerHtml,'data-fare-input')===11&&substr_count($fareOwnerHtml,'data-fare-row-save')===11,'Owner edits all eleven fare rows');
@@ -84,7 +84,7 @@ verify(str_contains($unverifiedFareHtml,'Reference fare')&&str_contains($unverif
 $fareViewLast['jerusalem']['amount']=$newFare;
 $fareViewLast['jerusalem']['at']='2026-12-03 10:01:00';
 ob_start();render_fare_table(['role'=>'owner'],$fareViewSnapshot,$fareViewLast,true);$pendingFareHtml=ob_get_clean();
-verify(str_contains($pendingFareHtml,'Not yet verified')&&str_contains($pendingFareHtml,'Saved: ₪'.number_format($newFare)),'Saved but unverified amount distinguished from published value');
+verify(str_contains($pendingFareHtml,'Not yet verified')&&str_contains($pendingFareHtml,'₪'.number_format($newFare))&&str_contains($pendingFareHtml,'Saved fare')&&!str_contains($pendingFareHtml,'data-fare-input')&&str_contains($pendingFareHtml,'data-fare-poll='),'Saved but unverified amount distinguished from published value');
 fwrite(STDOUT,"PASS: fare form selection, batch save, page links, read-only roles, verification status and last update display\n");
 
 
@@ -101,7 +101,7 @@ $rerun=$fareRun;$rerun['attempt']=2;$rerun['status']='in_progress';
 $fareGithub['runs'][]=$rerun;
 verify(fare_publication_state($fareViewSnapshot,'jerusalem',$fareSaved,$fareGithub,$fareNow)['label']==='Validating','New validation attempt replaces earlier failed attempt');
 verify(fare_publication_state(null,'jerusalem',$fareSaved,[],$fareNow+3600)['state']==='overdue','Missing verification after grace is overdue, not failed');
-$publishedFare=$fareViewSnapshot;$publishedFare['verified_at']='2026-12-03T10:12:00Z';$publishedFare['commit']=$newFareCommit;
+$publishedFare=$fareViewSnapshot;$publishedFare['verified_at']='2026-12-03T10:12:00Z';$publishedFare['public_verified_at']=$publishedFare['verified_at'];$publishedFare['commit']=$newFareCommit;
 $publishedFare['amounts']['jerusalem']=$newFare;
 verify(fare_publication_state($publishedFare,'jerusalem',$fareSaved,$fareGithub,$fareNow+120)['state']==='published','Verified origin amount supersedes earlier failed validation');
 $publishedFare['amounts']['jerusalem']=$oldFare;
@@ -111,3 +111,17 @@ verify($fareSummary['status']==='warning'&&$fareSummary['counts']['overdue']===1
 verify(fare_publication_summary(null,[],[],$fareNow)['status']==='unknown','No verified deployment is unknown');
 verify(isset(technical_catalog()['fare_publication_request'])&&in_array('fare_publication_request',notification_critical_codes(),true),'Unconfirmed request enters sanitized critical incident catalog');
 fwrite(STDOUT,"PASS: fare publication monitoring, exact validation evidence, overdue warning and verified origin reconciliation\n");
+
+$originOnly=$fareViewSnapshot;unset($originOnly['public_status'],$originOnly['public_verified_at']);
+verify(fare_publication_state($originOnly,'jerusalem',null,[],$fareNow)['state']==='unknown','Origin-only snapshot cannot establish public publication');
+$publicFailure=$publishedFare;$publicFailure['amounts']['jerusalem']=$newFare;$publicFailure['public_status']='failed';unset($publicFailure['public_verified_at']);
+verify(fare_publication_state($publicFailure,'jerusalem',$fareSaved,[],$fareNow+120)['label']==='Public verification failed','Public mismatch prevents Published despite verified origin');
+verify(fare_publication_state(null,'jerusalem',$fareSaved,['fare_deploy'=>['commit'=>$newFareCommit,'id'=>123,'attempt'=>1]],$fareNow)['label']==='Deploying','Exact upload marker identifies deployment');
+verify(fare_publication_state(null,'jerusalem',$fareSaved,['fare_deploy'=>['commit'=>$fareHead,'id'=>123,'attempt'=>1]],$fareNow)['label']!=='Deploying','Unrelated upload marker ignored');
+verify(str_contains($fareOwnerHtml,'fare-status-published')&&str_contains($fareOwnerHtml,'Verified at')&&str_contains($fareOwnerHtml,'data-fare-poll="0"'),'Verified public status is green and stops polling');
+
+$deployFailed=$fareRun;$deployFailed['file']='deploy-hostinger-premium.yml';
+$deployEvidence=['fare_deploy'=>['commit'=>$newFareCommit,'id'=>123,'attempt'=>1],'connected'=>true,'stale'=>false,'runs'=>[$deployFailed]];
+verify(fare_publication_state(null,'jerusalem',$fareSaved,$deployEvidence,$fareNow)['label']==='Deployment failed or stopped','Exact deployment failure identified');
+$deployEvidence['runs'][0]['attempt']=2;
+verify(fare_publication_state(null,'jerusalem',$fareSaved,$deployEvidence,$fareNow)['label']==='Deploying','Unmatched deployment attempt does not establish failure');

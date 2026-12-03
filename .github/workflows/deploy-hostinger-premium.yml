@@ -199,7 +199,7 @@ jobs:
             # Invalidate the private deployed-commit marker before updating public files.
             private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
             ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
-              "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "if test -d '$private_dir' && test ! -L '$private_dir'; then rm -f '$private_dir/seo-published-commit'; fi"
+              "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.fare-deploy-XXXXXX') && printf '%s %s %s\n' '$TARGET_SHA' '$GITHUB_RUN_ID' '$GITHUB_RUN_ATTEMPT' > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/fare-deploy-target' && rm -f '$private_dir/seo-published-commit'; fi"
             args+=(--backup --backup-dir="$BACKUP_DIR")
           fi
           rsync -rltvz --delay-updates --no-perms --no-owner --no-group \
@@ -243,13 +243,23 @@ jobs:
               travel-blog/ben-gurion-airport-to-{tel-aviv,jerusalem,haifa,ein-bokek}/index.html
           ) | ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
               "cd '$HOSTINGER_REMOTE_PATH' && sha256sum -c -"
+          # Check actual publicly served HTML without bypassing the CDN.
+          # Preserve origin/SEO evidence even if public verification fails.
+          export FARE_PUBLIC_STATUS=failed
+          if node scripts/admin/verify-airport-fare-html.mjs --public "$VITE_CANONICAL_ORIGIN"; then
+            export FARE_PUBLIC_STATUS=verified
+          else
+            echo "::warning::Public fare verification failed; Fares will not show Published."
+          fi
           snapshot="$(mktemp)"
           trap 'rm -f "$snapshot"' EXIT
           node --input-type=module - > "$snapshot" <<'JS'
           import fs from "node:fs";
           import { readFares } from "./scripts/admin/fare-registry.mjs";
           const amounts = Object.fromEntries(readFares(fs.readFileSync("admin-app/private/src/airport-fares.json", "utf8")));
-          console.log(JSON.stringify({commit:process.env.TARGET_SHA,amounts,verified_at:new Date().toISOString().replace(/\.\d{3}Z$/,"Z")}));
+          const at = new Date().toISOString().replace(/\.\d{3}Z$/,"Z");
+          const public_status = process.env.FARE_PUBLIC_STATUS;
+          console.log(JSON.stringify({commit:process.env.TARGET_SHA,amounts,verified_at:at,public_status,...(public_status==="verified"?{public_verified_at:at}:{})}));
           JS
           ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.fare-published-XXXXXX') && cat > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/fare-published-snapshot.json'; else cat >/dev/null; fi" < "$snapshot"
@@ -262,7 +272,7 @@ jobs:
           [[ "$TARGET_SHA" =~ ^[a-f0-9]{40}$ ]] || exit 1
           private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
           ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
-            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.seo-published-XXXXXX'); printf '%s\n' '$TARGET_SHA' > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/seo-published-commit'; fi"
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.seo-published-XXXXXX'); printf '%s\n' '$TARGET_SHA' > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/seo-published-commit' && rm -f '$private_dir/fare-deploy-target'; fi"
 
       - name: Retain three successful backups and prune obsolete generated assets
         if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'

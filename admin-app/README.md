@@ -179,10 +179,7 @@ The private GitHub publishing token already used for SEO
 canonical `admin-app/private/src/airport-fares.json` to MAIN. Publication
 requires a matching verified origin snapshot and a non-force ref update.
 The normal MAIN validation and automatic Hostinger deployment follow.
-Saving is not evidence of publication: use Refresh to see the verified
-origin prices and publication state. The existing Actions read token
-enables exact validation-run attribution. Automation & Logs and the daily
-report show publication issues. The CDN may retain older cached content.
+Saving is not evidence of publication. The Fares panel refreshes its pending status automatically and separates the saved amount from the verified amount. Published requires a successful check of the normal public HTML responses for all nine fare pages, including the visible ILS amounts and currency inputs. The existing Actions read token enables exact validation-run attribution. Automation & Logs and the daily report show publication issues. No CDN purge is performed.
 
 Before first use, deploy the current static site so the nine fare-related
 HTML files can be verified and the private snapshot recorded. Deploy the
