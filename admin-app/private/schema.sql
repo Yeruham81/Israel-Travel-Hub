@@ -28,11 +28,12 @@ CREATE TABLE IF NOT EXISTS admin_audit (
   actor_id BIGINT UNSIGNED NULL,
   action VARCHAR(80) NOT NULL,
   module VARCHAR(60) NOT NULL,
-  item_id VARCHAR(100) NULL,
+  item_id VARCHAR(500) NULL,
   details_json JSON NULL,
   occurred_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX ix_audit_time (occurred_at),
-  INDEX ix_audit_module (module, occurred_at)
+  INDEX ix_audit_module (module, occurred_at),
+  INDEX ix_audit_action (action, occurred_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS admin_enquiries (
