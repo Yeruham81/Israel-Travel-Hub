@@ -54,3 +54,34 @@ try {
     @unlink($fareDir.'/seo-published-commit');@unlink($fareDir.'/fare-published-snapshot.json');rmdir($fareDir);
 }
 fwrite(STDOUT,"PASS: canonical fare publication plan, restricted GitHub writes, concurrency and verified deployed snapshot\n");
+
+
+require_once dirname(__DIR__).'/private/src/FareViews.php';
+$fareForm=['published_commit'=>$fareHead,'save_route'=>'jerusalem',
+    'amounts'=>['jerusalem'=>(string)$newFare,'tel-aviv'=>(string)$fareAmounts['tel-aviv']],
+    'baselines'=>['jerusalem'=>(string)$oldFare,'tel-aviv'=>(string)$fareAmounts['tel-aviv']]];
+$selectedFare=fare_form_input($fareForm);
+verify($selectedFare['amounts']===['jerusalem'=>(string)$newFare]&&$selectedFare['published_commit']===$fareHead,'Row save selects only named destination');
+$fareForm['save_route']='all';
+verify(fare_form_input($fareForm)['amounts']===$fareForm['amounts'],'Batch save retains submitted destinations');
+verify(rejects(fn()=>fare_form_input(array_replace($fareForm,['save_route'=>'unknown']))),'Unknown row save rejected');
+verify(rejects(fn()=>fare_form_input(array_replace($fareForm,['amounts'=>['unknown'=>'600']]))),'Unknown submitted fare rejected');
+verify(fare_page_links('dead-sea')===['All transfers'=>'/airport-transfers/','Transfer'=>'/airport-transfers/ein-bokek/','Guide'=>'/travel-blog/ben-gurion-airport-to-ein-bokek/'],'Ein Bokek links use correct slug');
+verify(count(fare_page_links('raanana'))===1,'Hub-only destinations have only valid links');
+$fareViewSnapshot=['commit'=>$fareHead,'amounts'=>$fareAmounts,'verified_at'=>'2026-12-03T10:00:00Z'];
+$fareViewLast=['jerusalem'=>['amount'=>$oldFare,'commit'=>$fareHead,'at'=>'2026-12-03 09:00:00','by'=>'Example <editor>']];
+ob_start();render_fare_table(['role'=>'owner'],$fareViewSnapshot,$fareViewLast,true);$fareOwnerHtml=ob_get_clean();
+verify(substr_count($fareOwnerHtml,'data-fare-input')===11&&substr_count($fareOwnerHtml,'data-fare-row-save')===11,'Owner edits all eleven fare rows');
+verify(str_contains($fareOwnerHtml,'Save all changes')&&str_contains($fareOwnerHtml,'publish_fares')&&str_contains($fareOwnerHtml,'name="csrf"'),'Direct batch form includes CSRF');
+verify(str_contains($fareOwnerHtml,'Last updated')&&str_contains($fareOwnerHtml,'Updated by')&&str_contains($fareOwnerHtml,'Example &lt;editor&gt;'),'Last update fields and escaped actor');
+verify(!str_contains($fareOwnerHtml,'Save draft')&&!str_contains($fareOwnerHtml,'Approve')&&!str_contains($fareOwnerHtml,'Export approved'),'Legacy review actions hidden');
+foreach([['editor',$fareViewSnapshot,true],['admin',null,true],['admin',$fareViewSnapshot,false]] as [$role,$snapshot,$configured]) {
+    ob_start();render_fare_table(['role'=>$role],$snapshot,[],$configured);$readOnlyFareHtml=ob_get_clean();
+    verify(!str_contains($readOnlyFareHtml,'data-fare-input')&&!str_contains($readOnlyFareHtml,'publish_fares'),'Read-only or unconfigured fare table has no editable fields');
+}
+ob_start();render_fare_table(['role'=>'owner'],null,[],true);$unverifiedFareHtml=ob_get_clean();
+verify(str_contains($unverifiedFareHtml,'Reference fare')&&str_contains($unverifiedFareHtml,'Unverified'),'Missing verified snapshot not described as published');
+$fareViewLast['jerusalem']['amount']=$newFare;
+ob_start();render_fare_table(['role'=>'owner'],$fareViewSnapshot,$fareViewLast,true);$pendingFareHtml=ob_get_clean();
+verify(str_contains($pendingFareHtml,'Not yet verified')&&str_contains($pendingFareHtml,'Saved: ₪'.number_format($newFare)),'Saved but unverified amount distinguished from published value');
+fwrite(STDOUT,"PASS: fare form selection, batch save, page links, read-only roles, verification status and last update display\n");
