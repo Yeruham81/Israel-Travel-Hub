@@ -85,6 +85,7 @@ try {
     http_response_code(202);
     echo '{"accepted":true}';
 } catch (Throwable $error) {
+    \ITH\Admin\technical_event('consent_storage');
     error_log('ITH consent ledger unavailable.');
     http_response_code(503);
     echo '{"accepted":false}';
