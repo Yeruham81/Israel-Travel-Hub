@@ -241,7 +241,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     render_analytics_daily($entries,$module); ?>
     <details class="panel report-status"<?php if (array_filter($entries,static fn($entry)=>($entry['last']['status'] ?? '')==='failed')): ?> open<?php endif; ?>>
     <summary>Synchronization status</summary>
-    <p class="small-muted">04:00 / 16:00 UTC · Times shown in Israel time · Latest attempts across all dates</p>
+    <p class="small-muted">04:00 / 16:00 UTC · Latest attempts across all dates</p>
     <div class="table-scroll"><table><thead><tr><th>Source</th><th>Latest attempt</th><th>Result</th><th>Last completed collection</th></tr></thead><tbody>
     <?php foreach ($entries as $entry): $last=$entry['last']; ?><tr><td><?=escape($entry['label'])?></td>
       <td><?=escape($last?israel_time($last['started_at']):'Not recorded')?><?php if ($last): ?><br><small>Report: <?=escape($last['report_date'])?></small><?php endif; ?></td>
