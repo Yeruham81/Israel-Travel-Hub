@@ -7,10 +7,10 @@ use DateTimeZone;
 use RuntimeException;
 
 function audit_modules(): array {
-    return ['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Starting fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
+    return ['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
 }
 function audit_actions(): array {
-    return ['login'=>'Signed in','logout'=>'Signed out','login_failed'=>'Failed sign-in','login_blocked'=>'Sign-in rate limited','csrf_rejected'=>'Security check rejected','access_denied'=>'Access denied','create'=>'Account created','update'=>'Account updated','reset_password'=>'Password reset','change_password'=>'Password changed','revoke_sessions'=>'Sessions revoked','archive'=>'Account deleted','add_live'=>'Redirect added','edit_live'=>'Redirect updated','delete_live'=>'Redirect removed','publish_requested'=>'SEO publication requested','upsert'=>'SEO override saved','delete'=>'Deleted','save_draft'=>'Fare draft saved','approve_for_export'=>'Fare approved for export','export_approved'=>'Approved changes exported','export'=>'Data exported','set_turnstile'=>'Spam protection changed','notification_settings'=>'Notification settings changed','notification_test'=>'Notification test requested','refresh_requested'=>'Data refresh requested','refresh_result'=>'Data refresh','refresh_gsc'=>'Search Console refresh','refresh_index'=>'Index inspection refresh','refresh_queries'=>'Search queries refresh'];
+    return ['login'=>'Signed in','logout'=>'Signed out','login_failed'=>'Failed sign-in','login_blocked'=>'Sign-in rate limited','csrf_rejected'=>'Security check rejected','access_denied'=>'Access denied','create'=>'Account created','update'=>'Account updated','reset_password'=>'Password reset','change_password'=>'Password changed','revoke_sessions'=>'Sessions revoked','archive'=>'Account deleted','add_live'=>'Redirect added','edit_live'=>'Redirect updated','delete_live'=>'Redirect removed','publish_requested'=>'SEO publication requested','upsert'=>'SEO override saved','delete'=>'Deleted','fare_saved'=>'Fare saved','save_draft'=>'Fare draft saved','approve_for_export'=>'Fare approved for export','export_approved'=>'Approved changes exported','export'=>'Data exported','set_turnstile'=>'Spam protection changed','notification_settings'=>'Notification settings changed','notification_test'=>'Notification test requested','refresh_requested'=>'Data refresh requested','refresh_result'=>'Data refresh','refresh_gsc'=>'Search Console refresh','refresh_index'=>'Index inspection refresh','refresh_queries'=>'Search queries refresh'];
 }
 function audit_security_actions(): array { return ['login_failed','login_blocked','csrf_rejected','access_denied']; }
 function audit_date($value): string {
@@ -59,7 +59,7 @@ function audit_where(array $user,array $f,bool $filtered=true): array {
         $like='%'.strtr($f['q'],['!'=>'!!','%'=>'!%','_'=>'!_']).'%';
         $fields=['u.username','t.username','a.module','a.action','a.item_id'];
         // Only known, non-secret detail fields participate in search, not raw JSON.
-        foreach (['role','previous_role','status','commit','source_path','target_path','proposed_amount','approved_amount','records','count'] as $key)
+        foreach (['role','previous_role','status','commit','source_path','target_path','proposed_amount','approved_amount','old_amount','new_amount','records','count'] as $key)
             $fields[]="JSON_UNQUOTE(JSON_EXTRACT(a.details_json,'$.".$key."'))";
         $conditions[]='('.implode(' OR ',array_map(static fn($field)=>"CONVERT(".$field." USING utf8mb4) COLLATE utf8mb4_unicode_ci LIKE CONVERT(? USING utf8mb4) COLLATE utf8mb4_unicode_ci ESCAPE '!'", $fields)).')';
         foreach($fields as $unused) $params[]=$like;
@@ -103,7 +103,7 @@ function audit_safe_details(array $row): array {
     $safe=[];
     foreach (['role','previous_role'] as $key) if (is_string($data[$key]??null)&&in_array($data[$key],['owner','admin','editor','viewer'],true)) $safe[$key]=$data[$key];
     foreach (['active','previous_active','sessions_revoked','enabled','sitemap_refreshed'] as $key) if (is_bool($data[$key]??null)) $safe[$key]=$data[$key]?'Yes':'No';
-    foreach (['count','records','published_baseline','previous_proposal','proposed_amount','approved_amount','days','recent','eligible','data','empty','failed','deferred','skipped','updated'] as $key) if (is_int($data[$key]??null)&&$data[$key]>=0) $safe[$key]=(string)$data[$key];
+    foreach (['count','records','published_baseline','previous_proposal','proposed_amount','approved_amount','old_amount','new_amount','days','recent','eligible','data','empty','failed','deferred','skipped','updated'] as $key) if (is_int($data[$key]??null)&&$data[$key]>=0) $safe[$key]=(string)$data[$key];
     foreach (['source_path','target_path'] as $key) if (is_string($data[$key]??null)&&preg_match('~^/[A-Za-z0-9_/-]{0,499}$~D',$data[$key])) $safe[$key]=$data[$key];
     if (is_string($data['commit']??null)&&preg_match('/^[a-f0-9]{40}$/D',$data['commit'])) $safe['commit']=$data['commit'];
     if (is_string($data['state']??null)&&in_array($data['state'],['draft','approved'],true)) $safe['state']=$data['state'];
@@ -117,7 +117,7 @@ function audit_safe_details(array $row): array {
     return $safe;
 }
 function audit_detail_label(string $key): string {
-    return ['role'=>'New role','previous_role'=>'Previous role','active'=>'Account active','previous_active'=>'Previously active','sessions_revoked'=>'Sessions revoked','source_path'=>'Source path','target_path'=>'Destination path','published_baseline'=>'Published fare','previous_proposal'=>'Previous proposal','proposed_amount'=>'Proposed fare','approved_amount'=>'Approved fare','sitemap_refreshed'=>'Sitemap refreshed'][$key]??ucfirst(str_replace('_',' ',$key));
+    return ['role'=>'New role','previous_role'=>'Previous role','active'=>'Account active','previous_active'=>'Previously active','sessions_revoked'=>'Sessions revoked','source_path'=>'Source path','target_path'=>'Destination path','published_baseline'=>'Published fare','previous_proposal'=>'Previous proposal','proposed_amount'=>'Proposed fare','approved_amount'=>'Approved fare','old_amount'=>'Previous fare','new_amount'=>'New fare','sitemap_refreshed'=>'Sitemap refreshed'][$key]??ucfirst(str_replace('_',' ',$key));
 }
 function audit_event_label(array $row): string {
     $action=$row['action'];$module=$row['module'];$label=audit_actions()[$action]??'Other recorded action';
