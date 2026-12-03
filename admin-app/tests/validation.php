@@ -318,6 +318,8 @@ $partial=seo_gsc_paired_report('sc-domain:israel-taxi.com','2026-12-01','2026-12
     return ['responseAggregationType'=>'byPage','rows'=>[['keys'=>[SEO_PUBLIC_ORIGIN.'/'],'clicks'=>10,'impressions'=>100,'ctr'=>0.1,'position'=>5.25]]];
 });
 verify($partial['comparison_unavailable']===true&&!isset($partial['previous'])&&$partial['rows']===$paired['rows'],'Previous period failure preserves valid current report');
+verify(seo_gsc_previous_range('2025-12-03','2026-12-02')===['2024-12-03','2025-12-02'],'365-day previous period remains adjacent');
+verify(seo_gsc_delta(['position'=>12,'impressions'=>100],['position'=>10,'impressions'=>100],'position')['state']==='negative','Higher numeric position is a decline');
 unlink(seo_gsc_cache_path($seoDir,28));
 require_once dirname(__DIR__).'/private/src/SeoIndexInspection.php';
 $indexFixture=['inspectionResult'=>['indexStatusResult'=>['verdict'=>'PASS','coverageState'=>'Submitted and indexed','googleCanonical'=>SEO_PUBLIC_ORIGIN.'/','indexingState'=>'INDEXING_ALLOWED','lastCrawlTime'=>'2026-12-02T10:00:00Z']]];
