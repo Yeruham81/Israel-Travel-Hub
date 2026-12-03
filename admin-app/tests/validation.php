@@ -287,7 +287,7 @@ foreach (['<urlset/>',str_replace('www.israel-taxi.com','foreign.example',$seoMa
     file_put_contents($seoDir.'/sitemap.xml',$badMap);
     verify(rejects(fn()=>seo_sitemap_paths($seoDir)),'Malformed or unsafe sitemap rejected');
 }
-verify(file_get_contents($seoDir.'/index.html')===$html,'SEO reading leaves published HTML unchanged');
+verify(file_get_contents($seoDir.'/index.html')===$hydratedHtml,'SEO reading leaves published HTML unchanged');
 unlink($seoDir.'/linked/index.html');unlink($seoDir.'/guide/index.html');unlink($seoDir.'/index.html');unlink($seoDir.'/sitemap.xml');
 rmdir($seoDir.'/linked');rmdir($seoDir.'/missing');rmdir($seoDir.'/guide');rmdir($seoDir);
 fwrite(STDOUT,"PASS: read-only published sitemap and HTML SEO inventory\n");
