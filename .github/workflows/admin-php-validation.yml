@@ -46,6 +46,8 @@ jobs:
           php admin-app/tests/validation.php
       - name: Verify approved fare exports are restricted to known data fields
         run: node --test scripts/admin/apply-approved-fares.test.mjs
+      - name: Inventory airport fare consumers and literal-price candidates
+        run: node scripts/admin/audit-fare-consumers.mjs
 
   mysql-integration:
     name: Verify actual login and dashboard with MySQL
