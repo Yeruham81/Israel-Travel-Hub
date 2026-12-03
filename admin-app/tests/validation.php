@@ -542,3 +542,5 @@ require __DIR__.'/log-history-validation.php';
 require __DIR__.'/notification-engine-validation.php';
 
 require __DIR__.'/notification-settings-validation.php';
+
+require __DIR__.'/notification-runner-validation.php';
