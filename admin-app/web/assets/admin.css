@@ -308,3 +308,15 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .seo-related-paths{display:flex;flex-wrap:wrap;gap:.2rem .6rem;font-size:.78rem;overflow-wrap:anywhere}
 @media(max-width:1100px){.seo-list-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.seo-list-filters label:first-of-type,.seo-filter-actions{grid-column:1/-1}}
+
+/* Cached index result is independent of the HTML notes. */
+.seo-index-summary{display:flex;align-items:center;gap:.45rem;font-size:.79rem}
+.seo-index-state{font-size:.69rem;font-weight:650;overflow-wrap:anywhere}
+.seo-index-indexed{color:var(--green)}.seo-index-excluded{color:#87580c}.seo-index-error{color:var(--red)}.seo-index-unknown,.seo-index-unchecked{color:var(--muted)}
+.seo-index-stale{display:block;font-size:.64rem;color:#87580c}
+.seo-pages-gsc .seo-col-path{width:15%}.seo-pages-gsc .seo-col-title{width:20%}.seo-pages-gsc .seo-col-description{width:24%}.seo-pages-gsc .seo-col-clicks{width:5%}.seo-pages-gsc .seo-col-impressions{width:6%}.seo-pages-gsc .seo-col-ctr{width:5%}.seo-pages-gsc .seo-col-position{width:5%}.seo-pages-gsc .seo-col-index{width:8%}.seo-pages-gsc .seo-col-notes{width:7%}.seo-pages-gsc .seo-col-action{width:5%}
+.seo-list-filters:has(select[name=index_status]){grid-template-columns:minmax(115px,1.4fr) repeat(3,minmax(100px,1fr)) minmax(80px,.6fr) auto}
+.seo-index-detail{margin-bottom:.75rem}.seo-index-detail dl{margin:.7rem 0}.seo-index-detail form{margin:.6rem 0}
+@media(max-width:1250px){.seo-list-filters:has(select[name=index_status]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.seo-list-filters:has(select[name=index_status]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:720px){.seo-pages-gsc td[data-label=Index]{grid-column:1/-1}}
