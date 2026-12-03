@@ -353,6 +353,40 @@ verify($budget['updated']===0,'Exhausted daily budget stops refresh');
 $indexRows=$seoRows;$indexRows[0]['index_status']='indexed';
 $indexFilters=seo_list_filters([],$cats);$indexFilters['index_status']='indexed';
 verify(seo_list_results($indexRows,$indexFilters)['total']===1 && seo_index_filter(['indexed'])==='','Index filter applied before pagination');
+require_once dirname(__DIR__).'/private/src/SeoSearchQueries.php';
+$queryFixture=['responseAggregationType'=>'byPage','rows'=>[
+    ['keys'=>['airport taxi'], 'clicks'=>4,'impressions'=>80,'ctr'=>0.05,'position'=>12.3],
+    ['keys'=>['<example> café'], 'clicks'=>12,'impressions'=>120,'ctr'=>0.1,'position'=>6.4],
+    ['keys'=>['ben gurion transfer'], 'clicks'=>4,'impressions'=>90,'ctr'=>4/90,'position'=>9],
+]];
+$queryParsed=seo_query_parse($queryFixture);
+verify(array_column($queryParsed['rows'],'query')===['<example> café','ben gurion transfer','airport taxi']&&!$queryParsed['limited'],'Queries sorted by clicks then impressions, Unicode and literal markup retained as text');
+verify(seo_query_parse(['responseAggregationType'=>'byPage'])===['rows'=>[],'limited'=>false],'Empty query report distinct from failure');
+verify(rejects(fn()=>seo_query_parse(['responseAggregationType'=>'byProperty','rows'=>[]])),'Wrong query aggregation rejected');
+verify(rejects(fn()=>seo_query_parse(['responseAggregationType'=>'byPage','rows'=>[$queryFixture['rows'][0],$queryFixture['rows'][0]]])),'Duplicate query rejected');
+$badQuery=$queryFixture;$badQuery['rows'][0]['clicks']=81;
+verify(rejects(fn()=>seo_query_parse($badQuery)),'Impossible query metrics rejected');
+$queryMock=static function($url,$headers,$body) use ($queryFixture) {
+    $q=json_decode($body,true,16,JSON_THROW_ON_ERROR);
+    verify(str_contains($url,'sc-domain%3Aisrael-taxi.com/searchAnalytics/query')&&in_array('Authorization: Bearer fixture',$headers,true),'Existing fixed property and token');
+    verify($q['dimensions']===['query']&&$q['type']==='web'&&$q['aggregationType']==='auto'&&$q['dataState']==='all'&&$q['rowLimit']===50,'Bounded query request');
+    verify($q['dimensionFilterGroups']===[['groupType'=>'and','filters'=>[['dimension'=>'page','operator'=>'equals','expression'=>SEO_PUBLIC_ORIGIN.'/']]]],'Exact sitemap page filter');
+    verify($q['startDate']==='2026-12-01'&&$q['endDate']==='2026-12-02','Query dates match saved performance report');
+    return $queryFixture;
+};
+verify(rejects(fn()=>seo_query_report(SEO_INDEX_PROPERTY,'/admin/',$seoPaths,'2026-12-01','2026-12-02','fixture',static fn()=>throw new \LogicException('Unexpected network'))),'Unlisted query page rejected before network');
+verify(rejects(fn()=>seo_query_report('sc-domain:foreign.example','/',$seoPaths,'2026-12-01','2026-12-02','fixture',static fn()=>throw new \LogicException('Unexpected network'))),'Foreign query property rejected before network');
+seo_gsc_cache_write($seoDir,28,$pairedSnapshot);
+$queryNow=new \DateTimeImmutable('now');
+$querySnapshot=seo_query_refresh($seoDir,$seoDir,28,'/',$queryMock,static fn()=> 'fixture',$queryNow);
+verify($querySnapshot['rows']===$queryParsed['rows']&&seo_query_cache_read($seoDir,28,'/',SEO_INDEX_PROPERTY)===$querySnapshot,'Query snapshot round trip');
+verify(seo_query_cache_read($seoDir,7,'/',SEO_INDEX_PROPERTY)===null&&seo_query_cache_read($seoDir,28,'/guide/',SEO_INDEX_PROPERTY)===null,'Cache isolated by period and path');
+verify((fileperms(seo_query_cache_path($seoDir,28,'/'))&0777)===0600,'Query cache is private');
+verify(seo_query_display($querySnapshot)['rows'][0]===['query'=>'<example> café','clicks'=>'12','impressions'=>'120','ctr'=>'10.00%','position'=>'6.40'],'Query display metrics and literal text');
+verify(seo_query_refresh($seoDir,$seoDir,28,'/',static fn()=>throw new \LogicException('Unexpected request'),static fn()=>throw new \LogicException('Unexpected token'),$queryNow)===$querySnapshot,'Fresh query cache reused without network');
+verify(rejects(fn()=>seo_query_refresh($seoDir,$seoDir,28,'/',static fn()=>throw new AnalyticsRemoteError('http_429'),static fn()=> 'fixture',$queryNow->modify('+10 minutes'))),'Remote query refresh failure reported');
+verify(seo_query_cache_read($seoDir,28,'/',SEO_INDEX_PROPERTY)===$querySnapshot,'Remote failure preserves previous query snapshot');
+unlink(seo_query_cache_path($seoDir,28,'/'));unlink($seoDir.'/seo-query-refresh.lock');unlink(seo_gsc_cache_path($seoDir,28));
 unlink($seoDir.'/seo-index-inspection.json');unlink($seoDir.'/seo-index-inspection.lock');unlink($seoDir.'/analytics-schedule.json');
 
 $gscRows=$seoRows;
