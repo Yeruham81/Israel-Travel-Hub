@@ -673,7 +673,7 @@ function render_github_monitor(array $github,array $query): void {
     <td><?php if($spec['type']!=='deployment'): ?>—<?php elseif($confirmed): ?><a href="<?=escape($confirmed['url'])?>" target="_blank" rel="noopener noreferrer"><?=escape(israel_time($confirmed['updated_at']??$confirmed['created_at']))?> ↗</a><?php else: ?>Not verified in recent runs<?php endif; ?></td></tr>
     <?php endforeach; ?></tbody></table></div>
     <p class="small-muted">A successful workflow is not necessarily a deployment. Confirmation requires the actual upload or deployment marker step; recent candidates only.</p>
-    <h3>Recent runs</h3>
+    <div class="panel-heading"><h3>Recent runs</h3><a class="secondary" href="<?=escape('/admin/?'.http_build_query(['page'=>'jobs','export'=>'github-csv']+$f))?>">Export CSV</a></div>
     <?php
     $branches=[''=>'All branches'];$statuses=[''=>'All results'];$events=[''=>'All triggers'];
     foreach($github['runs'] as $r) { if($r['branch']!=='') $branches[$r['branch']]=$r['branch'];$statuses[$r['status']]=github_monitor_result_label($r['status']);$events[$r['event']]=github_monitor_result_label($r['event']); }
