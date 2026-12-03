@@ -82,6 +82,32 @@ foreach([['editor',$fareViewSnapshot,true],['admin',null,true],['admin',$fareVie
 ob_start();render_fare_table(['role'=>'owner'],null,[],true);$unverifiedFareHtml=ob_get_clean();
 verify(str_contains($unverifiedFareHtml,'Reference fare')&&str_contains($unverifiedFareHtml,'Unverified'),'Missing verified snapshot not described as published');
 $fareViewLast['jerusalem']['amount']=$newFare;
+$fareViewLast['jerusalem']['at']='2026-12-03 10:01:00';
 ob_start();render_fare_table(['role'=>'owner'],$fareViewSnapshot,$fareViewLast,true);$pendingFareHtml=ob_get_clean();
 verify(str_contains($pendingFareHtml,'Not yet verified')&&str_contains($pendingFareHtml,'Saved: ₪'.number_format($newFare)),'Saved but unverified amount distinguished from published value');
 fwrite(STDOUT,"PASS: fare form selection, batch save, page links, read-only roles, verification status and last update display\n");
+
+
+$fareNow=strtotime('2026-12-03T10:10:00Z');
+$fareSaved=$fareViewLast['jerusalem'];$fareSaved['commit']=$newFareCommit;
+$fareRun=['head_sha'=>$newFareCommit,'file'=>'full-project-validation.yml','branch'=>'main','event'=>'push','status'=>'failure','id'=>123,'attempt'=>1,'url'=>'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/123'];
+$fareGithub=['connected'=>true,'stale'=>false,'runs'=>[$fareRun]];
+verify(fare_publication_state($fareViewSnapshot,'jerusalem',$fareSaved,$fareGithub,$fareNow)['state']==='failed','Exact MAIN validation failure recognized');
+$unrelated=$fareGithub;$unrelated['runs'][0]['head_sha']=$fareHead;
+verify(fare_publication_state($fareViewSnapshot,'jerusalem',$fareSaved,$unrelated,$fareNow)['state']==='pending','Unrelated workflow failure not attributed to fare');
+$staleGithub=$fareGithub;$staleGithub['stale']=true;
+verify(fare_publication_state(null,'jerusalem',$fareSaved,$staleGithub,$fareNow)['state']==='pending','Stale workflow evidence does not establish failure');
+$rerun=$fareRun;$rerun['attempt']=2;$rerun['status']='in_progress';
+$fareGithub['runs'][]=$rerun;
+verify(fare_publication_state($fareViewSnapshot,'jerusalem',$fareSaved,$fareGithub,$fareNow)['label']==='Validating','New validation attempt replaces earlier failed attempt');
+verify(fare_publication_state(null,'jerusalem',$fareSaved,[],$fareNow+3600)['state']==='overdue','Missing verification after grace is overdue, not failed');
+$publishedFare=$fareViewSnapshot;$publishedFare['verified_at']='2026-12-03T10:12:00Z';$publishedFare['commit']=$newFareCommit;
+$publishedFare['amounts']['jerusalem']=$newFare;
+verify(fare_publication_state($publishedFare,'jerusalem',$fareSaved,$fareGithub,$fareNow+120)['state']==='published','Verified origin amount supersedes earlier failed validation');
+$publishedFare['amounts']['jerusalem']=$oldFare;
+verify(fare_publication_state($publishedFare,'jerusalem',$fareSaved,[],$fareNow+120)['state']==='different','Different later verified amount is not described as ongoing publication');
+$fareSummary=fare_publication_summary($fareViewSnapshot,['jerusalem'=>$fareSaved],[],$fareNow+3600);
+verify($fareSummary['status']==='warning'&&$fareSummary['counts']['overdue']===1&&$fareSummary['counts']['published']===10,'Aggregate status reports overdue without changing fare data');
+verify(fare_publication_summary(null,[],[],$fareNow)['status']==='unknown','No verified deployment is unknown');
+verify(isset(technical_catalog()['fare_publication_request'])&&in_array('fare_publication_request',notification_critical_codes(),true),'Unconfirmed request enters sanitized critical incident catalog');
+fwrite(STDOUT,"PASS: fare publication monitoring, exact validation evidence, overdue warning and verified origin reconciliation\n");
