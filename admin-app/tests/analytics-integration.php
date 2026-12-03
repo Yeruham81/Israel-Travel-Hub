@@ -4,8 +4,8 @@ namespace ITH\Admin;
 
 use RuntimeException;
 // Loaded by the disposable MySQL integration suite only.
-require dirname(__DIR__) . '/private/src/AnalyticsStorage.php';
-require dirname(__DIR__) . '/private/src/AnalyticsGoogle.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsStorage.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsGoogle.php';
 $pdo = db();
 $ownersBefore = query_count('admin_users');
 analytics_install($pdo);
@@ -92,7 +92,7 @@ check(query_one('SELECT status FROM admin_analytics_runs WHERE id=?',[$gaEmptyRe
 check((int)query_one("SELECT run_id FROM admin_analytics_daily WHERE source='ga4'")['run_id']===$new,'Metadata-only refresh retains prior valid GA4 data');
 fwrite(STDOUT,"PASS: analytics additive schema, mock Google adapters, dates, zero/empty/failure and repeat-safe snapshots\n");
 
-require dirname(__DIR__) . '/private/src/AnalyticsBing.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsBing.php';
 $bingSite = 'https://example.com/';
 $bingDay = static fn(string $utc, string $offset): string =>
     '/Date(' . ((new \DateTimeImmutable($utc))->getTimestamp()*1000) . $offset . ')/';
@@ -147,7 +147,7 @@ check(query_count('admin_analytics_daily')===3, 'Bing snapshot independent of Go
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='ga4'")['metrics_json']===$daily['metrics_json'], 'GA4 unchanged after Bing');
 fwrite(STDOUT,"PASS: Bing read-only report, date offsets, historical traffic, empty and repeat-safe storage\n");
 
-require dirname(__DIR__) . '/private/src/AnalyticsTravelpayouts.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsTravelpayouts.php';
 $tpProject='123456';
 $tpMetrics=['redirects_count'=>'9','inits_count'=>'31','paid_actions_count'=>'1',
     'processing_actions_count'=>'2','cancelled_actions_count'=>'0',
@@ -215,7 +215,7 @@ check(query_count('admin_analytics_daily')===4,'Independent project daily snapsh
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='bing'")['metrics_json']===$saved['metrics_json'],'Bing unchanged after affiliate ingestion');
 fwrite(STDOUT,"PASS: Travelpayouts project scope, USD precision, daily filtering, empty and repeat-safe storage\n");
 
-require dirname(__DIR__) . '/private/src/AnalyticsTravelpayoutsFinance.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsTravelpayoutsFinance.php';
 $financeClock=static fn(): \DateTimeImmutable => new \DateTimeImmutable('2026-11-30T22:30:00Z');
 $financeMock=static function(string $url,array $headers,?string $body): array {
     check($headers===['Accept: application/json','X-Access-Token: fixture'] && $body===null,'Finance read-only GET, header token');
@@ -293,7 +293,7 @@ check(query_count('admin_analytics_daily')===6,'Separate account balance and pay
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Project statistics unchanged by account finance');
 fwrite(STDOUT,"PASS: Travelpayouts account finance, dated snapshots, exact currency payout totals and project isolation\n");
 
-require dirname(__DIR__) . '/private/src/AnalyticsAwin.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsAwin.php';
 $awinPublisher='123456';
 $awinProperty=$awinPublisher.':GB';
 $awinRow=['publisherId'=>123456,'advertiserId'=>345,'region'=>'GB','currency'=>'GBP','clicks'=>7,'impressions'=>11];
@@ -361,7 +361,7 @@ check(query_count('admin_analytics_daily')===8,'Independent region and publisher
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Travelpayouts unchanged');
 fwrite(STDOUT,"PASS: Awin regional traffic, publisher transactions, currency isolation and repeat-safe storage\n");
 
-require dirname(__DIR__) . '/private/src/AnalyticsCJ.php';
+require_once dirname(__DIR__) . '/private/src/AnalyticsCJ.php';
 $cjProperty='123456:654321';
 check(analytics_cj_config_parse(['enabled'=>false])===null,'CJ disabled explicitly');
 $cjMissing=sys_get_temp_dir().'/ith-cj-missing-'.bin2hex(random_bytes(12)).'.json';
@@ -449,7 +449,7 @@ check(query_count('admin_analytics_daily')===9,'CJ independent daily snapshot');
 check(query_one("SELECT metrics_json FROM admin_analytics_daily WHERE source='tp-stats'")['metrics_json']===$tpSaved['metrics_json'],'Existing project statistics unchanged');
 fwrite(STDOUT,"PASS: CJ opt-in activation, exact website scope, pagination, signed USD corrections and repeat-safe storage\n");
 
-require dirname(__DIR__).'/private/src/AnalyticsScheduler.php';
+require_once dirname(__DIR__).'/private/src/AnalyticsScheduler.php';
 $scheduleCfg=['enabled'=>true,'ga4'=>'123','gsc'=>'sc-domain:example.com','bing'=>'https://example.com/',
     'tp-stats'=>'12345','awin-publisher'=>'123456','awin-regions'=>['GB'],'include-cj'=>false];
 $scheduled=analytics_schedule_sources($scheduleCfg,static function(){ throw new RuntimeException('CJ must not be read'); });
