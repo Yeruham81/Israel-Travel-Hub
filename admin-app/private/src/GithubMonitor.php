@@ -186,7 +186,7 @@ function github_monitor_snapshot(string $private,string $token,?callable $fetch=
         $newer=github_monitor_cache_read($file,$now);
         if($newer!==null&&$now-$newer['fetched_at']<GH_MONITOR_TTL) return ['connected'=>true,'stale'=>false,'message'=>null]+$newer;
         try { $data=github_monitor_collect($token,$fetch); } catch(\Throwable $e) { $data=null; }
-        if($data===null) return $fallback();
+        if($data===null) { if ($fetch===null && function_exists(__NAMESPACE__.'\\technical_event')) technical_event('github_connection');return $fallback(); }
         $data=['version'=>1,'fetched_at'=>$now]+$data;
         github_monitor_cache_write($file,$data);
         return ['connected'=>true,'stale'=>false,'message'=>null]+$data;
