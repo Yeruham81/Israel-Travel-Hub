@@ -77,3 +77,20 @@ restores its source and removes test exports on exit. Production pushes and
 static deployment always perform the ordinary all-page HTML verification.
 This does not measure CDN cache propagation, external partner prices or
 values that are only retrieved after client-side navigation/network requests.
+
+## Stage C — Fares screen
+
+The existing pricing module URL and access scope stay stable; its visible name
+is Fares. Owner/admin can save one row or all changed rows with one POST and
+no approval/draft workflow. Editors see prices without editable inputs;
+viewers retain no access. Server authorization, CSRF, route allowlist and
+verified deployed commit checks remain mandatory. The old web save/approve
+and export routes are disabled; legacy code and records are retained until
+stage E. The table uses the verified private snapshot, or clearly labeled
+reference amounts with saving disabled when verification is unavailable.
+Each route links to the hub and any specific transfer/guide pages.
+Successful source saves record one fare_saved audit event per changed route,
+with old/new amounts and commit; the UI reads the latest event for timestamp
+and account name. Origin verification is shown separately from a source save.
+Stage D will strengthen failure and pending-publication monitoring and status
+reconciliation. There is no live CDN or real admin publishing test yet.
