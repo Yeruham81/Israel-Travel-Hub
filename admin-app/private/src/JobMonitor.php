@@ -98,3 +98,29 @@ function job_metrics_text(array $metrics): string {
     $parts=[];foreach(job_safe_metrics($metrics) as $key=>$value) $parts[]=ucfirst(str_replace('_',' ',$key)).': '.$value;
     return implode(' · ',$parts);
 }
+
+/** Show recent-date provider collection independently of historical imports. */
+function job_provider_status(int $now,string $private): array {
+    require_once __DIR__.'/AnalyticsScheduler.php';
+    require_once __DIR__.'/AnalyticsDashboard.php';
+    try { $sources=analytics_schedule_config($private.'/analytics-schedule.json'); }
+    catch (\Throwable $e) { return ['state'=>'unknown','rows'=>[],'message'=>'Collection configuration unavailable.']; }
+    if (!$sources) return ['state'=>'not_configured','rows'=>[],'message'=>'No enabled collection sources.'];
+    try {
+        $q=db()->prepare("SELECT status,started_at,finished_at,error_code FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date>=? ORDER BY id DESC LIMIT 1");
+        $s=db()->prepare("SELECT MAX(finished_at) FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date>=? AND status IN ('data','empty')");
+        $rows=[];
+        foreach($sources as [$source,$property]) {
+            $recent=(new \DateTimeImmutable('@'.$now))->setTimezone(analytics_zone($source))->modify('-1 day')->format('Y-m-d');
+            $q->execute([$source,$property,$recent]);$attempt=$q->fetch()?:null;
+            $s->execute([$source,$property,$recent]);$success=job_stamp($s->fetchColumn()?:null);
+            $last=null;
+            if ($attempt!==null&&($started=job_stamp($attempt['started_at']))!==null) {
+                $finished=job_stamp($attempt['finished_at']);
+                $last=['started'=>$started,'finished'=>$finished,'duration'=>$finished===null?null:max(0,$finished-$started),'outcome'=>match($attempt['status']){'data','empty'=>'success','failed'=>'failure',default=>'running'},'metrics'=>[]];
+            }
+            $rows[]=['label'=>analytics_dashboard_label($source,$property),'frequency'=>'Twice daily (recent reports)','last'=>$last,'last_success'=>$success]+job_health($last,$success,['interval'=>43200,'grace'=>7200,'runtime'=>7200],$now);
+        }
+        return ['state'=>'available','rows'=>$rows,'message'=>null];
+    } catch (\Throwable $e) { return ['state'=>'unknown','rows'=>[],'message'=>'Collection history unavailable.']; }
+}
