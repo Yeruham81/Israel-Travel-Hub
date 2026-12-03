@@ -7,6 +7,7 @@ require_once __DIR__.'/SeoInventory.php';
 require_once __DIR__.'/SeoPublish.php';
 require_once __DIR__.'/SeoSearchConsole.php';
 require_once __DIR__.'/SeoIndexInspection.php';
+require_once __DIR__.'/SeoSearchQueries.php';
 
 function render_header(string $title, ?array $user = null, string $page = 'dashboard'): void {
     $navigation = [
@@ -459,6 +460,22 @@ function render_seo_gsc_delta(?array $current,?array $previous,string $metric,bo
     ?><small class="seo-gsc-delta seo-gsc-delta-<?=escape($delta['state'])?>" title="<?=escape($title)?>"><?=escape($delta['label'])?></small><?php
     if ($detail): ?><small class="seo-gsc-previous">Previous: <?=escape($delta['previous'])?></small><?php endif;
 }
+function render_seo_queries(string $path,int $days,?string $property,?array $gsc): void {
+    $snapshot=$property!==null?seo_query_cache_read(dirname(__DIR__),$days,$path,$property):null;
+    [$from,$to]=$gsc!==null?[$gsc['from'],$gsc['to']]:seo_gsc_range($days,new \DateTimeImmutable('now'));
+    $report=$snapshot!==null?seo_query_display($snapshot):null;
+    ?><details class="seo-current-metadata seo-query-panel" data-seo-query-panel data-path="<?=escape($path)?>" data-days="<?=$days?>">
+      <summary>Search queries<?php if ($report!==null): ?> (<?=count($report['rows'])?>)<?php endif; ?></summary>
+      <div class="seo-query-toolbar">
+        <small data-seo-query-period>Reporting period: <?=escape($from.' – '.$to)?></small>
+        <?php if ($property!==null): ?><form method="post" action="/admin/?page=seo" data-seo-query-refresh><?=csrf_field()?><input type="hidden" name="action" value="refresh_seo_queries"><input type="hidden" name="page_path" value="<?=escape($path)?>"><input type="hidden" name="gsc_days" value="<?=$days?>"><button type="submit" class="secondary"><?= $report!==null?'Refresh queries':'Load search queries' ?></button></form><?php endif; ?>
+      </div>
+      <p class="small-muted" data-seo-query-status role="status" aria-live="polite"><?php if ($property===null): ?>Search Console is not enabled.<?php elseif ($report===null): ?>No saved search queries.<?php else: ?><?=escape($report['from'].' – '.$report['to'].' · Updated '.$report['updated'])?><?php if ($report['from']!==$from||$report['to']!==$to): ?> · Refresh needed<?php endif; ?><?php if ($report['limited']): ?> · Top 50 returned<?php endif; ?><?php endif; ?></p>
+      <div class="seo-query-results" data-seo-query-results <?=empty($report['rows'])?'hidden':''?>><table class="seo-query-table"><thead><tr><th scope="col">Search query</th><th scope="col">Clicks</th><th scope="col">Impressions</th><th scope="col">CTR</th><th scope="col">Position</th></tr></thead><tbody data-seo-query-rows><?php foreach ($report['rows']??[] as $row): ?><tr><td><?=escape($row['query'])?></td><?php foreach (['clicks','impressions','ctr','position'] as $metric): ?><td><?=escape($row[$metric])?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div>
+      <p class="small-muted" data-seo-query-empty <?=($report!==null&&!$report['rows'])?'':'hidden'?>>No queries reported for this page and period.</p>
+      <small>Top queries by clicks; Google may omit anonymized or low-volume queries.</small>
+    </details><?php
+}
 function render_seo(array $user): void {
     if (($_GET['legacy']??null)==='1' || (is_string($_GET['edit']??null)&&$_GET['edit']!=='')) {
         ?><section class="panel"><div class="panel-heading"><h2>Saved legacy proposals</h2><a href="/admin/?page=seo">Back to website pages</a></div><?php render_seo_proposals(); ?></section><?php
@@ -577,6 +594,7 @@ function render_seo(array $user): void {
         <?php if ($gscProperty!==null): ?><form method="post" action="/admin/?page=seo"><?=csrf_field()?><input type="hidden" name="action" value="refresh_seo_index"><input type="hidden" name="page_path" value="<?=escape($selected)?>"><input type="hidden" name="gsc_days" value="<?=$gscDays?>"><button type="submit" class="secondary">Refresh index status</button></form><?php endif; ?>
         <small>Google's stored index result, not a live URL test.</small>
       </details><?php endif; ?>
+      <?php if ($showGsc) render_seo_queries($selected,$gscDays,$gscProperty,$gsc); ?>
       <?php render_seo_preview_editor($user,$root,$selected,$data,$inventory); ?>
       <?php foreach ($inventory as $selectedRow): if ($selectedRow['path']!==$selected) continue; $pageNotes=seo_list_notes($selectedRow); if ($pageNotes): ?>
       <details class="seo-current-metadata"><summary>SEO notes (<?=count($pageNotes)?>)</summary><ul class="seo-audit-findings"><?php foreach ($pageNotes as $note): ?><li data-severity="<?=escape($note['severity'])?>"><?=escape($note['message'])?><?php if (!empty($note['related_paths'])): ?><div class="seo-related-paths"><?php foreach ($note['related_paths'] as $related): ?><a href="<?=escape($nav(['inspect'=>$related]))?>"><?=escape($related)?></a><?php endforeach; ?></div><?php endif; ?></li><?php endforeach; ?></ul></details>
