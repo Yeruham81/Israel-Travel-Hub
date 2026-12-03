@@ -114,7 +114,14 @@ function fare_publish(array $user,array $input): array {
         if(!is_array($submitted)||!is_array($baselines)) throw new RuntimeException('Invalid fare selection.');
         $changes=fare_publish_plan($snapshot['amounts'],$submitted,$baselines);
         if(seo_published_commit($private)!==$snapshot['commit']) throw new RuntimeException('Deployment in progress. Reload after deployment.');
-        $commit=fare_commit_changes($snapshot['commit'],$snapshot['amounts'],$changes,'ITH\\Admin\\seo_github_request');
+        $request=static function(string $method,string $endpoint,?array $body=null): array {
+            try {return seo_github_request($method,$endpoint,$body);}
+            catch (\Throwable $e) {
+                technical_event('fare_publication_request');
+                throw new RuntimeException('GitHub fare publication request was not confirmed. Check the current publication before retrying.');
+            }
+        };
+        $commit=fare_commit_changes($snapshot['commit'],$snapshot['amounts'],$changes,$request);
         return ['commit'=>$commit,'changes'=>$changes];
     } finally {flock($lock,LOCK_UN);fclose($lock);}
 }
