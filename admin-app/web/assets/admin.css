@@ -326,3 +326,6 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .seo-gsc-delta-positive{color:var(--green)}.seo-gsc-delta-negative{color:var(--red)}.seo-gsc-delta-neutral{color:var(--muted)}
 .seo-gsc-comparison{font-size:.75rem;color:var(--muted)}
 .seo-gsc-detail-grid .seo-gsc-delta{font-size:.8rem}.seo-gsc-previous{display:block;margin-top:.15rem}
+
+/* On-demand search queries stay inside the page editor. */
+.seo-query-panel{margin-bottom:.75rem}.seo-query-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.seo-query-toolbar button{font-size:.78rem;padding:.35rem .6rem}.seo-query-panel [data-seo-query-status]{margin-bottom:.5rem}.seo-query-results{max-height:19rem;overflow:auto;margin-bottom:.5rem}.seo-query-table{table-layout:fixed;width:100%}.seo-query-table th,.seo-query-table td{font-size:.76rem;padding:.4rem .3rem;overflow-wrap:anywhere}.seo-query-table th:first-child{width:44%}.seo-query-table th:not(:first-child),.seo-query-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.seo-query-table th{position:sticky;top:0}.seo-query-panel [hidden]{display:none}
