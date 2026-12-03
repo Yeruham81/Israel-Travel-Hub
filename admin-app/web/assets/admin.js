@@ -439,3 +439,11 @@ document.addEventListener('submit', event => {
   const message = event.target.dataset.accountConfirm;
   if (message && !window.confirm(message)) event.preventDefault();
 });
+
+const auditDialog = document.querySelector('[data-audit-dialog]');
+if (auditDialog && typeof auditDialog.showModal === 'function') {
+  const close = auditDialog.querySelector('.seo-dialog-close');
+  auditDialog.removeAttribute('open');
+  auditDialog.addEventListener('cancel', event => { event.preventDefault(); location.assign(close.href); });
+  auditDialog.showModal();
+}

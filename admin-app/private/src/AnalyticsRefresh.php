@@ -71,6 +71,7 @@ function analytics_refresh_action(array $user): never {
         exit;
     }
     if (!role_allows((string)$user['role'],$module)) {
+        audit_access_denied($user,$module);
         http_response_code(403);
         render_header('Access denied',$user);
         echo '<p class="empty-state">Only the account owner may refresh reports.</p>';
@@ -91,10 +92,11 @@ function analytics_refresh_action(array $user): never {
         audit((int)$user['id'],'refresh_requested',$module);
         $history=$module==='analytics'&&($_POST['import_history']??null)==='1'?[$from,$to]:null;
         $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock',null,null,$history);
-        audit((int)$user['id'],'refresh_result',$module,null,$result);
+        audit_best_effort((int)$user['id'],'refresh_result',$module,null,$result);
         [$message,$type]=analytics_refresh_message($result);
         notice($message,$type);
     } catch (\Throwable $error) {
+        audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>'failed']);
         error_log('ITH reporting refresh failed: '.analytics_error_code($error));
         notice('Refresh could not be completed or confirmed. Existing saved reports remain available. Check synchronization status.','error');
     }

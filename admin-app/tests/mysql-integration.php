@@ -238,4 +238,41 @@ $github = github_recent_runs();
 check($github['connected'] === false, 'Unconfigured external workflows are not reported as healthy');
 fwrite(STDOUT, "PASS: MySQL tables, owner sign-in, staff permissions, contact inbox idempotency and dashboard rendering\n");
 
+// Audit history, including migration fixture and old rows, is retained.
+$long='/'.str_repeat('a',220).'/';
+audit((int)$owner['id'],'publish_requested','seo',$long,['commit'=>str_repeat('a',40),'token'=>'never-display-this-secret']);
+$f=audit_filters(['from'=>'','to'=>'','q'=>substr($long,0,100),'size'=>25]);
+check(audit_total($identity,$f)===1,'Long audit item stored and searchable');
+$rows=audit_rows($identity,$f,25);
+check(count($rows)===1&&audit_item($rows[0])===$long&&!isset(audit_safe_details($rows[0])['token']),'Audit detail allowlist excludes secrets');
+check(audit_total($identity,audit_filters(['from'=>'','to'=>'','q'=>'never-display-this-secret']))===0,'Secret details excluded from search');
+$restricted=array_replace($identity,['role'=>'admin']);
+check(audit_total($restricted,audit_filters(['from'=>'','to'=>'','module'=>'users']))===0,'Admin cannot read owner-only audit modules');
+check(audit_total($identity,audit_filters(['from'=>'','to'=>'','module'=>'users']))>0,'Owner can see account history');
+$accountFilters=audit_filters(['from'=>'','to'=>'','module'=>'users','q'=>'SECONDOWNER']);
+$originalCollation=(string)db()->query('SELECT @@collation_connection')->fetchColumn();
+try {
+    foreach (['utf8mb4_general_ci','utf8mb4_unicode_ci','utf8mb4_bin'] as $collation) {
+        db()->exec('SET collation_connection='.$collation);
+        $matched=audit_rows($identity,$accountFilters,100);
+        check(count($matched)>0&&count(array_filter($matched,static fn($row)=>$row['target_username']==='secondowner'))>0,'Audit target account join and case-insensitive search independent of '.$collation);
+        check(audit_total($identity,audit_filters(['from'=>'','to'=>'','q'=>substr($long,0,100)]))===1,'Audit item and JSON search collation independent of '.$collation);
+    }
+} finally {
+    db()->exec('SET collation_connection='.$originalCollation);
+}
+
+for($i=0;$i<52;$i++) audit((int)$owner['id'],'upsert','seo','/pagination-fixture/');
+$f=audit_filters(['from'=>'','to'=>'','q'=>'/pagination-fixture/','size'=>25]);
+check(audit_total($identity,$f)===52&&count(audit_rows($identity,$f,25))===25&&count(audit_rows($identity,$f,25,50))===2,'Audit pagination and filtered totals');
+$csv=fopen('php://temp','w+b');$count=write_audit_csv($csv,audit_export_rows($identity,$f,PHP_INT_MAX));rewind($csv);$csvText=stream_get_contents($csv);fclose($csv);
+check($count===52&&str_starts_with($csvText,"\xEF\xBB\xBF"),'Audit CSV contains all filtered pages');
+$event=(int)$rows[0]['id'];$_GET=['page'=>'audit','event'=>(string)$event,'from'=>'','to'=>''];
+ob_start();render_audit($identity);$auditHtml=ob_get_clean();$_GET=[];
+check(str_contains($auditHtml,'Activity details')&&str_contains($auditHtml,'Export CSV')&&str_contains($auditHtml,$long)&&!str_contains($auditHtml,'never-display-this-secret'),'Audit detail and filter view without raw JSON');
+audit_security(null,'csrf_rejected');audit_security(null,'csrf_rejected');
+check((int)query_one("SELECT COUNT(*) AS n FROM admin_audit WHERE action='csrf_rejected'")['n']===1,'Repeated CSRF security event is sampled');
+audit_security(null,'login_failed');audit_security(null,'login_failed');
+check((int)query_one("SELECT COUNT(*) AS n FROM admin_audit WHERE action='login_failed' AND item_id IS NULL")['n']===1,'Unknown sign-ins sampled without raw input');
+fwrite(STDOUT,"PASS: audit history, long items, role scope, filters, pagination, safe details and CSV\n");
 require __DIR__ . '/analytics-integration.php';

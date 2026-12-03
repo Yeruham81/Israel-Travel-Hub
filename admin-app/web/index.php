@@ -24,8 +24,9 @@ try {
         assert_post_csrf();
         $action = text_input('action', 50);
         if ($action === 'login') {
-            $username = text_input('username', 64);
-            $password = password_input('password');
+            $username = is_string($_POST['username']??null)?trim($_POST['username']):'';
+            $password = is_string($_POST['password']??null)?$_POST['password']:'';
+            if (!is_string($_POST['password']??null)) $username='';
             if (login($username, $password)) redirect('dashboard');
             http_response_code(401);
             render_login('Incorrect username or password, or too many attempts. Please retry later.');
@@ -78,8 +79,15 @@ try {
         exit;
     }
     $export = $_GET['export'] ?? null;
+    if ($export === 'audit-csv') {
+        if (!\ITH\Admin\role_allows((string)$user['role'],'audit')) {
+            \ITH\Admin\audit_access_denied($user,'audit');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">You do not have permission to export this module.</p>';render_footer($user);exit;
+        }
+        \ITH\Admin\export_audit_csv($user,$_GET);
+    }
     if ($export === 'seo-pages-csv') {
         if (!\ITH\Admin\role_allows((string)$user['role'],'seo')) {
+            \ITH\Admin\audit_access_denied($user,'seo');
             http_response_code(403);
             render_header('Access denied',$user);
             echo '<p class="empty-state">You do not have permission to export this module.</p>';
@@ -97,6 +105,7 @@ try {
         $module = 'dashboard';
     }
     if (in_array($module,['analytics','affiliate'],true) && $user['role'] !== 'owner') {
+        \ITH\Admin\audit_access_denied($user,$module);
         http_response_code(403);
         render_header('Access denied', $user);
         echo '<p class="empty-state">Only the account owner may access this reporting module.</p>';
@@ -104,6 +113,7 @@ try {
         exit;
     }
     if (!\ITH\Admin\role_allows((string)$user['role'],$module)) {
+        \ITH\Admin\audit_access_denied($user,$module);
         http_response_code(403);
         render_header('Access denied',$user);
         echo '<p class="empty-state">You do not have permission to access this module.</p>';
@@ -119,6 +129,7 @@ try {
     render_module($module, $user);
     render_footer($user);
 } catch (CsrfRejected $error) {
+    \ITH\Admin\audit_security(isset($user['id'])?(int)$user['id']:null,'csrf_rejected');
     http_response_code(403);
     echo '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Request rejected</title><body><main><h1>Request rejected</h1><p>Your security check could not be completed. Reload the administration page and try again.</p><p><a href="/admin/">Return to administration</a></p></main></body></html>';
 } catch (Throwable $error) {
