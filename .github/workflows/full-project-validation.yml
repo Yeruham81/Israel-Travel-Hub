@@ -104,6 +104,9 @@ jobs:
       - name: Test desktop-only Travel Blog image preloads
         run: node --test scripts/travel-blog-desktop-preload.test.mjs
 
+      - name: Test shared guide hero preloads
+        run: node --test scripts/guide-hero-preload.test.mjs
+
       - name: Test homepage modulepreload ordering
         run: node --test scripts/homepage-late-modulepreload.test.mjs
 

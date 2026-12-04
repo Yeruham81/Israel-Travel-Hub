@@ -14,6 +14,7 @@ import { verifyImageAlts } from "./verify-image-alts.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
+import { verifyGuideHeroPreload } from "./guide-hero-preload.mjs";
 import { auditFareExport } from "./admin/verify-airport-fare-html.mjs";
 import { readFares } from "./admin/fare-registry.mjs";
 
@@ -85,6 +86,7 @@ for (const value of urlStrings) {
   assert(existsSync(file), `Missing prerendered HTML for ${url.pathname}`);
   assert(statSync(file).size > 300, `Suspiciously empty HTML for ${url.pathname}`);
   const html = readFileSync(file, "utf8");
+  verifyGuideHeroPreload(html, root);
   if (url.pathname === "/") {
     verifyHomepageModulepreloads(html);
   }
