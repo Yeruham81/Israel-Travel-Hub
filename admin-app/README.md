@@ -179,9 +179,28 @@ identified and excluded from that denominator. Category rates use all
 recorded category flags. Empty denominators display unavailable, not 0%.
 Withdrawal events and per-category revocations are counted separately.
 Daily charts and exact totals use the same filtered data, with chart gaps
-where there are no classified receipts. The existing recent-events table
-uses the selected dates; full log filters, pagination and export are stage 4.
+where there are no classified receipts. The consent log uses the selected dates.
 No provider integration or collection flag is changed.
+
+### Consent log (stage 4)
+
+The read-only log shares the dashboard's Israel-calendar date range.
+Its additional filters (explicit button, event type, category and
+decision, exact policy version, partial public source path) affect the
+table and CSV only, not the dashboard metrics. Results are sorted by
+timestamp and internal row ID, newest or oldest first, with 25/50/100
+rows per page. Legacy source paths are withheld because they predate
+the sitemap restriction; unknown action and event metadata are not
+inferred. Internal event IDs are not displayed or exported.
+
+Existing consent viewing permissions are unchanged. Only owners and
+administrators may export; the controller enforces authentication,
+the password-change gate, role permissions and strict filter validation.
+CSV includes every matching row up to 10,000; larger requests must
+narrow the filter rather than receive a silently truncated file.
+Exports use spreadsheet-safe cells, private no-store headers, Israel
+local timestamps and an audit record containing the exported row count.
+No edit or deletion action is provided.
 
 ## SEO and 301 publication
 
