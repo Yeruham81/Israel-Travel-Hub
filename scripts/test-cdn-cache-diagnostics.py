@@ -44,6 +44,20 @@ class CDNTests(unittest.TestCase):
         self.assertEqual(summary["same_edge_repeats"], 1)
         self.assertEqual(summary["same_edge_repeat_hits"], 1)
 
+    def test_nonconsecutive_same_edge(self):
+        rows = []
+        for i, (edge, status) in enumerate([("dus-edge1", "MISS"), ("dus-edge2", "MISS"),
+                                             ("dus-edge1", "HIT"), ("dus-edge2", "MISS")], 1):
+            rows.append({"kind": "focused_js", "url": "a", "attempt": i, "http": 200,
+                         "edge": edge, "x_hcdn_cache_status": status, "elapsed_s": i * 2,
+                         "ttfb_ms": 100, "total_ms": 101, "etag": "same"})
+        result = cdn.focused_summary(rows)
+        r = result["resources"][0]
+        self.assertEqual((r["warm_candidates"], r["warm_hits"], r["warm_misses"]), (2, 1, 1))
+        self.assertEqual(result["pairs"][0]["gap_s"], 4)
+        rows[-1]["etag"] = "changed"
+        self.assertEqual(cdn.focused_summary(rows)["resources"][0]["warm_candidates"], 1)
+
     def test_redirect_loop(self):
         class Fake:
             def get(self, url, kind, attempt):
@@ -59,6 +73,26 @@ class CDNTests(unittest.TestCase):
 
 
 class BuildTests(unittest.TestCase):
+    def test_chunk_cascade(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "assets").mkdir()
+            (root / "index.html").write_text("index")
+            (root / "sitemap.xml").write_text("sitemap")
+            (root / "assets/data-aaaaaaaa.js").write_text("export const fare=550")
+            (root / "assets/page-bbbbbbbb.js").write_text('import "./data-aaaaaaaa.js";')
+            (root / "assets/entry-cccccccc.js").write_text('import "./page-bbbbbbbb.js";')
+            old = build.inventory(root, "old")
+            for file in (root / "assets").iterdir():
+                file.unlink()
+            (root / "assets/data-dddddddd.js").write_text("export const fare=600")
+            (root / "assets/page-eeeeeeee.js").write_text('import "./data-dddddddd.js";')
+            (root / "assets/entry-ffffffff.js").write_text('import "./page-eeeeeeee.js";')
+            new = build.inventory(root, "new")
+            result = build.chunk_analysis(old, new)
+            self.assertEqual(result["counts"], {"other emitted-byte change": 1, "reference-name-only change": 2})
+            self.assertEqual(result["possible_change_roots"][0]["transitive_referrers"], 2)
+
     def test_inventory_and_comparison(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
