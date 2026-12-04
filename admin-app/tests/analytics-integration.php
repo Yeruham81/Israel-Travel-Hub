@@ -656,3 +656,21 @@ $partial=['status'=>'completed','recent'=>4,'eligible'=>4,'data'=>1,'empty'=>1,'
 [$refreshCopy,$refreshType]=analytics_refresh_message($partial);
 check($refreshType==='error' && str_contains($refreshCopy,'gsc 2026-12-01 (transport)') && str_contains($refreshCopy,'1 deferred'),'Short refresh summary exposes safe failure context');
 fwrite(STDOUT,"PASS: compact independent reporting UI, real-data charts and missing-day gaps, dismissible notices and concise failure details\n");
+
+$periodSpecs=analytics_conversion_specs();
+$periodFixture=['reports'=>[]];
+foreach ($periodSpecs as $name=>[$dim,$metrics,$limit]) {
+    $row=['metricValues'=>[['value'=>'10'],['value'=>'0.2']]];
+    if ($dim!==null) $row['dimensionValues']=[['value'=>$name==='channelConversion'?'Organic Search':'google / organic']];
+    $periodFixture['reports'][]=['kind'=>'analyticsData#runReport','metadata'=>['timeZone'=>'Asia/Jerusalem'],'dimensionHeaders'=>$dim===null?[]:[['name'=>$dim]],'metricHeaders'=>array_map(static fn($m)=>['name'=>$m],$metrics),'rowCount'=>1,'rows'=>[$row]];
+}
+$periodLock=tempnam(sys_get_temp_dir(),'analytics-period-');
+$periodNow=new \DateTimeImmutable('now',new \DateTimeZone('UTC'));
+$transport=static fn($url,$headers,$body)=>$periodFixture;
+$periodResult=analytics_period_refresh($pdo,[['ga4-detail','987654321']],[['2025-01-01','2025-01-02']],$periodNow,$periodLock,$transport,'ga4-conv-period',static fn()=> 'fixture');
+check($periodResult===['completed',1,0],'Period refresh uses correct SQL parameters and stores data');
+$saved=analytics_period_read($pdo,'987654321','2025-01-01','2025-01-02','ga4-conv-period');
+check(analytics_content_rate($saved['metrics']['reports']['conversion']['rows'][0])==='20.00','Period storage round trip on MySQL');
+check(analytics_period_refresh($pdo,[['ga4-detail','987654321']],[['2025-01-01','2025-01-02']],$periodNow,$periodLock,$transport,'ga4-conv-period',static fn()=> 'fixture')===['completed',0,0],'Period cooldown');
+unlink($periodLock);
+fwrite(STDOUT,"PASS: exact conversion period refresh and cooldown with real MySQL\n");

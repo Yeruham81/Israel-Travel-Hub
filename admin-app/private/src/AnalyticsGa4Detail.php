@@ -38,6 +38,10 @@ function analytics_ga4_detail_requests(string $property,string $from,string $to,
 }
 function analytics_ga4_detail_value(string $name,mixed $v): string {
     if (!is_string($v) && !is_int($v)) throw new \RuntimeException('invalid_metrics');
+    if ($name==='sessionKeyEventRate:generate_lead') {
+        if (!preg_match('/^(?:0(?:\.[0-9]{1,16})?|1(?:\.0{1,16})?)$/D',(string)$v)) throw new \RuntimeException('invalid_metrics');
+        return (string)$v;
+    }
     $pattern=$name==='userEngagementDuration'
         ?'/^(?:0|[1-9][0-9]{0,19})(?:\.[0-9]{1,12})?$/D'
         :'/^(?:0|[1-9][0-9]{0,19})$/D';
