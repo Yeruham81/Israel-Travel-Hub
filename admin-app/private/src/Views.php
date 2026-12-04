@@ -342,14 +342,11 @@ function render_inbox_statistics(): void {
     </details><?php
 }
 
-function render_consents(): void {
-    require_once __DIR__.'/ConsentDashboard.php';
+function render_consents(array $user): void {
+    require_once __DIR__.'/ConsentLog.php';
+    require_permission($user,'consents');
     $range=render_consent_dashboard($_GET);
-    $rows=query_all('SELECT event_id,policy_version,analytics,external_content,marketing,advertising,source_path,recorded_at FROM admin_consent_events WHERE recorded_at>=? AND recorded_at<? ORDER BY recorded_at DESC,id DESC LIMIT 100',[$range['start'],$range['end']]);
-    ?><section class="panel"><div class="panel-heading"><h2>Recent consent choices</h2><span class="small-muted">Last 100 events in selected period</span></div>
-    <?php if (!$rows): ?><p class="empty-state">No events recorded for this period.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Date · Israel time</th><th>Policy</th><th>Analytics</th><th>External</th><th>Booking</th><th>Advertising</th><th>Page</th></tr></thead><tbody>
-    <?php foreach($rows as $r): ?><tr><td><?=escape(israel_time($r['recorded_at']))?></td><td><?=escape($r['policy_version'])?></td><?php foreach(['analytics','external_content','marketing','advertising'] as $key): ?><td><?= (int)$r[$key]===1 ? 'Yes' : 'No' ?></td><?php endforeach; ?><td><?=escape($r['source_path'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
+    render_consent_log($user,$range,$_GET);
 }
 function render_redirects(array $user): void {
     try { $data=redirect_read_root(redirect_webroot()); $rows=redirect_inventory($data); }
@@ -889,7 +886,7 @@ function render_module(string $page, array $user): void {
         case 'analytics': require_once __DIR__.'/AnalyticsDashboard.php'; render_analytics($user); break;
         case 'affiliate': require_once __DIR__.'/AnalyticsDashboard.php'; render_affiliate($user); break;
         case 'inbox': render_inbox($user); break;
-        case 'consents': render_consents(); break;
+        case 'consents': render_consents($user); break;
         case 'redirects': render_redirects($user); break;
         case 'seo': render_seo($user); break;
         case 'pricing': require_once __DIR__.'/FareViews.php'; render_fares($user); break;
