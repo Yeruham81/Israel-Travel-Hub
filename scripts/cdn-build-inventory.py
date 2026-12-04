@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare locally generated static builds; never touch Hostinger."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict, deque
 import csv
 import hashlib
 import json
@@ -10,6 +10,42 @@ import re
 
 HASHED = re.compile(r"^assets/([^/]+)-[A-Za-z0-9_-]{8}\.(js|mjs|css|webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf)$")
 STATIC = re.compile(r"\.(js|mjs|css|webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf)$", re.I)
+
+
+# A conservative inventory of emitted asset-name references, including preload
+# arrays and import strings. This is not a JavaScript AST or source module graph.
+REFERENCE = re.compile(rb"(?<![A-Za-z0-9_.-])([A-Za-z0-9_.-]+\.(?:js|mjs|css|webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf))(?![A-Za-z0-9_.-])")
+
+
+def family(path):
+    match = HASHED.fullmatch(path)
+    return (match.group(1) + "." + match.group(2)) if match else path
+
+
+def reference_inventory(root, files):
+    names = defaultdict(list)
+    families = Counter(family(path) for path in files)
+    for path in files:
+        if path.startswith("assets/"):
+            names[Path(path).name.encode("ascii", errors="ignore")].append(path)
+    def resolve(match):
+        paths = names.get(match.group(1), [])
+        return paths[0] if len(paths) == 1 else None
+    chunks = {}
+    for path in files:
+        if not path.startswith("assets/") or Path(path).suffix not in (".js", ".mjs"):
+            continue
+        content = (root / path).read_bytes()
+        refs = sorted({target for match in REFERENCE.finditer(content)
+                       if (target := resolve(match)) and target != path})
+        def normalize(match):
+            target = resolve(match)
+            if target and target != path and families[family(target)] == 1:
+                return ("@ASSET:" + family(target) + "@").encode("utf-8")
+            return match.group(0)
+        chunks[path] = {"family": family(path), "references": refs,
+                        "normalized_sha256": hashlib.sha256(REFERENCE.sub(normalize, content)).hexdigest()}
+    return chunks
 
 
 def inventory(root, commit):
@@ -30,7 +66,7 @@ def inventory(root, commit):
                        "immutable_pattern": bool(HASHED.fullmatch(name))}
     if not files or not any(x["immutable_pattern"] for x in files.values()):
         raise ValueError("Missing generated assets")
-    return {"commit": commit, "files": files}
+    return {"commit": commit, "files": files, "chunks": reference_inventory(root, files)}
 
 
 def compare(before, after):
@@ -71,6 +107,87 @@ def compare(before, after):
             "groups": {k: dict(v) for k, v in sorted(groups.items())}, "files": rows}
 
 
+def chunk_analysis(before, after):
+    old = before.get("chunks", {})
+    new = after.get("chunks", {})
+    old_families = defaultdict(list)
+    new_families = defaultdict(list)
+    for path, item in old.items():
+        old_families[item["family"]].append(path)
+    for path, item in new.items():
+        new_families[item["family"]].append(path)
+    # Only pair exact URLs or unambiguous filename families; do not guess
+    # identity for multiple chunks sharing a family.
+    pairs = {path: path for path in new if path in old}
+    for key, paths in new_families.items():
+        previous = old_families.get(key, [])
+        if len(paths) == len(previous) == 1:
+            pairs.setdefault(paths[0], previous[0])
+    reverse = defaultdict(set)
+    for path, item in new.items():
+        for dep in item["references"]:
+            if dep in new:
+                reverse[dep].add(path)
+    rows = []
+    for path, item in sorted(new.items()):
+        previous = pairs.get(path)
+        if previous is None:
+            state = "unpaired"
+        elif before["files"][previous]["sha256"] == after["files"][path]["sha256"]:
+            state = "unchanged bytes"
+        elif old[previous]["normalized_sha256"] == item["normalized_sha256"]:
+            state = "reference-name-only change"
+        else:
+            state = "other emitted-byte change"
+        affected = set()
+        todo = deque(reverse[path])
+        while todo:
+            dependent = todo.popleft()
+            if dependent == path or dependent in affected:
+                continue
+            affected.add(dependent)
+            todo.extend(reverse[dependent] - affected)
+        changed_deps = [dep for dep in item["references"] if dep not in before["files"]
+                        or before["files"][dep]["sha256"] != after["files"][dep]["sha256"]]
+        rows.append({"path": path, "previous": previous or "", "state": state,
+                     "url_changed": previous != path, "bytes": after["files"][path]["bytes"],
+                     "references": item["references"], "changed_reference_urls": changed_deps,
+                     "transitive_referrers": len(affected), "referrers": sorted(affected)})
+    counts = Counter(row["state"] for row in rows)
+    changed = [r for r in rows if r["url_changed"] or r["state"] not in ("unchanged bytes",)]
+    roots = sorted((r for r in changed if r["state"] == "other emitted-byte change"),
+                   key=lambda r: (-r["transitive_referrers"], r["path"]))[:20]
+    return {"counts": dict(counts), "rows": rows, "possible_change_roots": roots,
+            "paired": len(pairs), "target_chunks": len(new)}
+
+
+def write_chunk_report(before, after, output):
+    result = chunk_analysis(before, after)
+    (output / "chunk-analysis.json").write_text(json.dumps(result, indent=2) + "\n")
+    with (output / "chunk-analysis.csv").open("w", newline="") as stream:
+        keys = ["path", "previous", "state", "url_changed", "bytes", "transitive_referrers",
+                "references", "changed_reference_urls", "referrers"]
+        writer = csv.DictWriter(stream, fieldnames=keys)
+        writer.writeheader()
+        for row in result["rows"]:
+            writer.writerow({k: "; ".join(v) if isinstance(v, list) else v for k, v in row.items()})
+    lines = ["# JavaScript emitted-reference analysis", "",
+             f"Paired chunks: {result['paired']}/{result['target_chunks']}",
+             "", "Reference-name-only means the emitted bytes become identical after substituting unambiguous asset families.",
+             "Other emitted-byte changes can include minification, generated data or ambiguous references; they are not proof of source edits.",
+             "Edges are filename references (imports, preload arrays or other literals), not proven runtime imports.",
+             "", "| Classification | Chunks |", "|---|---:|"]
+    for state, count in sorted(result["counts"].items()):
+        lines.append(f"| {state} | {count} |")
+    lines.extend(["", "## Possible change roots ranked by transitive referrers", "",
+                  "| Target chunk | Baseline chunk | Referrers | Changed referenced URLs |",
+                  "|---|---|---:|---:|"])
+    for row in result["possible_change_roots"]:
+        lines.append(f"| {row['path']} | {row['previous']} | {row['transitive_referrers']} | {len(row['changed_reference_urls'])} |")
+    (output / "chunk-analysis.md").write_text("\n".join(lines) + "\n")
+    print((output / "chunk-analysis.md").read_text())
+
+
 def report(before, after, output):
     result = compare(before, after)
     output.mkdir(parents=True, exist_ok=True)
@@ -92,6 +209,7 @@ def report(before, after, output):
                  if r["state"] in ("changed bytes at immutable URL", "changed bytes at fixed URL"))
     (output / "build-compare.md").write_text("\n".join(lines) + "\n")
     print((output / "build-compare.md").read_text())
+    write_chunk_report(before, after, output)
 
 
 if __name__ == "__main__":
