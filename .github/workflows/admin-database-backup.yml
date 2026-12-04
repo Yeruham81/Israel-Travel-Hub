@@ -3,14 +3,14 @@ on:
   push:
     branches: [feature/admin-backups]
     paths:
-      - 'admin-app/private/bin/database-backup*'
-      - 'admin-app/tests/database-backup.sh'
-      - '.github/workflows/admin-database-backup.yml'
+      - "admin-app/private/bin/database-backup*"
+      - "admin-app/tests/database-backup.sh"
+      - ".github/workflows/admin-database-backup.yml"
   pull_request:
     paths:
-      - 'admin-app/private/bin/database-backup*'
-      - 'admin-app/tests/database-backup.sh'
-      - '.github/workflows/admin-database-backup.yml'
+      - "admin-app/private/bin/database-backup*"
+      - "admin-app/tests/database-backup.sh"
+      - ".github/workflows/admin-database-backup.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.5'
+          php-version: "8.5"
           extensions: pdo_mysql
           coverage: none
       - name: Validate CLI scripts and fixture

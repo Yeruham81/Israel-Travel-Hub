@@ -62,19 +62,34 @@ php -d display_errors=0 -d log_errors=0 "$helper" prepare "$private" "$stage" >/
 IFS= read -r database < "$stage/database-name"
 [[ "$database" =~ ^[A-Za-z0-9_]+$ ]] || fail 'invalid database identifier'
 # Prevent implicit user option files or credential-bearing environment variables.
-unset MYSQL_PWD MYSQL_TEST_LOGIN_FILE
-# --defaults-file must be first. MySQL login paths are disabled where supported.
+unset MYSQL_PWD
+# MySQL may otherwise read a user login-path file even with --defaults-file.
+export MYSQL_TEST_LOGIN_FILE="$stage/.unused-login-path"
+# Keep defaults-handling switches before ordinary dump flags.
 help="$("$dump" --no-defaults --help 2>/dev/null)" || fail 'cannot inspect native dump client'
 flags=(--single-transaction --quick --skip-lock-tables --hex-blob --no-tablespaces --triggers --routines --events)
 if [[ "$help" == *--set-gtid-purged* ]]; then flags+=(--set-gtid-purged=OFF); fi
 if [[ "$help" == *--column-statistics* ]]; then flags+=(--column-statistics=0); fi
-if [[ "$help" == *--no-login-paths* ]]; then flags+=(--no-login-paths); fi
+defaults=(--defaults-file="$stage/client.cnf")
+if [[ "$help" == *--no-login-paths* ]]; then defaults+=(--no-login-paths); fi
 if [[ "$mode" == --check ]]; then flags+=(--no-data); fi
 # No SQL in logs, artifacts or GitHub; gzip directly without a plaintext SQL file.
-if ! "$dump" --defaults-file="$stage/client.cnf" "${flags[@]}" -- "$database" 2>/dev/null |
+if ! HOME="$stage" "$dump" "${defaults[@]}" "${flags[@]}" "$database" 2>"$stage/dump-error" |
      gzip -c > "$stage/database.sql.gz"; then
-  fail 'native dump failed (client compatibility or database privileges)'
+  # Fixed diagnostic categories only; raw stderr may contain sensitive identifiers.
+  if grep -Eqi 'unknown (option|variable)|unrecognized option|unknown argument' "$stage/dump-error"; then
+    fail 'native dump rejected a client option'
+  elif grep -Eqi 'access denied|permission denied|privilege|not authorized' "$stage/dump-error"; then
+    fail 'native dump denied database privileges'
+  elif grep -Eqi 'authentication plugin|authentication method|SSL|TLS|certificate' "$stage/dump-error"; then
+    fail 'native dump authentication or transport compatibility failed'
+  elif grep -Eqi 'cannot connect|can.t connect|lost connection|connection refused' "$stage/dump-error"; then
+    fail 'native dump database connection failed'
+  else
+    fail 'native dump or compression failed (unclassified)'
+  fi
 fi
+rm -f -- "$stage/dump-error"
 rm -f -- "$stage/client.cnf" "$stage/database-name"
 gzip -t "$stage/database.sql.gz" 2>/dev/null || fail 'gzip integrity check failed'
 php -d display_errors=0 -d log_errors=0 "$helper" manifest "$private" "$stage" >/dev/null 2>&1 ||
