@@ -21,6 +21,22 @@ function inspect(html){
     const base=await b.text(),candidate=await c.text();
     assert.equal(base.slice(base.indexOf('</head>')),candidate.slice(candidate.indexOf('</head>')),p+' body bytes changed');
     assert.deepEqual(inspect(base),inspect(candidate),p+' non-image markup changed');
+    const meta=all[p];
+    if(meta.action==='add-responsive-preload'){
+      const dom=new JSDOM(candidate);
+      try{
+        const links=[...dom.window.document.head.querySelectorAll('link[rel="preload"][as="image"][fetchpriority="high"]')];
+        assert.equal(links.filter(l=>l.outerHTML===meta.expectedPreload).length,1,p+' missing or duplicate new image preload');
+        const link=links.find(l=>l.outerHTML===meta.expectedPreload);
+        assert.equal(link.getAttribute('media'),'(max-width: 480px)');
+        if(meta.fixedUrl){
+          assert.equal(link.getAttribute('href'),meta.fixedUrl);
+          assert.equal(link.hasAttribute('imagesrcset'),false);
+        }else assert(link.getAttribute('imagesrcset'),p+' responsive preload missing srcset');
+        const first=dom.window.document.head.querySelector('link[rel="modulepreload"]');
+        if(first)assert(link.compareDocumentPosition(first)&4,p+' preload must precede module hints');
+      }finally{dom.window.close();}
+    }
   }
   fs.writeFileSync('evidence/hero-inspection.json',JSON.stringify(all,null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

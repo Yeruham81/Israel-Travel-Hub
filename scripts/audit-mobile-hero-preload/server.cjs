@@ -38,21 +38,35 @@ function inspectHero(html,pathname){
     const srcset=source?.getAttribute('srcset')||img.getAttribute('srcset')||'';
     const sizes=source?source.getAttribute('sizes')||'':img.getAttribute('sizes')||'';
     const src=img.getAttribute('src')||'';
+    // A sole URL (without a width/density descriptor) is a fixed source.
+    const fixedUrl=srcset && /^\S+$/.test(srcset.trim()) && !srcset.includes(',') ? srcset.trim() : !srcset ? src : '';
+    const responsive=!fixedUrl && Boolean(srcset);
     if(!srcset&&!src)return {html,info:{action:'missing-image'}};
     if(srcset.includes('data:')||sizes.startsWith('auto'))return {html,info:{action:'unsupported-srcset',srcset,sizes}};
     const candidates=srcset?srcset.split(',').map(x=>x.trim().split(/\s+/)[0]):[src];
     assert(candidates.every(x=>x.startsWith('/')&&!x.startsWith('//')&&!x.includes('..')),'nonlocal image');
     const hints=[...d.head.querySelectorAll('link[rel="preload"][as="image"]')];
-    const matches=hints.filter(h=>applies(h.getAttribute('media'))&&(srcset?
+    const matches=hints.filter(h=>applies(h.getAttribute('media'))&&(responsive?
       normalize(h.getAttribute('imagesrcset'))===normalize(srcset)&&normalize(h.getAttribute('imagesizes'))===normalize(sizes):
-      !h.getAttribute('imagesrcset')&&h.getAttribute('href')===src));
+      (!h.getAttribute('imagesrcset')&&h.getAttribute('href')===fixedUrl || normalize(h.getAttribute('imagesrcset'))===fixedUrl)));
     assert(matches.length<=1,'duplicate matching preload');
     const link=d.createElement('link');
-    link.rel='preload';link.as='image';link.setAttribute('fetchpriority','high');
-    link.media=mobile;
-    if(srcset){link.setAttribute('imagesrcset',srcset);if(sizes)link.setAttribute('imagesizes',sizes);}
-    else link.href=src;
-    if(source?.getAttribute('type'))link.type=source.getAttribute('type');
+    link.setAttribute('rel','preload');
+    link.setAttribute('as','image');
+    link.setAttribute('fetchpriority','high');
+    link.setAttribute('media',mobile);
+    if(responsive){link.setAttribute('imagesrcset',srcset);if(sizes)link.setAttribute('imagesizes',sizes);}
+    else link.setAttribute('href',fixedUrl);
+    if(source?.getAttribute('type'))link.setAttribute('type',source.getAttribute('type'));
+    assert(link.matches('link[rel="preload"][as="image"][fetchpriority="high"]'));
+    assert(responsive ? link.hasAttribute('imagesrcset') : link.getAttribute('href')===fixedUrl);
+    const serialized=new JSDOM('<head>'+link.outerHTML+'</head>');
+    try{
+      const parsed=serialized.window.document.querySelector('link[rel="preload"][as="image"][fetchpriority="high"]');
+      assert(parsed,'serialized image preload lost required attributes');
+      assert.equal(parsed.getAttribute('href'),link.getAttribute('href'));
+      assert.equal(parsed.getAttribute('imagesrcset'),link.getAttribute('imagesrcset'));
+    }finally{serialized.window.close();}
     let changed=html,action='add-responsive-preload';
     if(matches.length){
       const h=matches[0],loc=dom.nodeLocation(h);
@@ -69,7 +83,7 @@ function inspectHero(html,pathname){
         action='move-matching-preload';
       }
     }else changed=html.slice(0,insert)+link.outerHTML+html.slice(insert);
-    const info={action,img:img.outerHTML,sources:sources.map(s=>s.outerHTML),chosenSource:source?.outerHTML||null,candidates,sizes,existing:hints.map(h=>({html:h.outerHTML,offset:dom.nodeLocation(h).startOffset,applies:applies(h.getAttribute('media'))})),firstModule:insert,moduleCount:modules.length};
+    const info={action,expectedPreload:link.outerHTML,fixedUrl,responsive,img:img.outerHTML,sources:sources.map(s=>s.outerHTML),chosenSource:source?.outerHTML||null,candidates,sizes,existing:hints.map(h=>({html:h.outerHTML,offset:dom.nodeLocation(h).startOffset,applies:applies(h.getAttribute('media'))})),firstModule:insert,moduleCount:modules.length};
     return {html:changed,info};
   }finally{dom.window.close();}
 }
