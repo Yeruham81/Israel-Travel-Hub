@@ -164,6 +164,25 @@ Either flag can disable collection (the server flag immediately; the
 build flag upon deployment). No change to GA4, ad settings, browser
 consent lifetime, or CDN is included.
 
+### Consent statistics (stage 3)
+
+The authenticated Cookie consent page reads the ledger directly for the
+selected inclusive Israel-calendar date range (default last 30 days;
+presets today, yesterday, 7, 30, 90, 365 days or custom up to 365 days).
+Queries use explicit UTC half-open day boundaries, including DST changes.
+The previous period is the immediately preceding equal number of calendar
+days. Comparisons do not establish complete coverage, and today is partial.
+
+Recorded choices are event counts, not visitors. Button-action rates use
+only classified receipts; legacy unknown-action rows are explicitly
+identified and excluded from that denominator. Category rates use all
+recorded category flags. Empty denominators display unavailable, not 0%.
+Withdrawal events and per-category revocations are counted separately.
+Daily charts and exact totals use the same filtered data, with chart gaps
+where there are no classified receipts. The existing recent-events table
+uses the selected dates; full log filters, pagination and export are stage 4.
+No provider integration or collection flag is changed.
+
 ## SEO and 301 publication
 
 Admin changes are PROPOSALS in MySQL. Download approved changes from
