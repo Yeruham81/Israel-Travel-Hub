@@ -62,7 +62,7 @@ async function main() {
       }
       return route.fulfill({
         contentType: "text/html",
-        body: '<!doctype html><title>Isolated consent receipt test</title>',
+        body: "<!doctype html><title>Isolated consent receipt test</title>",
       });
     });
     await context.addCookies([{ name: "fixture", value: "not-for-receipt", url: canonical }]);
@@ -116,7 +116,9 @@ async function main() {
     assert.equal(requests[2].body.eventType, "withdrawal");
     assert.equal(requests[2].body.revokedMask, 5);
     assert.notEqual(requests[2].body.eventId, requests[0].body.eventId);
-    console.log("PASS: isolated production-config browser receipt, origin, privacy, retry and withdrawal");
+    console.log(
+      "PASS: isolated production-config browser receipt, origin, privacy, retry and withdrawal",
+    );
   } finally {
     await browser.close();
   }
