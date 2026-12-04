@@ -75,7 +75,7 @@ function analytics_ga4_detail_metrics(array $payload,?array $specs=null): array 
     if (array_keys($payload)!==['version','reports'] || $payload['version']!==1 || !is_array($payload['reports'])
         || array_keys($payload['reports'])!==array_keys($specs)) throw new \RuntimeException('invalid_metrics');
     $zones=[];
-    foreach (analytics_ga4_detail_specs() as $name=>[$dimension,$metrics,$limit]) {
+    foreach ($specs as $name=>[$dimension,$metrics,$limit]) {
         $report=$payload['reports'][$name];
         if (!is_array($report)||array_keys($report)!==['timezone','rowCount','thresholded','otherRow','sampled','rows']
             || !is_int($report['rowCount'])||$report['rowCount']<0
@@ -110,7 +110,7 @@ function analytics_ga4_detail_parse(array $response,?array $specs=null): array {
         $reports=$response['reports']??null;
         if (!is_array($reports)||!array_is_list($reports)||count($reports)!==count($specs)) throw new \RuntimeException('invalid_metrics');
         $payload=['version'=>1,'reports'=>[]];$any=false;$i=0;
-        foreach (analytics_ga4_detail_specs() as $name=>[$dimension,$metrics,$limit]) {
+        foreach ($specs as $name=>[$dimension,$metrics,$limit]) {
             $report=$reports[$i++];
             if (!is_array($report)||isset($report['error'])||!is_array($report['metadata']??null))
                 throw new \RuntimeException('invalid_metrics');
