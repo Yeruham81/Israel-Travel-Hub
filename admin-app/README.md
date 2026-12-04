@@ -237,6 +237,30 @@ deployed browser receipt versions, retention rules and the configured
 service categories. It is informational; no provider settings, consent
 choices or activation flags can be edited there.
 
+### Final validation and activation (stage 6)
+
+The browser workflow also runs for MAIN pushes, so the monitoring panel
+can match its result to the deployed source revision. In addition to
+the existing consent UI and provider-gating audit, it compiles the
+actual receipt client with production flags and tests it in Chromium
+using intercepted, synthetic HTTPS documents and responses. All
+requests in this test are intercepted or aborted; no live service or
+visitor ledger receives test events. It checks Origin, cookie omission,
+source-path privacy, refusal without analytics consent, stable retry
+identity, withdrawal and preview gating.
+
+Deployment and activation are separate. Keep both collection flags
+disabled for the initial deployment. After MAIN validation and the
+static deployment, deploy the private PHP admin using the approved
+admin deployment workflow, verify the additive migration, check
+Integration status, and verify the daily retention cron and CDN
+client-address handling on Hostinger. Check the deployed privacy
+notice and public GET endpoint. The GET probe cannot validate actual
+storage. Only after these prerequisites are confirmed, enable the
+private flag and then the repository build variable as described
+above. Verify the first genuine receipts without seeding production
+data. If collection must stop, disable the private flag immediately.
+
 ## SEO and 301 publication
 
 Admin changes are PROPOSALS in MySQL. Download approved changes from
