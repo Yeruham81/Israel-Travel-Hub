@@ -347,6 +347,8 @@ function render_consents(array $user): void {
     require_permission($user,'consents');
     $range=render_consent_dashboard($_GET);
     render_consent_log($user,$range,$_GET);
+    require_once __DIR__.'/ConsentHealth.php';
+    render_consent_health($user,$_GET);
 }
 function render_redirects(array $user): void {
     try { $data=redirect_read_root(redirect_webroot()); $rows=redirect_inventory($data); }
