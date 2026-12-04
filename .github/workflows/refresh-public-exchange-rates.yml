@@ -1,11 +1,8 @@
-name: Refresh public Bank of Israel FX snapshot
+name: Validate Bank of Israel FX snapshot
 
+# Hostinger Cron is responsible for updating the production snapshot.
+# GitHub only verifies the production API; it never writes rates or commits data.
 on:
-  schedule:
-    # Multiple off-peak checks so a delayed/dropped scheduled run is less
-    # likely to leave the website without the latest published reference rates.
-    - cron: "17 10,13,16,19 * * *"
-  # Routine code changes are validated offline by Full Project Validation.
   workflow_dispatch:
   pull_request:
     branches: [main]
@@ -18,40 +15,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: public-fx-snapshot-refresh-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  group: public-fx-snapshot-validation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  refresh:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: true
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-      - name: Validate and refresh published reference rates
-        run: node scripts/refresh-public-exchange-rates.mjs
-      - name: Commit new official data only if publication changed
-        run: |
-          if git diff --quiet -- public/data/boi-exchange-rates.json; then
-            echo "No new published rates. Nothing to commit."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/boi-exchange-rates.json
-          git commit -m "Refresh public Bank of Israel currency rates"
-          git pull --rebase origin main
-          git push origin HEAD:main
-
   verify-production-mirror:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -64,3 +33,5 @@ jobs:
           package-manager-cache: false
       - name: Verify canonical Hostinger API without writing rates
         run: node scripts/refresh-public-exchange-rates.mjs --verify-mirror
+      - name: Confirm snapshot remains unchanged
+        run: git diff --exit-code -- public/data/boi-exchange-rates.json
