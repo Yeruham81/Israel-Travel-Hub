@@ -14,10 +14,16 @@ require_once __DIR__.'/AnalyticsDashboard.php';
 const ANALYTICS_WEB_REFRESH_SECONDS=25;
 const ANALYTICS_WEB_HTTP_SECONDS=8;
 
+function analytics_refresh_sources(array $sources,string $module): array {
+    $visible=analytics_dashboard_sources($sources,$module);
+    if ($module==='analytics') foreach ($sources as $source) if ($source[0]==='ga4-detail') $visible[]=$source;
+    return $visible;
+}
+
 function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeImmutable $now,string $lockPath,
     ?callable $collect=null,?callable $canStart=null,?array $historyRange=null): array {
     if ($historyRange!==null&&$module!=='analytics') throw new RuntimeException('Historical import is for traffic only.');
-    $sources=analytics_dashboard_sources($sources,$module);
+    $sources=analytics_refresh_sources($sources,$module);
     if (!$sources) return ['status'=>'disabled'];
     $oldMask=umask(0077);
     try { $lock=analytics_schedule_lock($lockPath); }

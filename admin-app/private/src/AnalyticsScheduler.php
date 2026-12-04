@@ -51,6 +51,9 @@ function analytics_schedule_sources(array $config,?callable $cjConfig=null): arr
         analytics_identity('cj',$property,ANALYTICS_START);
         $sources[]=['cj',$property];
     }
+    $expanded=$config['ga4-expanded']??false;
+    if (!is_bool($expanded)) throw new AnalyticsRemoteError('configuration');
+    if ($expanded) $sources[]=['ga4-detail',$config['ga4']];
     $keys=array_map(static fn(array $item): string=>implode('|',$item),$sources);
     if (count($keys)!==count(array_unique($keys))) throw new AnalyticsRemoteError('configuration');
     return $sources;
