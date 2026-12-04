@@ -1,0 +1,164 @@
+name: CDN & Cache Diagnostics
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "Baseline full commit SHA (default: pre-Fares deployment)"
+        required: true
+        default: "cee363eeb6a1286b8aaa9421b7663795d9b4469d"
+        type: string
+      focused:
+        description: "Repeat a small resource sample instead of broad redirect audit"
+        type: boolean
+        default: true
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/cdn-cache-diagnostics.yml"
+      - "scripts/cdn-cache-diagnostics.py"
+      - "scripts/cdn-build-inventory.py"
+      - "scripts/test-cdn-cache-diagnostics.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cdn-cache-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Public CDN and redirects (read-only)
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline diagnostics regression tests
+        run: python scripts/test-cdn-cache-diagnostics.py
+      - name: Collect public HTTP evidence
+        env:
+          FOCUSED: ${{ github.event_name == 'pull_request' || inputs.focused }}
+        run: |
+          if [[ "$FOCUSED" == "true" ]]; then
+            python scripts/cdn-cache-diagnostics.py --output cdn-report --focused
+          else
+            python scripts/cdn-cache-diagnostics.py --output cdn-report
+          fi
+      - name: Publish summary
+        if: always()
+        run: |
+          if test -s cdn-report/cdn-summary.md; then
+            cat cdn-report/cdn-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -s cdn-report/focused-cache.md; then
+            cat cdn-report/focused-cache.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cdn-public-diagnostics
+          path: cdn-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+  builds:
+    name: Isolated static build (${{ matrix.version }})
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [baseline, target, target-repeat]
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      BASELINE: ${{ inputs.baseline || 'cee363eeb6a1286b8aaa9421b7663795d9b4469d' }}
+      TARGET: ${{ github.event.pull_request.base.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Resolve fixed source revision
+        id: revision
+        env:
+          VERSION: ${{ matrix.version }}
+        run: |
+          set -euo pipefail
+          sha="$BASELINE"
+          if [[ "$VERSION" != "baseline" ]]; then sha="$TARGET"; fi
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]] || exit 1
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.revision.outputs.sha }}
+          path: isolated-build
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Rebuild without uploading
+        working-directory: isolated-build
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+      - name: Capture public asset inventory
+        env:
+          SHA: ${{ steps.revision.outputs.sha }}
+        run: |
+          test "$(git -C isolated-build rev-parse HEAD)" = "$SHA"
+          python3 scripts/cdn-build-inventory.py capture --root isolated-build/.output/public --commit "$SHA" --output inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdn-build-${{ matrix.version }}
+          path: inventory.json
+          if-no-files-found: error
+          retention-days: 14
+
+  compare:
+    name: Compare generated resource URLs and bytes
+    needs: builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdn-build-baseline
+          path: baseline
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdn-build-target
+          path: target
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdn-build-target-repeat
+          path: target-repeat
+      - name: Compare builds
+        run: |
+          python3 scripts/cdn-build-inventory.py compare --before baseline/inventory.json --after target/inventory.json --output build-report
+          cat build-report/build-compare.md build-report/chunk-analysis.md >> "$GITHUB_STEP_SUMMARY"
+          echo "## Same-revision rebuild control" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/cdn-build-inventory.py compare --before target/inventory.json --after target-repeat/inventory.json --output build-report/repeat-control
+          cat build-report/repeat-control/build-compare.md build-report/repeat-control/chunk-analysis.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cdn-build-comparison
+          path: build-report/
+          if-no-files-found: error
+          retention-days: 14
