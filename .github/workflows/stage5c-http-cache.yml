@@ -1,0 +1,68 @@
+name: Stage 5c public HTTP cache and compression audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/stage5c-http-cache.yml"
+      - "scripts/audit-stage5c-http-cache.py"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: stage5c-http-cache
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.head_ref == 'audit/stage5c-http-cache' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_RELEASE: "be1d48438df75eb472f5cf482af9fa59d9363168"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify deployed release and retrieve historical evidence
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
+          for attempt in $(seq 1 60); do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
+            deployment="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-hostinger-premium.yml/runs?head_sha=$EXPECTED_RELEASE&per_page=10" --jq '[.workflow_runs[] | select(.head_sha==env.EXPECTED_RELEASE)][0] | if .==null then "pending" elif .status=="completed" then .conclusion else .status end')"
+            echo "DEPLOY_READINESS $deployment"
+            if [ "$deployment" = success ]; then
+              id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-hostinger-premium.yml/runs?head_sha=$EXPECTED_RELEASE&per_page=10" --jq '[.workflow_runs[] | select(.head_sha==env.EXPECTED_RELEASE)][0].id')"
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" | jq -e '.jobs | any(.conclusion=="success" and (.steps|any(.name=="Upload only built static files using rsync over SSH" and .conclusion=="success")))'
+              echo "DEPLOYMENT_VERIFIED $id $EXPECTED_RELEASE"
+              break
+            fi
+            case "$deployment" in failure|cancelled|skipped|action_required|timed_out) exit 1;; esac
+            if [ "$attempt" = 60 ]; then exit 1; fi
+            sleep 20
+          done
+          mkdir -p historical-cache
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15282747380/zip" > /tmp/cache-baseline.zip
+          unzip -q /tmp/cache-baseline.zip -d historical-cache
+          curl --version
+      - name: Inspect live HTTP cache, compression and response headers
+        run: python3 scripts/audit-stage5c-http-cache.py
+      - name: Verify main did not change during measurements
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$EXPECTED_RELEASE"
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f static-cache-report/report.md ]; then
+            cat static-cache-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage5c-http-cache-evidence
+          path: static-cache-report/
+          if-no-files-found: warn
+          retention-days: 30
