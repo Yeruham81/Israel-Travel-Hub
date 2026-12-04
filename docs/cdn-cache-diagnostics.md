@@ -84,3 +84,39 @@ a browser LCP test or a multi-region traffic census.
 Redirect checks cover canonical host, scheme, slash, index.html and
 representative legacy paths. The diagnostic does not change redirects,
 rate limits, security rules, CDN configuration or production files.
+
+## Stage 3b: JavaScript chunk stability
+
+Inventory now captures emitted asset-name references in JavaScript chunks.
+Only exact filenames or unique filename families are paired. A second
+digest normalizes references to uniquely identified asset families, so
+reference-name-only changes can be distinguished from other emitted-byte
+changes. The analysis ranks candidate change roots by transitive reverse
+references and reports ambiguous or unpaired chunks separately. It does
+not claim that filename references are necessarily executable imports or
+that emitted-byte differences prove particular source-module edits.
+
+The workflow also rebuilds the target commit a second time independently
+as a reproducibility control. The target-repeat report is under
+build-report/repeat-control. Compare baseline-to-target differences with
+same-revision rebuild differences before proposing changes to chunking.
+
+## Stage 3c: focused repeat experiment
+
+Pull requests now use the focused live mode by default. On a manual run,
+set focused to false to use the original broad scan. Focused mode discovers
+resources from three public pages and one stylesheet, then requests up to
+seven cacheable resources (CSS, two JS, hashed image, two fixed images,
+font) sixteen times each, serially with a one-second delay. It retains the
+220-request and elapsed-time safety limits and stops immediately on HTTP
+429. It does not attempt to pin CDN edges or bypass the provider.
+
+The new focused-cache JSON/Markdown and focused-pairs CSV compare each
+successful request with the last successful request for the same exact
+URL and observed edge, even when requests to other edges intervened.
+They report cache transitions, time gaps, observed Age/ETag changes,
+same-edge warm-candidate HIT/MISS counts, and median TTFB, total time and
+reported upstream time per status. A previous MISS/HIT/EXPIRED is only
+a candidate for cache reuse, not proof of cache population. Missing edge
+IDs and timing samples are kept separate. Short experiments do not
+establish full TTL or site-wide cache ratios.
