@@ -8,6 +8,7 @@ use RuntimeException;
 require_once __DIR__.'/AnalyticsGa4Detail.php';
 require_once __DIR__.'/AnalyticsAcquisition.php';
 require_once __DIR__.'/AnalyticsContent.php';
+require_once __DIR__.'/AnalyticsSearch.php';
 
 // Commercial attribution starts at the change of affiliate identifiers.
 const ANALYTICS_START = '2026-12-01';
@@ -17,13 +18,13 @@ function analytics_is_traffic(string $source): bool {
 }
 function analytics_source_start(string $source): string {
     // MySQL DATE's supported lower boundary, not a provider retention promise.
-    return (analytics_is_traffic($source)||in_array($source,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period'],true))?'1000-01-01':ANALYTICS_START;
+    return (analytics_is_traffic($source)||in_array($source,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true))?'1000-01-01':ANALYTICS_START;
 }
 
 function analytics_source(string $source): array {
     return match ($source) {
         'ga4' => ['sessions','activeUsers','screenPageViews'],
-        'ga4-detail','ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period' => ['version','reports'],
+        'ga4-detail','ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period' => ['version','reports'],
         'gsc' => ['clicks','impressions','ctr','position'],
         'bing' => ['clicks','impressions'],
         'tp-stats' => ['redirects_count','inits_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum','price_usd_sum'],
@@ -39,7 +40,7 @@ function analytics_identity(string $source, string $property, string $day): void
     analytics_source($source);
     $valid = match ($source) {
         'ga4','ga4-detail' => preg_match('/^[1-9][0-9]{0,19}$/D', $property),
-        'ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period' => preg_match('/^[1-9][0-9]{0,19}:\d{4}-\d{2}-\d{2}$/D',$property),
+        'ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period' => preg_match('/^[1-9][0-9]{0,19}:\d{4}-\d{2}-\d{2}$/D',$property),
         'tp-stats' => preg_match('/^[1-9][0-9]{0,14}$/D', $property),
         'tp-finance', 'tp-payouts' => $property === 'account',
         'awin-performance' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
@@ -49,7 +50,7 @@ function analytics_identity(string $source, string $property, string $day): void
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
     };
     if (!$valid) throw new RuntimeException('invalid_property');
-    if (in_array($source,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period'],true)) {
+    if (in_array($source,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true)) {
         [$id,$from]=explode(':',$property,2);
         analytics_identity('ga4',$id,$from);
         analytics_identity('ga4',$id,$day);
@@ -75,6 +76,7 @@ function analytics_begin(PDO $pdo, string $source, string $property, string $day
     return (int)$pdo->lastInsertId();
 }
 function analytics_metrics(string $source, array $metrics): array {
+    if ($source==='ga4-ai-period') return analytics_ai_metrics($metrics);
     if (in_array($source,['ga4-content-period','ga4-conv-period'],true)) return analytics_content_metrics($metrics,$source);
     if ($source==='ga4-acq-period') return analytics_acquisition_metrics($metrics);
     if (in_array($source,['ga4-detail','ga4-period'],true)) return analytics_ga4_detail_metrics($metrics);

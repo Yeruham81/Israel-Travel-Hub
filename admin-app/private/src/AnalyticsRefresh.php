@@ -96,11 +96,11 @@ function analytics_refresh_action(array $user): never {
     try {
         $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         audit((int)$user['id'],'refresh_requested',$module);
-        if ($module==='analytics'&&(($_POST['refresh_period']??null)==='1'||($_POST['refresh_acquisition']??null)==='1'||($_POST['refresh_content']??null)==='1')) {
+        if ($module==='analytics'&&(($_POST['refresh_period']??null)==='1'||($_POST['refresh_acquisition']??null)==='1'||($_POST['refresh_content']??null)==='1'||($_POST['refresh_ai']??null)==='1')) {
             $ranges=[[$from,$to]];
             $compare=analytics_overview_compare($from,$to,$params['compare']);
             if ($compare) $ranges[]=$compare;
-            $kind=($_POST['refresh_acquisition']??null)==='1'?'ga4-acq-period':(($_POST['refresh_content']??null)==='1'?($params['section']==='conversions'?'ga4-conv-period':'ga4-content-period'):'ga4-period');
+            $kind=($_POST['refresh_ai']??null)==='1'?'ga4-ai-period':(($_POST['refresh_acquisition']??null)==='1'?'ga4-acq-period':(($_POST['refresh_content']??null)==='1'?($params['section']==='conversions'?'ga4-conv-period':'ga4-content-period'):'ga4-period'));
             [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock',null,$kind);
             audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
             if ($status==='disabled') notice('Expanded GA4 collection is disabled.','error');
