@@ -1,0 +1,102 @@
+name: Mobile HERO resource preload experiment (read only)
+on:
+  push:
+    branches: [audit/mobile-hero-preload]
+    paths:
+      - ".github/workflows/audit-mobile-hero-preload.yml"
+      - "scripts/audit-mobile-hero-preload/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mobile-hero-preload
+  cancel-in-progress: false
+
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      CHROME_PATH: /usr/bin/google-chrome
+      NODE_PATH: /tmp/sitewide-tools/node_modules
+      SHARD: ${{ matrix.shard }}
+      ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Build current production export
+        run: |
+          mkdir -p evidence
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+      - name: Validate diagnostic script syntax
+        run: |
+          node --check scripts/audit-mobile-hero-preload/server.cjs
+          node --check scripts/audit-mobile-hero-preload/preflight.cjs
+          node --check scripts/audit-mobile-hero-preload/measure.cjs
+          python3 -m py_compile scripts/audit-mobile-hero-preload/pages.py scripts/audit-mobile-hero-preload/summarize.py
+      - name: Serve compressed static build and prepare browser
+        run: |
+          npm install --prefix /tmp/sitewide-tools --no-audit --no-fund playwright@1.56.1
+          nohup node scripts/audit-mobile-hero-preload/server.cjs > evidence/server.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS --compressed "$ORIGIN/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --compressed "$ORIGIN/" -o /dev/null
+          python3 scripts/audit-mobile-hero-preload/pages.py
+      - name: Verify experiment variants before timing
+        run: |
+          node scripts/audit-mobile-hero-preload/preflight.cjs
+      - name: Paired tests of baseline and early HERO preload
+        run: |
+          node scripts/audit-mobile-hero-preload/measure.cjs
+      - name: Retain shard evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-local-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  summarize:
+    needs: [local]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hero-local-*
+          path: collected
+      - name: Compare matched variants and detect regressions
+        run: |
+          mkdir -p summary
+          python3 scripts/audit-mobile-hero-preload/summarize.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: priority-comparison
+          path: summary/
+          if-no-files-found: warn
+          retention-days: 30
