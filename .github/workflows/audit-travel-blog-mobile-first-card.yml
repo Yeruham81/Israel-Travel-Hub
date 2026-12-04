@@ -1,0 +1,344 @@
+name: Travel Blog mobile first-card preload experiment (read only)
+
+on:
+  push:
+    branches: [audit/travel-blog-mobile-first-card]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      CHROME_PATH: /usr/bin/google-chrome
+      NODE_PATH: /tmp/about-tools/node_modules
+      PROFILE: ${{ matrix.profile }}
+      ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Build and verify current website
+        run: |
+          mkdir -p evidence
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+      - name: Construct and verify one media-qualified experimental hint
+        run: |
+          node --input-type=commonjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+          const {JSDOM}=require('jsdom');
+          const root='.output/public',html=fs.readFileSync(root+'/travel-blog/index.html','utf8');
+          const dom=new JSDOM(html,{includeNodeLocations:true});
+          try{
+           const d=dom.window.document;
+           const cards=[...d.querySelectorAll('[data-testid="guide-directory-card"]')];
+           assert(cards.length>=3);
+           const img=cards[0].querySelector('img'),set=img?.getAttribute('srcset')||'';
+           assert(img&&img.getAttribute('loading')==='lazy');
+           const sizes=img.getAttribute('sizes')||'';
+           assert(sizes.startsWith('auto, '),'Unexpected lazy sizes');
+           const mobileSizes=sizes.slice(6);
+           const candidates=set.split(',').map(s=>s.trim().match(/^(\/[\w./-]+) ([1-9]\d*)w$/));
+           assert(candidates.length&&candidates.every(Boolean),'Unsupported card srcset');
+           for(const c of candidates){assert(!c[1].startsWith('//')&&!c[1].split('/').includes('..'));assert(fs.existsSync(path.join(root,c[1])),'Missing asset '+c[1]);}
+           const hints=[...d.head.querySelectorAll('link[rel="preload"][as="image"]')];
+           assert.equal(hints.filter(l=>l.hasAttribute('data-travel-blog-preload')).length,3);
+           assert(hints.filter(l=>l.getAttribute('imagesrcset')===set).every(l=>l.getAttribute('media')==='(min-width: 1280px)'));
+           const link=d.createElement('link');
+           link.setAttribute('rel','preload');link.setAttribute('as','image');link.setAttribute('fetchpriority','high');
+           link.setAttribute('media','(max-width: 639px)');
+           link.setAttribute('imagesrcset',set);link.setAttribute('imagesizes',mobileSizes);
+           link.setAttribute('data-audit-first-card-preload','true');
+           const module=d.head.querySelector('link[rel="modulepreload"]'),viewport=d.head.querySelector('meta[name="viewport"]');
+           assert(module&&viewport);
+           const at=dom.nodeLocation(module).startOffset;
+           assert(at>=dom.nodeLocation(viewport).endOffset);
+           const result=html.slice(0,at)+link.outerHTML+html.slice(at);
+           const check=new JSDOM(result,{includeNodeLocations:true});
+           try{
+            const dd=check.window.document,actual=dd.querySelector('link[data-audit-first-card-preload]');
+            assert(actual&&actual.getAttribute('as')==='image'&&actual.getAttribute('imagesrcset')===set);
+            const loc=check.nodeLocation(actual);
+            assert.equal(result.slice(0,loc.startOffset)+result.slice(loc.endOffset),html);
+            assert.equal(dd.querySelectorAll('link[data-audit-first-card-preload]').length,1);
+           }finally{check.window.close();}
+           fs.writeFileSync('evidence/blog-preload.html',result);
+           fs.writeFileSync('evidence/pages.json',JSON.stringify(['/travel-blog/']));
+           console.log('BLOG_PRELOAD '+JSON.stringify({image:img.outerHTML,link:link.outerHTML,offset:at,count:cards.length,title:cards[0].querySelector('h2')?.textContent,candidates:candidates.map(c=>({url:c[1],width:Number(c[2]),bytes:fs.statSync(path.join(root,c[1])).size}))}));
+          }finally{dom.window.close();}
+          JS
+      - name: Prepare read-only compressed server
+        run: |
+          npm install --prefix /tmp/about-tools --no-audit --no-fund playwright@1.56.1
+          cat > /tmp/about-server.cjs <<'JS'
+          const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
+          const root=path.resolve('.output/public');
+          const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'application/xml','.svg':'image/svg+xml','.webp':'image/webp','.avif':'image/avif','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.ico':'image/x-icon','.txt':'text/plain'};
+          const compressed=new Map();
+          http.createServer((req,res)=>{
+            try{
+              if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
+              const u=new URL(req.url,'http://localhost');
+              const name=decodeURIComponent(u.pathname);
+              let file=path.resolve(root,'.'+name);
+              if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+              if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+              const type=types[path.extname(file)]||'application/octet-stream';
+              let raw=fs.readFileSync(file);
+              const variant=String(req.headers['x-audit-variant']||'baseline');
+              if(!['baseline','first-card-preload'].includes(variant)){res.writeHead(400).end();return;}
+              if(type.startsWith('text/html')&&variant==='first-card-preload'&&name==='/travel-blog/'){
+                raw=fs.readFileSync('evidence/blog-preload.html');
+              }
+              const cacheKey=file+'|'+(type.startsWith('text/html')?variant:'shared');
+              const zip=/^text\/|json|xml|svg/.test(type)&&raw.length>1024&&/\bgzip\b/.test(req.headers['accept-encoding']||'');
+              let body=raw;
+              if(zip){if(!compressed.has(cacheKey))compressed.set(cacheKey,z.gzipSync(raw,{level:6}));body=compressed.get(cacheKey);}
+              const headers={'Content-Type':type,'Content-Length':body.length,'Vary':'Accept-Encoding, X-Audit-Variant','Cache-Control':'no-store','X-Audit-Variant':variant};
+              if(zip)headers['Content-Encoding']='gzip';
+              res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:body);
+            }catch{res.writeHead(404).end('Not found');}
+          }).listen(4173,'127.0.0.1');
+          JS
+          node --check /tmp/about-server.cjs
+          nohup node /tmp/about-server.cjs > evidence/server.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS --compressed "$ORIGIN/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --compressed "$ORIGIN/" -o /dev/null
+      - name: Repeat baseline and first-card-preload timings
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs'),path=require('node:path');
+          const {chromium}=require('playwright');
+          const origin=process.env.ORIGIN,desktop=process.env.PROFILE==='desktop';
+          const all=JSON.parse(fs.readFileSync('evidence/pages.json'));
+          const pages=all,rows=[];
+          const group=p=>p==='/'?'home':p.split('/')[1];
+          const round=x=>Math.round(x);
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
+            try{
+              for(let pass=1;pass<=3;pass++){
+                for(const p of (pass%2===1?pages:pages.slice().reverse())){
+                  const variants=['baseline','first-card-preload'];
+                  const offset=(pass-1+all.indexOf(p))%variants.length;
+                  for(const variant of variants.slice(offset).concat(variants.slice(0,offset))){
+                  const ctx=await browser.newContext({viewport:desktop?{width:1366,height:900}:{width:390,height:844},deviceScaleFactor:desktop?1:2,isMobile:!desktop,hasTouch:!desktop,serviceWorkers:'block',extraHTTPHeaders:{'X-Audit-Variant':variant}});
+                  const page=await ctx.newPage(),errors=[],requests=[];
+                  const row={path:p,group:group(p),pass,profile:process.env.PROFILE,variant,status:'failed'};
+                  try{
+                    await ctx.route('**/*',route=>{
+                      const u=new URL(route.request().url());
+                      if(u.origin!==origin||u.pathname.startsWith('/api/')||!['GET','HEAD'].includes(route.request().method()))return route.abort();
+                      return route.continue();
+                    });
+                    page.on('pageerror',e=>errors.push(String(e)));
+                    const cdp=await ctx.newCDPSession(page);
+                    await cdp.send('Network.enable');
+                    await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+                    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+                    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+                    const ids=new Map();
+                    cdp.on('Network.requestWillBeSent',e=>{
+                      if(!e.request.url.startsWith(origin+'/'))return;
+                      const r={url:e.request.url,type:e.type,priority:e.request.initialPriority,start:e.timestamp,initiator:e.initiator?.type};
+                      ids.set(e.requestId,r);requests.push(r);
+                    });
+                    cdp.on('Network.resourceChangedPriority',e=>{const r=ids.get(e.requestId);if(r)r.finalPriority=e.newPriority;});
+                    cdp.on('Network.responseReceived',e=>{const r=ids.get(e.requestId);if(r){r.http=e.response.status;r.headers=e.response.headers;}});
+                    cdp.on('Network.loadingFinished',e=>{const r=ids.get(e.requestId);if(r){r.end=e.timestamp;r.wireBytes=e.encodedDataLength;}});
+                    await page.addInitScript(()=>{
+                      window.__audit={lcp:[],longtasks:[],shifts:[],h1MissingAfterSeen:0,hydrationObservedMs:null,portraitEvents:[]};
+                      let seen=false;
+                      const monitor=()=>{const h=document.querySelector('h1');if(h){seen=true;if(window.__audit.hydrationObservedMs===null&&Object.keys(h).some(k=>k.startsWith('__reactFiber$')))window.__audit.hydrationObservedMs=performance.now();}else if(seen)window.__audit.h1MissingAfterSeen++;requestAnimationFrame(monitor);};requestAnimationFrame(monitor);
+                      new PerformanceObserver(list=>{for(const e of list.getEntries()){
+                        const el=e.element,r=el?.getBoundingClientRect();
+                        window.__audit.lcp.push({time:e.startTime,url:e.url,tag:el?.tagName,text:el?.tagName==='IMG'?el.alt:el?.textContent?.trim().slice(0,140),size:e.size,selected:el?.currentSrc,loading:el?.loading,priority:el?.fetchPriority,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height}:null});
+                      }}).observe({type:'largest-contentful-paint',buffered:true});
+                      let last='';
+                      const inspect=()=>{
+                        const p=document.querySelector('[data-testid="guide-directory-card"] img');
+                        if(p){const r=p.getBoundingClientRect(),s=getComputedStyle(p),v={complete:p.complete,naturalWidth:p.naturalWidth,rect:[r.x,r.y,r.width,r.height],display:s.display,visibility:s.visibility,opacity:s.opacity,fontStatus:document.fonts.status};const k=JSON.stringify(v);if(k!==last){window.__audit.portraitEvents.push({time:performance.now(),...v});last=k;}}
+                        if(performance.now()<15000)requestAnimationFrame(inspect);
+                      };requestAnimationFrame(inspect);
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__audit.longtasks.push({start:e.startTime,duration:e.duration});}).observe({type:'longtask',buffered:true});
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__audit.shifts.push({time:e.startTime,value:e.value});}).observe({type:'layout-shift',buffered:true});
+                    });
+                    const resp=await page.goto(origin+p,{waitUntil:'domcontentloaded',timeout:90000});
+                    if(resp?.headers()['x-audit-variant']!==variant)throw Error('Wrong variant');
+                    if(resp?.status()!==200||page.url()!==origin+p)throw Error('Unexpected page/status '+resp?.status());
+                    await page.waitForFunction(()=>performance.now()>=15000,{},{timeout:35000});
+                    const data=await page.evaluate(()=>({
+                      ...window.__audit,observedUntil:performance.now(),title:document.querySelector('h1')?.textContent,
+                      nav:performance.getEntriesByType('navigation')[0]?.toJSON(),
+                      paints:performance.getEntriesByType('paint').map(e=>e.toJSON()),
+                      resources:performance.getEntriesByType('resource').map(e=>e.toJSON()),
+                      preloads:[...document.querySelectorAll('link[rel="preload"],link[rel="modulepreload"],link[rel="stylesheet"]')].map(l=>({rel:l.rel,as:l.as,href:l.getAttribute('href'),media:l.media,imagesrcset:l.getAttribute('imagesrcset'),imagesizes:l.getAttribute('imagesizes')})),
+                      images:[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.width>0;}).map(i=>({url:i.currentSrc,loading:i.loading,priority:i.fetchPriority,sizes:i.sizes,srcset:i.srcset}))
+                    }));
+                    if(!data.title||!data.nav||!data.lcp.length)throw Error('Missing content or LCP');
+                    const lcp=data.lcp.at(-1),nav=data.nav,rs=data.resources;
+                    const resource=lcp.url?rs.find(r=>r.name===lcp.url):null;
+                    const ttfb=nav.responseStart;
+                    const phases=resource&&resource.responseEnd<=lcp.time+5?{ttfb,loadDelay:Math.max(0,resource.startTime-ttfb),loadDuration:Math.max(0,resource.responseEnd-Math.max(ttfb,resource.startTime)),renderDelay:Math.max(0,lcp.time-Math.max(ttfb,resource.responseEnd))}:!lcp.url?{ttfb,loadDelay:0,loadDuration:0,renderDelay:Math.max(0,lcp.time-ttfb)}:null;
+                    const early=rs.filter(r=>r.startTime<=lcp.time);
+                    const css=rs.filter(r=>/\.css(?:$|\?)/.test(r.name));
+                    const styleLinks=data.preloads.filter(l=>l.rel==='stylesheet').map(l=>new URL(l.href,origin).href);
+                    const firstStyleEnd=Math.max(0,...styleLinks.map(url=>rs.find(r=>r.name===url)?.responseEnd??0));
+                    const scripts=early.filter(r=>/\.m?js(?:$|\?)/.test(r.name));
+                    const fonts=rs.filter(r=>/\.woff2?(?:$|\?)/.test(r.name));
+                    const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+                    let cls=0,start=0,last=0,total=0;
+                    for(const s of data.shifts){if(s.time-last>1000||s.time-start>5000){start=s.time;total=0;}total+=s.value;last=s.time;cls=Math.max(cls,total);}
+                    Object.assign(row,{status:'ok',title:data.title,h1MissingAfterSeen:data.h1MissingAfterSeen,hydrationObservedMs:data.hydrationObservedMs,firstStyleEnd:round(firstStyleEnd),initialJsPriorities:requests.filter(r=>r.type==='Script').slice(0,12).map(r=>({url:r.url,priority:r.priority,finalPriority:r.finalPriority})),lcpMs:round(lcp.time),fcpMs:round(data.paints.find(x=>x.name==='first-contentful-paint')?.startTime??0),cls,lcpTag:lcp.tag,lcpText:lcp.text,lcpUrl:lcp.url,lcpBytes:resource?.encodedBodySize??null,lcpLoading:lcp.loading,lcpPriority:lcp.priority,phases:phases&&Object.fromEntries(Object.entries(phases).map(([k,v])=>[k,round(v)])),htmlBytes:nav.encodedBodySize,htmlDecodedBytes:nav.decodedBodySize,cssBytes:sum(css,'encodedBodySize'),cssDecodedBytes:sum(css,'decodedBodySize'),cssEnd:round(Math.max(0,...css.map(r=>r.responseEnd))),fontBytes:sum(fonts,'encodedBodySize'),fontEnd:round(Math.max(0,...fonts.map(r=>r.responseEnd))),jsRequestedBytes:sum(scripts,'encodedBodySize'),earlyRequests:early.length,modulePreloads:data.preloads.filter(l=>l.rel==='modulepreload').length,preloadFonts:data.preloads.filter(l=>l.as==='font').length,longTaskMs:round(data.longtasks.filter(t=>t.start<lcp.time).reduce((s,t)=>s+t.duration,0)),lcpCandidates:data.lcp.length,observedUntil:round(data.observedUntil),errors:errors.length});
+                    const hero=await page.evaluate(()=>{const el=document.querySelector('[data-testid="guide-directory-card"] img,[data-testid="guide-hero-media"] img');return el?{src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight}:null;});
+                    const relevant=rs.filter(r=>r.name===lcp.url||/\.css(?:$|\?)|\.woff2?(?:$|\?)/.test(r.name)).map(r=>({url:r.name,initiator:r.initiatorType,start:round(r.startTime),requestStart:round(r.requestStart),responseStart:round(r.responseStart),responseEnd:round(r.responseEnd),bytes:r.encodedBodySize}));
+                    const portrait=data.portraitEvents;
+                    row.detail={lcpHistory:data.lcp,portraitEvents:portrait.slice(0,40),resourceTimings:relevant,paint:data.paints,scriptRequests:requests.filter(r=>r.type==='Script').length,initialHead:data.preloads.slice(0,10).map(l=>({rel:l.rel,as:l.as,href:l.href,media:l.media})),lcpNetwork:requests.filter(r=>r.url===lcp.url),longTasksBeforeLcp:data.longtasks.filter(t=>t.start<lcp.time)};
+                    if(pass===1)await page.screenshot({path:'evidence/'+(p==='/'?'home':p.replace(/^\/|\/$/g,'').replaceAll('/','--'))+'-'+variant+'.png'});
+                    row.firstCard=await page.evaluate(()=>{const el=document.querySelector('[data-testid="guide-directory-card"] img');return el?{src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight,rect:el.getBoundingClientRect().toJSON()}:null;});
+                    row.firstCardRequests=row.firstCard?requests.filter(r=>r.url===row.firstCard.src).length:0;
+                    row.hero=hero;
+                    row.heroRequests=hero?requests.filter(r=>r.url===hero.src).length:0;
+                    row.lcpRequests=requests.filter(r=>r.url===lcp.url).length;
+                    row.failedImageRequests=requests.filter(r=>r.type==='Image'&&r.http>=400).length;
+                    const name=p==='/'?'home':p.replace(/^\/|\/$/g,'').replaceAll('/','--');
+                    fs.writeFileSync('evidence/'+name+'-'+variant+'-'+pass+'.json',JSON.stringify({row,data,requests,errors},null,2));
+                  }catch(e){row.error=String(e);}
+                  finally{rows.push(row);console.log('SITEWIDE_SAMPLE '+JSON.stringify(row));fs.writeFileSync('evidence/samples.json',JSON.stringify(rows,null,2));await ctx.close();}
+                  }
+                }
+              }
+            }finally{await browser.close();}
+            const expected=3*pages.length*2;
+            console.log('Coverage '+rows.filter(r=>r.status==='ok').length+'/'+expected);
+            if(rows.length!==expected||rows.some(r=>r.status!=='ok'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Compare card selection at mobile and desktop boundaries
+        run: |
+          node --input-type=commonjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require('playwright');
+          const origin=process.env.ORIGIN,desktop=process.env.PROFILE==='desktop';
+          const profiles=desktop?[[640,900,2],[768,1024,2],[1024,768,1],[1279,900,1],[1280,900,1],[1366,900,1],[1440,900,2]]:[[360,800,1],[390,844,2],[430,932,3],[639,900,2]];
+          (async()=>{
+           const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
+           const rows=[];
+           try{
+            for(const [width,height,dpr] of profiles){
+             const pair=[];
+             for(const variant of ['baseline','first-card-preload']){
+              const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:!desktop,hasTouch:!desktop,serviceWorkers:'block',extraHTTPHeaders:{'X-Audit-Variant':variant}});
+              try{
+               await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&!u.pathname.startsWith('/api/')&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort();});
+               const page=await ctx.newPage(),requests=[],errors=[];
+               page.on('request',r=>{if(r.resourceType()==='image')requests.push(r.url());});
+               page.on('pageerror',e=>errors.push(String(e)));
+               const res=await page.goto(origin+'/travel-blog/',{waitUntil:'load',timeout:90000});
+               assert.equal(res?.status(),200);assert.equal(res.headers()['x-audit-variant'],variant);
+               await page.evaluate(()=>document.fonts.ready);
+               await page.waitForFunction(()=>{const i=document.querySelector('[data-testid="guide-directory-card"] img');return i?.complete&&i.naturalWidth>0;});
+               const data=await page.evaluate(()=>{
+                const cards=[...document.querySelectorAll('[data-testid="guide-directory-card"]')],image=cards[0].querySelector('img');
+                const l=document.querySelector('link[data-audit-first-card-preload]'),r=image.getBoundingClientRect();
+                return {src:image.currentSrc,rect:[r.x,r.y,r.width,r.height],visible:r.top<innerHeight&&r.bottom>0,h1:document.querySelector('h1')?.textContent,cards:cards.map(c=>c.querySelector('h2')?.textContent),hint:l?{media:l.media,active:matchMedia(l.media).matches}:null};
+               });
+               pair.push({...data,images:requests.slice(),errors});
+               if(width===390||width===1366){
+                 await page.screenshot({path:'evidence/profile-'+width+'-'+variant+'.png'});
+                 const filter=page.locator('nav[aria-label="Filter guides by topic"] a[href*="topic=transportation"]');
+                 await filter.click();
+                 await page.waitForFunction(()=>new URL(location.href).searchParams.get('topic')==='transportation'&&document.querySelectorAll('[data-testid="guide-directory-card"]').length>0);
+                 await page.waitForFunction(n=>document.querySelectorAll('[data-testid="guide-directory-card"]').length<n,data.cards.length);
+                 await page.locator('nav[aria-label="Filter guides by topic"]').getByText('All guides',{exact:true}).click();
+                 await page.waitForFunction(n=>!new URL(location.href).searchParams.has('topic')&&document.querySelectorAll('[data-testid="guide-directory-card"]').length===n,data.cards.length);
+                 assert.equal(await page.locator('[data-testid="guide-directory-card"]').first().locator('h2').textContent(),data.cards[0]);
+                 assert.equal(errors.length,0,'Filter runtime error');
+               }
+              }finally{await ctx.close();}
+             }
+             const [b,c]=pair,active=width<=639;
+             const row={width,height,dpr,active:c.hint?.active??false,visible:c.visible,baselineSrc:b.src,candidateSrc:c.src,sameSrc:b.src===c.src,sameCards:JSON.stringify(b.cards)===JSON.stringify(c.cards),sameTitle:b.h1===c.h1,sameRect:b.rect.every((x,i)=>Math.abs(x-c.rect[i])<1),baselineRequests:b.images.filter(u=>u===b.src).length,candidateRequests:c.images.filter(u=>u===c.src).length,extraImages:c.images.filter(u=>!b.images.includes(u)),errors:c.errors.length};
+             rows.push(row);console.log('BLOG_PROFILE '+JSON.stringify(row));
+             assert.equal(row.active,active,'Media mismatch');
+             assert(row.sameTitle&&row.sameCards&&row.errors===0,'Content or runtime regression');
+             assert(row.sameSrc&&row.candidateRequests<=Math.max(1,row.baselineRequests),'Wrong or duplicate first card request');
+            }
+           }finally{await browser.close();fs.writeFileSync('evidence/profiles.json',JSON.stringify(rows,null,2));}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blog-${{ matrix.profile }}
+          path: evidence/
+          retention-days: 30
+
+  summarize:
+    needs: [compare]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blog-*
+          path: collected
+      - name: Summarize all measurements and verify coverage
+        run: |
+          mkdir -p summary
+          python3 - <<'PY'
+          import json,statistics
+          from pathlib import Path
+          from collections import defaultdict
+          report=[]; profiles=[]
+          for profile,n in [('mobile',4),('desktop',7)]:
+              root=Path('collected')/('blog-'+profile)
+              rows=json.loads((root/'samples.json').read_text())
+              pp=json.loads((root/'profiles.json').read_text())
+              assert len(rows)==6 and all(r['status']=='ok' for r in rows),profile
+              assert len(pp)==n and len({(r['width'],r['height'],r['dpr']) for r in pp})==n,'Incomplete profile coverage'
+              profiles.extend(pp)
+              for variant in ['baseline','first-card-preload']:
+                  rs=[r for r in rows if r['variant']==variant]
+                  assert len(rs)==3 and {r['pass'] for r in rs}=={1,2,3}
+                  med=lambda k:statistics.median([r[k] for r in rs if r[k] is not None]) if any(r[k] is not None for r in rs) else None
+                  phases={k:statistics.median(r['phases'][k] for r in rs) for k in ['ttfb','loadDelay','loadDuration','renderDelay']} if all(r['phases'] for r in rs) else None
+                  row={'profile':profile,'variant':variant,'lcp':med('lcpMs'),'fcp':med('fcpMs'),'cls':max(r['cls'] for r in rs),'phases':phases,'hydration':med('hydrationObservedMs'),'errors':sum(r['errors'] for r in rs),'lcpUrls':sorted({str(r['lcpUrl']) for r in rs}),'firstCardSources':sorted({str((r['firstCard'] or {}).get('src')) for r in rs}),'firstCardRequests':[r['firstCardRequests'] for r in rs],'imageErrors':sum(r['failedImageRequests'] for r in rs),'spread':max(r['lcpMs'] for r in rs)-min(r['lcpMs'] for r in rs)}
+                  report.append(row);print('BLOG_RESULT '+json.dumps(row))
+              b,c=report[-2:]
+              assert b['lcpUrls']==c['lcpUrls'] and b['firstCardSources']==c['firstCardSources'],'Image selection changed'
+              assert c['cls']<=0.1 and c['errors']==c['imageErrors']==0 and max(c['firstCardRequests'])<=1,'Regression'
+          Path('summary/comparison.json').write_text(json.dumps(report,indent=2))
+          Path('summary/profiles.json').write_text(json.dumps(profiles,indent=2))
+          print('Coverage 12/12 timings; 11/11 responsive comparisons')
+          PY
+          test "${{ needs.compare.result }}" = success
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blog-preload-summary
+          path: summary/
+          retention-days: 30
