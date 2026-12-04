@@ -194,6 +194,18 @@ jobs:
           # Login regenerates the session and CSRF token; use the authenticated token for all subsequent POST tests.
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/dashboard" | head -n 1)"
           test -n "$csrf"
+          # Consent log and CSV use the authenticated administration controller.
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/consents" "$url?page=consents"
+          grep -q 'Consent log' "$tmp/consents"
+          grep -q 'Export filtered CSV' "$tmp/consents"
+          curl -4 -fsS -b "$tmp/cookies" -D "$tmp/consent-csv-headers" -o "$tmp/consent-csv" "$url?page=consents&export=consent-csv&range=today"
+          grep -qi '^Content-Type: text/csv' "$tmp/consent-csv-headers"
+          grep -qi '^Cache-Control: .*no-store' "$tmp/consent-csv-headers"
+          grep -q 'Withdrawn categories' "$tmp/consent-csv"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/invalid-consent" -w '%{http_code}' "$url?page=consents&export=consent-csv&choice=invalid")" = 400
+          curl -4 -fsS -D "$tmp/consent-anon-headers" -o "$tmp/consent-anon" "$url?page=consents&export=consent-csv"
+          ! grep -qi '^Content-Type: text/csv' "$tmp/consent-anon-headers"
+          grep -q 'Sign in securely' "$tmp/consent-anon"
           # Fares must fail closed with no verified snapshot or write token.
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/fares" "$url?page=pricing"
           grep -q '<h1>Fares</h1>' "$tmp/fares"
