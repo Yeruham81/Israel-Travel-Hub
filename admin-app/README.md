@@ -94,8 +94,8 @@ Historical emails are not auto-imported.
 
 ## Connecting consent choices
 
-Stage 1 prepares the ledger; it does not change the public banner or collect
-visitor choices. The public endpoint /admin/consent.php accepts POST only,
+Stages 1 and 2 prepare the ledger and the explicit-choice browser client.
+Neither enables visitor collection by default. The public endpoint /admin/consent.php accepts POST only,
 returns no cookies and no cached response, and fails closed unless the
 private config.php explicitly sets consent_ledger_enabled to boolean true.
 The default canonical origin is https://www.israel-taxi.com; the optional
@@ -137,11 +137,32 @@ It deletes consent receipts older than 365 days and abuse/authentication
 fingerprints older than one day. Verify the daily Hostinger cron schedule
 and successful executions before enabling collection.
 
-Stage 2 must update the privacy notice, implement explicit-choice-only
-client reporting with stable retry IDs and no visitor identifiers, and
-coordinate activation of the client and private config. Do not generate
-historical or production test events; use the isolated CI tests. No change
-to GA4, ad settings, browser consent lifetime, or CDN is included in stage 1.
+Stage 2 connects the banner's Accept all, Accept essential and Save
+preferences actions only. It saves locally first, then reports without
+waiting for the server. Mounting, navigation, storage events, opening or
+cancelling settings, and automatic expiry never generate receipts.
+An explicit save after expiry or an unchanged explicit save is a renewal;
+a change that removes any previously active category is a withdrawal.
+No new browser identifier or persistent retry queue is created. At most
+one transient-failure retry uses the same random UUID and payload; requests
+omit cookies and use an origin-only referrer. The privacy notice discloses
+the ledger and its retention. Existing preferences remain valid until
+their original expiry or an explicit change.
+
+Activation remains a separate operational step:
+1. Deploy the updated admin and verify the migration and daily retention.
+2. Verify CDN source-address handling and the same-origin POST contract.
+3. Enable the private boolean consent_ledger_enabled on Hostinger.
+4. Set the GitHub repository variable HOSTINGER_CONSENT_LEDGER_ENABLED=true
+   and publish the static production build after its privacy notice is ready.
+   The client requires this flag, the canonical production origin, and
+   indexability. Preview builds cannot report.
+5. Verify the first genuine receipts and monitor storage failures; do not
+   generate historical or production test events.
+
+Either flag can disable collection (the server flag immediately; the
+build flag upon deployment). No change to GA4, ad settings, browser
+consent lifetime, or CDN is included.
 
 ## SEO and 301 publication
 
