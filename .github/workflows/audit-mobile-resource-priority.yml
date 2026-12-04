@@ -72,7 +72,7 @@ jobs:
                 const pattern=/<link\b[^>]*\brel=(?:"modulepreload"|'modulepreload')[^>]*>/gi;
                 const hints=[...head.matchAll(pattern)];
                 if(!hints.length)throw Error('No modulepreload hints found');
-                const updated=head.replace(pattern,tag=>variant==='no-hints'?'':tag.replace(/\sfetchpriority=(?:"[^"]*"|'[^']*')/gi,'').replace(/\/?>$/,' fetchpriority="low"          const raw=fs.readFileSync(file);'));
+                const updated=head.replace(pattern,tag=>variant==='no-hints'?'':tag.replace(/\sfetchpriority=(?:"[^"]*"|'[^']*')/gi,'').replace(/\/?>$/,' fetchpriority="low"$&'));
                 raw=Buffer.from(updated+html.slice(headEnd));
               }
               const cacheKey=file+'|'+(type.startsWith('text/html')?variant:'shared');
