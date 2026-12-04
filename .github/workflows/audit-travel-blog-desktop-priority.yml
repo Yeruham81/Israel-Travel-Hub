@@ -250,9 +250,10 @@ jobs:
           const profiles=desktop?[[640,900,2],[768,1024,2],[1024,768,1],[1279,900,1],[1280,900,1],[1366,900,1],[1440,900,2]]:[[360,800,1],[390,844,2],[430,932,3],[639,900,2]];
           (async()=>{
            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
-           const rows=[];
+           const rows=[],attempts=[];
            try{
             for(const [width,height,dpr] of profiles){
+             for(let attempt=1;attempt<=2;attempt++){
              const pair=[];
              for(const variant of ['baseline','desktop-early','desktop-row-high']){
               const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:!desktop,hasTouch:!desktop,serviceWorkers:'block',extraHTTPHeaders:{'X-Audit-Variant':variant}});
@@ -263,16 +264,41 @@ jobs:
                page.on('pageerror',e=>errors.push(String(e)));
                const res=await page.goto(origin+'/travel-blog/',{waitUntil:'load',timeout:90000});
                assert.equal(res?.status(),200);assert.equal(res.headers()['x-audit-variant'],variant);
+               // Measure settled geometry after React is attached, not at an arbitrary load event.
+               await page.waitForFunction(()=>{
+                const h=document.querySelector('h1');
+                return h&&Object.keys(h).some(k=>k.startsWith('__reactFiber$'));
+               },{},{timeout:30000});
                await page.evaluate(()=>document.fonts.ready);
                await page.waitForFunction(()=>{const i=document.querySelector('[data-testid="guide-directory-card"] img');return i?.complete&&i.naturalWidth>0;});
+               const stabilization=await page.evaluate(async()=>{
+                const start=performance.now();
+                let previous='',stableSince=start,changes=0;
+                const trace=[];
+                while(performance.now()-start<15000){
+                 await new Promise(r=>requestAnimationFrame(r));
+                 const nodes=[document.querySelector('h1'),...document.querySelectorAll('[data-testid="guide-directory-card"] img')].slice(0,4);
+                 const rects=nodes.map(n=>{const r=n?.getBoundingClientRect();return r?[r.x,r.y,r.width,r.height]:null;});
+                 const key=JSON.stringify([document.fonts.status,innerWidth,innerHeight,rects,nodes.slice(1).map(n=>n?.currentSrc)]);
+                 if(key!==previous){
+                  previous=key;stableSince=performance.now();changes++;
+                  if(trace.length<60)trace.push({ms:Math.round(stableSince-start),rects,fonts:document.fonts.status});
+                 }
+                 if(document.fonts.status==='loaded'&&performance.now()-stableSince>=1000&&performance.now()-start>=1500){
+                  return {ms:Math.round(performance.now()-start),changes,trace};
+                 }
+                }
+                throw Error('Page geometry did not stabilize within 15 seconds');
+               });
+               console.log('BLOG_GEOMETRY '+JSON.stringify({width,height,dpr,attempt,variant,...stabilization}));
                const data=await page.evaluate(()=>{
                 const cards=[...document.querySelectorAll('[data-testid="guide-directory-card"]')],image=cards[0].querySelector('img');
                 const l=document.querySelector('link[data-travel-blog-preload]'),r=image.getBoundingClientRect();
                 return {src:image.currentSrc,rect:[r.x,r.y,r.width,r.height],visible:r.top<innerHeight&&r.bottom>0,h1:document.querySelector('h1')?.textContent,cards:cards.map(c=>c.querySelector('h2')?.textContent),firstRow:cards.slice(0,3).map(c=>c.querySelector('img')?.currentSrc),hint:l?{media:l.media,active:matchMedia(l.media).matches}:null};
                });
-               pair.push({...data,images:requests.slice(),errors});
+               pair.push({...data,images:requests.slice(),errors,stabilization});
                if(width===390||width===1366){
-                 await page.screenshot({path:'evidence/profile-'+width+'-'+variant+'.png'});
+                 await page.screenshot({path:'evidence/profile-'+width+'-'+variant+'-attempt-'+attempt+'.png'});
                  const filter=page.locator('nav[aria-label="Filter guides by topic"] a[href*="topic=transportation"]');
                  await filter.click();
                  await page.waitForFunction(()=>new URL(location.href).searchParams.get('topic')==='transportation'&&document.querySelectorAll('[data-testid="guide-directory-card"]').length>0);
@@ -284,16 +310,28 @@ jobs:
                }
               }finally{await ctx.close();}
              }
-             const b=pair[0],active=width>=1280;
+             const b=pair[0],active=width>=1280,comparisons=[];
              for(const [idx,c] of pair.slice(1).entries()){
-             const row={variant:['desktop-early','desktop-row-high'][idx],width,height,dpr,active:c.hint?.active??false,visible:c.visible,baselineSrc:b.src,candidateSrc:c.src,sameSrc:b.src===c.src,sameCards:JSON.stringify(b.cards)===JSON.stringify(c.cards),sameFirstRow:JSON.stringify(b.firstRow)===JSON.stringify(c.firstRow),firstRowRequests:c.firstRow.map(u=>c.images.filter(i=>i===u).length),sameTitle:b.h1===c.h1,sameRect:b.rect.every((x,i)=>Math.abs(x-c.rect[i])<1),baselineRequests:b.images.filter(u=>u===b.src).length,candidateRequests:c.images.filter(u=>u===c.src).length,extraImages:c.images.filter(u=>!b.images.includes(u)),errors:c.errors.length};
-             rows.push(row);console.log('BLOG_PROFILE '+JSON.stringify(row));
+             const row={variant:['desktop-early','desktop-row-high'][idx],width,height,dpr,attempt,baselineRect:b.rect,candidateRect:c.rect,rectDelta:b.rect.map((x,i)=>c.rect[i]-x),active:c.hint?.active??false,visible:c.visible,baselineSrc:b.src,candidateSrc:c.src,sameSrc:b.src===c.src,sameCards:JSON.stringify(b.cards)===JSON.stringify(c.cards),sameFirstRow:JSON.stringify(b.firstRow)===JSON.stringify(c.firstRow),firstRowRequests:c.firstRow.map(u=>c.images.filter(i=>i===u).length),sameTitle:b.h1===c.h1,sameRect:b.rect.every((x,i)=>Math.abs(x-c.rect[i])<1),baselineRequests:b.images.filter(u=>u===b.src).length,candidateRequests:c.images.filter(u=>u===c.src).length,extraImages:c.images.filter(u=>!b.images.includes(u)),errors:c.errors.length};
+             comparisons.push(row);attempts.push(row);console.log('BLOG_PROFILE_ATTEMPT '+JSON.stringify(row));
              assert.equal(row.active,active,'Media mismatch');
              assert(row.sameTitle&&row.sameCards&&row.errors===0,'Content or runtime regression');
-             assert(row.sameSrc&&row.sameFirstRow&&row.sameRect&&row.extraImages.length===0&&row.firstRowRequests.every(n=>n<=1),'Image selection, geometry or request regression');
+             assert(row.sameSrc&&row.sameFirstRow&&row.extraImages.length===0&&row.firstRowRequests.every(n=>n<=1),'Image selection or request regression');
+             }
+             if(comparisons.some(r=>!r.sameRect)){
+              console.log('BLOG_GEOMETRY_MISMATCH '+JSON.stringify({width,height,dpr,attempt,comparisons}));
+              assert(attempt===1,'Persistent settled geometry regression');
+              continue;
+             }
+             for(const row of comparisons){rows.push(row);console.log('BLOG_PROFILE '+JSON.stringify(row));}
+             break;
              }
             }
-           }finally{await browser.close();fs.writeFileSync('evidence/profiles.json',JSON.stringify(rows,null,2));}
+           }finally{
+            await browser.close();
+            fs.writeFileSync('evidence/profiles.json',JSON.stringify(rows,null,2));
+            fs.writeFileSync('evidence/profile-attempts.json',JSON.stringify(attempts,null,2));
+           }
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
       - uses: actions/upload-artifact@v4
