@@ -61,6 +61,15 @@ try {
     $html=ob_get_clean();
     foreach(['Website deployment backups','Admin application backups','Database backups','Success marker present','Not confirmed','Manifest present','Scheduled','Review required','Retained by policy'] as $label) check(str_contains($html,$label));
     foreach([$domain,$hash,'PRIVATE_FIXTURE_NOT_IN_HTML','/etc/passwd','storage_reference','name="action"','download=','Restore now'] as $secret) check(!str_contains($html,$secret));
+    ob_start();
+    \ITH\Admin\render_backup_summary(['count'=>1,'latest'=>1796360038,'scheduled'=>1796360038,'verified'=>null,'bytes'=>10158,'budget'=>2147483648,'checks'=>[]]);
+    $summary=ob_get_clean();
+    check(str_contains($summary,'class="stat-grid compact backup-stat-grid"'));
+    check(substr_count($summary,'class="stat-value backup-stat-datetime"')===3);
+    check(substr_count($summary,'class="backup-stat-time"')===2);
+    check(str_contains($summary,'Not recorded'));
+    $css=file_get_contents(__DIR__.'/../web/assets/admin.css');
+    check(str_contains($css,'.backup-stat-grid .backup-stat-datetime{font-size:1.15rem;'));
     check(\ITH\Admin\role_allows('viewer','backups')&&! \ITH\Admin\role_allows('editor','backups'));
     chmod($root,0755);
     check(backup_database_inventory($domain)['state']==='unavailable');

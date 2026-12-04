@@ -54,7 +54,10 @@ function render_backup_summary(array $h): void {
         ['Storage used',backup_display_size($h['bytes']),$h['budget']===null?'Budget unavailable':'Budget: '.backup_display_size($h['budget'])],
         ['Last checksum match',$stamp($h['verified']),'Not a restore test'],
     ];
-    ?><div class="stat-grid compact"><?php foreach($values as [$label,$value,$note]): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=escape($value)?></strong><span class="stat-note"><?=escape($note)?></span></div><?php endforeach; ?></div>
+    ?><div class="stat-grid compact backup-stat-grid"><?php foreach($values as $i=>[$label,$value,$note]):
+        $isDate=in_array($i,[1,2,4],true);
+        $parts=$isDate&&preg_match('/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}$/D',$value)?explode(' ',$value,2):null;
+        ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value<?=$isDate?' backup-stat-datetime':''?>"><?php if($parts): ?><span><?=escape($parts[0])?></span><span class="backup-stat-time"><?=escape($parts[1])?></span><?php else: ?><?=escape($value)?><?php endif; ?></strong><span class="stat-note"><?=escape($note)?></span></div><?php endforeach; ?></div>
     <section class="panel"><div class="panel-heading"><h2>Backup health</h2><a href="/admin/?page=jobs">Automation &amp; logs</a></div>
     <div class="integration-grid"><?php foreach($h['checks'] as $name=>$check): ?><div><strong><?=escape(ucfirst($name))?></strong><p><span class="status<?=$check['status']==='fault'?' warn':''?>"><?=escape(match($check['status']){'healthy'=>'Healthy','fault'=>'Review required',default=>'Unknown'})?></span></p><small><?=escape($check['note'])?></small></div><?php endforeach; ?></div>
     <p class="small-muted">Filesystem free space is not the Hostinger account quota. No checksum is recalculated on page view. Daily task history records scheduled runs separately.</p></section><?php
