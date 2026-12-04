@@ -103,7 +103,8 @@ class Probe:
             raise ValueError("URL outside public audit scope")
         if self.rows:
             time.sleep(self.delay)
-        row = {"url": url, "kind": kind, "attempt": attempt}
+        row = {"url": url, "kind": kind, "attempt": attempt,
+               "elapsed_s": round(time.monotonic() - self.started, 3)}
         start = time.monotonic()
         body = b""
         response = None
@@ -315,6 +316,132 @@ def write_reports(output, report):
     (output / "cdn-summary.md").write_text("\n".join(lines) + "\n")
 
 
+def focused_summary(rows):
+    history = {}
+    pairs = []
+    per_url = defaultdict(list)
+    for row in rows:
+        if not row["kind"].startswith("focused_"):
+            continue
+        per_url[row["url"]].append(row)
+        if row.get("http") != 200 or not row.get("edge") or row.get("error"):
+            continue
+        key = (row["url"], row["edge"])
+        previous = history.get(key)
+        if previous:
+            pairs.append({"url": row["url"], "edge": row["edge"],
+                          "from_attempt": previous["attempt"], "to_attempt": row["attempt"],
+                          "gap_s": round(row["elapsed_s"] - previous["elapsed_s"], 3),
+                          "previous_status": previous.get("x_hcdn_cache_status") or "missing",
+                          "status": row.get("x_hcdn_cache_status") or "missing",
+                          "previous_age": previous.get("age", ""), "age": row.get("age", ""),
+                          "etag_changed": bool(previous.get("etag") and row.get("etag") and previous["etag"] != row["etag"])})
+        history[key] = row
+    summaries = []
+    for url, items in per_url.items():
+        successful = [r for r in items if r.get("http") == 200 and not r.get("error")]
+        url_pairs = [r for r in pairs if r["url"] == url]
+        # A previous successful MISS/HIT/EXPIRED may have populated cache.
+        # Do not use dynamic or bypassed requests as proof of warm cache.
+        eligible = [r for r in url_pairs if r["previous_status"].upper() in ("MISS", "HIT", "EXPIRED")
+                    and not r["etag_changed"]]
+        timings = {}
+        for status in ("HIT", "MISS", "EXPIRED", "DYNAMIC"):
+            subset = [r for r in successful if r.get("x_hcdn_cache_status", "").upper() == status]
+            upstream = []
+            for row in subset:
+                try:
+                    upstream.append(float(row.get("x_hcdn_upstream_rt", "")) * 1000)
+                except (TypeError, ValueError):
+                    pass
+            timings[status] = {"count": len(subset),
+                               "ttfb_ms": round(statistics.median(r["ttfb_ms"] for r in subset), 1) if subset else None,
+                               "total_ms": round(statistics.median(r["total_ms"] for r in subset), 1) if subset else None,
+                               "upstream_ms": round(statistics.median(upstream), 1) if upstream else None}
+        summaries.append({"url": url, "kind": items[0]["kind"], "requests": len(items),
+                          "successful": len(successful), "edges": sorted({r["edge"] for r in successful if r.get("edge")}),
+                          "missing_edge": sum(not r.get("edge") for r in successful),
+                          "statuses": dict(Counter(r.get("x_hcdn_cache_status") or "missing" for r in successful)),
+                          "same_edge_revisits": len(url_pairs), "warm_candidates": len(eligible),
+                          "warm_hits": sum(r["status"].upper() == "HIT" for r in eligible),
+                          "warm_misses": sum(r["status"].upper() == "MISS" for r in eligible),
+                          "timings": timings})
+    return {"resources": summaries, "pairs": pairs}
+
+
+def write_focused(output, rows):
+    report = focused_summary(rows)
+    (output / "focused-cache.json").write_text(json.dumps(report, indent=2) + "\n")
+    with (output / "focused-pairs.csv").open("w", newline="") as stream:
+        fields = ["url", "edge", "from_attempt", "to_attempt", "gap_s", "previous_status", "status",
+                  "previous_age", "age", "etag_changed"]
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(report["pairs"])
+    lines = ["# Focused CDN repeat evidence", "",
+             "Revisits compare the same exact URL and edge to its most recent successful observation, even if other edges intervened.",
+             "Warm candidates follow MISS, HIT or EXPIRED with no detected ETag change; prior cache population is not guaranteed.",
+             "Age is reported only when supplied; this short experiment cannot measure the full eviction TTL.",
+             "", "| Resource | Requests | Edges | HIT/MISS/EXPIRED | Warm HITs / candidates | Warm MISS | HIT TTFB ms | MISS TTFB ms |",
+             "|---|---:|---:|---|---:|---:|---:|---:|"]
+    for r in report["resources"]:
+        states = "/".join(str(r["statuses"].get(k, 0)) for k in ("HIT", "MISS", "EXPIRED"))
+        hit = r["timings"]["HIT"]["ttfb_ms"]
+        miss = r["timings"]["MISS"]["ttfb_ms"]
+        lines.append(f"| {r['url']} | {r['requests']} | {len(r['edges'])} | {states} | {r['warm_hits']}/{r['warm_candidates']} | {r['warm_misses']} | {hit} | {miss} |")
+    lines.extend(["", "## Per-resource timing by observed cache status", "",
+                  "| Resource | Status | N | Median TTFB ms | Median total ms | Median upstream ms |",
+                  "|---|---|---:|---:|---:|---:|"])
+    for r in report["resources"]:
+        for status, t in r["timings"].items():
+            if t["count"]:
+                lines.append(f"| {r['url']} | {status} | {t['count']} | {t['ttfb_ms']} | {t['total_ms']} | {t['upstream_ms']} |")
+    lines.extend(["", "## Same-edge repeat MISS observations", ""])
+    for p in report["pairs"]:
+        if p["status"].upper() == "MISS":
+            lines.append(f"- {p['url']} ({p['edge']}), {p['previous_status']} -> MISS, gap {p['gap_s']} s, Age {p['previous_age']} -> {p['age']}, ETag changed: {p['etag_changed']}")
+    (output / "focused-cache.md").write_text("\n".join(lines) + "\n")
+    print((output / "focused-cache.md").read_text())
+
+
+def run_focused(output):
+    # Serial requests, same headers, no cache-busting and no cookies.
+    # 7 resources * 16 requests, plus at most 5 discovery GETs.
+    probe = Probe(delay=1.0)
+    counts = Counter()
+    for path in ("/", "/airport-transfers/jerusalem/", "/travel-blog/"):
+        _, body = probe.get(ORIGIN + path, "focused_discovery", keep_body=True)
+        if body:
+            discover(body, ORIGIN + path, counts)
+    css = sorted((u for u in counts if asset_kind(u) == "css"), key=lambda u: (-counts[u], u))
+    if css:
+        _, body = probe.get(css[0], "discovery_css", keep_body=True)
+        for value in re.findall(r"url\(\s*['\"]?([^'\"\s)]+)", body.decode("utf-8", errors="replace")):
+            u = safe_url(value, css[0])
+            if u and asset_kind(u) == "font":
+                counts[u] += 1
+    selected = []
+    for kind, cap in (("css", 1), ("js", 2), ("hashed_image", 1), ("fixed_image", 2), ("font", 1)):
+        candidates = sorted((u for u in counts if asset_kind(u) == kind
+                             and expected_policy(urlsplit(u).path)[0] in ("immutable", "media")),
+                            key=lambda u: (-counts[u], u))
+        selected.extend((kind, u) for u in candidates[:cap])
+    for kind, url in selected:
+        for attempt in range(1, 17):
+            probe.get(url, "focused_" + kind, attempt)
+            if probe.stopped:
+                break
+        if probe.stopped:
+            break
+    # Discovery rows are not part of the repeat experiment.
+    report = {"origin": ORIGIN, "collected_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "selected_assets": selected, "stop": probe.stopped, "requests": probe.rows,
+              "summary": aggregate(probe.rows), "redirects": []}
+    write_reports(output, report)
+    print((output / "cdn-summary.md").read_text())
+    write_focused(output, [r for r in probe.rows if r["kind"] != "focused_discovery"])
+
+
 def run(output):
     probe = Probe()
     counts = Counter()
@@ -369,4 +496,6 @@ def run(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    run(parser.parse_args().output)
+    parser.add_argument("--focused", action="store_true")
+    args = parser.parse_args()
+    (run_focused if args.focused else run)(args.output)
