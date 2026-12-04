@@ -4,6 +4,8 @@ namespace ITH\Admin;
 
 if (PHP_SAPI!=='cli') { http_response_code(404);exit(1); }
 require_once dirname(__DIR__).'/src/Core.php';
+$check=$argc===2&&$argv[1]==='--check';
+if($argc!==1&&!$check){fwrite(STDERR,"Invalid migration mode.\n");exit(1);}
 
 try {
     $pdo=db();
@@ -18,8 +20,9 @@ try {
         ];
         $add=[];
         foreach ($definitions as $name=>$definition) if (!in_array($name,$columns,true)) $add[]='ADD COLUMN '.$name.' '.$definition;
-        if ($add) $pdo->exec('ALTER TABLE admin_consent_events '.implode(', ',$add));
         $index=query_one("SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='admin_consent_rate_limits' AND INDEX_NAME='ix_consent_rate_retention'");
+        if ($check) { echo ($add||!$index)?"NEEDED\n":"READY\n"; exit(0); }
+        if ($add) $pdo->exec('ALTER TABLE admin_consent_events '.implode(', ',$add));
         if (!$index) $pdo->exec('ALTER TABLE admin_consent_rate_limits ADD INDEX ix_consent_rate_retention (recorded_at)');
         echo "Consent ledger schema ready; existing events preserved.\n";
     } finally { $pdo->query("SELECT RELEASE_LOCK('ith_admin_consent_schema')"); }

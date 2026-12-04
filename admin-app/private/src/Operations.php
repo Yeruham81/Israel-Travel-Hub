@@ -9,27 +9,14 @@ function github_recent_runs(): array {
     return github_monitor_snapshot(dirname(__DIR__),is_string($token)?$token:'');
 }
 
-/** Read existing verified-site deployment backup DIRECTORY metadata only. */
+/** Compatibility adapter for the existing website deployment metadata reader. */
 function local_deployment_backups(): array {
-    $root = dirname(__DIR__, 2) . '/deployment-backups';
-    if (!is_dir($root) || is_link($root) || !is_readable($root)) return [];
-    $entries = scandir($root);
-    if (!is_array($entries)) return [];
-    $result = [];
-    foreach ($entries as $name) {
-        if (!preg_match('/^\d{8,15}-[1-9]\d{0,2}$/D', $name)) continue;
-        $folder = $root . '/' . $name;
-        if (!is_dir($folder) || is_link($folder)) continue;
-        $result[] = [
-            'name' => $name,
-            'modified_at' => gmdate('Y-m-d H:i:s', (int)filemtime($folder)) . ' UTC',
-            'manifest' => is_file($folder . '/.asset-manifest'),
-        ];
-    }
-    usort($result, fn($a,$b) => strcmp($b['name'], $a['name']));
-    return array_slice($result, 0, 30);
+    require_once __DIR__.'/BackupInventory.php';
+    $inventory=backup_deployment_inventory(dirname(__DIR__,2),'website');
+    return array_map(fn($r)=>[
+        'name'=>$r['id'],'modified_at'=>$r['modified_at'].' UTC','manifest'=>$r['manifest'],
+    ],$inventory['rows']);
 }
-
 
 /**
  * Read the published sitemap as the source of valid editorial URL choices.

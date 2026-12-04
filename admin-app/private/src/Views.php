@@ -132,7 +132,7 @@ function render_dashboard(array $user): void {
       <div><strong>Messages archive</strong><p>Archive integration requires the reviewed PHP quote bridge. Email delivery is separate.</p><span class="status">Database ready</span></div>
       <div><strong>Consent ledger</strong><p>Database ready; public consent endpoint and privacy disclosure must be connected.</p><span class="status warn">Awaiting integration</span></div>
       <div><strong>SEO & redirects</strong><p>301 redirects are read from the root server configuration. SEO proposals still require a static deployment.</p></div>
-      <div><strong>Backups & GitHub jobs</strong><p>Read-only deployment backups and optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
+      <div><strong>Backups & GitHub jobs</strong><p>Local website, admin and database backup inventory; optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
     </div></section><?php
 }
 function inbox_message(mixed $rawId): ?array {
@@ -765,19 +765,6 @@ function render_log_history(array $user,string $type): void {
     <?php $fields=$incident?['Last observed','First observed','UTC group date','Component','Severity','Source','Description','Occurrences']:['Started','Finished','Task','Result','Mode','Duration seconds','Details'];
     foreach(array_combine($fields,log_history_values($detail,$type)) as $key=>$value): ?><dt><?=escape($key)?></dt><dd><?=escape($value===''?'—':$value)?></dd><?php endforeach; ?></dl><?php endif; ?></div></dialog><?php endif;
 }
-function render_backups(): void {
-    $folders = local_deployment_backups();
-    ?><div class="notice-strip"><strong>Backup safety</strong><span> Existing deployment backup folders are read directly from Hostinger outside public_html. Presence does not prove that a backup has been restore-tested.</span></div>
-    <section class="panel"><div class="panel-heading"><h2>Hostinger deployment backups</h2><span class="small-muted">Last 30 directories, read-only</span></div>
-    <?php if (!$folders): ?><p class="empty-state">No readable deployment backup directories found. This does not mean Hostinger account backups are absent.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Backup run</th><th>Last updated</th><th>Asset manifest</th></tr></thead><tbody>
-    <?php foreach($folders as $folder): ?><tr><td><code><?=escape($folder['name'])?></code></td><td><?=escape($folder['modified_at'])?></td><td><?= $folder['manifest'] ? 'Present' : 'Not recorded' ?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
-    <?php $rows=query_all('SELECT * FROM admin_backups ORDER BY created_at DESC LIMIT 200'); ?>
-    <section class="panel"><div class="panel-heading"><h2>Additional backup inventory</h2></div>
-    <?php if (!$rows): ?><p class="empty-state">No additional backup inventory has been imported; restore and creation actions are not yet connected.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Created</th><th>Name</th><th>Type</th><th>Status</th><th>Last verified</th></tr></thead><tbody>
-    <?php foreach($rows as $r): ?><tr><td><?=escape($r['created_at'])?></td><td><?=escape($r['backup_name'])?></td><td><?=escape($r['backup_kind'])?></td><td><span class="status"><?=escape($r['status'])?></span></td><td><?=escape($r['verified_at'] ?: 'Not verified')?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
-}
 function render_password_fields(string $label='New password',bool $generate=false): void {
     ?><label><?=escape($label)?><input name="password" type="password" minlength="14" maxlength="72" autocomplete="new-password" required></label>
     <label>Confirm password<input name="password_confirm" type="password" minlength="14" maxlength="72" autocomplete="new-password" required></label>
@@ -893,7 +880,7 @@ function render_module(string $page, array $user): void {
         case 'seo': render_seo($user); break;
         case 'pricing': require_once __DIR__.'/FareViews.php'; render_fares($user); break;
         case 'jobs': render_jobs($user); break;
-        case 'backups': render_backups(); break;
+        case 'backups': require_once __DIR__.'/BackupViews.php'; render_backups($user); break;
         case 'users': render_users($user); break;
         case 'audit': render_audit($user); break;
         default: echo '<p class="empty-state">Unknown page.</p>';

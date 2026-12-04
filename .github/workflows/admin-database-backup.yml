@@ -1,0 +1,134 @@
+name: Admin - Database backup foundation
+on:
+  push:
+    branches: [feature/admin-backups, main]
+    paths:
+      - "admin-app/private/bin/database-backup*"
+      - "admin-app/private/bin/migrate-**"
+      - "admin-app/tests/backup-restore.sh"
+      - "admin-app/tests/admin-snapshot-validation.py"
+      - "scripts/admin-snapshot.py"
+      - ".github/workflows/admin-hostinger-deploy.yml"
+      - "admin-app/tests/database-backup.sh"
+      - "admin-app/tests/backup-storage-validation.php"
+      - "admin-app/private/src/BackupStorage.php"
+      - "admin-app/private/src/BackupInventory.php"
+      - "admin-app/private/src/BackupViews.php"
+      - "admin-app/private/src/BackupHealth.php"
+      - "admin-app/tests/backup-health-validation.php"
+      - "admin-app/private/src/BackupControl.php"
+      - "admin-app/private/src/BackupActions.php"
+      - "admin-app/tests/backup-actions-validation.php"
+      - "admin-app/tests/backup-worker.sh"
+      - "admin-app/tests/backup-inventory-validation.php"
+      - ".github/workflows/admin-database-backup.yml"
+  pull_request:
+    paths:
+      - "admin-app/private/bin/database-backup*"
+      - "admin-app/private/bin/migrate-**"
+      - "admin-app/tests/backup-restore.sh"
+      - "admin-app/tests/admin-snapshot-validation.py"
+      - "scripts/admin-snapshot.py"
+      - ".github/workflows/admin-hostinger-deploy.yml"
+      - "admin-app/tests/database-backup.sh"
+      - "admin-app/tests/backup-storage-validation.php"
+      - "admin-app/private/src/BackupStorage.php"
+      - "admin-app/private/src/BackupInventory.php"
+      - "admin-app/private/src/BackupViews.php"
+      - "admin-app/private/src/BackupHealth.php"
+      - "admin-app/tests/backup-health-validation.php"
+      - "admin-app/private/src/BackupControl.php"
+      - "admin-app/private/src/BackupActions.php"
+      - "admin-app/tests/backup-actions-validation.php"
+      - "admin-app/tests/backup-worker.sh"
+      - "admin-app/tests/backup-inventory-validation.php"
+      - ".github/workflows/admin-database-backup.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    name: Native database backup fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-password
+          MYSQL_DATABASE: ith_backup_fixture
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-only-password"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_mysql
+          coverage: none
+      - name: Validate CLI scripts and fixture
+        run: |
+          set -euo pipefail
+          php -l admin-app/private/bin/database-backup-helper.php
+          bash -n admin-app/private/bin/database-backup.sh
+          bash -n admin-app/tests/database-backup.sh
+          command -v mysqldump || command -v mariadb-dump
+          php admin-app/tests/backup-storage-validation.php
+          php admin-app/tests/backup-inventory-validation.php
+          php admin-app/tests/backup-actions-validation.php
+          php admin-app/tests/backup-health-validation.php
+          bash -n admin-app/private/bin/database-backup-daily.sh
+          bash -n admin-app/private/bin/database-backup-worker.sh
+          bash admin-app/tests/database-backup.sh
+          bash admin-app/tests/backup-worker.sh
+          bash admin-app/tests/backup-restore.sh
+          python3 admin-app/tests/admin-snapshot-validation.py
+  hostinger:
+    name: Hostinger schema-only compatibility probe (no deployment)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/admin-backups'
+    needs: fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    concurrency:
+      group: hostinger-premium-website
+      cancel-in-progress: false
+    env:
+      HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+      HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+      HOSTINGER_SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+      HOSTINGER_SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+      HOSTINGER_REMOTE_PATH: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+      HOSTINGER_SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify SSH credentials and run isolated schema probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in HOSTINGER_SSH_HOST HOSTINGER_SSH_USER HOSTINGER_SSH_PRIVATE_KEY HOSTINGER_SSH_KNOWN_HOSTS HOSTINGER_REMOTE_PATH; do
+            [[ -n "${!name}" ]] || { echo "::error::Missing SSH configuration: $name"; exit 1; }
+          done
+          [[ "$HOSTINGER_REMOTE_PATH" =~ ^/home/[A-Za-z0-9_-]+/domains/[A-Za-z0-9.-]+/public_html/?$ ]]
+          [[ "$HOSTINGER_SSH_PORT" =~ ^[0-9]{2,5}$ && "$HOSTINGER_SSH_USER" =~ ^[A-Za-z0-9_-]+$ && "$HOSTINGER_SSH_HOST" =~ ^[A-Za-z0-9.:-]+$ ]]
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$HOME/.ssh/hostinger_deploy"
+          printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/hostinger_deploy" "$HOME/.ssh/known_hosts"
+          site="${HOSTINGER_REMOTE_PATH%/}"
+          private="$(dirname "$site")/private-admin"
+          # Transfer only the two reviewed scripts over SSH stdin to a temporary
+          # private directory. Do not upload dumps, config or metadata to Actions.
+          tar -C admin-app/private/bin -cf - database-backup.sh database-backup-helper.php |
+            ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" \
+              -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+              "set -eu; umask 077; test -f '$site/.ith-static-deploy-ok'; test -f '$site/admin/.ith-admin-deploy-ok'; test -d '$private'; test ! -L '$private'; test \"\$(stat -c %a '$private')\" = 700; tmp=\$(mktemp -d '$private/.backup-preflight-XXXXXXXX'); trap 'rm -rf -- \"\$tmp\"' EXIT; tar -xf - -C \"\$tmp\"; bash \"\$tmp/database-backup.sh\" --check '$private'"

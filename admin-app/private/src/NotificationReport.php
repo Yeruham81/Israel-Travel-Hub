@@ -32,6 +32,14 @@ function notification_report_data(int $now): array {
         }
     } catch(\Throwable $e) {$issues[]='Technical incident history unavailable.';}
     try {
+        require_once __DIR__.'/BackupHealth.php';
+        $backup=backup_health(dirname(__DIR__,2),config(),$now);
+        foreach($backup['checks'] as $name=>$check) {
+            $health[]=['Backup '.ucfirst($name),match($check['status']){'healthy'=>'Healthy','fault'=>'Warning',default=>'Unknown'}];
+            if($check['status']==='fault') $issues[]='Backups — '.$check['note'];
+        }
+    } catch(\Throwable $e) {$issues[]='Backup health unavailable.';}
+    try {
         $snapshot=github_recent_runs();
         require_once __DIR__.'/FareMonitor.php';
         $fare=fare_monitor_summary($snapshot,$now);

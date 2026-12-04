@@ -36,3 +36,7 @@ analytics-batch.lock
 
 /seo-sitemap-status.json
 /.seo-sitemap-*
+
+/backup-manual.json
+/backup-manual.lock
+/.backup-write-*

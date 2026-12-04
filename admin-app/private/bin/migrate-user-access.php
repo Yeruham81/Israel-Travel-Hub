@@ -4,6 +4,8 @@ namespace ITH\Admin;
 
 if (PHP_SAPI!=='cli') { http_response_code(404);exit(1); }
 require_once dirname(__DIR__).'/src/Core.php';
+$check=$argc===2&&$argv[1]==='--check';
+if($argc!==1&&!$check){fwrite(STDERR,"Invalid migration mode.\n");exit(1);}
 
 try {
     $pdo=db();
@@ -21,6 +23,7 @@ try {
         ];
         $add=[];
         foreach ($definitions as $name=>$definition) if (!in_array($name,$columns,true)) $add[]='ADD COLUMN '.$name.' '.$definition;
+        if ($check) { echo $add?"NEEDED\n":"READY\n"; exit(0); }
         if ($add) $pdo->exec('ALTER TABLE admin_users '.implode(', ',$add));
         echo "User access schema ready; existing users and passwords preserved.\n";
     } finally { $pdo->query("SELECT RELEASE_LOCK('ith_admin_user_access_schema')"); }
