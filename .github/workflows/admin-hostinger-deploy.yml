@@ -100,29 +100,25 @@ jobs:
           WEB="${HOSTINGER_REMOTE_PATH%/}/admin"
           PRIVATE="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
           SSH=(-p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
-          # When updating an existing installation, preserve its previous
-          # public/admin code and private PHP logic in a restricted backup.
-          BACKUP="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin-backups/$GITHUB_RUN_ID"
+          DOMAIN="$(dirname "$PRIVATE")"
+          RUN="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
-            "if test -f '$WEB/.ith-admin-deploy-ok'; then umask 077 && mkdir -p '$BACKUP' && cp -a '$WEB' '$BACKUP/web' && if test -d '$PRIVATE/src'; then cp -a '$PRIVATE/src' '$BACKUP/src'; fi; fi"
+            "python3 - create '$DOMAIN' '$RUN'" < scripts/admin-snapshot.py
           # Protect the /admin folder BEFORE copying index.php.
           ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "umask 077 && mkdir -p '$PRIVATE/src' '$PRIVATE/bin' && chmod 700 '$PRIVATE' '$PRIVATE/src' '$PRIVATE/bin' && mkdir -p '$WEB/assets'"
+          # Install only reviewed private backup/migration prerequisites before DDL.
+          # Existing web and code were snapshotted above. No public upload until the gate succeeds.
+          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            admin-app/private/src/BackupStorage.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/src/"
+          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            admin-app/private/bin/database-backup{.sh,-helper.php,-prune.php} \
+            admin-app/private/bin/migrate-{with-backup.sh,user-access.php,audit-trail.php,consent-ledger.php} \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/"
+          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "bash '$PRIVATE/bin/migrate-with-backup.sh'"
           rsync -rlptvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/web/.htaccess "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$WEB/.htaccess"
-          # Additive account migration must succeed BEFORE new PHP reads new columns.
-          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-            admin-app/private/bin/migrate-user-access.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/migrate-user-access.php"
-          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
-            "if test -f '$PRIVATE/config.php'; then /usr/bin/php '$PRIVATE/bin/migrate-user-access.php'; fi"
-          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-            admin-app/private/bin/migrate-audit-trail.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/migrate-audit-trail.php"
-          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
-            "if test -f '$PRIVATE/config.php'; then /usr/bin/php '$PRIVATE/bin/migrate-audit-trail.php'; fi"
-          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
-            admin-app/private/bin/migrate-consent-ledger.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/migrate-consent-ledger.php"
-          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
-            "if test -f '$PRIVATE/config.php'; then /usr/bin/php '$PRIVATE/bin/migrate-consent-ledger.php'; fi"
           # Private code and schema never go under public_html.
           rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/private/src/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/src/"
@@ -151,3 +147,14 @@ jobs:
           status="$(curl --retry 2 --max-time 20 -L -sS -o /dev/null -w '%{http_code}' "https://$HOST/admin/")"
           echo "Admin endpoint HTTP $status (200 after setup, 503 before setup)."
           [[ "$status" == "200" || "$status" == "503" ]] || exit 1
+          DOMAIN="$(dirname "${HOSTINGER_REMOTE_PATH%/}")"
+          RUN="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          SSH=(-p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
+          # An existing installation must return HTTP 200 before marking or pruning.
+          if [[ "$status" != "200" ]]; then
+            ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+              "test ! -e '$DOMAIN/private-admin-backups/$RUN' && test ! -L '$DOMAIN/private-admin-backups/$RUN'"
+            exit 0
+          fi
+          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 - finish '$DOMAIN' '$RUN'" < scripts/admin-snapshot.py

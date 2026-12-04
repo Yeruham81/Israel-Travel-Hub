@@ -14,10 +14,12 @@ fail() { printf 'Database backup: %s\n' "$1" >&2; exit 1; }
 [[ $# -ge 1 && $# -le 2 ]] || fail 'use --check, --backup, --scheduled or --pre-schema'
 mode="$1"
 kind=manual
+inherited_lock=false
 case "$mode" in
   --check|--backup) ;;
   --scheduled) kind=scheduled; mode=--backup ;;
   --pre-schema) kind=pre-schema; mode=--backup ;;
+  --pre-schema-locked) kind=pre-schema; mode=--backup; inherited_lock=true ;;
   *) fail 'invalid mode' ;;
 esac
 script_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
@@ -54,8 +56,13 @@ fi
 if [[ "$mode" == --backup ]]; then
   if [[ ! -d "$root" ]]; then mkdir -m 700 -- "$root" || fail 'cannot create backup storage'; fi
   [[ ! -L "$root/.lock" && ( ! -e "$root/.lock" || -f "$root/.lock" ) ]] || fail 'unsafe lock'
-  exec 9>"$root/.lock"
-  flock -n 9 || fail 'another database backup is running'
+  if [[ "$inherited_lock" == true ]]; then
+    php -r '$f=@fopen("php://fd/9","r");$a=$f?fstat($f):false;$b=@lstat($argv[1]);if(!$a||!$b||($b["mode"]&0170000)!==0100000||$a["ino"]!==$b["ino"]||$a["dev"]!==$b["dev"]||!flock($f,LOCK_EX|LOCK_NB))exit(1);' "$root/.lock" ||
+      fail 'invalid inherited migration lock'
+  else
+    exec 9>"$root/.lock"
+    flock -n 9 || fail 'another database backup is running'
+  fi
   limit="$(php -d display_errors=0 -d log_errors=0 "$script_dir/database-backup-helper.php" storage "$private" "$root" "$kind" 2>/dev/null)" ||
     fail 'storage limit reached, unavailable or requires review'
   if [[ "$limit" == SKIP ]]; then

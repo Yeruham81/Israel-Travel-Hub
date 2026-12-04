@@ -1,9 +1,14 @@
 name: Admin - Database backup foundation
 on:
   push:
-    branches: [feature/admin-backups]
+    branches: [feature/admin-backups, main]
     paths:
       - "admin-app/private/bin/database-backup*"
+      - "admin-app/private/bin/migrate-**"
+      - "admin-app/tests/backup-restore.sh"
+      - "admin-app/tests/admin-snapshot-validation.py"
+      - "scripts/admin-snapshot.py"
+      - ".github/workflows/admin-hostinger-deploy.yml"
       - "admin-app/tests/database-backup.sh"
       - "admin-app/tests/backup-storage-validation.php"
       - "admin-app/private/src/BackupStorage.php"
@@ -20,6 +25,11 @@ on:
   pull_request:
     paths:
       - "admin-app/private/bin/database-backup*"
+      - "admin-app/private/bin/migrate-**"
+      - "admin-app/tests/backup-restore.sh"
+      - "admin-app/tests/admin-snapshot-validation.py"
+      - "scripts/admin-snapshot.py"
+      - ".github/workflows/admin-hostinger-deploy.yml"
       - "admin-app/tests/database-backup.sh"
       - "admin-app/tests/backup-storage-validation.php"
       - "admin-app/private/src/BackupStorage.php"
@@ -78,6 +88,8 @@ jobs:
           bash -n admin-app/private/bin/database-backup-worker.sh
           bash admin-app/tests/database-backup.sh
           bash admin-app/tests/backup-worker.sh
+          bash admin-app/tests/backup-restore.sh
+          python3 admin-app/tests/admin-snapshot-validation.py
   hostinger:
     name: Hostinger schema-only compatibility probe (no deployment)
     if: github.event_name == 'push' && github.ref == 'refs/heads/feature/admin-backups'

@@ -18,7 +18,7 @@ function backup_inventory_notice(array $inventory,string $empty): void {
 }
 function render_backup_deployments(array $inventory,string $kind): void {
     $website=$kind==='website';
-    ?><section class="panel"><div class="panel-heading"><h2><?=$website?'Website deployment backups':'Admin application backups'?></h2><span class="small-muted">Retention: <?=$website?'3 successful deployments':'5 successful deployments (planned)'?></span></div>
+    ?><section class="panel"><div class="panel-heading"><h2><?=$website?'Website deployment backups':'Admin application backups'?></h2><span class="small-muted">Retention: <?=$website?'3 successful deployments':'5 confirmed snapshots; legacy retained'?></span></div>
     <p class="small-muted"><?=$website?'Rollback snapshots of files replaced during static deployments, not full website archives.':'Private snapshots of previous administration code. Older snapshots may contain only web and source code.'?></p>
     <?php backup_inventory_notice($inventory,$website?'No recognized website deployment backups found.':'No recognized admin application backups found.');
     if ($inventory['rows']): ?><div class="table-scroll"><table class="backup-table"><thead><tr><th scope="col">Run ID</th><th scope="col">Last modified (Israel time)</th><th scope="col">Size</th><th scope="col"><?=$website?'Asset manifest':'Snapshot contents'?></th><th scope="col">Deployment evidence</th></tr></thead><tbody>
