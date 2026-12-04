@@ -343,14 +343,13 @@ function render_inbox_statistics(): void {
 }
 
 function render_consents(): void {
-    $stats=query_one('SELECT COUNT(*) AS total, SUM(analytics=1) AS analytics, SUM(external_content=1) AS external_content, SUM(marketing=1) AS marketing, SUM(advertising=1) AS advertising FROM admin_consent_events') ?: [];
-    $rows=query_all('SELECT event_id,policy_version,analytics,external_content,marketing,advertising,source_path,recorded_at FROM admin_consent_events ORDER BY recorded_at DESC LIMIT 100');
-    ?><div class="notice-strip"><strong>Privacy note</strong><span> The ledger stores category choices and timestamps, without visitor IP addresses or email. It is an event log, not proof of a visitor's identity.</span></div>
-    <div class="stat-grid compact"><?php foreach(['total'=>'Recorded events','analytics'=>'Analytics accepted','external_content'=>'External content accepted','marketing'=>'Booking widgets accepted','advertising'=>'Advertising accepted'] as $key=>$label): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=number_format((int)($stats[$key]??0))?></strong></div><?php endforeach; ?></div>
-    <section class="panel"><div class="panel-heading"><h2>Recent consent choices</h2><span class="small-muted">Last 100 events</span></div>
-    <?php if (!$rows): ?><p class="empty-state">No events recorded. Consent is currently stored in visitors' browsers; server-side collection is not connected yet.</p>
-    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Date</th><th>Policy</th><th>Analytics</th><th>External</th><th>Booking</th><th>Advertising</th><th>Page</th></tr></thead><tbody>
-    <?php foreach($rows as $r): ?><tr><td><?=escape($r['recorded_at'])?></td><td><?=escape($r['policy_version'])?></td><?php foreach(['analytics','external_content','marketing','advertising'] as $key): ?><td><?= (int)$r[$key]===1 ? 'Yes' : 'No' ?></td><?php endforeach; ?><td><?=escape($r['source_path'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
+    require_once __DIR__.'/ConsentDashboard.php';
+    $range=render_consent_dashboard($_GET);
+    $rows=query_all('SELECT event_id,policy_version,analytics,external_content,marketing,advertising,source_path,recorded_at FROM admin_consent_events WHERE recorded_at>=? AND recorded_at<? ORDER BY recorded_at DESC,id DESC LIMIT 100',[$range['start'],$range['end']]);
+    ?><section class="panel"><div class="panel-heading"><h2>Recent consent choices</h2><span class="small-muted">Last 100 events in selected period</span></div>
+    <?php if (!$rows): ?><p class="empty-state">No events recorded for this period.</p>
+    <?php else: ?><div class="table-scroll"><table><thead><tr><th>Date · Israel time</th><th>Policy</th><th>Analytics</th><th>External</th><th>Booking</th><th>Advertising</th><th>Page</th></tr></thead><tbody>
+    <?php foreach($rows as $r): ?><tr><td><?=escape(israel_time($r['recorded_at']))?></td><td><?=escape($r['policy_version'])?></td><?php foreach(['analytics','external_content','marketing','advertising'] as $key): ?><td><?= (int)$r[$key]===1 ? 'Yes' : 'No' ?></td><?php endforeach; ?><td><?=escape($r['source_path'])?></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section><?php
 }
 function render_redirects(array $user): void {
     try { $data=redirect_read_root(redirect_webroot()); $rows=redirect_inventory($data); }
