@@ -116,7 +116,7 @@ function render_consent_dashboard(array $query,?DateTimeImmutable $now=null): ar
         <a href="/admin/?page=consents&amp;range=<?=escape((string)$key)?>"<?php if ($range['preset']===(string)$key): ?> aria-current="page"<?php endif; ?>><?=escape($label)?></a>
     <?php endforeach; ?></nav></div>
     <p class="small-muted">Israel time · <?=escape($range['from'])?> to <?=escape($range['to'])?> · Comparison: <?=escape($range['prior_from'])?> to <?=escape($range['prior_to'])?></p>
-    <p class="notice-strip">Counts represent recorded consent actions, not unique visitors or all banner impressions. Rates describe only recorded choices; a missing receipt does not imply refusal.</p><?php
+    <p class="notice-strip">Counts represent recorded consent actions, not unique visitors or all banner impressions. Rates describe only recorded choices; a missing receipt does not imply refusal. Comparisons are against retained receipts, not independently verified coverage. Today is incomplete.</p><?php
     try { $data=consent_dashboard_load(db(),$range); }
     catch (\Throwable $e) {
         error_log('ITH consent dashboard read failed.');
@@ -140,13 +140,13 @@ function render_consent_statistics(array $data,array $range): void {
       <section class="panel"><div class="panel-heading"><h2>Consent distribution</h2></div>
       <?php foreach (CONSENT_ACTIONS as $key=>$label): $rate=consent_percentage($t[$key],$t['classified']); ?>
         <div class="consent-bar-row"><div><strong><?=escape($label)?></strong><span><?=number_format($t[$key])?> · <?=escape(consent_rate_text($rate))?></span></div>
-        <progress class="consent-bar consent-<?=escape($key)?>" max="100" value="<?=$rate??0?>" aria-label="<?=escape($label)?>"></progress></div>
+        <?php if ($rate!==null): ?><progress class="consent-bar consent-<?=escape($key)?>" max="100" value="<?=$rate?>" aria-label="<?=escape($label)?>"></progress><?php endif; ?></div>
       <?php endforeach; ?>
       <p class="small-muted"><?=number_format($t['classified'])?> classified choices<?php if ($t['unknown']): ?> · <?=number_format($t['unknown'])?> legacy choices with unknown action, excluded from action rates<?php endif; ?>. Based on the selected button, not inferred from category combinations.</p></section>
       <section class="panel"><div class="panel-heading"><h2>Consent by category</h2></div>
       <?php foreach (CONSENT_METRICS as $key=>$label): $rate=consent_percentage($t[$key],$t['total']); ?>
         <div class="consent-bar-row"><div><strong><?=escape($label)?><?php if ($key==='advertising'): ?> <small>(inactive)</small><?php endif; ?></strong><span><?=number_format($t[$key])?> · <?=escape(consent_rate_text($rate))?></span></div>
-        <progress class="consent-bar" max="100" value="<?=$rate??0?>" aria-label="<?=escape($label)?>"></progress>
+        <?php if ($rate!==null): ?><progress class="consent-bar" max="100" value="<?=$rate?>" aria-label="<?=escape($label)?>"></progress><?php endif; ?>
         <span class="small-muted"><?=escape($compare?consent_rate_delta($rate,consent_percentage($p[$key],$p['total'])):'Previous period coverage unknown')?></span></div>
       <?php endforeach; ?><p class="small-muted">Advertising preference does not activate advertising. Category rates include legacy events with recorded category flags.</p></section>
     </div>
