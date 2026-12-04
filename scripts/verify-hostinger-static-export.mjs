@@ -103,7 +103,10 @@ for (const value of urlStrings) {
   if (url.pathname === "/about-me/") {
     verifyAboutCollagePreload(html, root);
   } else {
-    assert(!html.includes('data-about-collage-preload="'), "Collage preload leaked: " + url.pathname);
+    assert(
+      !html.includes('data-about-collage-preload="'),
+      "Collage preload leaked: " + url.pathname,
+    );
   }
   const canonicalLinks = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)].map(
     (match) => match[0],
