@@ -5,11 +5,15 @@ on:
     paths:
       - "admin-app/private/bin/database-backup*"
       - "admin-app/tests/database-backup.sh"
+      - "admin-app/tests/backup-storage-validation.php"
+      - "admin-app/private/src/BackupStorage.php"
       - ".github/workflows/admin-database-backup.yml"
   pull_request:
     paths:
       - "admin-app/private/bin/database-backup*"
       - "admin-app/tests/database-backup.sh"
+      - "admin-app/tests/backup-storage-validation.php"
+      - "admin-app/private/src/BackupStorage.php"
       - ".github/workflows/admin-database-backup.yml"
   workflow_dispatch:
 permissions:
@@ -48,6 +52,7 @@ jobs:
           bash -n admin-app/private/bin/database-backup.sh
           bash -n admin-app/tests/database-backup.sh
           command -v mysqldump || command -v mariadb-dump
+          php admin-app/tests/backup-storage-validation.php
           bash admin-app/tests/database-backup.sh
   hostinger:
     name: Hostinger schema-only compatibility probe (no deployment)

@@ -3,8 +3,9 @@ set -euo pipefail
 umask 077
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
-mkdir -m 700 "$tmp/private-admin" "$tmp/private-admin/bin" "$tmp/public_html"
-cp admin-app/private/bin/database-backup{.sh,-helper.php} "$tmp/private-admin/bin/"
+mkdir -m 700 "$tmp/private-admin" "$tmp/private-admin/bin" "$tmp/private-admin/src" "$tmp/public_html"
+cp admin-app/private/bin/database-backup{.sh,-helper.php,-prune.php} "$tmp/private-admin/bin/"
+cp admin-app/private/src/BackupStorage.php "$tmp/private-admin/src/"
 cat > "$tmp/private-admin/config.php" <<'PHP'
 <?php
 return ['db_dsn'=>'mysql:host=127.0.0.1;port=3306;dbname=ith_backup_fixture;charset=utf8mb4','db_user'=>'root','db_password'=>'ci-only-password'];
@@ -31,10 +32,16 @@ grep -qi '00FF4142' "$tmp/fixture.sql"
 php -r '$m=json_decode(file_get_contents($argv[1]."/manifest.json"),true,512,JSON_THROW_ON_ERROR);$f=$argv[1]."/database.sql.gz";if($m["sha256"]!==hash_file("sha256",$f)||$m["bytes"]!==filesize($f)||$m["base_tables"]!==1)exit(1);' "$bundle"
 # A held lock must prevent a second publication.
 ( flock -n 9; if bash "$entry" --backup; then exit 1; fi ) 9>"$root/.lock"
+# Scheduled invocation is idempotent for the same UTC date.
+bash "$entry" --scheduled
+bash "$entry" --scheduled
+test "$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l)" = 2
+bash "$entry" --pre-schema
+test "$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l)" = 3
 # Broken credentials: no second bundle or staged credential file.
 sed -i 's/ci-only-password/incorrect-fixture-password/' "$tmp/private-admin/config.php"
 if bash "$entry" --backup; then exit 1; fi
-test "$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l)" = 1
+test "$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l)" = 3
 # Refuse a symlink from private backup storage into public_html.
 mv "$root" "$tmp/retained"
 ln -s "$tmp/public_html" "$root"

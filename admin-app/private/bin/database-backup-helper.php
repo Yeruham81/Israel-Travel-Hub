@@ -19,9 +19,29 @@ function backupWrite(string $path, string $content): void {
     } finally { fclose($file); }
 }
 try {
-    if ($argc !== 4) throw new RuntimeException('Invalid arguments');
+    if ($argc < 4 || $argc > 5) throw new RuntimeException('Invalid arguments');
     [, $action, $private, $stage] = $argv;
+    $kind=$argv[4]??"manual";
+    if (!in_array($kind,["manual","scheduled","pre-schema"],true)) throw new RuntimeException("Invalid backup kind");
     umask(0077);
+    if ($action==='storage') {
+        require_once dirname(__DIR__).'/src/BackupStorage.php';
+        if (realpath($private)!==$private || basename($private)!=='private-admin'
+            || $stage!==dirname($private).'/private-admin-db-backups') throw new RuntimeException('Unsafe path');
+        $inventory=\ITH\Admin\backup_inventory($stage);
+        if ($kind==='scheduled') {
+            foreach ($inventory['rows'] as $r) {
+                if ($r['kind']==='scheduled' && $r['date']->format('Y-m-d')===gmdate('Y-m-d')
+                    && \ITH\Admin\backup_integrity($stage,$r)) {
+                    echo "SKIP\n"; exit(0);
+                }
+            }
+        }
+        $config=require $private.'/config.php';
+        $limit=\ITH\Admin\backup_storage_limit($stage,$inventory,$config);
+        if ($limit<1048576) throw new RuntimeException('Insufficient backup storage');
+        echo $limit."\n"; exit(0);
+    }
     if (realpath($private) !== $private || basename($private) !== 'private-admin'
         || !is_dir($stage) || realpath($stage) !== $stage
         || !in_array(dirname($stage), [$private, dirname($private).'/private-admin-db-backups'], true)
@@ -86,7 +106,7 @@ try {
     if ($size === false || $size < 20 || $hash === false || $count < 1)
         throw new RuntimeException('Incomplete backup');
     backupWrite($stage.'/manifest.json', json_encode([
-        'format_version'=>1, 'type'=>'database', 'kind'=>'manual',
+        'format_version'=>1, 'type'=>'database', 'kind'=>$kind,
         'created_at'=>gmdate('Y-m-d\TH:i:s\Z'), 'file'=>'database.sql.gz',
         'compression'=>'gzip', 'bytes'=>$size, 'sha256'=>$hash, 'base_tables'=>$count,
     ], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR)."\n");

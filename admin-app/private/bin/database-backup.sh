@@ -11,9 +11,15 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 fail() { printf 'Database backup: %s\n' "$1" >&2; exit 1; }
-[[ $# -ge 1 && $# -le 2 ]] || fail 'use --check or --backup'
+[[ $# -ge 1 && $# -le 2 ]] || fail 'use --check, --backup, --scheduled or --pre-schema'
 mode="$1"
-[[ "$mode" == --check || "$mode" == --backup ]] || fail 'invalid mode'
+kind=manual
+case "$mode" in
+  --check|--backup) ;;
+  --scheduled) kind=scheduled; mode=--backup ;;
+  --pre-schema) kind=pre-schema; mode=--backup ;;
+  *) fail 'invalid mode' ;;
+esac
 script_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
 private="$(cd -- "$script_dir/.." && pwd -P)"
 # Only the temporary Hostinger compatibility probe may supply a deployed config path.
@@ -50,6 +56,13 @@ if [[ "$mode" == --backup ]]; then
   [[ ! -L "$root/.lock" && ( ! -e "$root/.lock" || -f "$root/.lock" ) ]] || fail 'unsafe lock'
   exec 9>"$root/.lock"
   flock -n 9 || fail 'another database backup is running'
+  limit="$(php -d display_errors=0 -d log_errors=0 "$script_dir/database-backup-helper.php" storage "$private" "$root" "$kind" 2>/dev/null)" ||
+    fail 'storage limit reached, unavailable or requires review'
+  if [[ "$limit" == SKIP ]]; then
+    printf 'Database backup: already completed for current UTC day.\n'
+    exit 0
+  fi
+  [[ "$limit" =~ ^[0-9]+$ && "$limit" -ge 1048576 ]] || fail 'invalid storage limit'
   stage="$(mktemp -d "$root/.db-backup-XXXXXXXXXXXX")"
 else
   # Temporary mode-0700 working directory, removed even on failure; no retained backup.
@@ -75,7 +88,7 @@ if [[ "$help" == *--no-login-paths* ]]; then defaults+=(--no-login-paths); fi
 if [[ "$mode" == --check ]]; then flags+=(--no-data); fi
 # No SQL in logs, artifacts or GitHub; gzip directly without a plaintext SQL file.
 if ! HOME="$stage" "$dump" "${defaults[@]}" "${flags[@]}" "$database" 2>"$stage/dump-error" |
-     gzip -c > "$stage/database.sql.gz"; then
+     ( if [[ "$mode" == --backup ]]; then ulimit -f "$((limit / 1024))"; fi; gzip -c ) > "$stage/database.sql.gz"; then
   # Fixed diagnostic categories only; raw stderr may contain sensitive identifiers.
   if grep -Eqi 'unknown (option|variable)|unrecognized option|unknown argument' "$stage/dump-error"; then
     fail 'native dump rejected a client option'
@@ -92,7 +105,7 @@ fi
 rm -f -- "$stage/dump-error"
 rm -f -- "$stage/client.cnf" "$stage/database-name"
 gzip -t "$stage/database.sql.gz" 2>/dev/null || fail 'gzip integrity check failed'
-php -d display_errors=0 -d log_errors=0 "$helper" manifest "$private" "$stage" >/dev/null 2>&1 ||
+php -d display_errors=0 -d log_errors=0 "$helper" manifest "$private" "$stage" "$kind" >/dev/null 2>&1 ||
   fail 'manifest or checksum creation failed'
 rm -f -- "$stage/table-count"
 if [[ "$mode" == --check ]]; then
@@ -107,3 +120,4 @@ id="db-$(date -u +%Y%m%dT%H%M%SZ)-$suffix"
 mv -T -- "$stage" "$root/$id" || fail 'atomic publication failed'
 stage=""
 printf 'Database backup: PASS (private bundle created and gzip checked).\n'
+php -d display_errors=0 -d log_errors=0 "$script_dir/database-backup-prune.php" "$id"
