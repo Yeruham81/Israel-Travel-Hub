@@ -1,0 +1,416 @@
+name: Post-optimization LCP inventory (read only)
+on:
+  push:
+    branches: [audit/post-optimization-lcp]
+    paths: [".github/workflows/audit-post-optimization-lcp.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: post-optimization-lcp
+  cancel-in-progress: false
+
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      CHROME_PATH: /usr/bin/google-chrome
+      NODE_PATH: /tmp/sitewide-tools/node_modules
+      SHARD: ${{ matrix.shard }}
+      ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Build current production export
+        run: |
+          mkdir -p evidence
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+      - name: Serve compressed static build and prepare browser
+        run: |
+          npm install --prefix /tmp/sitewide-tools --no-audit --no-fund playwright@1.56.1
+          cat > /tmp/sitewide-server.cjs <<'JS'
+          const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
+          const root=path.resolve('.output/public');
+          const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'application/xml','.svg':'image/svg+xml','.webp':'image/webp','.avif':'image/avif','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.ico':'image/x-icon','.txt':'text/plain'};
+          const compressed=new Map();
+          http.createServer((req,res)=>{
+            try{
+              if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
+              const u=new URL(req.url,'http://localhost');
+              const name=decodeURIComponent(u.pathname);
+              let file=path.resolve(root,'.'+name);
+              if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+              if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+              const type=types[path.extname(file)]||'application/octet-stream';
+              const raw=fs.readFileSync(file);
+              const zip=/^text\/|json|xml|svg/.test(type)&&raw.length>1024&&/\bgzip\b/.test(req.headers['accept-encoding']||'');
+              let body=raw;
+              if(zip){if(!compressed.has(file))compressed.set(file,z.gzipSync(raw,{level:6}));body=compressed.get(file);}
+              const headers={'Content-Type':type,'Content-Length':body.length,'Vary':'Accept-Encoding','Cache-Control':'public, max-age=0'};
+              if(zip)headers['Content-Encoding']='gzip';
+              res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:body);
+            }catch{res.writeHead(404).end('Not found');}
+          }).listen(4173,'127.0.0.1');
+          JS
+          nohup node /tmp/sitewide-server.cjs > evidence/server.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS --compressed "$ORIGIN/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --compressed "$ORIGIN/" -o /dev/null
+          python3 - <<'PY'
+          import json,xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          root=ET.parse('.output/public/sitemap.xml').getroot()
+          urls=[e.text for e in root.findall('.//{*}loc')]
+          assert urls and len(urls)==len(set(urls))
+          assert all(urlsplit(u).scheme=='https' and urlsplit(u).netloc=='www.israel-taxi.com' and not urlsplit(u).query for u in urls)
+          paths=[urlsplit(u).path for u in urls]
+          open('evidence/pages.json','w').write(json.dumps(paths))
+          print('Sitemap pages:',len(paths))
+          PY
+      - name: Two independent mobile measurements of every assigned page
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs'),path=require('node:path');
+          const {chromium}=require('playwright');
+          const origin=process.env.ORIGIN,shard=Number(process.env.SHARD);
+          const all=JSON.parse(fs.readFileSync('evidence/pages.json'));
+          const pages=all.filter((_,i)=>i%4===shard),rows=[];
+          const group=p=>p==='/'?'home':p.split('/')[1];
+          const round=x=>Math.round(x);
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
+            try{
+              for(let pass=1;pass<=2;pass++){
+                for(const p of (pass===1?pages:pages.slice().reverse())){
+                  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+                  const page=await ctx.newPage(),errors=[],requests=[];
+                  const row={path:p,group:group(p),pass,shard,status:'failed'};
+                  try{
+                    await ctx.route('**/*',route=>{
+                      const u=new URL(route.request().url());
+                      if(u.origin!==origin||u.pathname.startsWith('/api/')||!['GET','HEAD'].includes(route.request().method()))return route.abort();
+                      return route.continue();
+                    });
+                    page.on('pageerror',e=>errors.push(String(e)));
+                    const cdp=await ctx.newCDPSession(page);
+                    await cdp.send('Network.enable');
+                    await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+                    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+                    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+                    const ids=new Map();
+                    cdp.on('Network.requestWillBeSent',e=>{
+                      if(!e.request.url.startsWith(origin+'/'))return;
+                      const r={url:e.request.url,type:e.type,priority:e.request.initialPriority,start:e.timestamp,initiator:e.initiator?.type};
+                      ids.set(e.requestId,r);requests.push(r);
+                    });
+                    cdp.on('Network.resourceChangedPriority',e=>{const r=ids.get(e.requestId);if(r)r.finalPriority=e.newPriority;});
+                    cdp.on('Network.responseReceived',e=>{const r=ids.get(e.requestId);if(r){r.http=e.response.status;r.headers=e.response.headers;}});
+                    cdp.on('Network.loadingFinished',e=>{const r=ids.get(e.requestId);if(r){r.end=e.timestamp;r.wireBytes=e.encodedDataLength;}});
+                    await page.addInitScript(()=>{
+                      window.__audit={lcp:[],longtasks:[],shifts:[]};
+                      new PerformanceObserver(list=>{for(const e of list.getEntries()){
+                        const el=e.element,r=el?.getBoundingClientRect();
+                        window.__audit.lcp.push({time:e.startTime,url:e.url,tag:el?.tagName,text:el?.tagName==='IMG'?el.alt:el?.textContent?.trim().slice(0,140),size:e.size,selected:el?.currentSrc,loading:el?.loading,priority:el?.fetchPriority,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height}:null});
+                      }}).observe({type:'largest-contentful-paint',buffered:true});
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__audit.longtasks.push({start:e.startTime,duration:e.duration});}).observe({type:'longtask',buffered:true});
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__audit.shifts.push({time:e.startTime,value:e.value});}).observe({type:'layout-shift',buffered:true});
+                    });
+                    const resp=await page.goto(origin+p,{waitUntil:'domcontentloaded',timeout:90000});
+                    if(resp?.status()!==200||page.url()!==origin+p)throw Error('Unexpected page/status '+resp?.status());
+                    await page.waitForFunction(()=>performance.now()>=15000,{},{timeout:35000});
+                    const data=await page.evaluate(()=>({
+                      ...window.__audit,observedUntil:performance.now(),title:document.querySelector('h1')?.textContent,
+                      nav:performance.getEntriesByType('navigation')[0]?.toJSON(),
+                      paints:performance.getEntriesByType('paint').map(e=>e.toJSON()),
+                      resources:performance.getEntriesByType('resource').map(e=>e.toJSON()),
+                      preloads:[...document.querySelectorAll('link[rel="preload"],link[rel="modulepreload"],link[rel="stylesheet"]')].map(l=>({rel:l.rel,as:l.as,href:l.getAttribute('href'),media:l.media,imagesrcset:l.getAttribute('imagesrcset'),imagesizes:l.getAttribute('imagesizes')})),
+                      images:[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.width>0;}).map(i=>({url:i.currentSrc,loading:i.loading,priority:i.fetchPriority,sizes:i.sizes,srcset:i.srcset}))
+                    }));
+                    if(!data.title||!data.nav||!data.lcp.length)throw Error('Missing content or LCP');
+                    const lcp=data.lcp.at(-1),nav=data.nav,rs=data.resources;
+                    const resource=lcp.url?rs.find(r=>r.name===lcp.url):null;
+                    const ttfb=nav.responseStart;
+                    const phases=resource&&resource.responseEnd<=lcp.time+5?{ttfb,loadDelay:Math.max(0,resource.startTime-ttfb),loadDuration:Math.max(0,resource.responseEnd-Math.max(ttfb,resource.startTime)),renderDelay:Math.max(0,lcp.time-Math.max(ttfb,resource.responseEnd))}:!lcp.url?{ttfb,loadDelay:0,loadDuration:0,renderDelay:Math.max(0,lcp.time-ttfb)}:null;
+                    const early=rs.filter(r=>r.startTime<=lcp.time);
+                    const css=rs.filter(r=>/\.css(?:$|\?)/.test(r.name));
+                    const scripts=early.filter(r=>/\.m?js(?:$|\?)/.test(r.name));
+                    const fonts=rs.filter(r=>/\.woff2?(?:$|\?)/.test(r.name));
+                    const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+                    let cls=0,start=0,last=0,total=0;
+                    for(const s of data.shifts){if(s.time-last>1000||s.time-start>5000){start=s.time;total=0;}total+=s.value;last=s.time;cls=Math.max(cls,total);}
+                    Object.assign(row,{status:'ok',lcpMs:round(lcp.time),fcpMs:round(data.paints.find(x=>x.name==='first-contentful-paint')?.startTime??0),cls,lcpTag:lcp.tag,lcpText:lcp.text,lcpUrl:lcp.url,lcpBytes:resource?.encodedBodySize??null,lcpLoading:lcp.loading,lcpPriority:lcp.priority,phases:phases&&Object.fromEntries(Object.entries(phases).map(([k,v])=>[k,round(v)])),htmlBytes:nav.encodedBodySize,htmlDecodedBytes:nav.decodedBodySize,cssBytes:sum(css,'encodedBodySize'),cssDecodedBytes:sum(css,'decodedBodySize'),cssEnd:round(Math.max(0,...css.map(r=>r.responseEnd))),fontBytes:sum(fonts,'encodedBodySize'),fontEnd:round(Math.max(0,...fonts.map(r=>r.responseEnd))),jsRequestedBytes:sum(scripts,'encodedBodySize'),earlyRequests:early.length,modulePreloads:data.preloads.filter(l=>l.rel==='modulepreload').length,preloadFonts:data.preloads.filter(l=>l.as==='font').length,longTaskMs:round(data.longtasks.filter(t=>t.start<lcp.time).reduce((s,t)=>s+t.duration,0)),lcpCandidates:data.lcp.length,observedUntil:round(data.observedUntil),errors:errors.length});
+                    const name=p==='/'?'home':p.replace(/^\/|\/$/g,'').replaceAll('/','--');
+                    fs.writeFileSync('evidence/'+name+'-'+pass+'.json',JSON.stringify({row,data,requests,errors},null,2));
+                  }catch(e){row.error=String(e);}
+                  finally{rows.push(row);console.log('SITEWIDE_SAMPLE '+JSON.stringify(row));fs.writeFileSync('evidence/samples.json',JSON.stringify(rows,null,2));await ctx.close();}
+                }
+              }
+            }finally{await browser.close();}
+            console.log('Coverage '+rows.filter(r=>r.status==='ok').length+'/'+pages.length*2);
+            if(rows.some(r=>r.status!=='ok'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Retain shard evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitewide-local-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  deployed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_SHA: a8d576a98e9e76dc27b854468f27c3e1905685fa
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Confirm the exact production deployment and live preload markers
+        run: |
+          mkdir -p deployment-evidence
+          python3 - <<'PY'
+          import json,os,subprocess,time,urllib.request,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          target=os.environ['EXPECTED_SHA']; repo=os.environ['GITHUB_REPOSITORY']
+          origin='https://www.israel-taxi.com'
+          class Hints(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.links=[];self.h1=False;self.canonical=None
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='h1':self.h1=True
+                  if tag=='link':
+                      if a.get('rel')=='canonical':self.canonical=a.get('href')
+                      if 'data-travel-blog-preload' in a:self.links.append(a)
+          for i in range(80):
+              runs=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/workflows/deploy-hostinger-premium.yml/runs?branch=main&per_page=20']))
+              completed=[r for r in runs['workflow_runs'] if r['status']=='completed' and r['conclusion']=='success']
+              if completed and completed[0]['head_sha']!=target:
+                  if any(r['head_sha']==target for r in completed[1:]):raise SystemExit('A newer production deployment superseded the audit target')
+              if completed and completed[0]['head_sha']==target:
+                  try:
+                      with urllib.request.urlopen(origin+'/travel-blog/',timeout=30) as res:
+                          assert res.status==200; h=Hints();h.feed(res.read().decode('utf-8'))
+                      assert h.h1 and h.canonical==origin+'/travel-blog/'
+                      assert len(h.links)==4 and all(l.get('fetchpriority')=='high' for l in h.links)
+                      assert sum(l.get('media')=='(max-width: 639px)' for l in h.links)==1
+                      assert sum(l.get('media')=='(min-width: 1280px)' for l in h.links)==3
+                      proof={'sha':target,'deploymentRun':completed[0]['id'],'markers':h.links}
+                      Path('deployment-evidence/proof.json').write_text(json.dumps(proof,indent=2))
+                      break
+                  except Exception as e:
+                      print('Deployment succeeded; live marker check pending:',str(e),flush=True)
+              time.sleep(15)
+          else:raise SystemExit('Exact deployed version could not be verified; public audit withheld')
+          expected=[e.text for e in ET.parse('public/sitemap.xml').getroot().findall('.//{*}loc')]
+          assert len(expected)==len(set(expected)) and len(expected)==120
+          with urllib.request.urlopen(origin+'/sitemap.xml',timeout=30) as res:
+              actual=[e.text for e in ET.fromstring(res.read()).findall('.//{*}loc')]
+          assert set(actual)==set(expected),'Live sitemap differs from audited build'
+          assert all(urlsplit(u).scheme=='https' and urlsplit(u).netloc=='www.israel-taxi.com' and not urlsplit(u).query for u in actual)
+          Path('deployment-evidence/urls.json').write_text(json.dumps(expected))
+          print('Verified deployment',proof['deploymentRun'],'and',len(expected),'public sitemap URLs')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deployment-evidence
+          path: deployment-evidence/
+          retention-days: 30
+
+  public-lighthouse:
+    needs: deployed
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        profile: [mobile, desktop]
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+      PROFILE: ${{ matrix.profile }}
+      SHARD: ${{ matrix.shard }}
+      GH_TOKEN: ${{ github.token }}
+      EXPECTED_SHA: a8d576a98e9e76dc27b854468f27c3e1905685fa
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: deployment-evidence
+          path: deployment-evidence
+      - name: Install pinned Lighthouse
+        run: npm install --prefix /tmp/lcp-lighthouse --no-audit --no-fund lighthouse@13.6.0
+      - name: Audit every assigned public page and retest slow or borderline pages
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json,os,subprocess,time,statistics,urllib.request
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          profile=os.environ['PROFILE']; shard=int(os.environ['SHARD'])
+          urls=json.loads(Path('deployment-evidence/urls.json').read_text())
+          pages=[u for i,u in enumerate(urls) if i%4==shard]
+          rows=[]; root=Path('evidence')
+          class Doc(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.canonical=None;self.h1=False
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='h1':self.h1=True
+                  if tag=='link' and a.get('rel')=='canonical':self.canonical=a.get('href')
+          def verify_deploy():
+              repo=os.environ['GITHUB_REPOSITORY']
+              runs=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/workflows/deploy-hostinger-premium.yml/runs?branch=main&per_page=20']))
+              completed=[r for r in runs['workflow_runs'] if r['status']=='completed' and r['conclusion']=='success']
+              assert completed and completed[0]['head_sha']==os.environ['EXPECTED_SHA'],'Production changed during audit'
+          def measure(url,rep):
+              row={'url':url,'path':urlsplit(url).path,'profile':profile,'rep':rep,'status':'failed'}
+              stem=('home' if row['path']=='/' else row['path'].strip('/').replace('/','--'))+'-'+str(rep)
+              file=root/(stem+'.json')
+              try:
+                  with urllib.request.urlopen(url,timeout=25) as res:
+                      doc=Doc();doc.feed(res.read().decode('utf-8'))
+                      assert res.status==200 and res.url==url and doc.canonical==url and doc.h1,'Unexpected document or challenge'
+                  cmd=['/tmp/lcp-lighthouse/node_modules/.bin/lighthouse',url,'--only-categories=performance','--throttling-method=simulate','--output=json','--output-path='+str(file),'--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--max-wait-for-load=45000','--quiet','--blocked-url-patterns=*google-analytics.com/*,*googletagmanager.com/*,*analytics.google.com/*']
+                  if profile=='desktop':cmd.append('--preset=desktop')
+                  proc=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
+                  if proc.returncode:raise ValueError(proc.stderr[-1200:])
+                  report=json.loads(file.read_text());audits=report['audits'];settings=report['configSettings']
+                  assert not report.get('runtimeError'),str(report.get('runtimeError'))
+                  assert report.get('finalDisplayedUrl',report.get('finalUrl'))==url,'Redirected Lighthouse navigation'
+                  assert settings.get('formFactor')==profile and settings.get('throttlingMethod')=='simulate'
+                  net=audits.get('network-requests',{}).get('details',{}).get('items',[])
+                  document=[r for r in net if r.get('url')==url and r.get('resourceType')=='Document']
+                  if document:assert all(r.get('statusCode')==200 for r in document),'Unexpected Lighthouse HTTP response'
+                  def val(k):return audits.get(k,{}).get('numericValue')
+                  lcp=val('largest-contentful-paint')
+                  assert isinstance(lcp,(float,int)) and lcp>0,'No valid LCP'
+                  row.update(status='ok',lcpMs=round(lcp),fcpMs=val('first-contentful-paint'),cls=val('cumulative-layout-shift'),tbtMs=val('total-blocking-time'),ttfbMs=val('server-response-time'),score=report['categories']['performance']['score'],lighthouseVersion=report['lighthouseVersion'],warnings=report.get('runWarnings',[]),lcpBreakdown=audits.get('lcp-breakdown-insight',{}).get('details'),lcpDiscovery=audits.get('lcp-discovery-insight',{}).get('details'),documentStatus=[r.get('statusCode') for r in document])
+              except Exception as e:row['error']=str(e)[:1600]
+              rows.append(row)
+              print('PUBLIC_LCP '+json.dumps({k:v for k,v in row.items() if k not in ('lcpBreakdown','lcpDiscovery')}),flush=True)
+              (root/'samples.json').write_text(json.dumps(rows,indent=2))
+              time.sleep(1)
+              return row
+          verify_deploy()
+          for url in pages:measure(url,1)
+          verify_deploy()
+          first=[r for r in rows if r['status']=='ok']
+          # Retest all above 2.2 s, plus the five slowest in each shard and any failed first visit.
+          candidates={r['url'] for r in first if r['lcpMs']>=2200}
+          candidates.update(r['url'] for r in sorted(first,key=lambda r:r['lcpMs'],reverse=True)[:5])
+          candidates.update(r['url'] for r in rows if r['status']!='ok')
+          for rep in (2,3):
+              for url in pages:
+                  if url in candidates:measure(url,rep)
+              verify_deploy()
+          assert all(any(r['url']==u and r['status']=='ok' for r in rows) for u in pages),'Incomplete valid public coverage'
+          print('Public coverage:',len(pages),'pages,',len(rows),'measurements; repeated:',len(candidates))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-lcp-${{ matrix.profile }}-${{ matrix.shard }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
+
+  summarize:
+    needs: [local, public-lighthouse]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: collected
+      - name: Rank public pages and compare local measurements
+        run: |
+          mkdir -p summary
+          python3 - <<'PY'
+          import json,csv,statistics as st
+          from pathlib import Path
+          from collections import defaultdict,Counter
+          from urllib.parse import urlsplit
+          root=Path('collected'); out=Path('summary')
+          expected=set()
+          for p in root.glob('sitewide-local-*/pages.json'):expected.update(json.loads(p.read_text()))
+          local=defaultdict(list); public=defaultdict(list)
+          for p in root.glob('sitewide-local-*/samples.json'):
+              for r in json.loads(p.read_text()):
+                  if r['status']=='ok':local[r['path']].append(r)
+          for p in root.glob('public-lcp-*/samples.json'):
+              for r in json.loads(p.read_text()):public[(r['profile'],r['path'])].append(r)
+          rank=[]
+          for (profile,path),rows in public.items():
+              g=[r for r in rows if r['status']=='ok']
+              if not g:continue
+              vals=[r['lcpMs'] for r in g]; med=round(st.median(vals))
+              initial=next((r['lcpMs'] for r in g if r['rep']==1),None)
+              if path=='/':state='homepage-excluded'
+              elif len(vals)==3 and min(vals)>2500:state='persistent-poor' if med>4000 else 'persistent-needs-improvement'
+              elif len(vals)>=2 and med>2500:state='variable-needs-review'
+              elif max(vals)>2500:state='isolated-high'
+              elif len(vals)==1 and med>=2200:state='unconfirmed-borderline'
+              elif med>=2200:state='borderline'
+              else:state='good'
+              l=local.get(path,[])
+              item={'profile':profile,'path':path,'classification':state,'publicMedianMs':med,'publicSamplesMs':vals,'publicInitialMs':initial,'validSamples':len(vals),'attempts':len(rows),'spreadMs':max(vals)-min(vals),'localMobileMedianMs':round(st.median(r['lcpMs'] for r in l)) if l else None,'localLcpBytes':round(st.median(r['lcpBytes'] for r in l if r.get('lcpBytes') is not None)) if any(r.get('lcpBytes') is not None for r in l) else None,'localElement':l[0].get('lcpTag') if l else None,'localResource':l[0].get('lcpUrl') if l else None}
+              rank.append(item)
+          rank.sort(key=lambda r:(r['profile'],-r['publicMedianMs'],r['path']))
+          (out/'ranking.json').write_text(json.dumps(rank,indent=2))
+          if rank:
+              with (out/'ranking.csv').open('w',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(rank[0]));w.writeheader();w.writerows(rank)
+          lines=['# Post-optimization LCP inventory','Public Lighthouse simulated lab metrics, not Google PSI or CrUX. Local mobile uses the prior CDP test. Homepage excluded from recommendations.','',f'Local paired coverage: {sum(len(g)==2 for g in local.values())}/{len(expected)}.']
+          for profile in ['mobile','desktop']:
+              group=[r for r in rank if r['profile']==profile]
+              lines+=['',f'## {profile}: {len(group)}/{len(expected)} pages',str(Counter(r['classification'] for r in group)),'| Page | Public LCP ms | Samples ms | Local mobile LCP ms | Classification |','|---|---:|---|---:|---|']
+              for r in group:
+                  lines.append('| '+' | '.join(str(r[k]) for k in ['path','publicMedianMs','publicSamplesMs','localMobileMedianMs','classification'])+' |')
+                  print('LCP_RANK '+json.dumps(r))
+          report='\n'.join(lines)+'\n';(out/'report.md').write_text(report);print(report)
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'],'a') as f:f.write(report)
+          assert len(expected)==120 and all(len(local[p])==2 and {r['pass'] for r in local[p]}=={1,2} for p in expected),'Incomplete local coverage'
+          assert {(r['profile'],r['path']) for r in rank}=={(profile,p) for profile in ['mobile','desktop'] for p in expected},'Incomplete public coverage'
+          assert all(r['validSamples']==3 for r in rank if r['attempts']==3),'Some repeated public measurements failed'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: post-optimization-lcp-summary
+          path: summary/
+          if-no-files-found: warn
+          retention-days: 30
