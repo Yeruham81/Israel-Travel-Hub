@@ -34,9 +34,8 @@ function config(): array {
     return $config = $data;
 }
 
-function db(): PDO {
-    static $db = null;
-    if ($db !== null) return $db;
+/** Open an independent connection with the same session/security settings. */
+function db_new_connection(): PDO {
     $cfg = config();
     $db = new PDO((string) $cfg['db_dsn'], (string) $cfg['db_user'], (string) $cfg['db_password'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
@@ -45,6 +44,12 @@ function db(): PDO {
     ]);
     // All stored timestamps use UTC; convert only when presenting them.
     $db->exec("SET time_zone = '+00:00'");
+    return $db;
+}
+
+function db(): PDO {
+    static $db = null;
+    if ($db === null) $db = db_new_connection();
     return $db;
 }
 

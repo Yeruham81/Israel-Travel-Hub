@@ -281,3 +281,17 @@ reported through Brevo. The engine does not recursively alert on itself.
 Cron installation, production credentials, actual email receipt and live
 scheduled execution are not verified by CI or by this PR. The legacy FX
 GitHub writer is unchanged pending verified Hostinger FX execution.
+
+## Task-completion database connection
+
+Long scheduled CLI tasks may outlive a short MySQL session idle timeout.
+Task completion now uses an independent, nonpersistent connection with the
+same PDO options and UTC session timezone as the shared connection. It checks
+that exactly one matching running record was updated. It neither reconnects
+an application transaction nor retries the actual task. Telemetry failures
+remain best effort and do not change the task outcome or exit status.
+Historical interrupted records are not rewritten. A genuine new scheduled
+completion is required to resolve an active missing-completion alert.
+The MySQL integration test expires the original connection on a CI-only
+database, verifies the disconnect and checks all supported terminal outcomes.
+No changes to Cron, server timeouts, index collection or database schema.
