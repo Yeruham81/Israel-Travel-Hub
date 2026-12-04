@@ -1,11 +1,11 @@
 {
   "rates": {
     "sourceId": "fx-bank-of-israel",
-    "publishedAt": "2026-12-02",
-    "checkedAt": "2026-12-03T12:39:56.475Z",
+    "publishedAt": "2026-12-03",
+    "checkedAt": "2026-12-04T08:18:25.727Z",
     "ilsPerUnit": {
-      "USD": 3.258,
-      "EUR": 3.5407
+      "USD": 3.27,
+      "EUR": 3.5405
     }
   },
   "status": "fresh"
