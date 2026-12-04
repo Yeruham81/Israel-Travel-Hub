@@ -41,6 +41,7 @@ jobs:
       # No external editorial CMS fetch is required for this deployment.
       VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN }}
       VITE_INDEXABLE: ${{ vars.HOSTINGER_INDEXABLE || 'false' }}
+      VITE_CONSENT_LEDGER_ENABLED: ${{ vars.HOSTINGER_CONSENT_LEDGER_ENABLED || 'false' }}
       TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
       HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
