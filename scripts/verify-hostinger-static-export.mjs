@@ -14,6 +14,7 @@ import { verifyImageAlts } from "./verify-image-alts.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
+import { execFileSync } from "node:child_process";
 import { auditFareExport } from "./admin/verify-airport-fare-html.mjs";
 import { readFares } from "./admin/fare-registry.mjs";
 
@@ -73,6 +74,11 @@ assert(existsSync(join(root, "index.html")), "Missing root index.html");
 const xml = readFileSync("public/sitemap.xml", "utf8");
 const urlStrings = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert(urlStrings.length >= 50, "Suspiciously small sitemap");
+// Run the independent JSDOM audit in a fresh process to keep its heap separate
+// from the other full-site HTML and schema audits in this verifier.
+execFileSync(process.execPath, ["scripts/guide-hero-preload.mjs", root, "--verify-only"], {
+  stdio: "inherit",
+});
 const paths = new Set();
 for (const value of urlStrings) {
   const url = new URL(value);
