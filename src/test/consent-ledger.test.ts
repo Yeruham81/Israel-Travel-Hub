@@ -65,12 +65,12 @@ describe("consent receipts", () => {
         "/",
       ),
     ).toMatchObject({ eventType: "change", revokedMask: 0 });
-    expect(
-      consentReceipt(id, ALL_CATEGORIES, "accept_all", previous, false, "/").eventType,
-    ).toBe("renewal");
-    expect(
-      consentReceipt(id, NECESSARY_ONLY, "essential_only", null, true, "/").eventType,
-    ).toBe("renewal");
+    expect(consentReceipt(id, ALL_CATEGORIES, "accept_all", previous, false, "/").eventType).toBe(
+      "renewal",
+    );
+    expect(consentReceipt(id, NECESSARY_ONLY, "essential_only", null, true, "/").eventType).toBe(
+      "renewal",
+    );
   });
 
   it("recognises expired valid preferences without granting permission", () => {
