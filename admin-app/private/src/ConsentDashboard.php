@@ -63,10 +63,10 @@ function consent_dashboard_load(PDO $pdo,array $range): array {
     $cols="COUNT(e.id) AS total,
         COALESCE(SUM(e.consent_action IS NOT NULL),0) AS classified,
         COALESCE(SUM(e.id IS NOT NULL AND e.consent_action IS NULL),0) AS unknown";
-    foreach (CONSENT_ACTIONS as $key=>$label) $cols.=",COALESCE(SUM(e.consent_action='$key'),0) AS $key";
-    foreach (CONSENT_METRICS as $key=>$label) $cols.=",COALESCE(SUM(e.$key=1),0) AS $key";
-    foreach (CONSENT_TYPES as $key=>$label) $cols.=",COALESCE(SUM(e.event_type='$key'),0) AS $key";
-    foreach (array_keys(CONSENT_METRICS) as $i=>$key) $cols.=",COALESCE(SUM(e.event_type='withdrawal' AND (e.revoked_mask & ".(1<<$i).")<>0),0) AS revoked_$key";
+    foreach (CONSENT_ACTIONS as $key=>$label) $cols.=",COALESCE(SUM(e.consent_action='$key'),0) AS `$key`";
+    foreach (CONSENT_METRICS as $key=>$label) $cols.=",COALESCE(SUM(e.$key=1),0) AS `$key`";
+    foreach (CONSENT_TYPES as $key=>$label) $cols.=",COALESCE(SUM(e.event_type='$key'),0) AS `$key`";
+    foreach (array_keys(CONSENT_METRICS) as $i=>$key) $cols.=",COALESCE(SUM(e.event_type='withdrawal' AND (e.revoked_mask & ".(1<<$i).")<>0),0) AS `revoked_$key`";
     // Daily buckets use explicit UTC boundaries, so DST days can be 23 or 25 hours.
     $stmt=$pdo->prepare('SELECT d.day,'.$cols.' FROM ('.implode(' UNION ALL ',$dayBounds).') d LEFT JOIN admin_consent_events e
         ON e.recorded_at>=d.start_utc AND e.recorded_at<d.end_utc GROUP BY d.day ORDER BY d.day');
