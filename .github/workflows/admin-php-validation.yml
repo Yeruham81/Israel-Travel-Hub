@@ -45,6 +45,7 @@ jobs:
           grep -q "audit" admin-app/private/src/Actions.php
           php admin-app/tests/validation.php
           php admin-app/tests/consent-ledger-validation.php
+          php admin-app/tests/consent-dashboard-validation.php
       - name: Validate the canonical airport fare registry
         run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates
@@ -118,6 +119,9 @@ jobs:
           php -r 'require "admin-app/private/src/Core.php"; $p=\ITH\Admin\db(); if ((int)$p->query("SELECT COUNT(*) FROM admin_consent_events WHERE event_id=\"00000000-0000-4000-8000-000000000001\"")->fetchColumn()!==0 || (int)$p->query("SELECT COUNT(*) FROM admin_consent_events WHERE event_id=\"12345678-1234-4234-8234-123456789012\"")->fetchColumn()!==1 || (int)$p->query("SELECT COUNT(*) FROM admin_consent_rate_limits WHERE recorded_at < NOW()-INTERVAL 1 DAY")->fetchColumn()!==0) exit(1);'
       - name: Exercise public consent endpoint on temporary server
         run: bash admin-app/tests/consent-endpoint.sh
+
+      - name: Verify consent statistics against MySQL fixtures
+        run: php admin-app/tests/consent-dashboard-integration.php
 
       - name: Exercise exact supplied PHP quote bridge with mocked Brevo
         run: php admin-app/tests/quote-bridge-integration.php
