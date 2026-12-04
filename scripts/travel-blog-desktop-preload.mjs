@@ -52,10 +52,7 @@ function expectedLinks(doc, root) {
   // The mobile and desktop hints never apply at the same viewport width.
   const mobile = links[0].cloneNode();
   mobile.setAttribute("media", mobileMedia);
-  mobile.setAttribute(
-    "imagesizes",
-    cards[0].querySelector("img").getAttribute("sizes").slice(6),
-  );
+  mobile.setAttribute("imagesizes", cards[0].querySelector("img").getAttribute("sizes").slice(6));
   mobile.setAttribute(marker, "mobile-1");
   return [mobile, ...links];
 }
