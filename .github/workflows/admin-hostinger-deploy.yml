@@ -119,6 +119,10 @@ jobs:
             admin-app/private/bin/migrate-audit-trail.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/migrate-audit-trail.php"
           ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "if test -f '$PRIVATE/config.php'; then /usr/bin/php '$PRIVATE/bin/migrate-audit-trail.php'; fi"
+          rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            admin-app/private/bin/migrate-consent-ledger.php "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/bin/migrate-consent-ledger.php"
+          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "if test -f '$PRIVATE/config.php'; then /usr/bin/php '$PRIVATE/bin/migrate-consent-ledger.php'; fi"
           # Private code and schema never go under public_html.
           rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             admin-app/private/src/ "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST:$PRIVATE/src/"
