@@ -72,7 +72,7 @@ export async function sendConsentReceipt(
         cache: "no-store",
         redirect: "error",
         keepalive: true,
-        referrerPolicy: "no-referrer",
+        referrerPolicy: "origin",
         signal: AbortSignal.timeout(8000),
       });
       if (response.status < 500) return;
