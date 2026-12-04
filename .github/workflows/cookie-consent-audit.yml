@@ -85,6 +85,10 @@ jobs:
         env:
           NODE_PATH: /tmp/cookie-audit/node_modules
         run: node scripts/audit-cookie-consent.cjs
+      - name: Verify isolated production-config receipt transport
+        env:
+          NODE_PATH: /tmp/cookie-audit/node_modules
+        run: node scripts/audit-consent-ledger-browser.cjs
       - name: Show preview diagnostics on failure
         if: failure()
         run: test ! -f /tmp/cookie-vite.log || tail -100 /tmp/cookie-vite.log
