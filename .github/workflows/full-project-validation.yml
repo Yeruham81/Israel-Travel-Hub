@@ -107,6 +107,9 @@ jobs:
       - name: Test shared guide hero preloads
         run: node --test scripts/guide-hero-preload.test.mjs
 
+      - name: Test About Me desktop collage preload
+        run: node --test scripts/about-me-collage-preload.test.mjs
+
       - name: Test homepage modulepreload ordering
         run: node --test scripts/homepage-late-modulepreload.test.mjs
 

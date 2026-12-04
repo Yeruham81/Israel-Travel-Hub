@@ -43,6 +43,7 @@ fi
 node scripts/travel-blog-desktop-preload.mjs dist/client
 node scripts/homepage-late-modulepreload.mjs dist/client
 node scripts/guide-hero-preload.mjs dist/client
+node scripts/about-me-collage-preload.mjs dist/client
 mkdir -p .output/public
 cp -a dist/client/. .output/public/
 echo "Hostinger static build completed without detected render errors."
