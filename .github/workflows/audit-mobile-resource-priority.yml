@@ -4,6 +4,7 @@ on:
     branches: [audit/mobile-resource-priority]
     paths: [".github/workflows/audit-mobile-resource-priority.yml"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths: [".github/workflows/audit-mobile-resource-priority.yml"]
   workflow_dispatch:
