@@ -8,6 +8,10 @@ on:
         required: true
         default: "cee363eeb6a1286b8aaa9421b7663795d9b4469d"
         type: string
+      focused:
+        description: "Repeat a small resource sample instead of broad redirect audit"
+        type: boolean
+        default: true
   pull_request:
     branches: [main]
     paths:
@@ -39,12 +43,22 @@ jobs:
       - name: Offline diagnostics regression tests
         run: python scripts/test-cdn-cache-diagnostics.py
       - name: Collect public HTTP evidence
-        run: python scripts/cdn-cache-diagnostics.py --output cdn-report
+        env:
+          FOCUSED: ${{ github.event_name == 'pull_request' || inputs.focused }}
+        run: |
+          if [[ "$FOCUSED" == "true" ]]; then
+            python scripts/cdn-cache-diagnostics.py --output cdn-report --focused
+          else
+            python scripts/cdn-cache-diagnostics.py --output cdn-report
+          fi
       - name: Publish summary
         if: always()
         run: |
           if test -s cdn-report/cdn-summary.md; then
             cat cdn-report/cdn-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -s cdn-report/focused-cache.md; then
+            cat cdn-report/focused-cache.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -62,7 +76,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [baseline, target]
+        version: [baseline, target, target-repeat]
     env:
       CI: "true"
       HOSTINGER_STATIC_BUILD: "true"
@@ -81,7 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           sha="$BASELINE"
-          if [[ "$VERSION" == "target" ]]; then sha="$TARGET"; fi
+          if [[ "$VERSION" != "baseline" ]]; then sha="$TARGET"; fi
           [[ "$sha" =~ ^[a-f0-9]{40}$ ]] || exit 1
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
@@ -131,10 +145,17 @@ jobs:
         with:
           name: cdn-build-target
           path: target
+      - uses: actions/download-artifact@v4
+        with:
+          name: cdn-build-target-repeat
+          path: target-repeat
       - name: Compare builds
         run: |
           python3 scripts/cdn-build-inventory.py compare --before baseline/inventory.json --after target/inventory.json --output build-report
-          cat build-report/build-compare.md >> "$GITHUB_STEP_SUMMARY"
+          cat build-report/build-compare.md build-report/chunk-analysis.md >> "$GITHUB_STEP_SUMMARY"
+          echo "## Same-revision rebuild control" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/cdn-build-inventory.py compare --before target/inventory.json --after target-repeat/inventory.json --output build-report/repeat-control
+          cat build-report/repeat-control/build-compare.md build-report/repeat-control/chunk-analysis.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: cdn-build-comparison
