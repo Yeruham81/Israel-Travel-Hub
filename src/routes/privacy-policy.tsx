@@ -148,18 +148,19 @@ const sections: LegalSection[] = [
           When server-side consent recording is enabled, I keep a limited record of your explicit
           cookie choices to monitor whether the preference system works and to document consent
           actions, including refusals, renewals, changes and withdrawals. Each record contains a
-          random identifier for that action, the categories selected, the action type, any categories
-          withdrawn, the policy version, the server's receipt time and, where recognised, the public
-          page path without query parameters or fragments. The record is not linked to your identity
-          or a persistent visitor identifier and is not sent to Google Analytics or advertisers.
+          random identifier for that action, the categories selected, the action type, any
+          categories withdrawn, the policy version, the server's receipt time and, where recognised,
+          the public page path without query parameters or fragments. The record is not linked to
+          your identity or a persistent visitor identifier and is not sent to Google Analytics or
+          advertisers.
         </p>
         <p>
           These records are retained for up to 365 days under the scheduled cleanup policy. A
-          separate short-lived, keyed hash derived from the network address helps limit abuse of
-          the recording endpoint and is scheduled for removal after one day. The network address
-          and this hash are not stored in the consent record itself. Recording an explicit choice
-          does not require accepting optional cookies, and if a receipt cannot be delivered, your
-          locally saved preferences still apply.
+          separate short-lived, keyed hash derived from the network address helps limit abuse of the
+          recording endpoint and is scheduled for removal after one day. The network address and
+          this hash are not stored in the consent record itself. Recording an explicit choice does
+          not require accepting optional cookies, and if a receipt cannot be delivered, your locally
+          saved preferences still apply.
         </p>
         <p>
           Essential technical storage and optional analytics or advertising storage serve different
