@@ -94,26 +94,54 @@ Historical emails are not auto-imported.
 
 ## Connecting consent choices
 
-The public consent endpoint is /admin/consent.php. It accepts same-origin
-application/json POST containing eventId (UUID), policyVersion, sourcePath
-and four boolean flags: analytics, external, marketing, advertising.
-It returns HTTP 202 only after storage. It does not require visitor login.
+Stage 1 prepares the ledger; it does not change the public banner or collect
+visitor choices. The public endpoint /admin/consent.php accepts POST only,
+returns no cookies and no cached response, and fails closed unless the
+private config.php explicitly sets consent_ledger_enabled to boolean true.
+The default canonical origin is https://www.israel-taxi.com; the optional
+consent_origin config value must match the actual HTTPS site exactly.
 
-The cookie-consent client supports an explicit opt-in build variable
-VITE_CONSENT_LEDGER_ENABLED=true. It is OFF by default, so no extra network
-request is made until the admin server, privacy notice and receipt retention
-are ready. Logging is asynchronous and never blocks a visitor's choice.
+The versioned JSON contract (policyVersion 2026-12-v1) requires a random
+UUIDv4 eventId, four strict booleans in categories (analytics, external,
+marketing, advertising), action (accept_all, essential_only, custom),
+eventType (initial, renewal, change, withdrawal), revokedMask (integer 0–15),
+and optional sourcePath. The mask bits are analytics=1, external=2,
+marketing=4, advertising=8. For a withdrawal, the mask must be nonzero and
+must not overlap granted categories; for other event types it is zero.
+Action records the explicit button, independently of the resulting choices.
+Events record the browser's reported action, not authenticated identity.
+Source paths are retained only if listed in the deployed public sitemap;
+unknown routes are omitted. Query strings, fragments and identifiers are
+not accepted. The server assigns the timestamp in UTC.
 
-The private maintenance command is:
+HTTP 202 acknowledges a stored event or identical retry; 409 means an
+existing ID has different substantive choice fields; 429 means the
+bounded rate limit has been reached. The source context is not updated
+on retry. Rate limiting uses a separate scoped HMAC of REMOTE_ADDR with
+30 requests per five minutes, serialized per source; no forwarded headers
+are trusted. Verify that Hostinger provides a suitable REMOTE_ADDR behind
+its CDN before enabling collection. A shared edge address could cause
+overly broad throttling. Neither the IP nor the hash is stored in the
+consent event table. This is not a cryptographic proof of individual
+consent or protection against all automated submissions.
+
+The admin deployment runs the additive migrate-consent-ledger.php
+migration before uploading new PHP code. Existing rows retain NULL
+action/type/revocation metadata; nothing is inferred retrospectively.
+Fresh installs use the updated schema. The separate rate-limit table has
+a retention-date index for cleanup. The private maintenance command is:
+
   php /home/<user>/domains/<domain>/private-admin/bin/retention.php
-Configure a scheduled Hostinger cron task before enabling receipt collection.
-It deletes consent receipts older than 365 days and authentication/rate-limit
-fingerprints older than one day.
 
-The current cookie-consent client is NOT POSTING BY DEFAULT to it. First update the
-privacy policy to disclose this security/privacy log, decide retention, and
-then connect saveCookieConsent to the endpoint. Avoid claiming identity-level
-proof of consent from anonymous category events.
+It deletes consent receipts older than 365 days and abuse/authentication
+fingerprints older than one day. Verify the daily Hostinger cron schedule
+and successful executions before enabling collection.
+
+Stage 2 must update the privacy notice, implement explicit-choice-only
+client reporting with stable retry IDs and no visitor identifiers, and
+coordinate activation of the client and private config. Do not generate
+historical or production test events; use the isolated CI tests. No change
+to GA4, ad settings, browser consent lifetime, or CDN is included in stage 1.
 
 ## SEO and 301 publication
 
