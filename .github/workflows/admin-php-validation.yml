@@ -126,6 +126,9 @@ jobs:
       - name: Verify consent log and export permissions against MySQL fixtures
         run: php admin-app/tests/consent-log-integration.php
 
+      - name: Verify consent health and policy evidence
+        run: php admin-app/tests/consent-health-integration.php
+
       - name: Exercise exact supplied PHP quote bridge with mocked Brevo
         run: php admin-app/tests/quote-bridge-integration.php
 
