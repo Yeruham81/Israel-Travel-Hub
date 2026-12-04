@@ -44,6 +44,7 @@ jobs:
           grep -q "password_hash" admin-app/private/src/Auth.php
           grep -q "audit" admin-app/private/src/Actions.php
           php admin-app/tests/validation.php
+          php admin-app/tests/consent-ledger-validation.php
       - name: Validate the canonical airport fare registry
         run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates
@@ -103,6 +104,15 @@ jobs:
           php admin-app/private/bin/migrate-audit-trail.php
           php admin-app/private/bin/migrate-audit-trail.php
           php -r 'require "admin-app/private/src/Core.php"; if (!\ITH\Admin\query_one("SELECT id FROM admin_audit WHERE item_id=?",["/migration-fixture/"])) exit(1);'
+      - name: Verify consent migration, storage and retention
+        run: |
+          set -euo pipefail
+          php -r 'require "admin-app/private/src/Core.php"; $p=\ITH\Admin\db(); $p->exec("ALTER TABLE admin_consent_events DROP COLUMN consent_action, DROP COLUMN event_type, DROP COLUMN revoked_mask"); $p->exec("ALTER TABLE admin_consent_rate_limits DROP INDEX ix_consent_rate_retention"); $p->exec("INSERT INTO admin_consent_events (event_id,policy_version,analytics,external_content,marketing,advertising) VALUES (\"00000000-0000-4000-8000-000000000001\",\"legacy\",0,0,0,0)");'
+          php admin-app/private/bin/migrate-consent-ledger.php
+          php admin-app/private/bin/migrate-consent-ledger.php
+          php admin-app/tests/consent-ledger-integration.php
+          php admin-app/private/bin/retention.php
+          php -r 'require "admin-app/private/src/Core.php"; $p=\ITH\Admin\db(); if ((int)$p->query("SELECT COUNT(*) FROM admin_consent_events WHERE event_id=\"00000000-0000-4000-8000-000000000001\"")->fetchColumn()!==0 || (int)$p->query("SELECT COUNT(*) FROM admin_consent_events WHERE event_id=\"12345678-1234-4234-8234-123456789012\"")->fetchColumn()!==1 || (int)$p->query("SELECT COUNT(*) FROM admin_consent_rate_limits WHERE recorded_at < NOW()-INTERVAL 1 DAY")->fetchColumn()!==0) exit(1);'
       - name: Exercise authentication, permissions, inbox and dashboard
         run: php admin-app/tests/mysql-integration.php
 
