@@ -33,7 +33,7 @@ describe("current legal documents", () => {
     const { doc, route } = await legalDocument(path);
     expect(doc.querySelectorAll("h1")).toHaveLength(1);
     expect(doc.querySelector("h1")?.textContent).toBe(title);
-    const expectedDate = path === "/privacy-policy/" ? "2026-12-02" : "2026-11-27";
+    const expectedDate = path === "/privacy-policy/" ? "2026-12-04" : "2026-11-27";
     expect(doc.querySelector("time")?.getAttribute("datetime")).toBe(expectedDate);
     expect(doc.querySelector(`a[href="${other}"]`)).not.toBeNull();
     expect(doc.querySelector(`a[href="mailto:${airportTransferContact.email}"]`)).not.toBeNull();

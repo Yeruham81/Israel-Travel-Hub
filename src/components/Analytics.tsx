@@ -2,12 +2,14 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { refreshAnalyticsChoice, trackPageView } from "@/lib/analytics";
 import { useCookieConsent } from "@/hooks/use-cookie-consent";
+import { recordConsentChoice, type ConsentAction } from "@/lib/consent-ledger";
 import {
   ALL_CATEGORIES,
   NECESSARY_ONLY,
   COOKIE_CATEGORIES,
   COOKIE_SETTINGS_EVENT,
   getCookieConsent,
+  hasExpiredCookieChoice,
   openCookieSettings,
   saveCookieConsent,
   type CookieCategories,
@@ -41,8 +43,11 @@ export function Analytics() {
     trackPageView(path, document.title);
   }, [path, consent]);
 
-  function choose(categories: CookieCategories) {
+  function choose(categories: CookieCategories, action: ConsentAction) {
+    const previous = getCookieConsent();
+    const expired = !previous && hasExpiredCookieChoice();
     saveCookieConsent(categories);
+    recordConsentChoice(categories, action, previous, expired);
     setOpened(false);
     setCustomize(false);
   }
@@ -73,10 +78,18 @@ export function Analytics() {
         </Link>
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => choose(ALL_CATEGORIES)} className={acceptAllClass}>
+        <button
+          type="button"
+          onClick={() => choose(ALL_CATEGORIES, "accept_all")}
+          className={acceptAllClass}
+        >
           Accept all
         </button>
-        <button type="button" onClick={() => choose(NECESSARY_ONLY)} className={buttonClass}>
+        <button
+          type="button"
+          onClick={() => choose(NECESSARY_ONLY, "essential_only")}
+          className={buttonClass}
+        >
           Accept essential
         </button>
         <button
@@ -123,7 +136,7 @@ export function Analytics() {
           ))}
           <button
             type="button"
-            onClick={() => choose(selection)}
+            onClick={() => choose(selection, "custom")}
             className={buttonClass + " w-full"}
           >
             Save preferences

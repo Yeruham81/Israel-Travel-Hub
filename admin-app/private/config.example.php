@@ -14,6 +14,9 @@ return [
     'db_password' => 'YOUR_DATABASE_PASSWORD',
     // Run: php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
     'audit_hmac_secret' => 'REPLACE_WITH_A_RANDOM_64_CHARACTER_HEX_VALUE',
+    // Enable only after the public privacy notice, client and retention schedule are ready.
+    'consent_ledger_enabled' => false,
+    'consent_origin' => 'https://www.israel-taxi.com',
     // Optional: fine-grained token limited to GitHub Actions READ-ONLY.
     'github_read_token' => '',
     // Optional separate fine-grained token: this repository only, Contents read/write.

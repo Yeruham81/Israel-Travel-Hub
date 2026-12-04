@@ -88,6 +88,16 @@ try {
         if ($export==='github-csv') \ITH\Admin\export_github_history($user,$_GET);
         \ITH\Admin\export_log_history($user,$export==='technical-csv'?'incidents':'tasks',$_GET);
     }
+    if ($export === 'consent-csv') {
+        require_once $privateSrc.'ConsentLog.php';
+        if (!\ITH\Admin\consent_log_can_export($user)) {
+            \ITH\Admin\audit_access_denied($user,'consents');
+            http_response_code(403);render_header('Access denied',$user);
+            echo '<p class="empty-state">You do not have permission to export consent events.</p>';
+            render_footer($user);exit;
+        }
+        \ITH\Admin\export_consent_log($user,$_GET);
+    }
     if ($export === 'audit-csv') {
         if (!\ITH\Admin\role_allows((string)$user['role'],'audit')) {
             \ITH\Admin\audit_access_denied($user,'audit');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">You do not have permission to export this module.</p>';render_footer($user);exit;

@@ -65,6 +65,9 @@ CREATE TABLE IF NOT EXISTS admin_consent_events (
   marketing TINYINT(1) NOT NULL,
   advertising TINYINT(1) NOT NULL,
   source_path VARCHAR(500) NULL,
+  consent_action ENUM('accept_all','essential_only','custom') NULL,
+  event_type ENUM('initial','renewal','change','withdrawal') NULL,
+  revoked_mask TINYINT UNSIGNED NULL,
   recorded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX ix_consents_date (recorded_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -138,5 +141,6 @@ CREATE TABLE IF NOT EXISTS admin_consent_rate_limits (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   source_hash CHAR(64) NOT NULL,
   recorded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX ix_consent_rate_window (source_hash, recorded_at)
+  INDEX ix_consent_rate_window (source_hash, recorded_at),
+  INDEX ix_consent_rate_retention (recorded_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

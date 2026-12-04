@@ -106,6 +106,23 @@ export function getCookieConsent(): CookieConsent | null {
   }
   return cached;
 }
+/** Recognize an expired choice for explicit renewal reporting only, never for permission. */
+export function hasExpiredCookieChoice(now = Date.now()): boolean {
+  if (typeof window === "undefined") return false;
+  if (memoryOnly !== undefined) return !!memoryOnly && memoryOnly.expiresAt <= now;
+  try {
+    const storage = window.localStorage;
+    const value = JSON.parse(storage.getItem(COOKIE_CONSENT_KEY) || "null");
+    return (
+      Number.isFinite(value?.expiresAt) &&
+      value.expiresAt > 0 &&
+      value.expiresAt <= now &&
+      readStoredConsent(storage, value.expiresAt - 1) !== null
+    );
+  } catch {
+    return false;
+  }
+}
 export function hasCookieConsent(category: OptionalCookieCategory) {
   return getCookieConsent()?.categories[category] === true;
 }

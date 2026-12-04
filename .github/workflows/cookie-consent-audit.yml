@@ -1,6 +1,9 @@
 name: Cookie consent browser audit
 on:
   workflow_dispatch:
+  # Exact deployed MAIN revisions need their own audit evidence.
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
     paths:
@@ -31,6 +34,10 @@ on:
       - "public/maps/**"
       - "public/widgets/**"
       - "scripts/audit-cookie-consent.cjs"
+      - "scripts/audit-consent-ledger-browser.cjs"
+      - "admin-app/private/src/ConsentLedger.php"
+      - "admin-app/web/consent.php"
+      - "src/routes/privacy-policy.tsx"
       - "package.json"
       - "bun.lock"
       - ".github/workflows/cookie-consent-audit.yml"
@@ -78,6 +85,10 @@ jobs:
         env:
           NODE_PATH: /tmp/cookie-audit/node_modules
         run: node scripts/audit-cookie-consent.cjs
+      - name: Verify isolated production-config receipt transport
+        env:
+          NODE_PATH: /tmp/cookie-audit/node_modules
+        run: node scripts/audit-consent-ledger-browser.cjs
       - name: Show preview diagnostics on failure
         if: failure()
         run: test ! -f /tmp/cookie-vite.log || tail -100 /tmp/cookie-vite.log

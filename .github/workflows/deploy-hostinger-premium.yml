@@ -41,6 +41,7 @@ jobs:
       # No external editorial CMS fetch is required for this deployment.
       VITE_CANONICAL_ORIGIN: ${{ vars.HOSTINGER_CANONICAL_ORIGIN }}
       VITE_INDEXABLE: ${{ vars.HOSTINGER_INDEXABLE || 'false' }}
+      VITE_CONSENT_LEDGER_ENABLED: ${{ vars.HOSTINGER_CONSENT_LEDGER_ENABLED || 'false' }}
       TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
       HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
@@ -263,6 +264,28 @@ jobs:
           JS
           ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.fare-published-XXXXXX') && cat > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/fare-published-snapshot.json'; else cat >/dev/null; fi" < "$snapshot"
+
+      - name: Record consent build configuration privately
+        if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
+          ssh_args=(-p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
+          snapshot="$(mktemp)"
+          trap 'rm -f "$snapshot"' EXIT
+          node --input-type=module - > "$snapshot" <<'JS'
+          import fs from "node:fs";
+          const source = fs.readFileSync("src/lib/consent-ledger.ts", "utf8");
+          const policy = source.match(/export const CONSENT_POLICY_VERSION = "([a-zA-Z0-9_.-]{1,32})";/)?.[1];
+          if (!policy || !/^[a-f0-9]{40}$/.test(process.env.TARGET_SHA)) throw Error("Invalid consent build identity");
+          const enabled = process.env.VITE_CONSENT_LEDGER_ENABLED === "true" &&
+            process.env.VITE_CANONICAL_ORIGIN === "https://www.israel-taxi.com" &&
+            process.env.VITE_INDEXABLE === "true";
+          console.log(JSON.stringify({commit:process.env.TARGET_SHA,policy,enabled,recorded_at:Math.floor(Date.now()/1000)}));
+          JS
+          ssh "${ssh_args[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "if test -d '$private_dir' && test ! -L '$private_dir'; then umask 077; tmp=\$(mktemp '$private_dir/.consent-build-XXXXXX') && cat > \"\$tmp\" && mv -f \"\$tmp\" '$private_dir/consent-build-snapshot.json'; else cat >/dev/null; fi" < "$snapshot"
 
       - name: Record verified deployed commit privately for SEO publishing
         if: steps.freshness.outputs.current == 'true' && env.INDEXNOW_ONLY != 'true' && env.DRY_RUN != 'true'

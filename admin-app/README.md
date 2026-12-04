@@ -94,26 +94,172 @@ Historical emails are not auto-imported.
 
 ## Connecting consent choices
 
-The public consent endpoint is /admin/consent.php. It accepts same-origin
-application/json POST containing eventId (UUID), policyVersion, sourcePath
-and four boolean flags: analytics, external, marketing, advertising.
-It returns HTTP 202 only after storage. It does not require visitor login.
+Stages 1 and 2 prepare the ledger and the explicit-choice browser client.
+Neither enables visitor collection by default. The public endpoint /admin/consent.php accepts POST only,
+returns no cookies and no cached response, and fails closed unless the
+private config.php explicitly sets consent_ledger_enabled to boolean true.
+The default canonical origin is https://www.israel-taxi.com; the optional
+consent_origin config value must match the actual HTTPS site exactly.
 
-The cookie-consent client supports an explicit opt-in build variable
-VITE_CONSENT_LEDGER_ENABLED=true. It is OFF by default, so no extra network
-request is made until the admin server, privacy notice and receipt retention
-are ready. Logging is asynchronous and never blocks a visitor's choice.
+The versioned JSON contract (policyVersion 2026-12-v1) requires a random
+UUIDv4 eventId, four strict booleans in categories (analytics, external,
+marketing, advertising), action (accept_all, essential_only, custom),
+eventType (initial, renewal, change, withdrawal), revokedMask (integer 0–15),
+and optional sourcePath. The mask bits are analytics=1, external=2,
+marketing=4, advertising=8. For a withdrawal, the mask must be nonzero and
+must not overlap granted categories; for other event types it is zero.
+Action records the explicit button, independently of the resulting choices.
+Events record the browser's reported action, not authenticated identity.
+Source paths are retained only if listed in the deployed public sitemap;
+unknown routes are omitted. Query strings, fragments and identifiers are
+not accepted. The server assigns the timestamp in UTC.
 
-The private maintenance command is:
+HTTP 202 acknowledges a stored event or identical retry; 409 means an
+existing ID has different substantive choice fields; 429 means the
+bounded rate limit has been reached. The source context is not updated
+on retry. Rate limiting uses a separate scoped HMAC of REMOTE_ADDR with
+30 requests per five minutes, serialized per source; no forwarded headers
+are trusted. Verify that Hostinger provides a suitable REMOTE_ADDR behind
+its CDN before enabling collection. A shared edge address could cause
+overly broad throttling. Neither the IP nor the hash is stored in the
+consent event table. This is not a cryptographic proof of individual
+consent or protection against all automated submissions.
+
+The admin deployment runs the additive migrate-consent-ledger.php
+migration before uploading new PHP code. Existing rows retain NULL
+action/type/revocation metadata; nothing is inferred retrospectively.
+Fresh installs use the updated schema. The separate rate-limit table has
+a retention-date index for cleanup. The private maintenance command is:
+
   php /home/<user>/domains/<domain>/private-admin/bin/retention.php
-Configure a scheduled Hostinger cron task before enabling receipt collection.
-It deletes consent receipts older than 365 days and authentication/rate-limit
-fingerprints older than one day.
 
-The current cookie-consent client is NOT POSTING BY DEFAULT to it. First update the
-privacy policy to disclose this security/privacy log, decide retention, and
-then connect saveCookieConsent to the endpoint. Avoid claiming identity-level
-proof of consent from anonymous category events.
+It deletes consent receipts older than 365 days and abuse/authentication
+fingerprints older than one day. Verify the daily Hostinger cron schedule
+and successful executions before enabling collection.
+
+Stage 2 connects the banner's Accept all, Accept essential and Save
+preferences actions only. It saves locally first, then reports without
+waiting for the server. Mounting, navigation, storage events, opening or
+cancelling settings, and automatic expiry never generate receipts.
+An explicit save after expiry or an unchanged explicit save is a renewal;
+a change that removes any previously active category is a withdrawal.
+No new browser identifier or persistent retry queue is created. At most
+one transient-failure retry uses the same random UUID and payload; requests
+omit cookies and use an origin-only referrer. The privacy notice discloses
+the ledger and its retention. Existing preferences remain valid until
+their original expiry or an explicit change.
+
+Activation remains a separate operational step:
+1. Deploy the updated admin and verify the migration and daily retention.
+2. Verify CDN source-address handling and the same-origin POST contract.
+3. Enable the private boolean consent_ledger_enabled on Hostinger.
+4. Set the GitHub repository variable HOSTINGER_CONSENT_LEDGER_ENABLED=true
+   and publish the static production build after its privacy notice is ready.
+   The client requires this flag, the canonical production origin, and
+   indexability. Preview builds cannot report.
+5. Verify the first genuine receipts and monitor storage failures; do not
+   generate historical or production test events.
+
+Either flag can disable collection (the server flag immediately; the
+build flag upon deployment). No change to GA4, ad settings, browser
+consent lifetime, or CDN is included.
+
+### Consent statistics (stage 3)
+
+The authenticated Cookie consent page reads the ledger directly for the
+selected inclusive Israel-calendar date range (default last 30 days;
+presets today, yesterday, 7, 30, 90, 365 days or custom up to 365 days).
+Queries use explicit UTC half-open day boundaries, including DST changes.
+The previous period is the immediately preceding equal number of calendar
+days. Comparisons do not establish complete coverage, and today is partial.
+
+Recorded choices are event counts, not visitors. Button-action rates use
+only classified receipts; legacy unknown-action rows are explicitly
+identified and excluded from that denominator. Category rates use all
+recorded category flags. Empty denominators display unavailable, not 0%.
+Withdrawal events and per-category revocations are counted separately.
+Daily charts and exact totals use the same filtered data, with chart gaps
+where there are no classified receipts. The consent log uses the selected dates.
+No provider integration or collection flag is changed.
+
+### Consent log (stage 4)
+
+The read-only log shares the dashboard's Israel-calendar date range.
+Its additional filters (explicit button, event type, category and
+decision, exact policy version, partial public source path) affect the
+table and CSV only, not the dashboard metrics. Results are sorted by
+timestamp and internal row ID, newest or oldest first, with 25/50/100
+rows per page. Legacy source paths are withheld because they predate
+the sitemap restriction; unknown action and event metadata are not
+inferred. Internal event IDs are not displayed or exported.
+
+Existing consent viewing permissions are unchanged. Only owners and
+administrators may export; the controller enforces authentication,
+the password-change gate, role permissions and strict filter validation.
+CSV includes every matching row up to 10,000; larger requests must
+narrow the filter rather than receive a silently truncated file.
+Exports use spreadsheet-safe cells, private no-store headers, Israel
+local timestamps and an audit record containing the exported row count.
+No edit or deletion action is provided.
+
+### Consent integration status and policy (stage 5)
+
+The read-only health panel separates the private server flag from the
+browser reporting flag recorded by a successful static deployment.
+The private consent-build-snapshot.json is matched to the exact
+seo-published-commit marker; missing, mismatched or interrupted
+deployment evidence is unknown, not a positive health result.
+The build snapshot is origin/deployment configuration evidence, not
+proof that the CDN serves that version or that a receipt was delivered.
+
+The panel checks the required database columns and both retention
+thresholds without creating or changing events. It reports the last
+recorded consent, best-effort consent_storage incidents over 30 UTC
+calendar dates, the latest scheduled retention run and last recorded
+success using the existing automation journal. A missing journal is
+not proof of healthy operation. Daily cron remains an expectation
+until verified on Hostinger.
+
+An owner or administrator may explicitly check the fixed canonical
+HTTPS consent endpoint with an unauthenticated GET. The bounded
+probe expects HTTP 405, Allow: POST, JSON, no-store and no cookie
+creation. It never sends a consent receipt, follows redirects, uses
+credentials or accepts a caller-selected host. The result is shown
+for that view only; it does not prove that POST storage works.
+Browser audit results are taken from the existing private GitHub
+monitoring cache only for the exact deployed main commit; pull request
+or unrelated revision results cannot verify the live version. A missing
+or expired cache is unknown. Refresh Automation & logs for monitoring
+data. CI source tests are distinct from a live third-party audit.
+
+The policy panel displays current-code schema and lifetime, server and
+deployed browser receipt versions, retention rules and the configured
+service categories. It is informational; no provider settings, consent
+choices or activation flags can be edited there.
+
+### Final validation and activation (stage 6)
+
+The browser workflow also runs for MAIN pushes, so the monitoring panel
+can match its result to the deployed source revision. In addition to
+the existing consent UI and provider-gating audit, it compiles the
+actual receipt client with production flags and tests it in Chromium
+using intercepted, synthetic HTTPS documents and responses. All
+requests in this test are intercepted or aborted; no live service or
+visitor ledger receives test events. It checks Origin, cookie omission,
+source-path privacy, refusal without analytics consent, stable retry
+identity, withdrawal and preview gating.
+
+Deployment and activation are separate. Keep both collection flags
+disabled for the initial deployment. After MAIN validation and the
+static deployment, deploy the private PHP admin using the approved
+admin deployment workflow, verify the additive migration, check
+Integration status, and verify the daily retention cron and CDN
+client-address handling on Hostinger. Check the deployed privacy
+notice and public GET endpoint. The GET probe cannot validate actual
+storage. Only after these prerequisites are confirmed, enable the
+private flag and then the repository build variable as described
+above. Verify the first genuine receipts without seeding production
+data. If collection must stop, disable the private flag immediately.
 
 ## SEO and 301 publication
 
