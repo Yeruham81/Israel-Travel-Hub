@@ -87,9 +87,14 @@ class Probe:
         self.opener = build_opener(NoRedirect())
         self.rows = []
         self.stopped = ""
+        self.started = time.monotonic()
+        self.network_errors = 0
 
     def get(self, url, kind, attempt=1, keep_body=False):
         if self.stopped:
+            return None, b""
+        if time.monotonic() - self.started > 480:
+            self.stopped = "Elapsed time budget reached"
             return None, b""
         if len(self.rows) >= MAX_REQUESTS:
             self.stopped = "Request budget reached"
@@ -111,6 +116,7 @@ class Probe:
                 response = exc
             row["ttfb_ms"] = round((time.monotonic() - start) * 1000, 1)
             row["http"] = response.code
+            self.network_errors = 0
             headers = response.headers
             for name in ("cache-control", "age", "etag", "last-modified", "expires", "vary",
                          "content-type", "content-encoding", "x-hcdn-cache-status",
@@ -143,6 +149,9 @@ class Probe:
                 self.stopped = "HTTP 429 received; stopped to avoid increasing load"
         except (OSError, URLError, ValueError) as exc:
             row["error"] = type(exc).__name__
+            self.network_errors += 1
+            if self.network_errors >= 3:
+                self.stopped = "Three consecutive network errors"
         finally:
             if response is not None:
                 response.close()
@@ -172,6 +181,8 @@ class Resources(HTMLParser):
 
 def asset_kind(url):
     p = urlsplit(url).path.lower()
+    if not p.startswith(("/assets/", "/images/", "/fonts/")) and p != "/consent-embed.js" and not re.fullmatch(r"/favicon[^/]*\.ico", p):
+        return None
     if FONTS.search(p):
         return "font"
     if p.endswith(".css"):
@@ -248,8 +259,17 @@ def aggregate(rows):
             prior = next((p for p in items if p["url"] == r["url"] and p["attempt"] == r["attempt"] - 1), None)
             if prior and prior.get("http") == 200 and r.get("edge") and r["edge"] == prior.get("edge"):
                 same_edge.append(r)
+        first = [r for r in items if r["attempt"] == 1 and kind != "redirect"]
+        timing_by_status = {}
+        for status in ("HIT", "MISS", "DYNAMIC"):
+            matching = [r["ttfb_ms"] for r in items if r.get("http") == 200 and r.get("x_hcdn_cache_status", "").upper() == status and "ttfb_ms" in r]
+            timing_by_status[status] = round(statistics.median(matching), 1) if matching else None
         result[kind] = {
             "requests": len(items), "cache_status": dict(statuses),
+            "first_status": dict(Counter(r.get("x_hcdn_cache_status") or "missing" for r in first)),
+            "repeat_status": dict(Counter(r.get("x_hcdn_cache_status") or "missing" for r in repeated)),
+            "median_ttfb_by_status_ms": timing_by_status,
+            "encoded_transfer_bytes": sum(r.get("transfer_bytes", 0) for r in items),
             "http": dict(Counter(str(r.get("http", "error")) for r in items)),
             "policy_review": sum(r.get("policy_result") == "review" for r in items),
             "median_ttfb_ms": round(statistics.median(timings), 1) if timings else None,
@@ -277,6 +297,13 @@ def write_reports(output, report):
     for kind, s in report["summary"].items():
         statuses = ", ".join(f"{k}: {v}" for k, v in sorted(s["cache_status"].items()))
         lines.append(f"| {kind} | {s['requests']} | {statuses} | {s['policy_review']} | {s['median_ttfb_ms']} | {s['same_edge_repeat_hits']}/{s['same_edge_repeats']} |")
+    lines.extend(["", "## Repeat requests still MISS at the same edge", ""])
+    for row in rows:
+        if row["kind"] == "redirect" or row["attempt"] < 2 or row.get("http") != 200 or row.get("x_hcdn_cache_status", "").upper() != "MISS":
+            continue
+        prior = next((p for p in rows if p["kind"] == row["kind"] and p["url"] == row["url"] and p["attempt"] == row["attempt"] - 1), None)
+        if prior and prior.get("http") == 200 and row.get("edge") and prior.get("edge") == row["edge"]:
+            lines.append(f"- {row['url']} attempt {row['attempt']} ({row['edge']}): {row.get('cache_control', '')}")
     lines.extend(["", "## Redirects", ""])
     for chain in report["redirects"]:
         desc = " -> ".join(f"{h['http']} {h['url']}" for h in chain["hops"])
