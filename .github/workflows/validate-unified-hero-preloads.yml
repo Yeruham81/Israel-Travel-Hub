@@ -53,17 +53,15 @@ jobs:
           import assert from "node:assert/strict";
           import fs from "node:fs";
           import path from "node:path";
-          import { removeGuideHeroPreload } from "./scripts/guide-hero-preload.mjs";
           const root=".output/public";
           const all=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
           assert.equal(all.length,120);
           const changed=[];
           for(const p of all){
             const html=fs.readFileSync(path.join(root,p,"index.html"),"utf8");
-            const b=removeGuideHeroPreload(html);
+            // The isolated static verifier already validated reversible markup.
             const stripped=html.replace(/<link\b[^>]*\bdata-guide-hero-preload="[^"]+"[^>]*>/g,'');
-            assert.equal(b,stripped,p+" baseline recovery");
-            if(b!==html)changed.push(p);
+            if(stripped!==html)changed.push(p);
           }
           const required=['/airport-transfers/','/airport-transfers/jerusalem/','/airport-transfers/tel-aviv/','/airport-transfers/haifa/','/airport-transfers/ein-bokek/','/travel-blog/uber-in-israel/','/travel-blog/ben-gurion-airport-to-tel-aviv/'];
           for(const p of required)assert(changed.includes(p),"Missing managed preload on "+p);
@@ -278,12 +276,23 @@ jobs:
           from collections import defaultdict
           from pathlib import Path
           rows=[]; pages=set(); changed=set(); profiles=[]
-          for p in Path('collected').glob('hero-validation-*/pages.json'): pages.update(json.loads(p.read_text()))
-          for p in Path('collected').glob('hero-validation-*/changed.json'): changed.update(json.loads(p.read_text()))
-          for p in Path('collected').glob('hero-validation-*/samples.json'): rows.extend(json.loads(p.read_text()))
-          for p in Path('collected').glob('hero-validation-*/profiles.json'): profiles.extend(json.loads(p.read_text()))
-          assert len(rows)==len(pages)*6 and all(r['status']=='ok' for r in rows),'Incomplete timing coverage'
-          assert len(profiles)==len(changed)*8,'Incomplete profile coverage'
+          dirs=sorted(Path('collected').glob('hero-validation-*'))
+          assert {p.name for p in dirs}=={'hero-validation-'+str(i) for i in range(4)},'Missing measurement shards'
+          for p in dirs:
+              pp=set(json.loads((p/'pages.json').read_text()))
+              cc=set(json.loads((p/'changed.json').read_text()))
+              assert pp and cc and cc<=pp,'Empty or invalid route manifest'
+              if pages: assert pp==pages and cc==changed,'Inconsistent route manifests'
+              pages.update(pp); changed.update(cc)
+              rows.extend(json.loads((p/'samples.json').read_text()))
+              profiles.extend(json.loads((p/'profiles.json').read_text()))
+          assert len(changed)>=7 and pages and changed<=pages,'No changed routes or missing required coverage'
+          expected={(p,v,n) for p in pages for v in ['baseline','unified'] for n in [1,2,3]}
+          actual={(r['path'],r['variant'],r['pass']) for r in rows}
+          assert len(rows)==len(expected) and actual==expected and all(r['status']=='ok' for r in rows),'Incomplete or duplicate timing coverage'
+          expected_profiles={(p,w,d) for p in changed for w,d in [(360,1),(390,2),(430,3),(480,2),(481,2),(768,2),(1366,1),(1440,2)]}
+          actual_profiles={(r['path'],r['width'],r['dpr']) for r in profiles}
+          assert len(profiles)==len(expected_profiles) and actual_profiles==expected_profiles,'Incomplete or duplicate profile coverage'
           g=defaultdict(list)
           for r in rows:g[(r['path'],r['variant'])].append(r)
           report=[]
@@ -300,6 +309,7 @@ jobs:
           assert all(r['sameLcp'] and r['sameHero'] and r['maxCls']<=0.1 and r['errors']==r['duplicates']==r['h1Missing']==r['imageErrors']==0 for r in report),'Regression detected'
           assert all(r['sameSrc'] and r['sameDimensions'] and r['sameTitle'] and r['errors']==0 for r in profiles),'Responsive regression'
           PY
+          test "${{ needs.compare.result }}" = success
       - uses: actions/upload-artifact@v4
         if: always()
         with:

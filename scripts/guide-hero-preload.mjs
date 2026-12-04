@@ -114,6 +114,7 @@ export function addGuideHeroPreload(html, root) {
 }
 
 export function removeGuideHeroPreload(html) {
+  if (!html.includes(marker)) return html;
   const dom = new JSDOM(html, { includeNodeLocations: true });
   try {
     const links = [...dom.window.document.querySelectorAll("[" + marker + "]")];
@@ -131,12 +132,17 @@ export function removeGuideHeroPreload(html) {
 
 export function verifyGuideHeroPreload(html, root) {
   const baseline = removeGuideHeroPreload(html);
-  assert.equal(addGuideHeroPreload(baseline, root), html, "Incorrect or missing guide hero preload");
+  assert.equal(
+    addGuideHeroPreload(baseline, root),
+    html,
+    "Incorrect or missing guide hero preload",
+  );
   return baseline !== html;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = process.argv[2];
+  const verifyOnly = process.argv.includes("--verify-only");
   assert(root, "Pass the static export directory");
   const xml = readFileSync(join(root, "sitemap.xml"), "utf8");
   const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
@@ -146,9 +152,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     assert(!pathname.includes(".."), "Invalid sitemap path");
     const file = join(root, pathname, "index.html");
     const html = readFileSync(file, "utf8");
+    if (verifyOnly) {
+      if (verifyGuideHeroPreload(html, root)) changed++;
+      continue;
+    }
     const result = addGuideHeroPreload(html, root);
-    verifyGuideHeroPreload(result, root);
     if (result !== html) {
+      verifyGuideHeroPreload(result, root);
       assert.equal(removeGuideHeroPreload(result), html, "Non-preload HTML changed");
       writeFileSync(file, result);
       console.log("GUIDE_HERO_PRELOAD " + pathname);
