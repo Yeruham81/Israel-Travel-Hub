@@ -3,6 +3,9 @@ on:
   push:
     branches: [audit/mobile-resource-priority]
     paths: [".github/workflows/audit-mobile-resource-priority.yml"]
+  pull_request:
+    branches: [main]
+    paths: [".github/workflows/audit-mobile-resource-priority.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +15,7 @@ concurrency:
 
 jobs:
   local:
+    if: github.event_name != 'pull_request' || (github.head_ref == 'audit/mobile-resource-priority' && github.event.pull_request.head.repo.full_name == github.repository)
     strategy:
       fail-fast: false
       matrix:
