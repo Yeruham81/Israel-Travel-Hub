@@ -14,6 +14,7 @@ import { verifyImageAlts } from "./verify-image-alts.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
+import { verifyAboutCollagePreload } from "./about-me-collage-preload.mjs";
 import { execFileSync } from "node:child_process";
 import { auditFareExport } from "./admin/verify-airport-fare-html.mjs";
 import { readFares } from "./admin/fare-registry.mjs";
@@ -98,6 +99,14 @@ for (const value of urlStrings) {
     verifyTravelBlogPreloads(html, root);
   } else {
     assert(!html.includes('data-travel-blog-preload="'), "Guide preload leaked: " + url.pathname);
+  }
+  if (url.pathname === "/about-me/") {
+    verifyAboutCollagePreload(html, root);
+  } else {
+    assert(
+      !html.includes('data-about-collage-preload="'),
+      "Collage preload leaked: " + url.pathname,
+    );
   }
   const canonicalLinks = [...html.matchAll(/<link\b[^>]*\brel="canonical"[^>]*>/gi)].map(
     (match) => match[0],
