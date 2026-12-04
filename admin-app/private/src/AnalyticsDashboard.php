@@ -206,23 +206,24 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
     $options=analytics_overview_options($_GET);
     $compare=$affiliate?null:analytics_overview_compare($from,$to,$options['compare']);
+    if (!$affiliate): ?><nav class="analytics-section-nav" aria-label="Analytics sections"><?php foreach (['overview'=>'Overview','acquisition'=>'Acquisition','audience'=>'Audience'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if (!$affiliate): ?><nav class="analytics-presets" aria-label="Reporting period"><?php foreach (analytics_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     ?><div class="report-toolbar">
     <form class="analytics-filters" method="get" action="/admin/">
-    <input type="hidden" name="page" value="<?=escape($module)?>">
+    <input type="hidden" name="page" value="<?=escape($module)?>"><?php if (!$affiliate): ?><input type="hidden" name="section" value="<?=escape($options['section'])?>"><?php endif; ?>
     <label>From<input type="date" name="from" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
     <label>To<input type="date" name="to" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
     <?php if (!$affiliate): ?><label>Compare<select name="compare"><?php foreach (['previous'=>'Previous period','year'=>'Previous year','none'=>'None'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['compare']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
-    <label>Metric<select name="metric"><?php foreach (['sessions'=>'Sessions','screenPageViews'=>'Views','activeUsers'=>'Active users','generate_lead'=>'GA4 leads','enquiries'=>'Enquiries'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['metric']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
+    <?php if ($options['section']==='overview'): ?><label>Metric<select name="metric"><?php foreach (['sessions'=>'Sessions','screenPageViews'=>'Views','activeUsers'=>'Active users','generate_lead'=>'GA4 leads','enquiries'=>'Enquiries'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['metric']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
     <label>Group<select name="grain"><?php foreach (['day'=>'Daily','week'=>'Weekly','month'=>'Monthly'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['grain']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
-    <label><input class="analytics-check" type="checkbox" name="average" value="1" <?=$options['average']==='1'?'checked':''?>> 7-day mean</label><?php endif; ?>
+    <label><input class="analytics-check" type="checkbox" name="average" value="1" <?=$options['average']==='1'?'checked':''?>> 7-day mean</label><?php else: foreach (['metric','grain','average'] as $key): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($options[$key])?>"><?php endforeach; endif; endif; ?>
     <button class="secondary" type="submit">Apply</button><?php if ($affiliate): ?><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a><?php endif; ?></form>
     <form class="report-refresh" method="post" action="/admin/?page=<?=escape($module)?>">
       <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
       <input type="hidden" name="module" value="<?=escape($module)?>">
       <input type="hidden" name="from" value="<?=escape($from)?>">
       <input type="hidden" name="to" value="<?=escape($to)?>">
-      <?php if (!$affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?><button class="secondary" type="submit" name="refresh_period" value="1" title="Fetch exact GA4 reports for selected and comparison periods">Refresh selected period</button><?php endif; ?>
+      <?php if (!$affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?><button class="secondary" type="submit" name="refresh_period" value="1" title="Fetch exact GA4 reports for selected and comparison periods">Refresh selected period</button><?php if ($options['section']!=='overview'): ?><button class="secondary" type="submit" name="refresh_acquisition" value="1">Refresh acquisition &amp; audience</button><?php endif; endif; ?>
       <button class="secondary report-refresh-button" type="submit" title="Refresh today and yesterday for this module"><span aria-hidden="true">↻</span> <span>Refresh</span><span class="sr-only"> <?= $affiliate?'affiliate':'analytics' ?> data</span></button>
       <?php if (!$affiliate): ?><button class="secondary" type="submit" name="import_history" value="1" title="Import missing daily reports within the applied date range; may require several batches">Import missing dates</button><?php endif; ?>
     </form></div><?php
@@ -232,6 +233,10 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         $sources=analytics_dashboard_sources($sources,$module);
         if (!$sources) { echo '<p class="empty-state">No enabled data sources are configured for this module.</p>'; return; }
         $pdo=db();
+        if (!$affiliate&&$options['section']!=='overview') {
+            render_analytics_acquisition($pdo,$allSources,$from,$to,$compare,$options['section'],$now);
+            return;
+        }
         $entries=analytics_dashboard_load($pdo,$sources,$from,$to,$now);
         $previous=$compare?analytics_dashboard_load($pdo,$sources,$compare[0],$compare[1],$now):[];
     } catch (\Throwable $error) {

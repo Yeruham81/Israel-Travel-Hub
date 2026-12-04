@@ -96,11 +96,11 @@ function analytics_refresh_action(array $user): never {
     try {
         $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         audit((int)$user['id'],'refresh_requested',$module);
-        if ($module==='analytics'&&($_POST['refresh_period']??null)==='1') {
+        if ($module==='analytics'&&(($_POST['refresh_period']??null)==='1'||($_POST['refresh_acquisition']??null)==='1')) {
             $ranges=[[$from,$to]];
             $compare=analytics_overview_compare($from,$to,$params['compare']);
             if ($compare) $ranges[]=$compare;
-            [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock');
+            [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock',null,($_POST['refresh_acquisition']??null)==='1'?'ga4-acq-period':'ga4-period');
             audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
             if ($status==='disabled') notice('Expanded GA4 collection is disabled.','error');
             elseif ($status==='busy') notice('Another collection is running.','error');

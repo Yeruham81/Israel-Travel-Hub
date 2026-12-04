@@ -6,6 +6,7 @@ use PDO;
 use RuntimeException;
 
 require_once __DIR__.'/AnalyticsGa4Detail.php';
+require_once __DIR__.'/AnalyticsAcquisition.php';
 
 // Commercial attribution starts at the change of affiliate identifiers.
 const ANALYTICS_START = '2026-12-01';
@@ -15,13 +16,13 @@ function analytics_is_traffic(string $source): bool {
 }
 function analytics_source_start(string $source): string {
     // MySQL DATE's supported lower boundary, not a provider retention promise.
-    return (analytics_is_traffic($source)||$source==='ga4-period')?'1000-01-01':ANALYTICS_START;
+    return (analytics_is_traffic($source)||in_array($source,['ga4-period','ga4-acq-period'],true))?'1000-01-01':ANALYTICS_START;
 }
 
 function analytics_source(string $source): array {
     return match ($source) {
         'ga4' => ['sessions','activeUsers','screenPageViews'],
-        'ga4-detail','ga4-period' => ['version','reports'],
+        'ga4-detail','ga4-period','ga4-acq-period' => ['version','reports'],
         'gsc' => ['clicks','impressions','ctr','position'],
         'bing' => ['clicks','impressions'],
         'tp-stats' => ['redirects_count','inits_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum','price_usd_sum'],
@@ -37,7 +38,7 @@ function analytics_identity(string $source, string $property, string $day): void
     analytics_source($source);
     $valid = match ($source) {
         'ga4','ga4-detail' => preg_match('/^[1-9][0-9]{0,19}$/D', $property),
-        'ga4-period' => preg_match('/^[1-9][0-9]{0,19}:\d{4}-\d{2}-\d{2}$/D',$property),
+        'ga4-period','ga4-acq-period' => preg_match('/^[1-9][0-9]{0,19}:\d{4}-\d{2}-\d{2}$/D',$property),
         'tp-stats' => preg_match('/^[1-9][0-9]{0,14}$/D', $property),
         'tp-finance', 'tp-payouts' => $property === 'account',
         'awin-performance' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
@@ -73,6 +74,7 @@ function analytics_begin(PDO $pdo, string $source, string $property, string $day
     return (int)$pdo->lastInsertId();
 }
 function analytics_metrics(string $source, array $metrics): array {
+    if ($source==='ga4-acq-period') return analytics_acquisition_metrics($metrics);
     if (in_array($source,['ga4-detail','ga4-period'],true)) return analytics_ga4_detail_metrics($metrics);
     $expected = analytics_source($source);
     if (count($metrics) !== count($expected)) throw new RuntimeException('invalid_metrics');

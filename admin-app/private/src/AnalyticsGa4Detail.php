@@ -17,13 +17,13 @@ function analytics_ga4_detail_specs(): array {
 function analytics_ga4_detail_events(): array {
     return ['generate_lead','floating_contact_click'];
 }
-function analytics_ga4_detail_requests(string $property,string $from,string $to): array {
+function analytics_ga4_detail_requests(string $property,string $from,string $to,?array $specs=null): array {
     analytics_identity('ga4',$property,$from);
     analytics_identity('ga4',$property,$to);
     if ($from>$to || (new \DateTimeImmutable($from))->diff(new \DateTimeImmutable($to))->days>365)
         throw new \RuntimeException('invalid_reporting_date');
     $requests=[];
-    foreach (analytics_ga4_detail_specs() as $name=>[$dimension,$metrics,$limit]) {
+    foreach (($specs??analytics_ga4_detail_specs()) as $name=>[$dimension,$metrics,$limit]) {
         $r=['dateRanges'=>[['startDate'=>$from,'endDate'=>$to]],
             'metrics'=>array_map(static fn($m)=>['name'=>$m],$metrics),'limit'=>$limit];
         if ($dimension!==null) {
@@ -53,11 +53,12 @@ function analytics_ga4_order(array $input,array $keys): array {
     if (count($input)!==count($keys)||array_diff($keys,array_keys($input))) throw new \RuntimeException('invalid_metrics');
     $out=[];foreach ($keys as $key) $out[$key]=$input[$key];return $out;
 }
-function analytics_ga4_detail_metrics(array $payload): array {
+function analytics_ga4_detail_metrics(array $payload,?array $specs=null): array {
+    $specs??=analytics_ga4_detail_specs();
     $payload=analytics_ga4_order($payload,['version','reports']);
     if (!is_array($payload['reports'])) throw new \RuntimeException('invalid_metrics');
-    $payload['reports']=analytics_ga4_order($payload['reports'],array_keys(analytics_ga4_detail_specs()));
-    foreach (analytics_ga4_detail_specs() as $name=>[$dim,$keys,$limit]) {
+    $payload['reports']=analytics_ga4_order($payload['reports'],array_keys($specs));
+    foreach ($specs as $name=>[$dim,$keys,$limit]) {
         $r=$payload['reports'][$name];
         if (!is_array($r)) throw new \RuntimeException('invalid_metrics');
         $r=analytics_ga4_order($r,['timezone','rowCount','thresholded','otherRow','sampled','rows']);
@@ -72,7 +73,7 @@ function analytics_ga4_detail_metrics(array $payload): array {
         $payload['reports'][$name]=$r;
     }
     if (array_keys($payload)!==['version','reports'] || $payload['version']!==1 || !is_array($payload['reports'])
-        || array_keys($payload['reports'])!==array_keys(analytics_ga4_detail_specs())) throw new \RuntimeException('invalid_metrics');
+        || array_keys($payload['reports'])!==array_keys($specs)) throw new \RuntimeException('invalid_metrics');
     $zones=[];
     foreach (analytics_ga4_detail_specs() as $name=>[$dimension,$metrics,$limit]) {
         $report=$payload['reports'][$name];
@@ -103,10 +104,11 @@ function analytics_ga4_detail_metrics(array $payload): array {
     if (count($zones)!==1) throw new \RuntimeException('invalid_metrics');
     return $payload;
 }
-function analytics_ga4_detail_parse(array $response): array {
+function analytics_ga4_detail_parse(array $response,?array $specs=null): array {
+    $specs??=analytics_ga4_detail_specs();
     try {
         $reports=$response['reports']??null;
-        if (!is_array($reports)||!array_is_list($reports)||count($reports)!==5) throw new \RuntimeException('invalid_metrics');
+        if (!is_array($reports)||!array_is_list($reports)||count($reports)!==count($specs)) throw new \RuntimeException('invalid_metrics');
         $payload=['version'=>1,'reports'=>[]];$any=false;$i=0;
         foreach (analytics_ga4_detail_specs() as $name=>[$dimension,$metrics,$limit]) {
             $report=$reports[$i++];
@@ -146,8 +148,8 @@ function analytics_ga4_detail_parse(array $response): array {
             $payload['reports'][$name]=$normalized;
             $any=$any||$count>0||$normalized['thresholded']||$normalized['otherRow']||$normalized['sampled'];
         }
-        $payload=analytics_ga4_detail_metrics($payload);
-        return ['timezone'=>$payload['reports']['overview']['timezone'],'metrics'=>$any?$payload:null];
+        $payload=analytics_ga4_detail_metrics($payload,$specs);
+        return ['timezone'=>reset($payload['reports'])['timezone'],'metrics'=>$any?$payload:null];
     } catch (\Throwable $e) {
         throw new AnalyticsRemoteError('invalid_response');
     }

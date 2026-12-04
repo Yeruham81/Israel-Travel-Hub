@@ -10,7 +10,7 @@ use RuntimeException;
 // Date controls are scoped to Analytics, not the shared affiliate module.
 function analytics_overview_options(array $query): array {
     $pick=static fn(string $key,array $allowed,string $default): string=>in_array($query[$key]??null,$allowed,true)?$query[$key]:$default;
-    return ['compare'=>$pick('compare',['previous','year','none'],'previous'),
+    return ['section'=>$pick('section',['overview','acquisition','audience'],'overview'),'compare'=>$pick('compare',['previous','year','none'],'previous'),
         'metric'=>$pick('metric',['sessions','screenPageViews','activeUsers','generate_lead','enquiries'],'sessions'),
         'grain'=>$pick('grain',['day','week','month'],'day'),
         'average'=>$pick('average',['0','1'],'0')];
@@ -43,20 +43,22 @@ function analytics_period_key(string $property,string $from,string $to): string 
     if ($from>$to || (new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days>365) throw new RuntimeException('invalid_reporting_date');
     return $property.':'.$from;
 }
-function analytics_period_read(PDO $pdo,string $property,string $from,string $to): ?array {
+function analytics_period_read(PDO $pdo,string $property,string $from,string $to,string $kind='ga4-period'): ?array {
+    if (!in_array($kind,['ga4-period','ga4-acq-period'],true)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to);
-    $q=$pdo->prepare("SELECT status,metrics_json,collected_at FROM admin_analytics_daily WHERE source='ga4-period' AND property_key=? AND report_date=?");
-    $q->execute([$key,$to]);$row=$q->fetch(PDO::FETCH_ASSOC);
+    $q=$pdo->prepare("SELECT status,metrics_json,collected_at FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
+    $q->execute([$kind,$key,$to]);$row=$q->fetch(PDO::FETCH_ASSOC);
     if (!$row) return null;
-    $row['metrics']=$row['status']==='data'?analytics_ga4_detail_metrics(json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR)):null;
+    $row['metrics']=$row['status']==='data'?analytics_metrics($kind,json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR)):null;
     unset($row['metrics_json']);
     return $row;
 }
-function analytics_period_collect(PDO $pdo,string $property,string $from,string $to,string $token,callable $http): string {
+function analytics_period_collect(PDO $pdo,string $property,string $from,string $to,string $token,callable $http,string $kind='ga4-period'): string {
+    if (!in_array($kind,['ga4-period','ga4-acq-period'],true)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to);
-    $run=analytics_begin($pdo,'ga4-period',$key,$to);
+    $run=analytics_begin($pdo,$kind,$key,$to);
     try {
-        $report=analytics_ga4_detail_report($property,$from,$to,$token,$http);
+        $report=$kind==='ga4-acq-period'?analytics_acquisition_report($property,$from,$to,$token,$http):analytics_ga4_detail_report($property,$from,$to,$token,$http);
         analytics_publish($pdo,$run,$report['timezone'],$report['metrics']);
         return $report['metrics']===null?'empty':'data';
     } catch (\Throwable $e) {
@@ -64,7 +66,8 @@ function analytics_period_collect(PDO $pdo,string $property,string $from,string 
         throw new AnalyticsRemoteError(analytics_error_code($e));
     }
 }
-function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTimeImmutable $now,string $lockPath,?callable $transport=null): array {
+function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTimeImmutable $now,string $lockPath,?callable $transport=null,string $kind='ga4-period'): array {
+    if (!in_array($kind,['ga4-period','ga4-acq-period'],true)) throw new RuntimeException('unsupported_source');
     $property=null;
     foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
     if ($property===null) return ['disabled',0,0];
@@ -84,7 +87,7 @@ function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTime
         foreach ($ranges as [$from,$to]) {
             $key=analytics_period_key($property,$from,$to);
             if ($to>$now->setTimezone(analytics_zone('ga4'))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
-            $last->execute([$key,$to]);$row=$last->fetch(PDO::FETCH_ASSOC);
+            $last->execute([$kind,$key,$to]);$row=$last->fetch(PDO::FETCH_ASSOC);
             if ($row) {
                 $stamp=(new DateTimeImmutable($row['finished_at']??$row['started_at'],new DateTimeZone('UTC')))->getTimestamp();
                 if ($now->getTimestamp()-$stamp<($row['status']==='running'?7200:($row['status']==='failed'?900:300))) continue;
@@ -92,7 +95,7 @@ function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTime
             if (hrtime(true)+9000000000>=$deadline) { $pending++;continue; }
             try {
                 $token??=analytics_google_token('ga4',$http);
-                analytics_period_collect($pdo,$property,$from,$to,$token,$http);
+                analytics_period_collect($pdo,$property,$from,$to,$token,$http,$kind);
                 $done++;
             } catch (\Throwable $e) { $pending++; }
         }
