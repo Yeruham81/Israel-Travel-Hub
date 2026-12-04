@@ -14,10 +14,16 @@ require_once __DIR__.'/AnalyticsDashboard.php';
 const ANALYTICS_WEB_REFRESH_SECONDS=25;
 const ANALYTICS_WEB_HTTP_SECONDS=8;
 
+function analytics_refresh_sources(array $sources,string $module): array {
+    $visible=analytics_dashboard_sources($sources,$module);
+    if ($module==='analytics') foreach ($sources as $source) if ($source[0]==='ga4-detail') $visible[]=$source;
+    return $visible;
+}
+
 function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeImmutable $now,string $lockPath,
     ?callable $collect=null,?callable $canStart=null,?array $historyRange=null): array {
     if ($historyRange!==null&&$module!=='analytics') throw new RuntimeException('Historical import is for traffic only.');
-    $sources=analytics_dashboard_sources($sources,$module);
+    $sources=analytics_refresh_sources($sources,$module);
     if (!$sources) return ['status'=>'disabled'];
     $oldMask=umask(0077);
     try { $lock=analytics_schedule_lock($lockPath); }
@@ -82,7 +88,7 @@ function analytics_refresh_action(array $user): never {
     try {
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
         [$from,$to]=analytics_dashboard_range($_POST,$now,$module);
-        $params=['from'=>$from,'to'=>$to];
+        $params=['from'=>$from,'to'=>$to]+($module==='analytics'?analytics_overview_options($_POST):[]);
     } catch (RuntimeException $error) {
         notice('Choose a valid reporting period before refreshing.','error');
         redirect($module);
@@ -90,6 +96,23 @@ function analytics_refresh_action(array $user): never {
     try {
         $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         audit((int)$user['id'],'refresh_requested',$module);
+        if ($module==='analytics'&&(($_POST['refresh_period']??null)==='1'||($_POST['refresh_acquisition']??null)==='1'||($_POST['refresh_content']??null)==='1'||($_POST['refresh_ai']??null)==='1'||isset($_POST['period_kind']))) {
+            $ranges=[[$from,$to]];
+            $compare=analytics_overview_compare($from,$to,$params['compare']);
+            if ($compare) $ranges[]=$compare;
+            $kind=($_POST['refresh_ai']??null)==='1'?'ga4-ai-period':(($_POST['refresh_acquisition']??null)==='1'?'ga4-acq-period':(($_POST['refresh_content']??null)==='1'?($params['section']==='conversions'?'ga4-conv-period':'ga4-content-period'):'ga4-period'));
+            if (isset($_POST['period_kind'])) {
+                if (!is_string($_POST['period_kind'])||!array_key_exists($_POST['period_kind'],analytics_period_kinds())) throw new RuntimeException('Invalid report kind.');
+                $kind=$_POST['period_kind'];
+            }
+            [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock',null,$kind);
+            audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
+            if ($status==='disabled') notice('Expanded GA4 collection is disabled.','error');
+            elseif ($status==='busy') notice('Another collection is running.','error');
+            else notice("Period reports updated: $done; unavailable or deferred: $pending. Recent requests may be on cooldown.",$pending?'error':'success');
+            redirect($module,$params);
+        }
+        if ($module==='analytics') $sources=analytics_data_filter(analytics_data_sources($sources),$_POST['refresh_source']??null);
         $history=$module==='analytics'&&($_POST['import_history']??null)==='1'?[$from,$to]:null;
         $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock',null,null,$history);
         audit_best_effort((int)$user['id'],'refresh_result',$module,null,$result);

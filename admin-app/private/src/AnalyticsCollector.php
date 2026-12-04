@@ -40,6 +40,7 @@ function analytics_collect(\PDO $pdo,string $source,string $property,string $day
             'tp-payouts'=>analytics_tp_payouts_report($day,analytics_tp_token(),$http),
             'awin-performance','awin-transactions'=>analytics_awin_report($source,$property,$day,analytics_awin_token(),$http),
             'cj'=>analytics_cj_report($property,$day,analytics_cj_token(),$http,$cjEnabled),
+            'ga4-detail'=>analytics_ga4_detail_report($property,$day,$day,analytics_google_token('ga4',$http),$http),
             'ga4','gsc'=>analytics_google_report($source,$property,$day,analytics_google_token($source,$http),$http),
         };
         analytics_publish($pdo,$run,$report['timezone'],$report['metrics']);

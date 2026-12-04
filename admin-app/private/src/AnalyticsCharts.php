@@ -47,14 +47,14 @@ function render_reporting_chart(string $title,array $dates,array $series): void 
     $low=min(0.0,min($all)); $high=max(0.0,max($all)); if ($high===$low) $high=$low+1.0;
     $x=static fn(int $i):float=>count($dates)<=1?281.0:64+434*$i/(count($dates)-1);
     $y=static fn(float $v):float=>20+142*($high-$v)/($high-$low);
-    ?><svg class="report-plot" viewBox="0 0 512 190" role="img" aria-label="<?=escape($title.'; daily values, gaps indicate unavailable reports. Exact values in daily reports.')?>">
+    ?><svg class="report-plot" viewBox="0 0 512 190" role="img" aria-label="<?=escape($title.'; reported values, gaps indicate unavailable reports.')?>">
     <?php for($i=0;$i<=4;$i++): $v=$low+($high-$low)*$i/4; $py=$y($v); ?>
       <line class="chart-gridline" x1="64" x2="498" y1="<?=round($py,2)?>" y2="<?=round($py,2)?>"/>
       <text x="59" y="<?=round($py+3,2)?>" text-anchor="end"><?=escape(abs($v)>=1000000?sprintf('%.2g',$v):rtrim(rtrim(number_format($v,2,'.',','),'0'),'.'))?></text>
     <?php endfor; ?>
     <?php foreach ($series as $line): foreach (analytics_chart_segments($dates,$line['values']) as $segment):
         if (count($segment)>1): $points=implode(' ',array_map(static fn($p)=>round($x($p[0]),2).','.round($y($p[1]),2),$segment)); ?>
-        <polyline points="<?=escape($points)?>" fill="none" stroke="<?=escape($line['color'])?>" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="<?=escape($points)?>" fill="none" stroke="<?=escape($line['color'])?>" stroke-width="2.3" <?php if (!empty($line['dash'])): ?>stroke-dasharray="5 4"<?php endif; ?> stroke-linejoin="round" stroke-linecap="round"/>
         <?php endif; foreach ($segment as [$i,$v]): ?>
         <circle cx="<?=round($x($i),2)?>" cy="<?=round($y($v),2)?>" r="<?=count($dates)>60 && count($segment)>1?'1.2':'3'?>" fill="<?=escape($line['color'])?>"><title><?=escape($line['label'].' · '.$dates[$i].': '.(string)$v)?></title></circle>
         <?php endforeach; endforeach; endforeach;

@@ -1,0 +1,284 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+
+use DateTimeImmutable;
+use DateTimeZone;
+use PDO;
+use RuntimeException;
+
+// Date controls are scoped to Analytics, not the shared affiliate module.
+function analytics_overview_options(array $query): array {
+    $pick=static fn(string $key,array $allowed,string $default): string=>in_array($query[$key]??null,$allowed,true)?$query[$key]:$default;
+    return ['section'=>$pick('section',['overview','acquisition','audience','content','conversions','search','data'],'overview'),'compare'=>$pick('compare',['previous','year','none'],'previous'),
+        'metric'=>$pick('metric',['sessions','screenPageViews','activeUsers','generate_lead','enquiries'],'sessions'),
+        'grain'=>$pick('grain',['day','week','month'],'day'),
+        'average'=>$pick('average',['0','1'],'0')];
+}
+function analytics_overview_presets(DateTimeImmutable $now): array {
+    $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->setTime(0,0);
+    $out=[];
+    foreach (['Today'=>0,'Yesterday'=>1,'7 days'=>6,'30 days'=>29,'90 days'=>89,'12 months'=>364] as $label=>$offset) {
+        $out[$label]=[$today->modify('-'.$offset.' days')->format('Y-m-d'),($label==='Yesterday'?$today->modify('-1 day'):$today)->format('Y-m-d')];
+    }
+    return $out;
+}
+function analytics_overview_compare(string $from,string $to,string $mode): ?array {
+    if ($mode==='none') return null;
+    $a=new DateTimeImmutable($from,new DateTimeZone('UTC'));
+    $b=new DateTimeImmutable($to,new DateTimeZone('UTC'));
+    $days=(int)$a->diff($b)->days+1;
+    if ($mode==='year') {
+        $year=(int)$a->format('Y')-1;
+        if ($year<1000) return null;
+        $day=min((int)$a->format('d'),(int)$a->setDate($year,(int)$a->format('m'),1)->format('t'));
+        $start=$a->setDate($year,(int)$a->format('m'),$day);
+    } else $start=$a->modify('-'.$days.' days');
+    $end=$start->modify('+'.($days-1).' days');
+    return $start->format('Y-m-d')<'1000-01-01'?null:[$start->format('Y-m-d'),$end->format('Y-m-d')];
+}
+function analytics_period_key(string $property,string $from,string $to): string {
+    analytics_identity('ga4',$property,$from);
+    analytics_identity('ga4',$property,$to);
+    if ($from>$to || (new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days>365) throw new RuntimeException('invalid_reporting_date');
+    return $property.':'.$from;
+}
+function analytics_period_read(PDO $pdo,string $property,string $from,string $to,string $kind='ga4-period'): ?array {
+    if (!in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true)) throw new RuntimeException('unsupported_source');
+    $key=analytics_period_key($property,$from,$to);
+    $q=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
+    $q->execute([$kind,$key,$to]);$row=$q->fetch(PDO::FETCH_ASSOC);
+    if (!$row) return null;
+    $row['metrics']=$row['status']==='data'?analytics_metrics($kind,json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR)):null;
+    unset($row['metrics_json']);
+    return $row;
+}
+function analytics_period_collect(PDO $pdo,string $property,string $from,string $to,string $token,callable $http,string $kind='ga4-period'): string {
+    if (!in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true)) throw new RuntimeException('unsupported_source');
+    $key=analytics_period_key($property,$from,$to);
+    $run=analytics_begin($pdo,$kind,$key,$to);
+    try {
+        $report=match($kind){'ga4-ai-period'=>analytics_ai_report($property,$from,$to,$token,$http),'ga4-acq-period'=>analytics_acquisition_report($property,$from,$to,$token,$http), 'ga4-content-period','ga4-conv-period'=>analytics_content_report($kind,$property,$from,$to,$token,$http),default=>analytics_ga4_detail_report($property,$from,$to,$token,$http)};
+        analytics_publish($pdo,$run,$report['timezone'],$report['metrics']);
+        return $report['metrics']===null?'empty':'data';
+    } catch (\Throwable $e) {
+        try { analytics_fail($pdo,$run,analytics_error_code($e)); } catch (\Throwable $ignored) {}
+        throw new AnalyticsRemoteError(analytics_error_code($e));
+    }
+}
+function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTimeImmutable $now,string $lockPath,?callable $transport=null,string $kind='ga4-period',?callable $tokenProvider=null): array {
+    if (!in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true)) throw new RuntimeException('unsupported_source');
+    $property=null;
+    foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
+    if ($property===null) return ['disabled',0,0];
+    $mask=umask(0077);
+    try { $lock=analytics_schedule_lock($lockPath); } finally { umask($mask); }
+    if ($lock===null) return ['busy',0,0];
+    $done=0;$pending=0;
+    try {
+        $deadline=hrtime(true)+25000000000;
+        $http=$transport??static function(string $url,array $headers,?string $body) use ($deadline): array {
+            $remaining=(int)floor(($deadline-hrtime(true))/1000000000)-2;
+            if ($remaining<1) throw new AnalyticsRemoteError('transport');
+            return analytics_http($url,$headers,$body,min(8,$remaining));
+        };
+        $token=null;
+        $last=$pdo->prepare("SELECT status,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1");
+        foreach ($ranges as [$from,$to]) {
+            $key=analytics_period_key($property,$from,$to);
+            if ($to>$now->setTimezone(analytics_zone('ga4'))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
+            $last->execute([$kind,$key,$to]);$row=$last->fetch(PDO::FETCH_ASSOC);
+            if ($row) {
+                $stamp=(new DateTimeImmutable($row['finished_at']??$row['started_at'],new DateTimeZone('UTC')))->getTimestamp();
+                if ($now->getTimestamp()-$stamp<($row['status']==='running'?7200:($row['status']==='failed'?900:300))) continue;
+            }
+            if (hrtime(true)+9000000000>=$deadline) { $pending++;continue; }
+            try {
+                $token??=$tokenProvider?$tokenProvider():analytics_google_token('ga4',$http);
+                analytics_period_collect($pdo,$property,$from,$to,$token,$http,$kind);
+                $done++;
+            } catch (\Throwable $e) { $pending++; }
+        }
+        return ['completed',$done,$pending];
+    } finally { flock($lock,LOCK_UN);fclose($lock); }
+}
+function analytics_overview_detail(PDO $pdo,string $property,string $from,string $to): array {
+    $q=$pdo->prepare("SELECT report_date,metrics_json FROM admin_analytics_daily WHERE source='ga4-detail' AND property_key=? AND report_date BETWEEN ? AND ? AND status='data'");
+    $q->execute([$property,$from,$to]);$daily=[];
+    foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $m=analytics_ga4_detail_metrics(json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR));
+        $r=$m['reports']['events'];
+        if (!$r['thresholded']&&!$r['otherRow']&&!$r['sampled']&&$r['rowCount']===count($r['rows'])) {
+            foreach ($r['rows'] as $event) if ($event['dimension']==='generate_lead') $daily[$row['report_date']]=(float)$event['metrics']['eventCount'];
+        }
+    }
+    return $daily;
+}
+function analytics_overview_enquiries(PDO $pdo,string $from,string $to): array {
+    $a=new DateTimeImmutable($from,new DateTimeZone('Asia/Jerusalem'));
+    $b=(new DateTimeImmutable($to,new DateTimeZone('Asia/Jerusalem')))->modify('+1 day');
+    $utc=new DateTimeZone('UTC');
+    $q=$pdo->prepare('SELECT received_at FROM admin_enquiries WHERE received_at>=? AND received_at<? ORDER BY received_at');
+    $q->execute([$a->setTimezone($utc)->format('Y-m-d H:i:s'),$b->setTimezone($utc)->format('Y-m-d H:i:s')]);
+    $daily=[];
+    while (($received=$q->fetchColumn())!==false) {
+        $day=(new DateTimeImmutable($received,$utc))->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
+        $daily[$day]=($daily[$day]??0)+1;
+    }
+    // No claimed historical coverage before the inbox existed.
+    return $daily;
+}
+function analytics_overview_period_metrics(?array $period): array {
+    $reports=$period['metrics']['reports']??null;
+    if (!$reports) return [];
+    $r=$reports['overview'];$m=$r['rows'][0]['metrics']??[];
+    if ($m) {
+        if ((float)$m['sessions']>0) {
+            $m['viewsPerSession']=number_format((float)$m['screenPageViews']/(float)$m['sessions'],2,'.','');
+            $m['engagementRate']=number_format((float)$m['engagedSessions']/(float)$m['sessions']*100,2,'.','');
+        }
+        if ((float)$m['activeUsers']>0) $m['engagementPerUser']=number_format((float)$m['userEngagementDuration']/(float)$m['activeUsers'],1,'.','');
+    }
+    foreach ($reports['events']['rows'] as $row) $m[$row['dimension']]=$row['metrics']['eventCount'];
+    return $m;
+}
+function analytics_overview_quality(?array $period): bool {
+    if (!$period||$period['status']!=='data'||!$period['metrics']) return false;
+    foreach (['overview','events'] as $name) {
+        $r=$period['metrics']['reports'][$name];
+        if ($r['thresholded']||$r['otherRow']||$r['sampled']||$r['rowCount']!==count($r['rows'])) return false;
+    }
+    return true;
+}
+function analytics_overview_delta(?string $a,?string $b,bool $points=false): ?string {
+    if ($a===null||$b===null||!is_numeric($a)||!is_numeric($b)) return null;
+    $x=(float)$a;$y=(float)$b;
+    if (!$points&&$y==0.0) return $x==0.0?'0%':null;
+    $v=$points?$x-$y:($x-$y)/abs($y)*100;
+    return ($v>0?'+':'').number_format($v,1,'.','').($points?' pp':'%');
+}
+function analytics_overview_chart_groups(array $dates,string $grain): array {
+    $groups=[];
+    foreach ($dates as $i=>$day) {
+        $key=match($grain){'week'=>intdiv($i,7),'month'=>substr($day,0,7),default=>$day};
+        $groups[$key][]=$day;
+    }
+    return array_values($groups);
+}
+function analytics_overview_bucket(array $groups,array $values,bool $mean=false): array {
+    $out=[];
+    foreach ($groups as $group) {
+        $sum=0.0;$complete=true;
+        foreach ($group as $day) {
+            if (!isset($values[$day])) { $complete=false;break; }
+            $sum+=(float)$values[$day];
+        }
+        if ($complete) $out[$group[0]]=$mean?$sum/count($group):$sum;
+    }
+    return $out;
+}
+function analytics_overview_moving(array $dates,array $values): array {
+    $out=[];
+    for ($i=6;$i<count($dates);$i++) {
+        $window=array_slice($dates,$i-6,7);$sum=0.0;
+        foreach ($window as $day) { if (!isset($values[$day])) continue 2; $sum+=$values[$day]; }
+        $out[$dates[$i]]=$sum/7;
+    }
+    return $out;
+}
+function analytics_overview_entry(array $entries,string $source): ?array {
+    foreach ($entries as $entry) if ($entry['source']===$source) return $entry;
+    return null;
+}
+function analytics_overview_daily(?array $entry,string $metric): array {
+    $out=[];
+    foreach ($entry['summary']['daily']??[] as $day=>$row) if (isset($row[$metric])) $out[$day]=(float)$row[$metric];
+    return $out;
+}
+function analytics_overview_total(?array $entry,string $metric): ?string {
+    return isset($entry['summary']['totals'][$metric])?(string)$entry['summary']['totals'][$metric]:null;
+}
+function analytics_overview_complete(?array $entry,int $days): bool {
+    return $entry!==null&&$entry['summary']['days']===$days&&$entry['summary']['data']===$days;
+}
+function render_analytics_overview(PDO $pdo,array $entries,array $previous,array $allSources,string $from,string $to,?array $compare,array $options,DateTimeImmutable $now): void {
+    $dates=analytics_chart_dates($from,$to);$n=count($dates);
+    $ga=analytics_overview_entry($entries,'ga4');$old=analytics_overview_entry($previous,'ga4');
+    $property=null;foreach ($allSources as [$s,$p]) if ($s==='ga4-detail') $property=$p;
+    $period=$property!==null?analytics_period_read($pdo,$property,$from,$to):null;
+    $prior=$property!==null&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1]):null;
+    $m=analytics_overview_period_metrics($period);$p=analytics_overview_period_metrics($prior);
+    $actual=analytics_overview_enquiries($pdo,$from,$to);
+    $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
+    $provisional=$to>=(new DateTimeImmutable($today))->modify('-2 days')->format('Y-m-d');
+    $periodComparable=$compare&&!$provisional&&analytics_overview_quality($period)&&analytics_overview_quality($prior);
+    ?><section class="analytics-overview"><div class="panel-heading"><h2>Performance overview</h2></div>
+    <?php if ($compare): ?><p class="small-muted">Comparison: <?=escape($compare[0].' – '.$compare[1])?> · <?=escape((string)$n)?> calendar days</p><?php endif; ?>
+    <?php if ($provisional): ?><p class="small-muted">Recent reports may change; comparison percentages are withheld until the period is settled.</p><?php endif; ?>
+    <div class="report-kpis"><?php
+    $labels=['activeUsers'=>'Active users','newUsers'=>'New users','sessions'=>'Sessions','screenPageViews'=>'Page views',
+        'viewsPerSession'=>'Views / session','engagementRate'=>'Engagement rate','engagementPerUser'=>'Avg. engagement / active user',
+        'generate_lead'=>'GA4 measured leads','floating_contact_click'=>'Contact clicks','enquiries'=>'Enquiries received'];
+    foreach ($labels as $key=>$label) {
+        $isInbox=$key==='enquiries';$value=$isInbox?(string)array_sum($actual):($m[$key]??null);$delta=null;
+        $suffix=match($key){'engagementRate'=>'%','engagementPerUser'=>' s',default=>''};
+        $hint=$isInbox?'Stored inbox records · Israel dates':($period&&isset($m[$key])?'GA4 · exact period':'GA4 · period report not available');
+        if ($value!==null&&!$isInbox&&$periodComparable) $delta=analytics_overview_delta($value,$p[$key]??null,$key==='engagementRate');
+        if ($value===null&&in_array($key,['sessions','screenPageViews','activeUsers'],true)) {
+            $value=analytics_overview_total($ga,$key);
+            if ($value!==null) {
+                $hint=($ga['summary']['data']??0).'/'.$n.' days with data';
+                if ($compare&&!$provisional&&analytics_overview_complete($ga,$n)&&analytics_overview_complete($old,$n))
+                    $delta=analytics_overview_delta($value,analytics_overview_total($old,$key));
+            }
+        }
+        ?><div class="report-kpi"><div class="kpi-label"><?=escape($label)?></div>
+        <strong class="kpi-number"><?=escape(analytics_dashboard_number($value).($value===null?'':$suffix))?></strong>
+        <?php if ($delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?>
+        <span class="kpi-coverage"><?=escape($hint)?></span></div><?php
+    } ?></div>
+    <?php if ($property!==null): ?><p class="small-muted">Exact GA4 totals: <?=escape($period?israel_time($period['collected_at']):'not collected')?><?php if ($period&&$period['status']==='data'&&!analytics_overview_quality($period)): ?> · Provider quality limitation<?php endif; ?>. Use Refresh selected period to update.</p>
+    <?php else: ?><p class="small-muted">Expanded GA4 collection is disabled. Existing daily reports remain available.</p><?php endif; ?>
+    </section><?php
+    $metric=$options['metric'];$values=match($metric){'generate_lead'=>$property?analytics_overview_detail($pdo,$property,$from,$to):[],
+        'enquiries'=>$actual,default=>analytics_overview_daily($ga,$metric)};
+    $oldValues=$compare?match($metric){'generate_lead'=>$property?analytics_overview_detail($pdo,$property,$compare[0],$compare[1]):[],
+        'enquiries'=>analytics_overview_enquiries($pdo,$compare[0],$compare[1]),default=>analytics_overview_daily($old,$metric)}:[];
+    $groups=analytics_overview_chart_groups($dates,$options['grain']);$chartDates=array_map(static fn($g)=>$g[0],$groups);
+    $mean=$metric==='activeUsers'&&$options['grain']!=='day';
+    $current=analytics_overview_bucket($groups,$values,$mean);
+    $series=[['label'=>'Current period','color'=>'#1668c4','values'=>$current]];
+    if ($compare) {
+        $prevDates=analytics_chart_dates($compare[0],$compare[1]);$aligned=[];
+        foreach ($dates as $i=>$date) if (isset($prevDates[$i],$oldValues[$prevDates[$i]])) $aligned[$date]=$oldValues[$prevDates[$i]];
+        $series[]=['label'=>'Comparison · aligned by day','color'=>'#64748b','values'=>analytics_overview_bucket($groups,$aligned,$mean),'dash'=>true];
+    }
+    if ($options['average']==='1'&&$options['grain']==='day') $series[]=['label'=>'7-day mean','color'=>'#16845b','values'=>analytics_overview_moving($dates,$values)];
+    $chartTitle='Website traffic · '.$labels[$metric].($mean?' (daily average)':'');
+    render_reporting_chart($chartTitle,$chartDates,$series);
+    ?><p class="small-muted">Incomplete days or buckets are left blank. Previous dates are aligned by day offset. Inbox history shows stored records only.</p><?php
+    ?><div class="report-charts"><?php
+    foreach (['clicks'=>'Search clicks','impressions'=>'Search impressions','ctr'=>'Google CTR (%)','position'=>'Google average position'] as $key=>$title) {
+        $lines=[];
+        foreach ($entries as $entry) {
+            if (!in_array($entry['source'],['gsc','bing'],true)||($entry['source']==='bing'&&in_array($key,['ctr','position'],true))) continue;
+            $line=analytics_chart_series($entry,$key,$entry['source']==='gsc'?'Google':'Bing',$entry['source']==='gsc'?'#1668c4':'#16845b');
+            if ($key==='ctr') foreach ($line['values'] as &$v) $v*=100;unset($v);
+            $lines[]=$line;
+        }
+        if ($lines) render_reporting_chart($title,$dates,$lines);
+    }
+    ?></div><?php
+    ?><div class="report-kpis"><?php foreach ($entries as $entry) {
+        if (!in_array($entry['source'],['gsc','bing'],true)) continue;
+        $other=analytics_overview_entry($previous,$entry['source']);
+        foreach (analytics_dashboard_metrics($entry['source']) as $key=>$label) {
+            $value=analytics_overview_total($entry,$key);$delta=null;
+            if ($compare&&!$provisional&&analytics_overview_complete($entry,$n)&&analytics_overview_complete($other,$n)) {
+                $prev=analytics_overview_total($other,$key);
+                $delta=$key==='ctr'?analytics_overview_delta($value===null?null:rtrim($value,'%'),$prev===null?null:rtrim($prev,'%'),true):analytics_overview_delta($value,$prev);
+            }
+            ?><div class="report-kpi"><div class="kpi-source"><?=escape($entry['label'])?></div><div class="kpi-label"><?=escape($label)?></div><strong class="kpi-number"><?=escape(analytics_dashboard_number($value))?></strong><?php if ($delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?><span class="kpi-coverage"><?=escape((string)$entry['summary']['data'])?>/<?=escape((string)$n)?> days with data</span></div><?php
+        }
+    } ?></div><?php
+}
