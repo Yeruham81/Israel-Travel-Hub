@@ -8,23 +8,35 @@ import { JSDOM } from "jsdom";
 
 const marker = "data-travel-blog-preload";
 const media = "(min-width: 1280px)";
+const mobileMedia = "(max-width: 639px)";
 const sizes = "360px";
 
 function expectedLinks(doc, root) {
   const cards = [...doc.querySelectorAll('[data-testid="guide-directory-card"]')];
   assert(cards.length >= 3, "Travel Blog must have at least three guide cards");
   const seen = new Set();
-  return cards.slice(0, 3).map((card, index) => {
+  const links = cards.slice(0, 3).map((card, index) => {
     const img = card.querySelector("img");
     assert(img, "First three guide cards must have images");
     assert.equal(img.getAttribute("loading"), "lazy");
-    assert(img.getAttribute("sizes")?.includes(media + " " + sizes));
+    const imageSizes = img.getAttribute("sizes") || "";
+    assert(imageSizes.startsWith("auto, ") && imageSizes.includes(media + " " + sizes));
     const srcset = img.getAttribute("srcset");
     assert(srcset && !seen.has(srcset), "Missing or repeated guide srcset");
     seen.add(srcset);
     for (const candidate of srcset.split(",")) {
       const match = candidate.trim().match(/^(\/[\w./-]+) ([1-9]\d*)w$/);
-      assert(match && !match[1].split("/").includes(".."), "Unexpected image candidate");
+      assert(
+        match && !match[1].startsWith("//") && !match[1].split("/").includes(".."),
+        "Unexpected image candidate",
+      );
+      for (const existing of doc.head.querySelectorAll('link[rel="preload"][as="image"]')) {
+        assert(
+          existing.getAttribute("href") !== match[1] &&
+            !(existing.getAttribute("imagesrcset") || "").includes(match[1]),
+          "Unexpected existing guide preload",
+        );
+      }
       if (root) assert(existsSync(join(root, match[1])), "Missing image: " + match[1]);
     }
     const link = doc.createElement("link");
@@ -33,10 +45,16 @@ function expectedLinks(doc, root) {
     link.setAttribute("media", media);
     link.setAttribute("imagesrcset", srcset);
     link.setAttribute("imagesizes", sizes);
-    link.setAttribute("fetchpriority", index === 0 ? "high" : "auto");
+    link.setAttribute("fetchpriority", "high");
     link.setAttribute(marker, String(index + 1));
     return link;
   });
+  // The mobile and desktop hints never apply at the same viewport width.
+  const mobile = links[0].cloneNode();
+  mobile.setAttribute("media", mobileMedia);
+  mobile.setAttribute("imagesizes", cards[0].querySelector("img").getAttribute("sizes").slice(6));
+  mobile.setAttribute(marker, "mobile-1");
+  return [mobile, ...links];
 }
 
 export function addTravelBlogPreloads(html, root) {
@@ -45,41 +63,50 @@ export function addTravelBlogPreloads(html, root) {
     const doc = dom.window.document;
     assert.equal(doc.querySelectorAll("[" + marker + "]").length, 0, "Duplicate preload pass");
     const links = expectedLinks(doc, root);
-    const end = dom.nodeLocation(doc.head)?.endTag?.startOffset;
-    assert(Number.isInteger(end), "Missing explicit closing head tag");
+    const module = doc.head.querySelector('link[rel="modulepreload"]');
+    const viewport = doc.head.querySelector('meta[name="viewport"]');
+    assert(module && viewport, "Missing modulepreload or viewport");
+    const at = dom.nodeLocation(module).startOffset;
+    assert(at >= dom.nodeLocation(viewport).endOffset, "Guide preload before viewport");
     // Do not reserialize the prerendered page or touch any React markup.
-    return html.slice(0, end) + links.map((link) => link.outerHTML).join("") + html.slice(end);
+    return html.slice(0, at) + links.map((link) => link.outerHTML).join("") + html.slice(at);
+  } finally {
+    dom.window.close();
+  }
+}
+
+export function removeTravelBlogPreloads(html) {
+  const dom = new JSDOM(html, { includeNodeLocations: true });
+  try {
+    const doc = dom.window.document;
+    const links = [...doc.querySelectorAll("[" + marker + "]")];
+    assert.equal(links.length, 4, "Expected exactly four responsive guide preloads");
+    let original = html;
+    for (const link of links.reverse()) {
+      assert.equal(link.parentElement, doc.head, "Guide preload must be in head");
+      const loc = dom.nodeLocation(link);
+      assert(loc, "Missing managed guide preload location");
+      original = original.slice(0, loc.startOffset) + original.slice(loc.endOffset);
+    }
+    return original;
   } finally {
     dom.window.close();
   }
 }
 
 export function verifyTravelBlogPreloads(html, root) {
-  const dom = new JSDOM(html);
-  try {
-    const doc = dom.window.document;
-    const expected = expectedLinks(doc, root);
-    const actual = [...doc.querySelectorAll("[" + marker + "]")];
-    assert.equal(actual.length, 3, "Expected exactly three guide preloads");
-    for (const [index, link] of actual.entries()) {
-      assert.equal(link.parentElement, doc.head, "Guide preload must be in head");
-      assert.equal(link.outerHTML, expected[index].outerHTML, "Incorrect guide preload");
-      const duplicates = [...doc.head.querySelectorAll('link[rel="preload"][as="image"]')].filter(
-        (other) => other.getAttribute("imagesrcset") === link.getAttribute("imagesrcset"),
-      );
-      assert.equal(duplicates.length, 1, "Duplicate responsive guide preload");
-    }
-  } finally {
-    dom.window.close();
-  }
+  const original = removeTravelBlogPreloads(html);
+  assert.equal(addTravelBlogPreloads(original, root), html, "Incorrect guide preload or order");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = process.argv[2];
   assert(root, "Pass the static export directory");
   const file = join(root, "travel-blog", "index.html");
-  const html = addTravelBlogPreloads(readFileSync(file, "utf8"), root);
+  const original = readFileSync(file, "utf8");
+  const html = addTravelBlogPreloads(original, root);
   verifyTravelBlogPreloads(html, root);
+  assert.equal(removeTravelBlogPreloads(html), original, "Non-preload HTML changed");
   writeFileSync(file, html);
-  console.log("Verified three desktop-only responsive Travel Blog image preloads.");
+  console.log("Verified mobile first-card and desktop first-row Travel Blog preloads.");
 }
