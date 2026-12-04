@@ -202,6 +202,41 @@ Exports use spreadsheet-safe cells, private no-store headers, Israel
 local timestamps and an audit record containing the exported row count.
 No edit or deletion action is provided.
 
+### Consent integration status and policy (stage 5)
+
+The read-only health panel separates the private server flag from the
+browser reporting flag recorded by a successful static deployment.
+The private consent-build-snapshot.json is matched to the exact
+seo-published-commit marker; missing, mismatched or interrupted
+deployment evidence is unknown, not a positive health result.
+The build snapshot is origin/deployment configuration evidence, not
+proof that the CDN serves that version or that a receipt was delivered.
+
+The panel checks the required database columns and both retention
+thresholds without creating or changing events. It reports the last
+recorded consent, best-effort consent_storage incidents over 30 UTC
+calendar dates, the latest scheduled retention run and last recorded
+success using the existing automation journal. A missing journal is
+not proof of healthy operation. Daily cron remains an expectation
+until verified on Hostinger.
+
+An owner or administrator may explicitly check the fixed canonical
+HTTPS consent endpoint with an unauthenticated GET. The bounded
+probe expects HTTP 405, Allow: POST, JSON, no-store and no cookie
+creation. It never sends a consent receipt, follows redirects, uses
+credentials or accepts a caller-selected host. The result is shown
+for that view only; it does not prove that POST storage works.
+Browser audit results are taken from the existing private GitHub
+monitoring cache only for the exact deployed main commit; pull request
+or unrelated revision results cannot verify the live version. A missing
+or expired cache is unknown. Refresh Automation & logs for monitoring
+data. CI source tests are distinct from a live third-party audit.
+
+The policy panel displays current-code schema and lifetime, server and
+deployed browser receipt versions, retention rules and the configured
+service categories. It is informational; no provider settings, consent
+choices or activation flags can be edited there.
+
 ## SEO and 301 publication
 
 Admin changes are PROPOSALS in MySQL. Download approved changes from
