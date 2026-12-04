@@ -80,6 +80,13 @@ try {
         exit;
     }
     $export = $_GET['export'] ?? null;
+    if ($export==='analytics-csv') {
+        if ($user['role']!=='owner'||!\ITH\Admin\role_allows((string)$user['role'],'analytics')) {
+            \ITH\Admin\audit_access_denied($user,'analytics');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">Only the account owner may export analytics.</p>';render_footer($user);exit;
+        }
+        require_once $privateSrc.'AnalyticsDashboard.php';
+        \ITH\Admin\export_analytics_csv($user,$_GET);
+    }
     if (in_array($export,['technical-csv','tasks-csv','github-csv'],true)) {
         if (!\ITH\Admin\role_allows((string)$user['role'],'jobs')) {
             \ITH\Admin\audit_access_denied($user,'jobs');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">You do not have permission to export this module.</p>';render_footer($user);exit;

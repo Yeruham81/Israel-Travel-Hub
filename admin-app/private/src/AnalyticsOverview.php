@@ -10,7 +10,7 @@ use RuntimeException;
 // Date controls are scoped to Analytics, not the shared affiliate module.
 function analytics_overview_options(array $query): array {
     $pick=static fn(string $key,array $allowed,string $default): string=>in_array($query[$key]??null,$allowed,true)?$query[$key]:$default;
-    return ['section'=>$pick('section',['overview','acquisition','audience','content','conversions','search'],'overview'),'compare'=>$pick('compare',['previous','year','none'],'previous'),
+    return ['section'=>$pick('section',['overview','acquisition','audience','content','conversions','search','data'],'overview'),'compare'=>$pick('compare',['previous','year','none'],'previous'),
         'metric'=>$pick('metric',['sessions','screenPageViews','activeUsers','generate_lead','enquiries'],'sessions'),
         'grain'=>$pick('grain',['day','week','month'],'day'),
         'average'=>$pick('average',['0','1'],'0')];
@@ -46,7 +46,7 @@ function analytics_period_key(string $property,string $from,string $to): string 
 function analytics_period_read(PDO $pdo,string $property,string $from,string $to,string $kind='ga4-period'): ?array {
     if (!in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to);
-    $q=$pdo->prepare("SELECT status,metrics_json,collected_at FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
+    $q=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
     $q->execute([$kind,$key,$to]);$row=$q->fetch(PDO::FETCH_ASSOC);
     if (!$row) return null;
     $row['metrics']=$row['status']==='data'?analytics_metrics($kind,json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR)):null;

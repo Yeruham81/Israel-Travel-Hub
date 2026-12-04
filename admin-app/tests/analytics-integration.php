@@ -674,3 +674,20 @@ check(analytics_content_rate($saved['metrics']['reports']['conversion']['rows'][
 check(analytics_period_refresh($pdo,[['ga4-detail','987654321']],[['2025-01-01','2025-01-02']],$periodNow,$periodLock,$transport,'ga4-conv-period',static fn()=> 'fixture')===['completed',0,0],'Period cooldown');
 unlink($periodLock);
 fwrite(STDOUT,"PASS: exact conversion period refresh and cooldown with real MySQL\n");
+
+$dataSources=[['ga4','987654321'],['ga4-detail','987654321'],['tp-finance','account']];
+$dataCoverage=analytics_data_coverage($pdo,$dataSources,'2025-01-01','2025-01-02',$periodNow);
+check(count($dataCoverage)===2&&$dataCoverage[0]['missing']===2,'Data coverage isolates analytics and missing dates');
+$dataExport=analytics_export_rows($pdo,$dataSources,'2025-01-01','2025-01-02',null,'conversions',$periodNow);
+check(count(array_filter($dataExport,static fn($r)=>$r[3]==='ga4-conv-period'&&$r[7]==='sessionKeyEventRate:generate_lead'&&$r[8]==='0.2'))===3,'CSV exact-period conversion metrics');
+check(!in_array('tp-finance',array_column($dataExport,3),true),'CSV affiliate scope excluded');
+ob_start();render_analytics_data_status($pdo,$dataSources,'2025-01-01','2025-01-02',null,$periodNow);$dataHtml=ob_get_clean();
+check(str_contains($dataHtml,'Daily collection coverage')&&str_contains($dataHtml,'Selected-period report status')&&str_contains($dataHtml,'ga4-conv-period'),'Data status real database markup');
+foreach (['acquisition','audience','content','conversions','search'] as $section) {
+    ob_start();
+    if ($section==='search') render_analytics_search($pdo,$dataSources,'2025-01-01','2025-01-02',null,$periodNow);
+    elseif (in_array($section,['content','conversions'],true)) render_analytics_content($pdo,$dataSources,'2025-01-01','2025-01-02',null,$section,$periodNow);
+    else render_analytics_acquisition($pdo,$dataSources,'2025-01-01','2025-01-02',null,$section,$periodNow);
+    check(strlen(ob_get_clean())>100,'Render analytics section '.$section);
+}
+fwrite(STDOUT,"PASS: analytics data coverage, scoped CSV and all new tabs on MySQL\n");
