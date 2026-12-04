@@ -92,6 +92,8 @@ jobs:
         run: |
           set -euo pipefail
           printf 'siteowner\nTest-Only-Secure-Passphrase-123!\n' | php -d disable_functions=system admin-app/private/bin/install.php
+      - name: Verify task completion after an actual MySQL idle disconnect
+        run: php admin-app/tests/job-monitor-mysql-integration.php
       - name: Verify additive account migration against legacy schema
         run: |
           set -euo pipefail

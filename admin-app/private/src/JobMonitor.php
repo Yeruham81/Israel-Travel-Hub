@@ -43,7 +43,12 @@ function job_finish(?array $run,string $outcome,array $metrics=[]): void {
         $details=json_encode(['v'=>1,'mode'=>$run['mode'],'outcome'=>$outcome,'finished_at'=>time(),'duration_seconds'=>$duration,'metrics'=>job_safe_metrics($metrics)],JSON_THROW_ON_ERROR);
         // The legacy table permits 500 characters; the typed payload is bounded.
         if (strlen($details)>500) throw new \RuntimeException('Job summary exceeds limit.');
-        db()->prepare("UPDATE admin_job_events SET status=?,details=? WHERE job_name=? AND run_id=? AND status='running'")->execute([$status,$details,$run['key'],$run['id']]);
+        // Long CLI tasks can outlive the server's idle connection timeout.
+        // Never reuse or replace the task's shared PDO connection here.
+        $connection=db_new_connection();
+        $statement=$connection->prepare("UPDATE admin_job_events SET status=?,details=? WHERE job_name=? AND run_id=? AND status='running'");
+        $statement->execute([$status,$details,$run['key'],$run['id']]);
+        if ($statement->rowCount()!==1) throw new \RuntimeException('Job completion record not uniquely updated.');
     } catch (\Throwable $e) { technical_event('job_record');error_log('ITH job monitor: completion unavailable.'); }
 }
 function job_decode(array $row): ?array {
