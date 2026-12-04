@@ -63,6 +63,8 @@ export async function sendConsentReceipt(
 ): Promise<void> {
   const body = JSON.stringify(receipt);
   for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetcher("/admin/consent.php", {
         method: "POST",
@@ -73,11 +75,13 @@ export async function sendConsentReceipt(
         redirect: "error",
         keepalive: true,
         referrerPolicy: "origin",
-        signal: AbortSignal.timeout(8000),
+        signal: controller.signal,
       });
       if (response.status < 500) return;
     } catch {
       // The visitor's locally saved choice is authoritative even if recording fails.
+    } finally {
+      clearTimeout(timer);
     }
     if (attempt === 0) await pause();
   }
