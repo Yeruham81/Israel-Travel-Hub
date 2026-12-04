@@ -118,7 +118,8 @@ class Probe:
                          "retry-after", "server"):
                 row[name.replace("-", "_")] = ", ".join(headers.get_all(name, []))
             request_id = row["x_hcdn_request_id"]
-            row["edge"] = request_id.rsplit("-", 1)[-1] if "-" in request_id else ""
+            edge = re.search(r"-([A-Za-z0-9]+-edge[A-Za-z0-9]+)$", request_id)
+            row["edge"] = edge.group(1) if edge else ""
             location = headers.get("Location")
             row["location"] = safe_url(location, url, redirects=True) if location else ""
             row["external_or_unsupported_location"] = bool(location and not row["location"])
@@ -302,10 +303,8 @@ def run(output):
         candidates = sorted((u for u in counts if asset_kind(u) == kind), key=lambda u: (-counts[u], u))
         selected[kind] = candidates[:4] + (candidates[-2:] if len(candidates) > 6 else candidates[4:])
     # Discover fonts referenced from the sampled CSS (not necessarily present in HTML).
-    css_bodies = {}
     for url in selected["css"]:
         _, body = probe.get(url, "css", 1, keep_body=True)
-        css_bodies[url] = body
         for value in re.findall(r"url\(\s*['\"]?([^'\"\s)]+)", body.decode("utf-8", errors="replace")):
             u = safe_url(value, url)
             if u and asset_kind(u) == "font" and u not in selected["font"] and len(selected["font"]) < 6:
@@ -318,7 +317,7 @@ def run(output):
         for url in urls:
             for attempt in (1, 2, 3):
                 probe.get(url, kind, attempt)
-    for path in pages[:4]:
+    for path in pages:
         for attempt in (2, 3):
             probe.get(ORIGIN + path, "html", attempt)
     for path, kind in [("/sitemap.xml", "discovery"), ("/robots.txt", "robots"),
