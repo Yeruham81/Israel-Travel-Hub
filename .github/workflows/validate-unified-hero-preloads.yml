@@ -1,0 +1,309 @@
+name: Validate unified guide HERO preloads
+
+on:
+  push:
+    branches: [feature/unified-hero-preloads]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unified-hero-preload-validation
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      CHROME_PATH: /usr/bin/google-chrome
+      NODE_PATH: /tmp/hero-tools/node_modules
+      SHARD: ${{ matrix.shard }}
+      ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Test and build static export
+        run: |
+          mkdir -p evidence
+          bash scripts/install-ci-dependencies.sh
+          node --test scripts/guide-hero-preload.test.mjs
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+      - name: Discover changed routes and verify reversible markup
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          import path from "node:path";
+          import { removeGuideHeroPreload } from "./scripts/guide-hero-preload.mjs";
+          const root=".output/public";
+          const all=[...fs.readFileSync(path.join(root,"sitemap.xml"),"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+          assert.equal(all.length,120);
+          const changed=[];
+          for(const p of all){
+            const html=fs.readFileSync(path.join(root,p,"index.html"),"utf8");
+            const b=removeGuideHeroPreload(html);
+            const stripped=html.replace(/<link\b[^>]*\bdata-guide-hero-preload="[^"]+"[^>]*>/g,'');
+            assert.equal(b,stripped,p+" baseline recovery");
+            if(b!==html)changed.push(p);
+          }
+          const required=['/airport-transfers/','/airport-transfers/jerusalem/','/airport-transfers/tel-aviv/','/airport-transfers/haifa/','/airport-transfers/ein-bokek/','/travel-blog/uber-in-israel/','/travel-blog/ben-gurion-airport-to-tel-aviv/'];
+          for(const p of required)assert(changed.includes(p),"Missing managed preload on "+p);
+          const controls=['/travel-blog/ben-gurion-airport-to-jerusalem/','/travel-blog/taxi-fares-in-israel/','/accommodation/dead-sea/','/accommodation/tiberias/','/accommodation/haifa/','/tours/food-market-tours/','/private-driver-in-israel/'];
+          const selected=[...new Set([...changed,...controls])];
+          assert(selected.every(p=>all.includes(p)));
+          fs.writeFileSync("evidence/pages.json",JSON.stringify(selected));
+          fs.writeFileSync("evidence/changed.json",JSON.stringify(changed));
+          console.log("CHANGED_ROUTES "+JSON.stringify(changed));
+          console.log("MEASURE_ROUTES "+JSON.stringify(selected));
+          JS
+      - name: Prepare compressed paired-test server
+        run: |
+          npm install --prefix /tmp/hero-tools --no-audit --no-fund playwright@1.56.1
+          cat > /tmp/hero-server.cjs <<'JS'
+          const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib');
+          const root=path.resolve('.output/public');
+          const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.xml':'application/xml','.svg':'image/svg+xml','.webp':'image/webp','.avif':'image/avif','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.woff2':'font/woff2','.ico':'image/x-icon','.txt':'text/plain'};
+          const compressed=new Map();
+          http.createServer((req,res)=>{
+            try{
+              if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return;}
+              const u=new URL(req.url,'http://localhost');
+              const name=decodeURIComponent(u.pathname);
+              let file=path.resolve(root,'.'+name);
+              if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+              if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+              const type=types[path.extname(file)]||'application/octet-stream';
+              let raw=fs.readFileSync(file);
+              const variant=String(req.headers['x-audit-variant']||'baseline');
+              if(!['baseline','unified'].includes(variant)){res.writeHead(400).end();return;}
+              if(type.startsWith('text/html')&&variant==='baseline'){
+                const html=raw.toString('utf8');
+                raw=Buffer.from(html.replace(/<link\b[^>]*\bdata-guide-hero-preload="[^"]+"[^>]*>/g,''));
+              }
+              const cacheKey=file+'|'+(type.startsWith('text/html')?variant:'shared');
+              const zip=/^text\/|json|xml|svg/.test(type)&&raw.length>1024&&/\bgzip\b/.test(req.headers['accept-encoding']||'');
+              let body=raw;
+              if(zip){if(!compressed.has(cacheKey))compressed.set(cacheKey,z.gzipSync(raw,{level:6}));body=compressed.get(cacheKey);}
+              const headers={'Content-Type':type,'Content-Length':body.length,'Vary':'Accept-Encoding, X-Audit-Variant','Cache-Control':'no-store','X-Audit-Variant':variant};
+              if(zip)headers['Content-Encoding']='gzip';
+              res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:body);
+            }catch{res.writeHead(404).end('Not found');}
+          }).listen(4173,'127.0.0.1');
+          JS
+          node --check /tmp/hero-server.cjs
+          nohup node /tmp/hero-server.cjs > evidence/server.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS --compressed "$ORIGIN/" -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS --compressed "$ORIGIN/" -o /dev/null
+      - name: Repeat paired mobile timing tests
+        run: |
+          node --input-type=commonjs <<'JS'
+          const fs=require('node:fs'),path=require('node:path');
+          const {chromium}=require('playwright');
+          const origin=process.env.ORIGIN,shard=Number(process.env.SHARD);
+          const all=JSON.parse(fs.readFileSync('evidence/pages.json'));
+          const pages=all.filter((_,i)=>i%4===shard),rows=[];
+          const group=p=>p==='/'?'home':p.split('/')[1];
+          const round=x=>Math.round(x);
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
+            try{
+              for(let pass=1;pass<=3;pass++){
+                for(const p of (pass%2===1?pages:pages.slice().reverse())){
+                  const variants=['baseline','unified'];
+                  const offset=(pass-1+all.indexOf(p))%2;
+                  for(const variant of variants.slice(offset).concat(variants.slice(0,offset))){
+                  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',extraHTTPHeaders:{'X-Audit-Variant':variant}});
+                  const page=await ctx.newPage(),errors=[],requests=[];
+                  const row={path:p,group:group(p),pass,shard,variant,status:'failed'};
+                  try{
+                    await ctx.route('**/*',route=>{
+                      const u=new URL(route.request().url());
+                      if(u.origin!==origin||u.pathname.startsWith('/api/')||!['GET','HEAD'].includes(route.request().method()))return route.abort();
+                      return route.continue();
+                    });
+                    page.on('pageerror',e=>errors.push(String(e)));
+                    const cdp=await ctx.newCDPSession(page);
+                    await cdp.send('Network.enable');
+                    await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+                    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+                    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
+                    const ids=new Map();
+                    cdp.on('Network.requestWillBeSent',e=>{
+                      if(!e.request.url.startsWith(origin+'/'))return;
+                      const r={url:e.request.url,type:e.type,priority:e.request.initialPriority,start:e.timestamp,initiator:e.initiator?.type};
+                      ids.set(e.requestId,r);requests.push(r);
+                    });
+                    cdp.on('Network.resourceChangedPriority',e=>{const r=ids.get(e.requestId);if(r)r.finalPriority=e.newPriority;});
+                    cdp.on('Network.responseReceived',e=>{const r=ids.get(e.requestId);if(r){r.http=e.response.status;r.headers=e.response.headers;}});
+                    cdp.on('Network.loadingFinished',e=>{const r=ids.get(e.requestId);if(r){r.end=e.timestamp;r.wireBytes=e.encodedDataLength;}});
+                    await page.addInitScript(()=>{
+                      window.__audit={lcp:[],longtasks:[],shifts:[],h1MissingAfterSeen:0,hydrationObservedMs:null};
+                      let seen=false;
+                      const monitor=()=>{const h=document.querySelector('h1');if(h){seen=true;if(window.__audit.hydrationObservedMs===null&&Object.keys(h).some(k=>k.startsWith('__reactFiber$')))window.__audit.hydrationObservedMs=performance.now();}else if(seen)window.__audit.h1MissingAfterSeen++;requestAnimationFrame(monitor);};requestAnimationFrame(monitor);
+                      new PerformanceObserver(list=>{for(const e of list.getEntries()){
+                        const el=e.element,r=el?.getBoundingClientRect();
+                        window.__audit.lcp.push({time:e.startTime,url:e.url,tag:el?.tagName,text:el?.tagName==='IMG'?el.alt:el?.textContent?.trim().slice(0,140),size:e.size,selected:el?.currentSrc,loading:el?.loading,priority:el?.fetchPriority,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height}:null});
+                      }}).observe({type:'largest-contentful-paint',buffered:true});
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())window.__audit.longtasks.push({start:e.startTime,duration:e.duration});}).observe({type:'longtask',buffered:true});
+                      new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__audit.shifts.push({time:e.startTime,value:e.value});}).observe({type:'layout-shift',buffered:true});
+                    });
+                    const resp=await page.goto(origin+p,{waitUntil:'domcontentloaded',timeout:90000});
+                    if(resp?.headers()['x-audit-variant']!==variant)throw Error('Wrong variant');
+                    if(resp?.status()!==200||page.url()!==origin+p)throw Error('Unexpected page/status '+resp?.status());
+                    await page.waitForFunction(()=>performance.now()>=15000,{},{timeout:35000});
+                    const data=await page.evaluate(()=>({
+                      ...window.__audit,observedUntil:performance.now(),title:document.querySelector('h1')?.textContent,
+                      nav:performance.getEntriesByType('navigation')[0]?.toJSON(),
+                      paints:performance.getEntriesByType('paint').map(e=>e.toJSON()),
+                      resources:performance.getEntriesByType('resource').map(e=>e.toJSON()),
+                      preloads:[...document.querySelectorAll('link[rel="preload"],link[rel="modulepreload"],link[rel="stylesheet"]')].map(l=>({rel:l.rel,as:l.as,href:l.getAttribute('href'),media:l.media,imagesrcset:l.getAttribute('imagesrcset'),imagesizes:l.getAttribute('imagesizes')})),
+                      images:[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.width>0;}).map(i=>({url:i.currentSrc,loading:i.loading,priority:i.fetchPriority,sizes:i.sizes,srcset:i.srcset}))
+                    }));
+                    if(!data.title||!data.nav||!data.lcp.length)throw Error('Missing content or LCP');
+                    const lcp=data.lcp.at(-1),nav=data.nav,rs=data.resources;
+                    const resource=lcp.url?rs.find(r=>r.name===lcp.url):null;
+                    const ttfb=nav.responseStart;
+                    const phases=resource&&resource.responseEnd<=lcp.time+5?{ttfb,loadDelay:Math.max(0,resource.startTime-ttfb),loadDuration:Math.max(0,resource.responseEnd-Math.max(ttfb,resource.startTime)),renderDelay:Math.max(0,lcp.time-Math.max(ttfb,resource.responseEnd))}:!lcp.url?{ttfb,loadDelay:0,loadDuration:0,renderDelay:Math.max(0,lcp.time-ttfb)}:null;
+                    const early=rs.filter(r=>r.startTime<=lcp.time);
+                    const css=rs.filter(r=>/\.css(?:$|\?)/.test(r.name));
+                    const styleLinks=data.preloads.filter(l=>l.rel==='stylesheet').map(l=>new URL(l.href,origin).href);
+                    const firstStyleEnd=Math.max(0,...styleLinks.map(url=>rs.find(r=>r.name===url)?.responseEnd??0));
+                    const scripts=early.filter(r=>/\.m?js(?:$|\?)/.test(r.name));
+                    const fonts=rs.filter(r=>/\.woff2?(?:$|\?)/.test(r.name));
+                    const sum=(a,k)=>a.reduce((s,r)=>s+(r[k]||0),0);
+                    let cls=0,start=0,last=0,total=0;
+                    for(const s of data.shifts){if(s.time-last>1000||s.time-start>5000){start=s.time;total=0;}total+=s.value;last=s.time;cls=Math.max(cls,total);}
+                    Object.assign(row,{status:'ok',title:data.title,h1MissingAfterSeen:data.h1MissingAfterSeen,hydrationObservedMs:data.hydrationObservedMs,firstStyleEnd:round(firstStyleEnd),initialJsPriorities:requests.filter(r=>r.type==='Script').slice(0,12).map(r=>({url:r.url,priority:r.priority,finalPriority:r.finalPriority})),lcpMs:round(lcp.time),fcpMs:round(data.paints.find(x=>x.name==='first-contentful-paint')?.startTime??0),cls,lcpTag:lcp.tag,lcpText:lcp.text,lcpUrl:lcp.url,lcpBytes:resource?.encodedBodySize??null,lcpLoading:lcp.loading,lcpPriority:lcp.priority,phases:phases&&Object.fromEntries(Object.entries(phases).map(([k,v])=>[k,round(v)])),htmlBytes:nav.encodedBodySize,htmlDecodedBytes:nav.decodedBodySize,cssBytes:sum(css,'encodedBodySize'),cssDecodedBytes:sum(css,'decodedBodySize'),cssEnd:round(Math.max(0,...css.map(r=>r.responseEnd))),fontBytes:sum(fonts,'encodedBodySize'),fontEnd:round(Math.max(0,...fonts.map(r=>r.responseEnd))),jsRequestedBytes:sum(scripts,'encodedBodySize'),earlyRequests:early.length,modulePreloads:data.preloads.filter(l=>l.rel==='modulepreload').length,preloadFonts:data.preloads.filter(l=>l.as==='font').length,longTaskMs:round(data.longtasks.filter(t=>t.start<lcp.time).reduce((s,t)=>s+t.duration,0)),lcpCandidates:data.lcp.length,observedUntil:round(data.observedUntil),errors:errors.length});
+                    const hero=await page.evaluate(()=>{const el=document.querySelector('[data-testid="guide-hero-media"] img');return el?{src:el.currentSrc,w:el.naturalWidth,h:el.naturalHeight}:null;});
+                    row.hero=hero;
+                    row.heroRequests=hero?requests.filter(r=>r.url===hero.src).length:0;
+                    row.lcpRequests=requests.filter(r=>r.url===lcp.url).length;
+                    row.failedImageRequests=requests.filter(r=>r.type==='Image'&&r.http>=400).length;
+                    const name=p==='/'?'home':p.replace(/^\/|\/$/g,'').replaceAll('/','--');
+                    fs.writeFileSync('evidence/'+name+'-'+variant+'-'+pass+'.json',JSON.stringify({row,data,requests,errors},null,2));
+                  }catch(e){row.error=String(e);}
+                  finally{rows.push(row);console.log('SITEWIDE_SAMPLE '+JSON.stringify(row));fs.writeFileSync('evidence/samples.json',JSON.stringify(rows,null,2));await ctx.close();}
+                  }
+                }
+              }
+            }finally{await browser.close();}
+            console.log('Coverage '+rows.filter(r=>r.status==='ok').length+'/'+pages.length*6);
+            if(rows.some(r=>r.status!=='ok'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Verify actual image selection across eight viewport and DPR profiles
+        run: |
+          node --input-type=commonjs <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const {chromium}=require('playwright');
+          const origin=process.env.ORIGIN;
+          const paths=JSON.parse(fs.readFileSync('evidence/changed.json')).filter((_,i)=>i%4===Number(process.env.SHARD));
+          const profiles=[[360,800,1,true],[390,844,2,true],[430,932,3,true],[480,900,2,true],[481,900,2,true],[768,1024,2,true],[1366,900,1,false],[1440,900,2,false]];
+          (async()=>{
+           const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox'],headless:true});
+           const rows=[];
+           try{
+            for(const p of paths)for(const [width,height,dpr,mobile] of profiles){
+             const pair=[];
+             for(const variant of ['baseline','unified']){
+              const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:mobile,hasTouch:mobile,serviceWorkers:'block',extraHTTPHeaders:{'X-Audit-Variant':variant}});
+              try{
+               await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&!u.pathname.startsWith('/api/')?r.continue():r.abort();});
+               const page=await ctx.newPage(),requests=[],errors=[];
+               page.on('request',r=>{if(r.resourceType()==='image')requests.push(r.url());});
+               page.on('pageerror',e=>errors.push(String(e)));
+               const res=await page.goto(origin+p,{waitUntil:'load',timeout:90000});
+               assert.equal(res?.status(),200);
+               await page.waitForFunction(()=>{const i=document.querySelector('[data-testid="guide-hero-media"] img');return i&&i.complete&&i.naturalWidth>0;});
+               const data=await page.evaluate(()=>{const i=document.querySelector('[data-testid="guide-hero-media"] img');const r=i.getBoundingClientRect();const l=document.querySelector('[data-guide-hero-preload]');return {src:i.currentSrc,naturalWidth:i.naturalWidth,naturalHeight:i.naturalHeight,rect:[r.x,r.y,r.width,r.height],h1:document.querySelector('h1')?.textContent,hint:l?{media:l.media,active:matchMedia(l.media).matches}:null};});
+               pair.push({...data,requests:requests.filter(u=>u===data.src).length,images:requests,errors});
+              }finally{await ctx.close();}
+             }
+             const [b,c]=pair;
+             const extra=c.images.filter(u=>!b.images.includes(u));
+             const row={path:p,width,dpr,sameSrc:b.src===c.src,sameDimensions:b.naturalWidth===c.naturalWidth&&b.naturalHeight===c.naturalHeight,sameRect:b.rect.every((v,i)=>Math.abs(v-c.rect[i])<1),sameTitle:b.h1===c.h1,active:c.hint?.active??false,baselineRequests:b.requests,candidateRequests:c.requests,extraImages:extra,errors:c.errors.length};
+             rows.push(row);console.log('PROFILE_RESULT '+JSON.stringify(row));
+             assert(row.sameSrc&&row.sameDimensions&&row.sameTitle&&row.errors===0,p+' image/content mismatch');
+             assert.equal(row.active,width<=480,p+' mobile media mismatch');
+             assert(c.requests<=Math.max(1,b.requests),p+' repeated hero request');
+             if(width>480)assert.equal(extra.length,0,p+' unexpected desktop/tablet image');
+            }
+           }finally{await browser.close();fs.writeFileSync('evidence/profiles.json',JSON.stringify(rows,null,2));}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-validation-${{ matrix.shard }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: warn
+
+  summarize:
+    needs: [compare]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hero-validation-*
+          path: collected
+      - name: Verify paired results and summarize
+        run: |
+          mkdir -p summary
+          python3 - <<'PY'
+          import json,statistics as st
+          from collections import defaultdict
+          from pathlib import Path
+          rows=[]; pages=set(); changed=set(); profiles=[]
+          for p in Path('collected').glob('hero-validation-*/pages.json'): pages.update(json.loads(p.read_text()))
+          for p in Path('collected').glob('hero-validation-*/changed.json'): changed.update(json.loads(p.read_text()))
+          for p in Path('collected').glob('hero-validation-*/samples.json'): rows.extend(json.loads(p.read_text()))
+          for p in Path('collected').glob('hero-validation-*/profiles.json'): profiles.extend(json.loads(p.read_text()))
+          assert len(rows)==len(pages)*6 and all(r['status']=='ok' for r in rows),'Incomplete timing coverage'
+          assert len(profiles)==len(changed)*8,'Incomplete profile coverage'
+          g=defaultdict(list)
+          for r in rows:g[(r['path'],r['variant'])].append(r)
+          report=[]
+          for p in sorted(pages):
+              b,c=g[p,'baseline'],g[p,'unified']
+              assert len(b)==len(c)==3
+              med=lambda a,k:st.median(r[k] for r in a if r[k] is not None)
+              row={'path':p,'changed':p in changed,'baselineLcp':med(b,'lcpMs'),'unifiedLcp':med(c,'lcpMs'),'baselineFcp':med(b,'fcpMs'),'unifiedFcp':med(c,'fcpMs'),'baselineHydration':med(b,'hydrationObservedMs'),'unifiedHydration':med(c,'hydrationObservedMs'),'maxCls':max(r['cls'] for r in c),'sameLcp':{(r['lcpTag'],r['lcpUrl'],r['lcpText']) for r in b}=={(r['lcpTag'],r['lcpUrl'],r['lcpText']) for r in c},'sameHero':{(r['hero'] or {}).get('src') for r in b}=={(r['hero'] or {}).get('src') for r in c},'errors':sum(r['errors'] for r in c),'duplicates':sum(r['heroRequests']>1 for r in c),'h1Missing':sum(r['h1MissingAfterSeen'] for r in c),'imageErrors':sum(r['failedImageRequests'] for r in c)}
+              row['deltaLcp']=row['unifiedLcp']-row['baselineLcp']
+              report.append(row);print('UNIFIED_RESULT '+json.dumps(row))
+          Path('summary/comparison.json').write_text(json.dumps(report,indent=2))
+          Path('summary/profiles.json').write_text(json.dumps(profiles,indent=2))
+          print('Coverage:',len(rows),'timings;',len(profiles),'responsive profile pairs;',len(changed),'changed routes')
+          assert all(r['sameLcp'] and r['sameHero'] and r['maxCls']<=0.1 and r['errors']==r['duplicates']==r['h1Missing']==r['imageErrors']==0 for r in report),'Regression detected'
+          assert all(r['sameSrc'] and r['sameDimensions'] and r['sameTitle'] and r['errors']==0 for r in profiles),'Responsive regression'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-unified-comparison
+          path: summary/
+          retention-days: 30
+          if-no-files-found: warn
