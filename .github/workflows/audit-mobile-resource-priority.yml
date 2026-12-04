@@ -150,7 +150,7 @@ jobs:
                     await page.addInitScript(()=>{
                       window.__audit={lcp:[],longtasks:[],shifts:[],h1MissingAfterSeen:0,hydrationObservedMs:null};
                       let seen=false;
-                      const monitor=()=>{const h=document.querySelector('h1');if(h){seen=true;if(window.__audit.hydrationObservedMs===null&&Object.keys(h).some(k=>k.startsWith('__reactFiber
+                      const monitor=()=>{const h=document.querySelector('h1');if(h){seen=true;if(window.__audit.hydrationObservedMs===null&&Object.keys(h).some(k=>k.startsWith('__reactFiber$')))window.__audit.hydrationObservedMs=performance.now();}else if(seen)window.__audit.h1MissingAfterSeen++;requestAnimationFrame(monitor);};requestAnimationFrame(monitor);
                       new PerformanceObserver(list=>{for(const e of list.getEntries()){
                         const el=e.element,r=el?.getBoundingClientRect();
                         window.__audit.lcp.push({time:e.startTime,url:e.url,tag:el?.tagName,text:el?.tagName==='IMG'?el.alt:el?.textContent?.trim().slice(0,140),size:e.size,selected:el?.currentSrc,loading:el?.loading,priority:el?.fetchPriority,rect:r?{x:r.x,y:r.y,w:r.width,h:r.height}:null});
