@@ -7,11 +7,7 @@ import {
   hasExpiredCookieChoice,
   type CookieConsent,
 } from "@/lib/cookie-consent";
-import {
-  consentLedgerEnabled,
-  consentReceipt,
-  sendConsentReceipt,
-} from "@/lib/consent-ledger";
+import { consentLedgerEnabled, consentReceipt, sendConsentReceipt } from "@/lib/consent-ledger";
 
 const id = "12345678-1234-4234-8234-123456789012";
 const origin = "https://www.israel-taxi.com";
@@ -60,7 +56,14 @@ describe("consent receipts", () => {
       consentReceipt(id, NECESSARY_ONLY, "essential_only", previous, false, "/").revokedMask,
     ).toBe(15);
     expect(
-      consentReceipt(id, ALL_CATEGORIES, "accept_all", { ...previous, categories: partial }, false, "/"),
+      consentReceipt(
+        id,
+        ALL_CATEGORIES,
+        "accept_all",
+        { ...previous, categories: partial },
+        false,
+        "/",
+      ),
     ).toMatchObject({ eventType: "change", revokedMask: 0 });
     expect(
       consentReceipt(id, ALL_CATEGORIES, "accept_all", previous, false, "/").eventType,
