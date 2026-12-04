@@ -88,7 +88,7 @@ function analytics_refresh_action(array $user): never {
     try {
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
         [$from,$to]=analytics_dashboard_range($_POST,$now,$module);
-        $params=['from'=>$from,'to'=>$to];
+        $params=['from'=>$from,'to'=>$to]+($module==='analytics'?analytics_overview_options($_POST):[]);
     } catch (RuntimeException $error) {
         notice('Choose a valid reporting period before refreshing.','error');
         redirect($module);
@@ -96,6 +96,17 @@ function analytics_refresh_action(array $user): never {
     try {
         $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         audit((int)$user['id'],'refresh_requested',$module);
+        if ($module==='analytics'&&($_POST['refresh_period']??null)==='1') {
+            $ranges=[[$from,$to]];
+            $compare=analytics_overview_compare($from,$to,$params['compare']);
+            if ($compare) $ranges[]=$compare;
+            [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock');
+            audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
+            if ($status==='disabled') notice('Expanded GA4 collection is disabled.','error');
+            elseif ($status==='busy') notice('Another collection is running.','error');
+            else notice("Period reports updated: $done; unavailable or deferred: $pending. Recent requests may be on cooldown.",$pending?'error':'success');
+            redirect($module,$params);
+        }
         $history=$module==='analytics'&&($_POST['import_history']??null)==='1'?[$from,$to]:null;
         $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock',null,null,$history);
         audit_best_effort((int)$user['id'],'refresh_result',$module,null,$result);

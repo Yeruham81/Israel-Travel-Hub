@@ -49,7 +49,28 @@ function analytics_ga4_detail_timezone(mixed $zone): string {
         throw new \RuntimeException('invalid_metrics');
     return $zone;
 }
+function analytics_ga4_order(array $input,array $keys): array {
+    if (count($input)!==count($keys)||array_diff($keys,array_keys($input))) throw new \RuntimeException('invalid_metrics');
+    $out=[];foreach ($keys as $key) $out[$key]=$input[$key];return $out;
+}
 function analytics_ga4_detail_metrics(array $payload): array {
+    $payload=analytics_ga4_order($payload,['version','reports']);
+    if (!is_array($payload['reports'])) throw new \RuntimeException('invalid_metrics');
+    $payload['reports']=analytics_ga4_order($payload['reports'],array_keys(analytics_ga4_detail_specs()));
+    foreach (analytics_ga4_detail_specs() as $name=>[$dim,$keys,$limit]) {
+        $r=$payload['reports'][$name];
+        if (!is_array($r)) throw new \RuntimeException('invalid_metrics');
+        $r=analytics_ga4_order($r,['timezone','rowCount','thresholded','otherRow','sampled','rows']);
+        if (!is_array($r['rows'])||!array_is_list($r['rows'])) throw new \RuntimeException('invalid_metrics');
+        foreach ($r['rows'] as &$row) {
+            if (!is_array($row)) throw new \RuntimeException('invalid_metrics');
+            $row=analytics_ga4_order($row,['dimension','metrics']);
+            if (!is_array($row['metrics'])) throw new \RuntimeException('invalid_metrics');
+            $row['metrics']=analytics_ga4_order($row['metrics'],$keys);
+        }
+        unset($row);
+        $payload['reports'][$name]=$r;
+    }
     if (array_keys($payload)!==['version','reports'] || $payload['version']!==1 || !is_array($payload['reports'])
         || array_keys($payload['reports'])!==array_keys(analytics_ga4_detail_specs())) throw new \RuntimeException('invalid_metrics');
     $zones=[];

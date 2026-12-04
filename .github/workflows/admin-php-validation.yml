@@ -47,6 +47,7 @@ jobs:
           php admin-app/tests/consent-ledger-validation.php
           php admin-app/tests/consent-dashboard-validation.php
           php admin-app/tests/ga4-detail-validation.php
+          php admin-app/tests/analytics-overview-validation.php
       - name: Validate the canonical airport fare registry
         run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates

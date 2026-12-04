@@ -9,6 +9,7 @@ use RuntimeException;
 
 require_once __DIR__.'/AnalyticsScheduler.php';
 require_once __DIR__.'/AnalyticsCharts.php';
+require_once __DIR__.'/AnalyticsOverview.php';
 
 function analytics_dashboard_range(array $query,DateTimeImmutable $now,string $module='analytics'): array {
     if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Invalid reporting module.');
@@ -203,31 +204,46 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         [$from,$to]=analytics_dashboard_range([],$now,$module);
     }
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
+    $options=analytics_overview_options($_GET);
+    $compare=$affiliate?null:analytics_overview_compare($from,$to,$options['compare']);
+    if (!$affiliate): ?><nav class="analytics-presets" aria-label="Reporting period"><?php foreach (analytics_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     ?><div class="report-toolbar">
     <form class="analytics-filters" method="get" action="/admin/">
     <input type="hidden" name="page" value="<?=escape($module)?>">
     <label>From<input type="date" name="from" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
     <label>To<input type="date" name="to" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
-    <button class="secondary" type="submit">Apply</button><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a></form>
+    <?php if (!$affiliate): ?><label>Compare<select name="compare"><?php foreach (['previous'=>'Previous period','year'=>'Previous year','none'=>'None'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['compare']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
+    <label>Metric<select name="metric"><?php foreach (['sessions'=>'Sessions','screenPageViews'=>'Views','activeUsers'=>'Active users','generate_lead'=>'GA4 leads','enquiries'=>'Enquiries'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['metric']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
+    <label>Group<select name="grain"><?php foreach (['day'=>'Daily','week'=>'Weekly','month'=>'Monthly'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['grain']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
+    <label><input class="analytics-check" type="checkbox" name="average" value="1" <?=$options['average']==='1'?'checked':''?>> 7-day mean</label><?php endif; ?>
+    <button class="secondary" type="submit">Apply</button><?php if ($affiliate): ?><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a><?php endif; ?></form>
     <form class="report-refresh" method="post" action="/admin/?page=<?=escape($module)?>">
       <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
       <input type="hidden" name="module" value="<?=escape($module)?>">
       <input type="hidden" name="from" value="<?=escape($from)?>">
       <input type="hidden" name="to" value="<?=escape($to)?>">
+      <?php if (!$affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?><button class="secondary" type="submit" name="refresh_period" value="1" title="Fetch exact GA4 reports for selected and comparison periods">Refresh selected period</button><?php endif; ?>
       <button class="secondary report-refresh-button" type="submit" title="Refresh today and yesterday for this module"><span aria-hidden="true">↻</span> <span>Refresh</span><span class="sr-only"> <?= $affiliate?'affiliate':'analytics' ?> data</span></button>
       <?php if (!$affiliate): ?><button class="secondary" type="submit" name="import_history" value="1" title="Import missing daily reports within the applied date range; may require several batches">Import missing dates</button><?php endif; ?>
     </form></div><?php
     try {
         $sources ??= analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
+        $allSources=$sources;
         $sources=analytics_dashboard_sources($sources,$module);
         if (!$sources) { echo '<p class="empty-state">No enabled data sources are configured for this module.</p>'; return; }
-        $entries=analytics_dashboard_load(db(),$sources,$from,$to,$now);
+        $pdo=db();
+        $entries=analytics_dashboard_load($pdo,$sources,$from,$to,$now);
+        $previous=$compare?analytics_dashboard_load($pdo,$sources,$compare[0],$compare[1],$now):[];
     } catch (\Throwable $error) {
         error_log('ITH analytics dashboard read failed: '.get_class($error));
         render_admin_notice('Reporting data is temporarily unavailable. Check the private configuration and database.','error');
         return;
     }
-    render_reporting_overview($entries,$module,$from,$to);
+    if ($affiliate) render_reporting_overview($entries,$module,$from,$to);
+    else {
+        try { render_analytics_overview($pdo,$entries,$previous,$allSources,$from,$to,$compare,$options,$now); }
+        catch (\Throwable $e) { error_log('ITH analytics overview unavailable: '.get_class($e)); render_reporting_overview($entries,$module,$from,$to); }
+    }
     if ($affiliate) {
         ?><h2>Partner network performance</h2>
         <div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div>
