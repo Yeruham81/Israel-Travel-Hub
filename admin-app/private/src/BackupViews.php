@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 
 require_once __DIR__.'/BackupInventory.php';
+require_once __DIR__.'/BackupControl.php';
 
 function backup_inventory_notice(array $inventory,string $empty): void {
     if ($inventory['state']==='unavailable') {
@@ -25,13 +26,22 @@ function render_backup_deployments(array $inventory,string $kind): void {
     <td><span class="status<?=$r['success']?'':' warn'?>"><?=$r['success']?'Success marker present':'Not confirmed'?></span></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
     <p class="small-muted">A deployment success marker is not a checksum or restore test. Sizes are logical file sizes; unavailable means the scan was incomplete or unsafe.</p></section><?php
 }
-function render_backup_database(array $inventory): void {
+function render_backup_database(array $inventory,array $user=[]): void {
+    $manage=backup_manual_allowed($user);$verify=backup_verify_allowed($user);
     $labels=['scheduled'=>'Scheduled','manual'=>'Manual','pre-schema'=>'Pre-schema change'];
     ?><section class="panel"><div class="panel-heading"><h2>Database backups</h2><span class="small-muted">Compressed SQL · private storage</span></div>
     <p class="small-muted">Daily 14 · Weekly 8 · Monthly 6 · Manual 5 · Pre-schema 5. Scheduled calendar buckets can share the same backup.</p>
+    <?php if($manage):
+      try {$request=backup_manual_state(dirname(__DIR__));$queueReady=true;}catch(\Throwable $e){$request=null;$queueReady=false;}
+      if($queueReady): ?><form method="post" action="/admin/?page=backups" class="inline-form"><?=csrf_field()?><input type="hidden" name="action" value="backup_create"><button type="submit" class="primary" <?=in_array($request['status']??null,['queued','running'],true)?'disabled':''?>>Create manual backup</button></form>
+      <?php if($request): ?><p class="small-muted">Latest manual request: <?=escape($request['status'])?> · <?=escape(israel_time(gmdate('Y-m-d H:i:s',$request['updated'])))?><?=isset($request['backup_id'])?' · '.escape($request['backup_id']):''?></p><?php endif; ?>
+      <p class="small-muted">Creation is queued for the private Cron worker; refresh this page to check the result. The worker must be configured after deployment.</p>
+      <?php else: ?><p class="small-muted">Manual request storage unavailable.</p><?php endif; endif; ?>
     <?php backup_inventory_notice($inventory,'No recognized database backups found. Automatic backups must be configured after deployment.');
-    if ($inventory['rows']): ?><div class="table-scroll"><table class="backup-table"><thead><tr><th scope="col">Created (Israel time)</th><th scope="col">Backup ID</th><th scope="col">Type</th><th scope="col">Compressed size</th><th scope="col">Retention</th><th scope="col">Evidence</th></tr></thead><tbody>
-    <?php foreach($inventory['rows'] as $r): ?><tr><td><?=escape(israel_time($r['date']->format('Y-m-d H:i:s')))?></td><td><code><?=escape($r['id'])?></code></td><td><?=escape($labels[$r['kind']])?></td><td><?=escape(backup_display_size($r['bytes']))?></td><td><?=$inventory['unknown']?'Review required':($r['retained']?'Retained by policy':'Eligible for policy cleanup')?></td><td><span class="status">Manifest present</span></td></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
+    if ($inventory['rows']): ?><div class="table-scroll"><table class="backup-table"><thead><tr><th scope="col">Created (Israel time)</th><th scope="col">Backup ID</th><th scope="col">Type</th><th scope="col">Compressed size</th><th scope="col">Retention</th><th scope="col">Evidence</th><?php if($verify): ?><th scope="col">Actions</th><?php endif; ?></tr></thead><tbody>
+    <?php foreach($inventory['rows'] as $r): ?><tr><td><?=escape(israel_time($r['date']->format('Y-m-d H:i:s')))?></td><td><code><?=escape($r['id'])?></code></td><td><?=escape($labels[$r['kind']])?></td><td><?=escape(backup_display_size($r['bytes']))?></td><td><?=$inventory['unknown']?'Review required':($r['retained']?'Retained by policy':'Eligible for policy cleanup')?></td><td><span class="status">Manifest present</span><?php if(!empty($r['verification'])&&!empty($r['verified_at'])): ?><small><?=escape($r['verification']==='passed'?'Checksum matched':'Checksum failed')?> · <?=escape(israel_time($r['verified_at']))?></small><?php endif; ?></td>
+    <?php if($verify): ?><td><form method="post" action="/admin/?page=backups" class="inline-form"><?=csrf_field()?><input type="hidden" name="backup_id" value="<?=escape($r['id'])?>"><button class="secondary" name="action" value="backup_verify">Verify</button><?php if($manage): ?><button class="secondary" name="action" value="backup_download">Download</button><?php endif; ?></form>
+    <?php if($manage&&$r['kind']==='manual'): ?><details><summary>Delete</summary><form method="post" action="/admin/?page=backups" class="editor-form"><?=csrf_field()?><input type="hidden" name="backup_id" value="<?=escape($r['id'])?>"><input type="hidden" name="action" value="backup_delete"><label><input type="checkbox" name="confirmed" value="1" required> Permanently delete this manual backup</label><button class="text-danger" type="submit">Confirm deletion</button></form></details><?php endif; ?></td><?php endif; ?></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
     <p class="small-muted">The manifest and file metadata are checked for consistency. A fresh checksum verification is not performed when viewing this page. Restore testing is separate.</p></section><?php
 }
 function render_backups(array $user): void {
@@ -43,7 +53,7 @@ function render_backups(array $user): void {
     <?php foreach(['all'=>'All backups','database'=>'Database','website'=>'Website deployments','admin'=>'Admin application'] as $key=>$label): ?><option value="<?=escape($key)?>"<?=$filter===$key?' selected':''?>><?=escape($label)?></option><?php endforeach; ?>
     </select></label><button class="secondary" type="submit">Apply</button><a href="/admin/?page=backups">Reset</a></form></section>
     <?php
-    if (in_array($filter,['all','database'],true)) render_backup_database(backup_database_inventory($domain));
+    if (in_array($filter,['all','database'],true)) render_backup_database(backup_database_inventory($domain),$user);
     if (in_array($filter,['all','website'],true)) render_backup_deployments(backup_deployment_inventory($domain,'website'),'website');
     if (in_array($filter,['all','admin'],true)) render_backup_deployments(backup_deployment_inventory($domain,'admin'),'admin');
     // Preserve the existing registry without treating its historical records

@@ -9,6 +9,10 @@ on:
       - "admin-app/private/src/BackupStorage.php"
       - "admin-app/private/src/BackupInventory.php"
       - "admin-app/private/src/BackupViews.php"
+      - "admin-app/private/src/BackupControl.php"
+      - "admin-app/private/src/BackupActions.php"
+      - "admin-app/tests/backup-actions-validation.php"
+      - "admin-app/tests/backup-worker.sh"
       - "admin-app/tests/backup-inventory-validation.php"
       - ".github/workflows/admin-database-backup.yml"
   pull_request:
@@ -19,6 +23,10 @@ on:
       - "admin-app/private/src/BackupStorage.php"
       - "admin-app/private/src/BackupInventory.php"
       - "admin-app/private/src/BackupViews.php"
+      - "admin-app/private/src/BackupControl.php"
+      - "admin-app/private/src/BackupActions.php"
+      - "admin-app/tests/backup-actions-validation.php"
+      - "admin-app/tests/backup-worker.sh"
       - "admin-app/tests/backup-inventory-validation.php"
       - ".github/workflows/admin-database-backup.yml"
   workflow_dispatch:
@@ -60,7 +68,10 @@ jobs:
           command -v mysqldump || command -v mariadb-dump
           php admin-app/tests/backup-storage-validation.php
           php admin-app/tests/backup-inventory-validation.php
+          php admin-app/tests/backup-actions-validation.php
+          bash -n admin-app/private/bin/database-backup-worker.sh
           bash admin-app/tests/database-backup.sh
+          bash admin-app/tests/backup-worker.sh
   hostinger:
     name: Hostinger schema-only compatibility probe (no deployment)
     if: github.event_name == 'push' && github.ref == 'refs/heads/feature/admin-backups'

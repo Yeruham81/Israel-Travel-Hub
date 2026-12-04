@@ -15,6 +15,10 @@ function handle_action(array $user): never {
     $id = (int) ($_POST['id'] ?? 0);
     $actor = (int) $user['id'];
 
+    if (in_array($action,['backup_create','backup_download','backup_verify','backup_delete'],true)) {
+        require_once __DIR__.'/BackupActions.php';
+        backup_handle_action($user,$action);
+    }
     if (in_array($action,['notification_settings','notification_test'],true)) {
         require_once __DIR__.'/NotificationSettings.php';
         notification_settings_action($user,$action);

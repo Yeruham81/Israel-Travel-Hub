@@ -48,7 +48,9 @@ function backup_inventory(string $root): array {
             $date = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z',$m['created_at'],new DateTimeZone('UTC'));
             if (!$date || $date->format('Y-m-d\TH:i:s\Z')!==$m['created_at'] || $date->getTimestamp()>time()+300
                 || abs($date->getTimestamp()-(int)$data['mtime'])>86400) throw new RuntimeException('Invalid timestamp');
-            $rows[] = ['id'=>$id,'kind'=>$m['kind'],'date'=>$date,'sha256'=>$m['sha256'],'bytes'=>$data['size']];
+            $rows[] = ['id'=>$id,'kind'=>$m['kind'],'date'=>$date,'sha256'=>$m['sha256'],'bytes'=>$data['size'],
+                'verified_at'=>is_string($m['verified_at']??null)&&preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/D',$m['verified_at'])?$m['verified_at']:null,
+                'verification'=>in_array($m['verification']??null,['passed','failed'],true)?$m['verification']:null];
             $bytes += $data['size']+$manifest['size'];
         } catch (\Throwable $error) { $unknown++; }
     }

@@ -120,4 +120,5 @@ id="db-$(date -u +%Y%m%dT%H%M%SZ)-$suffix"
 mv -T -- "$stage" "$root/$id" || fail 'atomic publication failed'
 stage=""
 printf 'Database backup: PASS (private bundle created and gzip checked).\n'
+printf 'BACKUP_ID=%s\n' "$id"
 php -d display_errors=0 -d log_errors=0 "$script_dir/database-backup-prune.php" "$id"
