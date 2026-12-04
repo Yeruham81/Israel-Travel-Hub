@@ -363,3 +363,12 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .consent-bar.consent-custom{accent-color:#a56b1f}
 .consent-trends{margin-bottom:1rem}
 @media(max-width:560px){.consent-toolbar .analytics-filters{justify-content:flex-start}.consent-presets{width:100%}}
+
+.consent-log-filters label{display:grid;gap:.3rem;font-size:.76rem;color:var(--muted);font-weight:650}
+.consent-log-filters input,.consent-log-filters select{width:100%;min-width:0}
+.consent-log-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.consent-log-table td{vertical-align:top;overflow-wrap:anywhere}
+.consent-log-table td:first-child{white-space:nowrap}
+.consent-decision-granted{background:#e7f5ed;color:#17663b}
+.consent-decision-denied{background:#eef3f8;color:#4a5d71}
+.consent-log .audit-pagination{margin-bottom:0}
