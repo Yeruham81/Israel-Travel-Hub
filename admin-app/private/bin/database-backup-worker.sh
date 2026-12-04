@@ -16,6 +16,7 @@ flock -n 8 || exit 0
 request="$(php "$bin/database-backup-worker.php" claim)"
 [[ "$request" != IDLE ]] || exit 0
 [[ "$request" =~ ^[a-f0-9]{32}$ ]] || exit 1
+token="$(php "$bin/database-backup-telemetry.php" begin manual 2>/dev/null || true)"
 status=failed
 id=-
 # Only the fixed, already tested dump runner is invoked. Capture fixed output,
@@ -30,4 +31,9 @@ while IFS= read -r line; do
 done <<< "$output"
 if [[ "$id" == - ]]; then status=failed; fi
 php "$bin/database-backup-worker.php" finish "$request" "$status" "$id"
+if [[ "$token" != NONE && -n "$token" ]]; then
+  outcome="$status"; [[ "$outcome" != failed ]] || outcome=failure
+  created=0; [[ "$id" == - ]] || created=1
+  php "$bin/database-backup-telemetry.php" finish "$token" "$outcome" "$created" 2>/dev/null || true
+fi
 [[ "$status" == success ]]

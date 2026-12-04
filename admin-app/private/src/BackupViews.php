@@ -5,6 +5,7 @@ namespace ITH\Admin;
 
 require_once __DIR__.'/BackupInventory.php';
 require_once __DIR__.'/BackupControl.php';
+require_once __DIR__.'/BackupHealth.php';
 
 function backup_inventory_notice(array $inventory,string $empty): void {
     if ($inventory['state']==='unavailable') {
@@ -44,10 +45,25 @@ function render_backup_database(array $inventory,array $user=[]): void {
     <?php if($manage&&$r['kind']==='manual'): ?><details><summary>Delete</summary><form method="post" action="/admin/?page=backups" class="editor-form"><?=csrf_field()?><input type="hidden" name="backup_id" value="<?=escape($r['id'])?>"><input type="hidden" name="action" value="backup_delete"><label><input type="checkbox" name="confirmed" value="1" required> Permanently delete this manual backup</label><button class="text-danger" type="submit">Confirm deletion</button></form></details><?php endif; ?></td><?php endif; ?></tr><?php endforeach; ?></tbody></table></div><?php endif; ?>
     <p class="small-muted">The manifest and file metadata are checked for consistency. A fresh checksum verification is not performed when viewing this page. Restore testing is separate.</p></section><?php
 }
+function render_backup_summary(array $h): void {
+    $stamp=static fn($t)=>$t===null?'Not recorded':israel_time(gmdate('Y-m-d H:i:s',$t));
+    $values=[
+        ['Database backups',$h['count']===null?'Unknown':(string)$h['count'],'Recognized local bundles'],
+        ['Latest database backup',$stamp($h['latest']),'Manifest creation time'],
+        ['Latest scheduled backup',$stamp($h['scheduled']),'Manual backups do not replace scheduled evidence'],
+        ['Storage used',backup_display_size($h['bytes']),$h['budget']===null?'Budget unavailable':'Budget: '.backup_display_size($h['budget'])],
+        ['Last checksum match',$stamp($h['verified']),'Not a restore test'],
+    ];
+    ?><div class="stat-grid compact"><?php foreach($values as [$label,$value,$note]): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=escape($value)?></strong><span class="stat-note"><?=escape($note)?></span></div><?php endforeach; ?></div>
+    <section class="panel"><div class="panel-heading"><h2>Backup health</h2><a href="/admin/?page=jobs">Automation &amp; logs</a></div>
+    <div class="integration-grid"><?php foreach($h['checks'] as $name=>$check): ?><div><strong><?=escape(ucfirst($name))?></strong><p><span class="status<?=$check['status']==='fault'?' warn':''?>"><?=escape(match($check['status']){'healthy'=>'Healthy','fault'=>'Review required',default=>'Unknown'})?></span></p><small><?=escape($check['note'])?></small></div><?php endforeach; ?></div>
+    <p class="small-muted">Filesystem free space is not the Hostinger account quota. No checksum is recalculated on page view. Daily task history records scheduled runs separately.</p></section><?php
+}
 function render_backups(array $user): void {
     require_permission($user,'backups');
     $domain=dirname(__DIR__,2);
     $filter=backup_view_filter($_GET['backup_type']??null);
+    render_backup_summary(backup_health($domain,config(),time()));
     ?><div class="notice-strip"><strong>Backup inventory</strong><span> Local backups are stored outside public_html. Hostinger account-level backups are managed separately in hPanel.</span></div>
     <section class="panel"><form class="analytics-filters" method="get" action="/admin/"><input type="hidden" name="page" value="backups"><label>Backup type<select name="backup_type">
     <?php foreach(['all'=>'All backups','database'=>'Database','website'=>'Website deployments','admin'=>'Admin application'] as $key=>$label): ?><option value="<?=escape($key)?>"<?=$filter===$key?' selected':''?>><?=escape($label)?></option><?php endforeach; ?>

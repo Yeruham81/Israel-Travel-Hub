@@ -87,6 +87,7 @@ function backup_handle_action(array $user,string $action): never {
             if($action==='backup_download') backup_download_stream($root,$row,$actor);
             if($action==='backup_verify') {
                 $ok=backup_verify_record($root,$row);
+                if(!$ok) technical_event('backup_integrity');
                 $logged=audit_best_effort($actor,'backup_verify','backups',$id,['status'=>$ok?'passed':'failed']);
                 notice(($ok?'SHA-256 checksum matches.':'Checksum mismatch. Backup requires review.').($logged?'':' Audit recording unavailable.'),$ok?'success':'error');
             } elseif($action==='backup_delete') {

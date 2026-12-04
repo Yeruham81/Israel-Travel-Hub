@@ -27,6 +27,7 @@ function notification_critical_codes(): array {
 }
 function notification_key_allowed(string $key): bool {
     if ($key==='database') return true;
+    if (in_array($key,['backup:storage','backup:integrity','backup:manual'],true)) return true;
     if (str_starts_with($key,'task:')) return isset(job_catalog()[substr($key,5)]);
     if (str_starts_with($key,'app:')) return in_array(substr($key,4),notification_critical_codes(),true);
     return in_array($key,['github:deploy-hostinger-premium.yml','github:admin-hostinger-deploy.yml'],true);
@@ -58,6 +59,8 @@ function notification_task_observations(array $rows,int $now,int $enabledAt): ar
         if ($name==='retention') {$spec['interval']=86400;$spec['grace']=10800;}
         $state='unknown';$evidence=$now;$reason='No current verified result';
         if ($last===null) {
+            // New backup Cron must first be installed and observed.
+            if ($name==='database-backup') continue;
             if ($spec['interval']!==null&&$now>$enabledAt+$spec['interval']+$spec['grace']) {
                 $state='fault';$evidence=$enabledAt+$spec['interval']+$spec['grace'];$reason='No recorded scheduled run within expected cadence';
             }
@@ -120,6 +123,14 @@ function notification_collect(array $settings,int $now,string $private): array {
     try {
         $journal=technical_file_rows($private,'owner',$now,2);
         $out+=notification_application_observations($journal['rows'],$settings['enabled_at'],$now);
+    } catch (\Throwable $e) {}
+    try {
+        require_once __DIR__.'/BackupHealth.php';
+        $health=backup_health(dirname($private),config(),$now);
+        foreach($health['checks'] as $name=>$check) {
+            $key='backup:'.$name;
+            $out[$key]=notification_observation($key,'persistent',$check['status'],$check['at'],'Backups — '.$check['note']);
+        }
     } catch (\Throwable $e) {}
     try {$out+=notification_github_observations(github_recent_runs());}
     catch (\Throwable $e) {}

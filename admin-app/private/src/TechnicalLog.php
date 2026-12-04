@@ -23,6 +23,8 @@ function technical_catalog(): array {
         'seo_report'=>['SEO / Search Console','error','Page report refresh failed',true],
         'seo_report_partial'=>['SEO / Search Console','warning','Page report refreshed with incomplete comparison or sitemap status',true],
         'analytics_refresh'=>['Reporting','error','Manual reporting refresh could not be completed',true],
+        'backup_execution'=>['Backups','error','Database backup execution failed or was incomplete',false],
+        'backup_integrity'=>['Backups','error','Backup checksum verification failed',false],
         'job_record'=>['Automation','warning','Task monitoring record unavailable',false],
         'fare_publication_request'=>['Fares','error','GitHub fare publication request was not confirmed',false],
         'github_connection'=>['GitHub Actions','warning','Workflow metadata refresh failed',false],

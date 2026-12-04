@@ -9,6 +9,8 @@ on:
       - "admin-app/private/src/BackupStorage.php"
       - "admin-app/private/src/BackupInventory.php"
       - "admin-app/private/src/BackupViews.php"
+      - "admin-app/private/src/BackupHealth.php"
+      - "admin-app/tests/backup-health-validation.php"
       - "admin-app/private/src/BackupControl.php"
       - "admin-app/private/src/BackupActions.php"
       - "admin-app/tests/backup-actions-validation.php"
@@ -23,6 +25,8 @@ on:
       - "admin-app/private/src/BackupStorage.php"
       - "admin-app/private/src/BackupInventory.php"
       - "admin-app/private/src/BackupViews.php"
+      - "admin-app/private/src/BackupHealth.php"
+      - "admin-app/tests/backup-health-validation.php"
       - "admin-app/private/src/BackupControl.php"
       - "admin-app/private/src/BackupActions.php"
       - "admin-app/tests/backup-actions-validation.php"
@@ -69,6 +73,8 @@ jobs:
           php admin-app/tests/backup-storage-validation.php
           php admin-app/tests/backup-inventory-validation.php
           php admin-app/tests/backup-actions-validation.php
+          php admin-app/tests/backup-health-validation.php
+          bash -n admin-app/private/bin/database-backup-daily.sh
           bash -n admin-app/private/bin/database-backup-worker.sh
           bash admin-app/tests/database-backup.sh
           bash admin-app/tests/backup-worker.sh

@@ -11,6 +11,7 @@ function job_catalog(): array {
         'seo-index'=>['label'=>'SEO index inspection','frequency'=>'Twice daily (expected)','interval'=>43200,'grace'=>7200,'runtime'=>900],
         'seo-links'=>['label'=>'Internal link scan','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>900],
         'fx-refresh'=>['label'=>'Bank of Israel exchange rates','frequency'=>'Twice daily (expected)','interval'=>43200,'grace'=>7200,'runtime'=>300],
+        'database-backup'=>['label'=>'Database backups','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>1800],
         'retention'=>['label'=>'Private retention maintenance','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>900],
     ];
 }
