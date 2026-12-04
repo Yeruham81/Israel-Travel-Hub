@@ -101,7 +101,7 @@ jobs:
       - name: Test rendered photo attribution audit
         run: node --test scripts/verify-photo-credits.test.mjs
 
-      - name: Test desktop-only Travel Blog image preloads
+      - name: Test responsive Travel Blog image preloads
         run: node --test scripts/travel-blog-desktop-preload.test.mjs
 
       - name: Test shared guide hero preloads
