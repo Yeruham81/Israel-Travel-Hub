@@ -236,12 +236,30 @@ jobs:
            const rows=[],attempts=[];
            try{
             for(const [width,height,dpr] of profiles){
-             for(let attempt=1;attempt<=2;attempt++){
+             for(const fontMode of ['webfonts','fallback']){
              const pair=[];
              for(const variant of ['baseline','combined-preload']){
               const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:!desktop,hasTouch:!desktop,serviceWorkers:'block',extraHTTPHeaders:{'X-Audit-Variant':variant}});
               try{
-               await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&!u.pathname.startsWith('/api/')&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort();});
+               // Geometry-only controls; the separate throttled performance run is unchanged.
+               let controlledStyles=0,blockedFonts=0;
+               await ctx.route('**/*',async r=>{
+                const u=new URL(r.request().url());
+                if(u.origin!==origin||u.pathname.startsWith('/api/')||!['GET','HEAD'].includes(r.request().method()))return r.abort();
+                if(fontMode==='fallback'&&r.request().resourceType()==='font'){blockedFonts++;return r.abort();}
+                if(fontMode==='webfonts'&&r.request().resourceType()==='stylesheet'){
+                 const response=await r.fetch();
+                 const css=await response.text();
+                 const adjusted=css.replace(/font-display\s*:\s*optional\b/g,()=>{controlledStyles++;return 'font-display:block';});
+                 if(adjusted!==css){
+                  const headers={...response.headers()};
+                  delete headers['content-encoding'];delete headers['content-length'];
+                  return r.fulfill({status:response.status(),headers,body:adjusted});
+                 }
+                 return r.fulfill({response});
+                }
+                return r.continue();
+               });
                const page=await ctx.newPage(),requests=[],errors=[];
                page.on('request',r=>{if(r.resourceType()==='image')requests.push(r.url());});
                page.on('pageerror',e=>errors.push(String(e)));
@@ -252,7 +270,12 @@ jobs:
                 const h=document.querySelector('h1');
                 return h&&Object.keys(h).some(k=>k.startsWith('__reactFiber$'));
                },{},{timeout:30000});
-               await page.evaluate(()=>document.fonts.ready);
+               await page.evaluate(async()=>{
+                await Promise.all(['400 16px "Instrument Sans"','600 16px "Instrument Sans"','400 16px "Newsreader"','600 16px "Newsreader"'].map(f=>document.fonts.load(f).catch(()=>[])));
+                await document.fonts.ready;
+               });
+               if(fontMode==='webfonts')assert(controlledStyles>=3,'Expected optional font declarations in styles');
+               else assert(blockedFonts>=3,'Fallback control did not block fonts');
                await page.waitForFunction(()=>{const i=document.querySelector('[data-testid="guide-directory-card"] img');return i?.complete&&i.naturalWidth>0;});
                const stabilization=await page.evaluate(async()=>{
                 const start=performance.now();
@@ -273,15 +296,27 @@ jobs:
                 }
                 throw Error('Page geometry did not stabilize within 15 seconds');
                });
-               console.log('BLOG_GEOMETRY '+JSON.stringify({width,height,dpr,attempt,variant,...stabilization}));
+               const cdp=await ctx.newCDPSession(page);
+               await cdp.send('DOM.enable');await cdp.send('CSS.enable');
+               const {root}=await cdp.send('DOM.getDocument');
+               const fonts=[];
+               for(const selector of ['h1','main p','nav[aria-label="Filter guides by topic"] a','[data-testid="guide-directory-card"] h2']){
+                const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector});
+                assert(nodeId,'Missing font probe '+selector);
+                const result=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+                assert(result.fonts.length,'No rendered fonts for '+selector);
+                fonts.push({selector,fonts:result.fonts.map(f=>({family:f.familyName,custom:f.isCustomFont,glyphs:f.glyphCount})).sort((a,b)=>a.family.localeCompare(b.family))});
+               }
+               assert.equal(fonts.some(p=>p.fonts.some(f=>f.custom)),fontMode==='webfonts','Unexpected rendered font mode');
+               console.log('BLOG_GEOMETRY '+JSON.stringify({width,height,dpr,fontMode,variant,fonts,controlledStyles,blockedFonts,...stabilization}));
                const data=await page.evaluate(()=>{
                 const cards=[...document.querySelectorAll('[data-testid="guide-directory-card"]')],image=cards[0].querySelector('img');
                 const links=[...document.querySelectorAll('link[data-travel-blog-preload]')],r=image.getBoundingClientRect();
                 return {src:image.currentSrc,rect:[r.x,r.y,r.width,r.height],visible:r.top<innerHeight&&r.bottom>0,h1:document.querySelector('h1')?.textContent,cards:cards.map(c=>c.querySelector('h2')?.textContent),firstRow:cards.slice(0,3).map(c=>c.querySelector('img')?.currentSrc),activeHints:links.filter(l=>matchMedia(l.media).matches).map(l=>({id:l.getAttribute('data-travel-blog-preload'),priority:l.getAttribute('fetchpriority')}))};
                });
-               pair.push({...data,images:requests.slice(),errors,stabilization});
+               pair.push({...data,images:requests.slice(),errors,stabilization,fonts});
                if(width===390||width===1366){
-                 await page.screenshot({path:'evidence/profile-'+width+'-'+variant+'-attempt-'+attempt+'.png'});
+                 await page.screenshot({path:'evidence/profile-'+width+'-'+variant+'-'+fontMode+'.png'});
                  const filter=page.locator('nav[aria-label="Filter guides by topic"] a[href*="topic=transportation"]');
                  await filter.click();
                  await page.waitForFunction(()=>new URL(location.href).searchParams.get('topic')==='transportation'&&document.querySelectorAll('[data-testid="guide-directory-card"]').length>0);
@@ -295,20 +330,18 @@ jobs:
              }
              const b=pair[0],expectedActive=width>=1280?3:width<=639?1:0,comparisons=[];
              for(const [idx,c] of pair.slice(1).entries()){
-             const row={variant:'combined-preload',width,height,dpr,attempt,baselineRect:b.rect,candidateRect:c.rect,rectDelta:b.rect.map((x,i)=>c.rect[i]-x),activeHints:c.activeHints,visible:c.visible,baselineSrc:b.src,candidateSrc:c.src,sameSrc:b.src===c.src,sameCards:JSON.stringify(b.cards)===JSON.stringify(c.cards),sameFirstRow:JSON.stringify(b.firstRow)===JSON.stringify(c.firstRow),firstRowRequests:c.firstRow.map(u=>c.images.filter(i=>i===u).length),sameTitle:b.h1===c.h1,sameRect:b.rect.every((x,i)=>Math.abs(x-c.rect[i])<1),baselineRequests:b.images.filter(u=>u===b.src).length,candidateRequests:c.images.filter(u=>u===c.src).length,extraImages:c.images.filter(u=>!b.images.includes(u)),errors:c.errors.length};
+             const row={variant:'combined-preload',width,height,dpr,fontMode,baselineFonts:b.fonts,candidateFonts:c.fonts,sameFonts:JSON.stringify(b.fonts)===JSON.stringify(c.fonts),baselineRect:b.rect,candidateRect:c.rect,rectDelta:b.rect.map((x,i)=>c.rect[i]-x),activeHints:c.activeHints,visible:c.visible,baselineSrc:b.src,candidateSrc:c.src,sameSrc:b.src===c.src,sameCards:JSON.stringify(b.cards)===JSON.stringify(c.cards),sameFirstRow:JSON.stringify(b.firstRow)===JSON.stringify(c.firstRow),firstRowRequests:c.firstRow.map(u=>c.images.filter(i=>i===u).length),sameTitle:b.h1===c.h1,sameRect:b.rect.every((x,i)=>Math.abs(x-c.rect[i])<1),baselineRequests:b.images.filter(u=>u===b.src).length,candidateRequests:c.images.filter(u=>u===c.src).length,extraImages:c.images.filter(u=>!b.images.includes(u)),errors:c.errors.length};
              comparisons.push(row);attempts.push(row);console.log('BLOG_PROFILE_ATTEMPT '+JSON.stringify(row));
              assert.equal(row.activeHints.length,expectedActive,'Media mismatch');
              assert(row.activeHints.every(h=>h.priority==='high'),'Incorrect active priority');
              assert(row.sameTitle&&row.sameCards&&row.errors===0,'Content or runtime regression');
              assert(row.sameSrc&&row.sameFirstRow&&row.extraImages.length===0&&row.firstRowRequests.every(n=>n<=1),'Image selection or request regression');
              }
-             if(comparisons.some(r=>!r.sameRect)){
-              console.log('BLOG_GEOMETRY_MISMATCH '+JSON.stringify({width,height,dpr,attempt,comparisons}));
-              assert(attempt===1,'Persistent settled geometry regression');
-              continue;
+             for(const row of comparisons){
+              assert(row.sameFonts,'Rendered font mismatch in controlled geometry test');
+              assert(row.sameRect,'Settled geometry differs under identical rendered fonts');
+              rows.push(row);console.log('BLOG_PROFILE '+JSON.stringify(row));
              }
-             for(const row of comparisons){rows.push(row);console.log('BLOG_PROFILE '+JSON.stringify(row));}
-             break;
              }
             }
            }finally{
@@ -346,7 +379,7 @@ jobs:
               rows=json.loads((root/'samples.json').read_text())
               pp=json.loads((root/'profiles.json').read_text())
               assert len(rows)==6 and all(r['status']=='ok' for r in rows),profile
-              assert len(pp)==n and len({(r['variant'],r['width'],r['height'],r['dpr']) for r in pp})==n,'Incomplete profile coverage'
+              assert len(pp)==2*n and len({(r['fontMode'],r['width'],r['height'],r['dpr']) for r in pp})==2*n,'Incomplete controlled-font profile coverage'
               profiles.extend(pp)
               baseline=None
               for variant in ['baseline','combined-preload']:
@@ -363,7 +396,7 @@ jobs:
                       assert row['lcp']<2500 and row['lcp']<=baseline['lcp']*0.8,'Performance benefit not reproduced'
           Path('summary/comparison.json').write_text(json.dumps(report,indent=2))
           Path('summary/profiles.json').write_text(json.dumps(profiles,indent=2))
-          print('Coverage 12/12 timings; 11/11 responsive comparisons')
+          print('Coverage 12/12 timings; 22/22 controlled-font responsive comparisons')
           PY
           test "${{ needs.compare.result }}" = success
       - uses: actions/upload-artifact@v4
