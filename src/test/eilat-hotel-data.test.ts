@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { eilatHotelData, eilatBrowse, eilatFeaturedHotelIds } from "@/data/eilatHotelData";
+import { eilatHotelRecommendations, linksForPage, getSource } from "@/data/registry";
+import { hotelAffiliateUrl, hotelBrowseAffiliateUrl } from "@/lib/hotel-affiliate";
 
 describe("Eilat hotel data", () => {
   it("contains 15 distinct properties and one distinct Expedia browse link", () => {
@@ -15,5 +17,29 @@ describe("Eilat hotel data", () => {
     expect(eilatFeaturedHotelIds.every((id) => eilatHotelData.some((h) => h.id === id))).toBe(true);
     expect(new Set(eilatHotelData.map((h) => h.area)).size).toBe(4);
     expect(eilatHotelData.some((h) => h.styles.length > 1)).toBe(true);
+  });
+});
+
+describe("Eilat hotel registry", () => {
+  it("resolves every hotel, source and affiliate offer in the shared registry", () => {
+    const offers = linksForPage("stay-eilat");
+    expect(offers).toHaveLength(15);
+    for (const hotel of eilatHotelRecommendations) {
+      const data = eilatHotelData.find((item) => item.id === hotel.id)!;
+      const offer = offers.find((item) => item.id === `hotel-${hotel.id}-expedia`)!;
+      expect(getSource(hotel.sourceId).url).toBe(data.sourceUrl);
+      expect(offer.isAffiliate).toBe(true);
+      expect(offer.url).toBe(data.affiliateUrl);
+      expect(new URL(hotelAffiliateUrl(offer, "stay-eilat", hotel.id)).searchParams.get("sub_id")).toBe(
+        `itt_stay_eilat_${hotel.id.replaceAll("-", "_")}`,
+      );
+    }
+    const browse = linksForPage("stay-eilat-browse");
+    expect(browse).toHaveLength(1);
+    expect(browse[0].url).toBe(eilatBrowse.affiliateUrl);
+    expect(browse[0].isAffiliate).toBe(true);
+    expect(
+      new URL(hotelBrowseAffiliateUrl(browse[0], "stay-eilat")).searchParams.get("sub_id"),
+    ).toBe("itt_stay_eilat_hotels_eilat_expedia");
   });
 });

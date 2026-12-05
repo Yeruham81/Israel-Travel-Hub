@@ -8,6 +8,7 @@ import {
   deadSeaHotelRecommendations,
   tiberiasHotelRecommendations,
   haifaHotelRecommendations,
+  eilatHotelRecommendations,
   providerLinks,
   type ResortHotelFacts,
   type ProviderLink,
@@ -20,6 +21,7 @@ const resortHotels = [
   ...deadSeaHotelRecommendations,
   ...tiberiasHotelRecommendations,
   ...haifaHotelRecommendations,
+  ...eilatHotelRecommendations,
 ];
 export const resortHotel = (id: string) => resortHotels.find((hotel) => hotel.id === id)!;
 export const hotelBooking = (id: string) =>

@@ -5,11 +5,21 @@ import type { HotelStayDestination } from "@/data/content";
 import { StayHotelCard } from "@/components/StayHotelCard";
 import { resortHotel, hotelBooking } from "@/components/StayGuideParts";
 import { resortHotelPhoto } from "@/data/resortHotelPhotos";
+import { eilatFeaturedHotelIds, eilatHotelData } from "@/data/eilatHotelData";
 
 type AreaChoice = { id: string; label: string; hotelIds: readonly string[] };
 
 /** Editorial location groups; hotel facts, booking links and eligibility remain in the registry. */
 export const regionalHotelAreas: Record<string, readonly AreaChoice[]> = {
+  eilat: [
+    { id: "north-beach", label: "North Beach & Promenade" },
+    { id: "marina", label: "Marina & Lagoon" },
+    { id: "city-center", label: "City Center" },
+    { id: "south-coast", label: "Coral Beach & South Coast" },
+  ].map((area) => ({
+    ...area,
+    hotelIds: eilatHotelData.filter((hotel) => hotel.area === area.id).map((hotel) => hotel.id),
+  })),
   haifa: [
     {
       id: "lower-city",
@@ -75,6 +85,9 @@ const styleLabels: Record<string, string> = {
   value: "Value",
   "ein-gedi": "Nature & Ein Gedi",
   central: "Central",
+  "all-inclusive": "All-inclusive",
+  "couples-spa": "Couples & Spa",
+  diving: "Diving & Snorkeling",
 };
 
 export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }) {
@@ -100,7 +113,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   );
 
   // A balanced opening selection represents every style before repeating a style.
-  const featured: string[] = [];
+  const featured: string[] = g.id === "eilat" ? [...eilatFeaturedHotelIds] : [];
   for (
     let offset = 0;
     featured.length < 6 && offset < Math.max(...g.groups.map((group) => group.hotelIds.length));
@@ -253,7 +266,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
               booking={hotelBooking(id)}
               pageId={`stay-${g.id}`}
               tile
-              photo={resortHotelPhoto(id)}
+              photo={g.id === "eilat" ? undefined : resortHotelPhoto(id)}
             />
           ))}
         </ul>
