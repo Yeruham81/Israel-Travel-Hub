@@ -30,9 +30,9 @@ describe("Eilat hotel registry", () => {
       expect(getSource(hotel.sourceId).url).toBe(data.sourceUrl);
       expect(offer.isAffiliate).toBe(true);
       expect(offer.url).toBe(data.affiliateUrl);
-      expect(new URL(hotelAffiliateUrl(offer, "stay-eilat", hotel.id)).searchParams.get("sub_id")).toBe(
-        `itt_stay_eilat_${hotel.id.replaceAll("-", "_")}`,
-      );
+      expect(
+        new URL(hotelAffiliateUrl(offer, "stay-eilat", hotel.id)).searchParams.get("sub_id"),
+      ).toBe(`itt_stay_eilat_${hotel.id.replaceAll("-", "_")}`);
     }
     const browse = linksForPage("stay-eilat-browse");
     expect(browse).toHaveLength(1);
