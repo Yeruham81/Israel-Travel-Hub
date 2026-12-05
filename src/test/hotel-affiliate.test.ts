@@ -54,7 +54,8 @@ describe("hotel-level and page-level Travelpayouts attribution", () => {
       expect(booking?.ctaLabel).toBe("Check rooms on Expedia");
     }
     const allHotelOffers = providerLinks.filter((link) => /^hotel-.*-expedia$/.test(link.id));
-    expect(allHotelOffers).toHaveLength(93);
+    // The original 93 properties plus 15 Eilat properties.
+    expect(allHotelOffers).toHaveLength(108);
     expect(allHotelOffers.every((link) => link.isAffiliate)).toBe(true);
     expect(new Set(allHotelOffers.map((link) => link.url)).size).toBe(allHotelOffers.length);
     for (const offer of allHotelOffers) {
@@ -88,8 +89,8 @@ describe("hotel-level and page-level Travelpayouts attribution", () => {
     const offers = providerLinks.filter((link) =>
       /^(?:hotels|area|category)-[a-z0-9-]+-expedia$/.test(link.id),
     );
-    // Includes six Haifa category/city partner links added to the original 27 browse offers.
-    expect(offers).toHaveLength(33);
+    // The original 27 browse offers plus six Haifa offers and one Eilat city offer.
+    expect(offers).toHaveLength(34);
     for (const booking of offers) {
       expect(booking.isAffiliate).toBe(true);
       const pageId = booking.pageIds[0]!;
