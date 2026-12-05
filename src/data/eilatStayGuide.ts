@@ -49,7 +49,7 @@ export const eilatStayGuide: HotelStayDestination = {
   path: "/accommodation/eilat/",
   title: "Eilat Hotels: Browse Resorts & Beachfront Stays",
   metaDescription:
-    "Compare 15 selected Eilat hotels, from luxury beach resorts and all-inclusive family stays to Coral Beach and affordable city hotels. Filter by location and style.",
+    "Compare 15 Eilat hotels, from luxury beach resorts and all-inclusive family stays to Coral Beach and budget city hotels. Filter by area and style.",
   intro:
     "Browse my selected hotels in Eilat, from luxury beachfront resorts and all-inclusive family hotels to quieter stays near Coral Beach and affordable city-center accommodation. Filter by location and travel style to find the right hotel for your Red Sea holiday.",
   reviewedAt: "2026-12-06",
