@@ -13,6 +13,7 @@ on:
           - paamonim
           - jerusalem-areas
           - haifa-browse
+          - eilat
 
 permissions:
   contents: read
@@ -35,6 +36,7 @@ jobs:
           node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/paamonim-hotel.json --validate
           node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/jerusalem-neighborhood-fifth-hotels.json --validate
           node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/haifa-browse.json --validate
+          node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/eilat-hotels.json --validate
 
   generate-links:
     name: Generate candidate links for review (never edits site)
@@ -52,7 +54,26 @@ jobs:
           TRAVELPAYOUTS_API_TOKEN: ${{ secrets.TRAVELPAYOUTS_API_TOKEN }}
           REQUESTED_BATCH: ${{ inputs.batch }}
         run: |
-          if [ "$REQUESTED_BATCH" = "haifa-browse" ]; then
+          if [ "$REQUESTED_BATCH" = "eilat" ]; then
+            node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/eilat-hotels.json
+            node --input-type=module -e '
+              import { readFileSync } from "node:fs";
+              const input = JSON.parse(readFileSync("scripts/travelpayouts/eilat-hotels.json", "utf8"));
+              const data = JSON.parse(readFileSync("artifacts/travelpayouts-pilot.json", "utf8"));
+              if (data.project_id !== input.project_id || data.partner_id !== input.partner_id ||
+                  input.links.length !== 16 || data.items?.length !== 16 ||
+                  new Set(input.links.map(x => x.url)).size !== 16 ||
+                  new Set(data.items.map(x => x.affiliate_url)).size !== 16)
+                throw Error("Incomplete or duplicate Eilat batch");
+              for (const target of input.links) {
+                const item = data.items.find(x => x.id === target.id);
+                if (!item || item.original_url !== target.url || item.status !== "generated_pending_review" ||
+                    !/^https:\/\/expedia\.(?:tpm\.li|tpk\.lv)\/[A-Za-z0-9]+\/?(?:\?[^\s]*)?$/.test(item.affiliate_url ?? ""))
+                  throw Error("Unverified Eilat Expedia candidate: " + target.id);
+                console.log(target.id + " verified candidate: " + item.affiliate_url);
+              }
+            '
+          elif [ "$REQUESTED_BATCH" = "haifa-browse" ]; then
             node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/haifa-browse.json
             node --input-type=module -e '
               import { readFileSync } from "node:fs";
