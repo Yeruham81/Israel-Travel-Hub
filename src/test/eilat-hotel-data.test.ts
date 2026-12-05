@@ -36,10 +36,12 @@ describe("Eilat hotel registry", () => {
     }
     const browse = linksForPage("stay-eilat-browse");
     expect(browse).toHaveLength(1);
-    expect(browse[0].url).toBe(eilatBrowse.affiliateUrl);
-    expect(browse[0].isAffiliate).toBe(true);
+    const browseOffer = browse[0];
+    if (!browseOffer) throw new Error("Missing Eilat browse offer");
+    expect(browseOffer.url).toBe(eilatBrowse.affiliateUrl);
+    expect(browseOffer.isAffiliate).toBe(true);
     expect(
-      new URL(hotelBrowseAffiliateUrl(browse[0], "stay-eilat")).searchParams.get("sub_id"),
+      new URL(hotelBrowseAffiliateUrl(browseOffer, "stay-eilat")).searchParams.get("sub_id"),
     ).toBe("itt_stay_eilat_hotels_eilat_expedia");
   });
 });
