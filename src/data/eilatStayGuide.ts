@@ -20,7 +20,11 @@ export const eilatStayPhotos = {
 
 const styles = [
   { id: "luxury", title: "Luxury", intro: "Compare upscale resorts and quieter retreats." },
-  { id: "family", title: "Family", intro: "Compare pools, room layouts and children's activities." },
+  {
+    id: "family",
+    title: "Family",
+    intro: "Compare pools, room layouts and children's activities.",
+  },
   {
     id: "all-inclusive",
     title: "All-inclusive",
