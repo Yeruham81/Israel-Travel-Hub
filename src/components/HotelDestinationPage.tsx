@@ -37,7 +37,7 @@ const sections = [
 /** Booking-first destination hubs. Detailed hotel comparisons stay in Travel Guides. */
 export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination }) {
   const categories = hotelCategoryGuides.filter((guide) => guide.destinationId === g.id);
-  const hotelIds = g.groups.flatMap((group) => group.hotelIds);
+  const hotelIds = [...new Set(g.groups.flatMap((group) => group.hotelIds))];
   const pageId = `stay-${g.id}`;
   const editorial = accommodationEditorial[g.id as "haifa" | "tiberias" | "deadsea"];
   const guidePhoto = guideHeroPhotoForPath(editorial.path);

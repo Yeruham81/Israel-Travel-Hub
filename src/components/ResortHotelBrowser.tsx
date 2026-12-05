@@ -82,7 +82,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   const [area, setArea] = useState("all");
   const [sort, setSort] = useState<"style" | "name">("style");
   const [expanded, setExpanded] = useState(false);
-  const hotelIds = g.groups.flatMap((group) => group.hotelIds);
+  const hotelIds = [...new Set(g.groups.flatMap((group) => group.hotelIds))];
   const areaChoices = regionalHotelAreas[g.id] || [];
   const selectedGroup = g.groups.find((group) => group.id === style);
   const selectedArea = areaChoices.find((choice) => choice.id === area);
@@ -108,7 +108,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   ) {
     for (const group of g.groups) {
       const id = group.hotelIds[offset];
-      if (id && featured.length < 6) featured.push(id);
+      if (id && featured.length < 6 && !featured.includes(id)) featured.push(id);
     }
   }
   const showPreview = style === "all" && area === "all" && !expanded;
