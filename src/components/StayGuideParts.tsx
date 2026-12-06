@@ -130,7 +130,7 @@ export function StayBookingDisclosure({
       <p>
         {listingSources
           ? "I compare hotels by location, travel style and facilities using available hotel listings."
-          : "I compare hotels by location, travel style and facilities, using information from the properties themselves."}
+          : "I compare hotels by location, travel style and facilities, using information from the properties themselves and available hotel listings."}
       </p>
       <p className="mt-2">
         Check room prices, availability and cancellation terms on the booking site. Ask the hotel

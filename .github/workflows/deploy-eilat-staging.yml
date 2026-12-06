@@ -39,7 +39,7 @@ jobs:
           VITE_INDEXABLE: "true"
           CI_FUNCTIONAL_ONLY: "true"
         run: |
-          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx src/test/haifa-hotel-editorial-guide.test.tsx src/test/tiberias-hotel-editorial-guide.test.tsx src/data/localEditorialInsights.test.ts
+          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx src/test/haifa-hotel-editorial-guide.test.tsx src/test/tiberias-hotel-editorial-guide.test.tsx src/data/localEditorialInsights.test.ts src/test/eilat-attraction-feature.test.tsx
       - name: Audit consistent hotel CTA on every hotel page before upload
         shell: bash
         run: |
@@ -90,6 +90,25 @@ jobs:
             }
           }
           console.log("No visible Expedia branding across " + checked + " button/link candidates on " + urls.length + " pages");
+          const targets = urls.filter(u => u.startsWith("/accommodation/eilat/") || u === "/travel-blog/best-hotels-in-eilat/");
+          const incoming = Object.fromEntries(targets.map(t => [t, new Set()]));
+          for (const url of urls) {
+            const {document} = new JSDOM(fs.readFileSync(path.join(root,url,"index.html"),"utf8")).window;
+            for (const a of document.querySelectorAll("main a[href]")) {
+              const u = new URL(a.getAttribute("href"), process.env.VITE_CANONICAL_ORIGIN + url);
+              if (u.origin !== process.env.VITE_CANONICAL_ORIGIN) continue;
+              const dest = u.pathname.replace(/\\/+$/, "") + "/";
+              if (incoming[dest] && url !== dest) incoming[dest].add(url);
+              if (targets.includes(url) && u.pathname !== "/" && !u.pathname.startsWith("/api/") && !u.pathname.includes(".")) {
+                assert(fs.existsSync(path.join(root, dest, "index.html")), url + ": broken internal route " + dest);
+              }
+            }
+          }
+          for (const [target, pages] of Object.entries(incoming)) {
+            console.log("INTERNAL_LINK_AUDIT", target, pages.size, [...pages].join(", "));
+            assert(pages.size >= 2, target + ": insufficient incoming content links");
+          }
+
           JS
       - name: Prepare isolated preview files
         shell: bash
@@ -217,39 +236,142 @@ jobs:
               assert.match(link.textContent, /Check rooms & rates/);
               assert(link.classList.contains("bg-primary/5"));
             }
+            const codes = {"family":"31LkIQxw","luxury":"iNDr49tN","all-inclusive":"oy6uGbFW"};
+            for (const [category, code] of Object.entries(codes)) {
+              if (path === "/accommodation/eilat/" + category + "/" || path.startsWith("/travel-blog/")) {
+                const a = [...document.querySelectorAll("a[href]")].find(a => a.href.startsWith("https://expedia.tpk.lv/" + code + "?"));
+                assert(a && a.rel.includes("sponsored"), path + ": missing category affiliate " + category);
+                assert.equal(new URL(a.href).searchParams.get("sub_id"), "itt_" + pageId.replaceAll("-", "_") + "_category_eilat_" + category.replaceAll("-", "_") + "_expedia");
+              }
+            }
             console.log(path + ": " + cards.length + " verified affiliate buttons");
           }
           JS
-  category-link-candidates:
-    if: github.ref == 'refs/heads/staging/eilat-preview'
+  browser-and-performance:
+    needs: staging
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
-      - name: Generate three category-specific partner links for review
-        env:
-          TRAVELPAYOUTS_API_TOKEN: ${{ secrets.TRAVELPAYOUTS_API_TOKEN }}
+          package-manager-cache: false
+      - name: Install browser audit tools
         run: |
-          node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/eilat-browse.json --validate
-          node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/eilat-browse.json
-          node --input-type=module <<'JS'
+          npm install --prefix "$RUNNER_TEMP/eilat-qa" playwright@1.58.2 lighthouse@13.1.0 --no-audit --no-fund
+          echo "CHROME_PATH=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+          mkdir -p eilat-qa
+      - name: Verify actual category redirects
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json
+          from urllib.parse import urlsplit
+          cases = {"family": ("31LkIQxw", "tFamilyHotel"), "luxury": ("iNDr49tN", "tLuxuryHotel"), "all-inclusive": ("oy6uGbFW", "tAllinclusiveHotel")}
+          rows = []
+          for key, (code, expected) in cases.items():
+              url = "https://expedia.tpk.lv/" + code
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"}), timeout=25) as res:
+                      final, status = res.geturl(), res.status
+              except urllib.error.HTTPError as e:
+                  final, status = e.geturl(), e.code
+              except Exception as e:
+                  rows.append({"category":key, "status":"unverified", "error":str(e)[:150]})
+                  continue
+              parsed = urlsplit(final)
+              valid = parsed.hostname in ("www.expedia.com","expedia.com") and "d1170" in parsed.path and expected.lower() in parsed.path.lower()
+              rows.append({"category":key,"http":status,"destination":parsed.hostname + parsed.path,"category_path_verified":valid,"page_loaded":status == 200})
+          print(json.dumps(rows, indent=2))
+          open("eilat-qa/category-redirects.json","w").write(json.dumps(rows, indent=2))
+          PY
+      - name: Browser layout and interaction audit at four widths
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/eilat-qa/audit.mjs" <<'JS'
+          import { chromium } from "playwright";
+          import assert from "node:assert/strict";
           import fs from "node:fs";
-          const {items} = JSON.parse(fs.readFileSync("artifacts/travelpayouts-pilot.json", "utf8"));
-          for (const item of items) {
-            const url = new URL(item.affiliate_url);
-            if (!["expedia.tpk.lv", "expedia.tpm.li"].includes(url.hostname)) throw Error("Unexpected affiliate host");
-            console.log("EILAT_CATEGORY_LINK", JSON.stringify({id:item.id, original_url:item.original_url, affiliate_url:url.toString()}));
-          }
+          const origin = "https://desired-steelblue-salmon-97.hostingersite.com";
+          const expected = {hub:6,family:6,luxury:5,"all-inclusive":4,guide:15};
+          const paths = {hub:"/accommodation/eilat/",family:"/accommodation/eilat/family/",luxury:"/accommodation/eilat/luxury/","all-inclusive":"/accommodation/eilat/all-inclusive/",guide:"/travel-blog/best-hotels-in-eilat/"};
+          const browser = await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true,args:["--no-sandbox"]});
+          const rows = [];
+          try {
+            for (const [name,path] of Object.entries(paths)) {
+              for (const width of [390,768,1024,1440]) {
+                const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+                try {
+                  const response = await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});
+                  assert.equal(response.status(),200);
+                  await page.locator('[data-testid="hotel-recommendation"]').first().waitFor();
+                  await page.evaluate(() => document.fonts.ready);
+                  const result = await page.evaluate(() => {
+                    const cards = [...document.querySelectorAll('[data-testid="hotel-recommendation"]')];
+                    const grids = [...document.querySelectorAll('[data-testid="regional-hotel-grid"],[data-testid="category-hotel-grid"],[data-testid="eilat-editorial-hotel-grid"]')];
+                    return {cards:cards.length,columns:grids.map(g=>getComputedStyle(g).gridTemplateColumns.split(" ").length),overflow:document.documentElement.scrollWidth > innerWidth + 2,buttons:cards.every(c=>{const a=[...c.querySelectorAll("a")].find(a=>a.textContent.includes("Check rooms & rates"));return !!a && !/expedia/i.test(a.innerText) && a.scrollWidth <= a.clientWidth+2;})};
+                  });
+                  assert.equal(result.cards,expected[name]);
+                  assert(result.columns.length && result.columns.every(n=>n===(width>=1024?3:2)),JSON.stringify(result));
+                  assert(!result.overflow, "Page has horizontal overflow");
+                  assert(result.buttons,"Missing or overflowing booking button");
+                  await page.screenshot({path:"eilat-qa/"+name+"-"+width+"-top.png"});
+                  await page.locator('[data-testid="hotel-recommendation"]').first().scrollIntoViewIfNeeded();
+                  await page.screenshot({path:"eilat-qa/"+name+"-"+width+"-cards.png"});
+                  if(name==="hub" && width===390) {
+                    await page.getByRole("button",{name:"Show all 15 hotels"}).click();
+                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===15);
+                    await page.getByRole("button",{name:"All-inclusive",exact:true}).click();
+                    await page.getByRole("button",{name:"Coral Beach & South Coast",exact:true}).click();
+                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===2);
+                    await page.getByRole("button",{name:"View all Eilat hotels",exact:true}).click();
+                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===6);
+                    await page.getByLabel("Sort hotels").selectOption("name");
+                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===15);
+                  }
+                  rows.push({name,width,status:"pass",...result});
+                  console.log("BROWSER_QA",name,width,"PASS",JSON.stringify(result));
+                } catch(error) {
+                  rows.push({name,width,status:"fail",error:String(error).slice(0,500)});
+                  console.log("BROWSER_QA",name,width,"FAIL",String(error));
+                } finally {await page.close();}
+              }
+            }
+          } finally {await browser.close();fs.writeFileSync("eilat-qa/browser-results.json",JSON.stringify(rows,null,2));}
+          if(rows.length!==20 || rows.some(r=>r.status!=="pass")) process.exitCode=1;
           JS
+          node "$RUNNER_TEMP/eilat-qa/audit.mjs"
+      - name: Measure five deployed pages with mobile Lighthouse
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, os
+          from pathlib import Path
+          out=Path("eilat-qa")
+          out.mkdir(exist_ok=True)
+          origin="https://desired-steelblue-salmon-97.hostingersite.com"
+          pages={"hub":"/accommodation/eilat/","family":"/accommodation/eilat/family/","luxury":"/accommodation/eilat/luxury/","all-inclusive":"/accommodation/eilat/all-inclusive/","guide":"/travel-blog/best-hotels-in-eilat/"}
+          exe=Path(os.environ["RUNNER_TEMP"])/"eilat-qa/node_modules/.bin/lighthouse"
+          results=[]
+          for name, path in pages.items():
+              file=out/(name+"-lighthouse.json")
+              try:
+                  subprocess.run([str(exe),origin+path,"--only-categories=performance","--form-factor=mobile","--throttling-method=simulate","--chrome-flags=--headless=new --no-sandbox","--output=json","--output-path="+str(file.resolve()),"--quiet"],check=True,timeout=150)
+                  d=json.loads(file.read_text())
+                  if d.get("runtimeError"): raise ValueError(str(d["runtimeError"]))
+                  a=d["audits"]
+                  row={"page":name,"score":round(d["categories"]["performance"]["score"]*100),"LCP_ms":round(a["largest-contentful-paint"]["numericValue"]),"CLS":round(a["cumulative-layout-shift"]["numericValue"],4),"TBT_ms":round(a["total-blocking-time"]["numericValue"])}
+              except Exception as e:
+                  row={"page":name,"error":str(e)[:200]}
+              results.append(row)
+              print("LIGHTHOUSE_QA",json.dumps(row),flush=True)
+          (out/"lighthouse-summary.json").write_text(json.dumps(results,indent=2))
+          if any("error" in r for r in results): raise SystemExit(1)
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: eilat-category-link-candidates
-          path: artifacts/travelpayouts-pilot.json
-          retention-days: 7
+          name: eilat-final-browser-and-performance
+          path: eilat-qa/
+          retention-days: 14
