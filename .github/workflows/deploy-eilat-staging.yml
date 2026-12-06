@@ -88,8 +88,12 @@ jobs:
           sshargs=(-p "$SSH_PORT" -i "$HOME/.ssh/staging_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
           remote="$SSH_USER@$SSH_HOST"
           ssh "${sshargs[@]}" "$remote" "test -d '$target' && test ! -L '$target' && test \"\$(realpath '$target')\" = '$target' && test ! -L '$parent/.staging-htpasswd' && test ! -L '$target/.htaccess' && test -z \"\$(find '$target' -type l -print -quit)\""
-          hash="$(printf '%s\n' "$STAGING_PASSWORD" | openssl passwd -apr1 -stdin)"
-          printf 'preview:%s\n' "$hash" | ssh "${sshargs[@]}" "$remote" "umask 077; cat > '$parent/.staging-htpasswd'"
+          # LiteSpeed must be able to read the password file as its web-server user.
+          # Keep it outside public_html; only the salted hash is stored.
+          command -v htpasswd >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y apache2-utils; }
+          entry="$(printf '%s\n' "$STAGING_PASSWORD" | htpasswd -niB -C 12 preview)"
+          printf '%s\n' "$entry" | ssh "${sshargs[@]}" "$remote" "umask 077; cat > '$parent/.staging-htpasswd' && chmod 644 '$parent/.staging-htpasswd'"
+          unset entry
           ssh "${sshargs[@]}" "$remote" "cat > '$target/.htaccess'" <<'HTACCESS'
           AuthType Basic
           AuthName "Israel Taxi & Travel - Staging"
@@ -118,7 +122,14 @@ jobs:
             fi
             rm -f "$headers"
           done
-          test "$(curl -fsS --max-time 25 -u "preview:$STAGING_PASSWORD" "$VITE_CANONICAL_ORIGIN/staging-auth-check.txt?setup=$GITHUB_RUN_ID")" = staging-auth-ok
+          # Use a different uncached URL for authorized access and report headers only.
+          headers="$(mktemp)"
+          body="$(mktemp)"
+          status="$(curl -sS --max-time 25 -H 'Cache-Control: no-cache, no-store' -u "preview:$STAGING_PASSWORD" -D "$headers" -o "$body" -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/staging-auth-check.txt?authorized=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")"
+          echo "Authenticated probe: HTTP $status"
+          grep -Ei '^(HTTP/|server:|www-authenticate:|x-hcdn-cache-status:|x-hcdn-request-id:)' "$headers" || true
+          [[ "$status" == 200 && "$(cat "$body")" == staging-auth-ok ]] || { rm -f "$headers" "$body"; echo "::error::Authenticated staging probe failed; no preview content uploaded."; exit 1; }
+          rm -f "$headers" "$body"
           rsync -rltz --delay-updates --no-perms --no-owner --no-group \
             --exclude='/.htaccess' --exclude='/.well-known/***' \
             -e "ssh -p $SSH_PORT -i $HOME/.ssh/staging_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
