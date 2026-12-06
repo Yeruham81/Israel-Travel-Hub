@@ -1,15 +1,15 @@
-name: Eilat LCP attribution (read only)
+name: Eilat LCP peer comparison (read only)
 on:
   push:
-    branches: [audit/eilat-lcp-breakdown]
+    branches: [audit/eilat-lcp-peer-comparison]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   diagnose:
-    if: github.ref == 'refs/heads/audit/eilat-lcp-breakdown'
+    if: github.ref == 'refs/heads/audit/eilat-lcp-peer-comparison'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     env:
       CI: "true"
       HOSTINGER_STATIC_BUILD: "true"
@@ -35,22 +35,15 @@ jobs:
           bash scripts/install-ci-dependencies.sh
           python -m pip install --disable-pip-version-check 'playwright>=1.51,<2'
           python -m playwright install --with-deps chromium
-      - name: Build exact baseline without candidate image changes
-        run: |
-          git worktree add --detach "$RUNNER_TEMP/eilat-baseline" bd526b822119cc39c3158042d18e92a37ea0f58d
-          cd "$RUNNER_TEMP/eilat-baseline"
-          bash scripts/install-ci-dependencies.sh
-          bash scripts/build-validated-static.sh
-          mv .output/public "$GITHUB_WORKSPACE/baseline-static"
       - name: Build optimized candidate
         run: bash scripts/build-validated-static.sh
-      - name: Measure LCP candidate and timing phases across five pages
+      - name: Measure five Eilat pages and eleven comparable hotel pages
         run: python scripts/audit_eilat_lcp_phases.py
       - name: Retain timing and resource evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: eilat-lcp-phases
+          name: eilat-lcp-peer-comparison
           path: eilat-lcp-report/
           retention-days: 14
           if-no-files-found: warn

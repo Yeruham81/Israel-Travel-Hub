@@ -14,6 +14,14 @@ OUT.mkdir(exist_ok=True)
 PAGES = ["/accommodation/eilat/", "/accommodation/eilat/family/",
          "/accommodation/eilat/luxury/", "/accommodation/eilat/all-inclusive/",
          "/travel-blog/best-hotels-in-eilat/"]
+PEERS = {
+    "hub": ["/accommodation/haifa/", "/accommodation/tiberias/", "/accommodation/dead-sea/"],
+    "family": ["/accommodation/haifa/family/", "/accommodation/tiberias/family/", "/accommodation/dead-sea/family/"],
+    "luxury": ["/accommodation/tiberias/luxury/", "/accommodation/dead-sea/spa/"],
+    "editorial": ["/travel-blog/best-hotels-in-haifa/", "/travel-blog/best-hotels-in-tiberias/", "/travel-blog/best-dead-sea-hotels/"],
+}
+EILAT_TYPES = dict(zip(PAGES, ["hub", "family", "luxury", "all-inclusive", "editorial"]))
+ALL_PAGES = PAGES + [path for group in PEERS.values() for path in group]
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -111,28 +119,52 @@ def collect(browser, server, version, path, round_no):
         return summary,d
     finally:
         ctx.close()
-servers={"before":serve(Path("baseline-static")),"after":serve(Path(".output/public"))}
+server=serve(Path(".output/public"))
 rows=[]
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         for round_no in range(1,4):
-            for i,path in enumerate(PAGES):
-                for version in (("before","after") if (round_no+i)%2 else ("after","before")):
-                    summary,raw=collect(browser,servers[version],version,path,round_no)
-                    rows.append(summary)
-                    name=path.strip("/").replace("/","-")
-                    (OUT/f"{name}-{version}-{round_no}.json").write_text(json.dumps(raw,indent=2)+"\n")
+            # Rotate the order so that the same destination is not always first.
+            offset=(round_no-1)*5
+            ordered=ALL_PAGES[offset:]+ALL_PAGES[:offset]
+            if round_no==2:
+                ordered.reverse()
+            for path in ordered:
+                summary,raw=collect(browser,server,"candidate" if path in PAGES else "peer",path,round_no)
+                rows.append(summary)
+                name=path.strip("/").replace("/","-")
+                (OUT/f"{name}-{round_no}.json").write_text(json.dumps(raw,indent=2)+"\n")
         browser.close()
-    assert len(rows)==30
+    assert len(rows)==len(ALL_PAGES)*3
     metrics=("lcp_ms","ttfb_ms","resource_delay_ms","resource_duration_ms","render_delay_ms","font_end_ms","css_end_ms","long_task_ms_before_lcp")
-    for path in PAGES:
-        for version in ("before","after"):
-            group=[r for r in rows if r["page"]==path and r["version"]==version]
-            result={k:round(statistics.median(r[k] for r in group),1) for k in metrics}
-            result.update(page=path,version=version,candidates=[r["candidate_tag"]+":"+r["candidate_text"] for r in group])
-            print("LCP_PHASE_MEDIAN",json.dumps(result,ensure_ascii=False),flush=True)
+    medians={}
+    for path in ALL_PAGES:
+        group=[r for r in rows if r["page"]==path]
+        assert len(group)==3
+        result={k:round(statistics.median(r[k] for r in group),1) for k in metrics}
+        result.update(page=path,candidates=[(r["candidate_tag"],r["candidate_text"]) for r in group])
+        medians[path]=result
+        print("PEER_MEDIAN",json.dumps(result,ensure_ascii=False),flush=True)
+    comparisons=[]
+    for path,kind in EILAT_TYPES.items():
+        # Eilat has no equivalent all-inclusive page elsewhere. Compare family
+        # resort pages as a clearly labelled, less exact structural reference.
+        candidates=PEERS["family" if kind=="all-inclusive" else kind]
+        ranked=sorted(candidates,key=lambda p:medians[p]["lcp_ms"])
+        fast=ranked[0]
+        eilat=medians[path]
+        peer=medians[fast]
+        comparison={"page":path,"type":kind,"fastest_peer":fast,
+                    "eilat_lcp_ms":eilat["lcp_ms"],"peer_lcp_ms":peer["lcp_ms"],
+                    "difference_ms":round(eilat["lcp_ms"]-peer["lcp_ms"],1),
+                    "phase_differences_ms":{k:round(eilat[k]-peer[k],1) for k in metrics[1:]},
+                    "peer_is_faster":peer["lcp_ms"]<eilat["lcp_ms"],
+                    "peer_candidates":ranked}
+        comparisons.append(comparison)
+        print("PEER_COMPARISON",json.dumps(comparison,ensure_ascii=False),flush=True)
+    (OUT/"medians.json").write_text(json.dumps(medians,indent=2,ensure_ascii=False)+"\n")
+    (OUT/"comparisons.json").write_text(json.dumps(comparisons,indent=2,ensure_ascii=False)+"\n")
 finally:
     (OUT/"samples.json").write_text(json.dumps(rows,indent=2,ensure_ascii=False)+"\n")
-    for s in servers.values():
-        s.shutdown()
+    server.shutdown()
