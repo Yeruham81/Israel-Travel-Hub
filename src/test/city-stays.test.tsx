@@ -314,7 +314,7 @@ describe.each([
           expect(affiliateConfig[booking.id]?.trackingUrl).toBeUndefined();
           expect(booking.url).toBe(getSource(hotel.sourceId).url);
           expect(booking.url).toMatch(/^https:\/\/www\.expedia\.com\/.+\.Hotel-Information$/);
-          expect(booking.ctaLabel).toBe("View hotel on Expedia");
+          expect(booking.ctaLabel).toBe("Check rooms & rates");
           expect(link.getAttribute("rel")).not.toContain("sponsored");
         }
         const card = cards.find((entry) =>
@@ -433,7 +433,7 @@ describe.each([
         expect(offer.url).toContain("expedia.com/");
         expect(offer.url).toContain(".Hotel-Information");
         expect(offer.providerName).toBe("Expedia");
-        expect(offer.ctaLabel).toBe("View hotel on Expedia");
+        expect(offer.ctaLabel).toBe("Check rooms & rates");
         expect(offer.relationship).toBe("booking_platform");
       }
     }
