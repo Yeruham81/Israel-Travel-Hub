@@ -1,0 +1,114 @@
+{
+  "source": "public/images/eilat-stays/marina-overview.webp",
+  "sha256": "3d87a56b291f72c6f0a5d52d43165e9fe470c911a69dbdb697e7ac39a9277beb",
+  "sourceSize": [
+    755,
+    503
+  ],
+  "sourceBytes": 117756,
+  "crop": [
+    0,
+    39,
+    755,
+    464
+  ],
+  "variants": [
+    {
+      "width": 192,
+      "bytes": 7986,
+      "previousBytes": 8992,
+      "quality": 82,
+      "psnr": 32.975,
+      "ssim": 0.98982,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-192.webp"
+    },
+    {
+      "width": 256,
+      "bytes": 12796,
+      "previousBytes": 12796,
+      "reused": true,
+      "path": "/images/eilat-stay-responsive/marina-overview-3d87a56b29-256-28ba55ee7083.webp"
+    },
+    {
+      "width": 320,
+      "bytes": 16926,
+      "previousBytes": 18886,
+      "quality": 76,
+      "psnr": 32.285,
+      "ssim": 0.98326,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-320.webp"
+    },
+    {
+      "width": 384,
+      "bytes": 22070,
+      "previousBytes": 26166,
+      "quality": 72,
+      "psnr": 32.084,
+      "ssim": 0.97941,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-384.webp"
+    },
+    {
+      "width": 448,
+      "bytes": 28086,
+      "previousBytes": 34288,
+      "quality": 68,
+      "psnr": 32.017,
+      "ssim": 0.97663,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-448.webp"
+    },
+    {
+      "width": 512,
+      "bytes": 35148,
+      "previousBytes": 43114,
+      "quality": 68,
+      "psnr": 32.137,
+      "ssim": 0.97625,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-512.webp"
+    },
+    {
+      "width": 576,
+      "bytes": 43718,
+      "previousBytes": 53248,
+      "quality": 68,
+      "psnr": 32.295,
+      "ssim": 0.97517,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-576.webp"
+    },
+    {
+      "width": 640,
+      "bytes": 52442,
+      "previousBytes": 64174,
+      "quality": 68,
+      "psnr": 32.419,
+      "ssim": 0.9737,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-640.webp"
+    },
+    {
+      "width": 704,
+      "bytes": 62802,
+      "previousBytes": 76486,
+      "quality": 68,
+      "psnr": 32.64,
+      "ssim": 0.97324,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-704.webp"
+    },
+    {
+      "width": 755,
+      "bytes": 74684,
+      "previousBytes": 117756,
+      "quality": 68,
+      "psnr": 32.632,
+      "ssim": 0.97212,
+      "reused": false,
+      "path": "/images/eilat-stays/marina-overview-mobile-v2-755.webp"
+    }
+  ]
+}

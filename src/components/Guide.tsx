@@ -273,7 +273,13 @@ export function GuideHeader({
   eyebrow: string;
   title: string;
   intro: ReactNode;
-  image?: { src: string; alt: string; srcSet?: string | undefined; mobileSrc?: string | undefined; mobileSrcSet?: string | undefined };
+  image?: {
+    src: string;
+    alt: string;
+    srcSet?: string | undefined;
+    mobileSrc?: string | undefined;
+    mobileSrcSet?: string | undefined;
+  };
   checkedAt?: string;
 }) {
   return (
