@@ -170,7 +170,14 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
       expect(
         container.querySelector('a[href="/travel-blog/best-hotels-in-eilat/"]'),
       ).toBeInTheDocument();
-      expect(cards.every((card) => card.querySelector('a[href*="expedia.tpk.lv"]'))).toBe(true);
+      expect(screen.getByTestId("category-hotel-grid")).toHaveClass("lg:grid-cols-3");
+      for (const card of cards) {
+        const link = within(card).getByRole("link", { name: /Check rooms & rates/ });
+        expect(new URL(link.getAttribute("href")!).hostname).toBe("expedia.tpk.lv");
+        expect(link.getAttribute("rel")).toContain("sponsored");
+        expect(link).toHaveClass("bg-primary/5");
+        expect(within(card).queryByText("Hotel information source")).toBeNull();
+      }
       const photos = cards.map((card) => within(card).getByTestId("hotel-illustration"));
       expect(new Set(photos.map((photo) => photo.getAttribute("src"))).size).toBe(cards.length);
     }

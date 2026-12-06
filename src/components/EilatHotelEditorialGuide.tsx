@@ -99,7 +99,7 @@ export function EilatHotelEditorialGuide() {
         checkedAt={guide.reviewedAt}
       />
       <OnThisPage sections={sections} />
-      <article className="mx-auto max-w-5xl px-4">
+      <article className="mx-auto max-w-5xl px-4 [&_a]:no-underline">
         <Section id="choose" title="Which Eilat hotel suits your trip?" className="scroll-mt-32">
           {guide.overview.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -112,7 +112,7 @@ export function EilatHotelEditorialGuide() {
               <a
                 key={group.id}
                 href={"#group-" + group.id}
-                className="rounded-xl border bg-card p-4 transition-colors hover:border-primary"
+                className="rounded-xl border bg-card p-4 text-foreground no-underline transition-colors hover:border-primary"
               >
                 <h3 className="text-lg font-semibold">{group.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{group.advice}</p>

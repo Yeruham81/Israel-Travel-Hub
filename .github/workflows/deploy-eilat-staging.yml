@@ -33,6 +33,13 @@ jobs:
       - run: bash scripts/install-ci-dependencies.sh
       - run: bash scripts/build-validated-static.sh
       - run: node scripts/verify-hostinger-static-export.mjs
+      - name: Regression tests for hotel cards, grids and tracking
+        env:
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
+          CI_FUNCTIONAL_ONLY: "true"
+        run: |
+          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx
       - name: Prepare isolated preview files
         shell: bash
         run: |
@@ -122,3 +129,39 @@ jobs:
           done
           curl -fsS --max-time 25 -H 'Content-Type: application/json' -d '{"requestId":"staging-smoke-test"}' "$VITE_CANONICAL_ORIGIN/api/quote-request/" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["accepted"] and d["staging"]'
           echo "Staging deployment verified: $VITE_CANONICAL_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify actual rendered Eilat hotel booking links
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { JSDOM } from "jsdom";
+          const paths = [
+            ["/accommodation/eilat/", "stay-eilat", 6],
+            ["/accommodation/eilat/family/", "stay-eilat-family"],
+            ["/accommodation/eilat/luxury/", "stay-eilat-luxury"],
+            ["/accommodation/eilat/all-inclusive/", "stay-eilat-all-inclusive"],
+            ["/travel-blog/best-hotels-in-eilat/", "guide-best-hotels-in-eilat", 15],
+          ];
+          for (const [path, pageId, expected] of paths) {
+            const response = await fetch(process.env.VITE_CANONICAL_ORIGIN + path + "?audit=" + process.env.GITHUB_RUN_ID, {cache: "no-store"});
+            assert.equal(response.status, 200);
+            const { document } = new JSDOM(await response.text()).window;
+            const cards = [...document.querySelectorAll('[data-testid="hotel-recommendation"]')];
+            assert(cards.length > 0, path + ": no hotel cards");
+            if (expected !== undefined) assert.equal(cards.length, expected);
+            for (const card of cards) {
+              const links = [...card.querySelectorAll("a[href]")];
+              assert.equal(links.length, 1, path + ": unexpected extra hotel card link");
+              const link = links[0];
+              const url = new URL(link.href);
+              assert.equal(url.hostname, "expedia.tpk.lv", path + ": " + card.id);
+              assert.match(url.pathname, /^\/[A-Za-z0-9]+$/);
+              const subId = "itt_" + pageId.replaceAll("-", "_") + "_" + card.id.replace(/^hotel-/, "").replaceAll("-", "_");
+              assert.equal(url.searchParams.get("sub_id"), subId);
+              assert(link.rel.split(/\s+/).includes("sponsored"));
+              assert.match(link.textContent, /Check rooms & rates/);
+              assert(link.classList.contains("bg-primary/5"));
+            }
+            console.log(path + ": " + cards.length + " verified affiliate buttons");
+          }
+          JS

@@ -61,7 +61,7 @@ export function StayHotelCard({
           <p className="text-xs font-medium text-primary">{hotel.style}</p>
           <h3 className="mt-1.5 text-xl font-semibold leading-snug">{hotel.name}</h3>
           <p
-            className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground"
+            className={`mt-3 flex-1 text-sm leading-relaxed text-muted-foreground ${editorial ? "" : "line-clamp-2"}`}
             data-testid="hotel-short-description"
           >
             {editorial?.summary || hotel.summary}
@@ -69,6 +69,12 @@ export function StayHotelCard({
           <p className="mt-3 text-sm leading-snug" data-testid="hotel-best-for">
             <span className="font-semibold">Best for:</span> {editorial?.bestFor || hotel.bestFor}
           </p>
+          {editorial?.watch && (
+            <p className="mt-3 text-sm leading-snug text-muted-foreground">
+              <span className="font-semibold text-foreground">Check before booking:</span>{" "}
+              {editorial.watch}
+            </p>
+          )}
           {notice && (
             <p
               className="mt-3 rounded-lg border border-primary/25 bg-secondary/70 p-3 text-xs leading-relaxed"
@@ -79,7 +85,7 @@ export function StayHotelCard({
           )}
         </div>
         {booking && (
-          <div className="border-t bg-secondary/40 p-3.5">
+          <div className="mt-auto border-t bg-secondary/20 px-3 py-3 sm:px-4">
             <a
               href={hotelAffiliateUrl(booking, pageId, hotel.id)}
               target="_blank"
@@ -87,7 +93,7 @@ export function StayHotelCard({
               onClick={() =>
                 recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
               }
-              className="btn btn-primary flex w-full items-center justify-center gap-2 text-center"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary w-full"
               aria-label={`${booking.ctaLabel} for ${hotel.name}`}
             >
               {booking.ctaLabel} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
@@ -186,7 +192,7 @@ export function StayHotelCard({
             onClick={() =>
               recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
             }
-            className="btn btn-primary"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             aria-label={`${booking.ctaLabel} for ${hotel.name}`}
           >
             {booking.ctaLabel} <span className="sr-only"> (opens in a new tab)</span>
