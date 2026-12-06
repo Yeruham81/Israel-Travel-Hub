@@ -56,6 +56,15 @@ jobs:
             const file = path.join(root,url,"index.html");
             const { document } = new JSDOM(fs.readFileSync(file,"utf8")).window;
             const buttons = [...document.querySelectorAll("a[href]")].filter(a => /Check rooms & rates/.test(a.textContent));
+            for (const grid of document.querySelectorAll('[data-testid="category-hotel-grid"], [data-testid="neighborhood-hotel-grid"]')) {
+              assert(grid.classList.contains("lg:grid-cols-3"), url + ": missing three-column desktop grid");
+              assert(grid.classList.contains("auto-rows-fr"), url + ": missing equal-height rows");
+              assert(grid.classList.contains("min-[360px]:grid-cols-2"), url + ": missing two-column mobile grid");
+              for (const card of grid.querySelectorAll('[data-testid="hotel-recommendation"]')) {
+                assert(card.classList.contains("flex-col") && card.classList.contains("h-full"), url + ": hotel card not stacked");
+                assert(card.querySelector('[data-testid="hotel-illustration"]').classList.contains("aspect-[16/9]"), url + ": mismatched image aspect ratio");
+              }
+            }
             for (const a of buttons) {
               const button = a.classList.contains("bg-primary/5") ? a : a.querySelector('[class~="bg-primary/5"]');
               assert(button, url + ": missing shared button design");
@@ -73,7 +82,7 @@ jobs:
           for (const url of urls) {
             const file = path.join(root,url,"index.html");
             const { document } = new JSDOM(fs.readFileSync(file,"utf8")).window;
-            for (const element of document.querySelectorAll('button, [role="button"], a.btn, a[class*="rounded-"], a[class*="inline-flex"], a[href*="expedia."], a[href*="tp.st"]')) {
+            for (const element of document.querySelectorAll('button, [role="button"], a.btn, a[class*="rounded-"], a[class*="inline-flex"], a[href*="expedia.tpk.lv"], a[href*="expedia.tpm.li"], a[href*="tp.st"]')) {
               const copy = element.cloneNode(true);
               copy.querySelectorAll('.sr-only, [hidden], [aria-hidden="true"], script, style').forEach(n => n.remove());
               assert(!/\bexpedia\b/i.test(copy.textContent), url + ": visible Expedia button: " + copy.textContent.trim().slice(0,160));

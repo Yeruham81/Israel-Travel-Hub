@@ -36,11 +36,11 @@ export function StayHotelCard({
     return (
       <li
         id={`hotel-${hotel.id}`}
-        className="flex min-w-0 scroll-mt-32 flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary/60"
+        className="group flex h-full min-w-0 scroll-mt-32 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
         data-testid="hotel-recommendation"
       >
         {photo && (
-          <div className="overflow-hidden bg-muted">
+          <div className="relative w-full overflow-hidden bg-muted">
             <HeavyResponsiveImage
               src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
               srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
@@ -54,20 +54,20 @@ export function StayHotelCard({
                 if (!imageFailed) setImageFailed(true);
               }}
               data-testid="hotel-illustration"
-              className="aspect-[16/10] w-full bg-secondary object-cover"
+              className="aspect-[16/9] w-full object-cover"
             />
           </div>
         )}
-        <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex min-w-0 flex-1 flex-col px-4 pb-3 pt-4">
           <p className="text-xs font-medium text-primary">{hotel.style}</p>
-          <h3 className="mt-1.5 text-xl font-semibold leading-snug">{hotel.name}</h3>
+          <h3 className="mt-1.5 text-lg font-semibold leading-snug">{hotel.name}</h3>
           <p
-            className={`mt-3 flex-1 text-sm leading-relaxed text-muted-foreground ${editorial ? "" : "line-clamp-2"}`}
+            className={`mt-2 text-sm leading-relaxed text-muted-foreground ${editorial ? "" : "line-clamp-2"}`}
             data-testid="hotel-short-description"
           >
             {editorial?.summary || hotel.summary}
           </p>
-          <p className="mt-3 text-sm leading-snug" data-testid="hotel-best-for">
+          <p className="mt-2 text-sm leading-snug" data-testid="hotel-best-for">
             <span className="font-semibold">Best for:</span> {editorial?.bestFor || hotel.bestFor}
           </p>
           {editorial?.watch && (
