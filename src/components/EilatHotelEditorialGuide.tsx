@@ -161,7 +161,10 @@ export function EilatHotelEditorialGuide() {
         intro={info.intro}
         image={{
           ...eilatEditorialPhoto,
-          srcSet: eilatStaySrcSet(eilatEditorialPhoto.src, sharedCardSrcSet(eilatEditorialPhoto.src)),
+          srcSet: eilatStaySrcSet(
+            eilatEditorialPhoto.src,
+            sharedCardSrcSet(eilatEditorialPhoto.src),
+          ),
         }}
         checkedAt={guide.reviewedAt}
       />
