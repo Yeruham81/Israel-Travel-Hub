@@ -709,6 +709,8 @@ function render_jobs(array $user): void {
     $fare=fare_monitor_summary($github,$now);
     ?><section class="panel" id="fare-publication"><div class="panel-heading"><h2>Fare publication</h2><span class="job-state job-state-<?=escape($fare['status'])?>"><?=escape(job_status_label($fare['status']))?></span></div>
     <p><?=escape($fare['note'])?></p><p class="small-muted">Based on verified origin fares and available MAIN validation results. Pending changes are flagged after 30 minutes; missing evidence is not proof of failure. <?php if(role_allows((string)$user['role'],'pricing')): ?><a href="/admin/?page=pricing">View Fares</a><?php endif; ?></p></section><?php
+    require_once __DIR__.'/SecurityAuditViews.php';
+    render_security_audit($user,$now);
     render_github_monitor($github,$_GET);
     render_technical_logs($user);
     render_task_history($user);

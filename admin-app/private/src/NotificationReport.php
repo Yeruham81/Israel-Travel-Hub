@@ -39,6 +39,19 @@ function notification_report_data(int $now): array {
             if($check['status']==='fault') $issues[]='Backups — '.$check['note'];
         }
     } catch(\Throwable $e) {$issues[]='Backup health unavailable.';}
+    try{
+        require_once __DIR__.'/SecurityAuditState.php';
+        $security=security_current(dirname(__DIR__),$now);
+        $health[]=['Security audit findings',job_status_label($security['status'])];
+        if($security['status']!=='not_configured'&&$security['status']!=='healthy'){
+            $issues[]='Security audit — '.$security['note'];
+            if($security['report']&&$security['note']==='Latest recorded security observations'){
+                $labels=security_check_labels();
+                foreach($security['report']['checks'] as $key=>$check)if(in_array($check['status'],['fail','warning','unknown'],true))
+                    $issues[]='Security audit — '.$labels[$key].' ('.$check['status'].')';
+            }
+        }
+    }catch(\Throwable $e){$issues[]='Security audit state unavailable.';}
     try {
         $snapshot=github_recent_runs();
         require_once __DIR__.'/FareMonitor.php';
@@ -46,7 +59,7 @@ function notification_report_data(int $now): array {
         $health[]=['Fare publication',job_status_label($fare['status'])];
         if(in_array($fare['status'],['failed','warning','unknown'],true)) $issues[]='Fare publication — '.$fare['note'];
         if(!$snapshot['connected']||$snapshot['stale']) $issues[]='Current GitHub metadata unavailable.';
-        else foreach(['deploy-hostinger-premium.yml','admin-hostinger-deploy.yml','full-project-validation.yml'] as $file) {
+        else foreach(['deploy-hostinger-premium.yml','admin-hostinger-deploy.yml','full-project-validation.yml','dependency-security-audit.yml','published-security-headers.yml'] as $file) {
             $g=$snapshot['groups'][$file]??[];$r=$g['latest']??null;$label=github_monitor_catalog()[$file]['name'];
             if(!is_array($r)||empty($g['available'])) {$issues[]=$label.' — No current workflow result.';continue;}
             $health[]=[$label,github_monitor_result_label($r['status'])];

@@ -26,11 +26,11 @@ function notification_critical_codes(): array {
         'brevo_auth','brevo_provider','brevo_unconfirmed','consent_storage','fare_publication_request'];
 }
 function notification_key_allowed(string $key): bool {
-    if ($key==='database') return true;
+    if (in_array($key,['database','security:findings'],true)) return true;
     if (in_array($key,['backup:storage','backup:integrity','backup:manual'],true)) return true;
     if (str_starts_with($key,'task:')) return isset(job_catalog()[substr($key,5)]);
     if (str_starts_with($key,'app:')) return in_array(substr($key,4),notification_critical_codes(),true);
-    return in_array($key,['github:deploy-hostinger-premium.yml','github:admin-hostinger-deploy.yml'],true);
+    return in_array($key,['github:deploy-hostinger-premium.yml','github:admin-hostinger-deploy.yml','github:dependency-security-audit.yml','github:published-security-headers.yml'],true);
 }
 function notification_observation(string $key,string $kind,string $status,int $evidence,string $description): array {
     return ['key'=>$key,'kind'=>$kind,'status'=>$status,'evidence'=>$evidence,'description'=>$description];
@@ -57,12 +57,17 @@ function notification_task_observations(array $rows,int $now,int $enabledAt): ar
         // Retention cron was explicitly configured daily; no assumption about
         // its exact clock or a successful execution.
         if ($name==='retention') {$spec['interval']=86400;$spec['grace']=10800;}
+        $taskEnabledAt=$enabledAt;
+        if($name==='security-audit'){
+            if(!is_int($r['enabled_at']??null))continue;
+            $taskEnabledAt=max($enabledAt,$r['enabled_at']);
+        }
         $state='unknown';$evidence=$now;$reason='No current verified result';
         if ($last===null) {
             // New backup Cron must first be installed and observed.
             if ($name==='database-backup') continue;
-            if ($spec['interval']!==null&&$now>$enabledAt+$spec['interval']+$spec['grace']) {
-                $state='fault';$evidence=$enabledAt+$spec['interval']+$spec['grace'];$reason='No recorded scheduled run within expected cadence';
+            if ($spec['interval']!==null&&$now>$taskEnabledAt+$spec['interval']+$spec['grace']) {
+                $state='fault';$evidence=$taskEnabledAt+$spec['interval']+$spec['grace'];$reason='No recorded scheduled run within expected cadence';
             }
         } else {
             $end=$last['finished']??$last['started'];$age=max(0,$now-$end);
@@ -80,8 +85,8 @@ function notification_task_observations(array $rows,int $now,int $enabledAt): ar
                 $state='fault';$evidence=$r['last_success']+$spec['interval']+$spec['grace'];$reason='No recent successful scheduled completion';
             }
             elseif (in_array($last['outcome'],['partial','busy','skipped'],true)&&$spec['interval']!==null
-                &&($r['last_success']??null)===null&&$now>$enabledAt+$spec['interval']+$spec['grace']) {
-                $state='fault';$evidence=$enabledAt+$spec['interval']+$spec['grace'];$reason='No successful scheduled completion recorded since activation';
+                &&($r['last_success']??null)===null&&$now>$taskEnabledAt+$spec['interval']+$spec['grace']) {
+                $state='fault';$evidence=$taskEnabledAt+$spec['interval']+$spec['grace'];$reason='No successful scheduled completion recorded since activation';
             }
             // Partial, busy, skipped, disabled: daily report unless overdue.
         }
@@ -107,7 +112,31 @@ function notification_github_observations(array $snapshot): array {
             }
         }
     }
+    foreach(['dependency-security-audit.yml','published-security-headers.yml'] as $file){
+        $group=$snapshot['groups'][$file]??null;$r=$group['latest']??null;
+        if(!is_array($group)||($group['available']??false)!==true||!is_array($r)||($r['branch']??null)!=='main'
+            ||!in_array($r['event']??null,['schedule','push','workflow_dispatch'],true))continue;
+        $stamp=strtotime($r['updated_at']??$r['created_at']);if($stamp===false)continue;
+        $key='github:'.$file;$label=github_monitor_catalog()[$file]['name'];
+        if(in_array($r['status'],['failure','timed_out','startup_failure','action_required'],true))
+            $out[$key]=notification_observation($key,'persistent','fault',$stamp,$label.' — Latest security workflow failed or requires action');
+        elseif($r['status']==='success')
+            $out[$key]=notification_observation($key,'persistent','healthy',$stamp,$label.' — Security workflow passed its configured policy');
+    }
     return $out;
+}
+function notification_security_observations(array $state): array {
+    $r=$state['report']??null;
+    if(!is_array($r)||!in_array($state['status']??null,['failed','warning','healthy','unknown'],true)||!is_int($state['activation']??null)
+        ||$r['at']<$state['activation']||($state['note']??null)!=='Latest recorded security observations')return [];
+    $key='security:findings';
+    if($r['counts']['fail']>0){
+        $labels=security_check_labels();$names=[];
+        foreach($r['checks'] as $id=>$c)if($c['status']==='fail')$names[]=$labels[$id];
+        return [$key=>notification_observation($key,'persistent','fault',$r['at'],'Security audit — '.implode(', ',$names))];
+    }
+    if($r['counts']['unknown']===0)return [$key=>notification_observation($key,'persistent','healthy',$r['at'],'Security audit — No failed security checks in the latest complete observation')];
+    return [];
 }
 function notification_collect(array $settings,int $now,string $private): array {
     $out=[];
@@ -132,6 +161,10 @@ function notification_collect(array $settings,int $now,string $private): array {
             $out[$key]=notification_observation($key,'persistent',$check['status'],$check['at'],'Backups — '.$check['note']);
         }
     } catch (\Throwable $e) {}
+    try {
+        require_once __DIR__.'/SecurityAuditState.php';
+        $out+=notification_security_observations(security_current($private,$now));
+    }catch(\Throwable $e){}
     try {$out+=notification_github_observations(github_recent_runs());}
     catch (\Throwable $e) {}
     return $out;

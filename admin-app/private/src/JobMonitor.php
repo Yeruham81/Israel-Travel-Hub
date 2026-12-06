@@ -12,12 +12,13 @@ function job_catalog(): array {
         'seo-links'=>['label'=>'Internal link scan','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>900],
         'fx-refresh'=>['label'=>'Bank of Israel exchange rates','frequency'=>'Twice daily (expected)','interval'=>43200,'grace'=>7200,'runtime'=>300],
         'database-backup'=>['label'=>'Database backups','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>1800],
+        'security-audit'=>['label'=>'Security audit execution','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>600],
         'retention'=>['label'=>'Private retention maintenance','frequency'=>'Daily (expected)','interval'=>86400,'grace'=>10800,'runtime'=>900],
     ];
 }
 function job_safe_metrics(array $metrics): array {
     $out=[];
-    foreach (['attempted','data','empty','failed','skipped','deferred','updated','remaining','sources','total_sources','targets','checked','pending','unverified','consent_receipts','rate_limit_hashes','login_attempt_hashes','technical_days','job_history'] as $key) {
+    foreach (['attempted','data','empty','failed','skipped','deferred','updated','remaining','sources','total_sources','targets','checked','pending','unverified','consent_receipts','rate_limit_hashes','login_attempt_hashes','technical_days','job_history','security_pass','security_fail','security_warning','security_unknown'] as $key) {
         if (isset($metrics[$key])&&is_int($metrics[$key])&&$metrics[$key]>=0&&$metrics[$key]<=1000000000) $out[$key]=$metrics[$key];
     }
     $reason=$metrics['reason']??null;
@@ -92,6 +93,20 @@ function job_local_status(int $now): array {
         foreach($latest->fetchAll() as $row) { $decoded=job_decode($row);if ($decoded&&$decoded['mode']==='scheduled') {$last=$decoded;break;} }
         $success->execute([$key]);$lastSuccess=null;
         foreach($success->fetchAll() as $row) { $decoded=job_decode($row);if ($decoded&&$decoded['mode']==='scheduled') {$lastSuccess=$decoded['finished'];break;} }
+        if($key==='security-audit'){
+            require_once __DIR__.'/SecurityAuditState.php';
+            try{$activation=security_activation(dirname(__DIR__),$now);}
+            catch(\Throwable $e){$activation=null;$invalid=true;}
+            if($activation===null){
+                $result[]=['key'=>$key,'label'=>$spec['label'],'frequency'=>$spec['frequency'],'last'=>$last,'last_success'=>$lastSuccess,'enabled_at'=>null,
+                    'status'=>!empty($invalid)?'unknown':'not_configured','note'=>!empty($invalid)?'Security activation unavailable':'Not enabled'];
+                continue;
+            }
+            if($last&&$last['started']<$activation)$last=null;
+            if($lastSuccess!==null&&$lastSuccess<$activation)$lastSuccess=null;
+            $result[]=['key'=>$key,'label'=>$spec['label'],'frequency'=>$spec['frequency'],'last'=>$last,'last_success'=>$lastSuccess,'enabled_at'=>$activation]+job_health($last,$lastSuccess,$spec,$now);
+            continue;
+        }
         $result[]=['key'=>$key,'label'=>$spec['label'],'frequency'=>$spec['frequency'],'last'=>$last,'last_success'=>$lastSuccess]+job_health($last,$lastSuccess,$spec,$now);
     }
     return $result;
