@@ -209,7 +209,10 @@ export function HotelCategoryPage({
             ]),
           ]}
         />
-        <StayPhotoCredits photos={[g.photo]} />
+        <StayPhotoCredits
+          photos={[g.photo]}
+          hotelIds={destination.id === "eilat" ? g.picks.map((pick) => pick.hotelId) : []}
+        />
       </article>
     </main>
   );

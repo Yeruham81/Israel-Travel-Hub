@@ -58,4 +58,8 @@ it("compares all 15 properties once and links to the destination and category gu
   for (const category of eilatCategoryGuides) {
     expect(container.querySelector('a[href="' + category.path + '"]')).toBeInTheDocument();
   }
+  const credits = screen.getByTestId("page-photo-credits");
+  expect(credits).toHaveTextContent("Tiia Monto");
+  expect(credits).toHaveTextContent("Yonatan Dodin");
+  expect(credits).toHaveTextContent("PikiWiki Israel");
 });

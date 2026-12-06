@@ -177,7 +177,10 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
         <SourceList
           ids={[...new Set([...g.sourceIds, ...hotelIds.map((id) => resortHotel(id).sourceId)])]}
         />
-        <StayPhotoCredits photos={[g.photo, ...categories.map((guide) => guide.photo)]} />
+        <StayPhotoCredits
+          photos={[g.photo, ...categories.map((guide) => guide.photo)]}
+          hotelIds={g.id === "eilat" ? hotelIds : []}
+        />
       </article>
     </main>
   );

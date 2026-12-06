@@ -10,6 +10,7 @@ import {
   StayBookingDisclosure,
   StayBrowseLink,
   StayComparison,
+  StayPhotoCredits,
   hotelBooking,
   resortHotel,
 } from "@/components/StayGuideParts";
@@ -199,6 +200,7 @@ export function EilatHotelEditorialGuide() {
           guide={guideContactCopy(info.title, "accommodation", guide.name)}
         />
         <SourceList ids={[...new Set(sources)]} />
+        <StayPhotoCredits photos={[guide.photo]} hotelIds={hotelIds} />
       </article>
     </main>
   );

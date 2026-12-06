@@ -140,18 +140,27 @@ export const resortHotelPhotos: Record<string, HotelIllustration> = {
     "/images/attractions/eilat-water-sports.webp",
     "Boats on the lagoon in Eilat's northern hotel district",
   ),
-  "royal-garden-eilat": local(
-    "/images/attractions/eilat-botanical-garden.webp",
-    "Green gardens and desert plants in Eilat",
-  ),
+  "royal-garden-eilat": {
+    src: "/images/attractions/eilat-botanical-garden.webp",
+    alt: "Green gardens and desert plants in Eilat",
+    label: "Eilat destination photograph",
+    credit: "Tiia Monto · CC BY-SA 3.0; cropped, resized and converted to WebP",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Eilat_Botanical_garden_12.jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
   "leonardo-club-eilat": local(
     "/images/attractions/eilat.webp",
     "Shaded beach and swimming in the Red Sea at Eilat",
   ),
-  "lagoona-eilat": local(
-    "/images/attractions/eilat-glass-bottom-boat.webp",
-    "Sightseeing boat on the Red Sea at Eilat",
-  ),
+  "lagoona-eilat": {
+    src: "/images/attractions/eilat-glass-bottom-boat.webp",
+    alt: "Sightseeing boat on the Red Sea at Eilat",
+    label: "Eilat destination photograph",
+    credit: "Yonatan Dodin · CC BY 4.0; cropped, resized and converted to WebP",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Glass-bottom_boat,_Israel_Yam_7,_Eilat_(2023).jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  },
   "u-coral-beach-club-eilat": local(
     "/images/attractions/eilat-coral-beach.webp",
     "Turquoise water and mountains along Eilat's southern coast",
@@ -165,10 +174,16 @@ export const resortHotelPhotos: Record<string, HotelIllustration> = {
     "/images/attractions/eilat-underwater-observatory.webp",
     "Underwater Observatory and mountains on Eilat's southern coast",
   ),
-  "sahara-hotel-eilat": local(
-    "/images/attractions/eilat-birdwatching-park.webp",
-    "Wooden footbridge and ponds at the Eilat birdwatching park",
-  ),
+  "sahara-hotel-eilat": {
+    src: "/images/attractions/eilat-birdwatching-park.webp",
+    alt: "Wooden footbridge and ponds at the Eilat birdwatching park",
+    label: "Eilat destination photograph",
+    credit:
+      "Israel Zeller / Zeller Zalmanson, PikiWiki Israel · CC BY 2.5; cropped, resized and converted to WebP",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_85046_eilat_bird_park.jpg",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+  },
   "abraham-eilat": local(timnaPark, "Sandstone formations in Timna Park near Eilat"),
 };
 

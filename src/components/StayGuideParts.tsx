@@ -1,6 +1,7 @@
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
-import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
+import { PhotoCreditsDisclosure, photoCreditEntries } from "@/components/PhotoCreditsDisclosure";
+import { resortHotelPhoto } from "@/data/resortHotelPhotos";
 import { ExternalLink } from "lucide-react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { HotelCategoryGuide, StayGuidePhoto } from "@/data/content";
@@ -167,7 +168,13 @@ export function StayBrowseLink({
   );
 }
 
-export function StayPhotoCredits({ photos }: { photos: StayGuidePhoto[] }) {
+export function StayPhotoCredits({
+  photos,
+  hotelIds = [],
+}: {
+  photos: StayGuidePhoto[];
+  hotelIds?: string[];
+}) {
   const unique = [
     ...new Map(
       photos
@@ -177,7 +184,10 @@ export function StayPhotoCredits({ photos }: { photos: StayGuidePhoto[] }) {
   ];
   return (
     <PhotoCreditsDisclosure
-      entries={unique.map((photo) => ({ label: photo.label, sourceUrl: photo.sourceUrl }))}
+      entries={[
+        ...unique.map((photo) => ({ label: photo.label, sourceUrl: photo.sourceUrl })),
+        ...photoCreditEntries(hotelIds.map(resortHotelPhoto)),
+      ]}
     />
   );
 }

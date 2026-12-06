@@ -73,8 +73,8 @@ const areaGuideCards = [
     eyebrow: "Red Sea getaways",
     title: "Eilat",
     description: "Discover beachfront resorts, marina stays and quieter options along the Red Sea.",
-    cta: "Coming soon",
-    to: null,
+    cta: "Compare resort areas",
+    to: accommodationEditorial.eilat.path as NonNullable<LinkProps["to"]>,
   },
 ] as const;
 
@@ -231,7 +231,6 @@ function AccommodationHub() {
             aria-label="Where to stay guides by destination"
           >
             {areaGuideCards.map((guide) => {
-              const available = guide.to !== null;
               const content = (
                 <>
                   <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary">
@@ -241,33 +240,18 @@ function AccommodationHub() {
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {guide.description}
                   </p>
-                  {!available && (
-                    <span className="mt-4 text-sm font-semibold text-muted-foreground">
-                      {guide.cta}
-                    </span>
-                  )}
                 </>
               );
               const baseClass = "flex h-full min-w-0 flex-col rounded-2xl border bg-card p-4";
               return (
                 <li key={guide.id} className="min-w-0">
-                  {available ? (
-                    <Link
-                      to={guide.to}
-                      className={`editorial-card-link group ${baseClass} transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
-                      data-testid="accommodation-area-guide-card"
-                    >
-                      {content}
-                    </Link>
-                  ) : (
-                    <article
-                      className={baseClass}
-                      data-testid="accommodation-area-guide-coming-soon"
-                      aria-label="Eilat hotel area guide — coming soon"
-                    >
-                      {content}
-                    </article>
-                  )}
+                  <Link
+                    to={guide.to}
+                    className={`editorial-card-link group ${baseClass} transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                    data-testid="accommodation-area-guide-card"
+                  >
+                    {content}
+                  </Link>
                 </li>
               );
             })}

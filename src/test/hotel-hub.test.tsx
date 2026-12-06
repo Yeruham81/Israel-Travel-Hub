@@ -109,10 +109,10 @@ describe("Accommodation booking hub", () => {
     const areaGuides = screen.getByTestId("accommodation-area-guides");
     expect(
       areaGuides.querySelectorAll('[data-testid="accommodation-area-guide-card"]'),
-    ).toHaveLength(5);
+    ).toHaveLength(6);
     expect(
       areaGuides.querySelectorAll('[data-testid="accommodation-area-guide-coming-soon"]'),
-    ).toHaveLength(1);
+    ).toHaveLength(0);
     expect(areaGuides.querySelector("ul")).toHaveClass("lg:grid-cols-3");
     const allAreaCards = [...areaGuides.querySelectorAll("li")];
     expect(allAreaCards).toHaveLength(6);
@@ -135,14 +135,15 @@ describe("Accommodation booking hub", () => {
     expect(
       allAreaCards.every((card) => !/where to stay|stay guide/i.test(card.textContent ?? "")),
     ).toBe(true);
-    const upcomingAreaCard = screen.getByTestId("accommodation-area-guide-coming-soon");
-    expect(upcomingAreaCard).toHaveTextContent("Coming soon");
-    expect(upcomingAreaCard.querySelector("a")).toBeNull();
+    expect(
+      areaGuides.querySelector('a[href="/travel-blog/best-hotels-in-eilat/"]'),
+    ).toBeInTheDocument();
+    expect(areaGuides).not.toHaveTextContent("Coming soon");
     expect(
       container.querySelectorAll(
         'a[href^="/travel-blog/where-to-stay"], a[href^="/travel-blog/best-hotels"], a[href^="/travel-blog/best-dead-sea"]',
       ),
-    ).toHaveLength(5);
+    ).toHaveLength(6);
     expect(areaGuides).toHaveTextContent("Not sure where to base yourself?");
     expect(areaGuides).toHaveTextContent("Explore my destination guides");
     expect(areaGuides).toHaveTextContent("practical advice on neighborhoods");
