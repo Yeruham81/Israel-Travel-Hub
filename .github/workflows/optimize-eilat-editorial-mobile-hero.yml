@@ -54,9 +54,10 @@ jobs:
         run: |
           python scripts/optimize_eilat_editorial_mobile_hero.py
           bun x prettier --write src/components/Guide.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx
+          # The build regenerates routeTree and generated guide data before type checking.
+          bash scripts/build-validated-static.sh
           bun x tsc --noEmit
           bun x vitest run src/test/eilat-editorial-guide.test.tsx src/test/guide-hero-layout.test.tsx
-          bash scripts/build-validated-static.sh
           mv .output/public crop-static
       - name: Build lab-only alternative using existing lighter beach image
         run: |
