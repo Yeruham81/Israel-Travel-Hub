@@ -66,6 +66,9 @@ jobs:
           python scripts/audit-sitewide-image-delivery.py --scope eilat-stays --workers 2
       - name: Compare device-specific delivery and reject regressions
         run: python scripts/compare_eilat_stay_delivery.py
+      - name: Verify single hero download and mobile performance
+        run: |
+          python scripts/audit_eilat_image_requests.py
       - name: Verify hotel functionality
         run: |
           bun x tsc --noEmit
@@ -79,6 +82,7 @@ jobs:
             baseline-image-report/
             sitewide-image-report/
             docs/EILAT_STAY_IMAGE_REPORT.json
+            eilat-network-report/
           retention-days: 14
           if-no-files-found: warn
       - name: Commit only verified files to the feature branch

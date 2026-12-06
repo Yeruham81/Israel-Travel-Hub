@@ -1,4 +1,4 @@
-import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
+import { eilatHotelTileSizes, eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { HOTEL_BOOKING_BUTTON_CLASS } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
@@ -57,7 +57,7 @@ export function StayHotelCard({
               srcSet={imageSrcSet}
               sizes={
                 pageId.includes("eilat")
-                  ? "auto, (min-width: 1024px) 320px, (min-width: 360px) calc(50vw - 24px), calc(100vw - 34px)"
+                  ? eilatHotelTileSizes(imageSrc)
                   : "auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
               }
               alt={imageFailed ? fallbackPhoto?.alt || photo.alt : photo.alt}

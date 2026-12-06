@@ -21,7 +21,7 @@ for k, b in old.items():
         regressions.append((k, "missing or unloaded"))
         continue
     if b["loaded"] and a["file_width"] < min(b["file_width"], a["required_width"] or 0)*.8:
-        regressions.append((k, "material sharpness regression"))
+        regressions.append((k, "material sharpness regression", b["file_width"], a["file_width"], a["required_width"], a["css_width"], a["css_height"], a["sizes"]))
     if abs(a["css_width"]-b["css_width"]) > 3 or abs(a["css_height"]-b["css_height"]) > 3:
         regressions.append((k, "layout changed"))
     s = stats[(k[0],k[1])]

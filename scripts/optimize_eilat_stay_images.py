@@ -46,6 +46,7 @@ def main():
             hashed.setdefault(digest(p.read_bytes()), []).append(p)
     OUT.mkdir(parents=True, exist_ok=True)
     imports, entries, report = [], [], []
+    mountain_factor, guide_card_sizes = None, None
     for source in SOURCES:
         raw = source.read_bytes()
         source_hash = digest(raw)
@@ -59,6 +60,19 @@ def main():
             exported = set(hashed.get(source_hash, []))
         observations = [row for row in rows if row["loaded"] and row["observed_visible"]
                         and row["required_width"] and local(row["src"]) in exported]
+        # Compensate for crop height using original dimensions and observed geometry.
+        if source.name == "eilat-mountains-tour.webp":
+            mountain_factor = math.ceil(max(1, original.width / original.height * 9 / 16) * 1.05 * 100) / 100
+            print("Mountain crop factor:", mountain_factor, "native:", original.size, flush=True)
+        if source.name == "marina-overview.webp":
+            slot = [r for r in observations if r["page"] == "/accommodation/eilat/"
+                    and r["alt"] == "Eilat marina and northern resort district seen from above"]
+            wide = [r["required_width"] / r["dpr"] for r in slot if not r["profile"].startswith("mobile")]
+            assert wide, "Missing measured editorial guide promo slot"
+            wide_width = math.ceil(max(wide) * 1.10)
+            mobile_factor = math.ceil(max(1, original.width / original.height * 10 / 16) * 1.05 * 100) / 100
+            guide_card_sizes = f"(min-width: 640px) {wide_width}px, calc({100*mobile_factor:.2f}vw - {34*mobile_factor:.2f}px)"
+            print("Guide card sizes:", guide_card_sizes, "native:", original.size, flush=True)
         # Preserve existing derivatives; add measured width gaps and native fallback
         # only for the known Eilat photographs. No unrelated assets are changed.
         candidate_widths = set()
@@ -121,7 +135,9 @@ def main():
     template = MODULE.read_text()
     start = template.index("const variants = ")
     end = template.index("\n\nexport function", start)
-    MODULE.write_text(template[:start] + "\n".join(imports) + "\n\nconst variants = new Map<string, string>([\n" + "\n".join(entries) + "\n]);" + template[end:])
+    assert mountain_factor and guide_card_sizes
+    constants = f'\nconst mountainCropFactor: number = {mountain_factor};\nexport const eilatGuideCardSizes = {json.dumps(guide_card_sizes)};'
+    MODULE.write_text(template[:start] + "\n".join(imports) + "\n\nconst variants = new Map<string, string>([\n" + "\n".join(entries) + "\n]);" + constants + template[end:])
     REPORT.write_text(json.dumps({"minPSNR":32,"minSSIM":.96,"sources":report}, indent=2)+"\n")
     print("Generated",sum(len(s["variants"]) for s in report),"quality-verified responsive files",flush=True)
 
