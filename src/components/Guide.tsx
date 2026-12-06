@@ -273,13 +273,15 @@ export function GuideHeader({
   eyebrow: string;
   title: string;
   intro: ReactNode;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; srcSet?: string | undefined };
   checkedAt?: string;
 }) {
   return (
     <header className="mx-auto max-w-5xl px-4 pt-6">
       <Breadcrumbs items={crumbs} />
-      <GuideHeroLayout image={image && <GuideHeroMedia src={image.src} alt={image.alt} />}>
+      <GuideHeroLayout
+        image={image && <GuideHeroMedia src={image.src} alt={image.alt} srcSet={image.srcSet} />}
+      >
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="guide-page-title mt-3">{title}</h1>
         <div data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">

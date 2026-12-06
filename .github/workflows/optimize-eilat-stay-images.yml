@@ -1,0 +1,96 @@
+name: Eilat hotel image optimization (isolated)
+on:
+  push:
+    branches: [perf/eilat-stay-images]
+    paths:
+      - scripts/optimize_eilat_stay_images.py
+      - .github/workflows/optimize-eilat-stay-images.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: eilat-stay-image-optimization
+  cancel-in-progress: false
+jobs:
+  optimize:
+    if: github.ref == 'refs/heads/perf/eilat-stay-images'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked application and audit dependencies
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          python -m pip install --disable-pip-version-check 'Pillow>=11,<13' 'numpy>=2,<3' 'playwright>=1.51,<2'
+          python -m playwright install --with-deps chromium
+      - name: Build baseline at the exact production source commit
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/eilat-baseline" bd526b822119cc39c3158042d18e92a37ea0f58d
+          cp scripts/audit-sitewide-image-delivery.py "$RUNNER_TEMP/eilat-baseline/scripts/"
+          cd "$RUNNER_TEMP/eilat-baseline"
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          python scripts/audit-sitewide-image-delivery.py --scope eilat-stays --workers 2
+          cp -r sitewide-image-report "$GITHUB_WORKSPACE/sitewide-image-report"
+          cp -r .output/public "$GITHUB_WORKSPACE/baseline-static"
+      - name: Generate quality-gated photo derivatives
+        run: |
+          mkdir -p .output
+          mv baseline-static .output/public
+          python scripts/optimize_eilat_stay_images.py
+          mv sitewide-image-report baseline-image-report
+          mv .output/public baseline-static
+          bun x prettier --write src/lib/eilat-stay-variants.ts src/components/Guide.tsx src/components/HotelDestinationPage.tsx src/components/HotelCategoryPage.tsx src/components/StayHotelCard.tsx src/components/StayGuideParts.tsx src/components/EilatHotelEditorialGuide.tsx
+      - name: Build and measure candidate
+        run: |
+          bash scripts/build-validated-static.sh
+          python scripts/audit-sitewide-image-delivery.py --scope eilat-stays --workers 2
+      - name: Compare device-specific delivery and reject regressions
+        run: python scripts/compare_eilat_stay_delivery.py
+      - name: Verify single hero download and mobile performance
+        run: |
+          python scripts/audit_eilat_image_requests.py
+      - name: Verify hotel functionality
+        run: |
+          bun x tsc --noEmit
+          bun x vitest run src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/guide-hero-layout.test.tsx
+      - name: Retain measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eilat-stay-image-before-after
+          path: |
+            baseline-image-report/
+            sitewide-image-report/
+            docs/EILAT_STAY_IMAGE_REPORT.json
+            eilat-network-report/
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Commit only verified files to the feature branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/eilat-stay-responsive/ src/lib/eilat-stay-variants.ts docs/EILAT_STAY_IMAGE_REPORT.json src/components/Guide.tsx src/components/HotelDestinationPage.tsx src/components/HotelCategoryPage.tsx src/components/StayHotelCard.tsx src/components/StayGuideParts.tsx src/components/EilatHotelEditorialGuide.tsx
+          git diff --cached --quiet && exit 0
+          git commit -m "Install measured and fidelity-checked Eilat image variants"
+          git push origin HEAD:refs/heads/perf/eilat-stay-images

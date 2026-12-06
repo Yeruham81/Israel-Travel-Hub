@@ -1,3 +1,5 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
+import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { StayBookingChecklist } from "@/components/StayBookingChecklist";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -72,7 +74,11 @@ export function HotelCategoryPage({
         eyebrow={`${destination.name}, Israel · ${g.shortTitle}`}
         title={g.title}
         intro={g.summary}
-        image={g.photo}
+        image={
+          destination.id === "eilat"
+            ? { ...g.photo, srcSet: eilatStaySrcSet(g.photo.src, sharedCardSrcSet(g.photo.src)) }
+            : g.photo
+        }
         checkedAt={destination.reviewedAt}
       />
       <OnThisPage sections={sections} />

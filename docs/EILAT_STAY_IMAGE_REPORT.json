@@ -1,0 +1,714 @@
+{
+  "minPSNR": 32,
+  "minSSIM": 0.96,
+  "sources": [
+    {
+      "source": "public/images/eilat-stays/marina-daylight.webp",
+      "sha256": "26f1c737e773827a51c8f3943adedfe2ed2878c1dc03b10c32d3fcff04ffdd0c",
+      "nativeWidth": 360,
+      "nativeHeight": 240,
+      "bytes": 14910,
+      "observations": 12,
+      "variants": [
+        {
+          "width": 192,
+          "height": 128,
+          "bytes": 3662,
+          "quality": 76,
+          "psnr": 34.462,
+          "ssim": 0.97382,
+          "path": "public/images/eilat-stay-responsive/marina-daylight-26f1c737e7-192-a84f6b8ae78e.webp"
+        },
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 6060,
+          "quality": 76,
+          "psnr": 35.023,
+          "ssim": 0.9791,
+          "path": "public/images/eilat-stay-responsive/marina-daylight-26f1c737e7-256-34656a563c4e.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 8798,
+          "quality": 76,
+          "psnr": 35.157,
+          "ssim": 0.97805,
+          "path": "public/images/eilat-stay-responsive/marina-daylight-26f1c737e7-320-efea04df0b86.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/eilat-stays/marina-overview.webp",
+      "sha256": "3d87a56b291f72c6f0a5d52d43165e9fe470c911a69dbdb697e7ac39a9277beb",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 117756,
+      "observations": 24,
+      "variants": [
+        {
+          "width": 192,
+          "height": 128,
+          "bytes": 8992,
+          "quality": 82,
+          "psnr": 33.007,
+          "ssim": 0.99071,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-192-f26981fb719a.webp"
+        },
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 12796,
+          "quality": 76,
+          "psnr": 32.069,
+          "ssim": 0.98342,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-256-28ba55ee7083.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 18886,
+          "quality": 76,
+          "psnr": 32.372,
+          "ssim": 0.98204,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-320-740d78c03546.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 26166,
+          "quality": 76,
+          "psnr": 32.851,
+          "ssim": 0.98081,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-384-6422feb1b06f.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 34288,
+          "quality": 76,
+          "psnr": 32.979,
+          "ssim": 0.97941,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-448-25ce7d58aeb8.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 43114,
+          "quality": 76,
+          "psnr": 33.145,
+          "ssim": 0.97859,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-512-2e0d4abbe2fe.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 53248,
+          "quality": 76,
+          "psnr": 33.454,
+          "ssim": 0.97784,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-576-b29de213a2b0.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 64174,
+          "quality": 76,
+          "psnr": 33.566,
+          "ssim": 0.97651,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-640-a540fd6e9134.webp"
+        },
+        {
+          "width": 704,
+          "height": 469,
+          "bytes": 76486,
+          "quality": 76,
+          "psnr": 33.708,
+          "ssim": 0.97588,
+          "path": "public/images/eilat-stay-responsive/marina-overview-3d87a56b29-704-9a257b43a547.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/eilat-stays/north-beach.webp",
+      "sha256": "155e87b3f9c4875e52bf892c7aab3c030401a541c7a5529dde550cc78b0ba00a",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 106448,
+      "observations": 24,
+      "variants": [
+        {
+          "width": 192,
+          "height": 128,
+          "bytes": 4910,
+          "quality": 82,
+          "psnr": 34.593,
+          "ssim": 0.96663,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-192-1ed6ab4b1893.webp"
+        },
+        {
+          "width": 256,
+          "height": 171,
+          "bytes": 9176,
+          "quality": 82,
+          "psnr": 35.028,
+          "ssim": 0.96687,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-256-2c27cf035403.webp"
+        },
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 14630,
+          "quality": 82,
+          "psnr": 35.347,
+          "ssim": 0.96691,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-320-e91f57f185a3.webp"
+        },
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 21454,
+          "quality": 82,
+          "psnr": 35.678,
+          "ssim": 0.96724,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-384-8b0bd8806eb2.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 40254,
+          "quality": 82,
+          "psnr": 36.039,
+          "ssim": 0.96631,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-512-74fc7670727e.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 51534,
+          "quality": 82,
+          "psnr": 36.135,
+          "ssim": 0.96591,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-576-b7770c089fad.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 65866,
+          "quality": 82,
+          "psnr": 36.286,
+          "ssim": 0.96786,
+          "path": "public/images/eilat-stay-responsive/north-beach-155e87b3f9-640-124f0266d34d.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat.webp",
+      "sha256": "82a2977c714a06284825da954b3c6742d0aa0051d8c24584765308f3b1fe63c9",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 96474,
+      "observations": 42,
+      "variants": [
+        {
+          "width": 320,
+          "height": 213,
+          "bytes": 16958,
+          "quality": 82,
+          "psnr": 34.889,
+          "ssim": 0.97586,
+          "path": "public/images/eilat-stay-responsive/eilat-82a2977c71-320-dfb2952df8b1.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 24996,
+          "quality": 76,
+          "psnr": 33.713,
+          "ssim": 0.96146,
+          "path": "public/images/eilat-stay-responsive/eilat-82a2977c71-448-d512549386d1.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 32120,
+          "quality": 76,
+          "psnr": 33.881,
+          "ssim": 0.96153,
+          "path": "public/images/eilat-stay-responsive/eilat-82a2977c71-512-8a847df655e3.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 40498,
+          "quality": 76,
+          "psnr": 34.082,
+          "ssim": 0.96294,
+          "path": "public/images/eilat-stay-responsive/eilat-82a2977c71-576-1d0a5703fdfd.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 49700,
+          "quality": 76,
+          "psnr": 34.146,
+          "ssim": 0.96329,
+          "path": "public/images/eilat-stay-responsive/eilat-82a2977c71-640-65240977c37a.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-at-dusk.webp",
+      "sha256": "b4fb066261ce831deb86335bf2074a2fee15d17cd926b0a2c40c711c186a5def",
+      "nativeWidth": 755,
+      "nativeHeight": 377,
+      "bytes": 86996,
+      "observations": 30,
+      "variants": [
+        {
+          "width": 384,
+          "height": 192,
+          "bytes": 22534,
+          "quality": 82,
+          "psnr": 33.211,
+          "ssim": 0.98462,
+          "path": "public/images/eilat-stay-responsive/eilat-at-dusk-b4fb066261-384-7efb90f9628f.webp"
+        },
+        {
+          "width": 576,
+          "height": 288,
+          "bytes": 37998,
+          "quality": 76,
+          "psnr": 32.548,
+          "ssim": 0.97326,
+          "path": "public/images/eilat-stay-responsive/eilat-at-dusk-b4fb066261-576-8f760df7dfc3.webp"
+        },
+        {
+          "width": 640,
+          "height": 320,
+          "bytes": 46162,
+          "quality": 76,
+          "psnr": 32.812,
+          "ssim": 0.97314,
+          "path": "public/images/eilat-stay-responsive/eilat-at-dusk-b4fb066261-640-87330efafce2.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-birdwatching-park.webp",
+      "sha256": "d97c0716789ec2f6b486121c7e1d4bee4d64823ff8ea821cfbed00081769bd84",
+      "nativeWidth": 720,
+      "nativeHeight": 540,
+      "bytes": 104958,
+      "observations": 12,
+      "variants": [
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 27922,
+          "quality": 76,
+          "psnr": 33.961,
+          "ssim": 0.97469,
+          "path": "public/images/eilat-stay-responsive/eilat-birdwatching-park-d97c071678-384-20d24b2255d9.webp"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "bytes": 78114,
+          "quality": 76,
+          "psnr": 34.281,
+          "ssim": 0.98061,
+          "path": "public/images/eilat-stay-responsive/eilat-birdwatching-park-d97c071678-640-879b7ed8fe34.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-botanical-garden.webp",
+      "sha256": "82ea64ea71480838a5c3d513c7761333d4c26fd037140dad668be7e964e5f7f5",
+      "nativeWidth": 720,
+      "nativeHeight": 540,
+      "bytes": 134664,
+      "observations": 12,
+      "variants": [
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 35580,
+          "quality": 76,
+          "psnr": 32.187,
+          "ssim": 0.98478,
+          "path": "public/images/eilat-stay-responsive/eilat-botanical-garden-82ea64ea71-384-c5c5abd9cb0c.webp"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "bytes": 98730,
+          "quality": 76,
+          "psnr": 33.259,
+          "ssim": 0.98722,
+          "path": "public/images/eilat-stay-responsive/eilat-botanical-garden-82ea64ea71-640-9b1c51a65ae9.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-coral-beach.webp",
+      "sha256": "c32955b7d768aa70f24b45c77e6b90c6ac0e30a452ef88c6984b9de6b26158d7",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 56150,
+      "observations": 36,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 11930,
+          "quality": 82,
+          "psnr": 37.144,
+          "ssim": 0.96648,
+          "path": "public/images/eilat-stay-responsive/eilat-coral-beach-c32955b7d7-384-2325b33c1aea.webp"
+        },
+        {
+          "width": 448,
+          "height": 298,
+          "bytes": 16278,
+          "quality": 82,
+          "psnr": 37.309,
+          "ssim": 0.96547,
+          "path": "public/images/eilat-stay-responsive/eilat-coral-beach-c32955b7d7-448-c8dce74abac4.webp"
+        },
+        {
+          "width": 512,
+          "height": 341,
+          "bytes": 21428,
+          "quality": 82,
+          "psnr": 37.501,
+          "ssim": 0.96737,
+          "path": "public/images/eilat-stay-responsive/eilat-coral-beach-c32955b7d7-512-eb30075a2e0c.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 27320,
+          "quality": 82,
+          "psnr": 37.758,
+          "ssim": 0.96874,
+          "path": "public/images/eilat-stay-responsive/eilat-coral-beach-c32955b7d7-576-fe463d490530.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 33786,
+          "quality": 82,
+          "psnr": 37.801,
+          "ssim": 0.96894,
+          "path": "public/images/eilat-stay-responsive/eilat-coral-beach-c32955b7d7-640-22f731ca7cfe.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-glass-bottom-boat.webp",
+      "sha256": "6e23798c5ed82800fdf825f75fdfff22bb0541f0f793f077c61fcfbd825dd983",
+      "nativeWidth": 720,
+      "nativeHeight": 540,
+      "bytes": 47824,
+      "observations": 18,
+      "variants": [
+        {
+          "width": 384,
+          "height": 288,
+          "bytes": 16828,
+          "quality": 82,
+          "psnr": 36.706,
+          "ssim": 0.96453,
+          "path": "public/images/eilat-stay-responsive/eilat-glass-bottom-boat-6e23798c5e-384-ac0327a87f76.webp"
+        },
+        {
+          "width": 576,
+          "height": 432,
+          "bytes": 35030,
+          "quality": 82,
+          "psnr": 37.691,
+          "ssim": 0.96876,
+          "path": "public/images/eilat-stay-responsive/eilat-glass-bottom-boat-6e23798c5e-576-40b23fc4bbc9.webp"
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "bytes": 42258,
+          "quality": 82,
+          "psnr": 38.007,
+          "ssim": 0.97066,
+          "path": "public/images/eilat-stay-responsive/eilat-glass-bottom-boat-6e23798c5e-640-563c08073bcd.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-mountains-tour.webp",
+      "sha256": "314bc6b8dfefa8246b311fbc8a84f8e8e02206a4f75a059d0b57bc6a855b5b25",
+      "nativeWidth": 1600,
+      "nativeHeight": 450,
+      "bytes": 106894,
+      "observations": 18,
+      "variants": [
+        {
+          "width": 640,
+          "height": 180,
+          "bytes": 17686,
+          "quality": 76,
+          "psnr": 34.255,
+          "ssim": 0.96665,
+          "path": "public/images/eilat-stay-responsive/eilat-mountains-tour-314bc6b8df-640-663aef5c233c.webp"
+        },
+        {
+          "width": 704,
+          "height": 198,
+          "bytes": 21422,
+          "quality": 76,
+          "psnr": 34.356,
+          "ssim": 0.96574,
+          "path": "public/images/eilat-stay-responsive/eilat-mountains-tour-314bc6b8df-704-532b5de91e6f.webp"
+        },
+        {
+          "width": 768,
+          "height": 216,
+          "bytes": 24788,
+          "quality": 76,
+          "psnr": 34.585,
+          "ssim": 0.96872,
+          "path": "public/images/eilat-stay-responsive/eilat-mountains-tour-314bc6b8df-768-514a71cd52d2.webp"
+        },
+        {
+          "width": 1088,
+          "height": 306,
+          "bytes": 44276,
+          "quality": 76,
+          "psnr": 35.131,
+          "ssim": 0.97057,
+          "path": "public/images/eilat-stay-responsive/eilat-mountains-tour-314bc6b8df-1088-88975c8ea525.webp"
+        },
+        {
+          "width": 1280,
+          "height": 360,
+          "bytes": 56496,
+          "quality": 76,
+          "psnr": 35.529,
+          "ssim": 0.97165,
+          "path": "public/images/eilat-stay-responsive/eilat-mountains-tour-314bc6b8df-1280-741813a97bdb.webp"
+        },
+        {
+          "width": 1472,
+          "height": 414,
+          "bytes": 68124,
+          "quality": 76,
+          "psnr": 35.807,
+          "ssim": 0.97211,
+          "path": "public/images/eilat-stay-responsive/eilat-mountains-tour-314bc6b8df-1472-224416411574.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-snorkeling-coral.webp",
+      "sha256": "a3edf209024fdf3d0f8ffcf26ef13ee1d0109d05be6f631bb9c7d4edded1c28f",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 100618,
+      "observations": 12,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 28994,
+          "quality": 82,
+          "psnr": 33.619,
+          "ssim": 0.98593,
+          "path": "public/images/eilat-stay-responsive/eilat-snorkeling-coral-a3edf20902-384-701bfac1d0aa.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 47918,
+          "quality": 76,
+          "psnr": 32.925,
+          "ssim": 0.9755,
+          "path": "public/images/eilat-stay-responsive/eilat-snorkeling-coral-a3edf20902-576-329e677fbbce.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 58040,
+          "quality": 76,
+          "psnr": 33.254,
+          "ssim": 0.97585,
+          "path": "public/images/eilat-stay-responsive/eilat-snorkeling-coral-a3edf20902-640-9ab58ecb1975.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-underwater-observatory.webp",
+      "sha256": "afc880dc3ed7ee5df4f0f5b10d03d82408ad788f67afa053354c7eef6d731329",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 56072,
+      "observations": 12,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 9794,
+          "quality": 76,
+          "psnr": 34.563,
+          "ssim": 0.96076,
+          "path": "public/images/eilat-stay-responsive/eilat-underwater-observatory-afc880dc3e-384-c09e5095d28f.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 21094,
+          "quality": 76,
+          "psnr": 35.156,
+          "ssim": 0.96165,
+          "path": "public/images/eilat-stay-responsive/eilat-underwater-observatory-afc880dc3e-576-f37272bcdf62.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 26092,
+          "quality": 76,
+          "psnr": 35.281,
+          "ssim": 0.96224,
+          "path": "public/images/eilat-stay-responsive/eilat-underwater-observatory-afc880dc3e-640-3d454a56e627.webp"
+        }
+      ]
+    },
+    {
+      "source": "public/images/attractions/eilat-water-sports.webp",
+      "sha256": "802813846c745374441f4f9fe601a470db33c49ac7c2328b6cceb3c3e421727e",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 69718,
+      "observations": 18,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 16596,
+          "quality": 82,
+          "psnr": 36.491,
+          "ssim": 0.96144,
+          "path": "public/images/eilat-stay-responsive/eilat-water-sports-802813846c-384-be3b42818455.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 36390,
+          "quality": 82,
+          "psnr": 37.434,
+          "ssim": 0.97328,
+          "path": "public/images/eilat-stay-responsive/eilat-water-sports-802813846c-576-7a456c243c7b.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 34868,
+          "quality": 76,
+          "psnr": 35.554,
+          "ssim": 0.96009,
+          "path": "public/images/eilat-stay-responsive/eilat-water-sports-802813846c-640-2e36312b57f3.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/eilat/coral-reef.webp",
+      "sha256": "1eae7f761268562632af03977dc766ca5291ab2514ae46d2e3e7602a3ebfb47b",
+      "nativeWidth": 1200,
+      "nativeHeight": 675,
+      "bytes": 81310,
+      "observations": 12,
+      "variants": [
+        {
+          "width": 320,
+          "height": 180,
+          "bytes": 8602,
+          "quality": 82,
+          "psnr": 34.311,
+          "ssim": 0.96083,
+          "path": "public/images/eilat-stay-responsive/coral-reef-1eae7f7612-320-b39ae3f59dd1.webp"
+        },
+        {
+          "width": 448,
+          "height": 252,
+          "bytes": 14066,
+          "quality": 82,
+          "psnr": 34.903,
+          "ssim": 0.96212,
+          "path": "public/images/eilat-stay-responsive/coral-reef-1eae7f7612-448-ae6d330b6f9d.webp"
+        },
+        {
+          "width": 576,
+          "height": 324,
+          "bytes": 20980,
+          "quality": 82,
+          "psnr": 35.515,
+          "ssim": 0.96273,
+          "path": "public/images/eilat-stay-responsive/coral-reef-1eae7f7612-576-5dc86e441e3e.webp"
+        },
+        {
+          "width": 832,
+          "height": 468,
+          "bytes": 35812,
+          "quality": 82,
+          "psnr": 36.815,
+          "ssim": 0.96707,
+          "path": "public/images/eilat-stay-responsive/coral-reef-1eae7f7612-832-fa11b9e63716.webp"
+        },
+        {
+          "width": 1088,
+          "height": 612,
+          "bytes": 51600,
+          "quality": 82,
+          "psnr": 37.82,
+          "ssim": 0.97025,
+          "path": "public/images/eilat-stay-responsive/coral-reef-1eae7f7612-1088-31123bc70f0e.webp"
+        }
+      ]
+    },
+    {
+      "source": "src/assets/home/timna-park-feature-optimized.webp",
+      "sha256": "ae4c5addf95601c979e1cdf18e11aae88332906a7a589cdc743c6fe36cea8248",
+      "nativeWidth": 755,
+      "nativeHeight": 503,
+      "bytes": 103606,
+      "observations": 6,
+      "variants": [
+        {
+          "width": 384,
+          "height": 256,
+          "bytes": 20226,
+          "quality": 76,
+          "psnr": 33.602,
+          "ssim": 0.97383,
+          "path": "public/images/eilat-stay-responsive/timna-park-feature-optimized-ae4c5addf9-384-17ec9b40df37.webp"
+        },
+        {
+          "width": 576,
+          "height": 384,
+          "bytes": 45840,
+          "quality": 76,
+          "psnr": 34.081,
+          "ssim": 0.97522,
+          "path": "public/images/eilat-stay-responsive/timna-park-feature-optimized-ae4c5addf9-576-4527f97f13ef.webp"
+        },
+        {
+          "width": 640,
+          "height": 426,
+          "bytes": 57240,
+          "quality": 76,
+          "psnr": 34.193,
+          "ssim": 0.97644,
+          "path": "public/images/eilat-stay-responsive/timna-park-feature-optimized-ae4c5addf9-640-3b32cb05351f.webp"
+        }
+      ]
+    }
+  ]
+}

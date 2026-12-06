@@ -1,3 +1,5 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
+import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, Lightbulb, MapPin } from "lucide-react";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
@@ -157,7 +159,13 @@ export function EilatHotelEditorialGuide() {
         eyebrow="Travel guide · Eilat"
         title={info.title}
         intro={info.intro}
-        image={eilatEditorialPhoto}
+        image={{
+          ...eilatEditorialPhoto,
+          srcSet: eilatStaySrcSet(
+            eilatEditorialPhoto.src,
+            sharedCardSrcSet(eilatEditorialPhoto.src),
+          ),
+        }}
         checkedAt={guide.reviewedAt}
       />
       <OnThisPage sections={sections} />
@@ -186,6 +194,12 @@ export function EilatHotelEditorialGuide() {
                 >
                   <GuideResponsiveImage
                     src={photo.src}
+                    srcSet={eilatStaySrcSet(photo.src, sharedCardSrcSet(photo.src))}
+                    sizes={
+                      featured
+                        ? "auto, (min-width: 1024px) 330px, (min-width: 640px) 33vw, calc(100vw - 34px)"
+                        : "auto, (min-width: 1024px) 488px, (min-width: 360px) calc(50vw - 24px), calc(100vw - 34px)"
+                    }
                     alt={photo.alt}
                     width={755}
                     height={503}

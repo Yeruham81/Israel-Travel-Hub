@@ -1,3 +1,5 @@
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
+import { eilatGuideCardSizes, eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
@@ -54,7 +56,11 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
         eyebrow={`Accommodation · ${g.name}`}
         title={g.title}
         intro={g.intro}
-        image={g.photo}
+        image={
+          g.id === "eilat"
+            ? { ...g.photo, srcSet: eilatStaySrcSet(g.photo.src, sharedCardSrcSet(g.photo.src)) }
+            : g.photo
+        }
         checkedAt={g.reviewedAt}
       />
       <OnThisPage sections={sections} />
@@ -143,6 +149,12 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
               {guidePhoto && (
                 <HeavyResponsiveImage
                   src={guidePhoto.src}
+                  srcSet={
+                    g.id === "eilat"
+                      ? eilatStaySrcSet(guidePhoto.src, sharedCardSrcSet(guidePhoto.src))
+                      : undefined
+                  }
+                  sizes={g.id === "eilat" ? eilatGuideCardSizes : undefined}
                   alt={guidePhoto.alt}
                   width={460}
                   height={300}
