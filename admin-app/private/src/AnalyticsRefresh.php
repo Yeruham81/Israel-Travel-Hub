@@ -89,7 +89,7 @@ function analytics_refresh_action(array $user): never {
     try {
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
         [$from,$to]=analytics_dashboard_range($_POST,$now,$module);
-        $params=['from'=>$from,'to'=>$to]+($module==='analytics'?analytics_overview_options($_POST):[]);
+        $params=['from'=>$from,'to'=>$to]+($module==='analytics'?analytics_overview_options($_POST):affiliate_overview_options($_POST));
     } catch (RuntimeException $error) {
         notice('Choose a valid reporting period before refreshing.','error');
         redirect($module);

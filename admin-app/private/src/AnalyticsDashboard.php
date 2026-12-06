@@ -11,6 +11,7 @@ require_once __DIR__.'/AnalyticsScheduler.php';
 require_once __DIR__.'/AnalyticsCharts.php';
 require_once __DIR__.'/AnalyticsOverview.php';
 require_once __DIR__.'/AnalyticsData.php';
+require_once __DIR__.'/AffiliateOverview.php';
 
 function analytics_dashboard_range(array $query,DateTimeImmutable $now,string $module='analytics'): array {
     if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Invalid reporting module.');
@@ -209,10 +210,11 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         [$from,$to]=analytics_dashboard_range([],$now,$module);
     }
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
-    $options=analytics_overview_options($_GET);
-    $compare=$affiliate?null:analytics_overview_compare($from,$to,$options['compare']);
+    $options=$affiliate?affiliate_overview_options($_GET):analytics_overview_options($_GET);
+    $compare=$affiliate?affiliate_overview_compare($from,$to,$options['compare']):analytics_overview_compare($from,$to,$options['compare']);
     if (!$affiliate): ?><nav class="analytics-section-nav" aria-label="Analytics sections"><?php foreach (['overview'=>'Overview','acquisition'=>'Acquisition','audience'=>'Audience','content'=>'Content','conversions'=>'Conversions','search'=>'Search & AI','data'=>'Data status'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if (!$affiliate): ?><nav class="analytics-presets" aria-label="Reporting period"><?php foreach (analytics_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
+    if ($affiliate): ?><nav class="analytics-presets" aria-label="Affiliate reporting period"><?php foreach (affiliate_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     ?><div class="report-toolbar">
     <form class="analytics-filters" method="get" action="/admin/">
     <input type="hidden" name="page" value="<?=escape($module)?>"><?php if (!$affiliate): ?><input type="hidden" name="section" value="<?=escape($options['section'])?>"><?php endif; ?>
@@ -222,7 +224,8 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     <?php if ($options['section']==='overview'): ?><label>Metric<select name="metric"><?php foreach (['sessions'=>'Sessions','screenPageViews'=>'Views','activeUsers'=>'Active users','generate_lead'=>'GA4 leads','enquiries'=>'Enquiries'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['metric']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
     <label>Group<select name="grain"><?php foreach (['day'=>'Daily','week'=>'Weekly','month'=>'Monthly'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['grain']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
     <label><input class="analytics-check" type="checkbox" name="average" value="1" <?=$options['average']==='1'?'checked':''?>> 7-day mean</label><?php else: foreach (['metric','grain','average'] as $key): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($options[$key])?>"><?php endforeach; endif; endif; ?>
-    <button class="secondary" type="submit">Apply</button><?php if ($affiliate): ?><a href="/admin/?page=<?=escape($module)?>">Last 30 days</a><?php endif; ?></form>
+    <?php if ($affiliate): ?><label>Compare<select name="compare"><?php foreach (['previous'=>'Previous period','none'=>'None'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['compare']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label><label>Group<select name="grain"><?php foreach (['day'=>'Daily','week'=>'Weekly','month'=>'Monthly'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['grain']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label><?php endif; ?>
+    <button class="secondary" type="submit">Apply</button></form>
     <form class="report-refresh" method="post" action="/admin/?page=<?=escape($module)?>">
       <?=csrf_field()?><input type="hidden" name="action" value="refresh_reports">
       <input type="hidden" name="module" value="<?=escape($module)?>">
@@ -230,6 +233,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
       <input type="hidden" name="to" value="<?=escape($to)?>">
       <?php if (!$affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?><button class="secondary" type="submit" name="refresh_period" value="1" title="Fetch exact GA4 reports for selected and comparison periods">Refresh selected period</button><?php if (in_array($options['section'],['acquisition','audience'],true)): ?><button class="secondary" type="submit" name="refresh_acquisition" value="1">Refresh acquisition &amp; audience</button><?php elseif (in_array($options['section'],['content','conversions'],true)): ?><button class="secondary" type="submit" name="refresh_content" value="1">Refresh <?=$options['section']==='content'?'content':'conversions'?></button><?php elseif ($options['section']==='search'): ?><button class="secondary" type="submit" name="refresh_ai" value="1">Refresh AI referrals</button><?php endif; endif; ?>
       <?php if (!$affiliate&&$options['section']==='data'): ?><label>Source <select name="refresh_source"><option value="all">All daily sources</option><?php foreach (['ga4','ga4-detail','gsc','bing'] as $source): ?><option value="<?=escape($source)?>"><?=escape(analytics_data_label($source))?></option><?php endforeach; ?></select></label><?php endif; ?>
+      <?php if ($affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; endif; ?>
       <button class="secondary report-refresh-button" type="submit" title="Refresh today and yesterday for this module"><span aria-hidden="true">↻</span> <span>Refresh</span><span class="sr-only"> <?= $affiliate?'affiliate':'analytics' ?> data</span></button>
       <?php if (!$affiliate): ?><button class="secondary" type="submit" name="import_history" value="1" title="Import missing daily reports within the applied date range; may require several batches">Import missing dates</button><?php endif; ?>
     </form><?php if (!$affiliate): ?><a class="secondary analytics-export" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','export'=>'analytics-csv','from'=>$from,'to'=>$to]+$options))?>">Export CSV</a><?php endif; ?></div><?php
@@ -253,7 +257,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         render_admin_notice('Reporting data is temporarily unavailable. Check the private configuration and database.','error');
         return;
     }
-    if ($affiliate) render_reporting_overview($entries,$module,$from,$to);
+    if ($affiliate) render_affiliate_overview($entries,$previous,$from,$to,$compare,$options,$now);
     else {
         try { render_analytics_overview($pdo,$entries,$previous,$allSources,$from,$to,$compare,$options,$now); }
         catch (\Throwable $e) { error_log('ITH analytics overview unavailable: '.get_class($e)); render_reporting_overview($entries,$module,$from,$to); }
