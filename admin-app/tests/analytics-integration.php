@@ -725,3 +725,22 @@ foreach (['pages','links'] as $section) {
     check(str_contains($markup,'/accommodation/')&&str_contains($markup,$section==='pages'?'Unattributed':'Shared'),'Affiliate '.$section.' fixture rendering');
 }
 fwrite(STDOUT,"PASS: affiliate page and link attribution with real MySQL\n");
+
+
+// Stage 5: pending-date revisits and actual finance/transaction view rendering.
+$pendingMetrics=$partnerFixture['rows'][0]['metrics'];$pendingMetrics['processing_actions_count']='1';
+$run=analytics_begin($pdo,'tp-stats','987654321','2026-12-01');
+analytics_publish($pdo,$run,'provider-defined',$pendingMetrics);
+$oldNow=new \DateTimeImmutable('2027-05-01T12:00:00Z');
+$pending=affiliate_pending_jobs($pdo,$partnerSources,$oldNow);
+check(count($pending)===2&&$pending[0]['day']==='2026-12-01'&&$pending[1]['source']==='tp-detail','Older pending dates and configured detail revisited');
+$settled=$pendingMetrics;$settled['processing_actions_count']='0';$settled['paid_actions_count']='2';
+$run=analytics_begin($pdo,'tp-stats','987654321','2026-12-01');analytics_publish($pdo,$run,'provider-defined',$settled);
+check(affiliate_pending_jobs($pdo,$partnerSources,$oldNow)===[],'Settled day exits pending recheck list');
+foreach (['transactions','finance'] as $section) {
+    $_GET=['page'=>'affiliate','section'=>$section,'from'=>'2026-12-01','to'=>'2026-12-01'];
+    ob_start();render_affiliate($identity,$splitSources,$dashNow);$markup=ob_get_clean();
+    check(str_contains($markup,$section==='transactions'?'Recheck selected dates':'latest account balance')&&!str_contains($markup,'Daily affiliate reports'),'Affiliate '.$section.' real database view');
+}
+$_GET=[];
+fwrite(STDOUT,"PASS: affiliate old pending dates and finance/transactions rendering\n");
