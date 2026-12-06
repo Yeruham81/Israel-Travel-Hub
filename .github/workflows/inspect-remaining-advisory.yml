@@ -1,0 +1,22 @@
+name: Inspect remaining dependency advisory
+on:
+  push:
+    branches: [audit/remaining-dependency-advisory-20261206]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Report all production advisories
+        run: bun audit --prod --audit-level=low
+      - name: Report all advisories including development dependencies
+        if: always()
+        run: bun audit --audit-level=low
