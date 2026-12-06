@@ -40,9 +40,10 @@ export function HotelCategoryPage({
   const pageId = `stay-${destination.id}-${g.id}`;
   const practicalExample = categoryDecisionExamples[`${destination.id}:${g.id}`];
   const categoryOffers = linksForPage(`${pageId}-browse`);
-  const browseOffers = destination.id === "eilat" && !categoryOffers.some((offer) => offer.isAffiliate)
-    ? linksForPage("stay-eilat-browse")
-    : categoryOffers;
+  const browseOffers =
+    destination.id === "eilat" && !categoryOffers.some((offer) => offer.isAffiliate)
+      ? linksForPage("stay-eilat-browse")
+      : categoryOffers;
   const sections = [
     ["overview", "How to choose"],
     ["compare", "Compare hotels"],
@@ -137,7 +138,10 @@ export function HotelCategoryPage({
           {destination.id === "eilat" && (
             <p className="mt-3 text-sm text-muted-foreground">
               These are my selected {g.shortTitle.toLowerCase()}, not every matching property.{" "}
-              <Link to="/accommodation/eilat/" className="font-semibold text-primary">Browse and filter the full Eilat shortlist</Link>.
+              <Link to="/accommodation/eilat/" className="font-semibold text-primary">
+                Browse and filter the full Eilat shortlist
+              </Link>
+              .
             </p>
           )}
           <ul

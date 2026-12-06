@@ -181,7 +181,10 @@ describe("Eilat accommodation", () => {
         .getAllByTestId("hotel-recommendation")
         .map((card) => card.id.replace(/^hotel-/, ""));
     expect(new Set(ids())).toEqual(new Set(eilatFeaturedHotelIds));
-    expect(screen.getByTestId("regional-hotel-grid")).toHaveClass("min-[360px]:grid-cols-2", "lg:grid-cols-3");
+    expect(screen.getByTestId("regional-hotel-grid")).toHaveClass(
+      "min-[360px]:grid-cols-2",
+      "lg:grid-cols-3",
+    );
     expect(within(catalog).getAllByTestId("hotel-card-location")).toHaveLength(6);
     fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
     expect(ids()).toHaveLength(15);

@@ -1,16 +1,19 @@
 /** Property-specific editorial notes, checked against hotel operators on 2026-12-06.
  * Rates, restrictions and seasonal services still require confirmation at booking.
  */
-export const eilatHotelFacts: Record<string, {
-  publisher: string;
-  officialUrl: string;
-  beach: string;
-  spa: string;
-  agePolicy: string;
-  children: string;
-  meals: string;
-  watch: string;
-}> = {
+export const eilatHotelFacts: Record<
+  string,
+  {
+    publisher: string;
+    officialUrl: string;
+    beach: string;
+    spa: string;
+    agePolicy: string;
+    children: string;
+    meals: string;
+    watch: string;
+  }
+> = {
   "dan-eilat": {
     publisher: "Dan Hotels",
     officialUrl: "https://www.danhotels.com/EilatHotels/DanEilatHotel/BusinessServices",
@@ -163,4 +166,6 @@ export const eilatHotelFacts: Record<string, {
   },
 };
 
-export const eilatOfficialSourceIds = Object.keys(eilatHotelFacts).map((id) => `hotel-${id}-official`);
+export const eilatOfficialSourceIds = Object.keys(eilatHotelFacts).map(
+  (id) => `hotel-${id}-official`,
+);

@@ -45,7 +45,9 @@ it("compares all 15 properties once and links to the destination and category gu
     expect(grid).toHaveClass("min-[360px]:grid-cols-2", "lg:grid-cols-3");
   }
   for (const code of ["31LkIQxw", "iNDr49tN", "oy6uGbFW"]) {
-    expect(container.querySelector(`a[href^="https://expedia.tpk.lv/${code}?"]`)).toBeInTheDocument();
+    expect(
+      container.querySelector(`a[href^="https://expedia.tpk.lv/${code}?"]`),
+    ).toBeInTheDocument();
   }
   const cards = screen.getAllByTestId("hotel-recommendation");
   expect(cards.map((card) => card.id)).toEqual(ids.map((id) => "hotel-" + id));
@@ -56,7 +58,10 @@ it("compares all 15 properties once and links to the destination and category gu
   for (const card of cards) {
     const id = card.id.replace(/^hotel-/, "");
     const booking = hotelBooking(id)!;
-    expect(within(card).getByTestId("hotel-location-link")).toHaveAttribute("href", expect.stringContaining("https://www.google.com/maps/search/"));
+    expect(within(card).getByTestId("hotel-location-link")).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://www.google.com/maps/search/"),
+    );
     expect(card).toHaveTextContent("Beach access:");
     expect(card).toHaveTextContent("Check before booking:");
     const link = within(card).getByRole("link", { name: new RegExp(booking.ctaLabel) });

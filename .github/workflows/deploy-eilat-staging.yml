@@ -97,7 +97,7 @@ jobs:
             for (const a of document.querySelectorAll("main a[href]")) {
               const u = new URL(a.getAttribute("href"), process.env.VITE_CANONICAL_ORIGIN + url);
               if (u.origin !== process.env.VITE_CANONICAL_ORIGIN) continue;
-              const dest = u.pathname.replace(/\\/+$/, "") + "/";
+              const dest = u.pathname.endsWith("/") ? u.pathname : u.pathname + "/";
               if (incoming[dest] && url !== dest) incoming[dest].add(url);
               if (targets.includes(url) && u.pathname !== "/" && !u.pathname.startsWith("/api/") && !u.pathname.includes(".")) {
                 assert(fs.existsSync(path.join(root, dest, "index.html")), url + ": broken internal route " + dest);

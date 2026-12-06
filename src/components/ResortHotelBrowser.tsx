@@ -124,7 +124,8 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       if (id && featured.length < 6 && !featured.includes(id)) featured.push(id);
     }
   }
-  const showPreview = style === "all" && area === "all" && !expanded && (g.id !== "eilat" || sort === "style");
+  const showPreview =
+    style === "all" && area === "all" && !expanded && (g.id !== "eilat" || sort === "style");
   const visible = showPreview ? ordered.filter((id) => featured.includes(id)) : ordered;
   const resetFilters = () => {
     setStyle("all");
