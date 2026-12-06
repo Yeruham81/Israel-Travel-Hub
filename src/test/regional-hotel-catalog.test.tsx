@@ -187,10 +187,8 @@ describe("Eilat accommodation", () => {
   it("intersects overlapping style groups with location filters without duplicate hotels", () => {
     render(<HotelDestinationPage guide={eilatStayGuide} />);
     const catalog = screen.getByTestId("regional-hotel-browser");
-    fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive", exact: true }));
-    fireEvent.click(
-      within(catalog).getByRole("button", { name: "Coral Beach & South Coast", exact: true }),
-    );
+    fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive" }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Coral Beach & South Coast" }));
     const ids = within(catalog)
       .getAllByTestId("hotel-recommendation")
       .map((card) => card.id);
