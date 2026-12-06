@@ -155,6 +155,22 @@ function analytics_chart_dates_for_recheck(DateTimeImmutable $start,string $end)
     return $dates;
 }
 
+/** Explicit affiliate missing-date import. Historical balances cannot be recreated. */
+function affiliate_history_jobs(array $sources,DateTimeImmutable $now,string $from,string $to): array {
+    if ($from<ANALYTICS_START||$from>$to) throw new \RuntimeException('invalid_reporting_date');
+    $start=new DateTimeImmutable($from,new DateTimeZone('UTC'));$end=new DateTimeImmutable($to,new DateTimeZone('UTC'));
+    if($start->format('Y-m-d')!==$from||$end->format('Y-m-d')!==$to||$start->diff($end)->days>365) throw new \RuntimeException('invalid_reporting_date');
+    $jobs=[];
+    foreach($sources as [$source,$property]) {
+        if(!in_array($source,array_merge(['tp-stats','tp-payouts','awin-performance','awin-transactions','cj'],affiliate_detail_sources()),true))continue;
+        analytics_identity($source,$property,$from);analytics_identity($source,$property,$to);
+        $today=$now->setTimezone(analytics_zone($source))->format('Y-m-d');$localToday=new DateTimeImmutable($today,new DateTimeZone('UTC'));
+        foreach(analytics_chart_dates_for_recheck($start,min($today,$to)) as $day) {
+            $jobs[]=['source'=>$source,'property'=>$property,'day'=>$day,'age'=>(int)$localToday->diff(new DateTimeImmutable($day,new DateTimeZone('UTC')))->days,'interval'=>2592000,'history'=>true];
+        }
+    }
+    return $jobs;
+}
 /** Explicit historical traffic import for the selected dashboard dates only. */
 function analytics_history_jobs(array $sources,DateTimeImmutable $now,string $from,string $to): array {
     if ($from>$to) throw new RuntimeException('invalid_reporting_date');

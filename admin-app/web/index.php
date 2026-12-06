@@ -80,6 +80,13 @@ try {
         exit;
     }
     $export = $_GET['export'] ?? null;
+    if ($export==='affiliate-csv') {
+        if ($user['role']!=='owner'||!\ITH\Admin\role_allows((string)$user['role'],'affiliate')) {
+            \ITH\Admin\audit_access_denied($user,'affiliate');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">Only the account owner may export affiliate reports.</p>';render_footer($user);exit;
+        }
+        require_once $privateSrc.'AnalyticsDashboard.php';
+        \ITH\Admin\export_affiliate_csv($user,$_GET);
+    }
     if ($export==='analytics-csv') {
         if ($user['role']!=='owner'||!\ITH\Admin\role_allows((string)$user['role'],'analytics')) {
             \ITH\Admin\audit_access_denied($user,'analytics');http_response_code(403);render_header('Access denied',$user);echo '<p class="empty-state">Only the account owner may export analytics.</p>';render_footer($user);exit;

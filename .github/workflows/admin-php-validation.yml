@@ -57,6 +57,7 @@ jobs:
           php admin-app/tests/affiliate-partners-validation.php
           php admin-app/tests/affiliate-inventory-validation.php
           php admin-app/tests/affiliate-finance-validation.php
+          php admin-app/tests/affiliate-data-validation.php
       - name: Validate the canonical airport fare registry
         run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates

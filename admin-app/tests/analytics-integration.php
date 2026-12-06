@@ -744,3 +744,19 @@ foreach (['transactions','finance'] as $section) {
 }
 $_GET=[];
 fwrite(STDOUT,"PASS: affiliate old pending dates and finance/transactions rendering\n");
+
+
+// Stage 6: source isolation, saved coverage, all export sections and history.
+$coverage=affiliate_data_coverage($pdo,array_merge($partnerSources,[['ga4','123']]),'2026-12-01','2026-12-03',$dashNow);
+check(count($coverage)===2&&$coverage[1]['data']===2&&$coverage[1]['missing']===1,'Affiliate source coverage');
+foreach(['overview','partners','pages','links','transactions','finance','data'] as $section) {
+    $options=affiliate_overview_options(['section'=>$section]);
+    $export=iterator_to_array(affiliate_export_rows($pdo,$partnerSources,'2026-12-01','2026-12-02',null,$options,$dashNow,$inventoryFixture),false);
+    check(count($export)>0,'Nonempty affiliate export '.$section);
+    foreach($export as $r)check(count($r)===11&&!in_array($r[3],['ga4','gsc','bing'],true),'Scoped export row '.$section);
+}
+$_GET=['page'=>'affiliate','section'=>'data','from'=>'2026-12-01','to'=>'2026-12-03'];
+ob_start();render_affiliate($identity,$partnerSources,$dashNow);$markup=ob_get_clean();
+check(str_contains($markup,'Affiliate collection coverage')&&str_contains($markup,'Import missing dates')&&str_contains($markup,'affiliate-csv')&&str_contains($markup,'refresh_source'),'Data status controls and owner rendering');
+$_GET=[];
+fwrite(STDOUT,"PASS: affiliate coverage and seven export sections using real MySQL\n");
