@@ -55,10 +55,6 @@ export function HotelCategoryPage({
     (guide) => guide.destinationId === destination.id && guide.id !== g.id,
   );
   const editorial = accommodationEditorial[destination.id as keyof typeof accommodationEditorial];
-  const visibleSections =
-    destination.id === "eilat"
-      ? sections.filter(([id]) => !["explore", "trip-planning"].includes(id))
-      : sections;
   return (
     <main className="pb-8">
       <GuideHeader
@@ -74,7 +70,7 @@ export function HotelCategoryPage({
         image={g.photo}
         checkedAt={destination.reviewedAt}
       />
-      <OnThisPage sections={visibleSections} />
+      <OnThisPage sections={sections} />
       <article className="mx-auto max-w-5xl px-4">
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link

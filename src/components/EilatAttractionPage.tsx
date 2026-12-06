@@ -832,6 +832,12 @@ export const eilatDestinationContent: AttractionDestinationContent = {
   ],
   planningLinks: [
     {
+      label: "Hotels in Eilat",
+      to: "/accommodation/eilat/",
+      description: "Compare beach resorts, family hotels and places to stay near Coral Beach",
+      icon: "region",
+    },
+    {
       label: "Eilat & Red Sea tours",
       to: "/tours/eilat-red-sea/",
       description: "Snorkeling, boats and desert activities",

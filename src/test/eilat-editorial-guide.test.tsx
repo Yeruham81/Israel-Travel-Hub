@@ -49,7 +49,10 @@ it("compares all 15 properties once and links to the destination and category gu
     const id = card.id.replace(/^hotel-/, "");
     const booking = hotelBooking(id)!;
     const link = within(card).getByRole("link", { name: new RegExp(booking.ctaLabel) });
-    expect(link).toHaveAttribute("href", hotelAffiliateUrl(booking, "guide-best-hotels-in-eilat", id));
+    expect(link).toHaveAttribute(
+      "href",
+      hotelAffiliateUrl(booking, "guide-best-hotels-in-eilat", id),
+    );
   }
   expect(container.querySelector('a[href="/accommodation/eilat/"]')).toBeInTheDocument();
   for (const category of eilatCategoryGuides) {

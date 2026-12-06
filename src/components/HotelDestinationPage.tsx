@@ -42,10 +42,6 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
   const editorial = accommodationEditorial[g.id as keyof typeof accommodationEditorial];
   const editorialPhoto = guideHeroPhotoForPath(editorial.path);
   const guidePhoto = editorialPhoto?.src === g.photo.src ? undefined : editorialPhoto;
-  const visibleSections =
-    g.id === "eilat"
-      ? sections.filter(([id]) => !["explore", "trip-planning"].includes(id))
-      : sections;
 
   return (
     <main className="pb-8" data-testid="regional-accommodation-hub">
@@ -61,7 +57,7 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
         image={g.photo}
         checkedAt={g.reviewedAt}
       />
-      <OnThisPage sections={visibleSections} />
+      <OnThisPage sections={sections} />
       <article className="mx-auto max-w-5xl px-4">
         <ResortHotelBrowser guide={g} />
 

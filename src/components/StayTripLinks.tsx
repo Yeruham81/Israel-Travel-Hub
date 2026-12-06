@@ -47,7 +47,7 @@ import qasrPhoto from "@/assets/guides/qasr-el-yahud.jpg";
 import seasonPhoto from "@/assets/guides/2026-10/best-time-to-visit-israel.webp";
 import israelCalendar from "@/assets/guides/2026-10/calendar-of-events.webp";
 
-type Region = "jerusalem" | "telaviv" | "haifa" | "tiberias" | "deadsea";
+type Region = "jerusalem" | "telaviv" | "haifa" | "tiberias" | "deadsea" | "eilat";
 type GuideCard = { title: string; to: string; note: string; photo: string; alt: string };
 type GuideGroups = { name: string; local: GuideCard[]; onward: GuideCard[] };
 const card = (title: string, to: string, note: string, photo: string, alt: string): GuideCard => {
@@ -520,6 +520,97 @@ export const stayGuideGroups: Record<Region, GuideGroups> = {
       ),
     ],
   },
+  eilat: {
+    name: "Eilat & southern Israel",
+    local: [
+      card(
+        "Eilat attractions",
+        "/attractions/eilat/",
+        "Explore Red Sea beaches, marine attractions and desert trips.",
+        "/images/attractions/eilat.webp",
+        "Eilat beach and Red Sea coastline",
+      ),
+      card(
+        "Ramon Crater",
+        "/attractions/mitzpe-ramon-crater/",
+        "Plan a separate stop on a longer journey through the Negev.",
+        "/images/attractions/ramon-crater.webp",
+        "Desert mountains at Ramon Crater",
+      ),
+      card(
+        "Masada",
+        "/attractions/masada/",
+        "Visit the desert fortress on a separate southern Israel journey.",
+        masadaPhoto,
+        "Masada and surrounding desert",
+      ),
+      card(
+        "Dead Sea",
+        "/attractions/dead-sea/",
+        "Consider a separate stay beside the Dead Sea.",
+        deadSeaPhoto,
+        "Dead Sea shoreline",
+      ),
+      card(
+        "Ein Gedi",
+        "/attractions/ein-gedi/",
+        "Explore the oasis and trails on a separate Dead Sea trip.",
+        einGediPhoto,
+        "Waterfall at Ein Gedi nature reserve",
+      ),
+      card(
+        "Dead Sea attractions",
+        "/travel-blog/dead-sea-attractions/",
+        "Find additional stops for a longer southern Israel itinerary.",
+        deadSeaMudBathing,
+        "Visitors at the Dead Sea shore",
+      ),
+    ],
+    onward: [
+      card(
+        "Car rental in Israel",
+        "/car-rental/",
+        "Compare car rental and practical driving arrangements.",
+        roadTrip,
+        "Scenic road in Israel",
+      ),
+      card(
+        "Getting around Israel",
+        "/travel-blog/getting-around-israel/",
+        "Plan intercity buses, taxis and onward connections.",
+        jerusalemLightRail,
+        "Public transport in Israel",
+      ),
+      card(
+        "Israel itinerary: ten days",
+        "/travel-blog/israel-itinerary-10-days/",
+        "See how Eilat can fit into a longer itinerary.",
+        sevenDayPhoto,
+        "Landscape in Israel",
+      ),
+      card(
+        "Best time to visit Israel",
+        "/travel-blog/best-time-to-visit-israel/",
+        "Choose travel dates around the weather and activities.",
+        seasonPhoto,
+        "Seasonal landscape in Israel",
+      ),
+      card(
+        "Ben Gurion Airport arrival tips",
+        "/travel-blog/ben-gurion-airport-arrival-tips/",
+        "Prepare for your arrival if flying through Tel Aviv.",
+        airportHall,
+        "Ben Gurion Airport terminal",
+      ),
+      card(
+        "Israel calendar of events",
+        "/travel-blog/calendar-of-events/",
+        "Check holidays and plan transport and hotel dates.",
+        israelCalendar,
+        "Israel travel calendar and special dates",
+      ),
+    ],
+  },
 };
 
 export function StayTripLinks({
@@ -595,13 +686,21 @@ export function StayTripLinks({
           <h2 id="stay-explore-h" className="text-2xl font-bold sm:text-3xl">
             Explore more around {set.name}
           </h2>
+          {region === "eilat" && (
+            <p className="mt-3 text-sm">
+              <Link to="/tours/eilat-red-sea/" className="font-semibold text-primary underline">
+                Compare Eilat &amp; Red Sea tours
+              </Link>
+            </p>
+          )}
           {renderCards(
             local,
             region === "jerusalem" ||
               region === "telaviv" ||
               region === "deadsea" ||
               region === "tiberias" ||
-              region === "haifa"
+              region === "haifa" ||
+              region === "eilat"
               ? "grid-cols-2 lg:grid-cols-3"
               : "sm:grid-cols-2",
             "stay-local-photo-grid",
@@ -619,7 +718,8 @@ export function StayTripLinks({
               region === "telaviv" ||
               region === "deadsea" ||
               region === "tiberias" ||
-              region === "haifa"
+              region === "haifa" ||
+              region === "eilat"
               ? "grid-cols-2 lg:grid-cols-3"
               : "sm:grid-cols-2 lg:grid-cols-3",
             "stay-trip-photo-grid",

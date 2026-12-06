@@ -25,7 +25,7 @@ vi.mock("@tanstack/react-router", async () => {
 afterEach(cleanup);
 
 describe("hotel and neighborhood guide navigation", () => {
-  const regions = ["jerusalem", "telaviv", "haifa", "tiberias", "deadsea"] as const;
+  const regions = ["jerusalem", "telaviv", "haifa", "tiberias", "deadsea", "eilat"] as const;
 
   it.each(regions)("shows local guides followed by six unique onward guides for %s", (region) => {
     const { container } = render(<StayTripLinks region={region} currentPath="/accommodation/" />);
@@ -41,7 +41,8 @@ describe("hotel and neighborhood guide navigation", () => {
       region === "telaviv" ||
       region === "haifa" ||
       region === "deadsea" ||
-      region === "tiberias"
+      region === "tiberias" ||
+      region === "eilat"
     ) {
       expect(local).toHaveClass("grid-cols-2", "lg:grid-cols-3");
       expect(onward).toHaveClass("grid-cols-2", "lg:grid-cols-3");
@@ -50,7 +51,9 @@ describe("hotel and neighborhood guide navigation", () => {
 
     const links = within(wrapper).getAllByRole("link");
     expect(links.every((item) => item.getAttribute("href")?.startsWith("/"))).toBe(true);
-    expect(new Set(links.map((item) => item.getAttribute("href"))).size).toBe(localCount + 6);
+    expect(new Set(links.map((item) => item.getAttribute("href"))).size).toBe(
+      localCount + 6 + (region === "eilat" ? 1 : 0),
+    );
 
     const photos = within(wrapper).getAllByRole("img");
     expect(new Set(photos.map((item) => item.getAttribute("src"))).size).toBe(localCount + 6);

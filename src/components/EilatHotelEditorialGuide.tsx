@@ -5,6 +5,7 @@ import { GuideHeader, OnThisPage, Section, FaqList, SourceList } from "@/compone
 import { HomeContactForm } from "@/components/HomeContactForm";
 import { StayBookingChecklist } from "@/components/StayBookingChecklist";
 import { StayHotelCard } from "@/components/StayHotelCard";
+import { StayTripLinks } from "@/components/StayTripLinks";
 import {
   StayBookingDisclosure,
   StayBrowseLink,
@@ -29,6 +30,7 @@ const sections = [
   ["tips", "Booking tips"],
   ["faq", "FAQ"],
   ["explore", "Explore Eilat"],
+  ["trip-planning", "Trip planning"],
   ["contact", "Contact me"],
   ["sources", "Sources"],
 ] as const;
@@ -190,15 +192,7 @@ export function EilatHotelEditorialGuide() {
           />
         </Section>
         <FaqList faqs={guide.faqs} />
-        <Section id="explore" title="Explore Eilat and plan your trip" className="scroll-mt-32">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {guide.related.map((item) => (
-              <Link key={item.to} to={item.to} className="rounded-xl border bg-card p-4">
-                {item.label} <ArrowRight className="inline h-4 w-4" aria-hidden />
-              </Link>
-            ))}
-          </div>
-        </Section>
+        <StayTripLinks region="eilat" currentPath={info.path} presentation="guide" />
         <HomeContactForm
           key={pageId}
           showTripadvisorBesidePortraitMobile

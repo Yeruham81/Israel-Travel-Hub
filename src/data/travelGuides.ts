@@ -1599,10 +1599,11 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-eilat",
             title: "Eilat, the Negev and the Dead Sea",
             paragraphs: [
-              "Eilat and the Ein Bokek hotel area are served by intercity buses; neither has passenger rail service. Check whether your journey requires a seat reservation or a connection. My Eilat attractions guide, Jerusalem-to-the-Dead-Sea guide and airport-to-Ein-Bokek guide provide destination-specific options.",
+              "Eilat and the Ein Bokek hotel area are served by intercity buses; neither has passenger rail service. Check whether your journey requires a seat reservation or a connection. My Eilat attractions guide, Eilat hotel guide, Jerusalem-to-the-Dead-Sea guide and airport-to-Ein-Bokek guide provide destination-specific options.",
             ],
             inlineLinks: [
               { text: "Eilat attractions guide", to: "/attractions/eilat/" },
+              { text: "Eilat hotel guide", to: "/travel-blog/best-hotels-in-eilat/" },
               { text: "Jerusalem-to-the-Dead-Sea guide", to: travelGuidePaths.jerusalemDeadSea },
               {
                 text: "airport-to-Ein-Bokek guide",
