@@ -340,7 +340,7 @@ describe("home mobile performance optimizations", () => {
     expect(homepage).toContain("benGurionApronPhotoMobile");
   });
 
-  it("provides responsive candidates for all 29 homepage card photos without replacing the canonical image", () => {
+  it("provides responsive candidates for all 30 homepage card placements without replacing the canonical image", () => {
     const sources = [
       ...services.flatMap((service) =>
         service.cards.map((card) =>
@@ -351,7 +351,9 @@ describe("home mobile performance optimizations", () => {
       ),
       ...[...homeGuideCards.first, ...homeGuideCards.second].map((guide) => guide.photo?.src),
     ];
-    expect(sources).toHaveLength(29);
+    expect(sources).toHaveLength(30);
+    // The Eilat accommodation and attraction cards reuse one verified responsive source.
+    expect(new Set(sources).size).toBe(29);
     for (const src of sources) {
       expect(src).toBeTruthy();
       const candidates = homeCardSrcSet(src!);

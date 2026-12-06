@@ -114,11 +114,7 @@ export const accommodationDestinationCards: Card[] = [
     label: "Eilat",
     text: "Red Sea resorts & all-inclusive hotels",
     to: "/accommodation/eilat/",
-    img: {
-      src: "/images/attraction-responsive/eilat-at-dusk-b4fb066261-755-b7b8a53aec12.webp",
-      thumb: "/images/attraction-responsive/eilat-at-dusk-b4fb066261-448-fceccf2f6ef7.webp",
-      alt: "Eilat waterfront and Red Sea at dusk",
-    },
+    img: eilatSite.hero,
   },
 ];
 

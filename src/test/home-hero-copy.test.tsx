@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { HomeHero } from "@/components/HomeHero";
 import { Route as HomeRoute, services, homeGuideCards } from "@/routes/index";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
+import { eilatSite } from "@/data/eilatSite";
 import { routeTree } from "@/routeTree.gen";
 
 afterEach(cleanup);
@@ -327,13 +328,13 @@ describe("homepage marketing copy and service sections", () => {
       '[data-testid="service-layout-accommodation"]',
     )!;
     const destinationLinks = within(destinationGrid).getAllByRole("link");
-    expect(destinationLinks).toHaveLength(5);
+    expect(destinationLinks).toHaveLength(6);
     // Only the destination name appears over each accommodation image.
     for (const [link, destination] of destinationLinks.map(
       (link, i) =>
         [
           link,
-          ["Jerusalem", "Tel Aviv & Jaffa", "Tiberias & Galilee", "Dead Sea", "Haifa"][i]!,
+          ["Jerusalem", "Tel Aviv & Jaffa", "Tiberias & Galilee", "Dead Sea", "Haifa", "Eilat"][i]!,
         ] as const,
     )) {
       expect(link.textContent?.trim()).toBe(destination);
@@ -344,6 +345,7 @@ describe("homepage marketing copy and service sections", () => {
       "Lakeside, luxury & family hotels",
       "Spa retreats & beachfront resorts",
       "Carmel views, boutique & family hotels",
+      "Red Sea resorts & all-inclusive hotels",
     ]) {
       expect(accommodationSection).not.toHaveTextContent(removedDescription);
     }
@@ -353,9 +355,10 @@ describe("homepage marketing copy and service sections", () => {
       "/accommodation/tiberias/",
       "/accommodation/dead-sea/",
       "/accommodation/haifa/",
+      "/accommodation/eilat/",
     ]);
-    expect(within(accommodationSection).getAllByRole("img")).toHaveLength(5);
-    // The five landscape source images keep more of each destination view than the old portrait crops.
+    expect(within(accommodationSection).getAllByRole("img")).toHaveLength(6);
+    // The landscape source images keep more of each destination view than the old portrait crops.
     const stayImages = within(accommodationSection).getAllByRole("img");
     expect(stayImages.map((image) => image.getAttribute("src"))).toEqual([
       "/images/home/accommodation-jerusalem-ai.webp",
@@ -363,6 +366,7 @@ describe("homepage marketing copy and service sections", () => {
       "/images/home/accommodation-tiberias-galilee-ai.webp",
       "/images/home/accommodation-dead-sea-ai.webp",
       "/images/home/accommodation-haifa-ai.webp",
+      eilatSite.hero.src,
     ]);
     for (const image of stayImages) {
       expect(image).toHaveClass("aspect-[3/2]", "xl:aspect-[6/5]", "object-cover");
