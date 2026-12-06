@@ -908,7 +908,9 @@ export function EndCta({
       <div className="mt-6 flex flex-wrap gap-3">
         {links.map((l) => (
           <ProviderAction key={l.id} link={l} pageId={pageId} className="btn btn-light">
-            {l.providerName}: {l.ctaLabel.replace(/ on .+$/, "")}
+            {l.partnerId === "expedia"
+              ? l.ctaLabel
+              : `${l.providerName}: ${l.ctaLabel.replace(/ on .+$/, "")}`}
           </ProviderAction>
         ))}
       </div>
