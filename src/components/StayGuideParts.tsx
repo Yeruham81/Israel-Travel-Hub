@@ -1,3 +1,4 @@
+import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure, photoCreditEntries } from "@/components/PhotoCreditsDisclosure";
@@ -113,8 +114,16 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
       <div className="overflow-hidden bg-muted">
         <GuideResponsiveImage
           src={guide.photo.src}
-          srcSet={sharedCardSrcSet(guide.photo.src)}
-          sizes="auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
+          srcSet={
+            guide.destinationId === "eilat"
+              ? eilatStaySrcSet(guide.photo.src, sharedCardSrcSet(guide.photo.src))
+              : sharedCardSrcSet(guide.photo.src)
+          }
+          sizes={
+            guide.destinationId === "eilat"
+              ? "auto, (min-width: 1024px) 320px, (min-width: 640px) calc(50vw - 24px), calc(100vw - 34px)"
+              : "auto, (min-width: 1024px) 400px, calc(100vw - 34px)"
+          }
           alt={guide.photo.alt}
           width={755}
           height={503}

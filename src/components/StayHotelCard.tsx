@@ -1,3 +1,4 @@
+import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { HOTEL_BOOKING_BUTTON_CLASS } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
@@ -37,6 +38,10 @@ export function StayHotelCard({
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const notice = activeHotelNotice(hotel);
+  const imageSrc = imageFailed ? fallbackPhoto?.src || photo?.src : photo?.src;
+  const imageSrcSet = pageId.includes("eilat")
+    ? eilatStaySrcSet(imageSrc, sharedCardSrcSet(imageSrc))
+    : sharedCardSrcSet(imageSrc);
   const source = getSource(hotel.sourceId);
   if (tile) {
     return (
@@ -49,8 +54,12 @@ export function StayHotelCard({
           <div className="relative w-full overflow-hidden bg-muted">
             <HeavyResponsiveImage
               src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
-              srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
-              sizes="auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+              srcSet={imageSrcSet}
+              sizes={
+                pageId.includes("eilat")
+                  ? "auto, (min-width: 1024px) 320px, (min-width: 360px) calc(50vw - 24px), calc(100vw - 34px)"
+                  : "auto, (min-width: 1024px) 360px, (min-width: 640px) 50vw, calc(100vw - 34px)"
+              }
               alt={imageFailed ? fallbackPhoto?.alt || photo.alt : photo.alt}
               loading="lazy"
               decoding="async"
