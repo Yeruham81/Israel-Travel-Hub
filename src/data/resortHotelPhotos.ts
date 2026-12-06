@@ -180,8 +180,7 @@ export const resortHotelPhotos: Record<string, HotelIllustration> = {
     label: "Eilat destination photograph",
     credit:
       "Israel Zeller / Zeller Zalmanson, PikiWiki Israel · CC BY 2.5; cropped, resized and converted to WebP",
-    sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_85046_eilat_bird_park.jpg",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_85046_eilat_bird_park.jpg",
     licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
   },
   "abraham-eilat": local(timnaPark, "Sandstone formations in Timna Park near Eilat"),
