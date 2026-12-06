@@ -39,10 +39,10 @@ describe("planning guides and accommodation hierarchy", () => {
       ...neighborhoodGuidesForCity("telaviv"),
       ...hotelCategoryGuides,
     ];
-    expect(nested).toHaveLength(20);
+    expect(nested).toHaveLength(23);
     for (const guide of nested) {
       expect(guide.path).toMatch(
-        /^\/accommodation\/(jerusalem|tel-aviv|haifa|tiberias|dead-sea)\/[a-z0-9-]+\/$/,
+        /^\/accommodation\/(jerusalem|tel-aviv|haifa|tiberias|dead-sea|eilat)\/[a-z0-9-]+\/$/,
       );
       expect(guide.path).not.toMatch(/-hotels\/$/);
       expect(

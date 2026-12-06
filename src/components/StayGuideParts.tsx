@@ -121,12 +121,15 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
   );
 }
 
-export function StayBookingDisclosure() {
+export function StayBookingDisclosure({
+  listingSources = false,
+}: { listingSources?: boolean } = {}) {
   return (
     <div className="mt-5 rounded-xl border bg-secondary/60 p-4 text-sm leading-relaxed">
       <p>
-        I compare hotels by location, travel style and facilities, using information from the
-        properties themselves.
+        {listingSources
+          ? "I compare hotels by location, travel style and facilities using available hotel listings."
+          : "I compare hotels by location, travel style and facilities, using information from the properties themselves."}
       </p>
       <p className="mt-2">
         Check room prices, availability and cancellation terms on the booking site. Ask the hotel

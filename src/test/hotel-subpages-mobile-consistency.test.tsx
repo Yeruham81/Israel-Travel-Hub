@@ -14,6 +14,7 @@ import {
   neighborhoodGuidesForCity,
 } from "@/data/content";
 import { accommodationEditorial } from "@/data/accommodationEditorial";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
 import { hotelsForArea } from "@/data/registry";
 import { mosheBarakAuthor } from "@/data/site-identity";
 import { airportTransferPhotos } from "@/data/airportTransfers";
@@ -126,7 +127,7 @@ describe.each(allAreas)("Neighborhood subpage: $name", (area) => {
   });
 });
 
-const destinations = [haifaStayGuide, tiberiasStayGuide, deadSeaStayGuide];
+const destinations = [haifaStayGuide, tiberiasStayGuide, deadSeaStayGuide, eilatStayGuide];
 
 describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) => {
   const destination = destinations.find((guide) => guide.id === category.destinationId)!;
@@ -164,9 +165,13 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
         .compareDocumentPosition(container.querySelector("#details")!) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+    expect(container.querySelector('a[href="' + destination.path + '"]')).toBeInTheDocument();
+    if (category.destinationId === "eilat") {
+      expect(cards.every((card) => card.querySelector('a[href*="expedia.tpk.lv"]'))).toBe(true);
+      return;
+    }
     const editorialPath =
       accommodationEditorial[category.destinationId as "haifa" | "tiberias" | "deadsea"].path;
-    expect(container.querySelector('a[href="' + destination.path + '"]')).toBeInTheDocument();
     expect(container.querySelector('a[href="' + editorialPath + '"]')).toBeInTheDocument();
     const relatedCards = screen.getByTestId("stay-trip-planning");
     expect(

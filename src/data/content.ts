@@ -6,6 +6,7 @@ import type { LinkProps } from "@tanstack/react-router";
 import { mahaneYehudaTourPhoto, florentinTourPhoto } from "@/data/neighborhood-tour-photos";
 import type { ResortHotelFacts } from "@/data/registry";
 import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
 import downtownPhoto from "@/assets/jerusalem/downtown.webp";
 import mamillaPhoto from "@/assets/jerusalem/mamilla.webp";
 import jerusalemSkylinePhoto from "@/assets/home/jerusalem-old-city.webp";
@@ -2572,6 +2573,7 @@ export const accommodationDestinations: AccommodationDestinationCard[] = [
 export const hotelCategoryGuides: HotelCategoryGuide[] = [
   ...haifaCategoryGuides,
   ...tiberiasCategoryGuides,
+  ...eilatCategoryGuides,
   {
     id: "spa",
     destinationId: "deadsea",

@@ -164,7 +164,7 @@ describe("Accommodation booking hub", () => {
     expect(screen.getByRole("heading", { name: "Frequently asked questions" })).toBeInTheDocument();
     expect(neighborhoodGuidesForCity("jerusalem")).toHaveLength(6);
     expect(neighborhoodGuidesForCity("telaviv")).toHaveLength(8);
-    expect(hotelCategoryGuides).toHaveLength(6);
+    expect(hotelCategoryGuides).toHaveLength(9);
   });
   it("separates Booking above booking tips and Agoda below the FAQ without changing commission tracking", () => {
     const { container } = page();

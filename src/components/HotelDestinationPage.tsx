@@ -44,7 +44,7 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
   const guidePhoto = editorial ? guideHeroPhotoForPath(editorial.path) : undefined;
   const visibleSections =
     g.id === "eilat"
-      ? sections.filter(([id]) => !["categories", "guide", "explore", "trip-planning"].includes(id))
+      ? sections.filter(([id]) => !["guide", "explore", "trip-planning"].includes(id))
       : sections;
 
   return (

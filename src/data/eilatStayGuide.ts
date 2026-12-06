@@ -1,5 +1,6 @@
 import type { HotelStayDestination, StayGuidePhoto } from "@/data/content";
 import { eilatHotelData } from "@/data/eilatHotelData";
+import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
 import waterfront from "@/assets/eilat/waterfront.webp";
 import coralReef from "@/assets/eilat/coral-reef.webp";
 
@@ -94,13 +95,18 @@ export const eilatStayGuide: HotelStayDestination = {
     "If you fly into Ramon Airport, check the current bus services or arrange a taxi to your hotel. Confirm the exact property entrance, especially for the southern resorts.",
     "For sightseeing beyond Eilat, compare a rental car, organized tours and private transport. Check schedules for Friday evenings, Saturdays and holidays.",
   ],
-  groups: styles.map((style) => ({
-    ...style,
-    hotelIds: eilatHotelData
-      .filter((hotel) => hotel.styles.some((tag) => tag === style.title))
-      .map((hotel) => hotel.id),
-    photo: style.id === "diving" ? eilatStayPhotos.reef : eilatStayPhotos.waterfront,
-  })),
+  groups: styles.map((style) => {
+    const category = eilatCategoryGuides.find((guide) => guide.id === style.id);
+    return {
+      ...style,
+      hotelIds: eilatHotelData
+        .filter((hotel) => hotel.styles.some((tag) => tag === style.title))
+        .map((hotel) => hotel.id),
+      photo:
+        category?.photo ?? (style.id === "diving" ? eilatStayPhotos.reef : eilatStayPhotos.waterfront),
+      ...(category ? { guidePath: category.path, guideLabel: category.shortTitle } : {}),
+    };
+  }),
   checklist: [
     "Choose the hotel district and check the actual route to the beach",
     "Enter all guests and children's ages when searching for rooms",

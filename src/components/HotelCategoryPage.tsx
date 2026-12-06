@@ -54,8 +54,11 @@ export function HotelCategoryPage({
   const otherGuides = hotelCategoryGuides.filter(
     (guide) => guide.destinationId === destination.id && guide.id !== g.id,
   );
-  const editorialPath =
-    accommodationEditorial[destination.id as "haifa" | "tiberias" | "deadsea"].path;
+  const editorial = accommodationEditorial[destination.id as keyof typeof accommodationEditorial];
+  const visibleSections =
+    destination.id === "eilat"
+      ? sections.filter(([id]) => !["explore", "trip-planning"].includes(id))
+      : sections;
   return (
     <main className="pb-8">
       <GuideHeader
@@ -71,7 +74,7 @@ export function HotelCategoryPage({
         image={g.photo}
         checkedAt={destination.reviewedAt}
       />
-      <OnThisPage sections={sections} />
+      <OnThisPage sections={visibleSections} />
       <article className="mx-auto max-w-5xl px-4">
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
@@ -80,13 +83,15 @@ export function HotelCategoryPage({
           >
             <ArrowLeft className="h-4 w-4" aria-hidden /> Browse all {destination.name} hotels
           </Link>
-          <Link
-            to={editorialPath as LinkProps["to"]}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2"
-          >
-            Read my full {destination.name} hotel comparison{" "}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
+          {editorial && (
+            <Link
+              to={editorial.path as LinkProps["to"]}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2"
+            >
+              Read my full {destination.name} hotel comparison{" "}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          )}
         </div>
         <Section id="overview" title={g.overviewTitle} className="scroll-mt-32">
           {g.overview.map((paragraph) => (
@@ -128,7 +133,7 @@ export function HotelCategoryPage({
           <h2 id="book-h" className="mt-2 text-3xl">
             {g.shortTitle}: which stay suits you?
           </h2>
-          <StayBookingDisclosure />
+          <StayBookingDisclosure listingSources={destination.id === "eilat"} />
           <ul className="mt-6 space-y-5">
             {g.picks.map((pick) => (
               <StayHotelCard
@@ -137,7 +142,7 @@ export function HotelCategoryPage({
                 booking={hotelBooking(pick.hotelId)}
                 pageId={pageId}
                 editorial={pick}
-                photo={resortHotelPhoto(pick.hotelId)}
+                photo={destination.id === "eilat" ? undefined : resortHotelPhoto(pick.hotelId)}
               />
             ))}
           </ul>
@@ -165,9 +170,13 @@ export function HotelCategoryPage({
         </Section>
         <ProviderSection
           id="more-stays"
-          title={`Browse more ${g.shortTitle.toLowerCase()}`}
+          title={
+            destination.id === "eilat" ? "Browse more Eilat stays" : `Browse more ${g.shortTitle.toLowerCase()}`
+          }
           intro="Check the hotel’s location, room and package before booking."
-          links={linksForPage(`${pageId}-browse`)}
+          links={linksForPage(
+            destination.id === "eilat" ? "stay-eilat-browse" : `${pageId}-browse`,
+          )}
           pageId={pageId}
         />
         <nav aria-label="Other accommodation styles" className="mt-10 border-t pt-6">
