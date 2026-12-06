@@ -306,7 +306,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
             onClick={() => setExpanded(true)}
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/40 bg-card px-5 py-3 text-sm font-semibold text-primary hover:border-primary hover:bg-secondary/30"
           >
-            Show all {hotelIds.length} hotels <ArrowRight className="h-4 w-4" aria-hidden />
+            Show all hotels <ArrowRight className="h-4 w-4" aria-hidden />
           </button>
         </div>
       )}
