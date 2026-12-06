@@ -60,7 +60,7 @@ jobs:
           echo json_encode(['accepted'=>true,'requestId'=>$id,'staging'=>true]);
           PHP
           printf '%s\n' "$GITHUB_SHA" > "$root/staging-version.txt"
-      - name: Protected deployment to staging only
+      - name: Deploy isolated non-indexable staging website
         shell: bash
         env:
           SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
@@ -68,16 +68,8 @@ jobs:
           SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
           SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
-          STAGING_PASSWORD: ${{ secrets.STAGING_HTTP_PASSWORD }}
         run: |
           set -euo pipefail
-          if [[ -z "$STAGING_PASSWORD" ]]; then
-            echo '::notice::Build verified. Set STAGING_HTTP_PASSWORD and re-run this workflow to deploy.'
-            echo 'Build verified; deployment skipped pending STAGING_HTTP_PASSWORD.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          export LC_ALL=C
-          [[ ${#STAGING_PASSWORD} -ge 8 && ${#STAGING_PASSWORD} -le 128 && "$STAGING_PASSWORD" =~ ^[[:print:]]+$ ]] || { echo '::error::Use 8–128 printable ASCII characters for the staging password.'; exit 1; }
           [[ "$SSH_USER" == u344762199 && "$SSH_PORT" =~ ^[0-9]{2,5}$ && "$SSH_HOST" =~ ^[A-Za-z0-9.:-]+$ && -n "$SSH_KEY" && -n "$SSH_KNOWN_HOSTS" ]]
           target=/home/u344762199/domains/desired-steelblue-salmon-97.hostingersite.com/public_html
           parent=/home/u344762199/domains/desired-steelblue-salmon-97.hostingersite.com
@@ -88,59 +80,45 @@ jobs:
           sshargs=(-p "$SSH_PORT" -i "$HOME/.ssh/staging_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
           remote="$SSH_USER@$SSH_HOST"
           ssh "${sshargs[@]}" "$remote" "test -d '$target' && test ! -L '$target' && test \"\$(realpath '$target')\" = '$target' && test ! -L '$parent/.staging-htpasswd' && test ! -L '$target/.htaccess' && test -z \"\$(find '$target' -type l -print -quit)\""
-          # LiteSpeed must be able to read the password file as its web-server user.
-          # Keep it outside public_html; only the salted hash is stored.
-          command -v htpasswd >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y apache2-utils; }
-          entry="$(printf '%s\n' "$STAGING_PASSWORD" | htpasswd -niB -C 12 preview)"
-          printf '%s\n' "$entry" | ssh "${sshargs[@]}" "$remote" "umask 077; cat > '$parent/.staging-htpasswd' && chmod 644 '$parent/.staging-htpasswd'"
-          unset entry
+          # Keep only the staging-specific configuration. No HTTP authentication.
           ssh "${sshargs[@]}" "$remote" "cat > '$target/.htaccess'" <<'HTACCESS'
-          AuthType Basic
-          AuthName "Israel Taxi & Travel - Staging"
-          AuthUserFile /home/u344762199/domains/desired-steelblue-salmon-97.hostingersite.com/.staging-htpasswd
-          Require valid-user
           DirectoryIndex index.html index.php
           Options -Indexes
           <IfModule mod_headers.c>
             Header always set X-Robots-Tag "noindex, nofollow, noarchive"
-            Header always set Cache-Control "private, no-store"
+            Header always set Cache-Control "private, no-store, max-age=0"
           </IfModule>
+          <IfModule mod_rewrite.c>
+            RewriteEngine On
+            RewriteRule ^(?:admin|private-admin)(?:/|$) - [F,L,NC]
+          </IfModule>
+          <FilesMatch "^\.">
+            Require all denied
+          </FilesMatch>
           HTACCESS
-          # An empty webroot with directory listing disabled can return 403 before auth.
-          # Create harmless placeholder files only, then require a real 401 challenge.
-          ssh "${sshargs[@]}" "$remote" "test -f '$target/index.html' || printf '%s\\n' '<!doctype html><html><head><meta name=robots content=noindex></head><body>Staging setup</body></html>' > '$target/index.html'"
-          ssh "${sshargs[@]}" "$remote" "printf '%s\\n' staging-auth-ok > '$target/staging-auth-check.txt'"
-          for path in /staging-auth-check.txt /index.html /; do
-            headers="$(mktemp)"
-            status="$(curl -sS --max-time 25 -H 'Cache-Control: no-cache' -D "$headers" -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path?setup=$GITHUB_RUN_ID")"
-            echo "Unauthenticated $path: HTTP $status"
-            grep -Ei '^(HTTP/|server:|www-authenticate:|x-hcdn-cache-status:)' "$headers" || true
-            if [[ "$status" != 401 ]] || ! grep -Eiq '^www-authenticate: *Basic' "$headers"; then
-              rm -f "$headers"
-              echo "::error::Expected HTTP 401 Basic authentication on $path; no preview content uploaded."
-              exit 1
-            fi
-            rm -f "$headers"
-          done
-          # Use a different uncached URL for authorized access and report headers only.
-          headers="$(mktemp)"
-          body="$(mktemp)"
-          status="$(curl -sS --max-time 25 -H 'Cache-Control: no-cache, no-store' -u "preview:$STAGING_PASSWORD" -D "$headers" -o "$body" -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/staging-auth-check.txt?authorized=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")"
-          echo "Authenticated probe: HTTP $status"
-          grep -Ei '^(HTTP/|server:|www-authenticate:|x-hcdn-cache-status:|x-hcdn-request-id:)' "$headers" || true
-          [[ "$status" == 200 && "$(cat "$body")" == staging-auth-ok ]] || { rm -f "$headers" "$body"; echo "::error::Authenticated staging probe failed; no preview content uploaded."; exit 1; }
-          rm -f "$headers" "$body"
+          # Remove only files created by previous staging setup attempts and
+          # the hosting placeholder. Never touch another domain or its data.
+          ssh "${sshargs[@]}" "$remote" "rm -f -- '$parent/.staging-htpasswd' '$target/staging-auth-check.txt' '$target/default.php'"
           rsync -rltz --delay-updates --no-perms --no-owner --no-group \
-            --exclude='/.htaccess' --exclude='/.well-known/***' \
+            --exclude='.htaccess' --exclude='/.well-known/***' --exclude='.git*' \
             -e "ssh -p $SSH_PORT -i $HOME/.ssh/staging_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
             .output/public/ "$remote:$target/"
+          # Verify public access, exact build identity, and noindex on the pages.
+          headers="$(mktemp)"
+          body="$(mktemp)"
+          trap 'rm -f "$headers" "$body"' EXIT
           for path in / /accommodation/eilat/ /accommodation/eilat/family/ /accommodation/eilat/luxury/ /accommodation/eilat/all-inclusive/ /travel-blog/best-hotels-in-eilat/; do
-            status="$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path")"
-            [[ "$status" == 401 ]] || { echo "::error::Unprotected route: $path ($status)"; exit 1; }
-            status="$(curl -sS --max-time 25 -u "preview:$STAGING_PASSWORD" -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path")"
-            [[ "$status" == 200 ]] || { echo "::error::Authenticated route failed: $path ($status)"; exit 1; }
-            echo "$path: protected and accessible"
+            status="$(curl -sS --retry 2 --retry-delay 2 --max-time 30 -H 'Cache-Control: no-cache' -D "$headers" -o "$body" -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path?preview=$GITHUB_RUN_ID")"
+            echo "$path: HTTP $status"
+            [[ "$status" == 200 ]] || { echo "::error::Staging route failed: $path ($status)"; exit 1; }
+            grep -Eiq '^x-robots-tag:.*noindex' "$headers" || { echo "::error::Missing X-Robots-Tag on $path"; exit 1; }
+            grep -Eiq '<meta[^>]+name="robots"[^>]+content="[^"]*noindex' "$body" || { echo "::error::Missing noindex metadata on $path"; exit 1; }
           done
-          test "$(curl -fsS --max-time 20 -u "preview:$STAGING_PASSWORD" "$VITE_CANONICAL_ORIGIN/staging-version.txt")" = "$GITHUB_SHA"
-          curl -fsS --max-time 20 -u "preview:$STAGING_PASSWORD" -H 'Content-Type: application/json' -d '{"requestId":"staging-smoke-test"}' "$VITE_CANONICAL_ORIGIN/api/quote-request/" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["accepted"] and d["staging"]'
+          test "$(curl -fsS --max-time 25 "$VITE_CANONICAL_ORIGIN/staging-version.txt?preview=$GITHUB_RUN_ID")" = "$GITHUB_SHA"
+          curl -fsS --max-time 25 "$VITE_CANONICAL_ORIGIN/robots.txt?preview=$GITHUB_RUN_ID" | grep -Fx 'Disallow: /'
+          for path in /admin/ /private-admin/; do
+            status="$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path")"
+            [[ "$status" == 403 || "$status" == 404 ]] || { echo "::error::Unexpected admin response: $status"; exit 1; }
+          done
+          curl -fsS --max-time 25 -H 'Content-Type: application/json' -d '{"requestId":"staging-smoke-test"}' "$VITE_CANONICAL_ORIGIN/api/quote-request/" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["accepted"] and d["staging"]'
           echo "Staging deployment verified: $VITE_CANONICAL_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
