@@ -72,7 +72,10 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
               These focused guides compare hotel facilities, guest policies and practical booking
               choices for different types of trips.
             </p>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div
+              className={`mt-5 grid gap-4 sm:grid-cols-2 ${g.id === "eilat" ? "lg:grid-cols-3" : ""}`}
+              data-testid="stay-category-grid"
+            >
               {categories.map((guide) => (
                 <StayCategoryCard key={guide.id} guide={guide} />
               ))}
@@ -88,7 +91,10 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
             Compare the main areas before opening a booking link. The location filters above also
             narrow my hotel shortlist.
           </p>
-          <div className="mt-5 grid gap-3 md:grid-cols-3">
+          <div
+            className={`mt-5 grid gap-3 ${g.id === "eilat" ? "sm:grid-cols-2" : "md:grid-cols-3"}`}
+            data-testid="stay-location-grid"
+          >
             {g.locations.map((location) => (
               <div key={location.name} className="rounded-xl border bg-card p-4">
                 <MapPin className="h-4 w-4 text-primary" aria-hidden />

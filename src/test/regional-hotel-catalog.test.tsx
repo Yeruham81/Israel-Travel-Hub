@@ -171,6 +171,9 @@ describe("Eilat accommodation", () => {
       "href",
       "/travel-blog/best-hotels-in-eilat/",
     );
+    expect(screen.getByTestId("stay-category-grid")).toHaveClass("lg:grid-cols-3");
+    expect(screen.getByTestId("stay-location-grid")).toHaveClass("sm:grid-cols-2");
+    expect(screen.getByTestId("stay-location-grid").children).toHaveLength(4);
     const catalog = screen.getByTestId("regional-hotel-browser");
     const ids = () =>
       within(catalog)

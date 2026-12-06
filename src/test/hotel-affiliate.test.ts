@@ -26,7 +26,7 @@ describe("hotel-level and page-level Travelpayouts attribution", () => {
       expect(offer?.url).toBe(url);
       expect(offer?.isAffiliate).toBe(true);
       expect(offer?.partnerId).toBe("expedia");
-      expect(offer?.ctaLabel).toBe("Check rooms on Expedia");
+      expect(offer?.ctaLabel).toBe("Check rooms & rates");
     }
   });
 
@@ -51,7 +51,7 @@ describe("hotel-level and page-level Travelpayouts attribution", () => {
       );
       expect(booking?.url, key).toBe(expectedShortLink);
       expect(booking?.isAffiliate, key).toBe(true);
-      expect(booking?.ctaLabel).toBe("Check rooms on Expedia");
+      expect(booking?.ctaLabel).toBe("Check rooms & rates");
     }
     const allHotelOffers = providerLinks.filter((link) => /^hotel-.*-expedia$/.test(link.id));
     // The original 93 properties plus 15 Eilat properties.

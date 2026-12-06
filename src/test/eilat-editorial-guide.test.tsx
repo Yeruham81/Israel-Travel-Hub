@@ -49,6 +49,10 @@ it("compares all 15 properties once and links to the destination and category gu
     const id = card.id.replace(/^hotel-/, "");
     const booking = hotelBooking(id)!;
     const link = within(card).getByRole("link", { name: new RegExp(booking.ctaLabel) });
+    expect(link).toHaveTextContent("Check rooms & rates");
+    expect(link).toHaveClass("bg-primary/5");
+    expect(link.getAttribute("rel")).toContain("sponsored");
+    expect(new URL(link.getAttribute("href")!).hostname).toBe("expedia.tpk.lv");
     expect(link).toHaveAttribute(
       "href",
       hotelAffiliateUrl(booking, "guide-best-hotels-in-eilat", id),

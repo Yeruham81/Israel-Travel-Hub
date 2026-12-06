@@ -6569,7 +6569,7 @@ export const providerLinks: ProviderLink[] = [
       title: hotel.name,
       summary: hotel.summary,
       ctaLabel: trackingUrl
-        ? "Check rooms on Expedia"
+        ? "Check rooms & rates"
         : isUntrackedExpedia
           ? "View hotel on Expedia"
           : "Visit the hotel's website",

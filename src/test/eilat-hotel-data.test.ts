@@ -29,6 +29,7 @@ describe("Eilat hotel registry", () => {
       const offer = offers.find((item) => item.id === `hotel-${hotel.id}-expedia`)!;
       expect(getSource(hotel.sourceId).url).toBe(data.sourceUrl);
       expect(offer.isAffiliate).toBe(true);
+      expect(offer.ctaLabel).toBe("Check rooms & rates");
       expect(offer.url).toBe(data.affiliateUrl);
       expect(
         new URL(hotelAffiliateUrl(offer, "stay-eilat", hotel.id)).searchParams.get("sub_id"),

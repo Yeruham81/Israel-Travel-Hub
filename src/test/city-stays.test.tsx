@@ -309,7 +309,7 @@ describe.each([
         if (booking.isAffiliate) {
           expect(booking.url).toBe(affiliateConfig[booking.id]?.trackingUrl);
           expect(link).toHaveAttribute("rel", expect.stringContaining("sponsored"));
-          expect(booking.ctaLabel).toBe("Check rooms on Expedia");
+          expect(booking.ctaLabel).toBe("Check rooms & rates");
         } else {
           expect(affiliateConfig[booking.id]?.trackingUrl).toBeUndefined();
           expect(booking.url).toBe(getSource(hotel.sourceId).url);
