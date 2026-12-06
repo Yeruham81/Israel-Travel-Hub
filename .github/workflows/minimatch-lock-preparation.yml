@@ -1,0 +1,28 @@
+name: Prepare final minimatch security update
+on:
+  push:
+    branches: [fix/minimatch-low-advisory-20261206]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Resolve targeted minimatch update
+        run: bun install --lockfile-only --ignore-scripts
+      - name: Report resolved lockfile diff
+        run: git diff -- bun.lock
+      - name: Verify frozen lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Audit production dependencies at all severity levels
+        run: bun audit --prod --audit-level=low
+      - name: Audit all dependencies at all severity levels
+        if: always()
+        run: bun audit --audit-level=low
