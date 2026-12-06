@@ -41,7 +41,8 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
   const pageId = `stay-${g.id}`;
   const editorial = accommodationEditorial[g.id as keyof typeof accommodationEditorial];
   const editorialPhoto = guideHeroPhotoForPath(editorial.path);
-  const guidePhoto = editorialPhoto?.src === g.photo.src ? undefined : editorialPhoto;
+  const guidePhoto =
+    g.id === "eilat" && editorialPhoto?.src === g.photo.src ? undefined : editorialPhoto;
 
   return (
     <main className="pb-8" data-testid="regional-accommodation-hub">

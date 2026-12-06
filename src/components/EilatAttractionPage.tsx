@@ -867,12 +867,6 @@ export const eilatDestinationContent: AttractionDestinationContent = {
       description: "Include Eilat in a longer trip",
       icon: "itinerary",
     },
-    {
-      label: "Airport transfer services",
-      to: "/airport-transfers/",
-      description: "Arrange a private arrival or onward transfer",
-      icon: "arrival",
-    },
   ],
   photoCredits: [
     {

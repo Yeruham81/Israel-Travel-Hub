@@ -50,6 +50,11 @@ describe("expanded structured data", () => {
     expect(getPlaces("/travel-blog/museums-in-haifa/")[0]?.["@id"]).toBe(
       getPlaces("/accommodation/haifa/family/")[0]?.["@id"],
     );
+    const eilat = getPlaces("/attractions/eilat/")[0];
+    expect(eilat?.name).toBe("Eilat");
+    expect(getPlaces("/travel-blog/best-hotels-in-eilat/")).toEqual([eilat]);
+    expect(getPlaces("/accommodation/eilat/")).toEqual([eilat]);
+    expect(getPlaces("/accommodation/eilat/family/")).toEqual([eilat]);
     expect(getPlaces("/travel-blog/taxis-in-israel/")).toEqual([]);
   });
 

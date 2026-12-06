@@ -33,6 +33,8 @@ describe("Eilat multi-attraction city guide", () => {
     expect(content.faqs?.length).toBeGreaterThanOrEqual(8);
     expect(content.nearby).toHaveLength(6);
     expect(content.planningLinks).toHaveLength(6);
+    expect(content.planningLinks.map((link) => link.to)).toContain("/accommodation/eilat/");
+    expect(content.planningLinks.map((link) => link.to)).not.toContain("/airport-transfers/");
     expect(content.sources.length).toBeGreaterThanOrEqual(10);
     expect(new Set(content.sources.map((x) => x.url)).size).toBe(content.sources.length);
     const meta = eilatMeta();
