@@ -29,7 +29,9 @@ describe("Eilat hotel registry", () => {
       const data = eilatHotelData.find((item) => item.id === hotel.id)!;
       const offer = offers.find((item) => item.id === `hotel-${hotel.id}-expedia`)!;
       expect(getSource(hotel.sourceId).url).toBe(data.sourceUrl);
-      expect(getSource(`hotel-${hotel.id}-official`).url).toBe(eilatHotelFacts[hotel.id]!.officialUrl);
+      expect(getSource(`hotel-${hotel.id}-official`).url).toBe(
+        eilatHotelFacts[hotel.id]!.officialUrl,
+      );
       expect(hotel.resortFacts.beach).toBe(eilatHotelFacts[hotel.id]!.beach);
       expect(offer.isAffiliate).toBe(true);
       expect(offer.ctaLabel).toBe("Check rooms & rates");

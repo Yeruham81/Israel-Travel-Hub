@@ -208,17 +208,22 @@ export const categoryDecisionExamples: Record<
   "eilat:family": {
     heading: "Example: a family with a toddler and a school-age child",
     situation: "A suite can make naps easier while older children may prefer pools and activities.",
-    decision: "Compare Royal Garden's suite layouts with King Solomon's water attractions, then check occupancy, slide restrictions and the dated activity program.",
+    decision:
+      "Compare Royal Garden's suite layouts with King Solomon's water attractions, then check occupancy, slide restrictions and the dated activity program.",
   },
   "eilat:luxury": {
     heading: "Example: a quiet anniversary versus a family celebration",
-    situation: "A spa-focused adults-only retreat and a large North Beach resort offer different holidays.",
-    decision: "Compare Herods Vitalis for a quiet adult stay with Dan Eilat or Royal Beach for a resort holiday. Confirm age eligibility, views and treatment costs.",
+    situation:
+      "A spa-focused adults-only retreat and a large North Beach resort offer different holidays.",
+    decision:
+      "Compare Herods Vitalis for a quiet adult stay with Dan Eilat or Royal Beach for a resort holiday. Confirm age eligibility, views and treatment costs.",
   },
   "eilat:all-inclusive": {
     heading: "Example: three resort days and two days exploring",
-    situation: "An inclusive rate may suit days at the resort but be less valuable during full-day excursions.",
-    decision: "Compare Leonardo Club or Lagoona for central walks with U Coral Beach Club for a coastal resort stay. Calculate the full price for the same guests and dates.",
+    situation:
+      "An inclusive rate may suit days at the resort but be less valuable during full-day excursions.",
+    decision:
+      "Compare Leonardo Club or Lagoona for central walks with U Coral Beach Club for a coastal resort stay. Calculate the full price for the same guests and dates.",
   },
   "deadsea:spa": {
     heading: "Example: two guests with different spa priorities",

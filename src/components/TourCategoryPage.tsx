@@ -398,10 +398,16 @@ export function TourCategoryPage({
             >
               official parks guidance
             </a>{" "}
-            and the operator’s current safety instructions before setting out.{" "}For your stay, compare{" "}
-            <Link to="/accommodation/eilat/" className="font-semibold text-primary">Eilat hotels</Link>
-            {" "}or read my{" "}
-            <Link to="/travel-blog/best-hotels-in-eilat/" className="font-semibold text-primary">full hotel guide</Link>.
+            and the operator’s current safety instructions before setting out. For your stay,
+            compare{" "}
+            <Link to="/accommodation/eilat/" className="font-semibold text-primary">
+              Eilat hotels
+            </Link>{" "}
+            or read my{" "}
+            <Link to="/travel-blog/best-hotels-in-eilat/" className="font-semibold text-primary">
+              full hotel guide
+            </Link>
+            .
           </p>
         )}
         {id === "northern-coast" && (

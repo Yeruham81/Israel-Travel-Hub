@@ -237,7 +237,9 @@ export function CityEditorialHotels({ area }: { area: NeighborhoodStayGuide }) {
               >
                 {details.highlight}
               </span>
-              <span className={`${HOTEL_BOOKING_BUTTON_CLASS} mt-3 group-hover:border-primary/60 group-hover:bg-primary/10`}>
+              <span
+                className={`${HOTEL_BOOKING_BUTTON_CLASS} mt-3 group-hover:border-primary/60 group-hover:bg-primary/10`}
+              >
                 {booking ? HOTEL_BOOKING_LABEL : "Explore area hotels"}
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
                 {booking && <span className="sr-only"> (opens in a new tab)</span>}
