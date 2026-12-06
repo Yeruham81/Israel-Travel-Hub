@@ -161,6 +161,7 @@ export function EilatHotelEditorialGuide() {
         intro={info.intro}
         image={{
           ...eilatEditorialPhoto,
+          mobileSrc: "/images/eilat-stays/marina-overview-mobile-v1.webp",
           srcSet: eilatStaySrcSet(
             eilatEditorialPhoto.src,
             sharedCardSrcSet(eilatEditorialPhoto.src),

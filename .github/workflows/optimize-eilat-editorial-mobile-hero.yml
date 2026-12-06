@@ -1,0 +1,87 @@
+name: Eilat mobile Hero and lighter photo comparison
+on:
+  push:
+    branches: [perf/eilat-editorial-mobile-hero]
+    paths:
+      - scripts/optimize_eilat_editorial_mobile_hero.py
+      - scripts/audit_eilat_editorial_mobile_hero.py
+      - scripts/experiment_eilat_beach_hero.py
+      - .github/workflows/optimize-eilat-editorial-mobile-hero.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eilat-editorial-mobile-hero
+  cancel-in-progress: false
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/perf/eilat-editorial-mobile-hero'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies and browser
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          python -m pip install --disable-pip-version-check 'Pillow>=11,<13' 'numpy>=2,<3' 'playwright>=1.51,<2'
+          python -m playwright install --with-deps chromium
+      - name: Build exact baseline
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/hero-baseline" e83d6106027808e39323aaa8f5953a64a91c23a5
+          cd "$RUNNER_TEMP/hero-baseline"
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+          mv .output/public "$GITHUB_WORKSPACE/baseline-static"
+      - name: Generate native-width mobile crop and build
+        run: |
+          python scripts/optimize_eilat_editorial_mobile_hero.py
+          bun x prettier --write src/components/Guide.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx
+          bun x tsc --noEmit
+          bun x vitest run src/test/eilat-editorial-guide.test.tsx src/test/guide-hero-layout.test.tsx
+          bash scripts/build-validated-static.sh
+          mv .output/public crop-static
+      - name: Build lab-only alternative using existing lighter beach image
+        run: |
+          cp src/components/EilatHotelEditorialGuide.tsx "$RUNNER_TEMP/eilat-editorial-crop.tsx"
+          python scripts/experiment_eilat_beach_hero.py
+          bash scripts/build-validated-static.sh
+          cp "$RUNNER_TEMP/eilat-editorial-crop.tsx" src/components/EilatHotelEditorialGuide.tsx
+      - name: Compare three versions and verify mobile-only delivery and composition
+        run: python scripts/audit_eilat_editorial_mobile_hero.py
+      - name: Retain measurements and image comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eilat-mobile-hero-comparison
+          path: |
+            eilat-mobile-hero-audit/
+            docs/EILAT_EDITORIAL_MOBILE_HERO_REPORT.json
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Commit only validated same-photo crop, not the alternative
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/eilat-stays/marina-overview-mobile-v1.webp docs/EILAT_EDITORIAL_MOBILE_HERO_REPORT.json src/components/Guide.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx
+          git diff --cached --quiet && exit 0
+          git commit -m "Add native-width quality-verified mobile marina Hero"
+          git push origin HEAD:refs/heads/perf/eilat-editorial-mobile-hero

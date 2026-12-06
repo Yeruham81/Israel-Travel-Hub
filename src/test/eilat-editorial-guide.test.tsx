@@ -38,6 +38,11 @@ it("compares all 15 properties once and links to the destination and category gu
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Best Hotels in Eilat: Where to Stay",
   );
+  const hero = screen.getByTestId("guide-hero-media");
+  const mobileSource = hero.querySelector("picture source");
+  expect(mobileSource).toHaveAttribute("media", "(max-width: 480px)");
+  expect(mobileSource).toHaveAttribute("srcset", "/images/eilat-stays/marina-overview-mobile-v1.webp");
+  expect(within(hero).getByRole("img")).toHaveAttribute("fetchpriority", "high");
   expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(15);
   expect(screen.getAllByTestId("eilat-category-card")).toHaveLength(5);
   expect(screen.getAllByTestId("hotel-location-link")).toHaveLength(15);
