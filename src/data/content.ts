@@ -5,6 +5,8 @@
 import type { LinkProps } from "@tanstack/react-router";
 import { mahaneYehudaTourPhoto, florentinTourPhoto } from "@/data/neighborhood-tour-photos";
 import type { ResortHotelFacts } from "@/data/registry";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
 import downtownPhoto from "@/assets/jerusalem/downtown.webp";
 import mamillaPhoto from "@/assets/jerusalem/mamilla.webp";
 import jerusalemSkylinePhoto from "@/assets/home/jerusalem-old-city.webp";
@@ -2557,11 +2559,21 @@ export const accommodationDestinations: AccommodationDestinationCard[] = [
     to: deadSeaStayGuide.path as NonNullable<LinkProps["to"]>,
     photo: deadSeaPhotos.beach,
   },
+  {
+    id: "eilat",
+    title: "Hotels in Eilat",
+    text: "Compare Red Sea beach resorts, all-inclusive family hotels and quieter stays near Coral Beach.",
+    mobileText: "Red Sea resorts, family hotels and Coral Beach.",
+    cta: "Compare Eilat hotels",
+    to: eilatStayGuide.path as NonNullable<LinkProps["to"]>,
+    photo: eilatStayGuide.photo,
+  },
 ];
 
 export const hotelCategoryGuides: HotelCategoryGuide[] = [
   ...haifaCategoryGuides,
   ...tiberiasCategoryGuides,
+  ...eilatCategoryGuides,
   {
     id: "spa",
     destinationId: "deadsea",

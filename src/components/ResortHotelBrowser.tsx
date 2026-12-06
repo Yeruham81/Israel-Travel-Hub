@@ -1,15 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import type { HotelStayDestination } from "@/data/content";
 import { StayHotelCard } from "@/components/StayHotelCard";
 import { resortHotel, hotelBooking } from "@/components/StayGuideParts";
 import { resortHotelPhoto } from "@/data/resortHotelPhotos";
+import { eilatFeaturedHotelIds, eilatHotelData } from "@/data/eilatHotelData";
 
 type AreaChoice = { id: string; label: string; hotelIds: readonly string[] };
 
 /** Editorial location groups; hotel facts, booking links and eligibility remain in the registry. */
 export const regionalHotelAreas: Record<string, readonly AreaChoice[]> = {
+  eilat: [
+    { id: "north-beach", label: "North Beach & Promenade" },
+    { id: "marina", label: "Marina & Lagoon" },
+    { id: "city-center", label: "City Center" },
+    { id: "south-coast", label: "Coral Beach & South Coast" },
+  ].map((area) => ({
+    ...area,
+    hotelIds: eilatHotelData.filter((hotel) => hotel.area === area.id).map((hotel) => hotel.id),
+  })),
   haifa: [
     {
       id: "lower-city",
@@ -75,6 +85,9 @@ const styleLabels: Record<string, string> = {
   value: "Value",
   "ein-gedi": "Nature & Ein Gedi",
   central: "Central",
+  "all-inclusive": "All-inclusive",
+  "couples-spa": "Couples & Spa",
+  diving: "Diving & Snorkeling",
 };
 
 export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }) {
@@ -82,7 +95,10 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   const [area, setArea] = useState("all");
   const [sort, setSort] = useState<"style" | "name">("style");
   const [expanded, setExpanded] = useState(false);
-  const hotelIds = g.groups.flatMap((group) => group.hotelIds);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const controlsReady = g.id !== "eilat" || hydrated;
+  const hotelIds = [...new Set(g.groups.flatMap((group) => group.hotelIds))];
   const areaChoices = regionalHotelAreas[g.id] || [];
   const selectedGroup = g.groups.find((group) => group.id === style);
   const selectedArea = areaChoices.find((choice) => choice.id === area);
@@ -100,7 +116,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   );
 
   // A balanced opening selection represents every style before repeating a style.
-  const featured: string[] = [];
+  const featured: string[] = g.id === "eilat" ? [...eilatFeaturedHotelIds] : [];
   for (
     let offset = 0;
     featured.length < 6 && offset < Math.max(...g.groups.map((group) => group.hotelIds.length));
@@ -108,14 +124,16 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   ) {
     for (const group of g.groups) {
       const id = group.hotelIds[offset];
-      if (id && featured.length < 6) featured.push(id);
+      if (id && featured.length < 6 && !featured.includes(id)) featured.push(id);
     }
   }
-  const showPreview = style === "all" && area === "all" && !expanded;
+  const showPreview =
+    style === "all" && area === "all" && !expanded && (g.id !== "eilat" || sort === "style");
   const visible = showPreview ? ordered.filter((id) => featured.includes(id)) : ordered;
   const resetFilters = () => {
     setStyle("all");
     setArea("all");
+    if (g.id === "eilat") setSort("style");
     setExpanded(false);
   };
 
@@ -125,6 +143,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       aria-labelledby="regional-hotels-h"
       className="mt-10 scroll-mt-28"
       data-testid="regional-hotel-browser"
+      data-controls-ready={controlsReady}
     >
       <div className="rounded-2xl border bg-secondary/25 p-4 sm:p-6">
         <p className="eyebrow">My selected hotels</p>
@@ -144,6 +163,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
           >
             <button
               type="button"
+              disabled={!controlsReady}
               className="chip"
               aria-pressed={style === "all"}
               onClick={() => {
@@ -158,6 +178,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
                 key={group.id}
                 id={group.id}
                 type="button"
+                disabled={!controlsReady}
                 className="chip scroll-mt-28"
                 aria-pressed={style === group.id}
                 onClick={() => {
@@ -179,6 +200,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
           >
             <button
               type="button"
+              disabled={!controlsReady}
               className="chip"
               aria-pressed={area === "all"}
               onClick={() => {
@@ -192,6 +214,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
               <button
                 key={choice.id}
                 type="button"
+                disabled={!controlsReady}
                 className="chip"
                 aria-pressed={area === choice.id}
                 onClick={() => {
@@ -218,6 +241,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
             Sort by
             <select
               aria-label="Sort hotels"
+              disabled={!controlsReady}
               className="rounded-lg border bg-card px-3 py-2 text-xs"
               value={sort}
               onChange={(event) => setSort(event.target.value as "style" | "name")}
@@ -243,13 +267,14 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       {visible.length ? (
         <ul
           id="regional-hotel-grid"
-          className="mt-5 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className={`mt-5 grid min-w-0 auto-rows-fr items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 ${g.id === "eilat" ? "grid-cols-1 min-[360px]:grid-cols-2" : ""}`}
           data-testid="regional-hotel-grid"
         >
           {visible.map((id) => (
             <StayHotelCard
               key={id}
               hotel={resortHotel(id)}
+              location={g.id === "eilat" ? resortHotel(id).resortFacts.location : undefined}
               booking={hotelBooking(id)}
               pageId={`stay-${g.id}`}
               tile
@@ -262,6 +287,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
           <p>There are no hotels in my shortlist for this combination.</p>
           <button
             type="button"
+            disabled={!controlsReady}
             onClick={resetFilters}
             className="mt-3 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-2"
           >
@@ -273,6 +299,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
         <div className="mt-5 flex justify-center">
           <button
             type="button"
+            disabled={!controlsReady}
             aria-expanded={expanded}
             aria-controls="regional-hotel-grid"
             data-testid="regional-hotel-expand"
@@ -287,6 +314,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
         <div className="mt-4 flex justify-center">
           <button
             type="button"
+            disabled={!controlsReady}
             onClick={resetFilters}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2"
           >

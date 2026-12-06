@@ -1,6 +1,7 @@
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
-import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
+import { PhotoCreditsDisclosure, photoCreditEntries } from "@/components/PhotoCreditsDisclosure";
+import { resortHotelPhoto } from "@/data/resortHotelPhotos";
 import { ExternalLink } from "lucide-react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { HotelCategoryGuide, StayGuidePhoto } from "@/data/content";
@@ -8,6 +9,7 @@ import {
   deadSeaHotelRecommendations,
   tiberiasHotelRecommendations,
   haifaHotelRecommendations,
+  eilatHotelRecommendations,
   providerLinks,
   type ResortHotelFacts,
   type ProviderLink,
@@ -20,6 +22,7 @@ const resortHotels = [
   ...deadSeaHotelRecommendations,
   ...tiberiasHotelRecommendations,
   ...haifaHotelRecommendations,
+  ...eilatHotelRecommendations,
 ];
 export const resortHotel = (id: string) => resortHotels.find((hotel) => hotel.id === id)!;
 export const hotelBooking = (id: string) =>
@@ -119,12 +122,15 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
   );
 }
 
-export function StayBookingDisclosure() {
+export function StayBookingDisclosure({
+  listingSources = false,
+}: { listingSources?: boolean } = {}) {
   return (
     <div className="mt-5 rounded-xl border bg-secondary/60 p-4 text-sm leading-relaxed">
       <p>
-        I compare hotels by location, travel style and facilities, using information from the
-        properties themselves.
+        {listingSources
+          ? "I compare hotels by location, travel style and facilities using available hotel listings."
+          : "I compare hotels by location, travel style and facilities, using information from the properties themselves and available hotel listings."}
       </p>
       <p className="mt-2">
         Check room prices, availability and cancellation terms on the booking site. Ask the hotel
@@ -162,7 +168,13 @@ export function StayBrowseLink({
   );
 }
 
-export function StayPhotoCredits({ photos }: { photos: StayGuidePhoto[] }) {
+export function StayPhotoCredits({
+  photos,
+  hotelIds = [],
+}: {
+  photos: StayGuidePhoto[];
+  hotelIds?: string[];
+}) {
   const unique = [
     ...new Map(
       photos
@@ -172,7 +184,10 @@ export function StayPhotoCredits({ photos }: { photos: StayGuidePhoto[] }) {
   ];
   return (
     <PhotoCreditsDisclosure
-      entries={unique.map((photo) => ({ label: photo.label, sourceUrl: photo.sourceUrl }))}
+      entries={[
+        ...unique.map((photo) => ({ label: photo.label, sourceUrl: photo.sourceUrl })),
+        ...photoCreditEntries(hotelIds.map(resortHotelPhoto)),
+      ]}
     />
   );
 }

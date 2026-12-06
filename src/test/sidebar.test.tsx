@@ -569,7 +569,7 @@ describe("shared sidebar navigation", () => {
 });
 
 describe("accommodation destination hub", () => {
-  it("presents five hotel destinations and separate guide links", async () => {
+  it("presents six hotel destinations and separate guide links", async () => {
     const router = await navigationRouter("/accommodation/");
     const Hotels = HotelsRoute.options.component!;
     render(
@@ -578,13 +578,14 @@ describe("accommodation destination hub", () => {
       </RouterContextProvider>,
     );
     const cards = screen.getAllByTestId("accommodation-destination-card");
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(6);
     expect(cards.map((card) => within(card).getByRole("heading").textContent)).toEqual([
       "Hotels in Jerusalem",
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
       "Dead Sea hotels",
+      "Hotels in Eilat",
     ]);
     for (const card of cards) {
       expect(within(card).getByRole("img")).toHaveAttribute("src");
@@ -618,6 +619,6 @@ describe("accommodation destination hub", () => {
     });
     expect(
       new Set(accommodationDestinations.map((destination) => destination.photo.src)).size,
-    ).toBe(5);
+    ).toBe(6);
   });
 });

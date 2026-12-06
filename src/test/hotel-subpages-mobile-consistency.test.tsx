@@ -14,6 +14,7 @@ import {
   neighborhoodGuidesForCity,
 } from "@/data/content";
 import { accommodationEditorial } from "@/data/accommodationEditorial";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
 import { hotelsForArea } from "@/data/registry";
 import { mosheBarakAuthor } from "@/data/site-identity";
 import { airportTransferPhotos } from "@/data/airportTransfers";
@@ -83,7 +84,7 @@ describe.each(allAreas)("Neighborhood subpage: $name", (area) => {
     const hotelGrid = within(container.querySelector("#book") as HTMLElement).getByTestId(
       "neighborhood-hotel-grid",
     );
-    expect(hotelGrid).toHaveClass("min-[360px]:grid-cols-2", "xl:grid-cols-3");
+    expect(hotelGrid).toHaveClass("min-[360px]:grid-cols-2", "lg:grid-cols-3");
     const hotels = within(hotelGrid).getAllByTestId("hotel-recommendation");
     expect(hotels).toHaveLength(5);
     const local = hotelsForArea(area.id, area.cityId);
@@ -126,7 +127,7 @@ describe.each(allAreas)("Neighborhood subpage: $name", (area) => {
   });
 });
 
-const destinations = [haifaStayGuide, tiberiasStayGuide, deadSeaStayGuide];
+const destinations = [haifaStayGuide, tiberiasStayGuide, deadSeaStayGuide, eilatStayGuide];
 
 describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) => {
   const destination = destinations.find((guide) => guide.id === category.destinationId)!;
@@ -139,9 +140,22 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
     const table = container.querySelector("#compare table") as HTMLElement;
     expect(table).toBeInTheDocument();
     expect(within(table).getAllByTestId("stay-comparison-row")).toHaveLength(category.picks.length);
-    const cards = within(container.querySelector("#book") as HTMLElement).getAllByTestId(
-      "hotel-recommendation",
+    const grid = screen.getByTestId("category-hotel-grid");
+    expect(grid).toHaveClass(
+      "grid",
+      "auto-rows-fr",
+      "min-[360px]:grid-cols-2",
+      "sm:grid-cols-2",
+      "lg:grid-cols-3",
     );
+    const cards = within(grid).getAllByTestId("hotel-recommendation");
+    for (const card of cards) {
+      expect(card).toHaveClass("flex-col", "h-full", "shadow-sm");
+      expect(within(card).getByTestId("hotel-illustration")).toHaveClass("aspect-[16/9]");
+      expect(within(card).getByRole("link", { name: /Check rooms & rates/ })).toHaveClass(
+        "bg-primary/5",
+      );
+    }
     expect(cards.map((card) => card.id)).toEqual(
       category.picks.map((pick) => "hotel-" + pick.hotelId),
     );
@@ -164,9 +178,24 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
         .compareDocumentPosition(container.querySelector("#details")!) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    const editorialPath =
-      accommodationEditorial[category.destinationId as "haifa" | "tiberias" | "deadsea"].path;
     expect(container.querySelector('a[href="' + destination.path + '"]')).toBeInTheDocument();
+    if (category.destinationId === "eilat") {
+      expect(
+        container.querySelector('a[href="/travel-blog/best-hotels-in-eilat/"]'),
+      ).toBeInTheDocument();
+      for (const card of cards) {
+        const link = within(card).getByRole("link", { name: /Check rooms & rates/ });
+        expect(new URL(link.getAttribute("href")!).hostname).toBe("expedia.tpk.lv");
+        expect(link.getAttribute("rel")).toContain("sponsored");
+        expect(link).toHaveClass("bg-primary/5");
+        expect(within(card).queryByText("Hotel information source")).toBeNull();
+      }
+      const photos = cards.map((card) => within(card).getByTestId("hotel-illustration"));
+      expect(new Set(photos.map((photo) => photo.getAttribute("src"))).size).toBe(cards.length);
+    }
+    const editorialPath =
+      accommodationEditorial[category.destinationId as "haifa" | "tiberias" | "deadsea" | "eilat"]
+        .path;
     expect(container.querySelector('a[href="' + editorialPath + '"]')).toBeInTheDocument();
     const relatedCards = screen.getByTestId("stay-trip-planning");
     expect(

@@ -137,7 +137,8 @@ describe.each([
       const expectedHotels = 5;
       expect(cards).toHaveLength(expectedHotels);
       expect(container.querySelector("#book [data-testid='neighborhood-hotel-grid']")).toHaveClass(
-        g.id === "jerusalem" ? "sm:grid-cols-2" : "xl:grid-cols-3",
+        "sm:grid-cols-2",
+        "lg:grid-cols-3",
       );
       const imageUrls = cards.map((card) =>
         within(card).getByTestId("hotel-illustration").getAttribute("src"),
@@ -212,7 +213,7 @@ describe.each([
           expect(container.querySelectorAll("#book iframe")).toHaveLength(1);
           expect(container.querySelector("#location iframe")).toBeNull();
           const grid = container.querySelector("#book [data-testid='neighborhood-hotel-grid']")!;
-          expect(grid).toHaveClass("xl:grid-cols-3", "auto-rows-fr");
+          expect(grid).toHaveClass("lg:grid-cols-3", "auto-rows-fr");
           expect(grid.children).toHaveLength(6);
           expect(grid.lastElementChild).toHaveAttribute("data-testid", "jerusalem-hotel-map");
         } else {
@@ -309,12 +310,12 @@ describe.each([
         if (booking.isAffiliate) {
           expect(booking.url).toBe(affiliateConfig[booking.id]?.trackingUrl);
           expect(link).toHaveAttribute("rel", expect.stringContaining("sponsored"));
-          expect(booking.ctaLabel).toBe("Check rooms on Expedia");
+          expect(booking.ctaLabel).toBe("Check rooms & rates");
         } else {
           expect(affiliateConfig[booking.id]?.trackingUrl).toBeUndefined();
           expect(booking.url).toBe(getSource(hotel.sourceId).url);
           expect(booking.url).toMatch(/^https:\/\/www\.expedia\.com\/.+\.Hotel-Information$/);
-          expect(booking.ctaLabel).toBe("View hotel on Expedia");
+          expect(booking.ctaLabel).toBe("Check rooms & rates");
           expect(link.getAttribute("rel")).not.toContain("sponsored");
         }
         const card = cards.find((entry) =>
@@ -338,7 +339,7 @@ describe.each([
     const section = container.querySelector("#book") as HTMLElement;
     const grid = within(section).getByTestId("jerusalem-hotels-with-map");
     const list = within(grid).getByTestId("neighborhood-hotel-grid");
-    expect(list).toHaveClass("sm:grid-cols-2", "xl:grid-cols-3", "auto-rows-fr", "items-stretch");
+    expect(list).toHaveClass("sm:grid-cols-2", "lg:grid-cols-3", "auto-rows-fr", "items-stretch");
     expect(within(grid).getAllByTestId("hotel-recommendation")).toHaveLength(5);
     expect(list.children).toHaveLength(6);
     const map = within(section).getByTestId("jerusalem-hotel-map");
@@ -433,7 +434,7 @@ describe.each([
         expect(offer.url).toContain("expedia.com/");
         expect(offer.url).toContain(".Hotel-Information");
         expect(offer.providerName).toBe("Expedia");
-        expect(offer.ctaLabel).toBe("View hotel on Expedia");
+        expect(offer.ctaLabel).toBe("Check rooms & rates");
         expect(offer.relationship).toBe("booking_platform");
       }
     }
@@ -492,7 +493,7 @@ describe("Five Tel Aviv neighborhood hotels and compact maps", () => {
       const cards = within(list).getAllByTestId("hotel-recommendation");
       expect(cards, area.name).toHaveLength(5);
       expect(list.children).toHaveLength(6);
-      expect(list).toHaveClass("sm:grid-cols-2", "xl:grid-cols-3");
+      expect(list).toHaveClass("sm:grid-cols-2", "lg:grid-cols-3");
       const map = within(list).getByTestId("tel-aviv-hotel-map");
       expect(map).not.toHaveClass("sm:col-span-2", "xl:col-span-2");
       expect(map.querySelector("iframe")?.getAttribute("src")).toContain("maps.google.com");

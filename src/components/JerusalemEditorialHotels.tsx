@@ -1,3 +1,4 @@
+import { HOTEL_BOOKING_BUTTON_CLASS, HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { ArrowUpRight, Hotel, MapPin } from "lucide-react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { NeighborhoodStayGuide } from "@/data/content";
@@ -236,8 +237,10 @@ export function CityEditorialHotels({ area }: { area: NeighborhoodStayGuide }) {
               >
                 {details.highlight}
               </span>
-              <span className="mt-3 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-primary/30 bg-primary/5 px-2 py-2 text-center text-xs font-semibold text-primary transition-colors group-hover:border-primary/60 group-hover:bg-primary/10 sm:text-sm">
-                {booking ? "Check rooms & rates" : "Explore area hotels"}
+              <span
+                className={`${HOTEL_BOOKING_BUTTON_CLASS} mt-3 group-hover:border-primary/60 group-hover:bg-primary/10`}
+              >
+                {booking ? HOTEL_BOOKING_LABEL : "Explore area hotels"}
                 <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
                 {booking && <span className="sr-only"> (opens in a new tab)</span>}
               </span>

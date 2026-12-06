@@ -183,6 +183,7 @@ const guides: Record<string, string[]> = {
   "/travel-blog/best-hotels-in-haifa/": ["haifa"],
   "/travel-blog/best-hotels-in-tiberias/": ["tiberias"],
   "/travel-blog/best-dead-sea-hotels/": ["dead-sea"],
+  "/travel-blog/best-hotels-in-eilat/": ["eilat"],
 };
 
 export function tourismEntities(

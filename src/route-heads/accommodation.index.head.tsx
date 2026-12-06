@@ -7,7 +7,7 @@ export const routeHead = () => {
   const meta = pageMeta({
     title: "Hotels in Israel: where to stay by city, area and style",
     description:
-      "Explore hotels in Jerusalem, Tel Aviv, Haifa, Tiberias and the Dead Sea, with neighborhood advice, hotel shortlists and practical booking tips.",
+      "Explore hotels in Jerusalem, Tel Aviv, Haifa, Tiberias, the Dead Sea and Eilat, with hotel shortlists, area advice and practical booking tips.",
     path: "/accommodation/",
     image: hotelRoomPhoto,
     imageAlt: "A welcoming hotel guest room",
@@ -31,16 +31,11 @@ export const routeHead = () => {
           itemListElement: destinations.map((destination, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            ...(destination.id === "eilat"
-              ? { name: "Hotels in Eilat — coming soon" }
-              : {
-                  item: {
-                    "@type": "WebPage",
-                    name: destination.title,
-                    url:
-                      CANONICAL_ORIGIN + ("to" in destination ? destination.to : "/accommodation/"),
-                  },
-                }),
+            item: {
+              "@type": "WebPage",
+              name: destination.title,
+              url: CANONICAL_ORIGIN + ("to" in destination ? destination.to : "/accommodation/"),
+            },
           })),
         },
       }),

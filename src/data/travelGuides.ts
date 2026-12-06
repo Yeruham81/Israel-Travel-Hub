@@ -16,6 +16,8 @@ import { AIRALO_COMPATIBILITY_AFFILIATE_URL, AIRALO_MENA_AFFILIATE_URL } from "@
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { airportJourneyGuides } from "@/data/airportJourneyGuides";
 import { cityStayGuides, tiberiasStayGuide, deadSeaStayGuide } from "@/data/content";
+import { eilatStayGuide, eilatEditorialPhoto } from "@/data/eilatStayGuide";
+import { accommodationEditorial } from "@/data/accommodationEditorial";
 import { stayEditorialHeroPhotos } from "@/data/stayEditorialHeroPhotos";
 import airportHall from "@/assets/home/ben-gurion-t3.webp";
 import navonPlatform from "@/assets/airport-journeys/jerusalem-navon-platform.webp";
@@ -1597,10 +1599,11 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-eilat",
             title: "Eilat, the Negev and the Dead Sea",
             paragraphs: [
-              "Eilat and the Ein Bokek hotel area are served by intercity buses; neither has passenger rail service. Check whether your journey requires a seat reservation or a connection. My Eilat attractions guide, Jerusalem-to-the-Dead-Sea guide and airport-to-Ein-Bokek guide provide destination-specific options.",
+              "Eilat and the Ein Bokek hotel area are served by intercity buses; neither has passenger rail service. Check whether your journey requires a seat reservation or a connection. My Eilat attractions guide, Eilat hotel guide, Jerusalem-to-the-Dead-Sea guide and airport-to-Ein-Bokek guide provide destination-specific options.",
             ],
             inlineLinks: [
               { text: "Eilat attractions guide", to: "/attractions/eilat/" },
+              { text: "Eilat hotel guide", to: "/travel-blog/best-hotels-in-eilat/" },
               { text: "Jerusalem-to-the-Dead-Sea guide", to: travelGuidePaths.jerusalemDeadSea },
               {
                 text: "airport-to-Ein-Bokek guide",
@@ -2519,6 +2522,15 @@ const guideDirectoryEntries: GuideDirectoryEntry[] = [
     topics: ["destinations", "accommodation"],
     photo: deadSeaStayGuide.photo,
     updatedAt: "2026-11-19",
+  },
+  {
+    id: "stay-eilat",
+    title: accommodationEditorial.eilat.title,
+    description: "Compare Red Sea resorts, family hotels, Coral Beach and budget stays.",
+    to: "/travel-blog/best-hotels-in-eilat/",
+    topics: ["destinations", "accommodation"],
+    photo: eilatEditorialPhoto,
+    updatedAt: eilatStayGuide.reviewedAt,
   },
   // ISO YYYY-MM-DD dates sort lexically. Stable sort preserves existing order for
   // same-day updates and entries without a known editorial revision date.

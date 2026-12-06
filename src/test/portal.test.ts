@@ -73,6 +73,7 @@ describe("portal navigation", () => {
       "Hotels in Tiberias",
       "Hotels in Haifa",
       "Dead Sea hotels",
+      "Hotels in Eilat",
     ]);
   });
   it("links all seven migrated practical guides internally", () => {

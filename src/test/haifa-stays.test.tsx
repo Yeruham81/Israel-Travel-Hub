@@ -216,7 +216,7 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
         const tracked = linksForPage("stay-haifa-browse").find(
           (link) => link.id === "hotels-haifa-expedia",
         )!;
-        const browse = browseSection.getByRole("link", { name: /Browse stays on Expedia/ });
+        const browse = browseSection.getByRole("link", { name: /Browse more stays/ });
         expect(browse).toHaveAttribute("href", hotelBrowseAffiliateUrl(tracked, page.pageId));
         expect(browse).toHaveAttribute("rel", "sponsored noopener noreferrer");
       } else {

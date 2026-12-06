@@ -1,3 +1,4 @@
+import { HOTEL_BOOKING_BUTTON_CLASS, HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { jerusalemStayCardSrcSet } from "@/lib/jerusalem-stay-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
@@ -405,7 +406,7 @@ export function JerusalemHotelTile({
             onClick={() =>
               recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
             }
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={HOTEL_BOOKING_BUTTON_CLASS}
             data-testid="jerusalem-hotel-booking-cta"
             aria-label={
               showArea
@@ -413,7 +414,7 @@ export function JerusalemHotelTile({
                 : `${booking.ctaLabel} for ${hotel.name}`
             }
           >
-            Check rooms & rates <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
+            {HOTEL_BOOKING_LABEL} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>

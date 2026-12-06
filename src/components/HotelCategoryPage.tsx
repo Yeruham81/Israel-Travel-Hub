@@ -39,6 +39,11 @@ export function HotelCategoryPage({
 }) {
   const pageId = `stay-${destination.id}-${g.id}`;
   const practicalExample = categoryDecisionExamples[`${destination.id}:${g.id}`];
+  const categoryOffers = linksForPage(`${pageId}-browse`);
+  const browseOffers =
+    destination.id === "eilat" && !categoryOffers.some((offer) => offer.isAffiliate)
+      ? linksForPage("stay-eilat-browse")
+      : categoryOffers;
   const sections = [
     ["overview", "How to choose"],
     ["compare", "Compare hotels"],
@@ -54,8 +59,7 @@ export function HotelCategoryPage({
   const otherGuides = hotelCategoryGuides.filter(
     (guide) => guide.destinationId === destination.id && guide.id !== g.id,
   );
-  const editorialPath =
-    accommodationEditorial[destination.id as "haifa" | "tiberias" | "deadsea"].path;
+  const editorial = accommodationEditorial[destination.id as keyof typeof accommodationEditorial];
   return (
     <main className="pb-8">
       <GuideHeader
@@ -80,13 +84,15 @@ export function HotelCategoryPage({
           >
             <ArrowLeft className="h-4 w-4" aria-hidden /> Browse all {destination.name} hotels
           </Link>
-          <Link
-            to={editorialPath as LinkProps["to"]}
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2"
-          >
-            Read my full {destination.name} hotel comparison{" "}
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
+          {editorial && (
+            <Link
+              to={editorial.path as LinkProps["to"]}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2"
+            >
+              Read my full {destination.name} hotel comparison{" "}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          )}
         </div>
         <Section id="overview" title={g.overviewTitle} className="scroll-mt-32">
           {g.overview.map((paragraph) => (
@@ -129,7 +135,19 @@ export function HotelCategoryPage({
             {g.shortTitle}: which stay suits you?
           </h2>
           <StayBookingDisclosure />
-          <ul className="mt-6 space-y-5">
+          {destination.id === "eilat" && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              These are my selected {g.shortTitle.toLowerCase()}, not every matching property.{" "}
+              <Link to="/accommodation/eilat/" className="font-semibold text-primary">
+                Browse and filter the full Eilat shortlist
+              </Link>
+              .
+            </p>
+          )}
+          <ul
+            className="mt-6 grid min-w-0 grid-cols-1 auto-rows-fr items-stretch gap-3 min-[360px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
+            data-testid="category-hotel-grid"
+          >
             {g.picks.map((pick) => (
               <StayHotelCard
                 key={pick.hotelId}
@@ -137,6 +155,7 @@ export function HotelCategoryPage({
                 booking={hotelBooking(pick.hotelId)}
                 pageId={pageId}
                 editorial={pick}
+                tile
                 photo={resortHotelPhoto(pick.hotelId)}
               />
             ))}
@@ -165,9 +184,13 @@ export function HotelCategoryPage({
         </Section>
         <ProviderSection
           id="more-stays"
-          title={`Browse more ${g.shortTitle.toLowerCase()}`}
+          title={
+            destination.id === "eilat" && !categoryOffers.some((offer) => offer.isAffiliate)
+              ? "Browse more Eilat stays"
+              : `Browse more ${g.shortTitle.toLowerCase()}`
+          }
           intro="Check the hotel’s location, room and package before booking."
-          links={linksForPage(`${pageId}-browse`)}
+          links={browseOffers}
           pageId={pageId}
         />
         <nav aria-label="Other accommodation styles" className="mt-10 border-t pt-6">
@@ -202,7 +225,10 @@ export function HotelCategoryPage({
             ]),
           ]}
         />
-        <StayPhotoCredits photos={[g.photo]} />
+        <StayPhotoCredits
+          photos={[g.photo]}
+          hotelIds={destination.id === "eilat" ? g.picks.map((pick) => pick.hotelId) : []}
+        />
       </article>
     </main>
   );

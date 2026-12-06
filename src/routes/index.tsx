@@ -21,6 +21,7 @@ import { photoCredits } from "@/data/photoCredits";
 import { GuideCardView as GuideCard } from "@/components/GuideCardView";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { homeCardSrcSet } from "@/lib/home-card-variants";
+import { attractionSrcSet } from "@/lib/attraction-variants";
 
 import { guideDirectory } from "@/data/generated/guide-directory";
 import { isPublisherUrl } from "@/data/site-identity";
@@ -108,6 +109,15 @@ export const accommodationDestinationCards: Card[] = [
       src: "/images/home/accommodation-haifa-ai.webp",
       thumb: "/images/home/accommodation-haifa-ai-tile.webp",
       alt: "AI-generated illustration of Haifa's Bahá'í Gardens and Mediterranean bay",
+    },
+  },
+  {
+    label: "Eilat",
+    text: "Red Sea resorts & all-inclusive hotels",
+    to: "/accommodation/eilat/",
+    img: {
+      src: "/images/attractions/eilat-at-dusk.webp",
+      alt: "Eilat marina and surrounding resort hotels at dusk",
     },
   },
 ];
@@ -266,7 +276,7 @@ export const services: Service[] = [
     eyebrow: "Accommodation",
     tagline: "Find Your Perfect Base",
     title: "Where to Stay in Israel",
-    text: "Choose a base that suits your trip, from historic Jerusalem and Tel Aviv's beachfront to lakeside Galilee hotels and Dead Sea resorts.",
+    text: "Choose a base that suits your trip, from historic Jerusalem and Tel Aviv's beachfront to Galilee, Dead Sea and Red Sea resorts.",
     cards: accommodationDestinationCards,
     hub: { label: "Explore all accommodation", to: "/accommodation/" },
   },
@@ -333,7 +343,7 @@ const transferCardSizes =
 const destinationCardSizes =
   "auto, (min-width: 1152px) 192px, (min-width: 1024px) calc(20vw - 40px), (min-width: 768px) calc(33.33vw - 42px), (min-width: 640px) calc(33.33vw - 34px), calc(50vw - 44px)";
 const accommodationCardSizes =
-  "auto, (min-width: 1280px) 198px, (min-width: 1152px) 339px, (min-width: 1024px) calc(33.33vw - 44px), (min-width: 768px) calc(50vw - 58px), (min-width: 480px) calc(50vw - 45px), calc(100vw - 74px)";
+  "auto, (min-width: 1152px) 339px, (min-width: 1024px) calc(33.33vw - 44px), (min-width: 768px) calc(50vw - 58px), (min-width: 480px) calc(50vw - 45px), calc(100vw - 74px)";
 const shoreCardSizes =
   "auto, (min-width: 1152px) 224px, (min-width: 1024px) calc(21.5vw - 26px), (min-width: 768px) calc(43vw - 44px), (min-width: 480px) calc(43vw - 34px), calc(100vw - 74px)";
 const guideCardSizes =
@@ -341,7 +351,7 @@ const guideCardSizes =
 
 function PhotoCard({ c }: { c: Card }) {
   const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src;
-  const srcSet = homeCardSrcSet(src);
+  const srcSet = homeCardSrcSet(src) ?? attractionSrcSet(src);
   return (
     <Link
       to={c.to}
@@ -655,7 +665,7 @@ function Home() {
             ) : s.id === "accommodation" ? (
               <div>
                 <ul
-                  className="mt-6 grid min-w-0 grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+                  className="mt-6 grid min-w-0 grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3"
                   data-testid={`service-layout-${s.id}`}
                   aria-label="Where to stay in Israel"
                 >

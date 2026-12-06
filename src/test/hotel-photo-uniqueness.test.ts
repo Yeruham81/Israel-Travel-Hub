@@ -6,6 +6,7 @@ import {
   deadSeaHotelRecommendations,
   tiberiasHotelRecommendations,
   haifaHotelRecommendations,
+  eilatHotelRecommendations,
 } from "@/data/registry";
 
 describe("unique hotel photo mapping across all destinations", () => {
@@ -14,23 +15,24 @@ describe("unique hotel photo mapping across all destinations", () => {
     ...deadSeaHotelRecommendations,
     ...tiberiasHotelRecommendations,
     ...haifaHotelRecommendations,
+    ...eilatHotelRecommendations,
   ];
 
-  it("has one dedicated image for each of 93 hotel identities, reused only for that same hotel", () => {
+  it("has one dedicated image for each of 108 hotel identities, reused only for that same hotel", () => {
     expect(cityHotels).toHaveLength(62);
-    expect(resortHotels).toHaveLength(31);
+    expect(resortHotels).toHaveLength(46);
     expect(Object.keys(supplementalHotelPhotos)).toHaveLength(34);
-    expect(Object.keys(resortHotelPhotos)).toHaveLength(31);
+    expect(Object.keys(resortHotelPhotos)).toHaveLength(46);
 
     const entries = [
       ...cityHotels.map((hotel) => ({ hotelId: hotel.id, image: cityHotelPhoto(hotel) })),
       ...resortHotels.map((hotel) => ({ hotelId: hotel.id, image: resortHotelPhoto(hotel.id) })),
     ];
-    expect(entries).toHaveLength(93);
-    expect(new Set(entries.map(({ hotelId }) => hotelId)).size).toBe(93);
+    expect(entries).toHaveLength(108);
+    expect(new Set(entries.map(({ hotelId }) => hotelId)).size).toBe(108);
 
     const assignedPaths = entries.map(({ image }) => image.src);
-    expect(new Set(assignedPaths).size).toBe(93);
+    expect(new Set(assignedPaths).size).toBe(108);
     for (const { hotelId, image } of entries) {
       expect(image.src, hotelId).toMatch(/^(\/|https?:\/\/)/);
       expect(image.alt?.length, hotelId).toBeGreaterThan(12);

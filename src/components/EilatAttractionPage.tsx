@@ -832,6 +832,12 @@ export const eilatDestinationContent: AttractionDestinationContent = {
   ],
   planningLinks: [
     {
+      label: "Hotels in Eilat",
+      to: "/accommodation/eilat/",
+      description: "Compare beach resorts, family hotels and places to stay near Coral Beach",
+      icon: "region",
+    },
+    {
       label: "Eilat & Red Sea tours",
       to: "/tours/eilat-red-sea/",
       description: "Snorkeling, boats and desert activities",
@@ -860,12 +866,6 @@ export const eilatDestinationContent: AttractionDestinationContent = {
       to: "/travel-blog/israel-itinerary-10-days/",
       description: "Include Eilat in a longer trip",
       icon: "itinerary",
-    },
-    {
-      label: "Airport transfer services",
-      to: "/airport-transfers/",
-      description: "Arrange a private arrival or onward transfer",
-      icon: "arrival",
     },
   ],
   photoCredits: [

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 
 const read = (path: string) => readFileSync(path, "utf8");
 
@@ -72,6 +73,9 @@ describe("whole-card editorial navigation without redundant CTA footers", () => 
   it("preserves separate booking and contact actions", () => {
     expect(read("src/components/ChristianToursGuide.tsx")).toContain("Read related guide");
     expect(read("src/routes/private-driver-in-israel.tsx")).toContain("Get a quote");
-    expect(read("src/components/HaifaHotelEditorialGuide.tsx")).toContain("Check rooms & rates");
+    const hotelGuide = read("src/components/HaifaHotelEditorialGuide.tsx");
+    expect(HOTEL_BOOKING_LABEL).toBe("Check rooms & rates");
+    expect(hotelGuide).toContain("{HOTEL_BOOKING_LABEL}");
+    expect(hotelGuide).toContain("hotelAffiliateUrl(booking, pageId, hotel.id)");
   });
 });

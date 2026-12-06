@@ -1,7 +1,10 @@
+import { HOTEL_BOOKING_BUTTON_CLASS } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
-import { Building2, ExternalLink } from "lucide-react";
+import { Building2, ExternalLink, MapPin } from "lucide-react";
+import { hotelGoogleMapsUrl } from "@/lib/hotel-google-maps";
+import type { ResortHotelFacts } from "@/data/registry";
 import type { HotelIllustration } from "@/data/telAvivHotelPhotos";
 import { getSource, type HotelRecommendation, type ProviderLink } from "@/data/registry";
 import { isPublisherUrl } from "@/data/site-identity";
@@ -18,6 +21,8 @@ export function StayHotelCard({
   tile = false,
   photo,
   fallbackPhoto,
+  details,
+  location,
 }: {
   hotel: HotelRecommendation;
   booking: ProviderLink | undefined;
@@ -27,6 +32,8 @@ export function StayHotelCard({
   tile?: boolean;
   photo?: HotelIllustration | undefined;
   fallbackPhoto?: { src: string; alt: string } | undefined;
+  details?: ResortHotelFacts;
+  location?: string | undefined;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const notice = activeHotelNotice(hotel);
@@ -35,11 +42,11 @@ export function StayHotelCard({
     return (
       <li
         id={`hotel-${hotel.id}`}
-        className="flex min-w-0 scroll-mt-32 flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-primary/60"
+        className="group flex h-full min-w-0 scroll-mt-32 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
         data-testid="hotel-recommendation"
       >
         {photo && (
-          <div className="overflow-hidden bg-muted">
+          <div className="relative w-full overflow-hidden bg-muted">
             <HeavyResponsiveImage
               src={imageFailed ? fallbackPhoto?.src || photo.src : photo.src}
               srcSet={sharedCardSrcSet(imageFailed ? fallbackPhoto?.src || photo.src : photo.src)}
@@ -53,22 +60,53 @@ export function StayHotelCard({
                 if (!imageFailed) setImageFailed(true);
               }}
               data-testid="hotel-illustration"
-              className="aspect-[16/10] w-full bg-secondary object-cover"
+              className="aspect-[16/9] w-full object-cover"
             />
           </div>
         )}
-        <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <div className="flex min-w-0 flex-1 flex-col px-4 pb-3 pt-4">
           <p className="text-xs font-medium text-primary">{hotel.style}</p>
-          <h3 className="mt-1.5 text-xl font-semibold leading-snug">{hotel.name}</h3>
+          <h3 className="mt-1.5 text-lg font-semibold leading-snug">{hotel.name}</h3>
+          {(details || location) && (
+            <p
+              className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground"
+              data-testid="hotel-card-location"
+            >
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+              {details?.location || location}
+            </p>
+          )}
+          {details && (
+            <a
+              href={hotelGoogleMapsUrl(hotel)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1.5 inline-flex w-fit items-center gap-1 text-xs font-medium text-primary no-underline hover:text-primary/80"
+              data-testid="hotel-location-link"
+            >
+              View location on Google Maps
+            </a>
+          )}
           <p
-            className="mt-3 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground"
+            className={`mt-2 text-sm leading-relaxed text-muted-foreground ${editorial ? "" : "line-clamp-2"}`}
             data-testid="hotel-short-description"
           >
             {editorial?.summary || hotel.summary}
           </p>
-          <p className="mt-3 text-sm leading-snug" data-testid="hotel-best-for">
+          <p className="mt-2 text-sm leading-snug" data-testid="hotel-best-for">
             <span className="font-semibold">Best for:</span> {editorial?.bestFor || hotel.bestFor}
           </p>
+          {details && (
+            <p className="mt-2 text-sm leading-snug text-muted-foreground">
+              <strong className="text-foreground">Beach access:</strong> {details.beach}
+            </p>
+          )}
+          {editorial?.watch && (
+            <p className="mt-3 text-sm leading-snug text-muted-foreground">
+              <span className="font-semibold text-foreground">Check before booking:</span>{" "}
+              {editorial.watch}
+            </p>
+          )}
           {notice && (
             <p
               className="mt-3 rounded-lg border border-primary/25 bg-secondary/70 p-3 text-xs leading-relaxed"
@@ -79,7 +117,7 @@ export function StayHotelCard({
           )}
         </div>
         {booking && (
-          <div className="border-t bg-secondary/40 p-3.5">
+          <div className="mt-auto border-t bg-secondary/20 px-3 py-3 sm:px-4">
             <a
               href={hotelAffiliateUrl(booking, pageId, hotel.id)}
               target="_blank"
@@ -87,7 +125,7 @@ export function StayHotelCard({
               onClick={() =>
                 recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
               }
-              className="btn btn-primary flex w-full items-center justify-center gap-2 text-center"
+              className={HOTEL_BOOKING_BUTTON_CLASS}
               aria-label={`${booking.ctaLabel} for ${hotel.name}`}
             >
               {booking.ctaLabel} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
@@ -186,7 +224,7 @@ export function StayHotelCard({
             onClick={() =>
               recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
             }
-            className="btn btn-primary"
+            className={`${HOTEL_BOOKING_BUTTON_CLASS} sm:w-auto`}
             aria-label={`${booking.ctaLabel} for ${hotel.name}`}
           >
             {booking.ctaLabel} <span className="sr-only"> (opens in a new tab)</span>

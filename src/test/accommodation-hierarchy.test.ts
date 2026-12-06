@@ -10,6 +10,7 @@ import {
   deadSeaStayGuide,
 } from "@/data/content";
 import { accommodationEditorial } from "@/data/accommodationEditorial";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
 import { hotelsForArea, linksForPage } from "@/data/registry";
 import { hotelAffiliateUrl } from "@/lib/hotel-affiliate";
 
@@ -20,13 +21,12 @@ describe("planning guides and accommodation hierarchy", () => {
     ["haifa", "haifa", haifaStayGuide],
     ["tiberias", "tiberias", tiberiasStayGuide],
     ["deadsea", "dead-sea", deadSeaStayGuide],
+    ["eilat", "eilat", eilatStayGuide],
   ] as const;
-  it("keeps the five information guides separate from five booking destinations", () => {
-    expect(
-      accommodationDestinations
-        .filter((d) => d.id !== "eilat")
-        .map((d) => ("to" in d ? d.to : null)),
-    ).toEqual(pages.map((p) => "/accommodation/" + p[1] + "/"));
+  it("keeps the six information guides separate from six booking destinations", () => {
+    expect(accommodationDestinations.map((d) => ("to" in d ? d.to : null))).toEqual(
+      pages.map((p) => "/accommodation/" + p[1] + "/"),
+    );
     for (const [id, slug, g] of pages) {
       expect(g.path).toBe("/accommodation/" + slug + "/");
       expect(accommodationEditorial[id].path).toMatch(/^\/travel-blog\//);
@@ -39,10 +39,10 @@ describe("planning guides and accommodation hierarchy", () => {
       ...neighborhoodGuidesForCity("telaviv"),
       ...hotelCategoryGuides,
     ];
-    expect(nested).toHaveLength(20);
+    expect(nested).toHaveLength(23);
     for (const guide of nested) {
       expect(guide.path).toMatch(
-        /^\/accommodation\/(jerusalem|tel-aviv|haifa|tiberias|dead-sea)\/[a-z0-9-]+\/$/,
+        /^\/accommodation\/(jerusalem|tel-aviv|haifa|tiberias|dead-sea|eilat)\/[a-z0-9-]+\/$/,
       );
       expect(guide.path).not.toMatch(/-hotels\/$/);
       expect(

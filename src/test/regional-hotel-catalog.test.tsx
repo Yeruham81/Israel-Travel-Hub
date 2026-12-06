@@ -3,6 +3,8 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HotelDestinationPage } from "@/components/HotelDestinationPage";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { eilatFeaturedHotelIds, eilatHotelData } from "@/data/eilatHotelData";
 import { regionalHotelAreas } from "@/components/ResortHotelBrowser";
 import {
   deadSeaStayGuide,
@@ -160,4 +162,71 @@ it("keeps every style mapped once and exactly three location zones in all region
       new Set(officialIds),
     );
   }
+});
+
+describe("Eilat accommodation", () => {
+  it("shows six selected properties and expands to 15 distinct hotels", () => {
+    const { container } = render(<HotelDestinationPage guide={eilatStayGuide} />);
+    expect(container.querySelector("#guide img")).toBeInTheDocument();
+    expect(screen.getByTestId("regional-editorial-guide-link")).toHaveAttribute(
+      "href",
+      "/travel-blog/best-hotels-in-eilat/",
+    );
+    expect(screen.getByTestId("stay-category-grid")).toHaveClass("lg:grid-cols-3");
+    expect(screen.getByTestId("stay-location-grid")).toHaveClass("sm:grid-cols-2");
+    expect(screen.getByTestId("stay-location-grid").children).toHaveLength(4);
+    const catalog = screen.getByTestId("regional-hotel-browser");
+    const ids = () =>
+      within(catalog)
+        .getAllByTestId("hotel-recommendation")
+        .map((card) => card.id.replace(/^hotel-/, ""));
+    expect(new Set(ids())).toEqual(new Set(eilatFeaturedHotelIds));
+    expect(screen.getByTestId("regional-hotel-grid")).toHaveClass(
+      "min-[360px]:grid-cols-2",
+      "lg:grid-cols-3",
+    );
+    expect(within(catalog).getAllByTestId("hotel-card-location")).toHaveLength(6);
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
+    expect(ids()).toHaveLength(15);
+    expect(new Set(ids())).toEqual(new Set(eilatHotelData.map((hotel) => hotel.id)));
+    const photos = within(catalog).getAllByTestId("hotel-illustration");
+    expect(photos).toHaveLength(15);
+    expect(new Set(photos.map((photo) => photo.getAttribute("src"))).size).toBe(15);
+    for (const hotel of eilatHotelData) {
+      const booking = hotelBooking(hotel.id)!;
+      expect(
+        within(catalog).getByRole("link", { name: `${booking.ctaLabel} for ${hotel.name}` }),
+      ).toHaveAttribute("href", hotelAffiliateUrl(booking, "stay-eilat", hotel.id));
+    }
+  });
+
+  it("expands, filters, resets and sorts all Eilat properties", () => {
+    render(<HotelDestinationPage guide={eilatStayGuide} />);
+    const catalog = screen.getByTestId("regional-hotel-browser");
+    const cards = () => within(catalog).getAllByTestId("hotel-recommendation");
+    expect(catalog).toHaveAttribute("data-controls-ready", "true");
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
+    expect(cards()).toHaveLength(15);
+    fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive" }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Coral Beach & South Coast" }));
+    expect(cards()).toHaveLength(2);
+    fireEvent.click(within(catalog).getByRole("button", { name: "View all Eilat hotels" }));
+    expect(cards()).toHaveLength(6);
+    fireEvent.change(within(catalog).getByLabelText("Sort hotels"), { target: { value: "name" } });
+    expect(cards()).toHaveLength(15);
+    const names = cards().map((card) => within(card).getByRole("heading").textContent!);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
+
+  it("intersects overlapping style groups with location filters without duplicate hotels", () => {
+    render(<HotelDestinationPage guide={eilatStayGuide} />);
+    const catalog = screen.getByTestId("regional-hotel-browser");
+    fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive" }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Coral Beach & South Coast" }));
+    const ids = within(catalog)
+      .getAllByTestId("hotel-recommendation")
+      .map((card) => card.id);
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids)).toEqual(new Set(["hotel-u-coral-beach-club-eilat", "hotel-orchid-eilat"]));
+  });
 });

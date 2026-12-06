@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { services, homeGuideCards } from "@/routes/index";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { homeCardSrcSet } from "@/lib/home-card-variants";
+import { attractionSrcSet } from "@/lib/attraction-variants";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf-8");
 const bytes = (p: string) => statSync(resolve(process.cwd(), p)).size;
@@ -229,7 +230,7 @@ describe("home mobile performance optimizations", () => {
     expect(home).toContain("guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src");
     expect(home).not.toContain("c.img.tile ?? c.img.src");
     expect(home).toContain("xl:aspect-[6/5]");
-    expect(home).toContain("min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5");
+    expect(home).toContain("min-[480px]:grid-cols-2 lg:grid-cols-3");
   });
 
   it("keeps homepage service images and cards within the mobile grid even if an image fails", () => {
@@ -340,7 +341,7 @@ describe("home mobile performance optimizations", () => {
     expect(homepage).toContain("benGurionApronPhotoMobile");
   });
 
-  it("provides responsive candidates for all 29 homepage card photos without replacing the canonical image", () => {
+  it("provides responsive candidates for all 30 homepage card placements without replacing the canonical image", () => {
     const sources = [
       ...services.flatMap((service) =>
         service.cards.map((card) =>
@@ -351,9 +352,16 @@ describe("home mobile performance optimizations", () => {
       ),
       ...[...homeGuideCards.first, ...homeGuideCards.second].map((guide) => guide.photo?.src),
     ];
-    expect(sources).toHaveLength(29);
+    expect(sources).toHaveLength(30);
+    expect(new Set(sources).size).toBe(30);
     for (const src of sources) {
       expect(src).toBeTruthy();
+      if (src === "/images/attractions/eilat-at-dusk.webp") {
+        const candidates = attractionSrcSet(src);
+        expect(candidates).toMatch(/448w/);
+        expect(candidates).toMatch(/755w/);
+        continue;
+      }
       const candidates = homeCardSrcSet(src!);
       expect(candidates, src).toBeTruthy();
       expect(candidates).toMatch(/320w/);
@@ -385,6 +393,35 @@ describe("home mobile performance optimizations", () => {
         expect(variant.psnr).toBeGreaterThanOrEqual(32);
         expect(variant.ssim).toBeGreaterThanOrEqual(0.96);
       }
+    }
+  });
+
+  it("reuses the audited Eilat marina derivatives without creating duplicate image files", () => {
+    const report = JSON.parse(read("docs/ATTRACTION_IMAGE_REPORT.json")) as {
+      sources: {
+        source: string;
+        sourceBytes: number;
+        sourceSha256: string;
+        variants: { path: string; width: number; bytes: number; psnr: number; ssim: number }[];
+      }[];
+    };
+    const source = report.sources.find(
+      (item) => item.source === "public/images/attractions/eilat-at-dusk.webp",
+    );
+    if (!source) throw new Error("Missing Eilat marina image audit");
+    expect(bytes(source.source)).toBe(source.sourceBytes);
+    expect(createHash("sha256").update(readFileSync(source.source)).digest("hex")).toBe(
+      source.sourceSha256,
+    );
+    expect(source.variants.map((variant) => variant.width)).toEqual([448, 755]);
+    for (const variant of source.variants) {
+      expect(bytes(variant.path)).toBe(variant.bytes);
+      expect(variant.bytes).toBeLessThan(source.sourceBytes);
+      expect(variant.psnr).toBeGreaterThanOrEqual(32);
+      expect(variant.ssim).toBeGreaterThanOrEqual(0.96);
+      expect(attractionSrcSet("/images/attractions/eilat-at-dusk.webp")).toContain(
+        variant.path.replace(/^public/, "") + " " + variant.width + "w",
+      );
     }
   });
 
