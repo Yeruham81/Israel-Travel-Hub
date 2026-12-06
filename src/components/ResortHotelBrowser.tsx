@@ -266,7 +266,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
               booking={hotelBooking(id)}
               pageId={`stay-${g.id}`}
               tile
-              photo={g.id === "eilat" ? undefined : resortHotelPhoto(id)}
+              photo={resortHotelPhoto(id)}
             />
           ))}
         </ul>

@@ -176,6 +176,9 @@ describe("Eilat accommodation", () => {
     fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
     expect(ids()).toHaveLength(15);
     expect(new Set(ids())).toEqual(new Set(eilatHotelData.map((hotel) => hotel.id)));
+    const photos = within(catalog).getAllByTestId("hotel-illustration");
+    expect(photos).toHaveLength(15);
+    expect(new Set(photos.map((photo) => photo.getAttribute("src"))).size).toBe(15);
     for (const hotel of eilatHotelData) {
       const booking = hotelBooking(hotel.id)!;
       expect(

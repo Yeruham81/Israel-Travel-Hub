@@ -103,7 +103,8 @@ export const eilatStayGuide: HotelStayDestination = {
         .filter((hotel) => hotel.styles.some((tag) => tag === style.title))
         .map((hotel) => hotel.id),
       photo:
-        category?.photo ?? (style.id === "diving" ? eilatStayPhotos.reef : eilatStayPhotos.waterfront),
+        category?.photo ??
+        (style.id === "diving" ? eilatStayPhotos.reef : eilatStayPhotos.waterfront),
       ...(category ? { guidePath: category.path, guideLabel: category.shortTitle } : {}),
     };
   }),

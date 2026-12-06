@@ -142,7 +142,7 @@ export function HotelCategoryPage({
                 booking={hotelBooking(pick.hotelId)}
                 pageId={pageId}
                 editorial={pick}
-                photo={destination.id === "eilat" ? undefined : resortHotelPhoto(pick.hotelId)}
+                photo={resortHotelPhoto(pick.hotelId)}
               />
             ))}
           </ul>
@@ -171,7 +171,9 @@ export function HotelCategoryPage({
         <ProviderSection
           id="more-stays"
           title={
-            destination.id === "eilat" ? "Browse more Eilat stays" : `Browse more ${g.shortTitle.toLowerCase()}`
+            destination.id === "eilat"
+              ? "Browse more Eilat stays"
+              : `Browse more ${g.shortTitle.toLowerCase()}`
           }
           intro="Check the hotel’s location, room and package before booking."
           links={linksForPage(

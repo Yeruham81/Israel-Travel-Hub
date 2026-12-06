@@ -1,8 +1,8 @@
 /**
- * Unique, local photo per listed Haifa, Tiberias and Dead Sea property.
+ * Unique, local photo per listed Haifa, Tiberias, Dead Sea and Eilat property.
  * Files in /images/hotel-cards/ are reused from the publisher's connected
  * image library. Their presence is not proof that they show the named hotel:
- * all cards clearly label these images as illustrative.
+ * use accurate area descriptions rather than identifying unverified hotel buildings.
  * Never link to a private Google Drive image in public HTML.
  */
 import type { HotelIllustration } from "@/data/telAvivHotelPhotos";
@@ -13,6 +13,8 @@ import deadSeaLandscape from "@/assets/dead-sea/landscape.webp";
 import deadSeaSunbedsPhoto from "@/assets/dead-sea/sunbeds.webp";
 import deadSeaSaltShore from "@/assets/guides/dead-sea-excursions/dead-sea-salt-shore.webp";
 import deadSeaSaltIsland from "@/assets/guides/dead-sea-salt-island.webp";
+import eilatReef from "@/assets/eilat/coral-reef.webp";
+import timnaPark from "@/assets/home/timna-park-feature-optimized.webp";
 
 const library = (filename: string, alt: string): HotelIllustration => ({
   src: `/images/hotel-cards/${filename}`,
@@ -113,6 +115,61 @@ export const resortHotelPhotos: Record<string, HotelIllustration> = {
   ),
   "ds-ein-gedi": library("ds-ein-gedi.jpg", "Nature reserve scenery near Ein Gedi accommodation"),
   "ds-hi-ein-gedi": library("ds-hi-ein-gedi.jpg", "Illustrative hostel accommodation at Ein Gedi"),
+
+  "dan-eilat": local(
+    "/images/eilat-stays/north-beach.webp",
+    "Eilat's North Beach, coastal hotels and swimmers",
+  ),
+  "royal-beach-eilat": local(
+    "/images/attractions/eilat-at-dusk.webp",
+    "Eilat marina and waterfront hotels at dusk",
+  ),
+  "herods-palace-eilat": local(
+    "/images/eilat-stays/marina-overview.webp",
+    "Eilat marina and resort district seen from above",
+  ),
+  "herods-vitalis-eilat": local(
+    "/images/attractions/eilat-mountains-tour.webp",
+    "Eilat and the Red Sea seen from the surrounding mountains",
+  ),
+  "queen-of-sheba-eilat": local(
+    "/images/eilat-stays/marina-daylight.webp",
+    "Boats in Eilat marina with hotels and mountains beyond",
+  ),
+  "king-solomon-eilat": local(
+    "/images/attractions/eilat-water-sports.webp",
+    "Boats on the lagoon in Eilat's northern hotel district",
+  ),
+  "royal-garden-eilat": local(
+    "/images/attractions/eilat-botanical-garden.webp",
+    "Green gardens and desert plants in Eilat",
+  ),
+  "leonardo-club-eilat": local(
+    "/images/attractions/eilat.webp",
+    "Shaded beach and swimming in the Red Sea at Eilat",
+  ),
+  "lagoona-eilat": local(
+    "/images/attractions/eilat-glass-bottom-boat.webp",
+    "Sightseeing boat on the Red Sea at Eilat",
+  ),
+  "u-coral-beach-club-eilat": local(
+    "/images/attractions/eilat-coral-beach.webp",
+    "Turquoise water and mountains along Eilat's southern coast",
+  ),
+  "herbert-samuel-reef-eilat": local(
+    "/images/attractions/eilat-snorkeling-coral.webp",
+    "Colorful marine life in the Red Sea",
+  ),
+  "yam-suf-eilat": local(eilatReef, "Coral formations beneath the Red Sea at Eilat"),
+  "orchid-eilat": local(
+    "/images/attractions/eilat-underwater-observatory.webp",
+    "Underwater Observatory and mountains on Eilat's southern coast",
+  ),
+  "sahara-hotel-eilat": local(
+    "/images/attractions/eilat-birdwatching-park.webp",
+    "Wooden footbridge and ponds at the Eilat birdwatching park",
+  ),
+  "abraham-eilat": local(timnaPark, "Sandstone formations in Timna Park near Eilat"),
 };
 
 export function resortHotelPhoto(id: string): HotelIllustration {

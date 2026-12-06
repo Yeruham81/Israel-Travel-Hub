@@ -243,10 +243,16 @@ export const eilatCategoryGuides: HotelCategoryGuide[] = [
       { key: "beach", label: "Beach location" },
     ],
     picks: [
-      pick("leonardo-club-eilat", "Confirm water-slide hours and the meals and drinks in your rate."),
+      pick(
+        "leonardo-club-eilat",
+        "Confirm water-slide hours and the meals and drinks in your rate.",
+      ),
       pick("lagoona-eilat", "Check snack service, package hours and the route to North Beach."),
       pick("u-coral-beach-club-eilat", "Confirm which beach activities and sports are included."),
-      pick("orchid-eilat", "Verify that your rate includes the advertised package and check hillside access."),
+      pick(
+        "orchid-eilat",
+        "Verify that your rate includes the advertised package and check hillside access.",
+      ),
     ],
     detailTitle: "What does your all-inclusive rate cover?",
     details: [
