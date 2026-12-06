@@ -32,10 +32,12 @@ export function StayComparison({
   hotelIds,
   columns,
   caption,
+  showBestFor = false,
 }: {
   hotelIds: string[];
   columns: { key: keyof ResortHotelFacts; label: string }[];
   caption: string;
+  showBestFor?: boolean;
 }) {
   return (
     <div
@@ -51,6 +53,11 @@ export function StayComparison({
             <th scope="col" className="px-4 py-3 font-semibold">
               Place to stay
             </th>
+            {showBestFor && (
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Best for
+              </th>
+            )}
             {columns.map((column) => (
               <th key={column.key} scope="col" className="px-4 py-3 font-semibold">
                 {column.label}
@@ -70,10 +77,15 @@ export function StayComparison({
                   >
                     {hotel.name}
                   </a>
-                  <span className="mt-1 block text-xs font-normal text-muted-foreground">
-                    {hotel.style}
-                  </span>
+                  {!showBestFor && (
+                    <span className="mt-1 block text-xs font-normal text-muted-foreground">
+                      {hotel.style}
+                    </span>
+                  )}
                 </th>
+                {showBestFor && (
+                  <td className="min-w-40 px-4 py-4 align-top leading-relaxed">{hotel.bestFor}</td>
+                )}
                 {columns.map((column) => (
                   <td
                     key={column.key}
@@ -144,26 +156,32 @@ export function StayBookingDisclosure({
 export function StayBrowseLink({
   link,
   pageId,
+  label,
+  presentation = "default",
 }: {
   link: ProviderLink | undefined;
   pageId: string;
+  label?: string | undefined;
+  presentation?: "default" | "category" | "city";
 }) {
   if (!link) return null;
+  const buttonClass =
+    presentation === "category"
+      ? "inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-center text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      : "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/40 bg-card px-4 py-2 text-center text-sm font-semibold text-primary";
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-3">
+    <div className={presentation === "category" ? "mt-6 flex justify-center" : ""}>
       <a
         href={hotelBrowseAffiliateUrl(link, pageId)}
         target="_blank"
         rel={relFor(link.isAffiliate)}
         onClick={() => recordOutboundClick({ pageId, productId: link.id, offerId: link.id })}
-        className="btn btn-outline"
+        className={buttonClass}
+        data-testid="hotel-browse-link"
       >
-        {link.title} <ExternalLink className="h-4 w-4" aria-hidden />
+        {label ?? link.title} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
-      <p className="text-xs text-muted-foreground">
-        Enter dates on {link.providerName} and confirm the location.
-      </p>
     </div>
   );
 }

@@ -81,10 +81,11 @@ export function StayHotelCard({
               href={hotelGoogleMapsUrl(hotel)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1.5 inline-flex w-fit items-center gap-1 text-xs font-medium text-primary no-underline hover:text-primary/80"
+              aria-label={`View location of ${hotel.name} on Google Maps (opens in a new tab)`}
+              className="mt-1.5 inline-flex w-fit items-center gap-1 text-xs font-medium text-primary underline underline-offset-2 hover:text-primary/80"
               data-testid="hotel-location-link"
             >
-              View location on Google Maps
+              View location on Google Maps <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             </a>
           )}
           <p

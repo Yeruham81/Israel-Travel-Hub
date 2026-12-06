@@ -1,5 +1,5 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Lightbulb, MapPin } from "lucide-react";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { AreaMap } from "@/components/AreaMap";
 import { GuideHeader, OnThisPage, Section, FaqList, SourceList } from "@/components/Guide";
@@ -8,7 +8,6 @@ import { StayBookingChecklist } from "@/components/StayBookingChecklist";
 import { StayHotelCard } from "@/components/StayHotelCard";
 import { StayTripLinks } from "@/components/StayTripLinks";
 import {
-  StayBookingDisclosure,
   StayBrowseLink,
   StayComparison,
   StayPhotoCredits,
@@ -42,8 +41,9 @@ export const eilatEditorialGroups = [
   {
     id: "luxury",
     title: "Luxury resorts & spa retreats",
+    teaser: "Seafront resorts and a quiet adults-only retreat",
     advice:
-      "For an upscale North Beach holiday, compare Dan Eilat, Royal Beach, Herods Palace and Queen of Sheba. Herods Vitalis is a quieter adults-only option.",
+      "Dan Eilat, Royal Beach, Herods Palace and Queen of Sheba offer a classic North Beach resort holiday. Herods Vitalis is my choice to consider for a quieter spa break without children.",
     hotelIds: [
       "dan-eilat",
       "royal-beach-eilat",
@@ -55,76 +55,92 @@ export const eilatEditorialGroups = [
   {
     id: "family",
     title: "Family resorts & suites",
+    teaser: "Water attractions, family rooms and spacious suites",
     advice:
-      "King Solomon is worth considering for family activities, while Royal Garden is a suite-style option. Compare room layouts, beds and meal plans before booking.",
+      "King Solomon suits families who enjoy organized activities and water attractions. Royal Garden is a good alternative when separate sleeping areas and more flexible mealtimes matter.",
     hotelIds: ["king-solomon-eilat", "royal-garden-eilat"],
   },
   {
     id: "all-inclusive",
     title: "All-inclusive holidays",
+    teaser: "Resort holidays with meals and entertainment",
     advice:
-      "Leonardo Club and Lagoona suit a central resort holiday. U Coral Beach Club and Orchid Eilat offer southern-coast alternatives; check the actual package available for your dates.",
+      "Leonardo Club and Lagoona are convenient for a holiday near the marina. U Coral Beach Club suits an active beach holiday, while Orchid offers a hillside resort setting opposite Coral Beach.",
     hotelIds: ["leonardo-club-eilat", "lagoona-eilat", "u-coral-beach-club-eilat", "orchid-eilat"],
   },
   {
     id: "diving",
     title: "Coral Beach & quieter coastal stays",
+    teaser: "Diving, snorkeling and a quieter stretch of coast",
     advice:
-      "Herbert Samuel Reef and Yam Suf suit visitors who prefer the southern shore and marine attractions to the busier northern promenade.",
+      "Herbert Samuel Reef and Yam Suf are well placed for exploring the southern coast and the Red Sea rather than spending most evenings on the northern promenade.",
     hotelIds: ["herbert-samuel-reef-eilat", "yam-suf-eilat"],
   },
   {
     id: "value",
     title: "Budget & independent stays",
+    teaser: "Affordable rooms and independent city stays",
     advice:
-      "Sahara Hotel offers a city base, while Abraham Eilat has private rooms and hostel accommodation. Compare the full cost of meals and transport.",
+      "Sahara Hotel offers a straightforward city base, while Abraham Eilat has private rooms, dormitories and communal areas. Both suit travelers who spend most of the day away from their hotel.",
     hotelIds: ["sahara-hotel-eilat", "abraham-eilat"],
   },
 ];
 
 const editorialDescriptions: Record<string, string> = {
-  "dan-eilat":
-    "Choose this resort if the beach and the hotel's pool facilities will be central to your stay.",
-  "royal-beach-eilat":
-    "A premium North Beach base for travelers who want resort comforts within reach of the promenade.",
+  "dan-eilat": "A large North Beach resort with extensive pools, family facilities and a spa.",
+  "royal-beach-eilat": "An upscale seaside resort with pools, dining and access to the promenade.",
   "herods-palace-eilat":
-    "Worth comparing for a family celebration with time set aside for the pools and resort dining.",
+    "A grand waterfront resort with swimming pools and facilities for families.",
   "herods-vitalis-eilat":
-    "My quieter alternative to the large resorts for a wellness-focused adult break.",
+    "An adults-only spa retreat within the Herods complex, with a quieter atmosphere.",
   "queen-of-sheba-eilat":
-    "A central choice when dining out, shopping and walking around the marina matter as much as pool time.",
+    "A landmark hotel near the marina, shops and restaurants, within walking distance of the beach.",
   "king-solomon-eilat":
-    "Consider this option when the children's resort activities are a major part of the holiday.",
+    "A lagoon-side family resort with a children's program and a water complex.",
   "royal-garden-eilat":
-    "A useful option for families who value a suite layout and more flexible daily routines.",
+    "An all-suite resort with landscaped pools, within walking distance of North Beach.",
   "leonardo-club-eilat":
-    "Consider the resort if you expect to spend most of your days around its pools and entertainment.",
+    "An all-inclusive family resort with water slides, pools and children's entertainment.",
   "lagoona-eilat":
-    "Compare this inclusive stay when you also want to explore the northern promenade on foot.",
+    "An all-inclusive hotel near the marina, convenient for both resort days and evening walks.",
   "u-coral-beach-club-eilat":
-    "A southern-coast option for guests who prefer a largely self-contained beach holiday.",
+    "A southern-coast resort with beach sports, entertainment and all-inclusive dining.",
   "orchid-eilat":
-    "A hillside alternative for visitors who value a distinctive resort setting over immediate access to the city center.",
+    "A Thai-inspired hillside resort with tropical-style rooms and villas overlooking the Red Sea.",
   "herbert-samuel-reef-eilat":
-    "Consider this quieter coastal base for a holiday built around the Red Sea rather than central shopping.",
-  "yam-suf-eilat":
-    "Worth comparing when diving or snorkeling is a central reason for visiting Eilat.",
-  "sahara-hotel-eilat":
-    "A practical independent base for travelers who expect to spend their days exploring rather than using resort facilities.",
-  "abraham-eilat":
-    "Consider this social accommodation if communal spaces and the choice of private or shared rooms appeal to you.",
+    "A relaxed hotel on Almog Beach, away from the busy northern resort district.",
+  "yam-suf-eilat": "A hotel near Coral Beach with swimming pools and the Manta diving center.",
+  "sahara-hotel-eilat": "A straightforward city hotel for travelers exploring Eilat independently.",
+  "abraham-eilat": "A sociable hostel with private rooms, dormitories and communal spaces.",
 };
 
-const groupTips: Record<string, string> = {
-  luxury:
-    "Compare your room view, guest eligibility and spa access before paying extra for a premium room.",
-  family: "Check actual bed arrangements and pool rules before choosing a suite or family room.",
-  "all-inclusive":
-    "Compare the same guest ages and dates; ask which meals, drinks and activities are included.",
-  diving:
-    "Allow time for travel into town and check diving schedules and beach entry arrangements.",
-  value:
-    "Add meals and transport to the room rate, and choose a private room or shared accommodation deliberately.",
+const groupTips: Record<string, { title: string; text: string }> = {
+  luxury: {
+    title: "Resort or spa retreat?",
+    text: "Families can enjoy the larger North Beach resorts; couples seeking peace and quiet may prefer the adults-only Vitalis.",
+  },
+  family: {
+    title: "Suites or family activities?",
+    text: "A suite at Royal Garden may give families more room to relax, while King Solomon is better suited to a holiday centered on children's activities.",
+  },
+  "all-inclusive": {
+    title: "North Beach or the southern coast?",
+    text: "A central resort makes evening walks and shopping easy. The southern coast suits guests who prefer spending their holiday near the sea.",
+  },
+  diving: {
+    title: "Plan your days around the reef",
+    text: "Staying on the southern coast saves repeated trips from North Beach if you intend to dive or snorkel most days.",
+  },
+  value: {
+    title: "Save on the room, not the holiday",
+    text: "A city-center hotel can offer good value if you plan to eat out and explore. Allow for the cost of getting to the beaches.",
+  },
+};
+
+const browseLabels: Record<string, string> = {
+  luxury: "Browse more luxury hotels",
+  family: "Browse more family hotels",
+  "all-inclusive": "Browse more all-inclusive hotels",
 };
 
 export function EilatHotelEditorialGuide() {
@@ -145,11 +161,9 @@ export function EilatHotelEditorialGuide() {
         checkedAt={guide.reviewedAt}
       />
       <OnThisPage sections={sections} />
-      <article className="mx-auto max-w-5xl px-4 [&_a]:no-underline">
+      <article className="mx-auto max-w-5xl px-4">
         <Section id="choose" title="Which Eilat hotel suits your trip?" className="scroll-mt-32">
-          {guide.overview.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <p>{guide.overview[0]}</p>
           <Link
             to="/accommodation/eilat/"
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:border-primary/60 hover:bg-secondary"
@@ -167,7 +181,7 @@ export function EilatHotelEditorialGuide() {
                 <a
                   key={group.id}
                   href={"#group-" + group.id}
-                  className={`group flex min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm no-underline transition-all hover:border-primary/60 hover:shadow-md ${featured ? "flex-col min-[360px]:col-span-2 sm:flex-row" : "flex-col"}`}
+                  className={`editorial-card-link group flex min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm no-underline transition-all hover:border-primary/60 hover:shadow-md ${featured ? "flex-col min-[360px]:col-span-2 sm:flex-row" : "flex-col"}`}
                   data-testid="eilat-category-card"
                 >
                   <GuideResponsiveImage
@@ -184,25 +198,34 @@ export function EilatHotelEditorialGuide() {
                       {group.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {group.advice}
+                      {group.teaser}
                     </p>
                   </div>
                 </a>
               );
             })}
           </div>
-          <p className="mt-5">{info.tip}</p>
+          <aside className="mt-6 flex gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-sm leading-relaxed dark:border-amber-900/50 dark:bg-amber-950/20">
+            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
+            <p>
+              For a first visit with children, I would start around North Beach or the marina. If
+              the coral reef is the main reason for your trip, choose the southern coast instead.
+            </p>
+          </aside>
         </Section>
-        <Section id="compare" title="15 Eilat hotels at a glance" className="scroll-mt-32">
+        <Section id="compare" title="Eilat hotels at a glance" className="scroll-mt-32">
           <StayComparison
             hotelIds={hotelIds}
             columns={guide.comparison}
             caption="Compare 15 selected Eilat hotels"
+            showBestFor
           />
         </Section>
-        <section id="hotels" className="mt-14 scroll-mt-32">
-          <h2 className="text-3xl">My recommended Eilat hotels</h2>
-          <StayBookingDisclosure />
+        <section id="hotels" className="mt-14 scroll-mt-32" aria-labelledby="hotels-h">
+          <p className="eyebrow">My selected places to stay</p>
+          <h2 id="hotels-h" className="mt-2 text-3xl">
+            Recommended hotels by travel style
+          </h2>
           {eilatEditorialGroups.map((group) => {
             const category = eilatCategoryGuides.find((item) => item.id === group.id);
             const categoryOffer = linksForPage(`stay-eilat-${group.id}-browse`).find(
@@ -212,10 +235,22 @@ export function EilatHotelEditorialGuide() {
               <section
                 key={group.id}
                 id={"group-" + group.id}
-                className="mt-8 scroll-mt-32 border-t pt-8"
+                className="mt-8 scroll-mt-32 border-t py-8 sm:py-10"
+                aria-labelledby={"group-" + group.id + "-h"}
               >
-                <h3 className="text-2xl font-semibold">{group.title}</h3>
-                <p className="mt-3">{group.advice}</p>
+                <h3 id={"group-" + group.id + "-h"} className="text-2xl font-semibold sm:text-3xl">
+                  {group.title}
+                </h3>
+                <p className="mt-3 max-w-4xl leading-relaxed">{group.advice}</p>
+                {category && (
+                  <Link
+                    to={category.path as LinkProps["to"]}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline underline-offset-2"
+                  >
+                    {category.shortTitle}: detailed comparison
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                )}
                 <ul
                   className="mt-5 grid min-w-0 grid-cols-1 auto-rows-fr items-stretch gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3"
                   data-testid="eilat-editorial-hotel-grid"
@@ -236,29 +271,37 @@ export function EilatHotelEditorialGuide() {
                     />
                   ))}
                 </ul>
-                <div className="mt-5 rounded-xl border bg-secondary/40 p-4 text-sm leading-relaxed">
-                  <h4 className="font-semibold">My planning tip</h4>
-                  <p className="mt-2">{groupTips[group.id]}</p>
-                </div>
-                {categoryOffer && <StayBrowseLink link={categoryOffer} pageId={pageId} />}
-                {category && (
-                  <Link to={category.path as LinkProps["to"]} className="btn btn-outline mt-5">
-                    {category.shortTitle}: detailed comparison
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </Link>
+                {groupTips[group.id] && (
+                  <aside className="mt-5 flex gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-sm leading-relaxed dark:border-amber-900/50 dark:bg-amber-950/20">
+                    <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
+                    <div>
+                      <h4 className="font-semibold">{groupTips[group.id]!.title}</h4>
+                      <p className="mt-2">{groupTips[group.id]!.text}</p>
+                    </div>
+                  </aside>
+                )}
+                {categoryOffer && (
+                  <StayBrowseLink
+                    link={categoryOffer}
+                    pageId={pageId}
+                    label={browseLabels[group.id]}
+                    presentation="category"
+                  />
                 )}
               </section>
             );
           })}
-          <aside className="mt-8 rounded-2xl border bg-secondary/30 p-5 sm:p-6">
+          <aside className="mt-3 flex flex-col items-start gap-3 rounded-2xl border bg-secondary/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <h3 className="text-lg font-semibold">Looking for more hotels in Eilat?</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Compare more properties for your travel dates, guest ages and preferred location.
-            </p>
-            <StayBrowseLink link={linksForPage("stay-eilat-browse")[0]} pageId={pageId} />
+            <StayBrowseLink
+              link={linksForPage("stay-eilat-browse")[0]}
+              pageId={pageId}
+              label="Browse more Eilat hotels"
+              presentation="city"
+            />
           </aside>
         </section>
-        <Section id="location" title="Where to stay in Eilat" className="scroll-mt-32">
+        <Section id="location" title="Eilat hotel areas & getting around" className="scroll-mt-32">
           <div className="mt-5">
             <AreaMap
               area={{ name: "Eilat hotel areas", map: guide.map }}
@@ -276,11 +319,26 @@ export function EilatHotelEditorialGuide() {
             ))}
           </div>
 
-          {guide.arrival.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <h3 className="mt-8 text-xl font-semibold">Arriving in Eilat and exploring the region</h3>
+          <p>
+            Ramon Airport is north of the city. Buses and taxis connect the airport with Eilat;
+            allow a little longer if your hotel is on the southern coast.
+          </p>
+          <p>
+            A car is useful for trips into the desert, but not essential for a beach holiday near
+            the marina. See my{" "}
+            <Link to="/attractions/eilat/" className="font-semibold text-primary">
+              Eilat attractions guide
+            </Link>{" "}
+            and{" "}
+            <Link to="/tours/eilat-red-sea/" className="font-semibold text-primary">
+              Eilat & Red Sea tours
+            </Link>{" "}
+            for ideas beyond the hotel. On Fridays and Saturdays, plan around the available bus
+            services or use a taxi.
+          </p>
         </Section>
-        <Section id="tips" title="Before you book" className="scroll-mt-32">
+        <Section id="tips" title="What to check before booking" className="scroll-mt-32">
           <StayBookingChecklist
             groups={[
               { title: "Location & guests", items: guide.checklist.slice(0, 3) },
@@ -295,7 +353,11 @@ export function EilatHotelEditorialGuide() {
           showTripadvisorBesidePortraitMobile
           guide={guideContactCopy(info.title, "accommodation", guide.name)}
         />
-        <SourceList ids={[...new Set(sources)]} compact />
+        <SourceList
+          ids={[...new Set(sources)]}
+          intro="Hotel websites and accommodation listings."
+          compact
+        />
         <StayPhotoCredits photos={[eilatEditorialPhoto]} hotelIds={hotelIds} />
       </article>
     </main>
