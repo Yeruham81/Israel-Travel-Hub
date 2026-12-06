@@ -1,3 +1,4 @@
+import { HOTEL_BOOKING_BUTTON_CLASS, HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Hotel, Lightbulb, MapPin } from "lucide-react";
@@ -328,10 +329,10 @@ function HotelCard({ id, pageId }: { id: string; pageId: string }) {
             aria-label={
               "Check rooms and rates for " + hotel.name + " on Expedia (opens in a new tab)"
             }
-            className="group mt-auto flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2.5 text-center text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={`${HOTEL_BOOKING_BUTTON_CLASS} mt-auto`}
             data-testid="deadsea-editorial-hotel-link"
           >
-            Check rooms & rates <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+            {HOTEL_BOOKING_LABEL} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
           </a>
         ) : (
           <Link

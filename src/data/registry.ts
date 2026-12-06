@@ -1,3 +1,4 @@
+import { HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { isPublisherUrl } from "@/data/site-identity";
 import { eilatBrowse, eilatHotelData } from "@/data/eilatHotelData";
 import { airportTransferContact, PRIVATE_DRIVER_CHECK_DATE } from "@/data/transport-basics";
@@ -6568,11 +6569,7 @@ export const providerLinks: ProviderLink[] = [
       mode: "provider_redirect",
       title: hotel.name,
       summary: hotel.summary,
-      ctaLabel: trackingUrl
-        ? "Check rooms & rates"
-        : isUntrackedExpedia
-          ? "View hotel on Expedia"
-          : "Visit the hotel's website",
+      ctaLabel: HOTEL_BOOKING_LABEL,
       url: trackingUrl || officialUrl,
       isAffiliate: Boolean(trackingUrl),
       sourceId: hotel.sourceId,

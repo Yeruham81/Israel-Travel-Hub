@@ -56,6 +56,7 @@ describe("hotel-level and page-level Travelpayouts attribution", () => {
     const allHotelOffers = providerLinks.filter((link) => /^hotel-.*-expedia$/.test(link.id));
     // The original 93 properties plus 15 Eilat properties.
     expect(allHotelOffers).toHaveLength(108);
+    expect(allHotelOffers.every((offer) => offer.ctaLabel === "Check rooms & rates")).toBe(true);
     expect(allHotelOffers.every((link) => link.isAffiliate)).toBe(true);
     expect(new Set(allHotelOffers.map((link) => link.url)).size).toBe(allHotelOffers.length);
     for (const offer of allHotelOffers) {

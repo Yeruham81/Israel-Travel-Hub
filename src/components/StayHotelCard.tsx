@@ -1,3 +1,4 @@
+import { HOTEL_BOOKING_BUTTON_CLASS } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
@@ -93,7 +94,7 @@ export function StayHotelCard({
               onClick={() =>
                 recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
               }
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary w-full"
+              className={HOTEL_BOOKING_BUTTON_CLASS}
               aria-label={`${booking.ctaLabel} for ${hotel.name}`}
             >
               {booking.ctaLabel} <ExternalLink className="h-4 w-4 shrink-0" aria-hidden />
@@ -192,7 +193,7 @@ export function StayHotelCard({
             onClick={() =>
               recordOutboundClick({ pageId, productId: hotel.id, offerId: booking.id })
             }
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-center text-sm font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className={`${HOTEL_BOOKING_BUTTON_CLASS} sm:w-auto`}
             aria-label={`${booking.ctaLabel} for ${hotel.name}`}
           >
             {booking.ctaLabel} <span className="sr-only"> (opens in a new tab)</span>

@@ -39,7 +39,37 @@ jobs:
           VITE_INDEXABLE: "true"
           CI_FUNCTIONAL_ONLY: "true"
         run: |
-          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx
+          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx src/test/haifa-hotel-editorial-guide.test.tsx src/test/tiberias-hotel-editorial-guide.test.tsx
+      - name: Audit consistent hotel CTA on every hotel page before upload
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          import path from "node:path";
+          import { JSDOM } from "jsdom";
+          const root = ".output/public";
+          const xml = fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
+          const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+          let pages = 0, links = 0;
+          for (const url of urls.filter(p => p.startsWith("/accommodation/") || /\/travel-blog\/(best-dead-sea-hotels|best-hotels-in-(eilat|haifa|tiberias)|where-to-stay-in-(jerusalem|tel-aviv))\/$/.test(p))) {
+            const file = path.join(root,url,"index.html");
+            const { document } = new JSDOM(fs.readFileSync(file,"utf8")).window;
+            const buttons = [...document.querySelectorAll("a[href]")].filter(a => /Check rooms & rates/.test(a.textContent));
+            for (const a of buttons) {
+              const button = a.classList.contains("bg-primary/5") ? a : a.querySelector('[class~="bg-primary/5"]');
+              assert(button, url + ": missing shared button design");
+              assert(button.classList.contains("rounded-lg"), url);
+              assert(button.classList.contains("no-underline"), url);
+              assert(!button.classList.contains("btn-primary"), url);
+              links++;
+            }
+            assert(![...document.querySelectorAll("a[href]")].some(a => /Check rooms on Expedia|View hotel on Expedia/.test(a.textContent)), url + ": obsolete CTA");
+            if (buttons.length) { pages++; console.log(url + ": " + buttons.length + " consistent property buttons"); }
+          }
+          assert(pages >= 30 && links >= 100, "Insufficient hotel-page CTA coverage: " + pages + " pages, " + links + " links");
+          console.log("Verified " + links + " booking buttons across " + pages + " pages");
+          JS
       - name: Prepare isolated preview files
         shell: bash
         run: |
