@@ -200,6 +200,24 @@ describe("Eilat accommodation", () => {
     }
   });
 
+  it("expands, filters, resets and sorts all Eilat properties", () => {
+    render(<HotelDestinationPage guide={eilatStayGuide} />);
+    const catalog = screen.getByTestId("regional-hotel-browser");
+    const cards = () => within(catalog).getAllByTestId("hotel-recommendation");
+    expect(catalog).toHaveAttribute("data-controls-ready", "true");
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
+    expect(cards()).toHaveLength(15);
+    fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive" }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Coral Beach & South Coast" }));
+    expect(cards()).toHaveLength(2);
+    fireEvent.click(within(catalog).getByRole("button", { name: "View all Eilat hotels" }));
+    expect(cards()).toHaveLength(6);
+    fireEvent.change(within(catalog).getByLabelText("Sort hotels"), { target: { value: "name" } });
+    expect(cards()).toHaveLength(15);
+    const names = cards().map((card) => within(card).getByRole("heading").textContent!);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
+
   it("intersects overlapping style groups with location filters without duplicate hotels", () => {
     render(<HotelDestinationPage guide={eilatStayGuide} />);
     const catalog = screen.getByTestId("regional-hotel-browser");

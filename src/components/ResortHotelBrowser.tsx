@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import type { HotelStayDestination } from "@/data/content";
@@ -95,6 +95,9 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
   const [area, setArea] = useState("all");
   const [sort, setSort] = useState<"style" | "name">("style");
   const [expanded, setExpanded] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const controlsReady = g.id !== "eilat" || hydrated;
   const hotelIds = [...new Set(g.groups.flatMap((group) => group.hotelIds))];
   const areaChoices = regionalHotelAreas[g.id] || [];
   const selectedGroup = g.groups.find((group) => group.id === style);
@@ -140,6 +143,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       aria-labelledby="regional-hotels-h"
       className="mt-10 scroll-mt-28"
       data-testid="regional-hotel-browser"
+      data-controls-ready={controlsReady}
     >
       <div className="rounded-2xl border bg-secondary/25 p-4 sm:p-6">
         <p className="eyebrow">My selected hotels</p>
@@ -159,6 +163,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
           >
             <button
               type="button"
+              disabled={!controlsReady}
               className="chip"
               aria-pressed={style === "all"}
               onClick={() => {
@@ -173,6 +178,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
                 key={group.id}
                 id={group.id}
                 type="button"
+                disabled={!controlsReady}
                 className="chip scroll-mt-28"
                 aria-pressed={style === group.id}
                 onClick={() => {
@@ -194,6 +200,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
           >
             <button
               type="button"
+              disabled={!controlsReady}
               className="chip"
               aria-pressed={area === "all"}
               onClick={() => {
@@ -207,6 +214,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
               <button
                 key={choice.id}
                 type="button"
+                disabled={!controlsReady}
                 className="chip"
                 aria-pressed={area === choice.id}
                 onClick={() => {
@@ -233,6 +241,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
             Sort by
             <select
               aria-label="Sort hotels"
+              disabled={!controlsReady}
               className="rounded-lg border bg-card px-3 py-2 text-xs"
               value={sort}
               onChange={(event) => setSort(event.target.value as "style" | "name")}
@@ -278,6 +287,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
           <p>There are no hotels in my shortlist for this combination.</p>
           <button
             type="button"
+            disabled={!controlsReady}
             onClick={resetFilters}
             className="mt-3 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-2"
           >
@@ -289,6 +299,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
         <div className="mt-5 flex justify-center">
           <button
             type="button"
+            disabled={!controlsReady}
             aria-expanded={expanded}
             aria-controls="regional-hotel-grid"
             data-testid="regional-hotel-expand"
@@ -303,6 +314,7 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
         <div className="mt-4 flex justify-center">
           <button
             type="button"
+            disabled={!controlsReady}
             onClick={resetFilters}
             className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-2"
           >
