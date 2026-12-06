@@ -53,10 +53,10 @@ function plannedLink(doc, root) {
     const source = sources[0];
     const url = source.getAttribute("srcset") || "";
     if (source.getAttribute("type") !== "image/webp") return null;
-    link.setAttribute("type", "image/webp");
     if (local(url, root)) {
       urls = [url];
       link.setAttribute("href", url);
+      link.setAttribute("type", "image/webp");
       link.setAttribute(marker, "picture-mobile");
     } else {
       const sizes = source.getAttribute("sizes") || "";
@@ -66,6 +66,7 @@ function plannedLink(doc, root) {
       }
       link.setAttribute("imagesrcset", url);
       link.setAttribute("imagesizes", sizes);
+      link.setAttribute("type", "image/webp");
       link.setAttribute(marker, "picture-mobile-responsive");
     }
   } else {

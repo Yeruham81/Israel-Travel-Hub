@@ -3,6 +3,8 @@ on:
   push:
     branches: [perf/eilat-editorial-mobile-hero]
     paths:
+      - scripts/guide-hero-preload.mjs
+      - scripts/guide-hero-preload.test.mjs
       - scripts/optimize_eilat_editorial_mobile_hero.py
       - scripts/audit_eilat_editorial_mobile_hero.py
       - scripts/experiment_eilat_beach_hero.py
