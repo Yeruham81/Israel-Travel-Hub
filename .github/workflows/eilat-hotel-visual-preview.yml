@@ -1,0 +1,95 @@
+name: Eilat hotel pages visual preview
+on:
+  push:
+    branches: [eilat-visual-preview-4838ca04]
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_INDEXABLE: "false"
+      VITE_CANONICAL_ORIGIN: "https://staging.example.test"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - run: bash scripts/install-ci-dependencies.sh
+      - run: bash scripts/build-validated-static.sh
+      - name: Install browser
+        run: |
+          npm install --prefix /tmp/eilat-preview --no-save playwright@1.56.1
+          /tmp/eilat-preview/node_modules/.bin/playwright install --with-deps chromium
+      - name: Render desktop and mobile previews from local static export
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory .output/public >/tmp/eilat-preview-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/accommodation/eilat/ >/dev/null; then break; fi
+            sleep 1
+          done
+          mkdir -p preview
+          node <<'JS'
+          const { chromium } = require('/tmp/eilat-preview/node_modules/playwright');
+          const routes = [
+            ['01-eilat-hotels', '/accommodation/eilat/'],
+            ['02-family', '/accommodation/eilat/family/'],
+            ['03-luxury', '/accommodation/eilat/luxury/'],
+            ['04-all-inclusive', '/accommodation/eilat/all-inclusive/'],
+            ['05-editorial-guide', '/travel-blog/best-hotels-in-eilat/'],
+          ];
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            try {
+              for (const [device, viewport] of [
+                ['desktop', { width: 1440, height: 900 }],
+                ['mobile', { width: 390, height: 844 }],
+              ]) {
+                const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: device === 'mobile', hasTouch: device === 'mobile' });
+                await context.route('**/*', (route) => {
+                  const u = new URL(route.request().url());
+                  return u.hostname === '127.0.0.1' || ['data:', 'blob:'].includes(u.protocol)
+                    ? route.continue()
+                    : route.abort();
+                });
+                const page = await context.newPage();
+                for (const [name, path] of routes) {
+                  const response = await page.goto('http://127.0.0.1:4173' + path, { waitUntil: 'networkidle' });
+                  if (!response || !response.ok()) throw new Error('Failed route: ' + path);
+                  await page.locator('h1').waitFor();
+                  const essential = page.getByRole('button', { name: /^(accept essential|reject all|essential only)$/i }).first();
+                  if (await essential.isVisible().catch(() => false)) await essential.click();
+                  await page.evaluate(async () => {
+                    await document.fonts.ready;
+                    for (const img of document.images) img.loading = 'eager';
+                    await Promise.allSettled(Array.from(document.images, (img) => img.decode()));
+                  });
+                  await page.screenshot({ path: 'preview/' + name + '-' + device + '.png', fullPage: true, animations: 'disabled', timeout: 60000 });
+                  console.log(device, path, await page.locator('h1').innerText());
+                }
+                await context.close();
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch((error) => { console.error(error); process.exitCode = 1; });
+          JS
+      - name: Upload visual preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: eilat-hotel-pages-desktop-and-mobile
+          path: preview/*.png
+          if-no-files-found: error
+          retention-days: 7
