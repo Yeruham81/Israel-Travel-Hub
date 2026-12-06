@@ -1,0 +1,58 @@
+import "@/test/consent-fixture";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import {
+  EilatHotelEditorialGuide,
+  eilatEditorialGroups,
+} from "@/components/EilatHotelEditorialGuide";
+import { eilatHotelData } from "@/data/eilatHotelData";
+import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
+import { hotelBooking } from "@/components/StayGuideParts";
+import { hotelAffiliateUrl } from "@/lib/hotel-affiliate";
+
+vi.mock("@tanstack/react-router", async () => {
+  const actual =
+    await vi.importActual<typeof import("@tanstack/react-router")>("@tanstack/react-router");
+  return {
+    ...actual,
+    Link: ({
+      to,
+      children,
+      ...props
+    }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; children?: ReactNode }) => (
+      <a href={to} {...props}>
+        {children}
+      </a>
+    ),
+  };
+});
+
+afterEach(cleanup);
+
+it("compares all 15 properties once and links to the destination and category guides", () => {
+  const ids = eilatEditorialGroups.flatMap((group) => group.hotelIds);
+  expect(ids).toHaveLength(15);
+  expect(new Set(ids)).toEqual(new Set(eilatHotelData.map((hotel) => hotel.id)));
+  const { container } = render(<EilatHotelEditorialGuide />);
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+    "Best Hotels in Eilat: Where to Stay",
+  );
+  expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(15);
+  const cards = screen.getAllByTestId("hotel-recommendation");
+  expect(cards.map((card) => card.id)).toEqual(ids.map((id) => "hotel-" + id));
+  expect(
+    new Set(cards.map((card) => within(card).getByTestId("hotel-illustration").getAttribute("src")))
+      .size,
+  ).toBe(15);
+  for (const card of cards) {
+    const id = card.id.replace(/^hotel-/, "");
+    const booking = hotelBooking(id)!;
+    const link = within(card).getByRole("link", { name: new RegExp(booking.ctaLabel) });
+    expect(link).toHaveAttribute("href", hotelAffiliateUrl(booking, "guide-best-hotels-in-eilat", id));
+  }
+  expect(container.querySelector('a[href="/accommodation/eilat/"]')).toBeInTheDocument();
+  for (const category of eilatCategoryGuides) {
+    expect(container.querySelector('a[href="' + category.path + '"]')).toBeInTheDocument();
+  }
+});

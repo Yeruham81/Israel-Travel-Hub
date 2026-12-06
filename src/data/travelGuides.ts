@@ -16,6 +16,8 @@ import { AIRALO_COMPATIBILITY_AFFILIATE_URL, AIRALO_MENA_AFFILIATE_URL } from "@
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { airportJourneyGuides } from "@/data/airportJourneyGuides";
 import { cityStayGuides, tiberiasStayGuide, deadSeaStayGuide } from "@/data/content";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { accommodationEditorial } from "@/data/accommodationEditorial";
 import { stayEditorialHeroPhotos } from "@/data/stayEditorialHeroPhotos";
 import airportHall from "@/assets/home/ben-gurion-t3.webp";
 import navonPlatform from "@/assets/airport-journeys/jerusalem-navon-platform.webp";
@@ -2519,6 +2521,15 @@ const guideDirectoryEntries: GuideDirectoryEntry[] = [
     topics: ["destinations", "accommodation"],
     photo: deadSeaStayGuide.photo,
     updatedAt: "2026-11-19",
+  },
+  {
+    id: "stay-eilat",
+    title: accommodationEditorial.eilat.title,
+    description: "Compare Red Sea resorts, family hotels, Coral Beach and budget stays.",
+    to: "/travel-blog/best-hotels-in-eilat/",
+    topics: ["destinations", "accommodation"],
+    photo: eilatStayGuide.photo,
+    updatedAt: eilatStayGuide.reviewedAt,
   },
   // ISO YYYY-MM-DD dates sort lexically. Stable sort preserves existing order for
   // same-day updates and entries without a known editorial revision date.

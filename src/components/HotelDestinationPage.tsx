@@ -39,12 +39,12 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
   const categories = hotelCategoryGuides.filter((guide) => guide.destinationId === g.id);
   const hotelIds = [...new Set(g.groups.flatMap((group) => group.hotelIds))];
   const pageId = `stay-${g.id}`;
-  const editorial =
-    g.id === "eilat" ? undefined : accommodationEditorial[g.id as "haifa" | "tiberias" | "deadsea"];
-  const guidePhoto = editorial ? guideHeroPhotoForPath(editorial.path) : undefined;
+  const editorial = accommodationEditorial[g.id as keyof typeof accommodationEditorial];
+  const editorialPhoto = guideHeroPhotoForPath(editorial.path);
+  const guidePhoto = editorialPhoto?.src === g.photo.src ? undefined : editorialPhoto;
   const visibleSections =
     g.id === "eilat"
-      ? sections.filter(([id]) => !["guide", "explore", "trip-planning"].includes(id))
+      ? sections.filter(([id]) => !["explore", "trip-planning"].includes(id))
       : sections;
 
   return (

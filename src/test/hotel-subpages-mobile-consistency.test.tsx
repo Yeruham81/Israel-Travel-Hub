@@ -167,6 +167,9 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
     ).toBeTruthy();
     expect(container.querySelector('a[href="' + destination.path + '"]')).toBeInTheDocument();
     if (category.destinationId === "eilat") {
+      expect(
+        container.querySelector('a[href="/travel-blog/best-hotels-in-eilat/"]'),
+      ).toBeInTheDocument();
       expect(cards.every((card) => card.querySelector('a[href*="expedia.tpk.lv"]'))).toBe(true);
       const photos = cards.map((card) => within(card).getByTestId("hotel-illustration"));
       expect(new Set(photos.map((photo) => photo.getAttribute("src"))).size).toBe(cards.length);

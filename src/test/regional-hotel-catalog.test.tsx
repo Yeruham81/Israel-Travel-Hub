@@ -167,6 +167,10 @@ it("keeps every style mapped once and exactly three location zones in all region
 describe("Eilat accommodation", () => {
   it("shows six selected properties and expands to 15 distinct hotels", () => {
     render(<HotelDestinationPage guide={eilatStayGuide} />);
+    expect(screen.getByTestId("regional-editorial-guide-link")).toHaveAttribute(
+      "href",
+      "/travel-blog/best-hotels-in-eilat/",
+    );
     const catalog = screen.getByTestId("regional-hotel-browser");
     const ids = () =>
       within(catalog)

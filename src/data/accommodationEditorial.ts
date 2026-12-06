@@ -44,6 +44,15 @@ export const accommodationEditorial = {
       "Your choice of hotel at the Dead Sea determines much of your holiday experience, from beach access to spa and leisure facilities. I've selected luxury hotels, spa resorts, family accommodation and more affordable options in Ein Bokek, Neve Zohar and Ein Gedi.",
     tip: "Compare beach access, meal plans and transport options when choosing between the southern resorts and Ein Gedi.",
   },
+  eilat: {
+    path: "/travel-blog/best-hotels-in-eilat/",
+    title: "Best Hotels in Eilat: Where to Stay",
+    description:
+      "Compare 15 Eilat hotels, from North Beach luxury and all-inclusive resorts to Coral Beach and budget stays. Find location advice and booking tips.",
+    intro:
+      "Eilat offers lively beachfront resorts, quieter hotels near the coral reef and affordable city accommodation. Here are 15 of my recommended places to stay, with advice on choosing the right district, facilities and meal plan for your holiday.",
+    tip: "Choose your hotel district first, then compare the exact room, beach access and meal plan for your dates.",
+  },
 } as const;
 export type AccommodationEditorialId = keyof typeof accommodationEditorial;
 
