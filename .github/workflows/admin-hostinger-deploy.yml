@@ -107,6 +107,10 @@ jobs:
           # Protect the /admin folder BEFORE copying index.php.
           ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "umask 077 && mkdir -p '$PRIVATE/src' '$PRIVATE/bin' && chmod 700 '$PRIVATE' '$PRIVATE/src' '$PRIVATE/bin' && mkdir -p '$WEB/assets'"
+          python3 scripts/security-manifest.py build admin-app admin "$GITHUB_SHA" > "$RUNNER_TEMP/security-admin.json"
+          code="$(base64 -w0 scripts/security-manifest.py)"
+          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 -c \"import base64;exec(base64.b64decode('$code'))\" pending '$DOMAIN' admin '$GITHUB_SHA'"
           # Install only reviewed private backup/migration prerequisites before DDL.
           # Existing web and code were snapshotted above. No public upload until the gate succeeds.
           rsync -rltvz -e "ssh -p $HOSTINGER_SSH_PORT -i $HOME/.ssh/hostinger_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
@@ -158,3 +162,6 @@ jobs:
           fi
           ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "python3 - finish '$DOMAIN' '$RUN'" < scripts/admin-snapshot.py
+          code="$(base64 -w0 scripts/security-manifest.py)"
+          ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
+            "python3 -c \"import base64;exec(base64.b64decode('$code'))\" publish '$DOMAIN' admin '$GITHUB_SHA'" < "$RUNNER_TEMP/security-admin.json"

@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+require_once dirname(__DIR__).'/private/src/SecurityEnvironment.php';
+function env_check(bool $ok,string $message):void {if(!$ok)throw new \RuntimeException($message);}
+$now=1800000000;
+$base=['x-content-type-options'=>['nosniff'],'referrer-policy'=>['same-origin'],'permissions-policy'=>['camera=()']];
+$home=['status'=>200,'expires'=>$now+40*86400,'headers'=>$base+['x-frame-options'=>['SAMEORIGIN'],'content-security-policy'=>["base-uri 'self'; object-src 'none'"],'strict-transport-security'=>['max-age=31536000']]];
+$quote=['status'=>405,'headers'=>$base+['cache-control'=>['no-store']]];
+$admin=['status'=>200,'headers'=>$base+['cache-control'=>['private, no-store, max-age=0'],'x-frame-options'=>['DENY'],'content-security-policy'=>["default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"],'x-robots-tag'=>['noindex, nofollow'],'set-cookie'=>['ith_admin_session=SECRET; Path=/admin/; Secure; HttpOnly; SameSite=Strict']]];
+$fixtures=['home'=>$home,'quote'=>$quote,'admin'=>$admin,'http'=>['status'=>301,'headers'=>['location'=>[SECURITY_ORIGIN.'/']]]];
+$probe=static fn($target)=>$fixtures[$target];
+$r=security_http_checks($probe,$now);
+env_check(!array_filter($r,static fn($v)=>$v['status']!=='pass'),'All expected controls pass');
+env_check(!str_contains(json_encode($r),'SECRET'),'No cookie values in report');
+$fixtures['home']['expires']=$now+3*86400;
+$fixtures['admin']['headers']['set-cookie']=['ith_admin_session=SECRET; Path=/admin/; HttpOnly; SameSite=Strict'];
+$fixtures['http']['headers']['location']=['https://evil.example/'];
+$r=security_http_checks(static fn($target)=>$fixtures[$target],$now);
+env_check($r['http_home_certificate']['status']==='warning'&&$r['http_admin_session_cookie']['status']==='fail'&&$r['http_upgrade']['status']==='fail','Expiry and unsafe redirects/cookies');
+$r=security_http_checks(static fn($target)=>['error'=>$target==='home'?'tls':'transport'],$now);
+env_check($r['http_home_https']['status']==='fail'&&$r['http_admin_https']['status']==='unknown','TLS error vs unavailable transport');
+$fixtures['admin']=$admin;unset($fixtures['admin']['headers']['set-cookie']);
+$r=security_http_checks(static fn($target)=>$fixtures[$target],$now);
+env_check($r['http_admin_session_cookie']['status']==='unknown','Missing cookie not inferred secure');
+env_check(!security_csp_has(['headers'=>['content-security-policy'=>["object-src *; object-src 'none'"]]],'object-src',[["'none'"]]),'Duplicate ignored directive not trusted');
+env_check(security_cli_policy(static fn($key)=>'0')['php_cli_url_include']['status']==='pass','CLI setting checked');
+$r=security_db_policy(static fn()=>['grants'=>["GRANT USAGE ON *.* TO 'private'@'localhost'","GRANT ALL PRIVILEGES ON \`private\`.* TO 'private'@'localhost'"],'local_infile'=>'0']);
+env_check($r['database_global_privileges']['status']==='pass'&&$r['database_local_infile']['status']==='pass','Schema rights not global rights');
+$r=security_db_policy(static fn()=>['grants'=>["GRANT FILE ON *.* TO 'private'@'localhost'"],'local_infile'=>1]);
+env_check($r['database_global_privileges']['status']==='warning'&&$r['database_local_infile']['status']==='warning','Global privilege and local infile review');
+env_check(!str_contains(json_encode($r),'private'),'No grant disclosure');
+env_check(security_db_policy(static fn()=>['grants'=>["GRANT 'role'@'%' TO 'private'@'localhost'"]])['database_global_privileges']['status']==='unknown','Unresolved role unknown');
+echo "PASS: bounded security environment policies, HTTPS headers, cookie, certificate and database rights fixtures\n";

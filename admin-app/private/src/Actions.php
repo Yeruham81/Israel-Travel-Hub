@@ -23,6 +23,10 @@ function handle_action(array $user): never {
         require_once __DIR__.'/NotificationSettings.php';
         notification_settings_action($user,$action);
     }
+    if ($action === 'security_audit_request') {
+        require_once __DIR__.'/SecurityAuditViews.php';
+        security_manual_action($user);
+    }
     if ($action === 'logout') {
         logout();
         header('Location: /admin/', true, 303);

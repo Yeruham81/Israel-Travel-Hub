@@ -11,6 +11,8 @@ function github_monitor_catalog(): array {
         'admin-php-validation.yml'=>['name'=>'Admin PHP validation','type'=>'validation','main'=>false],
         'deploy-hostinger-premium.yml'=>['name'=>'Static website deployment','type'=>'deployment','main'=>true],
         'admin-hostinger-deploy.yml'=>['name'=>'Admin deployment','type'=>'deployment','main'=>true],
+        'dependency-security-audit.yml'=>['name'=>'Dependency Security Audit','type'=>'maintenance','main'=>true],
+        'published-security-headers.yml'=>['name'=>'Published Site Security Header Check','type'=>'maintenance','main'=>true],
         'refresh-public-exchange-rates.yml'=>['name'=>'Legacy FX workflow','type'=>'maintenance','main'=>true],
     ];
 }
