@@ -195,8 +195,6 @@ describe("Eilat accommodation", () => {
       .getAllByTestId("hotel-recommendation")
       .map((card) => card.id);
     expect(ids).toHaveLength(2);
-    expect(new Set(ids)).toEqual(
-      new Set(["hotel-u-coral-beach-club-eilat", "hotel-orchid-eilat"]),
-    );
+    expect(new Set(ids)).toEqual(new Set(["hotel-u-coral-beach-club-eilat", "hotel-orchid-eilat"]));
   });
 });
