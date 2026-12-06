@@ -1,0 +1,48 @@
+name: Compare resource priority across optimized pages (read only)
+on:
+  push:
+    branches: [audit/compare-resource-priorities]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/audit/compare-resource-priorities'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install locked dependencies and browser
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          python -m pip install --disable-pip-version-check 'playwright>=1.51,<2'
+          python -m playwright install --with-deps chromium
+      - name: Build a common production-equivalent static export
+        run: bash scripts/build-validated-static.sh
+      - name: Compare head order and actual request priorities in 34 page-device observations
+        run: python scripts/compare_resource_priorities.py
+      - name: Retain head inventory and complete browser network evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimized-pages-resource-priority
+          path: resource-priority-report/
+          retention-days: 14
+          if-no-files-found: warn
