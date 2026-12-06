@@ -77,7 +77,7 @@ describe.each(destinations)("Regional accommodation: $name", (guide) => {
       expect.stringContaining("https://maps.google.com/maps?"),
     );
 
-    fireEvent.click(within(catalog).getByRole("button", { name: `Show all ${ids.length} hotels` }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all hotels" }));
     const cards = within(catalog).getAllByTestId("hotel-recommendation");
     expect(cards).toHaveLength(ids.length);
     for (const id of ids) {
@@ -125,7 +125,7 @@ describe.each(destinations)("Regional accommodation: $name", (guide) => {
     fireEvent.change(within(catalog).getByRole("combobox", { name: "Sort hotels" }), {
       target: { value: "name" },
     });
-    fireEvent.click(within(catalog).getByRole("button", { name: `Show all ${ids.length} hotels` }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all hotels" }));
     const names = within(catalog)
       .getAllByTestId("hotel-recommendation")
       .map((item) => item.querySelector("h3")!.textContent!);
@@ -186,7 +186,7 @@ describe("Eilat accommodation", () => {
       "lg:grid-cols-3",
     );
     expect(within(catalog).getAllByTestId("hotel-card-location")).toHaveLength(6);
-    fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all hotels" }));
     expect(ids()).toHaveLength(15);
     expect(new Set(ids())).toEqual(new Set(eilatHotelData.map((hotel) => hotel.id)));
     const photos = within(catalog).getAllByTestId("hotel-illustration");
@@ -205,7 +205,7 @@ describe("Eilat accommodation", () => {
     const catalog = screen.getByTestId("regional-hotel-browser");
     const cards = () => within(catalog).getAllByTestId("hotel-recommendation");
     expect(catalog).toHaveAttribute("data-controls-ready", "true");
-    fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all hotels" }));
     expect(cards()).toHaveLength(15);
     fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive" }));
     fireEvent.click(within(catalog).getByRole("button", { name: "Coral Beach & South Coast" }));
