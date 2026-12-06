@@ -6692,7 +6692,7 @@ export const providerLinks: ProviderLink[] = [
     title: `Browse more ${name}`,
     summary:
       "Explore other properties for your dates. Check the map, country and exact accommodation type before choosing a room.",
-    ctaLabel: "Browse stays on Expedia",
+    ctaLabel: "Browse more stays",
     url: affiliateConfig[id]?.trackingUrl || "https://www.expedia.com/",
     isAffiliate: Boolean(affiliateConfig[id]?.trackingUrl),
     sourceId,
@@ -6738,7 +6738,7 @@ export const providerLinks: ProviderLink[] = [
       title: `Browse more places to stay in ${name}`,
       summary:
         "Compare other accommodation options for your dates. Check the map on Expedia to confirm the property is in your preferred area.",
-      ctaLabel: "Browse hotels on Expedia",
+      ctaLabel: "Browse more hotels",
       url: trackingUrl || "https://www.expedia.com/",
       isAffiliate: Boolean(trackingUrl),
       sourceId: `owner-stay-${cityId}`,

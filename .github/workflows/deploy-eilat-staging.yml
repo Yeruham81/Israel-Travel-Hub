@@ -69,6 +69,18 @@ jobs:
           }
           assert(pages >= 30 && links >= 100, "Insufficient hotel-page CTA coverage: " + pages + " pages, " + links + " links");
           console.log("Verified " + links + " booking buttons across " + pages + " pages");
+          let checked = 0;
+          for (const url of urls) {
+            const file = path.join(root,url,"index.html");
+            const { document } = new JSDOM(fs.readFileSync(file,"utf8")).window;
+            for (const element of document.querySelectorAll('button, [role="button"], a.btn, a[class*="rounded-"], a[class*="inline-flex"], a[href*="expedia."], a[href*="tp.st"]')) {
+              const copy = element.cloneNode(true);
+              copy.querySelectorAll('.sr-only, [hidden], [aria-hidden="true"], script, style').forEach(n => n.remove());
+              assert(!/\bexpedia\b/i.test(copy.textContent), url + ": visible Expedia button: " + copy.textContent.trim().slice(0,160));
+              checked++;
+            }
+          }
+          console.log("No visible Expedia branding across " + checked + " button/link candidates on " + urls.length + " pages");
           JS
       - name: Prepare isolated preview files
         shell: bash
