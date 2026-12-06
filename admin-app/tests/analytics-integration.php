@@ -702,6 +702,7 @@ $partnerData=affiliate_partner_load($pdo,$partnerSources,'2026-12-01','2026-12-0
 check(count($partnerData)===1&&$partnerData[0]['summary']['partners'][84]['totals']['paid_profit_usd_sum']==='2.5','Affiliate detail storage and read');
 $_GET=['page'=>'affiliate','section'=>'partners','from'=>'2026-12-01','to'=>'2026-12-01'];
 ob_start();render_affiliate($identity,$partnerSources,$dashNow);$partnerHtml=ob_get_clean();
+check(str_contains($partnerHtml,'class="panel affiliate-table-panel"')&&!str_contains($partnerHtml,'class="panel analytics-breakdown-table"'),'Partner table panel must grow with its content');
 check(str_contains($partnerHtml,'Partner performance')&&str_contains($partnerHtml,'Booking.com')&&str_contains($partnerHtml,'2.5')&&!str_contains($partnerHtml,'Daily affiliate reports'),'Partners real DB rendering');
 $_GET=[];
 fwrite(STDOUT,"PASS: affiliate partner detail storage and separate partner view\n");
@@ -723,6 +724,7 @@ check(affiliate_pages_rpm(['paid_profit_usd_sum'=>'2.5'],'100',true)==='25.00'&&
 foreach (['pages','links'] as $section) {
     ob_start();render_affiliate_pages($pdo,$partnerSources,'2026-12-01','2026-12-02',$section,affiliate_overview_options([]),$dashNow,$inventoryFixture);$markup=ob_get_clean();
     check(str_contains($markup,'/accommodation/')&&str_contains($markup,$section==='pages'?'Unattributed':'Shared'),'Affiliate '.$section.' fixture rendering');
+    check(substr_count($markup,'class="panel affiliate-table-panel"')===($section==='pages'?2:1)&&!str_contains($markup,'class="panel analytics-breakdown-table"'),'Affiliate '.$section.' panels must grow with their content');
 }
 fwrite(STDOUT,"PASS: affiliate page and link attribution with real MySQL\n");
 
@@ -741,6 +743,7 @@ foreach (['transactions','finance'] as $section) {
     $_GET=['page'=>'affiliate','section'=>$section,'from'=>'2026-12-01','to'=>'2026-12-01'];
     ob_start();render_affiliate($identity,$splitSources,$dashNow);$markup=ob_get_clean();
     check(str_contains($markup,$section==='transactions'?'Recheck selected dates':'latest account balance')&&!str_contains($markup,'Daily affiliate reports'),'Affiliate '.$section.' real database view');
+    check(!str_contains($markup,'class="panel analytics-breakdown-table"')&&substr_count($markup,'class="panel affiliate-table-panel"')===($section==='finance'?2:0),'Finance panels use natural height; Transactions layout unchanged');
 }
 $_GET=[];
 fwrite(STDOUT,"PASS: affiliate old pending dates and finance/transactions rendering\n");
@@ -760,3 +763,7 @@ ob_start();render_affiliate($identity,$partnerSources,$dashNow);$markup=ob_get_c
 check(str_contains($markup,'Affiliate collection coverage')&&str_contains($markup,'Import missing dates')&&str_contains($markup,'affiliate-csv')&&str_contains($markup,'refresh_source'),'Data status controls and owner rendering');
 $_GET=[];
 fwrite(STDOUT,"PASS: affiliate coverage and seven export sections using real MySQL\n");
+
+$affiliateCss=file_get_contents(dirname(__DIR__).'/web/assets/admin.css');
+check(str_contains($affiliateCss,'.affiliate-table-panel{height:auto;max-height:none;min-width:0}')&&str_contains($affiliateCss,'.affiliate-table-panel>.table-scroll{max-width:100%;overflow-x:auto}'),'Affiliate panels do not cap height or lose horizontal scrolling');
+fwrite(STDOUT,"PASS: affiliate panel layout regression guards\n");

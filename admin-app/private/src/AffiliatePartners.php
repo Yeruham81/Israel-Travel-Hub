@@ -151,7 +151,7 @@ function affiliate_partner_cell(?string $value,string $suffix=''): string {
 }
 function render_affiliate_partner_table(array $entry,array $catalog,array $options,?array $previous,bool $comparable): void {
     $source=$entry['source'];$s=$entry['summary'];$rows=affiliate_partner_rows($entry,$catalog,$options);
-    ?><section class="panel analytics-breakdown-table"><div class="panel-heading"><h2><?=escape($entry['label'])?></h2></div>
+    ?><section class="panel affiliate-table-panel"><div class="panel-heading"><h2><?=escape($entry['label'])?></h2></div>
     <p class="report-coverage"><?=escape(affiliate_overview_coverage($entry))?> · <?=count($rows)?> matching partners</p>
     <?php if ($source==='tp-detail'): ?><p class="small-muted">Website project · USD. EPC requires complete partner-day coverage.</p>
     <?php elseif ($source==='awin-partner-detail'): ?><p class="small-muted">Publisher traffic in this region only. Do not combine with account-wide transaction rates.</p>

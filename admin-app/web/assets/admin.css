@@ -389,3 +389,11 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .analytics-section-nav{display:flex;flex-wrap:wrap;gap:.25rem;border-bottom:1px solid var(--line);margin:0 0 .8rem}.analytics-section-nav a{padding:.5rem .9rem;color:var(--muted);font-size:.85rem;text-decoration:none;border-bottom:2px solid transparent}.analytics-section-nav a.selected{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}.analytics-breakdown-grid{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}.analytics-breakdown{min-width:0;margin:0}.analytics-breakdown .panel-heading h2{font-size:1rem}.analytics-breakdown-table{max-height:440px}.analytics-breakdown-table td{font-variant-numeric:tabular-nums}.analytics-breakdown-table td:first-child{overflow-wrap:anywhere}.analytics-share{display:flex;align-items:center;gap:.4rem;min-width:100px}.analytics-share meter{width:65px;min-width:40px;height:.65rem;accent-color:var(--blue)}
 
 .analytics-export{display:inline-flex;align-items:center;text-decoration:none;font-size:.82rem;padding:.3rem .65rem;min-height:32px}.report-refresh select{max-width:170px;min-height:32px;font-size:.8rem}.report-refresh label{display:flex;align-items:center;gap:.35rem;font-size:.76rem}.analytics-section-nav a:focus-visible,.analytics-presets a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.analytics-breakdown-table table{min-width:540px}@media(max-width:560px){.analytics-section-nav a{padding:.45rem .55rem}.analytics-breakdown-table table{min-width:500px}.report-toolbar .report-refresh{max-width:100%}}
+
+/* Affiliate report panels follow the Transactions layout: full content height.
+   Only the inner table wrapper handles horizontal overflow. */
+.affiliate-table-panel{height:auto;max-height:none;min-width:0}
+.affiliate-table-panel>.table-scroll{max-width:100%;overflow-x:auto}
+.affiliate-table-panel table{min-width:540px}
+.affiliate-table-panel td{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.affiliate-table-panel table{min-width:500px}}
