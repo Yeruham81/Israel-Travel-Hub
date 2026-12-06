@@ -44,7 +44,7 @@ describe("Eilat hotel registry", () => {
       ["family", "31LkIQxw"],
       ["luxury", "iNDr49tN"],
       ["all-inclusive", "oy6uGbFW"],
-    ]) {
+    ] as const) {
       const pageId = `stay-eilat-${category}`;
       const offers = linksForPage(`${pageId}-browse`);
       expect(offers).toHaveLength(1);

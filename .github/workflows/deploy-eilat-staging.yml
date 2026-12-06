@@ -301,6 +301,7 @@ jobs:
             for (const [name,path] of Object.entries(paths)) {
               for (const width of [390,768,1024,1440]) {
                 const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+                page.on("pageerror", error => console.log("BROWSER_JS_ERROR", name, width, error.message));
                 try {
                   const response = await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});
                   assert.equal(response.status(),200);
@@ -319,15 +320,29 @@ jobs:
                   await page.locator('[data-testid="hotel-recommendation"]').first().scrollIntoViewIfNeeded();
                   await page.screenshot({path:"eilat-qa/"+name+"-"+width+"-cards.png"});
                   if(name==="hub" && width===390) {
-                    await page.getByRole("button",{name:"Show all 15 hotels"}).click();
-                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===15);
-                    await page.getByRole("button",{name:"All-inclusive",exact:true}).click();
-                    await page.getByRole("button",{name:"Coral Beach & South Coast",exact:true}).click();
-                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===2);
-                    await page.getByRole("button",{name:"View all Eilat hotels",exact:true}).click();
-                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===6);
-                    await page.getByLabel("Sort hotels").selectOption("name");
-                    await page.waitForFunction(()=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===15);
+                    const catalog=page.getByTestId("regional-hotel-browser");
+                    const count=async (label,n)=>{
+                      try {
+                        await page.waitForFunction(n=>document.querySelectorAll('[data-testid="hotel-recommendation"]').length===n,n,{timeout:15000});
+                        console.log("INTERACTION_QA",label,"PASS",n);
+                      } catch(error) {
+                        throw new Error(label + ": expected " + n + ", actual " + await catalog.getByTestId("hotel-recommendation").count() + "; " + error.message);
+                      }
+                    };
+                    await page.locator('[data-testid="regional-hotel-browser"][data-controls-ready="true"]').waitFor({timeout:45000});
+                    console.log("INTERACTION_QA hydration PASS");
+                    await catalog.getByRole("button",{name:"Show all 15 hotels"}).click();
+                    await count("expand",15);
+                    await catalog.getByRole("button",{name:"All-inclusive",exact:true}).click();
+                    await count("style filter",4);
+                    await catalog.getByRole("button",{name:"Coral Beach & South Coast",exact:true}).click();
+                    await count("combined filters",2);
+                    await catalog.getByRole("button",{name:"View all Eilat hotels",exact:true}).click();
+                    await count("reset",6);
+                    await catalog.getByLabel("Sort hotels").selectOption("name");
+                    await count("sort",15);
+                    const names=await catalog.getByTestId("hotel-recommendation").getByRole("heading").allTextContents();
+                    assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b)));
                   }
                   rows.push({name,width,status:"pass",...result});
                   console.log("BROWSER_QA",name,width,"PASS",JSON.stringify(result));
