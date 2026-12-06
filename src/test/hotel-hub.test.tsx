@@ -253,6 +253,7 @@ describe("Accommodation booking hub", () => {
       "/travel-blog/best-hotels-in-haifa/",
       "/travel-blog/best-hotels-in-tiberias/",
       "/travel-blog/best-dead-sea-hotels/",
+      "/travel-blog/best-hotels-in-eilat/",
     ]);
     expect(guides).toHaveTextContent(
       "Compare hotels in Haifa's German Colony, on Mount Carmel and along the beachfront.",
