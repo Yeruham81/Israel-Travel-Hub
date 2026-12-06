@@ -1,5 +1,5 @@
-import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { eilatStayGuide, eilatEditorialPhoto } from "@/data/eilatStayGuide";
 import { hotelEditorialMeta } from "@/lib/hotel-editorial-meta";
 
 export const routeHead = () =>
-  hotelEditorialMeta(eilatStayGuide, "eilat", eilatStayGuide.photo.src);
+  hotelEditorialMeta(eilatStayGuide, "eilat", eilatEditorialPhoto.src);

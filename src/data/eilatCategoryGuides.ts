@@ -7,7 +7,7 @@ function pick(hotelId: string, watch: string): HotelCategoryGuide["picks"][numbe
   return { hotelId, summary: hotel.summary, bestFor: hotel.bestFor, watch };
 }
 
-export const eilatCategoryGuides: HotelCategoryGuide[] = [
+const categoryGuides: HotelCategoryGuide[] = [
   {
     id: "family",
     destinationId: "eilat",
@@ -294,3 +294,8 @@ export const eilatCategoryGuides: HotelCategoryGuide[] = [
     sourceIds: ["eilat-hotels-listings"],
   },
 ];
+
+export const eilatCategoryGuides: HotelCategoryGuide[] = categoryGuides.map((guide) => ({
+  ...guide,
+  sourceIds: [...guide.sourceIds, ...guide.picks.map((pick) => `hotel-${pick.hotelId}-official`)],
+}));

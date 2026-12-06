@@ -1,3 +1,4 @@
+import { eilatHotelFacts } from "@/data/eilatHotelFacts";
 import { HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { isPublisherUrl } from "@/data/site-identity";
 import { eilatBrowse, eilatHotelData } from "@/data/eilatHotelData";
@@ -3855,6 +3856,14 @@ export const tourBookingOffers: TourBookingOffer[] = (
 
 /** External source records and internal first-party research, stored without legacy URLs. */
 const sourceCatalog: SourceReference[] = [
+  ...Object.entries(eilatHotelFacts).map(([id, fact]): SourceReference => ({
+    id: `hotel-${id}-official`,
+    title: `${eilatHotelData.find((hotel) => hotel.id === id)?.name ?? id} — hotel information`,
+    publisher: fact.publisher,
+    url: fact.officialUrl,
+    checkedAt: "2026-12-06",
+    note: "Official hotel or operator information; confirm the selected room and current conditions.",
+  })),
   ...eilatHotelData.map((hotel): SourceReference => ({
     id: `hotel-${hotel.id}-listing`,
     title: `${hotel.name} — property information`,
@@ -5786,18 +5795,15 @@ export const eilatHotelRecommendations: (HotelRecommendation & {
   style: hotel.style,
   summary: hotel.summary,
   bestFor: hotel.bestFor,
-  watch: "Confirm beach access, room occupancy, meal inclusions and seasonal facilities.",
+  watch: eilatHotelFacts[hotel.id]!.watch,
   sourceId: `hotel-${hotel.id}-listing`,
   resortFacts: {
     location: hotel.location,
-    beach: "Check the exact walking route and beach arrangements.",
-    spa: "Confirm facilities, admission and extra charges.",
-    agePolicy:
-      hotel.id === "herods-vitalis-eilat"
-        ? "Adults-only hotel; confirm minimum guest age."
-        : "Confirm minimum ages and room occupancy.",
-    children: "Check children's facilities, age limits and availability.",
-    meals: "Confirm the meal plan and inclusions for the selected rate.",
+    beach: eilatHotelFacts[hotel.id]!.beach,
+    spa: eilatHotelFacts[hotel.id]!.spa,
+    agePolicy: eilatHotelFacts[hotel.id]!.agePolicy,
+    children: eilatHotelFacts[hotel.id]!.children,
+    meals: eilatHotelFacts[hotel.id]!.meals,
   },
 }));
 

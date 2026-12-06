@@ -2,7 +2,9 @@ import { HOTEL_BOOKING_BUTTON_CLASS } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { useState } from "react";
-import { Building2, ExternalLink } from "lucide-react";
+import { Building2, ExternalLink, MapPin } from "lucide-react";
+import { hotelGoogleMapsUrl } from "@/lib/hotel-google-maps";
+import type { ResortHotelFacts } from "@/data/registry";
 import type { HotelIllustration } from "@/data/telAvivHotelPhotos";
 import { getSource, type HotelRecommendation, type ProviderLink } from "@/data/registry";
 import { isPublisherUrl } from "@/data/site-identity";
@@ -19,6 +21,7 @@ export function StayHotelCard({
   tile = false,
   photo,
   fallbackPhoto,
+  details,
 }: {
   hotel: HotelRecommendation;
   booking: ProviderLink | undefined;
@@ -28,6 +31,7 @@ export function StayHotelCard({
   tile?: boolean;
   photo?: HotelIllustration | undefined;
   fallbackPhoto?: { src: string; alt: string } | undefined;
+  details?: ResortHotelFacts;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const notice = activeHotelNotice(hotel);
@@ -61,6 +65,23 @@ export function StayHotelCard({
         <div className="flex min-w-0 flex-1 flex-col px-4 pb-3 pt-4">
           <p className="text-xs font-medium text-primary">{hotel.style}</p>
           <h3 className="mt-1.5 text-lg font-semibold leading-snug">{hotel.name}</h3>
+          {details && (
+            <>
+              <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                {details.location}
+              </p>
+              <a
+                href={hotelGoogleMapsUrl(hotel)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 inline-flex w-fit items-center gap-1 text-xs font-medium text-primary no-underline hover:text-primary/80"
+                data-testid="hotel-location-link"
+              >
+                View location on Google Maps
+              </a>
+            </>
+          )}
           <p
             className={`mt-2 text-sm leading-relaxed text-muted-foreground ${editorial ? "" : "line-clamp-2"}`}
             data-testid="hotel-short-description"
@@ -70,6 +91,11 @@ export function StayHotelCard({
           <p className="mt-2 text-sm leading-snug" data-testid="hotel-best-for">
             <span className="font-semibold">Best for:</span> {editorial?.bestFor || hotel.bestFor}
           </p>
+          {details && (
+            <p className="mt-2 text-sm leading-snug text-muted-foreground">
+              <strong className="text-foreground">Beach access:</strong> {details.beach}
+            </p>
+          )}
           {editorial?.watch && (
             <p className="mt-3 text-sm leading-snug text-muted-foreground">
               <span className="font-semibold text-foreground">Check before booking:</span>{" "}

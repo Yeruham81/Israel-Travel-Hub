@@ -16,7 +16,7 @@ import { AIRALO_COMPATIBILITY_AFFILIATE_URL, AIRALO_MENA_AFFILIATE_URL } from "@
 import { airportTransferPhotos } from "@/data/airportTransfers";
 import { airportJourneyGuides } from "@/data/airportJourneyGuides";
 import { cityStayGuides, tiberiasStayGuide, deadSeaStayGuide } from "@/data/content";
-import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { eilatStayGuide, eilatEditorialPhoto } from "@/data/eilatStayGuide";
 import { accommodationEditorial } from "@/data/accommodationEditorial";
 import { stayEditorialHeroPhotos } from "@/data/stayEditorialHeroPhotos";
 import airportHall from "@/assets/home/ben-gurion-t3.webp";
@@ -2529,7 +2529,7 @@ const guideDirectoryEntries: GuideDirectoryEntry[] = [
     description: "Compare Red Sea resorts, family hotels, Coral Beach and budget stays.",
     to: "/travel-blog/best-hotels-in-eilat/",
     topics: ["destinations", "accommodation"],
-    photo: eilatStayGuide.photo,
+    photo: eilatEditorialPhoto,
     updatedAt: eilatStayGuide.reviewedAt,
   },
   // ISO YYYY-MM-DD dates sort lexically. Stable sort preserves existing order for

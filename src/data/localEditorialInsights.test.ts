@@ -37,9 +37,9 @@ describe("round two original planning content", () => {
 
   it("has a separate concrete scenario for each existing focused hotel guide", () => {
     const focused = hotelCategoryGuides.filter((guide) =>
-      ["deadsea", "tiberias", "haifa"].includes(guide.destinationId),
+      ["deadsea", "tiberias", "haifa", "eilat"].includes(guide.destinationId),
     );
-    expect(focused).toHaveLength(6);
+    expect(focused).toHaveLength(9);
     for (const guide of focused) {
       const example = categoryDecisionExamples[`${guide.destinationId}:${guide.id}`]!;
       expect(example, guide.title).toBeDefined();

@@ -39,7 +39,7 @@ jobs:
           VITE_INDEXABLE: "true"
           CI_FUNCTIONAL_ONLY: "true"
         run: |
-          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx src/test/haifa-hotel-editorial-guide.test.tsx src/test/tiberias-hotel-editorial-guide.test.tsx
+          bun run test src/test/eilat-hotel-data.test.ts src/test/eilat-editorial-guide.test.tsx src/test/regional-hotel-catalog.test.tsx src/test/hotel-subpages-mobile-consistency.test.tsx src/test/hotel-affiliate.test.ts src/test/city-stays.test.tsx src/test/dead-sea-stays.test.tsx src/test/haifa-stays.test.tsx src/test/tiberias-stays.test.tsx src/test/haifa-hotel-editorial-guide.test.tsx src/test/tiberias-hotel-editorial-guide.test.tsx src/data/localEditorialInsights.test.ts
       - name: Audit consistent hotel CTA on every hotel page before upload
         shell: bash
         run: |
@@ -201,8 +201,12 @@ jobs:
             assert(cards.length > 0, path + ": no hotel cards");
             if (expected !== undefined) assert.equal(cards.length, expected);
             for (const card of cards) {
-              const links = [...card.querySelectorAll("a[href]")];
-              assert.equal(links.length, 1, path + ": unexpected extra hotel card link");
+              const links = [...card.querySelectorAll("a[href]")].filter(a => /Check rooms & rates/.test(a.textContent));
+              assert.equal(links.length, 1, path + ": expected exactly one hotel booking button");
+              if (path.startsWith("/travel-blog/")) {
+                const map = card.querySelector('[data-testid="hotel-location-link"]');
+                assert(map && new URL(map.href).hostname === "www.google.com", path + ": missing hotel location link");
+              }
               const link = links[0];
               const url = new URL(link.href);
               assert.equal(url.hostname, "expedia.tpk.lv", path + ": " + card.id);
@@ -216,3 +220,36 @@ jobs:
             console.log(path + ": " + cards.length + " verified affiliate buttons");
           }
           JS
+  category-link-candidates:
+    if: github.ref == 'refs/heads/staging/eilat-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Generate three category-specific partner links for review
+        env:
+          TRAVELPAYOUTS_API_TOKEN: ${{ secrets.TRAVELPAYOUTS_API_TOKEN }}
+        run: |
+          node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/eilat-browse.json --validate
+          node scripts/travelpayouts/generate-links.mjs scripts/travelpayouts/eilat-browse.json
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          const {items} = JSON.parse(fs.readFileSync("artifacts/travelpayouts-pilot.json", "utf8"));
+          for (const item of items) {
+            const url = new URL(item.affiliate_url);
+            if (!["expedia.tpk.lv", "expedia.tpm.li"].includes(url.hostname)) throw Error("Unexpected affiliate host");
+            console.log("EILAT_CATEGORY_LINK", JSON.stringify({id:item.id, original_url:item.original_url, affiliate_url:url.toString()}));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eilat-category-link-candidates
+          path: artifacts/travelpayouts-pilot.json
+          retention-days: 7

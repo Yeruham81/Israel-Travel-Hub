@@ -39,6 +39,8 @@ it("compares all 15 properties once and links to the destination and category gu
     "Best Hotels in Eilat: Where to Stay",
   );
   expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(15);
+  expect(screen.getAllByTestId("eilat-category-card")).toHaveLength(5);
+  expect(screen.getAllByTestId("hotel-location-link")).toHaveLength(15);
   const cards = screen.getAllByTestId("hotel-recommendation");
   expect(cards.map((card) => card.id)).toEqual(ids.map((id) => "hotel-" + id));
   expect(
@@ -48,6 +50,9 @@ it("compares all 15 properties once and links to the destination and category gu
   for (const card of cards) {
     const id = card.id.replace(/^hotel-/, "");
     const booking = hotelBooking(id)!;
+    expect(within(card).getByTestId("hotel-location-link")).toHaveAttribute("href", expect.stringContaining("https://www.google.com/maps/search/"));
+    expect(card).toHaveTextContent("Beach access:");
+    expect(card).toHaveTextContent("Check before booking:");
     const link = within(card).getByRole("link", { name: new RegExp(booking.ctaLabel) });
     expect(link).toHaveTextContent("Check rooms & rates");
     expect(link).toHaveClass("bg-primary/5");

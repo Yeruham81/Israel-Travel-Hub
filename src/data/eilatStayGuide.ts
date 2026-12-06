@@ -1,3 +1,4 @@
+import { eilatOfficialSourceIds } from "@/data/eilatHotelFacts";
 import type { HotelStayDestination, StayGuidePhoto } from "@/data/content";
 import { eilatHotelData } from "@/data/eilatHotelData";
 import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
@@ -18,6 +19,13 @@ export const eilatStayPhotos = {
     label: "Eilat coral reef",
   },
 } satisfies Record<string, StayGuidePhoto>;
+
+export const eilatEditorialPhoto: StayGuidePhoto = {
+  src: "/images/eilat-stays/marina-overview.webp",
+  alt: "Eilat marina and northern resort district seen from above",
+  sourceUrl: "",
+  label: "Eilat marina and resort district",
+};
 
 const styles = [
   { id: "luxury", title: "Luxury", intro: "Compare upscale resorts and quieter retreats." },
@@ -142,7 +150,7 @@ export const eilatStayGuide: HotelStayDestination = {
       a: "Winter can be pleasant for sightseeing and desert walks. Check the forecast, sea conditions and whether your chosen hotel pools are heated or operating before booking.",
     },
   ],
-  sourceIds: ["eilat-hotels-listings"],
+  sourceIds: ["eilat-hotels-listings", ...eilatOfficialSourceIds],
   related: [
     { label: "Things to do in Eilat", to: "/attractions/eilat/" },
     { label: "Eilat & Red Sea tours", to: "/tours/eilat-red-sea/" },

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { eilatHotelFacts } from "@/data/eilatHotelFacts";
 import { eilatHotelData, eilatBrowse, eilatFeaturedHotelIds } from "@/data/eilatHotelData";
 import { eilatHotelRecommendations, linksForPage, getSource } from "@/data/registry";
 import { hotelAffiliateUrl, hotelBrowseAffiliateUrl } from "@/lib/hotel-affiliate";
@@ -28,6 +29,8 @@ describe("Eilat hotel registry", () => {
       const data = eilatHotelData.find((item) => item.id === hotel.id)!;
       const offer = offers.find((item) => item.id === `hotel-${hotel.id}-expedia`)!;
       expect(getSource(hotel.sourceId).url).toBe(data.sourceUrl);
+      expect(getSource(`hotel-${hotel.id}-official`).url).toBe(eilatHotelFacts[hotel.id]!.officialUrl);
+      expect(hotel.resortFacts.beach).toBe(eilatHotelFacts[hotel.id]!.beach);
       expect(offer.isAffiliate).toBe(true);
       expect(offer.ctaLabel).toBe("Check rooms & rates");
       expect(offer.url).toBe(data.affiliateUrl);
