@@ -48,6 +48,7 @@ export const hotelNav: NavItem[] = [
   { label: "Hotels in Tiberias", to: "/accommodation/tiberias/" },
   { label: "Hotels in Haifa", to: "/accommodation/haifa/" },
   { label: "Dead Sea hotels", to: "/accommodation/dead-sea/" },
+  { label: "Hotels in Eilat", to: "/accommodation/eilat/" },
 ];
 
 /** Migrated practical guides resolve inside this portal. */

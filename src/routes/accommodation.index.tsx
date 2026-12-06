@@ -154,7 +154,7 @@ function AccommodationHub() {
         ]}
         eyebrow="Accommodation"
         title="Hotels in Israel"
-        intro="Find the right place to stay in Israel, from Jerusalem's historic neighborhoods and Tel Aviv's beaches to Haifa, the Sea of Galilee and the Dead Sea."
+        intro="Find the right place to stay in Israel, from Jerusalem's historic neighborhoods and Tel Aviv's beaches to Haifa, the Sea of Galilee, the Dead Sea and Eilat."
         image={<GuideHeroMedia src={hotelRoomPhoto} alt="A welcoming hotel guest room" compact />}
       />
       <div className="mx-auto max-w-5xl px-4">
@@ -168,10 +168,7 @@ function AccommodationHub() {
           >
             {destinations.map((destination) => (
               <li key={destination.id} className="min-w-0">
-                <AccommodationCard
-                  destination={destination}
-                  comingSoon={destination.id === "eilat"}
-                />
+                <AccommodationCard destination={destination} />
               </li>
             ))}
           </ul>

@@ -3,6 +3,8 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HotelDestinationPage } from "@/components/HotelDestinationPage";
+import { eilatStayGuide } from "@/data/eilatStayGuide";
+import { eilatFeaturedHotelIds, eilatHotelData } from "@/data/eilatHotelData";
 import { regionalHotelAreas } from "@/components/ResortHotelBrowser";
 import {
   deadSeaStayGuide,
@@ -160,4 +162,41 @@ it("keeps every style mapped once and exactly three location zones in all region
       new Set(officialIds),
     );
   }
+});
+
+describe("Eilat accommodation", () => {
+  it("shows six selected properties and expands to 15 distinct hotels", () => {
+    render(<HotelDestinationPage guide={eilatStayGuide} />);
+    const catalog = screen.getByTestId("regional-hotel-browser");
+    const ids = () =>
+      within(catalog)
+        .getAllByTestId("hotel-recommendation")
+        .map((card) => card.id.replace(/^hotel-/, ""));
+    expect(new Set(ids())).toEqual(new Set(eilatFeaturedHotelIds));
+    fireEvent.click(within(catalog).getByRole("button", { name: "Show all 15 hotels" }));
+    expect(ids()).toHaveLength(15);
+    expect(new Set(ids())).toEqual(new Set(eilatHotelData.map((hotel) => hotel.id)));
+    for (const hotel of eilatHotelData) {
+      const booking = hotelBooking(hotel.id)!;
+      expect(
+        within(catalog).getByRole("link", { name: `${booking.ctaLabel} for ${hotel.name}` }),
+      ).toHaveAttribute("href", hotelAffiliateUrl(booking, "stay-eilat", hotel.id));
+    }
+  });
+
+  it("intersects overlapping style groups with location filters without duplicate hotels", () => {
+    render(<HotelDestinationPage guide={eilatStayGuide} />);
+    const catalog = screen.getByTestId("regional-hotel-browser");
+    fireEvent.click(within(catalog).getByRole("button", { name: "All-inclusive", exact: true }));
+    fireEvent.click(
+      within(catalog).getByRole("button", { name: "Coral Beach & South Coast", exact: true }),
+    );
+    const ids = within(catalog)
+      .getAllByTestId("hotel-recommendation")
+      .map((card) => card.id);
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids)).toEqual(
+      new Set(["hotel-u-coral-beach-club-eilat", "hotel-orchid-eilat"]),
+    );
+  });
 });

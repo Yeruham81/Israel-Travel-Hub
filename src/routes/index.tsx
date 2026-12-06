@@ -110,6 +110,16 @@ export const accommodationDestinationCards: Card[] = [
       alt: "AI-generated illustration of Haifa's Bahá'í Gardens and Mediterranean bay",
     },
   },
+  {
+    label: "Eilat",
+    text: "Red Sea resorts & all-inclusive hotels",
+    to: "/accommodation/eilat/",
+    img: {
+      src: "/images/attraction-responsive/eilat-at-dusk-b4fb066261-755-b7b8a53aec12.webp",
+      thumb: "/images/attraction-responsive/eilat-at-dusk-b4fb066261-448-fceccf2f6ef7.webp",
+      alt: "Eilat waterfront and Red Sea at dusk",
+    },
+  },
 ];
 
 export const services: Service[] = [
@@ -266,7 +276,7 @@ export const services: Service[] = [
     eyebrow: "Accommodation",
     tagline: "Find Your Perfect Base",
     title: "Where to Stay in Israel",
-    text: "Choose a base that suits your trip, from historic Jerusalem and Tel Aviv's beachfront to lakeside Galilee hotels and Dead Sea resorts.",
+    text: "Choose a base that suits your trip, from historic Jerusalem and Tel Aviv's beachfront to Galilee, Dead Sea and Red Sea resorts.",
     cards: accommodationDestinationCards,
     hub: { label: "Explore all accommodation", to: "/accommodation/" },
   },
@@ -655,7 +665,7 @@ function Home() {
             ) : s.id === "accommodation" ? (
               <div>
                 <ul
-                  className="mt-6 grid min-w-0 grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+                  className="mt-6 grid min-w-0 grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3"
                   data-testid={`service-layout-${s.id}`}
                   aria-label="Where to stay in Israel"
                 >

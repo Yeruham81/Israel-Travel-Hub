@@ -43,26 +43,27 @@ const page = () =>
   );
 
 describe("Accommodation booking hub", () => {
-  it("has one H1, five destination cards and six balanced area guides", () => {
+  it("has one H1, six destination cards and six balanced area guides", () => {
     const { container } = page();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { name: "Hotels in Israel" })).toBeInTheDocument();
     const cards = container.querySelectorAll('[data-testid="accommodation-destination-card"]');
-    expect(cards).toHaveLength(5);
-    expect(accommodationDestinations).toHaveLength(5);
+    expect(cards).toHaveLength(6);
+    expect(accommodationDestinations).toHaveLength(6);
     const destinationsGrid = container.querySelector(
       '[aria-label="Hotel destinations in Israel"]',
     )!;
     expect(destinationsGrid).toHaveClass("grid-cols-2");
     expect(destinationsGrid).not.toHaveClass("md:grid-cols-3");
     const allCards = [...container.querySelectorAll('[data-testid="hotel-destination-card"]')];
-    expect(allCards).toHaveLength(5);
+    expect(allCards).toHaveLength(6);
     expect(allCards.map((card) => card.querySelector("h3")?.textContent)).toEqual([
       "Hotels in Jerusalem",
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
       "Dead Sea hotels",
+      "Hotels in Eilat",
     ]);
     expect(allCards.every((card) => !card.closest("li")?.classList.contains("md:col-span-2"))).toBe(
       true,
@@ -103,6 +104,7 @@ describe("Accommodation booking hub", () => {
       "/accommodation/haifa/",
       "/accommodation/tiberias/",
       "/accommodation/dead-sea/",
+      "/accommodation/eilat/",
     ]);
     const areaGuides = screen.getByTestId("accommodation-area-guides");
     expect(
@@ -255,7 +257,7 @@ describe("Accommodation booking hub", () => {
       "Compare hotels in Haifa's German Colony, on Mount Carmel and along the beachfront.",
     );
     expect(screen.getByTestId("hub-header").querySelector("[data-guide-intro]")).toHaveTextContent(
-      "Find the right place to stay in Israel, from Jerusalem's historic neighborhoods and Tel Aviv's beaches to Haifa, the Sea of Galilee and the Dead Sea.",
+      "Find the right place to stay in Israel, from Jerusalem's historic neighborhoods and Tel Aviv's beaches to Haifa, the Sea of Galilee, the Dead Sea and Eilat.",
     );
     expect(
       screen.getByText("Which hotel areas are best if I travel without a car?"),
@@ -278,11 +280,15 @@ describe("Accommodation booking hub", () => {
         return typeof children === "string" ? [JSON.parse(children)] : [];
       }) ?? [];
     const collection = jsonLd.find((entry) => entry["@type"] === "CollectionPage");
-    expect(collection?.mainEntity?.itemListElement).toHaveLength(5);
-    expect(
-      collection.mainEntity.itemListElement.some((item: { name: string }) =>
-        /Eilat/i.test(item.name),
-      ),
-    ).toBe(false);
+    expect(collection?.mainEntity?.itemListElement).toHaveLength(6);
+    expect(collection.mainEntity.itemListElement).toContainEqual({
+      "@type": "ListItem",
+      position: 6,
+      item: {
+        "@type": "WebPage",
+        name: "Hotels in Eilat",
+        url: CANONICAL_ORIGIN + "/accommodation/eilat/",
+      },
+    });
   });
 });

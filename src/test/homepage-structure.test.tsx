@@ -17,13 +17,14 @@ afterEach(() => {
 });
 
 describe("homepage navigation and review sources", () => {
-  it("sends all five homepage accommodation cards to their accommodation city pages", () => {
+  it("sends all six homepage accommodation cards to their accommodation city pages", () => {
     expect(accommodationDestinationCards.map((card) => card.to)).toEqual([
       "/accommodation/jerusalem/",
       "/accommodation/tel-aviv/",
       "/accommodation/tiberias/",
       "/accommodation/dead-sea/",
       "/accommodation/haifa/",
+      "/accommodation/eilat/",
     ]);
     expect(
       accommodationDestinationCards.every((card) => !String(card.to).startsWith("/travel-blog/")),
@@ -42,6 +43,7 @@ describe("homepage navigation and review sources", () => {
     expect(serviceDomains.map((x) => x.to)).not.toContain("/tickets/");
     const sidebar = allNavGroups.flatMap((group) => group.items.filter((item) => "to" in item));
     expect(sidebar.some((x) => "to" in x && x.to === "/car-rental/")).toBe(true);
+    expect(sidebar.some((x) => "to" in x && x.to === "/accommodation/eilat/")).toBe(true);
     expect(sidebar.flatMap((x) => ("to" in x ? [x.to] : []))).not.toContain("/tickets/");
   });
   it("keeps all supplied reviews and links to Tripadvisor", () => {
