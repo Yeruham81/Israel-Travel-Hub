@@ -1,5 +1,6 @@
 import { Link, type LinkProps } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
+import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { AreaMap } from "@/components/AreaMap";
 import { GuideHeader, OnThisPage, Section, FaqList, SourceList } from "@/components/Guide";
 import { HomeContactForm } from "@/components/HomeContactForm";
@@ -16,7 +17,7 @@ import {
 } from "@/components/StayGuideParts";
 import { accommodationEditorial } from "@/data/accommodationEditorial";
 import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
-import { eilatStayGuide as guide } from "@/data/eilatStayGuide";
+import { eilatStayGuide as guide, eilatEditorialPhoto } from "@/data/eilatStayGuide";
 import { resortHotelPhoto } from "@/data/resortHotelPhotos";
 import { linksForPage } from "@/data/registry";
 import { guideContactCopy } from "@/lib/guide-contact";
@@ -81,6 +82,14 @@ export const eilatEditorialGroups = [
   },
 ];
 
+const groupTips: Record<string, string> = {
+  luxury: "Compare your room view, guest eligibility and spa access before paying extra for a premium room.",
+  family: "Check actual bed arrangements and pool rules before choosing a suite or family room.",
+  "all-inclusive": "Compare the same guest ages and dates; ask which meals, drinks and activities are included.",
+  diving: "Allow time for travel into town and check diving schedules and beach entry arrangements.",
+  value: "Add meals and transport to the room rate, and choose a private room or shared accommodation deliberately.",
+};
+
 export function EilatHotelEditorialGuide() {
   const hotelIds = eilatEditorialGroups.flatMap((group) => group.hotelIds);
   const sources = [...guide.sourceIds, ...hotelIds.map((id) => resortHotel(id).sourceId)];
@@ -95,7 +104,7 @@ export function EilatHotelEditorialGuide() {
         eyebrow="Travel guide · Eilat"
         title={info.title}
         intro={info.intro}
-        image={guide.photo}
+        image={eilatEditorialPhoto}
         checkedAt={guide.reviewedAt}
       />
       <OnThisPage sections={sections} />
@@ -104,20 +113,36 @@ export function EilatHotelEditorialGuide() {
           {guide.overview.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <Link to="/accommodation/eilat/" className="btn btn-outline mt-5">
+          <Link to="/accommodation/eilat/" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:border-primary/60 hover:bg-secondary">
             Browse all Eilat hotels <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {eilatEditorialGroups.map((group) => (
-              <a
-                key={group.id}
-                href={"#group-" + group.id}
-                className="rounded-xl border bg-card p-4 text-foreground no-underline transition-colors hover:border-primary"
-              >
-                <h3 className="text-lg font-semibold">{group.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{group.advice}</p>
-              </a>
-            ))}
+          <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4" data-testid="eilat-category-grid">
+            {eilatEditorialGroups.map((group, index) => {
+              const photo = guide.groups.find((item) => item.id === group.id)?.photo ?? guide.photo;
+              const featured = index === eilatEditorialGroups.length - 1;
+              return (
+                <a
+                  key={group.id}
+                  href={"#group-" + group.id}
+                  className={`group flex min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm no-underline transition-all hover:border-primary/60 hover:shadow-md ${featured ? "flex-col min-[360px]:col-span-2 sm:flex-row" : "flex-col"}`}
+                  data-testid="eilat-category-card"
+                >
+                  <GuideResponsiveImage
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={755}
+                    height={503}
+                    loading="lazy"
+                    decoding="async"
+                    className={`aspect-[16/10] w-full object-cover ${featured ? "sm:w-1/3" : ""}`}
+                  />
+                  <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
+                    <h3 className="text-sm font-bold leading-snug text-foreground sm:text-lg">{group.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">{group.advice}</p>
+                  </div>
+                </a>
+              );
+            })}
           </div>
           <p className="mt-5">{info.tip}</p>
         </Section>
@@ -141,11 +166,13 @@ export function EilatHotelEditorialGuide() {
               >
                 <h3 className="text-2xl font-semibold">{group.title}</h3>
                 <p className="mt-3">{group.advice}</p>
-                <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-5 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {group.hotelIds.map((id) => (
                     <StayHotelCard
                       key={id}
                       hotel={resortHotel(id)}
+                      details={resortHotel(id).resortFacts}
+                      editorial={resortHotel(id)}
                       booking={hotelBooking(id)}
                       pageId={pageId}
                       tile
@@ -153,6 +180,10 @@ export function EilatHotelEditorialGuide() {
                     />
                   ))}
                 </ul>
+                <div className="mt-5 rounded-xl border bg-secondary/40 p-4 text-sm leading-relaxed">
+                  <h4 className="font-semibold">My planning tip</h4>
+                  <p className="mt-2">{groupTips[group.id]}</p>
+                </div>
                 {category && (
                   <Link to={category.path as LinkProps["to"]} className="btn btn-outline mt-5">
                     {category.shortTitle}: detailed comparison
@@ -162,17 +193,13 @@ export function EilatHotelEditorialGuide() {
               </section>
             );
           })}
-          <StayBrowseLink link={linksForPage("stay-eilat-browse")[0]} pageId={pageId} />
+          <aside className="mt-8 rounded-2xl border bg-secondary/30 p-5 sm:p-6">
+            <h3 className="text-lg font-semibold">Looking for more hotels in Eilat?</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Compare more properties for your travel dates, guest ages and preferred location.</p>
+            <StayBrowseLink link={linksForPage("stay-eilat-browse")[0]} pageId={pageId} />
+          </aside>
         </section>
         <Section id="location" title="Where to stay in Eilat" className="scroll-mt-32">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {guide.locations.map((area) => (
-              <div key={area.name} className="rounded-xl border bg-card p-4">
-                <h3 className="text-lg font-semibold">{area.name}</h3>
-                <p className="mt-2 text-sm">{area.text}</p>
-              </div>
-            ))}
-          </div>
           <div className="mt-5">
             <AreaMap
               area={{ name: "Eilat hotel areas", map: guide.map }}
@@ -180,6 +207,16 @@ export function EilatHotelEditorialGuide() {
               googleZoom={12}
             />
           </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {guide.locations.map((area) => (
+              <div key={area.name} className="rounded-xl border bg-card p-4">
+                <MapPin className="h-5 w-5 text-primary" aria-hidden />
+                <h3 className="mt-3 text-lg font-semibold">{area.name}</h3>
+                <p className="mt-2 text-sm">{area.text}</p>
+              </div>
+            ))}
+          </div>
+
           {guide.arrival.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -199,8 +236,8 @@ export function EilatHotelEditorialGuide() {
           showTripadvisorBesidePortraitMobile
           guide={guideContactCopy(info.title, "accommodation", guide.name)}
         />
-        <SourceList ids={[...new Set(sources)]} />
-        <StayPhotoCredits photos={[guide.photo]} hotelIds={hotelIds} />
+        <SourceList ids={[...new Set(sources)]} compact />
+        <StayPhotoCredits photos={[eilatEditorialPhoto]} hotelIds={hotelIds} />
       </article>
     </main>
   );
