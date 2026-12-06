@@ -705,3 +705,23 @@ ob_start();render_affiliate($identity,$partnerSources,$dashNow);$partnerHtml=ob_
 check(str_contains($partnerHtml,'Partner performance')&&str_contains($partnerHtml,'Booking.com')&&str_contains($partnerHtml,'2.5')&&!str_contains($partnerHtml,'Daily affiliate reports'),'Partners real DB rendering');
 $_GET=[];
 fwrite(STDOUT,"PASS: affiliate partner detail storage and separate partner view\n");
+
+
+$inventoryFixture=['version'=>1,'created'=>time(),'pages'=>2,'rows'=>array_merge(
+    affiliate_inventory_scan_html('<a href="https://booking.tpk.lv/a?sub_id=hotel_fixture">Hotel</a><a href="https://booking.tpk.lv/b?sub_id=shared_fixture">Shared</a>','/accommodation/'),
+    affiliate_inventory_scan_html('<a href="https://booking.tpk.lv/b?sub_id=shared_fixture">Shared</a>','/travel-blog/'))];
+$metricsFixture=$partnerFixture['rows'][0]['metrics'];
+$run=analytics_begin($pdo,'tp-detail','987654321','2026-12-02');
+analytics_publish($pdo,$run,'provider-defined',['version'=>1,'rows'=>[
+    ['partner_id'=>'84','tracking'=>'hotel_fixture','metrics'=>$metricsFixture],
+    ['partner_id'=>'84','tracking'=>'shared_fixture','metrics'=>$metricsFixture],
+    ['partner_id'=>'84','tracking'=>null,'metrics'=>$metricsFixture]]]);
+$pageTotals=affiliate_pages_totals($pdo,$partnerSources,'2026-12-01','2026-12-02',$inventoryFixture);
+check($pageTotals['pages']['/accommodation/']['paid_profit_usd_sum']==='2.5'&&$pageTotals['unknown']['paid_profit_usd_sum']==='7.5','Affiliate page attribution and ambiguous labels not duplicated');
+check(count($pageTotals['links'])===1&&$pageTotals['links'][0]['redirects_count']==='10','Only unique target gets link metrics');
+check(affiliate_pages_rpm(['paid_profit_usd_sum'=>'2.5'],'100',true)==='25.00'&&affiliate_pages_rpm(['paid_profit_usd_sum'=>'2.5'],'100',false)===null,'Attributed RPM coverage gating');
+foreach (['pages','links'] as $section) {
+    ob_start();render_affiliate_pages($pdo,$partnerSources,'2026-12-01','2026-12-02',$section,affiliate_overview_options([]),$dashNow,$inventoryFixture);$markup=ob_get_clean();
+    check(str_contains($markup,'/accommodation/')&&str_contains($markup,$section==='pages'?'Unattributed':'Shared'),'Affiliate '.$section.' fixture rendering');
+}
+fwrite(STDOUT,"PASS: affiliate page and link attribution with real MySQL\n");

@@ -57,30 +57,35 @@ function affiliate_pages_group(array $pages,array $views): array {
     }
     return $out;
 }
+function affiliate_pages_rpm(array $metrics,?string $views,bool $complete): ?string {
+    if (!$complete||!isset($metrics['paid_profit_usd_sum'])||$views===null||(float)$views<=0) return null;
+    return number_format((float)$metrics['paid_profit_usd_sum']/(float)$views*1000,2,'.','');
+}
 function affiliate_pages_cells(array $metrics): void {
     foreach (['redirects_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum'] as $key) echo '<td>'.escape(affiliate_partner_cell($metrics[$key]??null)).'</td>';
 }
 function affiliate_pages_headers(): void {
     echo '<th>Redirects</th><th>Paid actions</th><th>Processing</th><th>Cancelled</th><th>Paid profit · USD</th><th>Processing profit · USD</th>';
 }
-function render_affiliate_pages(PDO $pdo,array $sources,string $from,string $to,string $section,array $options,DateTimeImmutable $now): void {
-    try {$inventory=affiliate_inventory_read();}catch(\Throwable $e){$inventory=null;}
+function render_affiliate_pages(PDO $pdo,array $sources,string $from,string $to,string $section,array $options,DateTimeImmutable $now,?array $inventory=null): void {
+    try {$inventory??=affiliate_inventory_read();}catch(\Throwable $e){$inventory=null;}
     if (!$inventory) {echo '<section class="panel"><h2>Affiliate inventory</h2><p class="empty-state">No verified inventory snapshot. Run the private affiliate-inventory.php CLI after website deployment.</p></section>';return;}
     $report=affiliate_pages_totals($pdo,$sources,$from,$to,$inventory);
     $rows=$inventory['rows'];$index=affiliate_inventory_index($rows);
     $paths=analytics_content_paths();
-    ?><p class="small-muted">Published HTML inventory: <?=escape(job_time($inventory['created']))?> · <?=$inventory['pages']?> pages. Local inspection only; no affiliate URLs requested. Lazy-only widgets and opaque short-link tracking may be unavailable. Current placements do not prove historical attribution.</p>
+    ?><p class="small-muted">Published HTML inventory: <?=escape(israel_time(gmdate('Y-m-d H:i:s',$inventory['created'])))?> · <?=$inventory['pages']?> pages. Local inspection only; no affiliate URLs requested. Lazy-only widgets and opaque short-link tracking may be unavailable. Current placements do not prove historical attribution.</p>
     <p class="report-coverage">Travelpayouts detail: <?=$report['data']?> days with data · <?=$report['empty']?> empty · <?=$report['missing']?> missing. Awin/CJ page attribution is not collected.</p>
     <?php if (!$report['configured']): ?><p class="small-muted">Expanded Travelpayouts collection is disabled; inventory remains available.</p><?php endif;
     if ($section==='pages') {
         $ga=affiliate_pages_views($pdo,$sources,$from,$to);$views=$ga['views'];
         $groups=affiliate_pages_group($report['pages'],$views);
-        ?><section class="panel analytics-breakdown-table"><h2>Category performance</h2><div class="table-scroll"><table><thead><tr><th>Category</th><th>GA4 views</th><?php affiliate_pages_headers(); ?></tr></thead><tbody>
-        <?php foreach ($groups as $group=>$data): ?><tr><td><?=escape(seo_category_label($group))?></td><td><?=escape(affiliate_partner_cell($data['views']??null))?></td><?php affiliate_pages_cells($data['metrics']??[]); ?></tr><?php endforeach; ?>
-        <tr><td>Unattributed</td><td>—</td><?php affiliate_pages_cells($report['unknown']); ?></tr></tbody></table></div></section>
-        <section class="panel analytics-breakdown-table"><h2>Page performance</h2><p class="small-muted">Views use the saved GA4 Content report for the exact selected dates. <?php if (!$ga['complete']): ?>Unavailable or limited; refresh Content in Analytics for this range. <?php endif; ?>GA4 views are consent-dependent; not a click cohort.</p>
-        <div class="table-scroll"><table><thead><tr><th>Page</th><th>GA4 views</th><?php affiliate_pages_headers(); ?></tr></thead><tbody>
-        <?php $pageKeys=array_unique(array_merge(array_keys($report['pages']),array_keys($views)));sort($pageKeys,SORT_STRING);foreach ($pageKeys as $p): ?><tr><td><?php if (isset($paths[$p])): ?><a href="<?=escape(SEO_PUBLIC_ORIGIN.$p)?>" target="_blank" rel="noopener"><?=escape($p)?></a><?php else: ?><?=escape($p)?> (not in current sitemap)<?php endif; ?></td><td><?=escape(affiliate_partner_cell($views[$p]??null))?></td><?php affiliate_pages_cells($report['pages'][$p]??[]); ?></tr><?php endforeach; ?>
+        $rpmReady=$ga['complete']&&$report['missing']===0&&$report['empty']===0&&$report['data']>0&&$to<$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->modify('-1 day')->format('Y-m-d');
+        ?><section class="panel analytics-breakdown-table"><h2>Category performance</h2><div class="table-scroll"><table><thead><tr><th>Category</th><th>GA4 views</th><?php affiliate_pages_headers(); ?><th>Attributed profit / 1k views · USD</th></tr></thead><tbody>
+        <?php foreach ($groups as $group=>$data): ?><tr><td><?=escape(seo_category_label($group))?></td><td><?=escape(affiliate_partner_cell($data['views']??null))?></td><?php affiliate_pages_cells($data['metrics']??[]); ?><td><?=escape(affiliate_partner_cell(affiliate_pages_rpm($data['metrics']??[],$data['views']??null,$rpmReady)))?></td></tr><?php endforeach; ?>
+        <tr><td>Unattributed</td><td>—</td><?php affiliate_pages_cells($report['unknown']); ?><td>—</td></tr></tbody></table></div></section>
+        <section class="panel analytics-breakdown-table"><h2>Page performance</h2><p class="small-muted">Views use the saved GA4 Content report for the exact selected dates. <?php if (!$ga['complete']): ?>Unavailable or limited; refresh Content in Analytics for this range. <?php endif; ?>GA4 views are consent-dependent; attributed paid profit per 1,000 measured views excludes unattributed profit and requires complete, non-provisional saved reports. Not a click cohort.</p>
+        <div class="table-scroll"><table><thead><tr><th>Page</th><th>GA4 views</th><?php affiliate_pages_headers(); ?><th>Attributed profit / 1k views · USD</th></tr></thead><tbody>
+        <?php $pageKeys=array_unique(array_merge(array_keys($report['pages']),array_keys($views)));sort($pageKeys,SORT_STRING);foreach ($pageKeys as $p): ?><tr><td><?php if (isset($paths[$p])): ?><a href="<?=escape(SEO_PUBLIC_ORIGIN.$p)?>" target="_blank" rel="noopener"><?=escape($p)?></a><?php else: ?><?=escape($p)?> (not in current sitemap)<?php endif; ?></td><td><?=escape(affiliate_partner_cell($views[$p]??null))?></td><?php affiliate_pages_cells($report['pages'][$p]??[]); ?><td><?=escape(affiliate_partner_cell(affiliate_pages_rpm($report['pages'][$p]??[],$views[$p]??null,$rpmReady)))?></td></tr><?php endforeach; ?>
         </tbody></table></div></section><?php
     } else {
         $counts=['link'=>0,'widget'=>0,'opaque'=>0,'shared'=>0,'removed'=>0];
