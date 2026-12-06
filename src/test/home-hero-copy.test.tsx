@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it } from "vitest";
 import { HomeHero } from "@/components/HomeHero";
 import { Route as HomeRoute, services, homeGuideCards } from "@/routes/index";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
-import { eilatSite } from "@/data/eilatSite";
 import { routeTree } from "@/routeTree.gen";
 
 afterEach(cleanup);
@@ -366,11 +365,17 @@ describe("homepage marketing copy and service sections", () => {
       "/images/home/accommodation-tiberias-galilee-ai.webp",
       "/images/home/accommodation-dead-sea-ai.webp",
       "/images/home/accommodation-haifa-ai.webp",
-      eilatSite.hero.src,
+      "/images/attractions/eilat-at-dusk.webp",
     ]);
     for (const image of stayImages) {
       expect(image).toHaveClass("aspect-[3/2]", "xl:aspect-[6/5]", "object-cover");
     }
+    const eilatHotelImage = stayImages[5]!;
+    expect(eilatHotelImage).toHaveAttribute(
+      "alt",
+      "Eilat marina and surrounding resort hotels at dusk",
+    );
+    expect(eilatHotelImage.getAttribute("srcset")).toMatch(/448w.*755w/);
     // Photo cards remain bright; destination titles are white with a text-only shadow, not a background.
     for (const photoLink of [
       ...transferCards,
