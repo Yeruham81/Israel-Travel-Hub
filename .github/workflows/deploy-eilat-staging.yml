@@ -102,14 +102,23 @@ jobs:
             Header always set Cache-Control "private, no-store"
           </IfModule>
           HTACCESS
-          # Fail closed before uploading any preview content.
-          status="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/")"
-          [[ "$status" == 401 ]] || { echo "::error::Unauthenticated staging must return 401; got $status. No preview content uploaded."; exit 1; }
-          # A fresh empty webroot may have no index.html; verify a harmless dedicated probe.
+          # An empty webroot with directory listing disabled can return 403 before auth.
+          # Create harmless placeholder files only, then require a real 401 challenge.
+          ssh "${sshargs[@]}" "$remote" "test -f '$target/index.html' || printf '%s\\n' '<!doctype html><html><head><meta name=robots content=noindex></head><body>Staging setup</body></html>' > '$target/index.html'"
           ssh "${sshargs[@]}" "$remote" "printf '%s\\n' staging-auth-ok > '$target/staging-auth-check.txt'"
-          status="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/staging-auth-check.txt")"
-          [[ "$status" == 401 ]] || { echo "::error::Authentication probe is unprotected: $status"; exit 1; }
-          test "$(curl -fsS --max-time 20 -u "preview:$STAGING_PASSWORD" "$VITE_CANONICAL_ORIGIN/staging-auth-check.txt")" = staging-auth-ok
+          for path in /staging-auth-check.txt /index.html /; do
+            headers="$(mktemp)"
+            status="$(curl -sS --max-time 25 -H 'Cache-Control: no-cache' -D "$headers" -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path?setup=$GITHUB_RUN_ID")"
+            echo "Unauthenticated $path: HTTP $status"
+            grep -Ei '^(HTTP/|server:|www-authenticate:|x-hcdn-cache-status:)' "$headers" || true
+            if [[ "$status" != 401 ]] || ! grep -Eiq '^www-authenticate: *Basic' "$headers"; then
+              rm -f "$headers"
+              echo "::error::Expected HTTP 401 Basic authentication on $path; no preview content uploaded."
+              exit 1
+            fi
+            rm -f "$headers"
+          done
+          test "$(curl -fsS --max-time 25 -u "preview:$STAGING_PASSWORD" "$VITE_CANONICAL_ORIGIN/staging-auth-check.txt?setup=$GITHUB_RUN_ID")" = staging-auth-ok
           rsync -rltz --delay-updates --no-perms --no-owner --no-group \
             --exclude='/.htaccess' --exclude='/.well-known/***' \
             -e "ssh -p $SSH_PORT -i $HOME/.ssh/staging_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
