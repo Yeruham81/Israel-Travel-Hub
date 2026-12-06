@@ -131,7 +131,7 @@ export function HotelCategoryPage({
           </h2>
           <StayBookingDisclosure listingSources={destination.id === "eilat"} />
           <ul
-            className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-6 grid min-w-0 grid-cols-1 auto-rows-fr items-stretch gap-3 min-[360px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
             data-testid="category-hotel-grid"
           >
             {g.picks.map((pick) => (

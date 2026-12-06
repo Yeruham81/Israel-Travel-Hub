@@ -141,10 +141,17 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
     expect(table).toBeInTheDocument();
     expect(within(table).getAllByTestId("stay-comparison-row")).toHaveLength(category.picks.length);
     const grid = screen.getByTestId("category-hotel-grid");
-    expect(grid).toHaveClass("grid", "sm:grid-cols-2", "lg:grid-cols-3");
+    expect(grid).toHaveClass(
+      "grid",
+      "auto-rows-fr",
+      "min-[360px]:grid-cols-2",
+      "sm:grid-cols-2",
+      "lg:grid-cols-3",
+    );
     const cards = within(grid).getAllByTestId("hotel-recommendation");
     for (const card of cards) {
-      expect(card).toHaveClass("flex-col");
+      expect(card).toHaveClass("flex-col", "h-full", "shadow-sm");
+      expect(within(card).getByTestId("hotel-illustration")).toHaveClass("aspect-[16/9]");
       expect(within(card).getByRole("link", { name: /Check rooms & rates/ })).toHaveClass(
         "bg-primary/5",
       );
