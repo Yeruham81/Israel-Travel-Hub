@@ -102,6 +102,7 @@ export function GuideHeroMedia({
   shoreResponsive = false,
   srcSet,
   mobileSrc,
+  mobileSrcSet,
   sizes,
   width = 1200,
   height = 675,
@@ -116,6 +117,7 @@ export function GuideHeroMedia({
   shoreResponsive?: boolean;
   srcSet?: string | undefined;
   mobileSrc?: string | undefined;
+  mobileSrcSet?: string | undefined;
   sizes?: string | undefined;
   width?: number;
   height?: number;
@@ -132,9 +134,14 @@ export function GuideHeroMedia({
     srcSet ?? (shoreResponsive ? shoreHeroSrcSet(src, existingSrcSet) : existingSrcSet);
   return (
     <figure className="w-full max-w-2xl lg:max-w-none" data-testid="guide-hero-media">
-      {mobileSrc ? (
+      {mobileSrc || mobileSrcSet ? (
         <picture className="block">
-          <HeavyPictureSource media="(max-width: 480px)" srcSet={mobileSrc} type="image/webp" />
+          <HeavyPictureSource
+            media="(max-width: 480px)"
+            srcSet={mobileSrcSet ?? mobileSrc}
+            sizes={mobileSrcSet ? "calc(100vw - 34px)" : undefined}
+            type="image/webp"
+          />
           <HeavyResponsiveImage
             src={src}
             srcSet={responsiveSrcSet}

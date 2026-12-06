@@ -19,6 +19,7 @@ import {
 import { accommodationEditorial } from "@/data/accommodationEditorial";
 import { eilatCategoryGuides } from "@/data/eilatCategoryGuides";
 import { eilatStayGuide as guide, eilatEditorialPhoto } from "@/data/eilatStayGuide";
+import { eilatEditorialMobileSrcSet } from "@/lib/eilat-editorial-mobile-hero";
 import { resortHotelPhoto } from "@/data/resortHotelPhotos";
 import { linksForPage } from "@/data/registry";
 import { guideContactCopy } from "@/lib/guide-contact";
@@ -161,7 +162,7 @@ export function EilatHotelEditorialGuide() {
         intro={info.intro}
         image={{
           ...eilatEditorialPhoto,
-          mobileSrc: "/images/eilat-stays/marina-overview-mobile-v1.webp",
+          mobileSrcSet: eilatEditorialMobileSrcSet,
           srcSet: eilatStaySrcSet(
             eilatEditorialPhoto.src,
             sharedCardSrcSet(eilatEditorialPhoto.src),

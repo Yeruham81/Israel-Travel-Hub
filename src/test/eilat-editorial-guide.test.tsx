@@ -41,7 +41,10 @@ it("compares all 15 properties once and links to the destination and category gu
   const hero = screen.getByTestId("guide-hero-media");
   const mobileSource = hero.querySelector("picture source");
   expect(mobileSource).toHaveAttribute("media", "(max-width: 480px)");
-  expect(mobileSource).toHaveAttribute("srcset", "/images/eilat-stays/marina-overview-mobile-v1.webp");
+  expect(mobileSource).toHaveAttribute("sizes", "calc(100vw - 34px)");
+  expect(mobileSource?.getAttribute("srcset")).toContain("755w");
+  expect(mobileSource?.getAttribute("srcset")).toContain("320w");
+  expect(mobileSource?.getAttribute("srcset")).toContain("marina-overview-mobile-v2-");
   expect(within(hero).getByRole("img")).toHaveAttribute("fetchpriority", "high");
   expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(15);
   expect(screen.getAllByTestId("eilat-category-card")).toHaveLength(5);

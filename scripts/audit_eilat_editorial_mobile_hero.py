@@ -14,8 +14,8 @@ from optimize_home_card_responsive import fidelity
 OUT=Path("eilat-mobile-hero-audit")
 OUT.mkdir(exist_ok=True)
 PAGE="/travel-blog/best-hotels-in-eilat/"
-MOBILE="/images/eilat-stays/marina-overview-mobile-v1.webp"
-PROFILES=[(320,740,1),(360,800,2),(390,844,2),(390,844,3),(480,900,2),(481,900,2),(768,1024,2),(1440,900,1),(1440,900,2)]
+MOBILE_PREFIX="/images/eilat-stays/marina-overview-mobile-v2-"
+PROFILES=[(320,740,1),(360,800,2),(390,844,1),(390,844,2),(390,844,3),(480,900,2),(481,900,2),(768,1024,2),(1440,900,1),(1440,900,2)]
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 def serve(root):
@@ -50,13 +50,13 @@ def measure(browser,server,version,profile,throttled=False):
           const path=s=>new URL(s,location.href).pathname;
           const r=img.getBoundingClientRect();
           const source=img.closest('picture')?.querySelector('source');
-          const candidates=[img.getAttribute('src'),...(img.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\s+/)[0]),source?.getAttribute('srcset')].filter(Boolean).map(path);
+          const candidates=[img.getAttribute('src'),...(img.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\s+/)[0]),...(source?.getAttribute('srcset')||'').split(',').map(s=>s.trim().split(/\\s+/)[0])].filter(Boolean).map(path);
           const others=[...document.images].filter(x=>x!==img&&x.complete&&x.naturalWidth>0).map(x=>path(x.currentSrc));
           return {src:path(img.currentSrc),fallback:path(img.src),srcset:img.getAttribute('srcset'),
             width:r.width,height:r.height,priority:img.fetchPriority,loading:img.loading,
-            source:source?.getAttribute('srcset')||null,media:source?.media||null,
+            source:source?.getAttribute('srcset')||null,sourceSizes:source?.getAttribute('sizes')||null,media:source?.media||null,
             candidates:[...new Set(candidates)],others,lcp:window.__lcp.at(-1),cls:window.__cls,
-            preloads:[...document.head.querySelectorAll('link[rel=preload][as=image]')].map(e=>({href:e.getAttribute('href'),media:e.media,priority:e.getAttribute('fetchpriority')})),
+            preloads:[...document.head.querySelectorAll('link[rel=preload][as=image]')].map(e=>({href:e.getAttribute('href'),srcset:e.getAttribute('imagesrcset'),sizes:e.getAttribute('imagesizes'),media:e.media,priority:e.getAttribute('fetchpriority')})),
             resources:performance.getEntriesByType('resource').filter(e=>path(e.name)===path(img.currentSrc)).map(e=>({bytes:e.encodedBodySize,end:e.responseEnd,start:e.startTime}))};
         }""")
         selected=sorted(set(requests).intersection(info["candidates"])-(set(info["others"])-{info["src"]}))
@@ -65,17 +65,21 @@ def measure(browser,server,version,profile,throttled=False):
         assert len(info["resources"])==1,(version,profile,info["resources"])
         if version=="crop":
             assert len(selected)==1,(profile,selected)
-            assert info["media"]=="(max-width: 480px)" and info["source"]==MOBILE
-            assert (info["src"]==MOBILE)==(w<=480),(profile,info)
-            hints=[p for p in info["preloads"] if p["href"]==MOBILE]
-            assert len(hints)==1 and hints[0]["media"]=="(max-width: 480px)" and hints[0]["priority"]=="high",info
+            assert info["media"]=="(max-width: 480px)" and info["sourceSizes"]=="calc(100vw - 34px)",info
+            mobile_candidates=[s.strip().split()[0] for s in info["source"].split(",")]
+            if w<=480:
+                assert info["src"] in mobile_candidates,(profile,info)
+            else:
+                assert not info["src"].startswith(MOBILE_PREFIX),(profile,info)
+            hints=[p for p in info["preloads"] if p["srcset"]==info["source"]]
+            assert len(hints)==1 and hints[0]["media"]=="(max-width: 480px)" and hints[0]["priority"]=="high" and hints[0]["sizes"]==info["sourceSizes"],info
         row={"version":version,"profile":profile,"src":info["src"],"srcset":info["srcset"],
              "width":info["width"],"height":info["height"],"hero_requests":selected,
              "bytes":info["resources"][0]["bytes"],"image_end_ms":round(info["resources"][0]["end"],1),
              "lcp_ms":info["lcp"]["ms"],"lcp_tag":info["lcp"]["tag"],"cls":info["cls"],"throttled":throttled}
         print("HERO_MEASURE",json.dumps(row),flush=True)
         if not throttled:
-            hero.screenshot(path=str(OUT/f"hero-{w}-{dpr}-{version}.png"),animations="disabled")
+            hero.screenshot(path=str(OUT/f"hero-{w}-{dpr}-{version}.png"),animations="disabled",scale="css")
             assert page.get_by_test_id("hotel-recommendation").count()==15
             assert page.locator("h1").count()==1
         return row
@@ -94,13 +98,17 @@ try:
             rows.append(a)
             w,h,dpr=profile
             assert abs(b["width"]-a["width"])<=1 and abs(b["height"]-a["height"])<=1,(profile,b,a)
+            assert a["bytes"]<=b["bytes"],(profile,"mobile payload regression",b["bytes"],a["bytes"])
             if w>480:
                 assert a["src"]==b["src"] and a["srcset"]==b["srcset"],(profile,b,a)
             with Image.open(OUT/f"hero-{w}-{dpr}-before.png") as img:
                 before=img.convert("RGB")
             with Image.open(OUT/f"hero-{w}-{dpr}-crop.png") as img:
                 after=img.convert("RGB")
-            assert before.size==after.size,(profile,before.size,after.size)
+            # Fractional layout positions can round screenshot edges by one CSS pixel.
+            assert all(abs(x-y)<=2 for x,y in zip(before.size,after.size)),(profile,before.size,after.size)
+            if before.size!=after.size:
+                after=after.resize(before.size,Image.Resampling.LANCZOS)
             psnr,ssim=fidelity(before,after)
             print("HERO_VISUAL",profile,round(psnr,3),round(ssim,5),flush=True)
             assert psnr>=27 and ssim>=.94,(profile,psnr,ssim)

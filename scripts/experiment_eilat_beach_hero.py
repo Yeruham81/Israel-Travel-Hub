@@ -4,7 +4,7 @@ from pathlib import Path
 p=Path("src/components/EilatHotelEditorialGuide.tsx")
 s=p.read_text()
 old='''          ...eilatEditorialPhoto,
-          mobileSrc: "/images/eilat-stays/marina-overview-mobile-v1.webp",
+          mobileSrcSet: eilatEditorialMobileSrcSet,
           srcSet: eilatStaySrcSet(
             eilatEditorialPhoto.src,
             sharedCardSrcSet(eilatEditorialPhoto.src),
@@ -16,4 +16,4 @@ new='''          src: "/images/attractions/eilat-coral-beach.webp",
             sharedCardSrcSet("/images/attractions/eilat-coral-beach.webp"),
           ),'''
 assert s.count(old)==1
-p.write_text(s.replace(old,new))
+p.write_text(s.replace(old,new).replace('import { eilatEditorialMobileSrcSet } from "@/lib/eilat-editorial-mobile-hero";\n', ""))

@@ -273,7 +273,7 @@ export function GuideHeader({
   eyebrow: string;
   title: string;
   intro: ReactNode;
-  image?: { src: string; alt: string; srcSet?: string | undefined; mobileSrc?: string | undefined };
+  image?: { src: string; alt: string; srcSet?: string | undefined; mobileSrc?: string | undefined; mobileSrcSet?: string | undefined };
   checkedAt?: string;
 }) {
   return (
@@ -287,6 +287,7 @@ export function GuideHeader({
               alt={image.alt}
               srcSet={image.srcSet}
               mobileSrc={image.mobileSrc}
+              mobileSrcSet={image.mobileSrcSet}
             />
           )
         }

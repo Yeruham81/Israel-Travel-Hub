@@ -52,11 +52,22 @@ function plannedLink(doc, root) {
     if (sources.length !== 1 || sources[0].getAttribute("media") !== mobile) return null;
     const source = sources[0];
     const url = source.getAttribute("srcset") || "";
-    if (!local(url, root) || source.getAttribute("type") !== "image/webp") return null;
-    urls = [url];
-    link.setAttribute("href", url);
+    if (source.getAttribute("type") !== "image/webp") return null;
     link.setAttribute("type", "image/webp");
-    link.setAttribute(marker, "picture-mobile");
+    if (local(url, root)) {
+      urls = [url];
+      link.setAttribute("href", url);
+      link.setAttribute(marker, "picture-mobile");
+    } else {
+      const sizes = source.getAttribute("sizes") || "";
+      urls = parseSet(url);
+      if (!urls || !sizes || sizes.startsWith("auto") || urls.some((u) => !local(u, root))) {
+        return null;
+      }
+      link.setAttribute("imagesrcset", url);
+      link.setAttribute("imagesizes", sizes);
+      link.setAttribute(marker, "picture-mobile-responsive");
+    }
   } else {
     const set = img.getAttribute("srcset") || "";
     const sizes = img.getAttribute("sizes") || "";

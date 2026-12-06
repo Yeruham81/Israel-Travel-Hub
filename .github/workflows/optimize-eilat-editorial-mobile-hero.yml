@@ -53,7 +53,8 @@ jobs:
       - name: Generate native-width mobile crop and build
         run: |
           python scripts/optimize_eilat_editorial_mobile_hero.py
-          bun x prettier --write src/components/Guide.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx
+          bun x prettier --write src/components/Guide.tsx src/components/GuideHeroMedia.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx src/lib/eilat-editorial-mobile-hero.ts scripts/guide-hero-preload.mjs scripts/guide-hero-preload.test.mjs
+          node --test scripts/guide-hero-preload.test.mjs
           # The build regenerates routeTree and generated guide data before type checking.
           bash scripts/build-validated-static.sh
           bun x tsc --noEmit
@@ -82,7 +83,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/eilat-stays/marina-overview-mobile-v1.webp docs/EILAT_EDITORIAL_MOBILE_HERO_REPORT.json src/components/Guide.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx
+          git add public/images/eilat-stays/marina-overview-mobile-v2-*.webp docs/EILAT_EDITORIAL_MOBILE_HERO_REPORT.json src/components/Guide.tsx src/components/GuideHeroMedia.tsx src/components/EilatHotelEditorialGuide.tsx src/test/eilat-editorial-guide.test.tsx src/lib/eilat-editorial-mobile-hero.ts scripts/guide-hero-preload.mjs scripts/guide-hero-preload.test.mjs
           git diff --cached --quiet && exit 0
           git commit -m "Add native-width quality-verified mobile marina Hero"
           git push origin HEAD:refs/heads/perf/eilat-editorial-mobile-hero

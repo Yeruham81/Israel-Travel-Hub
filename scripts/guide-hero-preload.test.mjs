@@ -81,3 +81,16 @@ test("does not change desktop-only preload or unrelated body markup", () => {
     ),
   );
 });
+
+
+test("preloads the exact responsive mobile picture candidates and sizes", () => {
+  const set = "/mobile-320.webp 320w, /mobile-755.webp 755w";
+  const body = '<picture><source media="(max-width: 480px)" type="image/webp" srcset="' + set + '" sizes="calc(100vw - 34px)">' + img + "</picture>";
+  const base = fixture(body);
+  const result = addGuideHeroPreload(base);
+  assert(result.includes('imagesrcset="' + set + '" imagesizes="calc(100vw - 34px)"'));
+  assert(result.includes('data-guide-hero-preload="picture-mobile-responsive"'));
+  assert.equal(removeGuideHeroPreload(result), base);
+  assert(verifyGuideHeroPreload(result));
+  assert.equal(addGuideHeroPreload(fixture(body, '<link rel="preload" as="image" imagesrcset="' + set + '" imagesizes="calc(100vw - 34px)">')), fixture(body, '<link rel="preload" as="image" imagesrcset="' + set + '" imagesizes="calc(100vw - 34px)">'));
+});
