@@ -84,7 +84,7 @@ describe.each(allAreas)("Neighborhood subpage: $name", (area) => {
     const hotelGrid = within(container.querySelector("#book") as HTMLElement).getByTestId(
       "neighborhood-hotel-grid",
     );
-    expect(hotelGrid).toHaveClass("min-[360px]:grid-cols-2", "xl:grid-cols-3");
+    expect(hotelGrid).toHaveClass("min-[360px]:grid-cols-2", "lg:grid-cols-3");
     const hotels = within(hotelGrid).getAllByTestId("hotel-recommendation");
     expect(hotels).toHaveLength(5);
     const local = hotelsForArea(area.id, area.cityId);
@@ -140,9 +140,15 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
     const table = container.querySelector("#compare table") as HTMLElement;
     expect(table).toBeInTheDocument();
     expect(within(table).getAllByTestId("stay-comparison-row")).toHaveLength(category.picks.length);
-    const cards = within(container.querySelector("#book") as HTMLElement).getAllByTestId(
-      "hotel-recommendation",
-    );
+    const grid = screen.getByTestId("category-hotel-grid");
+    expect(grid).toHaveClass("grid", "sm:grid-cols-2", "lg:grid-cols-3");
+    const cards = within(grid).getAllByTestId("hotel-recommendation");
+    for (const card of cards) {
+      expect(card).toHaveClass("flex-col");
+      expect(within(card).getByRole("link", { name: /Check rooms & rates/ })).toHaveClass(
+        "bg-primary/5",
+      );
+    }
     expect(cards.map((card) => card.id)).toEqual(
       category.picks.map((pick) => "hotel-" + pick.hotelId),
     );
@@ -170,7 +176,6 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
       expect(
         container.querySelector('a[href="/travel-blog/best-hotels-in-eilat/"]'),
       ).toBeInTheDocument();
-      expect(screen.getByTestId("category-hotel-grid")).toHaveClass("lg:grid-cols-3");
       for (const card of cards) {
         const link = within(card).getByRole("link", { name: /Check rooms & rates/ });
         expect(new URL(link.getAttribute("href")!).hostname).toBe("expedia.tpk.lv");
