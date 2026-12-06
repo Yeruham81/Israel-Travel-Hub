@@ -838,6 +838,12 @@ export const eilatDestinationContent: AttractionDestinationContent = {
       icon: "region",
     },
     {
+      label: "Best hotels in Eilat",
+      to: "/travel-blog/best-hotels-in-eilat/",
+      description: "Compare 15 hotels by location, beach access and holiday style",
+      icon: "region",
+    },
+    {
       label: "Eilat & Red Sea tours",
       to: "/tours/eilat-red-sea/",
       description: "Snorkeling, boats and desert activities",

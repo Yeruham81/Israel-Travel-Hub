@@ -38,6 +38,21 @@ describe("Eilat hotel registry", () => {
         new URL(hotelAffiliateUrl(offer, "stay-eilat", hotel.id)).searchParams.get("sub_id"),
       ).toBe(`itt_stay_eilat_${hotel.id.replaceAll("-", "_")}`);
     }
+    for (const [category, code] of [
+      ["family", "31LkIQxw"],
+      ["luxury", "iNDr49tN"],
+      ["all-inclusive", "oy6uGbFW"],
+    ]) {
+      const pageId = `stay-eilat-${category}`;
+      const offers = linksForPage(`${pageId}-browse`);
+      expect(offers).toHaveLength(1);
+      const offer = offers[0]!;
+      expect(offer.isAffiliate).toBe(true);
+      expect(offer.url).toBe("https://expedia.tpk.lv/" + code);
+      expect(new URL(hotelBrowseAffiliateUrl(offer, pageId)).searchParams.get("sub_id")).toBe(
+        `itt_${pageId.replaceAll("-", "_")}_category_eilat_${category.replaceAll("-", "_")}_expedia`,
+      );
+    }
     const browse = linksForPage("stay-eilat-browse");
     expect(browse).toHaveLength(1);
     const browseOffer = browse[0];

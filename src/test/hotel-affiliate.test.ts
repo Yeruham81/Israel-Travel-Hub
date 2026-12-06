@@ -95,8 +95,8 @@ describe("hotel-level and page-level Travelpayouts attribution", () => {
     const offers = providerLinks.filter((link) =>
       /^(?:hotels|area|category)-[a-z0-9-]+-expedia$/.test(link.id),
     );
-    // The original 27 browse offers plus six Haifa offers and one Eilat city offer.
-    expect(offers).toHaveLength(34);
+    // The original 27 browse offers plus six Haifa offers and four Eilat offers.
+    expect(offers).toHaveLength(37);
     for (const booking of offers) {
       expect(booking.isAffiliate).toBe(true);
       const pageId = booking.pageIds[0]!;

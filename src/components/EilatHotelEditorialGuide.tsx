@@ -82,6 +82,24 @@ export const eilatEditorialGroups = [
   },
 ];
 
+const editorialDescriptions: Record<string, string> = {
+  "dan-eilat": "Choose this resort if the beach and the hotel's pool facilities will be central to your stay.",
+  "royal-beach-eilat": "A premium North Beach base for travelers who want resort comforts within reach of the promenade.",
+  "herods-palace-eilat": "Worth comparing for a family celebration with time set aside for the pools and resort dining.",
+  "herods-vitalis-eilat": "My quieter alternative to the large resorts for a wellness-focused adult break.",
+  "queen-of-sheba-eilat": "A central choice when dining out, shopping and walking around the marina matter as much as pool time.",
+  "king-solomon-eilat": "Consider this option when the children's resort activities are a major part of the holiday.",
+  "royal-garden-eilat": "A useful option for families who value a suite layout and more flexible daily routines.",
+  "leonardo-club-eilat": "Consider the resort if you expect to spend most of your days around its pools and entertainment.",
+  "lagoona-eilat": "Compare this inclusive stay when you also want to explore the northern promenade on foot.",
+  "u-coral-beach-club-eilat": "A southern-coast option for guests who prefer a largely self-contained beach holiday.",
+  "orchid-eilat": "A hillside alternative for visitors who value a distinctive resort setting over immediate access to the city center.",
+  "herbert-samuel-reef-eilat": "Consider this quieter coastal base for a holiday built around the Red Sea rather than central shopping.",
+  "yam-suf-eilat": "Worth comparing when diving or snorkeling is a central reason for visiting Eilat.",
+  "sahara-hotel-eilat": "A practical independent base for travelers who expect to spend their days exploring rather than using resort facilities.",
+  "abraham-eilat": "Consider this social accommodation if communal spaces and the choice of private or shared rooms appeal to you.",
+};
+
 const groupTips: Record<string, string> = {
   luxury: "Compare your room view, guest eligibility and spa access before paying extra for a premium room.",
   family: "Check actual bed arrangements and pool rules before choosing a suite or family room.",
@@ -155,7 +173,7 @@ export function EilatHotelEditorialGuide() {
         </Section>
         <section id="hotels" className="mt-14 scroll-mt-32">
           <h2 className="text-3xl">My recommended Eilat hotels</h2>
-          <StayBookingDisclosure listingSources />
+          <StayBookingDisclosure />
           {eilatEditorialGroups.map((group) => {
             const category = eilatCategoryGuides.find((item) => item.id === group.id);
             const categoryOffer = linksForPage(`stay-eilat-${group.id}-browse`).find((offer) => offer.isAffiliate);
@@ -167,13 +185,13 @@ export function EilatHotelEditorialGuide() {
               >
                 <h3 className="text-2xl font-semibold">{group.title}</h3>
                 <p className="mt-3">{group.advice}</p>
-                <ul className="mt-5 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-5 grid min-w-0 grid-cols-1 auto-rows-fr items-stretch gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3" data-testid="eilat-editorial-hotel-grid">
                   {group.hotelIds.map((id) => (
                     <StayHotelCard
                       key={id}
                       hotel={resortHotel(id)}
                       details={resortHotel(id).resortFacts}
-                      editorial={resortHotel(id)}
+                      editorial={{ ...resortHotel(id), summary: editorialDescriptions[id] ?? resortHotel(id).summary }}
                       booking={hotelBooking(id)}
                       pageId={pageId}
                       tile

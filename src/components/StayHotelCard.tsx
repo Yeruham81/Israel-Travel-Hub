@@ -22,6 +22,7 @@ export function StayHotelCard({
   photo,
   fallbackPhoto,
   details,
+  location,
 }: {
   hotel: HotelRecommendation;
   booking: ProviderLink | undefined;
@@ -32,6 +33,7 @@ export function StayHotelCard({
   photo?: HotelIllustration | undefined;
   fallbackPhoto?: { src: string; alt: string } | undefined;
   details?: ResortHotelFacts;
+  location?: string | undefined;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const notice = activeHotelNotice(hotel);
@@ -65,12 +67,13 @@ export function StayHotelCard({
         <div className="flex min-w-0 flex-1 flex-col px-4 pb-3 pt-4">
           <p className="text-xs font-medium text-primary">{hotel.style}</p>
           <h3 className="mt-1.5 text-lg font-semibold leading-snug">{hotel.name}</h3>
+          {(details || location) && (
+            <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground" data-testid="hotel-card-location">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+              {details?.location || location}
+            </p>
+          )}
           {details && (
-            <>
-              <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
-                {details.location}
-              </p>
               <a
                 href={hotelGoogleMapsUrl(hotel)}
                 target="_blank"
@@ -80,7 +83,6 @@ export function StayHotelCard({
               >
                 View location on Google Maps
               </a>
-            </>
           )}
           <p
             className={`mt-2 text-sm leading-relaxed text-muted-foreground ${editorial ? "" : "line-clamp-2"}`}

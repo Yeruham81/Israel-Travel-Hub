@@ -133,7 +133,13 @@ export function HotelCategoryPage({
           <h2 id="book-h" className="mt-2 text-3xl">
             {g.shortTitle}: which stay suits you?
           </h2>
-          <StayBookingDisclosure listingSources={destination.id === "eilat"} />
+          <StayBookingDisclosure />
+          {destination.id === "eilat" && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              These are my selected {g.shortTitle.toLowerCase()}, not every matching property.{" "}
+              <Link to="/accommodation/eilat/" className="font-semibold text-primary">Browse and filter the full Eilat shortlist</Link>.
+            </p>
+          )}
           <ul
             className="mt-6 grid min-w-0 grid-cols-1 auto-rows-fr items-stretch gap-3 min-[360px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
             data-testid="category-hotel-grid"

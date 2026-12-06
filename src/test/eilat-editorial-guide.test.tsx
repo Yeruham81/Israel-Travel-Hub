@@ -41,6 +41,12 @@ it("compares all 15 properties once and links to the destination and category gu
   expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(15);
   expect(screen.getAllByTestId("eilat-category-card")).toHaveLength(5);
   expect(screen.getAllByTestId("hotel-location-link")).toHaveLength(15);
+  for (const grid of screen.getAllByTestId("eilat-editorial-hotel-grid")) {
+    expect(grid).toHaveClass("min-[360px]:grid-cols-2", "lg:grid-cols-3");
+  }
+  for (const code of ["31LkIQxw", "iNDr49tN", "oy6uGbFW"]) {
+    expect(container.querySelector(`a[href^="https://expedia.tpk.lv/${code}?"]`)).toBeInTheDocument();
+  }
   const cards = screen.getAllByTestId("hotel-recommendation");
   expect(cards.map((card) => card.id)).toEqual(ids.map((id) => "hotel-" + id));
   expect(

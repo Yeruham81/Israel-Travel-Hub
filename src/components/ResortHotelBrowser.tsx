@@ -124,11 +124,12 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       if (id && featured.length < 6 && !featured.includes(id)) featured.push(id);
     }
   }
-  const showPreview = style === "all" && area === "all" && !expanded;
+  const showPreview = style === "all" && area === "all" && !expanded && (g.id !== "eilat" || sort === "style");
   const visible = showPreview ? ordered.filter((id) => featured.includes(id)) : ordered;
   const resetFilters = () => {
     setStyle("all");
     setArea("all");
+    if (g.id === "eilat") setSort("style");
     setExpanded(false);
   };
 
@@ -256,13 +257,14 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       {visible.length ? (
         <ul
           id="regional-hotel-grid"
-          className="mt-5 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className={`mt-5 grid min-w-0 auto-rows-fr items-stretch gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 ${g.id === "eilat" ? "grid-cols-1 min-[360px]:grid-cols-2" : ""}`}
           data-testid="regional-hotel-grid"
         >
           {visible.map((id) => (
             <StayHotelCard
               key={id}
               hotel={resortHotel(id)}
+              location={g.id === "eilat" ? resortHotel(id).resortFacts.location : undefined}
               booking={hotelBooking(id)}
               pageId={`stay-${g.id}`}
               tile

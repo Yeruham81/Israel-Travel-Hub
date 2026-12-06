@@ -1,10 +1,24 @@
 import type { HotelCategoryGuide } from "@/data/content";
 import { eilatHotelData } from "@/data/eilatHotelData";
 
+const categoryPickCopy: Record<string, string> = {
+  "king-solomon-eilat": "Compare family room capacity and the water attractions for children of different ages.",
+  "royal-garden-eilat": "A suite-style option to compare when separate sleeping space or a kitchenette matters.",
+  "dan-eilat": "Compare the room view and pool facilities when choosing a premium beach holiday.",
+  "royal-beach-eilat": "Compare sea-facing room categories and access to the resort's leisure facilities.",
+  "herods-palace-eilat": "A large resort to compare for a family or multigenerational celebration.",
+  "herods-vitalis-eilat": "Compare guest eligibility and spa access when planning a quiet wellness break.",
+  "queen-of-sheba-eilat": "Consider the room outlook and central promenade location when comparing premium stays.",
+  "leonardo-club-eilat": "Compare the water park, activity schedule and inclusive meal package.",
+  "lagoona-eilat": "A central inclusive option when you also plan walks around the marina and North Beach.",
+  "u-coral-beach-club-eilat": "Compare beach activities and the included program at this southern resort.",
+  "orchid-eilat": "Check the exact inclusive rate and hillside room access when comparing southern resorts.",
+};
+
 function pick(hotelId: string, watch: string): HotelCategoryGuide["picks"][number] {
   const hotel = eilatHotelData.find((item) => item.id === hotelId);
   if (!hotel) throw new Error("Unknown Eilat hotel: " + hotelId);
-  return { hotelId, summary: hotel.summary, bestFor: hotel.bestFor, watch };
+  return { hotelId, summary: categoryPickCopy[hotelId] ?? hotel.summary, bestFor: hotel.bestFor, watch };
 }
 
 const categoryGuides: HotelCategoryGuide[] = [
