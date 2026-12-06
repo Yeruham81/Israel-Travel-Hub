@@ -31,6 +31,7 @@ try {
     $lock=analytics_schedule_lock(dirname(__DIR__).'/analytics-batch.lock');
     if ($lock===null) { job_finish($run,'busy',['reason'=>'busy']);fwrite(STDOUT,"Analytics batch: SKIPPED (already running)\n"); exit(0); }
     $pdo=db();
+    if (!$manual) $jobs=array_merge($jobs,affiliate_pending_jobs($pdo,$sources,$now));
     $due=analytics_schedule_due($jobs,analytics_schedule_attempts($pdo,$sources),$now,$manual);
     $deadline=hrtime(true)+ANALYTICS_BATCH_SECONDS*1000000000;
     // Reserve 45 seconds before starting any HTTP request (shared transport

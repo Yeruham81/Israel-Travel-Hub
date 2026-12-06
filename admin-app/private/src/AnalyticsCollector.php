@@ -12,7 +12,7 @@ require_once __DIR__.'/AnalyticsCJ.php';
 
 function analytics_zone(string $source): \DateTimeZone {
     return new \DateTimeZone($source==='gsc'?'America/Los_Angeles':
-        (in_array($source,['bing','awin-performance','awin-transactions','cj'],true)?'UTC':'Asia/Jerusalem'));
+        (in_array($source,['bing','awin-performance','awin-transactions','awin-partner-detail','awin-sales-detail','cj'],true)?'UTC':'Asia/Jerusalem'));
 }
 
 function analytics_error_code(\Throwable $error): string {
@@ -35,10 +35,11 @@ function analytics_collect(\PDO $pdo,string $source,string $property,string $day
     try {
         $report=match ($source) {
             'bing'=>analytics_bing_report($property,$day,analytics_bing_key(),$http),
+            'tp-detail'=>affiliate_tp_report($property,$day,analytics_tp_token(),$http),
             'tp-stats'=>analytics_tp_report($property,$day,analytics_tp_token(),$http),
             'tp-finance'=>analytics_tp_finance_report($day,analytics_tp_token(),$http),
             'tp-payouts'=>analytics_tp_payouts_report($day,analytics_tp_token(),$http),
-            'awin-performance','awin-transactions'=>analytics_awin_report($source,$property,$day,analytics_awin_token(),$http),
+            'awin-partner-detail','awin-sales-detail','awin-performance','awin-transactions'=>analytics_awin_report($source,$property,$day,analytics_awin_token(),$http),
             'cj'=>analytics_cj_report($property,$day,analytics_cj_token(),$http,$cjEnabled),
             'ga4-detail'=>analytics_ga4_detail_report($property,$day,$day,analytics_google_token('ga4',$http),$http),
             'ga4','gsc'=>analytics_google_report($source,$property,$day,analytics_google_token($source,$http),$http),

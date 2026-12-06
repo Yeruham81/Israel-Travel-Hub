@@ -54,6 +54,14 @@ function analytics_schedule_sources(array $config,?callable $cjConfig=null): arr
     $expanded=$config['ga4-expanded']??false;
     if (!is_bool($expanded)) throw new AnalyticsRemoteError('configuration');
     if ($expanded) $sources[]=['ga4-detail',$config['ga4']];
+    $tpDetail=$config['affiliate-tp-expanded']??false;
+    $awinDetail=$config['affiliate-awin-expanded']??false;
+    if (!is_bool($tpDetail)||!is_bool($awinDetail)) throw new AnalyticsRemoteError('configuration');
+    if ($tpDetail) $sources[]=['tp-detail',$config['tp-stats']];
+    if ($awinDetail) {
+        foreach ($regions as $region) $sources[]=['awin-partner-detail',$publisher.':'.$region];
+        $sources[]=['awin-sales-detail',$publisher];
+    }
     $keys=array_map(static fn(array $item): string=>implode('|',$item),$sources);
     if (count($keys)!==count(array_unique($keys))) throw new AnalyticsRemoteError('configuration');
     return $sources;
@@ -77,7 +85,7 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
         $today=$now->setTimezone(analytics_zone($source))->setTime(0,0);
         $days=match ($source) {
             'tp-finance'=>1,
-            'tp-stats','awin-transactions','cj'=>90,
+            'tp-stats','tp-detail','awin-transactions','awin-sales-detail','awin-partner-detail','cj'=>90,
             'tp-payouts'=>30,
             default=>8,
         };
@@ -99,6 +107,70 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
     return $jobs;
 }
 
+
+/** Recheck older unsettled transaction-date snapshots for up to one year.
+ * Use only existing configured sources and a small bounded list per source.
+ * Never use validation-date events as transaction counts. */
+function affiliate_pending_jobs(PDO $pdo,array $sources,DateTimeImmutable $now): array {
+    $out=[];$keys=[];
+    foreach ($sources as [$source,$property]) $keys[$source.'|'.$property]=true;
+    $q=$pdo->prepare("SELECT report_date FROM admin_analytics_daily WHERE source=? AND property_key=? AND status='data' AND report_date BETWEEN ? AND ? AND CAST(JSON_UNQUOTE(JSON_EXTRACT(metrics_json,?)) AS DECIMAL(24,0))>0 ORDER BY report_date LIMIT 366");
+    foreach ($sources as [$source,$property]) {
+        $field=match($source){'tp-stats'=>'processing_actions_count','awin-transactions'=>'pending_count','cj'=>'new_count',default=>null};
+        if ($field===null) continue;
+        $today=$now->setTimezone(analytics_zone($source))->setTime(0,0);
+        $from=max(ANALYTICS_START,$today->modify('-365 days')->format('Y-m-d'));
+        $to=$today->modify('-90 days')->format('Y-m-d');
+        if ($from>$to) continue;
+        $q->execute([$source,$property,$from,$to,'$.'.$field]);
+        foreach ($q->fetchAll(PDO::FETCH_COLUMN) as $day) {
+            $age=(int)$today->diff(new DateTimeImmutable($day,analytics_zone($source)))->days;
+            $out[]=['source'=>$source,'property'=>$property,'day'=>$day,'age'=>$age,'interval'=>2592000];
+            $detail=match($source){'tp-stats'=>'tp-detail','awin-transactions'=>'awin-sales-detail',default=>null};
+            if ($detail!==null&&isset($keys[$detail.'|'.$property])) $out[]=['source'=>$detail,'property'=>$property,'day'=>$day,'age'=>$age,'interval'=>2592000];
+        }
+    }
+    return $out;
+}
+function affiliate_recheck_jobs(array $sources,DateTimeImmutable $now,string $from,string $to): array {
+    if ($from<ANALYTICS_START||$from>$to) throw new RuntimeException('invalid_reporting_date');
+    $start=new DateTimeImmutable($from,new DateTimeZone('UTC'));$end=new DateTimeImmutable($to,new DateTimeZone('UTC'));
+    if ($start->format('Y-m-d')!==$from||$end->format('Y-m-d')!==$to||$start->diff($end)->days>365) throw new RuntimeException('invalid_reporting_date');
+    $out=[];
+    foreach ($sources as [$source,$property]) {
+        if (!in_array($source,['tp-stats','tp-detail','awin-transactions','awin-sales-detail','cj'],true)) continue;
+        analytics_identity($source,$property,$from);analytics_identity($source,$property,$to);
+        $today=$now->setTimezone(analytics_zone($source))->format('Y-m-d');
+        $clock=new DateTimeImmutable($today,new DateTimeZone('UTC'));
+        foreach(analytics_chart_dates_for_recheck($start,min($today,$to)) as $day) {
+            $age=(int)$clock->diff(new DateTimeImmutable($day,new DateTimeZone('UTC')))->days;
+            $out[]=['source'=>$source,'property'=>$property,'day'=>$day,'age'=>$age,'interval'=>2592000,'recheck'=>true];
+        }
+    }
+    return $out;
+}
+function analytics_chart_dates_for_recheck(DateTimeImmutable $start,string $end): array {
+    $dates=[];
+    for($d=$start;count($dates)<366&&$d->format('Y-m-d')<=$end;$d=$d->modify('+1 day'))$dates[]=$d->format('Y-m-d');
+    return $dates;
+}
+
+/** Explicit affiliate missing-date import. Historical balances cannot be recreated. */
+function affiliate_history_jobs(array $sources,DateTimeImmutable $now,string $from,string $to): array {
+    if ($from<ANALYTICS_START||$from>$to) throw new \RuntimeException('invalid_reporting_date');
+    $start=new DateTimeImmutable($from,new DateTimeZone('UTC'));$end=new DateTimeImmutable($to,new DateTimeZone('UTC'));
+    if($start->format('Y-m-d')!==$from||$end->format('Y-m-d')!==$to||$start->diff($end)->days>365) throw new \RuntimeException('invalid_reporting_date');
+    $jobs=[];
+    foreach($sources as [$source,$property]) {
+        if(!in_array($source,array_merge(['tp-stats','tp-payouts','awin-performance','awin-transactions','cj'],affiliate_detail_sources()),true))continue;
+        analytics_identity($source,$property,$from);analytics_identity($source,$property,$to);
+        $today=$now->setTimezone(analytics_zone($source))->format('Y-m-d');$localToday=new DateTimeImmutable($today,new DateTimeZone('UTC'));
+        foreach(analytics_chart_dates_for_recheck($start,min($today,$to)) as $day) {
+            $jobs[]=['source'=>$source,'property'=>$property,'day'=>$day,'age'=>(int)$localToday->diff(new DateTimeImmutable($day,new DateTimeZone('UTC')))->days,'interval'=>2592000,'history'=>true];
+        }
+    }
+    return $jobs;
+}
 /** Explicit historical traffic import for the selected dashboard dates only. */
 function analytics_history_jobs(array $sources,DateTimeImmutable $now,string $from,string $to): array {
     if ($from>$to) throw new RuntimeException('invalid_reporting_date');
@@ -164,7 +236,7 @@ function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $n
     foreach ($jobs as $job) {
         // On-demand refresh targets today and yesterday, not the entire history.
         $history=($job['history']??false)===true;
-        if ($manual && !$history && $job['age']>1) continue;
+        if ($manual && !$history && !($job['recheck']??false) && $job['age']>1) continue;
         // Ordinary refresh still only requests today/yesterday. Explicit history
         // imports skip successfully collected days, including provider-empty days.
         $last=$attempts[$job['source'].'|'.$job['property'].'|'.$job['day']] ?? null;
@@ -197,13 +269,14 @@ function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $n
     // Recent dates first, then least recently attempted historical dates.
     // The stable final keys make repeated dry-runs and tests deterministic.
     usort($due,static function(array $a,array $b): int {
-        return [(int)($a['history']??false),min($a['age'],2),$a['last_attempt'],$a['age'],$a['source'],$a['property']]
-            <=> [(int)($b['history']??false),min($b['age'],2),$b['last_attempt'],$b['age'],$b['source'],$b['property']];
+        return [(int)($a['history']??false),($a['recheck']??false)?0:min($a['age'],2),$a['last_attempt'],$a['age'],$a['source'],$a['property']]
+            <=> [(int)($b['history']??false),($b['recheck']??false)?0:min($b['age'],2),$b['last_attempt'],$b['age'],$b['source'],$b['property']];
     });
     return $due;
 }
 
 function analytics_schedule_group(string $source): string {
+    if (in_array($source,affiliate_detail_sources(),true)) return $source;
     if (str_starts_with($source,'tp-')) return 'travelpayouts';
     if (str_starts_with($source,'awin-')) return 'awin';
     return $source;

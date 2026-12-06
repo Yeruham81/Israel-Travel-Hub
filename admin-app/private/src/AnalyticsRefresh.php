@@ -17,13 +17,16 @@ const ANALYTICS_WEB_HTTP_SECONDS=8;
 function analytics_refresh_sources(array $sources,string $module): array {
     $visible=analytics_dashboard_sources($sources,$module);
     if ($module==='analytics') foreach ($sources as $source) if ($source[0]==='ga4-detail') $visible[]=$source;
+    if ($module==='affiliate') foreach ($sources as $source) if (in_array($source[0],affiliate_detail_sources(),true)) $visible[]=$source;
     return $visible;
 }
 
 function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeImmutable $now,string $lockPath,
-    ?callable $collect=null,?callable $canStart=null,?array $historyRange=null): array {
-    if ($historyRange!==null&&$module!=='analytics') throw new RuntimeException('Historical import is for traffic only.');
+    ?callable $collect=null,?callable $canStart=null,?array $historyRange=null,?array $recheckRange=null): array {
+    if ($historyRange!==null&&!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Invalid historical import scope.');
+    if ($recheckRange!==null&&($module!=='affiliate'||$historyRange!==null)) throw new RuntimeException('Invalid recheck scope.');
     $sources=analytics_refresh_sources($sources,$module);
+    if ($recheckRange!==null) $sources=array_values(array_filter($sources,static fn($s)=>in_array($s[0],affiliate_transaction_sources(),true)));
     if (!$sources) return ['status'=>'disabled'];
     $oldMask=umask(0077);
     try { $lock=analytics_schedule_lock($lockPath); }
@@ -31,9 +34,9 @@ function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeIm
     if ($lock===null) return ['status'=>'busy'];
     try {
         $deadline=hrtime(true)+ANALYTICS_WEB_REFRESH_SECONDS*1000000000;
-        $jobs=$historyRange===null
+        $jobs=$recheckRange!==null?affiliate_recheck_jobs($sources,$now,$recheckRange[0],$recheckRange[1]):($historyRange===null
             ?array_values(array_filter(analytics_schedule_jobs($sources,$now),static fn($j)=>$j['age']<=1))
-            :analytics_history_jobs($sources,$now,$historyRange[0],$historyRange[1]);
+            :($module==='affiliate'?affiliate_history_jobs($sources,$now,$historyRange[0],$historyRange[1]):analytics_history_jobs($sources,$now,$historyRange[0],$historyRange[1])));
         $due=analytics_schedule_due($jobs,analytics_schedule_attempts($pdo,$sources),$now,true);
         $canStart ??= static fn(): bool=>hrtime(true)+9000000000<$deadline;
         $http=analytics_batch_http(static function(string $url,array $headers,?string $body) use ($deadline): array {
@@ -88,7 +91,7 @@ function analytics_refresh_action(array $user): never {
     try {
         $now=new DateTimeImmutable('now',new DateTimeZone('UTC'));
         [$from,$to]=analytics_dashboard_range($_POST,$now,$module);
-        $params=['from'=>$from,'to'=>$to]+($module==='analytics'?analytics_overview_options($_POST):[]);
+        $params=['from'=>$from,'to'=>$to]+($module==='analytics'?analytics_overview_options($_POST):affiliate_overview_options($_POST));
     } catch (RuntimeException $error) {
         notice('Choose a valid reporting period before refreshing.','error');
         redirect($module);
@@ -112,9 +115,17 @@ function analytics_refresh_action(array $user): never {
             else notice("Period reports updated: $done; unavailable or deferred: $pending. Recent requests may be on cooldown.",$pending?'error':'success');
             redirect($module,$params);
         }
+        if ($module==='affiliate'&&($_POST['refresh_affiliate_views']??null)==='1'&&$params['section']==='pages') {
+            [$status,$done,$pending]=analytics_period_refresh(db(),$sources,[[$from,$to]],$now,dirname(__DIR__).'/analytics-batch.lock',null,'ga4-content-period');
+            audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
+            notice($status==='disabled'?'Expanded GA4 collection is disabled.':($status==='busy'?'Another collection is running.':"Page reports updated: $done; unavailable or deferred: $pending."),$status==='completed'&&!$pending?'success':'error');
+            redirect($module,$params);
+        }
         if ($module==='analytics') $sources=analytics_data_filter(analytics_data_sources($sources),$_POST['refresh_source']??null);
-        $history=$module==='analytics'&&($_POST['import_history']??null)==='1'?[$from,$to]:null;
-        $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock',null,null,$history);
+        if ($module==='affiliate') $sources=affiliate_data_filter($sources,$_POST['refresh_source']??null);
+        $history=($_POST['import_history']??null)==='1'?[$from,$to]:null;
+        $recheck=$module==='affiliate'&&($_POST['recheck_transactions']??null)==='1'?[$from,$to]:null;
+        $result=analytics_web_refresh(db(),$sources,$module,$now,dirname(__DIR__).'/analytics-batch.lock',null,null,$history,$recheck);
         audit_best_effort((int)$user['id'],'refresh_result',$module,null,$result);
         [$message,$type]=analytics_refresh_message($result);
         notice($message,$type);

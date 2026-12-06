@@ -691,3 +691,72 @@ foreach (['acquisition','audience','content','conversions','search'] as $section
     check(strlen(ob_get_clean())>100,'Render analytics section '.$section);
 }
 fwrite(STDOUT,"PASS: analytics data coverage, scoped CSV and all new tabs on MySQL\n");
+
+
+// Detailed affiliate snapshots: real DB read and partner page rendering.
+$partnerFixture=['version'=>1,'rows'=>[['partner_id'=>'84','tracking'=>null,'metrics'=>['redirects_count'=>'10','inits_count'=>'2','paid_actions_count'=>'1','processing_actions_count'=>'0','cancelled_actions_count'=>'0','paid_profit_usd_sum'=>'2.5','processing_profit_usd_sum'=>'0','price_usd_sum'=>'20']]]];
+$partnerRun=analytics_begin($pdo,'tp-detail','987654321','2026-12-01');
+analytics_publish($pdo,$partnerRun,'provider-defined',$partnerFixture);
+$partnerSources=[['tp-stats','987654321'],['tp-detail','987654321']];
+$partnerData=affiliate_partner_load($pdo,$partnerSources,'2026-12-01','2026-12-01',$dashNow);
+check(count($partnerData)===1&&$partnerData[0]['summary']['partners'][84]['totals']['paid_profit_usd_sum']==='2.5','Affiliate detail storage and read');
+$_GET=['page'=>'affiliate','section'=>'partners','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start();render_affiliate($identity,$partnerSources,$dashNow);$partnerHtml=ob_get_clean();
+check(str_contains($partnerHtml,'Partner performance')&&str_contains($partnerHtml,'Booking.com')&&str_contains($partnerHtml,'2.5')&&!str_contains($partnerHtml,'Daily affiliate reports'),'Partners real DB rendering');
+$_GET=[];
+fwrite(STDOUT,"PASS: affiliate partner detail storage and separate partner view\n");
+
+
+$inventoryFixture=['version'=>1,'created'=>time(),'pages'=>2,'rows'=>array_merge(
+    affiliate_inventory_scan_html('<a href="https://booking.tpk.lv/a?sub_id=hotel_fixture">Hotel</a><a href="https://booking.tpk.lv/b?sub_id=shared_fixture">Shared</a>','/accommodation/'),
+    affiliate_inventory_scan_html('<a href="https://booking.tpk.lv/b?sub_id=shared_fixture">Shared</a>','/travel-blog/'))];
+$metricsFixture=$partnerFixture['rows'][0]['metrics'];
+$run=analytics_begin($pdo,'tp-detail','987654321','2026-12-02');
+analytics_publish($pdo,$run,'provider-defined',['version'=>1,'rows'=>[
+    ['partner_id'=>'84','tracking'=>'hotel_fixture','metrics'=>$metricsFixture],
+    ['partner_id'=>'84','tracking'=>'shared_fixture','metrics'=>$metricsFixture],
+    ['partner_id'=>'84','tracking'=>null,'metrics'=>$metricsFixture]]]);
+$pageTotals=affiliate_pages_totals($pdo,$partnerSources,'2026-12-01','2026-12-02',$inventoryFixture);
+check($pageTotals['pages']['/accommodation/']['paid_profit_usd_sum']==='2.5'&&$pageTotals['unknown']['paid_profit_usd_sum']==='7.5','Affiliate page attribution and ambiguous labels not duplicated');
+check(count($pageTotals['links'])===1&&$pageTotals['links'][0]['redirects_count']==='10','Only unique target gets link metrics');
+check(affiliate_pages_rpm(['paid_profit_usd_sum'=>'2.5'],'100',true)==='25.00'&&affiliate_pages_rpm(['paid_profit_usd_sum'=>'2.5'],'100',false)===null,'Attributed RPM coverage gating');
+foreach (['pages','links'] as $section) {
+    ob_start();render_affiliate_pages($pdo,$partnerSources,'2026-12-01','2026-12-02',$section,affiliate_overview_options([]),$dashNow,$inventoryFixture);$markup=ob_get_clean();
+    check(str_contains($markup,'/accommodation/')&&str_contains($markup,$section==='pages'?'Unattributed':'Shared'),'Affiliate '.$section.' fixture rendering');
+}
+fwrite(STDOUT,"PASS: affiliate page and link attribution with real MySQL\n");
+
+
+// Stage 5: pending-date revisits and actual finance/transaction view rendering.
+$pendingMetrics=$partnerFixture['rows'][0]['metrics'];$pendingMetrics['processing_actions_count']='1';
+$run=analytics_begin($pdo,'tp-stats','987654321','2026-12-01');
+analytics_publish($pdo,$run,'provider-defined',$pendingMetrics);
+$oldNow=new \DateTimeImmutable('2027-05-01T12:00:00Z');
+$pending=affiliate_pending_jobs($pdo,$partnerSources,$oldNow);
+check(count($pending)===2&&$pending[0]['day']==='2026-12-01'&&$pending[1]['source']==='tp-detail','Older pending dates and configured detail revisited');
+$settled=$pendingMetrics;$settled['processing_actions_count']='0';$settled['paid_actions_count']='2';
+$run=analytics_begin($pdo,'tp-stats','987654321','2026-12-01');analytics_publish($pdo,$run,'provider-defined',$settled);
+check(affiliate_pending_jobs($pdo,$partnerSources,$oldNow)===[],'Settled day exits pending recheck list');
+foreach (['transactions','finance'] as $section) {
+    $_GET=['page'=>'affiliate','section'=>$section,'from'=>'2026-12-01','to'=>'2026-12-01'];
+    ob_start();render_affiliate($identity,$splitSources,$dashNow);$markup=ob_get_clean();
+    check(str_contains($markup,$section==='transactions'?'Recheck selected dates':'latest account balance')&&!str_contains($markup,'Daily affiliate reports'),'Affiliate '.$section.' real database view');
+}
+$_GET=[];
+fwrite(STDOUT,"PASS: affiliate old pending dates and finance/transactions rendering\n");
+
+
+// Stage 6: source isolation, saved coverage, all export sections and history.
+$coverage=affiliate_data_coverage($pdo,array_merge($partnerSources,[['ga4','123']]),'2026-12-01','2026-12-03',$dashNow);
+check(count($coverage)===2&&$coverage[1]['data']===2&&$coverage[1]['missing']===1,'Affiliate source coverage');
+foreach(['overview','partners','pages','links','transactions','finance','data'] as $section) {
+    $options=affiliate_overview_options(['section'=>$section]);
+    $export=iterator_to_array(affiliate_export_rows($pdo,$partnerSources,'2026-12-01','2026-12-02',null,$options,$dashNow,$inventoryFixture),false);
+    check(count($export)>0,'Nonempty affiliate export '.$section);
+    foreach($export as $r)check(count($r)===11&&!in_array($r[3],['ga4','gsc','bing'],true),'Scoped export row '.$section);
+}
+$_GET=['page'=>'affiliate','section'=>'data','from'=>'2026-12-01','to'=>'2026-12-03'];
+ob_start();render_affiliate($identity,$partnerSources,$dashNow);$markup=ob_get_clean();
+check(str_contains($markup,'Affiliate collection coverage')&&str_contains($markup,'Import missing dates')&&str_contains($markup,'affiliate-csv')&&str_contains($markup,'refresh_source'),'Data status controls and owner rendering');
+$_GET=[];
+fwrite(STDOUT,"PASS: affiliate coverage and seven export sections using real MySQL\n");

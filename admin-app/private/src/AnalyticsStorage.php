@@ -9,6 +9,7 @@ require_once __DIR__.'/AnalyticsGa4Detail.php';
 require_once __DIR__.'/AnalyticsAcquisition.php';
 require_once __DIR__.'/AnalyticsContent.php';
 require_once __DIR__.'/AnalyticsSearch.php';
+require_once __DIR__.'/AffiliateDetail.php';
 
 // Commercial attribution starts at the change of affiliate identifiers.
 const ANALYTICS_START = '2026-12-01';
@@ -27,6 +28,7 @@ function analytics_source(string $source): array {
         'ga4-detail','ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period' => ['version','reports'],
         'gsc' => ['clicks','impressions','ctr','position'],
         'bing' => ['clicks','impressions'],
+        'tp-detail','awin-partner-detail','awin-sales-detail' => ['version','rows'],
         'tp-stats' => ['redirects_count','inits_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum','price_usd_sum'],
         'tp-finance' => ['balance_usd','next_payout_usd'],
         'tp-payouts' => ['payments_usd_count','payments_eur_count','payments_rub_count','payments_usd_sum','payments_eur_sum','payments_rub_sum'],
@@ -41,10 +43,10 @@ function analytics_identity(string $source, string $property, string $day): void
     $valid = match ($source) {
         'ga4','ga4-detail' => preg_match('/^[1-9][0-9]{0,19}$/D', $property),
         'ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period' => preg_match('/^[1-9][0-9]{0,19}:\d{4}-\d{2}-\d{2}$/D',$property),
-        'tp-stats' => preg_match('/^[1-9][0-9]{0,14}$/D', $property),
+        'tp-stats','tp-detail' => preg_match('/^[1-9][0-9]{0,14}$/D', $property),
         'tp-finance', 'tp-payouts' => $property === 'account',
-        'awin-performance' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
-        'awin-transactions' => preg_match('/^[1-9][0-9]{0,18}$/D',$property),
+        'awin-performance','awin-partner-detail' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
+        'awin-transactions','awin-sales-detail' => preg_match('/^[1-9][0-9]{0,18}$/D',$property),
         'cj' => preg_match('/^[1-9][0-9]{0,19}:[1-9][0-9]{0,19}$/D',$property),
         'gsc' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
@@ -76,6 +78,7 @@ function analytics_begin(PDO $pdo, string $source, string $property, string $day
     return (int)$pdo->lastInsertId();
 }
 function analytics_metrics(string $source, array $metrics): array {
+    if (in_array($source,affiliate_detail_sources(),true)) return affiliate_detail_metrics($source,$metrics);
     if ($source==='ga4-ai-period') return analytics_ai_metrics($metrics);
     if (in_array($source,['ga4-content-period','ga4-conv-period'],true)) return analytics_content_metrics($metrics,$source);
     if ($source==='ga4-acq-period') return analytics_acquisition_metrics($metrics);
