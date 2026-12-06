@@ -1,0 +1,21 @@
+{
+  "project_id": 406243,
+  "partner_id": 622032,
+  "links": [
+    {
+      "id": "eilat-family-browse",
+      "name": "Family hotels in Eilat",
+      "url": "https://www.expedia.com/Eilat-Hotels-Family-Hotel.0-0-d1170-tFamilyHotel.Travel-Guide-Filter-Hotels"
+    },
+    {
+      "id": "eilat-luxury-browse",
+      "name": "Luxury hotels in Eilat",
+      "url": "https://www.expedia.com/Eilat-Hotels-Luxury-Hotel.0-0-d1170-tLuxuryHotel.Travel-Guide-Filter-Hotels"
+    },
+    {
+      "id": "eilat-all-inclusive-browse",
+      "name": "All-inclusive hotels in Eilat",
+      "url": "https://www.expedia.com/Eilat-Hotels-All-Inclusive-Hotel.0-0-d1170-tAllinclusiveHotel.Travel-Guide-Filter-Hotels"
+    }
+  ]
+}

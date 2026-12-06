@@ -158,6 +158,7 @@ export function EilatHotelEditorialGuide() {
           <StayBookingDisclosure listingSources />
           {eilatEditorialGroups.map((group) => {
             const category = eilatCategoryGuides.find((item) => item.id === group.id);
+            const categoryOffer = linksForPage(`stay-eilat-${group.id}-browse`).find((offer) => offer.isAffiliate);
             return (
               <section
                 key={group.id}
@@ -184,6 +185,7 @@ export function EilatHotelEditorialGuide() {
                   <h4 className="font-semibold">My planning tip</h4>
                   <p className="mt-2">{groupTips[group.id]}</p>
                 </div>
+                {categoryOffer && <StayBrowseLink link={categoryOffer} pageId={pageId} />}
                 {category && (
                   <Link to={category.path as LinkProps["to"]} className="btn btn-outline mt-5">
                     {category.shortTitle}: detailed comparison

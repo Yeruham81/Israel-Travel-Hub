@@ -39,6 +39,10 @@ export function HotelCategoryPage({
 }) {
   const pageId = `stay-${destination.id}-${g.id}`;
   const practicalExample = categoryDecisionExamples[`${destination.id}:${g.id}`];
+  const categoryOffers = linksForPage(`${pageId}-browse`);
+  const browseOffers = destination.id === "eilat" && !categoryOffers.some((offer) => offer.isAffiliate)
+    ? linksForPage("stay-eilat-browse")
+    : categoryOffers;
   const sections = [
     ["overview", "How to choose"],
     ["compare", "Compare hotels"],
@@ -171,14 +175,12 @@ export function HotelCategoryPage({
         <ProviderSection
           id="more-stays"
           title={
-            destination.id === "eilat"
+            destination.id === "eilat" && !categoryOffers.some((offer) => offer.isAffiliate)
               ? "Browse more Eilat stays"
               : `Browse more ${g.shortTitle.toLowerCase()}`
           }
           intro="Check the hotel’s location, room and package before booking."
-          links={linksForPage(
-            destination.id === "eilat" ? "stay-eilat-browse" : `${pageId}-browse`,
-          )}
+          links={browseOffers}
           pageId={pageId}
         />
         <nav aria-label="Other accommodation styles" className="mt-10 border-t pt-6">
