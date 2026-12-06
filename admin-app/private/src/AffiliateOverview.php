@@ -6,7 +6,7 @@ use DateTimeZone;
 
 function affiliate_overview_options(array $query): array {
     return [
-        'section'=>in_array($query['section']??null,['overview','partners'],true)?$query['section']:'overview',
+        'section'=>in_array($query['section']??null,['overview','partners','pages','links'],true)?$query['section']:'overview',
         'compare'=>in_array($query['compare']??null,['previous','none'],true)?$query['compare']:'previous',
         'grain'=>in_array($query['grain']??null,['day','week','month'],true)?$query['grain']:'day',
     ]+affiliate_partner_options($query);

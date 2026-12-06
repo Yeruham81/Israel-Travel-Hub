@@ -13,6 +13,7 @@ require_once __DIR__.'/AnalyticsOverview.php';
 require_once __DIR__.'/AnalyticsData.php';
 require_once __DIR__.'/AffiliateOverview.php';
 require_once __DIR__.'/AffiliatePartners.php';
+require_once __DIR__.'/AffiliatePages.php';
 
 function analytics_dashboard_range(array $query,DateTimeImmutable $now,string $module='analytics'): array {
     if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Invalid reporting module.');
@@ -213,7 +214,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
     $options=$affiliate?affiliate_overview_options($_GET):analytics_overview_options($_GET);
     $compare=$affiliate?affiliate_overview_compare($from,$to,$options['compare']):analytics_overview_compare($from,$to,$options['compare']);
-    if ($affiliate): ?><nav class="analytics-section-nav" aria-label="Affiliate sections"><?php foreach (['overview'=>'Overview','partners'=>'Partners'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
+    if ($affiliate): ?><nav class="analytics-section-nav" aria-label="Affiliate sections"><?php foreach (['overview'=>'Overview','partners'=>'Partners','pages'=>'Pages & Categories','links'=>'Links & Widgets'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if (!$affiliate): ?><nav class="analytics-section-nav" aria-label="Analytics sections"><?php foreach (['overview'=>'Overview','acquisition'=>'Acquisition','audience'=>'Audience','content'=>'Content','conversions'=>'Conversions','search'=>'Search & AI','data'=>'Data status'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if (!$affiliate): ?><nav class="analytics-presets" aria-label="Reporting period"><?php foreach (analytics_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if ($affiliate): ?><nav class="analytics-presets" aria-label="Affiliate reporting period"><?php foreach (affiliate_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
@@ -245,6 +246,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         $sources=analytics_dashboard_sources($sources,$module);
         if (!$sources) { echo '<p class="empty-state">No enabled data sources are configured for this module.</p>'; return; }
         $pdo=db();
+        if ($affiliate&&in_array($options['section'],['pages','links'],true)) {render_affiliate_pages($pdo,$allSources,$from,$to,$options['section'],$options,$now);return;}
         if ($affiliate&&$options['section']==='partners') {render_affiliate_partners($pdo,$allSources,$from,$to,$compare,$options,$now);return;}
         if (!$affiliate&&$options['section']!=='overview') {
             if ($options['section']==='data') render_analytics_data_status($pdo,$allSources,$from,$to,$compare,$now);

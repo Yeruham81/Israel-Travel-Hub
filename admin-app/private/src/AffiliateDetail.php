@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 
 use RuntimeException;
+require_once __DIR__.'/AffiliateInventory.php';
 const AFFILIATE_DETAIL_LIMIT=1000;
 function affiliate_detail_sources(): array {
     return ['tp-detail','awin-partner-detail','awin-sales-detail'];
@@ -19,7 +20,7 @@ function affiliate_detail_base(string $source): string {
 // in the campaign's unattributed bucket before persistence.
 function affiliate_tracking_labels(?string $file=null): array {
     $file??=dirname(__DIR__).'/affiliate-tracking-labels.json';
-    if (!file_exists($file)&&!is_link($file)) return [];
+    if (!file_exists($file)&&!is_link($file)) return affiliate_inventory_approved_labels();
     if (is_link($file)||!is_file($file)||!is_readable($file)) throw new AnalyticsRemoteError('configuration');
     $raw=@file_get_contents($file,false,null,0,131073);
     if (!is_string($raw)||strlen($raw)>131072) throw new AnalyticsRemoteError('configuration');
@@ -30,7 +31,11 @@ function affiliate_tracking_labels(?string $file=null): array {
         if (!is_string($label)||!preg_match('/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/D',$label)) throw new AnalyticsRemoteError('configuration');
         $out['id:'.$label]=true;
     }
-    return $out;
+    return $out+affiliate_inventory_approved_labels();
+}
+function affiliate_inventory_approved_labels(): array {
+    try {$inventory=affiliate_inventory_read();} catch (\Throwable $e) {return [];}
+    return array_fill_keys(array_keys(affiliate_inventory_index($inventory['rows']??[])),true);
 }
 function affiliate_detail_id(mixed $id): string {
     if ((!is_int($id)&&!is_string($id))||!preg_match('/^[1-9][0-9]{0,18}$/D',(string)$id)) throw new AnalyticsRemoteError('invalid_response');
