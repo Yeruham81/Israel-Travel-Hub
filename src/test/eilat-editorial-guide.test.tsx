@@ -41,6 +41,21 @@ it("compares all 15 properties once and links to the destination and category gu
   expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(15);
   expect(screen.getAllByTestId("eilat-category-card")).toHaveLength(5);
   expect(screen.getAllByTestId("hotel-location-link")).toHaveLength(15);
+  expect(screen.getByRole("columnheader", { name: "Best for" })).toBeInTheDocument();
+  expect(container).not.toHaveTextContent(
+    /Enter dates on|confirm the location|Use the filter above/,
+  );
+  expect(container).not.toHaveTextContent(
+    "I compare hotels by location, travel style and facilities",
+  );
+  const browseLinks = screen.getAllByTestId("hotel-browse-link");
+  expect(browseLinks).toHaveLength(4);
+  expect(browseLinks.map((link) => link.textContent)).toEqual([
+    expect.stringContaining("Browse more luxury hotels"),
+    expect.stringContaining("Browse more family hotels"),
+    expect.stringContaining("Browse more all-inclusive hotels"),
+    expect.stringContaining("Browse more Eilat hotels"),
+  ]);
   for (const grid of screen.getAllByTestId("eilat-editorial-hotel-grid")) {
     expect(grid).toHaveClass("min-[360px]:grid-cols-2", "lg:grid-cols-3");
   }

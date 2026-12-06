@@ -118,11 +118,11 @@ export const eilatStayGuide: HotelStayDestination = {
   }),
   checklist: [
     "Choose the hotel district and check the actual route to the beach",
-    "Enter all guests and children's ages when searching for rooms",
-    "Check the room layout, bed types and accessibility requirements",
+    "Choose a room with enough beds and space for the family",
+    "Check access to pools, beaches and rooms if mobility is a concern",
     "Confirm meal plans, drinks, spa admission and seasonal activities",
-    "Compare the final total, taxes, parking and cancellation conditions",
-    "Plan the airport transfer and transport to the places you want to visit",
+    "Compare the total price, parking charges and cancellation terms",
+    "Consider how you will get to the hotel and explore Eilat",
   ],
   faqs: [
     {
@@ -135,11 +135,11 @@ export const eilatStayGuide: HotelStayDestination = {
     },
     {
       q: "Which hotels offer all-inclusive stays?",
-      a: "Leonardo Club, Lagoona and U Coral Beach Club are examples of resorts offering all-inclusive packages. Use the filter above and check the exact room rate and package conditions.",
+      a: "Leonardo Club, Lagoona and U Coral Beach Club are examples of resorts offering all-inclusive packages. Orchid Eilat also advertises an inclusive package. Compare what is included in each rate.",
     },
     {
       q: "How do I reach my hotel from Ramon Airport?",
-      a: "Check current bus services or arrange a taxi to the exact hotel. Allow extra travel time for hotels on the southern coast.",
+      a: "Buses and taxis connect Ramon Airport with Eilat. Allow extra travel time for hotels on the southern coast.",
     },
     {
       q: "Do I need a car in Eilat?",
