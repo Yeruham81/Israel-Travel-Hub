@@ -54,6 +54,14 @@ function analytics_schedule_sources(array $config,?callable $cjConfig=null): arr
     $expanded=$config['ga4-expanded']??false;
     if (!is_bool($expanded)) throw new AnalyticsRemoteError('configuration');
     if ($expanded) $sources[]=['ga4-detail',$config['ga4']];
+    $tpDetail=$config['affiliate-tp-expanded']??false;
+    $awinDetail=$config['affiliate-awin-expanded']??false;
+    if (!is_bool($tpDetail)||!is_bool($awinDetail)) throw new AnalyticsRemoteError('configuration');
+    if ($tpDetail) $sources[]=['tp-detail',$config['tp-stats']];
+    if ($awinDetail) {
+        foreach ($regions as $region) $sources[]=['awin-partner-detail',$publisher.':'.$region];
+        $sources[]=['awin-sales-detail',$publisher];
+    }
     $keys=array_map(static fn(array $item): string=>implode('|',$item),$sources);
     if (count($keys)!==count(array_unique($keys))) throw new AnalyticsRemoteError('configuration');
     return $sources;
@@ -77,7 +85,7 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
         $today=$now->setTimezone(analytics_zone($source))->setTime(0,0);
         $days=match ($source) {
             'tp-finance'=>1,
-            'tp-stats','awin-transactions','cj'=>90,
+            'tp-stats','tp-detail','awin-transactions','awin-sales-detail','awin-partner-detail','cj'=>90,
             'tp-payouts'=>30,
             default=>8,
         };
@@ -204,6 +212,7 @@ function analytics_schedule_due(array $jobs,array $attempts,DateTimeImmutable $n
 }
 
 function analytics_schedule_group(string $source): string {
+    if (in_array($source,affiliate_detail_sources(),true)) return $source;
     if (str_starts_with($source,'tp-')) return 'travelpayouts';
     if (str_starts_with($source,'awin-')) return 'awin';
     return $source;

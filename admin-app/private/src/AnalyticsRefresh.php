@@ -17,6 +17,7 @@ const ANALYTICS_WEB_HTTP_SECONDS=8;
 function analytics_refresh_sources(array $sources,string $module): array {
     $visible=analytics_dashboard_sources($sources,$module);
     if ($module==='analytics') foreach ($sources as $source) if ($source[0]==='ga4-detail') $visible[]=$source;
+    if ($module==='affiliate') foreach ($sources as $source) if (in_array($source[0],affiliate_detail_sources(),true)) $visible[]=$source;
     return $visible;
 }
 

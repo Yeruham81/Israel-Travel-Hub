@@ -17,6 +17,9 @@ function analytics_awin_token(): string {
 function analytics_awin_report(string $source,string $property,string $day,string $token,callable $http): array {
     analytics_identity($source,$property,$day);
     if (!preg_match('/^[\x21-\x7e]{1,4096}$/D',$token)) throw new AnalyticsRemoteError('configuration');
+    $detail=in_array($source,['awin-partner-detail','awin-sales-detail'],true);
+    $requested=$source;
+    if ($detail) $source=affiliate_detail_base($source);
     if ($source==='awin-performance') {
         [$publisher,$region]=explode(':',$property,2);
         $path='reports/advertiser';
@@ -31,7 +34,7 @@ function analytics_awin_report(string $source,string $property,string $day,strin
     $query['accessToken']=$token;
     $rows=$http('https://api.awin.com/publishers/'.$publisher.'/'.$path.'?'.http_build_query($query,'','&',PHP_QUERY_RFC3986),
         ['Accept: application/json'],null);
-    return analytics_awin_parse($source,$property,$day,$rows);
+    return $detail?affiliate_awin_parse($requested,$property,$day,$rows):analytics_awin_parse($source,$property,$day,$rows);
 }
 
 /** Normalize Awin JSON numbers to a bounded, six-decimal fixed-point format.
