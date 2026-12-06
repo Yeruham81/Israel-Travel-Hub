@@ -12,6 +12,7 @@ require_once __DIR__.'/AnalyticsCharts.php';
 require_once __DIR__.'/AnalyticsOverview.php';
 require_once __DIR__.'/AnalyticsData.php';
 require_once __DIR__.'/AffiliateOverview.php';
+require_once __DIR__.'/AffiliatePartners.php';
 
 function analytics_dashboard_range(array $query,DateTimeImmutable $now,string $module='analytics'): array {
     if (!in_array($module,['analytics','affiliate'],true)) throw new RuntimeException('Invalid reporting module.');
@@ -212,12 +213,13 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
     $options=$affiliate?affiliate_overview_options($_GET):analytics_overview_options($_GET);
     $compare=$affiliate?affiliate_overview_compare($from,$to,$options['compare']):analytics_overview_compare($from,$to,$options['compare']);
+    if ($affiliate): ?><nav class="analytics-section-nav" aria-label="Affiliate sections"><?php foreach (['overview'=>'Overview','partners'=>'Partners'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if (!$affiliate): ?><nav class="analytics-section-nav" aria-label="Analytics sections"><?php foreach (['overview'=>'Overview','acquisition'=>'Acquisition','audience'=>'Audience','content'=>'Content','conversions'=>'Conversions','search'=>'Search & AI','data'=>'Data status'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if (!$affiliate): ?><nav class="analytics-presets" aria-label="Reporting period"><?php foreach (analytics_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if ($affiliate): ?><nav class="analytics-presets" aria-label="Affiliate reporting period"><?php foreach (affiliate_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     ?><div class="report-toolbar">
     <form class="analytics-filters" method="get" action="/admin/">
-    <input type="hidden" name="page" value="<?=escape($module)?>"><?php if (!$affiliate): ?><input type="hidden" name="section" value="<?=escape($options['section'])?>"><?php endif; ?>
+    <input type="hidden" name="page" value="<?=escape($module)?>"><input type="hidden" name="section" value="<?=escape($options['section'])?>"><?php if ($affiliate): foreach (['network','category','sort','partner'] as $key): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($options[$key])?>"><?php endforeach; endif; ?>
     <label>From<input type="date" name="from" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($from)?>" required></label>
     <label>To<input type="date" name="to" <?php if ($affiliate): ?>min="<?=ANALYTICS_START?>"<?php endif; ?> max="<?=escape($today)?>" value="<?=escape($to)?>" required></label>
     <?php if (!$affiliate): ?><label>Compare<select name="compare"><?php foreach (['previous'=>'Previous period','year'=>'Previous year','none'=>'None'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['compare']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
@@ -243,6 +245,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         $sources=analytics_dashboard_sources($sources,$module);
         if (!$sources) { echo '<p class="empty-state">No enabled data sources are configured for this module.</p>'; return; }
         $pdo=db();
+        if ($affiliate&&$options['section']==='partners') {render_affiliate_partners($pdo,$allSources,$from,$to,$compare,$options,$now);return;}
         if (!$affiliate&&$options['section']!=='overview') {
             if ($options['section']==='data') render_analytics_data_status($pdo,$allSources,$from,$to,$compare,$now);
             elseif ($options['section']==='search') render_analytics_search($pdo,$allSources,$from,$to,$compare,$now);

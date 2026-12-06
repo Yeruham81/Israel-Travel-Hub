@@ -8,7 +8,7 @@ ao_check(affiliate_overview_compare('2026-12-01','2026-12-05','previous')===null
 ao_check(affiliate_overview_compare('2026-12-06','2026-12-08','previous')===['2026-12-03','2026-12-05'],'matched days');
 ao_check(affiliate_overview_presets($now)['30 days']===['2026-12-01','2026-12-10'],'preset clamp');
 ao_check(!isset(affiliate_overview_presets($now)['Last month']),'no pre-cutoff month');
-ao_check(affiliate_overview_options(['grain'=>[],'compare'=>'year'])===['compare'=>'previous','grain'=>'day'],'validated options');
+ao_check(affiliate_overview_options(['grain'=>[],'compare'=>'year'])['grain']==='day'&&affiliate_overview_options(['grain'=>[],'compare'=>'year'])['compare']==='previous','validated options');
 $m=['redirects_count'=>'20','inits_count'=>'4','paid_actions_count'=>'2','processing_actions_count'=>'1','cancelled_actions_count'=>'1','paid_profit_usd_sum'=>'7.123456789','processing_profit_usd_sum'=>'2','price_usd_sum'=>'50'];
 $e=['source'=>'tp-stats','property'=>'123','summary'=>['days'=>2,'data'=>2,'empty'=>0,'missing'=>0,'totals'=>$m,'daily'=>['2026-12-01'=>$m]]];
 $r=affiliate_tp_overview($e,2);

@@ -691,3 +691,17 @@ foreach (['acquisition','audience','content','conversions','search'] as $section
     check(strlen(ob_get_clean())>100,'Render analytics section '.$section);
 }
 fwrite(STDOUT,"PASS: analytics data coverage, scoped CSV and all new tabs on MySQL\n");
+
+
+// Detailed affiliate snapshots: real DB read and partner page rendering.
+$partnerFixture=['version'=>1,'rows'=>[['partner_id'=>'84','tracking'=>null,'metrics'=>['redirects_count'=>'10','inits_count'=>'2','paid_actions_count'=>'1','processing_actions_count'=>'0','cancelled_actions_count'=>'0','paid_profit_usd_sum'=>'2.5','processing_profit_usd_sum'=>'0','price_usd_sum'=>'20']]]];
+$partnerRun=analytics_begin($pdo,'tp-detail','987654321','2026-12-01');
+analytics_publish($pdo,$partnerRun,'provider-defined',$partnerFixture);
+$partnerSources=[['tp-stats','987654321'],['tp-detail','987654321']];
+$partnerData=affiliate_partner_load($pdo,$partnerSources,'2026-12-01','2026-12-01',$dashNow);
+check(count($partnerData)===1&&$partnerData[0]['summary']['partners'][84]['totals']['paid_profit_usd_sum']==='2.5','Affiliate detail storage and read');
+$_GET=['page'=>'affiliate','section'=>'partners','from'=>'2026-12-01','to'=>'2026-12-01'];
+ob_start();render_affiliate($identity,$partnerSources,$dashNow);$partnerHtml=ob_get_clean();
+check(str_contains($partnerHtml,'Partner performance')&&str_contains($partnerHtml,'Booking.com')&&str_contains($partnerHtml,'2.5')&&!str_contains($partnerHtml,'Daily affiliate reports'),'Partners real DB rendering');
+$_GET=[];
+fwrite(STDOUT,"PASS: affiliate partner detail storage and separate partner view\n");
