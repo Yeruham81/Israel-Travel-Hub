@@ -93,7 +93,9 @@ function security_audit_summary(array $checks): array {
 function security_audit_local(string $domain): array {
     if(is_link($domain)||realpath($domain)!==$domain) throw new \RuntimeException('Unsafe domain root');
     require_once __DIR__.'/SecurityIntegrity.php';
+    require_once __DIR__.'/SecurityEnvironment.php';
     $checks=security_audit_public($domain.'/public_html')+security_audit_private($domain)
-        +security_audit_runtime(PHP_VERSION,get_loaded_extensions())+security_audit_database()+security_manifest_scan($domain);
-    return ['version'=>1,'checked_at'=>gmdate('c'),'scope'=>'local_stage2','checks'=>$checks]+security_audit_summary($checks);
+        +security_audit_runtime(PHP_VERSION,get_loaded_extensions())+security_audit_database()+security_manifest_scan($domain)
+        +security_http_checks()+security_cli_policy()+security_db_policy();
+    return ['version'=>1,'checked_at'=>gmdate('c'),'scope'=>'production_stage3','checks'=>$checks]+security_audit_summary($checks);
 }
