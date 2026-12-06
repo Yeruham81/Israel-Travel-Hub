@@ -1,0 +1,122 @@
+name: Deploy Eilat preview to isolated Staging
+on:
+  push:
+    branches: ['staging/eilat-preview']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ith-isolated-staging
+  cancel-in-progress: false
+jobs:
+  staging:
+    if: github.ref == 'refs/heads/staging/eilat-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_INDEXABLE: "false"
+      VITE_CONSENT_LEDGER_ENABLED: "false"
+      VITE_CANONICAL_ORIGIN: "https://desired-steelblue-salmon-97.hostingersite.com"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - run: bash scripts/install-ci-dependencies.sh
+      - run: bash scripts/build-validated-static.sh
+      - run: node scripts/verify-hostinger-static-export.mjs
+      - name: Prepare isolated preview files
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=.output/public
+          # No production PHP, credentials, admin or executable server bundle.
+          rm -rf -- "$root/api" "$root/admin" "$root/private-admin"
+          find "$root" -type f -name '*.php' -delete
+          test -z "$(find "$root" -type l -print -quit)"
+          printf 'User-agent: *\nDisallow: /\n' > "$root/robots.txt"
+          mkdir -p "$root/api/quote-request"
+          cat > "$root/api/quote-request/index.php" <<'PHP'
+          <?php
+          header('Content-Type: application/json; charset=utf-8');
+          header('Cache-Control: no-store');
+          if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+              echo json_encode(['mode'=>'staging','deliveryEnabled'=>false]); exit;
+          }
+          $raw = file_get_contents('php://input', false, null, 0, 65537);
+          $payload = json_decode($raw, true);
+          $id = $payload['requestId'] ?? null;
+          if (!is_string($id) || strlen($id) > 128 || !preg_match('/^[a-zA-Z0-9_-]+$/D', $id) || strlen($raw)>65536) {
+              http_response_code(400); echo json_encode(['accepted'=>false]); exit;
+          }
+          echo json_encode(['accepted'=>true,'requestId'=>$id,'staging'=>true]);
+          PHP
+          printf '%s\n' "$GITHUB_SHA" > "$root/staging-version.txt"
+      - name: Protected deployment to staging only
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
+          STAGING_PASSWORD: ${{ secrets.STAGING_HTTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$STAGING_PASSWORD" ]]; then
+            echo '::notice::Build verified. Set STAGING_HTTP_PASSWORD and re-run this workflow to deploy.'
+            echo 'Build verified; deployment skipped pending STAGING_HTTP_PASSWORD.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          [[ "$STAGING_PASSWORD" =~ ^[A-Za-z0-9_-]{20,128}$ ]] || { echo '::error::Use a 20–128 character random password containing letters, digits, underscores or hyphens.'; exit 1; }
+          [[ "$SSH_USER" == u344762199 && "$SSH_PORT" =~ ^[0-9]{2,5}$ && "$SSH_HOST" =~ ^[A-Za-z0-9.:-]+$ && -n "$SSH_KEY" && -n "$SSH_KNOWN_HOSTS" ]]
+          target=/home/u344762199/domains/desired-steelblue-salmon-97.hostingersite.com/public_html
+          parent=/home/u344762199/domains/desired-steelblue-salmon-97.hostingersite.com
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/staging_key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/staging_key" "$HOME/.ssh/known_hosts"
+          sshargs=(-p "$SSH_PORT" -i "$HOME/.ssh/staging_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
+          remote="$SSH_USER@$SSH_HOST"
+          ssh "${sshargs[@]}" "$remote" "test -d '$target' && test ! -L '$target' && test \"\$(realpath '$target')\" = '$target' && test ! -L '$parent/.staging-htpasswd' && test ! -L '$target/.htaccess' && test -z \"\$(find '$target' -type l -print -quit)\""
+          hash="$(printf '%s\n' "$STAGING_PASSWORD" | openssl passwd -apr1 -stdin)"
+          printf 'preview:%s\n' "$hash" | ssh "${sshargs[@]}" "$remote" "umask 077; cat > '$parent/.staging-htpasswd'"
+          ssh "${sshargs[@]}" "$remote" "cat > '$target/.htaccess'" <<'HTACCESS'
+          AuthType Basic
+          AuthName "Israel Taxi & Travel - Staging"
+          AuthUserFile /home/u344762199/domains/desired-steelblue-salmon-97.hostingersite.com/.staging-htpasswd
+          Require valid-user
+          DirectoryIndex index.html index.php
+          Options -Indexes
+          <IfModule mod_headers.c>
+            Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+            Header always set Cache-Control "private, no-store"
+          </IfModule>
+          HTACCESS
+          # Fail closed before uploading any preview content.
+          status="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/")"
+          [[ "$status" == 401 ]] || { echo "::error::Unauthenticated staging must return 401; got $status. No preview content uploaded."; exit 1; }
+          status="$(curl -sS --max-time 20 -u "preview:$STAGING_PASSWORD" -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/")"
+          [[ "$status" != 401 && "$status" != 403 && "$status" != 500 ]] || { echo "::error::Staging authentication failed: $status"; exit 1; }
+          rsync -rltz --delay-updates --no-perms --no-owner --no-group \
+            --exclude='/.htaccess' --exclude='/.well-known/***' \
+            -e "ssh -p $SSH_PORT -i $HOME/.ssh/staging_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            .output/public/ "$remote:$target/"
+          for path in / /accommodation/eilat/ /accommodation/eilat/family/ /accommodation/eilat/luxury/ /accommodation/eilat/all-inclusive/ /travel-blog/best-hotels-in-eilat/; do
+            status="$(curl -sS --max-time 25 -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path")"
+            [[ "$status" == 401 ]] || { echo "::error::Unprotected route: $path ($status)"; exit 1; }
+            status="$(curl -sS --max-time 25 -u "preview:$STAGING_PASSWORD" -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN$path")"
+            [[ "$status" == 200 ]] || { echo "::error::Authenticated route failed: $path ($status)"; exit 1; }
+            echo "$path: protected and accessible"
+          done
+          test "$(curl -fsS --max-time 20 -u "preview:$STAGING_PASSWORD" "$VITE_CANONICAL_ORIGIN/staging-version.txt")" = "$GITHUB_SHA"
+          curl -fsS --max-time 20 -u "preview:$STAGING_PASSWORD" -H 'Content-Type: application/json' -d '{"requestId":"staging-smoke-test"}' "$VITE_CANONICAL_ORIGIN/api/quote-request/" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["accepted"] and d["staging"]'
+          echo "Staging deployment verified: $VITE_CANONICAL_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
