@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Quality and performance: original, mobile-only crop, existing lighter beach."""
 import json
+import base64
+import hashlib
 import statistics
 import threading
 from functools import partial
@@ -79,6 +81,30 @@ def measure(browser,server,version,profile,throttled=False):
              "lcp_ms":info["lcp"]["ms"],"lcp_tag":info["lcp"]["tag"],"cls":info["cls"],"throttled":throttled}
         print("HERO_MEASURE",json.dumps(row),flush=True)
         if not throttled:
+            # Capture the actual browser-decoded image in its object-fit frame.
+            # Unlike locator screenshots, this is unaffected by scroll position,
+            # transient overlays and fractional viewport screenshot clipping.
+            render=hero.evaluate("""img=>{
+              const style=getComputedStyle(img),r=img.getBoundingClientRect();
+              if(style.objectFit!=="cover" || style.objectPosition!=="50% 50%")
+                throw Error("Unexpected hero crop: "+style.objectFit+" "+style.objectPosition);
+              const canvas=document.createElement('canvas');
+              canvas.width=Math.round(r.width);
+              canvas.height=Math.round(r.height);
+              const ctx=canvas.getContext('2d');
+              const scale=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight);
+              const sw=r.width/scale,sh=r.height/scale;
+              ctx.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,0,0,canvas.width,canvas.height);
+              return {png:canvas.toDataURL('image/png').split(',')[1],fit:style.objectFit,
+                      position:style.objectPosition,classes:img.className,
+                      natural:[img.naturalWidth,img.naturalHeight]};
+            }""")
+            (OUT/f"render-{w}-{dpr}-{version}.png").write_bytes(base64.b64decode(render.pop("png")))
+            row["render"]=render
+            row["sha256"]=hashlib.sha256(({"before":Path("baseline-static"),"crop":Path("crop-static"),"beach":Path(".output/public")}[version]/info["src"].lstrip("/")).read_bytes()).hexdigest()
+            # Retain viewport evidence as well; it is not the image-fidelity metric.
+            hero.scroll_into_view_if_needed()
+            page.wait_for_timeout(500)
             hero.screenshot(path=str(OUT/f"hero-{w}-{dpr}-{version}.png"),animations="disabled",scale="css")
             assert page.get_by_test_id("hotel-recommendation").count()==15
             assert page.locator("h1").count()==1
@@ -91,28 +117,6 @@ samples=[]
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
-        for profile in PROFILES:
-            b=measure(browser,servers["before"],"before",profile)
-            rows.append(b)
-            a=measure(browser,servers["crop"],"crop",profile)
-            rows.append(a)
-            w,h,dpr=profile
-            assert abs(b["width"]-a["width"])<=1 and abs(b["height"]-a["height"])<=1,(profile,b,a)
-            assert a["bytes"]<=b["bytes"],(profile,"mobile payload regression",b["bytes"],a["bytes"])
-            if w>480:
-                assert a["src"]==b["src"] and a["srcset"]==b["srcset"],(profile,b,a)
-            with Image.open(OUT/f"hero-{w}-{dpr}-before.png") as img:
-                before=img.convert("RGB")
-            with Image.open(OUT/f"hero-{w}-{dpr}-crop.png") as img:
-                after=img.convert("RGB")
-            # Fractional layout positions can round screenshot edges by one CSS pixel.
-            assert all(abs(x-y)<=2 for x,y in zip(before.size,after.size)),(profile,before.size,after.size)
-            if before.size!=after.size:
-                after=after.resize(before.size,Image.Resampling.LANCZOS)
-            psnr,ssim=fidelity(before,after)
-            print("HERO_VISUAL",profile,round(psnr,3),round(ssim,5),flush=True)
-            assert psnr>=27 and ssim>=.94,(profile,psnr,ssim)
-        rows.append(measure(browser,servers["beach"],"beach",(390,844,2)))
         versions=("before","crop","beach")
         for round_no in range(6):
             for version in versions[round_no%3:]+versions[:round_no%3]:
@@ -122,6 +126,31 @@ try:
         subset=[r for r in samples if r["version"]==version]
         result={m:round(statistics.median(r[m] for r in subset),2) for m in ("lcp_ms","image_end_ms","bytes","cls")}
         print("HERO_MEDIAN",version,json.dumps(result),flush=True)
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        for profile in PROFILES:
+            b=measure(browser,servers["before"],"before",profile)
+            rows.append(b)
+            a=measure(browser,servers["crop"],"crop",profile)
+            rows.append(a)
+            w,h,dpr=profile
+            assert abs(b["width"]-a["width"])<=1 and abs(b["height"]-a["height"])<=1,(profile,b,a)
+            assert a["bytes"]<=b["bytes"],(profile,"mobile payload regression",b["bytes"],a["bytes"])
+            assert all(a["render"][key]==b["render"][key] for key in ("fit","position","classes")),(profile,b,a)
+            if w>480:
+                assert a["src"]==b["src"] and a["srcset"]==b["srcset"] and a["sha256"]==b["sha256"],(profile,b,a)
+            with Image.open(OUT/f"render-{w}-{dpr}-before.png") as img:
+                before=img.convert("RGB")
+            with Image.open(OUT/f"render-{w}-{dpr}-crop.png") as img:
+                after=img.convert("RGB")
+            assert before.size==after.size,(profile,before.size,after.size)
+            psnr,ssim=fidelity(before,after)
+            print("HERO_VISUAL",profile,round(psnr,3),round(ssim,5),flush=True)
+            assert psnr>=27 and ssim>=.94,(profile,psnr,ssim)
+            if w>480:
+                assert psnr==99.0 and ssim>=.99999,(profile,"unchanged source must render identically",psnr,ssim)
+        rows.append(measure(browser,servers["beach"],"beach",(390,844,2)))
+        browser.close()
 finally:
     (OUT/"network.json").write_text(json.dumps(rows,indent=2)+"\n")
     (OUT/"performance.json").write_text(json.dumps(samples,indent=2)+"\n")
