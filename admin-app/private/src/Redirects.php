@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 
 use RuntimeException;
+require_once __DIR__.'/SecurityLegacy.php';
 
 const REDIRECT_BEGIN = '# BEGIN ITH MANAGED REDIRECTS';
 const REDIRECT_END = '# END ITH MANAGED REDIRECTS';
@@ -90,13 +91,13 @@ function redirect_layout(string $data): array {
     return ['prefix'=>$prefix,'body'=>$body,'suffix'=>$suffix,'hash'=>hash('sha256',$prefix.$suffix),'eol'=>str_contains($m[0][0],"\r\n")?"\r\n":"\n"];
 }
 function redirect_layout_hash(string $data): string { return redirect_layout($data)['hash']; }
-// Persistent layout approval is temporarily suspended during admin development.
-// The managed block still must parse safely, and every write must preserve its surroundings.
+// The whole file is covered by the approved legacy manifest. The managed block
+// must also parse safely, and every write must preserve its surroundings.
 function redirect_write_layout(string $data): array {
     return redirect_layout($data);
 }
 function redirect_write_ready(string $data,string $root,string $private): bool {
-    try { redirect_write_layout($data); } catch (RuntimeException $e) { return false; }
+    try { redirect_write_layout($data); security_legacy_approved_root($private,$data); } catch (RuntimeException $e) { return false; }
     return !is_link($private) && is_writable($private) && is_writable($root) && is_writable($root.'/.htaccess');
 }
 
@@ -206,6 +207,7 @@ function redirect_mutate_live(array $user,callable $mutate,?string $root=null,?s
         @chmod($lockPath,0600);
         if (!flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('Another redirect change is in progress. Retry shortly.');
         $old=redirect_read_root($root);$layout=redirect_write_layout($old);
+        security_legacy_approved_root($private,$old);
         if (!redirect_write_ready($old,$root,$private)) throw new RuntimeException('The root redirect configuration is not writable.');
         $new=$mutate($old,$layout,$root);
         if ($new===$old) return;
@@ -224,7 +226,7 @@ function redirect_mutate_live(array $user,callable $mutate,?string $root=null,?s
         if ($tmp===false || dirname($tmp)!==$private || @file_put_contents($tmp,$new)!==strlen($new) || !@chmod($tmp,$mode&0777)) throw new RuntimeException('Could not prepare the updated redirect configuration.');
         clearstatcache(true,$path);
         if (redirect_read_root($root)!==$old) throw new RuntimeException('The root configuration changed concurrently. Reload and retry.');
-        if (!@rename($tmp,$path)) throw new RuntimeException('Could not replace the root configuration. No redirect was confirmed.');
+        security_legacy_replace_root($root,$private,$old,$new,$tmp);
         $tmp=null;
     } finally {
         if (is_string($tmp) && is_file($tmp)) @unlink($tmp);
