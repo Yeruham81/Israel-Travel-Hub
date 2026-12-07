@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace ITH\Admin;
 
+use DateTimeImmutable;
+
 require_once __DIR__.'/OverviewData.php';
 require_once __DIR__.'/AnalyticsDashboard.php';
 
