@@ -141,6 +141,56 @@ class StorageTest(unittest.TestCase):
         self.assertEqual(catalog.read_text(), original)
         self.assertFalse((self.active / ".successful").exists())
 
+    def test_dry_run_matches_cleanup_without_mutation(self):
+        old = self.write_asset("entry-BBBBBBBB.js", "obsolete")
+        referenced = self.write_asset("entry-CCCCCCCC.js", "keep")
+        unknown = self.write_asset("unknown-DDDDDDDD.js", "unknown")
+        (self.root / "old.html").write_text("/assets/" + referenced.name)
+        catalog = self.backups / ".asset-catalog.json"
+        catalog.write_text(json.dumps({old.name: self.now - GRACE - 60}))
+        previous = self.make_run("104-1", [self.current], success=True)
+        previous2 = self.make_run("103-1", [self.current], success=True)
+        expired = self.make_run("102-1", [self.current], success=True)
+        def snapshot():
+            return {str(p.relative_to(self.root.parent)): p.read_bytes()
+                    for p in self.root.parent.rglob("*") if p.is_file()}
+        before = snapshot()
+        report = maintain(self.root, "105-1", self.now, dry_run=True)
+        self.assertEqual(report["eligible_assets"], 2)
+        self.assertEqual(report["referenced_assets_preserved"], 1)
+        self.assertEqual(report["would_remove_assets"], 1)
+        self.assertEqual(report["would_remove_asset_bytes"], len("obsolete"))
+        self.assertEqual(report["would_remove_old_attempts"], 1)
+        self.assertEqual(report["files_changed"], 0)
+        self.assertEqual(snapshot(), before)
+        maintain(self.root, "105-1", self.now)
+        self.assertFalse(old.exists())
+        self.assertFalse(expired.exists())
+        for p in (referenced, unknown, previous, previous2):
+            self.assertTrue(p.exists())
+
+    def test_preview_requires_approved_successful_deployment(self):
+        private = self.root.parent / "private-admin"
+        private.mkdir()
+        approved = private / "security-static.json"
+        release = {"version": 1, "scope": "static", "revision": "a" * 40,
+                   "files": {"public_html/assets/" + self.current: {}}}
+        approved.write_text(json.dumps(release))
+        preview = module["preview_verified"]
+        with self.assertRaises(ValueError):
+            preview(self.root, self.now)
+        (self.active / ".successful").touch()
+        old = self.write_asset("entry-BBBBBBBB.js", "obsolete")
+        report = preview(self.root, self.now)
+        self.assertEqual(report["revision"], "a" * 40)
+        self.assertEqual(report["would_remove_assets"], 1)
+        self.assertTrue(old.exists())
+        self.assertFalse((self.backups / ".asset-catalog.json").exists())
+        (private / "security-static.pending").touch()
+        with self.assertRaises(ValueError):
+            preview(self.root, self.now)
+        self.assertTrue(old.exists())
+
     def test_symlink_not_deleted(self):
         target = self.root.parent / "target.js"
         target.write_text("preserve")
