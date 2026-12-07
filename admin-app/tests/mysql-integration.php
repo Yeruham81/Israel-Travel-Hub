@@ -324,4 +324,17 @@ check($viewerNotificationHtml==='','Viewer cannot access notification settings')
 try { notification_require_owner(array_replace($identity,['role'=>'admin']));check(false,'Nonowner notification action rejected'); } catch (\RuntimeException $e) {}
 http_response_code(200);
 fwrite(STDOUT,"PASS: owner-only notification settings interface and access checks\n");
+require_once dirname(__DIR__).'/private/src/OverviewData.php';
+$overviewNow=new \DateTimeImmutable('now',new \DateTimeZone('UTC'));
+$overview=overview_collect($identity,[],$overviewNow);
+check($overview['sections']['inbox']['state']==='available'&&$overview['sections']['inbox']['data']['counts']['total']===query_count('admin_enquiries'),'Overview reads real stored message totals');
+check(count($overview['sections']['inbox']['data']['recent'])<=5,'Overview limits recent messages');
+check($overview['sections']['users']['state']==='available'&&$overview['sections']['users']['data']['active']===(int)query_one('SELECT COUNT(*) AS n FROM admin_users WHERE active=1 AND deleted_at IS NULL')['n'],'Overview reads current active account count');
+check($overview['sections']['audit']['state']==='available','Overview reuses audit scope');
+check($overview['sections']['jobs']['data']['tasks']['state']==='available','Overview reads scheduled task evidence');
+$viewerOverview=overview_collect(array_replace($identity,['role'=>'viewer']),[],$overviewNow);
+check(!isset($viewerOverview['sections']['analytics'],$viewerOverview['sections']['affiliate'],$viewerOverview['sections']['users']),'Overview hides restricted sources');
+check(!array_intersect(['analytics','affiliate','users','seo','content','pricing','audit','redirects'],array_keys($viewerOverview['sections'])),'Viewer receives only authorized modules');
+check(!isset($viewerOverview['sections']['jobs']['data']['providers']),'Provider reporting remains owner-only');
+fwrite(STDOUT,"PASS: Overview real MySQL data and restricted sources\n");
 require __DIR__ . '/analytics-integration.php';
