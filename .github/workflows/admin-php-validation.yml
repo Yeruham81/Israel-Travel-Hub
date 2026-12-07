@@ -361,7 +361,7 @@ jobs:
           ! grep -q 'Dates reflect the deployed GitHub registry' "$tmp/content"
           ! grep -q 'A review covers the whole page' "$tmp/content"
           ! grep -q 'matching pages' "$tmp/content"
-          grep -q '1 pages · 1 reviews recorded · 0 not recorded' "$tmp/content"
+          grep -q '1 page · Review recorded: 1 · Not recorded: 0' "$tmp/content"
           grep -q '2025-08-01' "$tmp/content"
           grep -q '2026-11-27' "$tmp/content"
           curl -4 -fsS -b "$tmp/cookies" -D "$tmp/content-csv-headers" -o "$tmp/content-csv" "$url?page=content&export=content-csv"
