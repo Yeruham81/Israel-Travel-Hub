@@ -12,7 +12,9 @@ function security_audit_check(string $status,int $count=0): array {
 function security_audit_sensitive_name(string $name): bool {
     return (bool)preg_match('~^(?:\.env(?:\..*)?|wp-config\.php|wp-load\.php|(?:error_log|php_error)(?:\..*)?|\.git|\.svn|\.hg|\.logs|logs)$|\.(?:sql(?:\.gz)?|pem|key|p12|pfx|log(?:\.\d+)?|bak|old|swp)$~iD',$name);
 }
-function security_audit_public(string $root,int $limit=50000,float $seconds=25.0): array {
+// Shared traversal cap covers the retained historical asset inventory with headroom.
+const SECURITY_INVENTORY_LIMIT=150000;
+function security_audit_public(string $root,int $limit=SECURITY_INVENTORY_LIMIT,float $seconds=25.0): array {
     $keys=['public_scan','public_required_files','public_sensitive_entries','public_world_writable','public_symlinks','public_special_entries','public_php_inventory'];
     $out=array_fill_keys($keys,security_audit_check('unknown'));
     if(is_link($root)||!is_dir($root)||realpath($root)!==$root) return $out;
