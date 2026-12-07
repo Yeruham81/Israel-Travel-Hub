@@ -21,7 +21,7 @@
     "Do not treat configuration, performance or deployment timestamps as verified substantive content updates.",
     "No AI API, automatic review or public changes.",
     "Owner confirmed 2026-11-26 as first public release of the 47 launch-cohort new pages; five Eilat hotel pages first published 2026-12-06. Prelaunch authoring dates are not publication dates.",
-    "First-publication date is the minimum modification date for new pages; for legacy pages, material changes made before launch take effect on the public launch date, while unchanged pages retain the previous substantive modification date. Later editorial changes require evidence; technical changes do not reset dates."
+    "All surviving legacy pages underwent substantial editorial revision before public launch, confirmed by owner; their minimum modification date is 2026-11-26. New pages use first publication as the minimum modification date. Subsequent published editorial changes require evidence; technical changes do not reset dates. Removed or consolidated legacy pages have no independent current modification date."
   ],
   "counts": {
     "legacy": 73,
@@ -32,7 +32,9 @@
     "configuredUpdates": 46,
     "unmappedLegacy": 20,
     "newLaunch": 47,
-    "newPostLaunch": 5
+    "newPostLaunch": 5,
+    "updateBaselines": 125,
+    "legacyUpgradeConfirmed": 73
   },
   "pages": [
     {
@@ -46,8 +48,10 @@
         "legacyPath": "/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/about-me/",
@@ -60,8 +64,10 @@
         "legacyPath": "/about-me/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/accommodation/",
@@ -73,9 +79,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/dead-sea/",
@@ -87,9 +94,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/dead-sea/family/",
@@ -101,9 +109,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/dead-sea/spa/",
@@ -115,9 +124,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/eilat/",
@@ -130,9 +140,10 @@
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": "2026-12-06",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-12-06"
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/eilat/all-inclusive/",
@@ -145,9 +156,10 @@
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-12-06"
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/eilat/family/",
@@ -160,9 +172,10 @@
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-12-06"
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/eilat/luxury/",
@@ -175,9 +188,10 @@
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-12-06"
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/haifa/",
@@ -189,9 +203,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/haifa/boutique/",
@@ -203,9 +218,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/haifa/family/",
@@ -217,9 +233,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/",
@@ -231,9 +248,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/downtown/",
@@ -245,9 +263,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/east-jerusalem/",
@@ -259,9 +278,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/german-colony-baka/",
@@ -273,9 +293,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
@@ -287,9 +308,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/mamilla-king-david/",
@@ -301,9 +323,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/jerusalem/old-city/",
@@ -315,9 +338,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/",
@@ -329,9 +353,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/beachfront/",
@@ -343,9 +368,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/dizengoff-city-center/",
@@ -357,9 +383,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/florentin/",
@@ -371,9 +398,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/jaffa/",
@@ -385,9 +413,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/kerem-hateimanim/",
@@ -399,9 +428,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/neve-tzedek/",
@@ -413,9 +443,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/old-north-port/",
@@ -427,9 +458,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tel-aviv/rothschild-boulevard/",
@@ -441,9 +473,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tiberias/",
@@ -455,9 +488,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tiberias/family/",
@@ -469,9 +503,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/accommodation/tiberias/luxury/",
@@ -483,9 +518,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/airport-transfers/",
@@ -498,8 +534,10 @@
         "legacyPath": "/airport-transfers/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/airport-transfers/ein-bokek/",
@@ -511,9 +549,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/airport-transfers/haifa/",
@@ -525,9 +564,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/airport-transfers/jerusalem/",
@@ -539,9 +579,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/airport-transfers/tel-aviv/",
@@ -553,9 +594,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/attractions/",
@@ -567,9 +609,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/attractions/akko-acre/",
@@ -582,8 +625,10 @@
         "legacyPath": "/travel-blog/akko-acre/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/basilica-of-the-annunciation/",
@@ -596,8 +641,10 @@
         "legacyPath": "/travel-blog/basilica-of-the-annunciation/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/caesarea/",
@@ -610,8 +657,10 @@
         "legacyPath": "/travel-blog/caesarea/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/capernaum/",
@@ -624,8 +673,10 @@
         "legacyPath": "/travel-blog/capernaum/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/dead-sea/",
@@ -638,8 +689,10 @@
         "legacyPath": "/travel-blog/the-dead-sea/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/eilat/",
@@ -652,8 +705,10 @@
         "legacyPath": "/travel-blog/eilat/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/ein-gedi/",
@@ -666,8 +721,10 @@
         "legacyPath": "/travel-blog/ein-gedi/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/haifa/",
@@ -680,8 +737,10 @@
         "legacyPath": "/travel-blog/haifa/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/jaffa/",
@@ -694,8 +753,10 @@
         "legacyPath": "/travel-blog/jaffa/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/magdala/",
@@ -708,8 +769,10 @@
         "legacyPath": "/travel-blog/magdala/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/masada/",
@@ -722,8 +785,10 @@
         "legacyPath": "/travel-blog/masada/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/mitzpe-ramon-crater/",
@@ -736,8 +801,10 @@
         "legacyPath": "/travel-blog/mitzpe-ramon-crater/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/mount-of-beatitudes/",
@@ -750,8 +817,10 @@
         "legacyPath": "/travel-blog/mount-of-beatitudes/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/mount-of-olives/",
@@ -764,8 +833,10 @@
         "legacyPath": "/travel-blog/mount-of-olives/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/mount-precipice/",
@@ -778,8 +849,10 @@
         "legacyPath": "/travel-blog/mount-precipice/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/mount-tabor/",
@@ -792,8 +865,10 @@
         "legacyPath": "/travel-blog/mount-tabor/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/mount-zion/",
@@ -806,8 +881,10 @@
         "legacyPath": "/travel-blog/mount-zion/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/old-city-jerusalem/",
@@ -820,8 +897,10 @@
         "legacyPath": "/travel-blog/old-city-jerusalem/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/qasr-el-yahud/",
@@ -834,8 +913,10 @@
         "legacyPath": "/travel-blog/qasr-el-yahud/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/rosh-hanikra/",
@@ -848,8 +929,10 @@
         "legacyPath": "/travel-blog/rosh-hanikra/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/sea-of-galilee/",
@@ -862,8 +945,10 @@
         "legacyPath": "/travel-blog/sea-of-galilee/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/tabgha/",
@@ -876,8 +961,10 @@
         "legacyPath": "/travel-blog/tabgha/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/tel-megiddo/",
@@ -890,8 +977,10 @@
         "legacyPath": "/travel-blog/tel-megiddo/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/attractions/via-dolorosa/",
@@ -903,9 +992,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/attractions/yardenit/",
@@ -918,8 +1008,10 @@
         "legacyPath": "/travel-blog/yardenit/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/car-rental/",
@@ -931,9 +1023,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/privacy-policy/",
@@ -947,8 +1040,10 @@
         "wordpressMigrationDate": "2025-08-01"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/private-driver-in-israel/",
@@ -961,8 +1056,10 @@
         "legacyPath": "/private-driver-in-israel/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/shore-excursions/",
@@ -974,9 +1071,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/shore-excursions/ashdod/",
@@ -989,8 +1087,10 @@
         "legacyPath": "/ashdod-shore-excursions/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/shore-excursions/haifa/",
@@ -1003,8 +1103,10 @@
         "legacyPath": "/haifa-shore-excursions/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/terms-of-use/",
@@ -1018,8 +1120,10 @@
         "wordpressMigrationDate": "2025-08-01"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/tours/",
@@ -1031,9 +1135,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/bethlehem-jericho-jordan-river/",
@@ -1045,9 +1150,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/caesarea-haifa-acre/",
@@ -1059,9 +1165,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/eilat-red-sea/",
@@ -1073,9 +1180,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/food-market-tours/",
@@ -1087,9 +1195,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/golan-heights/",
@@ -1101,9 +1210,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/jerusalem/",
@@ -1115,9 +1225,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/masada-dead-sea/",
@@ -1129,9 +1240,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/nazareth-sea-of-galilee/",
@@ -1143,9 +1255,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/negev-desert-ramon-crater/",
@@ -1157,9 +1270,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/tours/tel-aviv-jaffa/",
@@ -1171,9 +1285,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/travel-blog/",
@@ -1186,8 +1301,10 @@
         "legacyPath": "/travel-blog/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/attractions-in-tel-aviv/",
@@ -1200,8 +1317,10 @@
         "legacyPath": "/travel-blog/attractions-in-tel-aviv/"
       },
       "configuredUpdatedAt": "2026-11-20",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/baptism-in-the-jordan-river/",
@@ -1214,8 +1333,10 @@
         "legacyPath": "/travel-blog/baptism-in-the-jordan-river/"
       },
       "configuredUpdatedAt": "2026-11-21",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/beaches-in-tel-aviv/",
@@ -1228,8 +1349,10 @@
         "legacyPath": "/travel-blog/beaches-in-tel-aviv/"
       },
       "configuredUpdatedAt": "2026-11-19",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-arrival-tips/",
@@ -1242,8 +1365,10 @@
         "legacyPath": "/travel-blog/ben-gurion-airport-arrival-tips/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-taxis/",
@@ -1255,9 +1380,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-ein-bokek/",
@@ -1270,8 +1396,10 @@
         "legacyPath": "/travel-blog/ben-gurion-airport-to-ein-bokek/"
       },
       "configuredUpdatedAt": "2026-11-23",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-haifa/",
@@ -1284,8 +1412,10 @@
         "legacyPath": "/travel-blog/ben-gurion-airport-to-haifa/"
       },
       "configuredUpdatedAt": "2026-11-23",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-jerusalem/",
@@ -1298,8 +1428,10 @@
         "legacyPath": "/travel-blog/ben-gurion-airport-to-jerusalem/"
       },
       "configuredUpdatedAt": "2026-11-23",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-tel-aviv/",
@@ -1312,8 +1444,10 @@
         "legacyPath": "/travel-blog/ben-gurion-airport-to-tel-aviv/"
       },
       "configuredUpdatedAt": "2026-11-23",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/best-dead-sea-hotels/",
@@ -1326,8 +1460,10 @@
         "legacyPath": "/travel-blog/best-dead-sea-hotels/"
       },
       "configuredUpdatedAt": "2026-11-19",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/best-esim-for-israel/",
@@ -1340,8 +1476,10 @@
         "legacyPath": "/travel-blog/best-esim-for-israel/"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/best-hotels-in-eilat/",
@@ -1354,9 +1492,10 @@
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": "2026-12-06",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-12-06"
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/travel-blog/best-hotels-in-haifa/",
@@ -1369,8 +1508,10 @@
         "legacyPath": "/travel-blog/best-hotels-in-haifa/"
       },
       "configuredUpdatedAt": "2026-11-25",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/best-hotels-in-tiberias/",
@@ -1383,8 +1524,10 @@
         "legacyPath": "/travel-blog/best-hotels-in-tiberias/"
       },
       "configuredUpdatedAt": "2026-11-19",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/best-time-to-visit-israel/",
@@ -1397,8 +1540,10 @@
         "legacyPath": "/travel-blog/best-time-to-visit-israel/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/calendar-of-events/",
@@ -1411,8 +1556,10 @@
         "legacyPath": "/travel-blog/calendar-of-events/"
       },
       "configuredUpdatedAt": "2026-11-22",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/christian-tours-in-israel/",
@@ -1425,8 +1572,10 @@
         "legacyPath": "/travel-blog/christian-tours-in-israel/"
       },
       "configuredUpdatedAt": "2026-11-21",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/churches-in-jerusalem/",
@@ -1439,8 +1588,10 @@
         "legacyPath": "/travel-blog/churches-in-jerusalem/"
       },
       "configuredUpdatedAt": "2026-11-21",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/dead-sea-attractions/",
@@ -1453,8 +1604,10 @@
         "legacyPath": "/travel-blog/dead-sea-attractions/"
       },
       "configuredUpdatedAt": "2026-11-20",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/from-ben-gurion-airport-on-shabbat/",
@@ -1467,8 +1620,10 @@
         "legacyPath": "/travel-blog/from-ben-gurion-airport-on-shabbat/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/getting-around-israel/",
@@ -1481,8 +1636,10 @@
         "legacyPath": "/travel-blog/getting-around-israel/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/getting-around-tel-aviv/",
@@ -1495,8 +1652,10 @@
         "legacyPath": "/travel-blog/getting-around-tel-aviv/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/israel-itinerary-10-days/",
@@ -1509,8 +1668,10 @@
         "legacyPath": "/travel-blog/israel-itinerary-10-days/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/israel-itinerary-3-days/",
@@ -1523,8 +1684,10 @@
         "legacyPath": "/travel-blog/israel-itinerary-3-days/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/israel-itinerary-5-days/",
@@ -1537,8 +1700,10 @@
         "legacyPath": "/travel-blog/israel-itinerary-5-days/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/israel-itinerary-7-days/",
@@ -1551,8 +1716,10 @@
         "legacyPath": "/travel-blog/israel-itinerary-7-days/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/israel-tours-for-seniors/",
@@ -1565,8 +1732,10 @@
         "legacyPath": "/travel-blog/israel-tours-for-seniors/"
       },
       "configuredUpdatedAt": "2026-11-21",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/israel-travel-tips/",
@@ -1579,8 +1748,10 @@
         "legacyPath": "/travel-blog/israel-travel-tips/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/jerusalem-to-bethlehem/",
@@ -1593,8 +1764,10 @@
         "legacyPath": "/travel-blog/jerusalem-to-bethlehem/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/jerusalem-to-the-dead-sea/",
@@ -1607,8 +1780,10 @@
         "legacyPath": "/travel-blog/jerusalem-to-the-dead-sea/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/jerusalem-travel-guide/",
@@ -1621,8 +1796,10 @@
         "legacyPath": "/travel-blog/jerusalem-travel-guide/"
       },
       "configuredUpdatedAt": null,
-      "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/museums-in-haifa/",
@@ -1635,8 +1812,10 @@
         "legacyPath": "/travel-blog/museums-in-haifa/"
       },
       "configuredUpdatedAt": "2026-11-21",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/museums-in-jerusalem/",
@@ -1649,8 +1828,10 @@
         "legacyPath": "/travel-blog/museums-in-jerusalem/"
       },
       "configuredUpdatedAt": "2026-11-20",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/museums-in-tel-aviv/",
@@ -1663,8 +1844,10 @@
         "legacyPath": "/travel-blog/museums-in-tel-aviv/"
       },
       "configuredUpdatedAt": "2026-11-19",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/sherut-in-israel/",
@@ -1677,8 +1860,10 @@
         "legacyPath": "/travel-blog/sherut-in-israel/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/shopping-in-jerusalem/",
@@ -1691,8 +1876,10 @@
         "legacyPath": "/travel-blog/shopping-in-jerusalem/"
       },
       "configuredUpdatedAt": "2026-11-20",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/taxi-fares-in-israel/",
@@ -1704,9 +1891,10 @@
         "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
-      "minimumUpdatedAt": "2026-11-26"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed first-publication baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "first-publication-baseline"
     },
     {
       "path": "/travel-blog/taxis-in-israel/",
@@ -1719,8 +1907,10 @@
         "legacyPath": "/travel-blog/taxis-in-israel/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/top-10-things-to-do-in-israel/",
@@ -1733,8 +1923,10 @@
         "legacyPath": "/travel-blog/top-10-things-to-do-in-israel/"
       },
       "configuredUpdatedAt": "2026-11-20",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/uber-in-israel/",
@@ -1747,8 +1939,10 @@
         "legacyPath": "/travel-blog/uber-in-israel/"
       },
       "configuredUpdatedAt": "2026-11-24",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/what-to-eat-in-israel/",
@@ -1761,8 +1955,10 @@
         "legacyPath": "/travel-blog/what-to-eat-in-israel/"
       },
       "configuredUpdatedAt": "2026-11-21",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/where-to-stay-in-jerusalem/",
@@ -1775,8 +1971,10 @@
         "legacyPath": "/travel-blog/where-to-stay-in-jerusalem/"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     },
     {
       "path": "/travel-blog/where-to-stay-in-tel-aviv/",
@@ -1789,8 +1987,10 @@
         "legacyPath": "/travel-blog/where-to-stay-in-tel-aviv/"
       },
       "configuredUpdatedAt": "2026-11-26",
-      "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedAt": "2026-11-26",
+      "updatedStatus": "confirmed launch baseline; check subsequent published substantive edits",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "owner-confirmed-substantive-revision-published-at-launch"
     }
   ],
   "unmappedLegacy": [
