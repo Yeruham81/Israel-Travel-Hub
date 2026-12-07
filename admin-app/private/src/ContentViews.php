@@ -96,7 +96,7 @@ function render_content(array $user): void {
     ?>
     <section class="panel">
       <div class="panel-heading"><h2>Website pages</h2><a href="<?=escape($nav(['export'=>'content-csv']))?>">Export CSV</a></div>
-      <p class="small-muted"><?=count($all)?> pages · <?=count($all)-$unknown?> reviews recorded · <?=$unknown?> not recorded</p>
+      <p class="small-muted"><?=count($all)?> <?=count($all)===1?'page':'pages'?> · Review recorded: <?=count($all)-$unknown?> · Not recorded: <?=$unknown?></p>
       <form method="get" action="/admin/" class="analytics-filters">
         <input type="hidden" name="page" value="content">
         <input type="hidden" name="sort" value="<?=escape($filters['sort'])?>">
