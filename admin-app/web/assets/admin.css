@@ -417,3 +417,22 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .job-fold-inner>.job-fold-body{padding:.4rem 0}
 .job-fold[id]{scroll-margin-top:1rem}
 @media(max-width:560px){.panel.job-fold>summary{padding:.85rem 1rem}.panel.job-fold>.job-fold-body{padding:.4rem 1rem 1rem}.job-fold>summary{flex-wrap:wrap;gap:.4rem .6rem}.job-fold>summary h2,.job-fold>summary h3{flex-basis:55%}.job-fold-meta{text-align:left;flex:1 1 auto}.job-fold>summary::after{margin-left:auto}}
+
+/* Overview performance cards and period navigation. */
+.overview-page{display:grid;gap:1rem;min-width:0}
+.overview-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.overview-toolbar .consent-presets a:focus-visible,.overview-kpi:focus-visible,.overview-chart-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.overview-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:.4rem}
+.overview-kpi{display:flex;flex-direction:column;color:var(--ink);min-width:0;text-decoration:none}
+.overview-kpi:hover{border-color:#a7c8f4;text-decoration:none}
+.overview-kpi .kpi-coverage{margin-top:auto}
+.overview-comparison{color:var(--blue);font-size:.78rem;font-weight:650;margin-top:.3rem}
+.overview-comparison small{font-weight:400;color:var(--muted);font-size:.72rem}
+.overview-period-note{margin:.35rem 0 0}
+.overview-traffic{min-width:0;position:relative}
+.overview-traffic .report-chart{padding-bottom:2.6rem}
+.overview-traffic .report-plot{max-height:260px}
+.overview-chart-link{position:absolute;bottom:.8rem;right:1rem;font-size:.8rem}
+.overview-panels{gap:1rem}
+@media(max-width:700px){.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.overview-kpis{gap:.45rem}.overview-kpi .kpi-number{font-size:1.25rem}.overview-toolbar .consent-presets{width:auto}}
