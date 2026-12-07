@@ -330,7 +330,7 @@ export function IsraelHolidayVisitorGuidePage() {
               days, special dates shape daily life in Israel. My guide explains how Israel's
               holidays and religious observances affect transport, accommodation and sightseeing.
             </p>
-            <PageUpdated date={HOLIDAY_GUIDE_UPDATED} />
+            <PageUpdated path="/travel-blog/calendar-of-events/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

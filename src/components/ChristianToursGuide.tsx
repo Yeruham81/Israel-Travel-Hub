@@ -28,7 +28,6 @@ import {
   type ChristianOffer,
 } from "@/data/christianToursGuide";
 
-const updatedAt = "2026-11-21";
 const slug = "/travel-blog/christian-tours-in-israel/";
 const link = "font-semibold text-primary underline underline-offset-4 hover:text-primary/80";
 const nav = [
@@ -357,7 +356,7 @@ export function ChristianToursGuide() {
               understand the distances, and plan a practical route through Jerusalem, Bethlehem,
               Nazareth and the Galilee.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/christian-tours-in-israel/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

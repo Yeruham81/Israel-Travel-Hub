@@ -32,7 +32,6 @@ import {
 import { haifaMuseumPhotos, haifaMuseumPhotoCredits } from "@/data/haifaMuseumPhotos";
 import { migrationPhotos } from "@/data/guideMigrationPhotos";
 
-const updatedAt = "2026-11-21";
 const related = [
   {
     title: "Explore Haifa's attractions",
@@ -464,7 +463,7 @@ export function HaifaMuseumsGuide() {
               Haifa has museums for very different interests. In my guide, I'll help you choose the
               best options and plan visits around the city's hills and neighborhoods.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/museums-in-haifa/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

@@ -663,7 +663,7 @@ export function IsraelFoodGuide() {
             <p className="mt-4 max-w-3xl text-lg leading-relaxed" data-guide-intro>
               {guide.intro}
             </p>
-            <PageUpdated date={guide.updatedAt || "2026-11-21"} />
+            <PageUpdated path="/travel-blog/what-to-eat-in-israel/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

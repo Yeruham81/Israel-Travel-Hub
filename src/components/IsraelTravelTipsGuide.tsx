@@ -21,7 +21,6 @@ import { migrationPhotos } from "@/data/guideMigrationPhotos";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import {
   TRAVEL_TIPS_TITLE,
-  TRAVEL_TIPS_UPDATED,
   travelTipsFaqs,
   travelTipsSources,
   travelTipsHero,
@@ -291,7 +290,7 @@ export function IsraelTravelTipsGuide() {
               transport and taking religious holidays into account. Here are my practical tips for
               planning your stay, arriving at Ben Gurion Airport and getting around Israel.
             </p>
-            <PageUpdated date={TRAVEL_TIPS_UPDATED} />
+            <PageUpdated path="/travel-blog/israel-travel-tips/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

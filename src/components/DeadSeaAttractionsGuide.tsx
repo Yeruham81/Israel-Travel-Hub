@@ -38,7 +38,6 @@ import {
   deadSeaMapPoints,
   deadSeaRouteIdeas,
   deadSeaFaqs,
-  deadSeaAttractionsUpdatedAt,
   deadSeaAttractionsHero,
   type DeadSeaStop,
 } from "@/data/deadSeaAttractionsGuide";
@@ -63,7 +62,6 @@ import { affiliateConfig } from "@/data/registry";
 import { relFor, recordOutboundClick } from "@/lib/outbound";
 import deadSeaPhotoCredits from "@/data/deadSeaPhotoCredits.json";
 
-const updatedAt = deadSeaAttractionsUpdatedAt;
 const curatedTourIds = [
   "jslm-deadsea-beach-viator",
   "jslm-deadsea-masada-viator",
@@ -428,7 +426,7 @@ export function DeadSeaAttractionsGuide() {
               I recommend combining a Dead Sea beach visit with one or two nearby historic sites or
               nature trails. Here are ten places and experiences to help you plan your visit.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/dead-sea-attractions/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>
