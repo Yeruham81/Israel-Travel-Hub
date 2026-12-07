@@ -31,7 +31,7 @@ function security_manifest_pending(string $private,string $scope): bool {
     $path=$private.'/security-'.$scope.'.pending';clearstatcache(true,$path);
     return file_exists($path)||is_link($path);
 }
-function security_manifest_scan(string $domain,float $seconds=90.0): array {
+function security_manifest_scan(string $domain,float $seconds=90.0,int $limit=SECURITY_INVENTORY_LIMIT): array {
     $private=$domain.'/private-admin';$checks=[];$approved=[];$complete=[];$identities=[];
     $deadline=microtime(true)+$seconds;$bytes=0;
     foreach(SECURITY_MANIFEST_SCOPES as $scope) {
@@ -58,7 +58,7 @@ function security_manifest_scan(string $domain,float $seconds=90.0): array {
         if(realpath($root)!==$root||!is_dir($root))throw new \RuntimeException('Unsafe webroot');
         $it=new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root,\FilesystemIterator::SKIP_DOTS));
         foreach($it as $f) {
-            if(++$n>50000||microtime(true)>=$deadline){$inventory=false;break;}
+            if(++$n>$limit||microtime(true)>=$deadline){$inventory=false;break;}
             $rel='public_html/'.substr($f->getPathname(),strlen($root)+1);
             if(isset($approved[$rel])||$f->isLink()||!$f->isFile())continue;
             $name=$f->getFilename();
@@ -72,7 +72,7 @@ function security_manifest_scan(string $domain,float $seconds=90.0): array {
             $dir=$private.'/'.$sub;
             if(realpath($dir)!==$dir)throw new \RuntimeException('Unsafe private code directory');
             foreach(new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir,\FilesystemIterator::SKIP_DOTS)) as $f) {
-                if(++$n>50000||microtime(true)>=$deadline){$inventory=false;break 2;}
+                if(++$n>$limit||microtime(true)>=$deadline){$inventory=false;break 2;}
                 $rel='private-admin/'.substr($f->getPathname(),strlen($private)+1);
                 if(!isset($approved[$rel])&&($f->isLink()||$f->isFile()))$extra++;
             }

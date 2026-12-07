@@ -1,6 +1,8 @@
 name: Hostinger asset inventory (read-only)
 
 on:
+  schedule:
+    - cron: "17 3 * * 1"
   workflow_dispatch:
     inputs:
       review_days:
@@ -24,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
-      REVIEW_DAYS: ${{ inputs.review_days }}
+      REVIEW_DAYS: ${{ inputs.review_days || '7' }}
       GH_TOKEN: ${{ github.token }}
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
       HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
@@ -42,6 +44,7 @@ jobs:
           [[ "$GITHUB_REF" == "refs/heads/main" ]]
           [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" == "$GITHUB_SHA" ]]
           python3 scripts/test-audit-deployment-assets.py
+          python3 scripts/test-deployment-storage.py
       - name: Inspect asset storage on verified production webroot
         shell: bash
         run: |
@@ -58,3 +61,5 @@ jobs:
           chmod 600 "$HOME/.ssh/hostinger_deploy" "$HOME/.ssh/known_hosts"
           ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
             "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "python3 - '${HOSTINGER_REMOTE_PATH%/}' '$REVIEW_DAYS'" < scripts/audit-deployment-assets.py
+          ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "python3 - '${HOSTINGER_REMOTE_PATH%/}' --dry-run" < scripts/maintain-deployment-storage.py
