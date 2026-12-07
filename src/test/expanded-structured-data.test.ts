@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { describe, expect, it } from "vitest";
 import { CANONICAL_ORIGIN, jsonLd, organizationPublisherLd } from "@/lib/site";
 import { authorLd } from "@/lib/author";
@@ -98,6 +99,7 @@ describe("expanded structured data", () => {
     expect(article["@id"]).toBe(url + "#article");
     expect(article.about[0]).toEqual({ "@type": "Thing", name: "History" });
     expect(article.mainEntity["@id"]).toBe(url + "#place");
-    expect(article.datePublished).toBeUndefined();
+    expect(article.datePublished).toBe(getContentDates("/attractions/masada/")!.publishedAt);
+    expect(article.dateModified).toBe(getContentDates("/attractions/masada/")!.updatedAt);
   });
 });

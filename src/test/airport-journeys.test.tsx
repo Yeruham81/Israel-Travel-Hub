@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -209,7 +210,9 @@ describe("four independent airport transportation comparisons", () => {
       </RouterContextProvider>,
     );
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect(doc.querySelector("header time")?.getAttribute("datetime")).toBe("2026-11-23");
+    expect(doc.querySelector("header time")?.getAttribute("datetime")).toBe(
+      getContentDates(g.path)!.updatedAt,
+    );
     expect(doc.querySelector("header")?.textContent).not.toMatch(
       /Approximate distance|Editorial review/,
     );
@@ -346,7 +349,8 @@ describe("four independent airport transportation comparisons", () => {
     expect(doc.querySelectorAll("figure img")).toHaveLength(4);
     const intro = doc.querySelector("header p.text-lg")?.textContent || "";
     expect(intro).toContain("The best option depends on your arrival time");
-    expect(doc.querySelector('header time[datetime="2026-11-23"]')?.textContent).toBe(
+    const updateDate = getContentDates(g.path)!.updatedAt;
+    expect(doc.querySelector(`header time[datetime="${updateDate}"]`)?.textContent).toBe(
       "November 2026",
     );
     expect(doc.querySelector("header")?.textContent).not.toMatch(

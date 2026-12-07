@@ -1,10 +1,10 @@
+import { getContentDates } from "@/lib/content-dates";
 import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GlobalNav, SiteHeader } from "@/components/Layout";
 import { getShorePort } from "@/data/shoreExcursions";
-import { SHORE_EXCURSION_UPDATED_DATE } from "@/data/shoreHub";
 import {
   getSource,
   publicSources,
@@ -337,9 +337,8 @@ describe("shore excursions", () => {
       expect(practical?.querySelectorAll("a")).toHaveLength(6);
       expect(practical?.querySelector("ul.lg\\:grid-cols-3")).not.toBeNull();
       expect(container.querySelector("a a")).toBeNull();
-      expect(
-        container.querySelector(`header time[datetime="${SHORE_EXCURSION_UPDATED_DATE}"]`),
-      ).toBeInTheDocument();
+      const updateDate = getContentDates(port.path)!.updatedAt;
+      expect(container.querySelector(`header time[datetime="${updateDate}"]`)).toBeInTheDocument();
       const head = await route.options.head?.({} as never);
       expect(head).toMatchObject({
         meta: expect.arrayContaining([
@@ -353,7 +352,8 @@ describe("shore excursions", () => {
       );
       expect(schemas.find((schema) => schema?.["@type"] === "Article")).toMatchObject({
         headline: port.title,
-        dateModified: SHORE_EXCURSION_UPDATED_DATE,
+        dateModified: updateDate,
+        datePublished: getContentDates(port.path)!.publishedAt,
         author: { "@type": "Person", name: "Moshe Barak" },
         citation: publicSources(shoreSourceIds(id)).map((source) => source.url),
       });
