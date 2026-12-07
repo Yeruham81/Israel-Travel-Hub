@@ -117,7 +117,8 @@ for (const value of urlStrings) {
     const types = [node["@type"]].flat();
     const article = types.includes("Article") && node.mainEntityOfPage === value;
     const pageTypes = ["CollectionPage", "WebPage", "AboutPage", "ProfilePage"];
-    const page = types.some((type) => pageTypes.includes(type)) && node.url === value && node["@id"];
+    const page =
+      types.some((type) => pageTypes.includes(type)) && node.url === value && node["@id"];
     if (article || page) {
       assert.equal(
         node.datePublished,
