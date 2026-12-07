@@ -22,6 +22,13 @@ try{
     $s=security_current($private,$now+2);
     monitor_check($s['status']==='healthy'&&$s['report']['mode']==='manual','Validated current report');
     monitor_check($events[1][0]==='success'&&$events[1][2]['checked']===count($checks),'Execution recorded separately from findings');
+    // Previous integrity-dependent report schema is superseded, never healthy.
+    $old=$checks;unset($old['public_unexpected_php']);
+    foreach(['integrity_static','integrity_admin','integrity_legacy','integrity_unexpected_executables','integrity_unmanaged_public_files'] as $key)
+        $old[$key]=security_audit_check('pass');
+    security_state_write($private,'latest',['v'=>1,'at'=>$now,'mode'=>'scheduled','checks'=>$old]);
+    monitor_check(security_current($private,$now+2)['status']==='unknown','Old integrity-dependent result is not current evidence');
+    monitor_check(notification_security_observations(security_current($private,$now+2))===[],'Old schema cannot clear incidents');
     $checks['http_home_headers']=security_audit_check('fail',1);
     $r=['v'=>1,'at'=>$now,'mode'=>'scheduled','checks'=>$checks];
     security_state_write($private,'latest',$r);
