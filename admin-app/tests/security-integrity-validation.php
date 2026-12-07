@@ -11,6 +11,10 @@ try{
     file_put_contents($p,json_encode($m));chmod($p,0600);
     $r=security_manifest_scan($root);
     integrity_test($r['integrity_static']['status']==='pass'&&$r['integrity_legacy']['status']==='unknown','No inferred legacy trust');
+    integrity_test((new \ReflectionFunction(__NAMESPACE__.'\\security_manifest_scan'))->getParameters()[2]->getDefaultValue()===SECURITY_INVENTORY_LIMIT,'Shared inventory cap');
+    file_put_contents($root.'/public_html/extra.txt','unmanaged');
+    $bounded=security_manifest_scan($root,90.0,1);
+    integrity_test($bounded['integrity_unmanaged_public_files']['status']==='unknown'&&$bounded['integrity_unexpected_executables']['status']==='unknown','Incomplete traversal never passes');
     file_put_contents($file,'modified');file_put_contents($root.'/public_html/extra.php','fixture');
     $r=security_manifest_scan($root);
     integrity_test($r['integrity_static']['status']==='fail'&&$r['integrity_unexpected_executables']['status']==='fail','Changed and unexpected executable detected');
