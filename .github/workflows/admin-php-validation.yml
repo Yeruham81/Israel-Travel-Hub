@@ -226,7 +226,10 @@ jobs:
           for section in messages affiliate seo content consents; do
             grep -q "id=\"overview-$section\"" "$tmp/dashboard"
           done
-          grep -q 'Review not recorded' "$tmp/dashboard"
+          grep -q 'Review overdue' "$tmp/dashboard"
+          grep -q 'page=content&amp;date_type=reviewed&amp;age=overdue' "$tmp/dashboard"
+          grep -q 'id="overview-attention"' "$tmp/dashboard"
+          grep -q 'id="overview-system-status"' "$tmp/dashboard"
           grep -q 'Broken internal targets' "$tmp/dashboard"
           ! grep -q 'Legacy SEO overrides' "$tmp/dashboard"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/overview-30" "${url}?page=dashboard&period=30"
@@ -430,6 +433,9 @@ jobs:
           grep -q 'data-date-band="unknown"' "$tmp/content-fresh"
           grep -q 'data-date-band="recent"' "$tmp/content-fresh"
           grep -q 'class="content-date-age">Today</small>' "$tmp/content-fresh"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overview" "$url?page=dashboard"
+          grep -q 'Content review backlog' "$tmp/content-overview"
+          grep -q '1 not recorded' "$tmp/content-overview"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-updated" "$url?page=content&date_type=updated&age=recent"
           grep -Eq 'class="([^"]* )?content-page-count( [^"]*)?">1 page</p>' "$tmp/content-updated"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overdue" "$url?page=content&date_type=updated&age=overdue"
