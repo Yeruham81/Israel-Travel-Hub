@@ -36,7 +36,7 @@ function overview_attempt(callable $read): array {
 }
 
 /** The permission key is fixed in code, not supplied by the request. */
-function overview_collect(array $user,array $query,?DateTimeImmutable $now=null,?array $readers=null): array {
+function overview_collect(array $user,array $query,?DateTimeImmutable $now=null,?array $readers=null,?array $modules=null): array {
     $role=(string)($user['role']??'');
     if(!role_allows($role,'dashboard')||!empty($user['must_change_password']))
         throw new RuntimeException('Overview access unavailable.');
@@ -45,7 +45,7 @@ function overview_collect(array $user,array $query,?DateTimeImmutable $now=null,
     $readers??=overview_readers();
     $sections=[];
     foreach(['analytics','affiliate','inbox','consents','redirects','seo','content','pricing','jobs','backups','users','audit'] as $module) {
-        if(!role_allows($role,$module)) continue;
+        if(!role_allows($role,$module)||($modules!==null&&!in_array($module,$modules,true))) continue;
         $sections[$module]=overview_attempt(static fn()=> $readers[$module]($user,$range,$now));
     }
     return ['range'=>$range,'as_of'=>$now->getTimestamp(),'sections'=>$sections];
@@ -117,7 +117,8 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
             }
             $state=$summary['data']===0?'unknown':(($summary['data']<$range['days'])?'partial':'available');
             return overview_result($state,['source'=>$entry['source'],'label'=>$entry['label'],
-                'summary'=>$summary,'previous'=>$prior,'last_success'=>$entry['last_success']]);
+                'summary'=>$summary,'previous'=>$prior,'last_success'=>$entry['last_success'],
+                'settled_through'=>$now->setTimezone(analytics_zone($pair[0]))->setTime(0,0)->modify('-3 days')->format('Y-m-d')]);
         })+['source'=>$pair[0]];
     }
     $states=array_column($reports,'state');
@@ -130,12 +131,13 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
 
 function overview_messages(array $range,DateTimeImmutable $now): array {
     $today=overview_range(['period'=>'today'],$now);
-    $r=query_one('SELECT COUNT(*) AS total,
-        COALESCE(SUM(received_at>=? AND received_at<?),0) AS today,
-        COALESCE(SUM(received_at>=? AND received_at<?),0) AS selected,
-        COALESCE(SUM(received_at>=? AND received_at<?),0) AS previous FROM admin_enquiries',
-        [$today['start'],$today['end'],$range['start'],$range['end'],$range['prior_start'],$range['prior_end']]);
-    if($r===null) return overview_result('unknown');
+    $count=static function(string $start,string $end): int {
+        $r=query_one('SELECT COUNT(*) AS n FROM admin_enquiries WHERE received_at>=? AND received_at<?',[$start,$end]);
+        if($r===null) throw new RuntimeException('Message count unavailable.');
+        return (int)$r['n'];
+    };
+    $r=['total'=>query_count('admin_enquiries'),'today'=>$count($today['start'],$today['end']),
+        'selected'=>$count($range['start'],$range['end']),'previous'=>$count($range['prior_start'],$range['prior_end'])];
     $recent=query_all('SELECT id,subject,kind,received_at FROM admin_enquiries ORDER BY received_at DESC,id DESC LIMIT 5');
     return overview_result('available',['counts'=>array_map('intval',$r),'recent'=>$recent]);
 }
