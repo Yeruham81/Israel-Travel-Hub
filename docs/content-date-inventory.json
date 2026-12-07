@@ -15,14 +15,14 @@
     "Publication follows continuity of content rather than URL.",
     "New tour catalog, accommodation subpages and separate airport transfer pages do not inherit old dates.",
     "Never invent a day for month-only evidence; distinguish merge date from first live publication.",
-    "Preserve WordPress dates as recorded; migration-era page dates are earliest known fallback.",
+    "Preserve WordPress dates as recorded unless the owner confirms earlier original publication; migration-era page dates are earliest known fallback.",
     "Do not treat configuration, performance or deployment timestamps as verified substantive content updates.",
     "No AI API, automatic review or public changes."
   ],
   "counts": {
     "legacy": 73,
-    "new": 46,
-    "unresolved": 6,
+    "new": 52,
+    "unresolved": 0,
     "legacySame": 47,
     "legacyMoved": 26,
     "configuredUpdates": 46,
@@ -523,12 +523,12 @@
     },
     {
       "path": "/attractions/",
-      "origin": "unresolved",
+      "origin": "new",
       "publication": {
-        "date": null,
-        "precision": null,
-        "source": null,
-        "status": "no-direct-wordpress-match; verify first publication"
+        "date": "2026-11",
+        "precision": "month",
+        "source": "owner-confirmed-new-content",
+        "status": "exact-live-date-unverified"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
@@ -858,12 +858,12 @@
     },
     {
       "path": "/attractions/via-dolorosa/",
-      "origin": "unresolved",
+      "origin": "new",
       "publication": {
-        "date": null,
-        "precision": null,
-        "source": null,
-        "status": "no-direct-wordpress-match; verify first publication"
+        "date": "2026-11",
+        "precision": "month",
+        "source": "owner-confirmed-new-content",
+        "status": "exact-live-date-unverified"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
@@ -885,12 +885,12 @@
     },
     {
       "path": "/car-rental/",
-      "origin": "unresolved",
+      "origin": "new",
       "publication": {
-        "date": null,
-        "precision": null,
-        "source": null,
-        "status": "no-direct-wordpress-match; verify first publication"
+        "date": "2026-11",
+        "precision": "month",
+        "source": "owner-confirmed-new-content",
+        "status": "exact-live-date-unverified"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
@@ -900,16 +900,12 @@
       "path": "/privacy-policy/",
       "origin": "legacy",
       "publication": {
-        "date": "2025-08-01",
+        "date": "2024-01-01",
         "precision": "day",
-        "source": "owner-supplied-wordpress-rest-export",
-        "status": "earliest-known-after-migration",
+        "source": "owner-confirmed-original-publication",
+        "status": "recorded-publication",
         "legacyPath": "/privacy-policy/",
-        "earlierDocumentDateCandidate": {
-          "date": "2024-01-01",
-          "status": "unverified-as-web-publication",
-          "note": "Previously reported document effective/revised date; not proof of first online publication."
-        }
+        "wordpressMigrationDate": "2025-08-01"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
@@ -931,12 +927,12 @@
     },
     {
       "path": "/shore-excursions/",
-      "origin": "unresolved",
+      "origin": "new",
       "publication": {
-        "date": null,
-        "precision": null,
-        "source": null,
-        "status": "no-direct-wordpress-match; verify first publication"
+        "date": "2026-11",
+        "precision": "month",
+        "source": "owner-confirmed-new-content",
+        "status": "exact-live-date-unverified"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
@@ -974,16 +970,12 @@
       "path": "/terms-of-use/",
       "origin": "legacy",
       "publication": {
-        "date": "2025-08-01",
+        "date": "2024-01-01",
         "precision": "day",
-        "source": "owner-supplied-wordpress-rest-export",
-        "status": "earliest-known-after-migration",
+        "source": "owner-confirmed-original-publication",
+        "status": "recorded-publication",
         "legacyPath": "/terms-of-use/",
-        "earlierDocumentDateCandidate": {
-          "date": "2024-01-01",
-          "status": "unverified-as-web-publication",
-          "note": "Previously reported document effective/revised date; not proof of first online publication."
-        }
+        "wordpressMigrationDate": "2025-08-01"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
@@ -1204,12 +1196,12 @@
     },
     {
       "path": "/travel-blog/ben-gurion-airport-taxis/",
-      "origin": "unresolved",
+      "origin": "new",
       "publication": {
-        "date": null,
-        "precision": null,
-        "source": null,
-        "status": "no-direct-wordpress-match; verify first publication"
+        "date": "2026-11",
+        "precision": "month",
+        "source": "owner-confirmed-new-content",
+        "status": "exact-live-date-unverified"
       },
       "configuredUpdatedAt": "2026-11-24",
       "updatedAt": null,
@@ -1652,12 +1644,12 @@
     },
     {
       "path": "/travel-blog/taxi-fares-in-israel/",
-      "origin": "unresolved",
+      "origin": "new",
       "publication": {
-        "date": null,
-        "precision": null,
-        "source": null,
-        "status": "no-direct-wordpress-match; verify first publication"
+        "date": "2026-11",
+        "precision": "month",
+        "source": "owner-confirmed-new-content",
+        "status": "exact-live-date-unverified"
       },
       "configuredUpdatedAt": "2026-11-24",
       "updatedAt": null,
