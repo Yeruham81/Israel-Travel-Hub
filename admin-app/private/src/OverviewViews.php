@@ -112,32 +112,23 @@ function render_overview_performance(array $overview): void {
     endif;
 }
 
-/** Interim panels retain recent inbox and current observed task status until later stages. */
+/** Interim task panel will be replaced by System status in stage 4. */
 function render_overview_initial_panels(array $overview): void {
-    $sections=$overview['sections'];$inbox=$sections['inbox']??null;$jobs=$sections['jobs']??null;
-    ?><div class="dashboard-grid overview-panels">
-      <?php if($inbox!==null): ?>
-      <section class="panel"><div class="panel-heading"><h2>Recent enquiries</h2><a href="/admin/?page=inbox">View all</a></div>
-      <?php $rows=$inbox['data']['recent']??[]; $counts=$inbox['data']['counts']??null; ?>
-      <?php if($counts!==null): ?><p class="small-muted">Messages today: <?=number_format($counts['today'])?> · All enquiries: <?=number_format($counts['total'])?></p><?php endif; ?>
-      <?php if($inbox['state']==='unknown'): ?><p class="empty-state">Message data unavailable.</p>
-      <?php elseif(!$rows): ?><p class="empty-state">No enquiry records yet.</p>
-      <?php else: ?><div class="table-scroll"><table><thead><tr><th>Subject</th><th>Form</th><th>Received</th></tr></thead><tbody>
-      <?php foreach($rows as $row): ?><tr><td><a href="/admin/?page=inbox&amp;id=<?=(int)$row['id']?>"><?=escape($row['subject'])?></a></td><td><?=escape($row['kind'])?></td><td><?=escape(israel_time((string)$row['received_at']))?></td></tr><?php endforeach; ?>
-      </tbody></table></div><?php endif; ?></section><?php endif; ?>
-      <?php if($jobs!==null): require_once __DIR__.'/JobMonitor.php';
-        $tasks=$jobs['data']['tasks']??overview_result('unknown');
-        ?><section class="panel"><div class="panel-heading"><h2>Operational health</h2><a href="/admin/?page=jobs">View all</a></div>
-        <?php if($tasks['state']!=='available'): ?><p class="empty-state">Scheduled task status unavailable.</p>
-        <?php elseif(!$tasks['data']): ?><p class="empty-state">No monitored scheduled tasks.</p>
-        <?php else: ?><div class="activity-list"><?php foreach($tasks['data'] as $task): ?>
-          <div><span class="dot <?=$task['status']==='healthy'?'good':($task['status']==='failed'?'bad':'neutral')?>"></span><?=escape($task['label'])?><small><?=escape(job_status_label($task['status']))?></small></div>
-        <?php endforeach; ?></div><?php endif; ?></section><?php endif; ?>
-    </div><?php
+    $jobs=$overview['sections']['jobs']??null;
+    if($jobs===null)return;
+    require_once __DIR__.'/JobMonitor.php';
+    $tasks=$jobs['data']['tasks']??overview_result('unknown');
+    ?><section class="panel overview-summary" id="overview-operational">
+      <div class="panel-heading"><h2>Operational health</h2><a href="/admin/?page=jobs">View all ↗</a></div>
+      <?php if($tasks['state']!=='available'): ?><p class="empty-state">Scheduled task status unavailable.</p>
+      <?php elseif(!$tasks['data']): ?><p class="empty-state">No monitored scheduled tasks.</p>
+      <?php else: ?><div class="activity-list"><?php foreach($tasks['data'] as $task): ?>
+      <div><span class="dot <?=$task['status']==='healthy'?'good':($task['status']==='failed'?'bad':'neutral')?>"></span><?=escape($task['label'])?><small><?=escape(job_status_label($task['status']))?></small></div>
+      <?php endforeach; ?></div><?php endif; ?>
+    </section><?php
 }
 function render_overview(array $user,?DateTimeImmutable $now=null): void {
-    // Stage 2 needs only these sections; SEO inventory and the other readers will
-    // join in subsequent stages rather than adding unused work to each page view.
-    $data=overview_collect($user,$_GET,$now,null,['analytics','affiliate','inbox','jobs']);
-    ?><div class="overview-page"><?php render_overview_performance($data);render_overview_initial_panels($data); ?></div><?php
+    require_once __DIR__.'/OverviewSummaries.php';
+    $data=overview_collect($user,$_GET,$now,null,['analytics','affiliate','inbox','seo','content','consents','jobs']);
+    ?><div class="overview-page"><?php render_overview_performance($data);render_overview_summaries($data);render_overview_initial_panels($data); ?></div><?php
 }
