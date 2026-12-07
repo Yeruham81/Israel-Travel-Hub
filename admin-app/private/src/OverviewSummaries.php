@@ -123,7 +123,10 @@ function render_overview_content(array $section): void {
       overview_summary_row('Published this month',$s['published_this_month']??null);
       overview_summary_row('Updated this month',$s['updated_this_month']??null);
       overview_summary_row('Reviewed this month',$s['reviewed_this_month']??null);
-      overview_summary_row('Review not recorded',$s['review_not_recorded']??null,'/admin/?page=content&review=unknown');
+      ?></dl><h3>Review status</h3><dl class="overview-summary-list"><?php
+      foreach(['recent'=>'Recently reviewed','approaching'=>'Review approaching','overdue'=>'Review overdue','unknown'=>'Not recorded'] as $band=>$label) {
+          overview_summary_row($label,$s['review_bands'][$band]??null,'/admin/?'.http_build_query(['page'=>'content','date_type'=>'reviewed','age'=>$band]));
+      }
       ?></dl><?php if($section['state']!=='available') overview_summary_note('Content dates unavailable.'); ?>
     </section><?php
 }
