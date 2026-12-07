@@ -24,6 +24,16 @@ function content_age_band(?int $days): string {
     return $days<=180?'approaching':'overdue';
 }
 
+/** Ascending status order prioritizes unrecorded reviews, then the oldest review bands. */
+function content_status_rank(?int $days): int {
+    return match(content_age_band($days)) {
+        'unknown'=>0,
+        'overdue'=>1,
+        'approaching'=>2,
+        'recent'=>3,
+    };
+}
+
 function content_age_label(int $days): string {
     return $days===0?'Today':($days===1?'1 day ago':$days.' days ago');
 }
@@ -87,7 +97,7 @@ function content_filters(array $query,array $categories): array {
     $requested_age=$query['age']??($date_type==='reviewed'?($query['review']??''):'');
     $age=is_string($requested_age)&&in_array($requested_age,['recent','approaching','overdue','unknown','recorded'],true)?$requested_age:'';
     if ($date_type==='updated'&&in_array($age,['unknown','recorded'],true)) $age='';
-    $sort=is_string($query['sort']??null)&&in_array($query['sort'],['path','category','published','updated','reviewed'],true)?$query['sort']:$date_type;
+    $sort=is_string($query['sort']??null)&&in_array($query['sort'],['status','path','category','published','updated','reviewed'],true)?$query['sort']:$date_type;
     $dir=($query['dir']??null)==='desc'?'desc':'asc';
     return compact('q','category','date_type','age','sort','dir');
 }
@@ -102,6 +112,10 @@ function content_matching_rows(array $rows,array $filters): array {
     }));
     $key=$filters['sort'];$direction=$filters['dir']==='desc'?-1:1;
     usort($rows,static function(array $a,array $b) use ($key,$direction): int {
+        if ($key==='status') {
+            $rank=content_status_rank($a['reviewed_age'])<=>content_status_rank($b['reviewed_age']);
+            return $direction*$rank?:($direction*strcmp((string)$a['reviewed'],(string)$b['reviewed'])?:strcmp($a['path'],$b['path']));
+        }
         if ($key==='reviewed'&&($a[$key]===null)!==($b[$key]===null)) return $a[$key]===null?-1:1;
         return $direction*strcmp((string)$a[$key],(string)$b[$key])?:strcmp($a['path'],$b['path']);
     });
@@ -141,7 +155,7 @@ function render_content(array $user): void {
         'unknown'=>['Not recorded','No recorded review'],
     ];
     $nav=static fn(array $changes=[]): string=>'/admin/?'.http_build_query(['page'=>'content']+array_replace($filters,$changes));
-    $labels=['path'=>'Page','category'=>'Category','published'=>'Published','updated'=>'Updated','reviewed'=>'Last reviewed'];
+    $labels=['status'=>'Status','path'=>'Page','category'=>'Category','published'=>'Published','updated'=>'Updated','reviewed'=>'Last reviewed'];
     ?>
     <section class="panel">
       <div class="panel-heading"><h2>Website pages</h2><a href="<?=escape($nav(['export'=>'content-csv']))?>">Export CSV</a></div>
@@ -167,16 +181,15 @@ function render_content(array $user): void {
       <div class="table-scroll"><table class="content-dates-table"><thead><tr>
         <?php foreach ($labels as $key=>$label):
           $active=$filters['sort']===$key;$next=$active&&$filters['dir']==='asc'?'desc':'asc'; ?>
-          <th scope="col" aria-sort="<?=$active?($filters['dir']==='asc'?'ascending':'descending'):'none'?>">
+          <th scope="col"<?=$key==='status'?' class="content-status-cell"':''?> aria-sort="<?=$active?($filters['dir']==='asc'?'ascending':'descending'):'none'?>">
             <a href="<?=escape($nav(['sort'=>$key,'dir'=>$next]))?>"><?=escape($label)?><?=$active?($filters['dir']==='asc'?' ↑':' ↓'):''?></a>
           </th>
         <?php endforeach; ?>
       </tr></thead><tbody>
         <?php foreach ($rows as $row): $indicator=content_review_indicator($row['reviewed_age']); ?>
-          <tr><td><div class="content-page-name">
+          <tr><td class="content-status-cell">
             <span class="content-review-dot" data-review-band="<?=escape($indicator['band'])?>" role="img" aria-label="<?=escape($indicator['label'])?>" title="<?=escape($indicator['label'])?>"></span>
-            <a href="<?=escape(SEO_PUBLIC_ORIGIN.$row['path'])?>" target="_blank" rel="noopener noreferrer"><?=escape($row['path']==='/'?'Homepage':$row['path'])?></a>
-          </div></td>
+          </td><td class="content-page-name"><a href="<?=escape(SEO_PUBLIC_ORIGIN.$row['path'])?>" target="_blank" rel="noopener noreferrer"><?=escape($row['path']==='/'?'Homepage':$row['path'])?></a></td>
           <td><?=escape(seo_category_label($row['category']))?></td>
           <?php foreach (['published','updated','reviewed'] as $key): ?>
             <td<?php if ($key!=='published'): ?> data-date-band="<?=escape(content_age_band($row[$key.'_age']))?>"<?php endif; ?>>
@@ -187,7 +200,7 @@ function render_content(array $user): void {
             </td>
           <?php endforeach; ?></tr>
         <?php endforeach; ?>
-        <?php if (!$rows): ?><tr><td colspan="5" class="empty-state">No matching pages.</td></tr><?php endif; ?>
+        <?php if (!$rows): ?><tr><td colspan="6" class="empty-state">No matching pages.</td></tr><?php endif; ?>
       </tbody></table></div>
     </section><?php
 }

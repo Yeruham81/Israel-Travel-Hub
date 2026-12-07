@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../private/src/Core.php';
 require_once __DIR__.'/../private/src/ContentViews.php';
-use function ITH\Admin\{content_snapshot_rows,content_filters,content_matching_rows,content_write_csv,content_age_band,content_date_age,content_age_label,content_review_indicator,content_review_counts,role_allows,seo_categories};
+use function ITH\Admin\{content_snapshot_rows,content_filters,content_matching_rows,content_write_csv,content_age_band,content_date_age,content_age_label,content_status_rank,content_review_indicator,content_review_counts,role_allows,seo_categories};
 
 function check(bool $condition,string $message): void {
     if (!$condition) throw new RuntimeException($message);
@@ -40,6 +40,7 @@ foreach ([0=>'recent',1=>'recent',90=>'recent',91=>'approaching',180=>'approachi
 }
 check(content_date_age('2027-03-27','2027-03-29')===2,'DST calendar days');
 check(content_date_age(null,$asOf)===null&&content_age_band(null)==='unknown','Missing review remains unknown');
+check(array_map('ITH\\Admin\\content_status_rank',[null,181,180,90])===[0,1,2,3],'Status priority order matches four review bands');
 check(content_age_label(0)==='Today'&&content_age_label(1)==='1 day ago'&&content_age_label(91)==='91 days ago','Readable date ages');
 foreach ([0=>['recent','Recently reviewed · Today'],1=>['recent','Recently reviewed · 1 day ago'],90=>['recent','Recently reviewed · 90 days ago'],91=>['approaching','Review approaching · 91 days ago'],180=>['approaching','Review approaching · 180 days ago'],181=>['overdue','Review overdue · 181 days ago']] as $days=>[$band,$label]) {
     check(content_review_indicator($days)===['band'=>$band,'label'=>$label],'Review indicator at '.$days.' days');
@@ -57,6 +58,9 @@ $fixtureCategories=seo_categories(array_keys($fixture));
 $filter=static fn(array $q)=>content_filters($q,$fixtureCategories);
 $match=static fn(array $q)=>array_column(content_matching_rows($fixtureRows,$filter($q)),'path');
 check($match([])===['/attractions/d/','/attractions/c/','/accommodation/f/','/attractions/b/','/attractions/e/','/attractions/a/'],'Default order prioritizes missing and oldest reviews');
+check($match(['sort'=>'status','dir'=>'asc'])===['/attractions/d/','/attractions/c/','/accommodation/f/','/attractions/b/','/attractions/e/','/attractions/a/'],'Status ascending prioritizes unknown, overdue, approaching, recent');
+check($match(['sort'=>'status','dir'=>'desc'])===['/attractions/a/','/attractions/e/','/attractions/b/','/accommodation/f/','/attractions/c/','/attractions/d/'],'Status descending reverses review priority');
+check($match(['sort'=>'status','dir'=>'asc','date_type'=>'updated','age'=>'recent'])===['/attractions/d/','/attractions/c/','/attractions/b/','/attractions/e/'],'Status sorting remains review-based under update filtering');
 check($match(['age'=>'recent'])===['/attractions/e/','/attractions/a/'],'Recent review filter');
 check($match(['age'=>'approaching'])===['/accommodation/f/','/attractions/b/'],'Approaching boundaries');
 check($match(['age'=>'overdue'])===['/attractions/c/'],'Overdue review filter');
