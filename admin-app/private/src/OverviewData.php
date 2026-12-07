@@ -169,6 +169,20 @@ function overview_index_summary(?array $cache,array $paths,int $now): array {
     return overview_result(($counts['unknown']||$counts['unchecked']||$counts['stale'])?'partial':'available',$counts);
 }
 
+/** Count distinct internal targets only; old probe results do not establish current health. */
+function overview_link_summary(?array $snapshot,array $paths,int $now): array {
+    require_once __DIR__.'/SeoInternalLinks.php';
+    if($snapshot===null||$snapshot['scanned_at']<$now-172800) return overview_result('unknown');
+    $states=array_fill_keys(['available','broken','redirect','unverified','unchecked','stale'],0);
+    foreach($snapshot['targets'] as $result) {
+        if($result!==null&&$result['checked_at']<$now-172800) $states['stale']++;
+        else $states[seo_link_state($result)]++;
+    }
+    $complete=count($snapshot['sources'])===count($paths)&&!array_diff($paths,array_keys($snapshot['sources']));
+    return overview_result($complete&&!$states['unchecked']&&!$states['unverified']&&!$states['stale']?'available':'partial',
+        ['scanned_at'=>$snapshot['scanned_at'],'pages_scanned'=>count($snapshot['sources']),'targets'=>count($snapshot['targets']),'states'=>$states]);
+}
+
 function overview_seo(array $user,DateTimeImmutable $now): array {
     require_once __DIR__.'/SeoInventory.php';
     require_once __DIR__.'/SeoPublish.php';
@@ -186,10 +200,7 @@ function overview_seo(array $user,DateTimeImmutable $now): array {
         if($commit===null) return overview_result('unknown');
         $s=seo_link_cache_read($private,$paths,$commit);
         if($s===null||$s['scanned_at']<$stamp-172800) return overview_result('unknown');
-        $states=array_count_values(array_map(__NAMESPACE__.'\\seo_link_state',$s['targets']));
-        $complete=count($s['sources'])===count($paths);
-        return overview_result($complete&&!($states['unchecked']??0)&&!($states['unverified']??0)?'available':'partial',
-            ['scanned_at'=>$s['scanned_at'],'pages_scanned'=>count($s['sources']),'targets'=>count($s['targets']),'states'=>$states]);
+        return overview_link_summary($s,$paths,$stamp);
     });
     $data=['pages'=>count($paths),'metadata'=>$metadata,'links'=>$links];
     if(seo_gsc_allowed($user)) $data['index']=overview_attempt(static function()use($private,$paths,$stamp){
