@@ -36,7 +36,6 @@ import dizengoffPhoto from "@/assets/tel-aviv/dizengoff.webp";
 import rothschildPhoto from "@/assets/tel-aviv/rothschild.webp";
 import beachfrontPhoto from "@/assets/tel-aviv/beachfront.webp";
 
-
 const related = [
   {
     title: "Attractions in Tel Aviv",
