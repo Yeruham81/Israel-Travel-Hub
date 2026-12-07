@@ -215,11 +215,11 @@ function overview_content(array $range,DateTimeImmutable $now): array {
     require_once __DIR__.'/ContentViews.php';
     $rows=content_load_rows(dirname(__DIR__),seo_webroot());
     $month=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-01');
-    $counts=['pages'=>count($rows),'published_this_month'=>0,'updated_this_month'=>0,'reviewed_this_month'=>0,'review_not_recorded'=>0];
+    $bands=content_review_counts($rows,content_filters([],seo_categories(array_column($rows,'path'))));
+    $counts=['pages'=>count($rows),'published_this_month'=>0,'updated_this_month'=>0,'reviewed_this_month'=>0,'review_not_recorded'=>$bands['unknown'],'review_bands'=>$bands];
     foreach($rows as $r) {
         foreach(['published','updated','reviewed'] as $key)
             if($r[$key]!==null&&$r[$key]>=$month&&$r[$key]<=$range['to']) $counts[$key.'_this_month']++;
-        if($r['reviewed']===null) $counts['review_not_recorded']++;
     }
     return overview_result('available',$counts);
 }
@@ -237,7 +237,7 @@ function overview_jobs(array $user,DateTimeImmutable $now): array {
     require_once __DIR__.'/SecurityAuditState.php';
     $stamp=$now->getTimestamp();
     $tasks=overview_attempt(static fn()=>overview_result('available',array_map(static fn($r)=>[
-        'key'=>$r['key'],'label'=>$r['label'],'status'=>$r['status'],'last_success'=>$r['last_success']
+        'key'=>$r['key'],'label'=>$r['label'],'status'=>$r['status'],'last_success'=>$r['last_success'],'note'=>$r['note']
     ],job_local_status($stamp))));
     $security=overview_attempt(static function()use($stamp){
         $s=security_current(dirname(__DIR__),$stamp);
@@ -263,7 +263,7 @@ function overview_jobs(array $user,DateTimeImmutable $now): array {
     if(($user['role']??null)==='owner') $data['providers']=overview_attempt(static function()use($stamp){
         $p=job_provider_status($stamp,dirname(__DIR__));
         return overview_result(match($p['state']){'available'=>'available','not_configured'=>'not_configured',default=>'unknown'},
-            array_map(static fn($r)=>['label'=>$r['label'],'status'=>$r['status'],'last_success'=>$r['last_success']],$p['rows']));
+            array_map(static fn($r)=>['label'=>$r['label'],'status'=>$r['status'],'last_success'=>$r['last_success'],'note'=>$r['note']],$p['rows']));
     });
     return overview_result(count(array_filter($data,static fn($r)=>$r['state']!=='available'))?'partial':'available',$data);
 }
