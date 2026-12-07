@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 
 require_once __DIR__.'/JobMonitor.php';
+require_once __DIR__.'/GithubMonitor.php';
 
 /** Keep observed faults separate from unavailable evidence and maintenance priorities. */
 function overview_health_model(array $overview): array {
@@ -58,7 +59,7 @@ function overview_health_model(array $overview): array {
         if($scheduled!==null)$detail='Last scheduled: '.job_time($scheduled);
         if($faults){$status='failed';$detail=implode(' · ',$faults);}
         elseif(($sections['backups']['state']??null)==='available'&&($b['count']??null)!==null){
-            if($scheduled===null||$overview['as_of']-$scheduled>97200)$status='warning';
+            if($scheduled===null||$overview['as_of']-$scheduled>97200){$status='warning';if($scheduled===null)$detail='No scheduled backup recorded';}
             elseif(($checks['storage']['status']??null)==='healthy'&&($checks['integrity']['status']??null)==='healthy')$status='healthy';
         }
         $add('Database backups',$status,'/admin/?page=backups',$detail,'Database backup requires review');
@@ -78,7 +79,7 @@ function overview_health_model(array $overview): array {
             $detail='Configuration and storage checked';
             if(empty($c['storage']['last']))$status='unknown';
         }
-        $add('Consent collection',$status,'/admin/?page=consents#consent-health',$detail,'Consent collection requires review');
+        $add('Consent configuration',$status,'/admin/?page=consents#consent-health',$detail,'Consent collection requires review');
     }
     if(isset($sections['seo'])){
         $s=$sections['seo']['data'];$m=$s['metadata']['data']??[];$l=$s['links']['data']['states']??[];
