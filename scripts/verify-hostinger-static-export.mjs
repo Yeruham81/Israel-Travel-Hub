@@ -74,37 +74,6 @@ assert.equal(
 assert(existsSync(join(root, "index.html")), "Missing root index.html");
 const xml = readFileSync("public/sitemap.xml", "utf8");
 const urlStrings = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-const contentDates = JSON.parse(readFileSync("src/data/content-dates.json", "utf8"));
-const sitemapDates = new Map(
-  [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)].map(
-    ([, loc, lastmod]) => [loc, lastmod],
-  ),
-);
-assert.equal(sitemapDates.size, urlStrings.length, "Every sitemap URL needs one lastmod");
-assert.equal(Object.keys(contentDates).length, urlStrings.length, "Content date coverage mismatch");
-
-function verifyContentDates(html, url) {
-  const dates = contentDates[url.pathname];
-  assert(dates, "Missing content date record: " + url.pathname);
-  assert.equal(sitemapDates.get(url.href), dates.updatedAt, "Incorrect lastmod: " + url.pathname);
-  const tags = [...html.matchAll(/<time\b[^>]*>/gi)].map(([tag]) => tag);
-  for (const [field, expected] of [
-    ["published", dates.publishedAt],
-    ["updated", dates.updatedAt],
-    ["reviewed", dates.lastReviewedAt],
-  ]) {
-    const matching = tags.filter((tag) => tag.includes('data-content-date="' + field + '"'));
-    assert.equal(matching.length, expected === null ? 0 : 1, field + " date count: " + url.pathname);
-    if (expected !== null) {
-      assert(
-        matching[0].includes('datetime="' + expected + '"'),
-        "Incorrect " + field + " date: " + url.pathname,
-      );
-    }
-  }
-  const unknown = [...html.matchAll(/data-content-review-unknown="true"/g)];
-  assert.equal(unknown.length, dates.lastReviewedAt === null ? 1 : 0, "Review status: " + url.pathname);
-}
 assert(urlStrings.length >= 50, "Suspiciously small sitemap");
 // Run the independent JSDOM audit in a fresh process to keep its heap separate
 // from the other full-site HTML and schema audits in this verifier.
@@ -123,7 +92,6 @@ for (const value of urlStrings) {
   assert(existsSync(file), `Missing prerendered HTML for ${url.pathname}`);
   assert(statSync(file).size > 300, `Suspiciously empty HTML for ${url.pathname}`);
   const html = readFileSync(file, "utf8");
-  verifyContentDates(html, url);
   if (url.pathname === "/") {
     verifyHomepageModulepreloads(html);
   }

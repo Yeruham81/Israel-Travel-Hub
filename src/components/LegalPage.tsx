@@ -1,4 +1,4 @@
-import { PageUpdated } from "@/components/PageUpdated";
+import { getContentDates } from "@/lib/content-dates";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Breadcrumbs, OnThisPage } from "@/components/Guide";
@@ -35,6 +35,7 @@ export function LegalPage({
   otherDocument: { title: string; to: LinkProps["to"] };
   updatedAt?: string;
 }) {
+  const updatedAt = getContentDates(String(path))?.updatedAt;
   return (
     <main className="mx-auto max-w-4xl px-4 pb-16 pt-6">
       <Breadcrumbs
@@ -46,7 +47,19 @@ export function LegalPage({
       <header className="pt-8">
         <p className="eyebrow">Website &amp; services</p>
         <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{title}</h1>
-        <PageUpdated path={String(path)} fullDate />
+        {updatedAt && (
+          <p className="mt-4 text-sm text-muted-foreground" data-content-updated>
+            Last updated:{" "}
+            <time dateTime={updatedAt}>
+              {new Intl.DateTimeFormat("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              }).format(new Date(`${updatedAt}T00:00:00Z`))}
+            </time>
+          </p>
+        )}
         <div className="prose-guide mt-5 text-muted-foreground">{intro}</div>
       </header>
       <OnThisPage
