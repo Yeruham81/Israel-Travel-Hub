@@ -336,6 +336,17 @@ jobs:
           curl -4 -fsS -o "$tmp/anonymous-seo" "$url?page=seo"
           grep -q 'Sign in securely' "$tmp/anonymous-seo"
           ! grep -q 'Published SEO fixture' "$tmp/anonymous-seo"
+          # Automation tables stay closed on entry and reopen after section-specific navigation.
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/jobs" "$url?page=jobs"
+          grep -q '<h2>Security Audit</h2>' "$tmp/jobs"
+          for section in scheduled-tasks provider-reporting github-actions technical-logs task-history; do
+            grep -Eq "<details[^>]*id=\"$section\"[[:space:]]*>" "$tmp/jobs"
+          done
+          ! grep -q 'Counts are observations, not vulnerability totals' "$tmp/jobs"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/jobs-history" "$url?page=jobs&jobs_open=task-history&th_q=fixture"
+          grep -Eq '<details[^>]*id="task-history"[[:space:]]+open>' "$tmp/jobs-history"
+          grep -Eq '<details[^>]*id="technical-logs"[[:space:]]*>' "$tmp/jobs-history"
+          grep -q 'name="jobs_open" value="task-history"' "$tmp/jobs-history"
           # The message preview is authenticated and cannot expose missing or malformed records.
           test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/message" -D "$tmp/message-headers" -w '%{http_code}' "$url?page=inbox&message_detail=0")" = 404
           grep -qi '^Content-Type: application/json' "$tmp/message-headers"
