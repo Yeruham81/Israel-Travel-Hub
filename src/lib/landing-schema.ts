@@ -23,7 +23,6 @@ export function hotelSubguideMeta(
   return hotelGuideMeta(
     {
       ...guide,
-      ...(destination.reviewedAt ? { reviewedAt: destination.reviewedAt } : {}),
       sourceIds: destination.sourceIds || [],
     },
     label,
@@ -71,7 +70,6 @@ export function hotelGuideMeta(
         description: guide.metaDescription,
         mainEntityOfPage: url,
         inLanguage: "en",
-        ...(guide.reviewedAt ? { dateModified: guide.reviewedAt } : {}),
         author: authorLd(),
         publisher: { "@type": "Organization", name: SITE_NAME, url: CANONICAL_ORIGIN },
         image: new URL(image, CANONICAL_ORIGIN).href,

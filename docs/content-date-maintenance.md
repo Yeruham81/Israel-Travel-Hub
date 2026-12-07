@@ -27,4 +27,7 @@ validates calendar dates, chronological order, provenance, and representative hi
 
 Page update labels, canonical editorial schema and generated sitemap lastmod use this registry.
 Source lists retain their reference links and notes, without separate check-date labels.
-The administration screen will consume the same registry in a subsequent stage.
+The Content administration screen reads the private deployed snapshot of the same registry.
+Published and Last reviewed appear in the administration screen only; public pages retain their
+existing Updated label. Legacy source fields are historical evidence, not a separate review schedule.
+Do not maintain or advance those fields as part of routine whole-page reviews.

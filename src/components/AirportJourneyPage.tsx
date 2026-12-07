@@ -24,7 +24,6 @@ import { getAirportRouteGuide } from "@/data/airportRoutes";
 import { authorLd } from "@/lib/author";
 import { CANONICAL_ORIGIN, SITE_NAME, jsonLd, pageMeta } from "@/lib/site";
 
-const PUBLISHED_REVIEW = "2026-10-18";
 const sources = [
   { title: "Israel Railways — schedules and actual fares", url: "https://www.rail.co.il/" },
   {
@@ -82,7 +81,6 @@ export function airportJourneyMeta(id: AirportJourneyId) {
         headline: guide.title,
         description: guide.description,
         inLanguage: "en",
-        dateModified: guide.updatedAt || PUBLISHED_REVIEW,
         author: authorLd(),
         publisher: { "@type": "Organization", name: SITE_NAME, url: CANONICAL_ORIGIN },
         image: new URL(guide.photo.src, CANONICAL_ORIGIN).href,

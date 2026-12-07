@@ -72,9 +72,17 @@ assert.equal(
 );
 
 assert(existsSync(join(root, "index.html")), "Missing root index.html");
-const xml = readFileSync("public/sitemap.xml", "utf8");
+const xml = readFileSync(exportedSitemap, "utf8");
+const contentDates = JSON.parse(readFileSync("src/data/content-dates.json", "utf8"));
+const sitemapLastmods = new Map(
+  [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)].map(
+    ([, loc, lastmod]) => [loc, lastmod],
+  ),
+);
 const urlStrings = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert(urlStrings.length >= 50, "Suspiciously small sitemap");
+assert.equal(sitemapLastmods.size, urlStrings.length, "Missing sitemap modification dates");
+assert.equal(Object.keys(contentDates).length, urlStrings.length, "Content date coverage mismatch");
 // Run the independent JSDOM audit in a fresh process to keep its heap separate
 // from the other full-site HTML and schema audits in this verifier.
 execFileSync(process.execPath, ["scripts/guide-hero-preload.mjs", root, "--verify-only"], {
@@ -92,6 +100,28 @@ for (const value of urlStrings) {
   assert(existsSync(file), `Missing prerendered HTML for ${url.pathname}`);
   assert(statSync(file).size > 300, `Suspiciously empty HTML for ${url.pathname}`);
   const html = readFileSync(file, "utf8");
+  const dates = contentDates[url.pathname];
+  assert(dates, "Missing editorial dates for " + url.pathname);
+  assert.equal(sitemapLastmods.get(value), dates.updatedAt, "Incorrect lastmod: " + url.pathname);
+  const updateLabels = [...html.matchAll(/<p\b[^>]*\bdata-content-updated(?:="[^"]*")?[^>]*>([\s\S]*?)<\/p>/gi)];
+  for (const [, label] of updateLabels) {
+    assert(
+      label.includes('datetime="' + dates.updatedAt + '"'),
+      "Incorrect public update date: " + url.pathname,
+    );
+  }
+  assert(updateLabels.length <= 1, "Duplicate public update date: " + url.pathname);
+  for (const node of structuredNodes(url.pathname)) {
+    const types = [node["@type"]].flat();
+    if (
+      (types.includes("Article") && node.mainEntityOfPage === value) ||
+      (types.some((type) => ["CollectionPage", "WebPage", "AboutPage", "ProfilePage"].includes(type)) &&
+        node.url === value && node["@id"])
+    ) {
+      assert.equal(node.datePublished, dates.publishedAt, "Schema publication date: " + url.pathname);
+      assert.equal(node.dateModified, dates.updatedAt, "Schema update date: " + url.pathname);
+    }
+  }
   if (url.pathname === "/") {
     verifyHomepageModulepreloads(html);
   }

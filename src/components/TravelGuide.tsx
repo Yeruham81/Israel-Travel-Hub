@@ -53,7 +53,7 @@ import {
   type TravelGuide,
 } from "@/data/travelGuides";
 import { guideTopics } from "@/data/generated/guide-directory";
-import { publicSources, linksForPage, TRAVEL_GUIDE_CHECK_DATE } from "@/data/registry";
+import { publicSources, linksForPage } from "@/data/registry";
 import { isPublisherUrl } from "@/data/site-identity";
 import { travelGuidePaths, type TravelGuideId } from "@/data/travel-guide-paths";
 import { CANONICAL_ORIGIN, SITE_NAME, jsonLd, pageMeta } from "@/lib/site";
@@ -197,7 +197,6 @@ const taxiNavCompactLabels: Readonly<Record<string, string>> = {
 
 export function travelGuideMeta(id: TravelGuideId) {
   const guide = travelGuides[id];
-  const updatedAt = guide.updatedAt || TRAVEL_GUIDE_CHECK_DATE;
   const path = travelGuidePaths[id];
   const parent = path.startsWith("/attractions/")
     ? { name: "Attractions", path: "/attractions/" }
@@ -225,7 +224,6 @@ export function travelGuideMeta(id: TravelGuideId) {
         description: guide.description,
         mainEntityOfPage: `${CANONICAL_ORIGIN}${path}`,
         inLanguage: "en",
-        dateModified: updatedAt,
         author: authorLd(),
         publisher: { "@type": "Organization", name: SITE_NAME, url: CANONICAL_ORIGIN },
         about: guide.topics.map((topic) => guideTopics.find((item) => item.id === topic)!.label),

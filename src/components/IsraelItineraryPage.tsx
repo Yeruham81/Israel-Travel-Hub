@@ -29,7 +29,6 @@ import { migrationPhotos } from "@/data/guideMigrationPhotos";
 import { CANONICAL_ORIGIN, SITE_NAME, jsonLd, pageMeta } from "@/lib/site";
 import { authorLd } from "@/lib/author";
 
-const REVIEWED_AT = "2026-11-24";
 const itineraryPresentation: Record<
   ItineraryId,
   { bases: string; transport: string; transferDays: number[] }
@@ -85,7 +84,6 @@ export function itineraryMeta(id: ItineraryId) {
         description: g.description,
         inLanguage: "en",
         mainEntityOfPage: `${CANONICAL_ORIGIN}${g.path}`,
-        dateModified: g.reviewedAt ?? REVIEWED_AT,
         author: authorLd(),
         publisher: { "@type": "Organization", name: SITE_NAME, url: CANONICAL_ORIGIN },
         image: new URL(photo.src, CANONICAL_ORIGIN).href,
