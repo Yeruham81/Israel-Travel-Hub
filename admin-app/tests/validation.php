@@ -191,7 +191,15 @@ security_legacy_begin($private,"interrupted fixture\n");
 verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'Pending update blocks edits');
 verify(security_manifest_read($private,'legacy')['files']===$legacyFiles,'Pending state never changes approved hashes');
 unlink($private.'/security-legacy.pending');
-// Simulate interruption after the marker but before replacing the root file.
+// Model a crash after replacing the root file but before publishing its digest.
+security_legacy_begin($private,"interrupted root replacement fixture\n");
+file_put_contents($root.'/.htaccess',$within);
+verify(security_manifest_scan($dir)['integrity_legacy']['status']==='unknown','Interrupted transaction cannot pass integrity');
+verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'Interrupted replacement blocks edits');
+verify(security_manifest_read($private,'legacy')['files']===$legacyFiles,'Interrupted replacement retains previous approved digest');
+file_put_contents($root.'/.htaccess',$original);
+unlink($private.'/security-legacy.pending');
+// An invalid candidate before the transaction must not leave a pending marker.
 $badPrepared=$private.'/nonexistent';
 verify(rejects(fn()=>security_legacy_replace_root($root,$private,$original,$within,$badPrepared)),'Missing candidate rejected');
 verify(!security_manifest_pending($private,'legacy') && file_get_contents($root.'/.htaccess')===$original,'Failed preparation does not modify live state');
