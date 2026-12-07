@@ -93,7 +93,7 @@ const escapeXml = (text) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 
-export function buildSitemap(paths, origin) {
+export function buildSitemap(paths, origin, dates = undefined) {
   const site = normalizeOrigin(origin);
   if (paths.length > 50000) throw new Error("Sitemap exceeds the 50,000-URL protocol limit");
   const unique = new Set(paths);
@@ -101,10 +101,21 @@ export function buildSitemap(paths, origin) {
   const lines = paths.map((p) => {
     if (p !== "/" && (!p.startsWith("/") || !p.endsWith("/") || p.includes("?") || p.includes("#")))
       throw new Error("Non-canonical path: " + p);
-    return "  <url><loc>" + escapeXml(site + p) + "</loc></url>";
+    const record = dates?.[p];
+    if (dates && !record) throw new Error("Missing content dates: " + p);
+    const updated = record?.updatedAt;
+    if (
+      dates &&
+      (!/^\d{4}-\d{2}-\d{2}$/.test(updated ?? "") ||
+        !Number.isFinite(Date.parse(updated)) ||
+        new Date(updated).toISOString().slice(0, 10) !== updated)
+    ) {
+      throw new Error("Invalid lastmod: " + p);
+    }
+    const lastmod = updated ? "<lastmod>" + escapeXml(updated) + "</lastmod>" : "";
+    return "  <url><loc>" + escapeXml(site + p) + "</loc>" + lastmod + "</url>";
   });
-  // Deliberately omit <lastmod>, <priority> and <changefreq>:
-  // no trustworthy per-URL modification timestamps are currently available.
+  // Use only explicit editorial dates, never build time, for lastmod.
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -134,9 +145,11 @@ async function main() {
   const env = loadEnv(mode, root, "VITE_");
   const origin = normalizeOrigin(env.VITE_CANONICAL_ORIGIN?.trim() || DEFAULT_CANONICAL_ORIGIN);
   const pages = await collectSitemapPaths();
+  const dates = JSON.parse(await readFile(path.join(root, "src/data/content-dates.json"), "utf8"));
+  if (Object.keys(dates).length !== pages.length) throw new Error("Content date coverage mismatch");
   await mkdir(publicDir, { recursive: true });
   await Promise.all([
-    writeIfDifferent(path.join(publicDir, "sitemap.xml"), buildSitemap(pages, origin)),
+    writeIfDifferent(path.join(publicDir, "sitemap.xml"), buildSitemap(pages, origin, dates)),
     writeIfDifferent(path.join(publicDir, "robots.txt"), buildRobots(origin)),
   ]);
   console.log("Generated sitemap.xml with " + pages.length + " pages and robots.txt for " + origin);

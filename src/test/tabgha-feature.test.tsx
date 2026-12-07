@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { sourceFragment, sourceIndex } from "@/test-utils/source-fragment";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -32,7 +33,13 @@ describe("Tabgha visitor guide follows the individual-attraction template", () =
     expect(attractionGuides.tabgha.arrival).toHaveLength(0);
     expect(attractionGuides.tabgha.planning).toHaveLength(0);
     expect(attractionGuides.tabgha.faqs).toHaveLength(0);
-    expect(JSON.stringify(attractionMeta("tabgha").scripts)).toContain("2026-11-17");
+    const articleDates = attractionMeta("tabgha")
+      .scripts.map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     expect(
       attractionHubCards.filter((card) => String(card.to) === String(content.path)),
     ).toHaveLength(1);

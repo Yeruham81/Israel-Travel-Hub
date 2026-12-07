@@ -36,8 +36,6 @@ import dizengoffPhoto from "@/assets/tel-aviv/dizengoff.webp";
 import rothschildPhoto from "@/assets/tel-aviv/rothschild.webp";
 import beachfrontPhoto from "@/assets/tel-aviv/beachfront.webp";
 
-const updatedAt = "2026-11-21";
-
 const related = [
   {
     title: "Attractions in Tel Aviv",
@@ -494,7 +492,7 @@ export function TelAvivMuseumsGuide() {
               little planning. In my guide, I'll help you compare the options and put together a
               realistic cultural day.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/museums-in-tel-aviv/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

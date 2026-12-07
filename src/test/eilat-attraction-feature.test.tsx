@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { eilatDestinationContent as content } from "@/components/EilatAttractionPage";
@@ -47,7 +48,8 @@ describe("Eilat multi-attraction city guide", () => {
     const article = meta.scripts
       .map((script) => JSON.parse(script.children as string))
       .find((x) => x["@type"] === "Article");
-    expect(article.dateModified).toBe(eilatSite.updatedAt);
+    expect(article.dateModified).toBe(getContentDates(String(content.path))!.updatedAt);
+    expect(article.datePublished).toBe(getContentDates(String(content.path))!.publishedAt);
     expect(article.citation).toEqual(content.sources.map((source) => source.url));
   });
 

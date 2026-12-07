@@ -11,8 +11,7 @@ import { BookOpen } from "lucide-react";
 import type { ReactNode } from "react";
 import { ExtLink } from "@/components/Layout";
 import { carRentalAffiliateUrl } from "@/lib/car-rental-affiliate";
-import { publicSources, INFO_CHECK_DATE, type ProviderLink } from "@/data/registry";
-import { formatCheckDate } from "@/data/check-date";
+import { publicSources, type ProviderLink } from "@/data/registry";
 import { AuthorCard } from "@/components/AuthorCard";
 import { PageUpdated } from "@/components/PageUpdated";
 import { GuideHeroLayout, GuideHeroMedia } from "@/components/GuideHeroMedia";
@@ -267,7 +266,6 @@ export function GuideHeader({
   title,
   intro,
   image,
-  checkedAt = INFO_CHECK_DATE,
 }: {
   crumbs: UiCrumb[];
   eyebrow: string;
@@ -287,7 +285,7 @@ export function GuideHeader({
         <div data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
           {intro}
         </div>
-        <PageUpdated date={checkedAt} />
+        <PageUpdated path={String(crumbs.at(-1)?.to ?? "")} />
       </GuideHeroLayout>
       <AuthorCard />
     </header>
@@ -405,11 +403,6 @@ export function SourceList({
             </ExtLink>
             {!linksOnly && s.note && (!compact || !s.id.startsWith("hotel-")) && (
               <p className="mt-1 text-muted-foreground">{s.note}</p>
-            )}
-            {!linksOnly && (
-              <p className="mt-1 text-xs text-muted-foreground">
-                {s.checkedAt ? `Checked ${formatCheckDate(s.checkedAt)}` : "Linked for reference"}
-              </p>
             )}
           </li>
         ))}
@@ -953,7 +946,6 @@ export function HubHeader({
   title,
   intro,
   actions,
-  checkedAt,
   showAuthor = true,
   image,
   imageLayout = "compact",
@@ -997,7 +989,7 @@ export function HubHeader({
       ) : (
         content
       )}
-      {checkedAt && <PageUpdated date={checkedAt} />}
+      <PageUpdated path={String(crumbs.at(-1)?.to ?? "")} />
       {showAuthor && <AuthorCard />}
     </header>
   );

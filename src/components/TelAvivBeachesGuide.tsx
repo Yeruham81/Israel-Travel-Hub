@@ -43,7 +43,6 @@ import dizengoffPhoto from "@/assets/tel-aviv/dizengoff.webp";
 import museumPhoto from "@/assets/guides/2026-10/museums-in-tel-aviv.webp";
 import beachfrontPhoto from "@/assets/tel-aviv/beachfront.webp";
 
-const updatedAt = "2026-11-26";
 const headings = [
   ["choose", "Choose a beach"],
   ["compare", "Compare beaches"],
@@ -332,7 +331,7 @@ export function TelAvivBeachesGuide() {
               around Jaffa, my guide will help you choose where to swim, relax and explore the
               waterfront.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/beaches-in-tel-aviv/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

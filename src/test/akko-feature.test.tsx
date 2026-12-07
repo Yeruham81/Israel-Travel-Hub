@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { sourceFragment } from "@/test-utils/source-fragment";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -40,7 +41,8 @@ describe("Old Akko heritage attractions guide", () => {
     const article = meta.scripts
       .map((x) => JSON.parse(x.children as string))
       .find((x) => x["@type"] === "Article");
-    expect(article.dateModified).toBe("2026-11-23");
+    expect(article.dateModified).toBe(getContentDates(String(content.path))!.updatedAt);
+    expect(article.datePublished).toBe(getContentDates(String(content.path))!.publishedAt);
     expect(article.citation).toContain(akkoSite.official.accessibility);
   });
 

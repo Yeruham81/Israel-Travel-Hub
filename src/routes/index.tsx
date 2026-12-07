@@ -1,3 +1,4 @@
+import { PageUpdated } from "@/components/PageUpdated";
 import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { eilatSite } from "@/data/eilatSite";
@@ -765,6 +766,7 @@ function Home() {
         <PersonalTestimonialsSection />
       </div>
       <div className="home-offscreen mx-auto mt-10 max-w-6xl px-4">
+        <PageUpdated path="/" />
         <AuthorCard introduction />
       </div>
       <div className="home-offscreen mx-auto mt-14 max-w-6xl px-4">

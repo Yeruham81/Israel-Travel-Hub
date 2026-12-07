@@ -25,7 +25,6 @@ import {
   shoreSourceIds,
   type ShoreServiceSearch,
 } from "@/lib/shore-services";
-import { SHORE_EXCURSION_UPDATED_DATE } from "@/data/shoreHub";
 
 function crumbsFor(id: ShorePortId) {
   return [
@@ -58,7 +57,6 @@ export function shorePortMeta(id: ShorePortId) {
         description: port.description,
         mainEntityOfPage: `${CANONICAL_ORIGIN}${port.path}`,
         inLanguage: "en",
-        dateModified: SHORE_EXCURSION_UPDATED_DATE,
         author: authorLd(),
         publisher: organizationPublisherLd(),
         image: imageUrl,
@@ -151,7 +149,7 @@ export function PortPage({
           >
             {port.intro}
           </p>
-          <PageUpdated date={SHORE_EXCURSION_UPDATED_DATE} />
+          <PageUpdated path={port.path} />
         </GuideHeroLayout>
         <AuthorCard />
       </header>

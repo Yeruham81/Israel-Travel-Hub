@@ -35,7 +35,6 @@ import mamillaPhoto from "@/assets/jerusalem/mamilla.webp";
 import bethlehemPhoto from "@/assets/guides/2026-10/jerusalem-to-bethlehem.webp";
 import mahanePhoto from "@/assets/jerusalem/mahane-yehuda.webp";
 
-const updatedAt = "2026-11-20";
 const related = [
   {
     title: "Jerusalem travel guide",
@@ -468,7 +467,7 @@ export function JerusalemMuseumsGuide() {
               hands-on science. I've grouped them by area and included admission prices, opening
               hours and booking advice to help you choose.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/museums-in-jerusalem/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

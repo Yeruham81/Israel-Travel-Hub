@@ -344,7 +344,7 @@ export function AttractionDestinationPage({ content }: { content: AttractionDest
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {content.intro}
           </p>
-          <PageUpdated date={content.updatedAt} />
+          <PageUpdated path={String(content.path)} />
         </GuideHeroLayout>
         <AuthorCard />
       </header>

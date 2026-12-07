@@ -28,7 +28,6 @@ import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import {
   BAPTISM_PATH,
   BAPTISM_TITLE,
-  BAPTISM_UPDATED,
   BAPTISM_HERO,
   baptismFaqs,
   baptismSources,
@@ -285,7 +284,7 @@ export function JordanRiverBaptismGuidePage() {
               Planning a baptism or a visit to the Jordan River? I'll explain the differences
               between Yardenit and Qasr el-Yahud and help you plan your visit.
             </p>
-            <PageUpdated date={BAPTISM_UPDATED} />
+            <PageUpdated path="/travel-blog/baptism-in-the-jordan-river/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

@@ -1,3 +1,4 @@
+import { PageUpdated } from "@/components/PageUpdated";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Clock3, HeartHandshake, MapPinned } from "lucide-react";
@@ -75,6 +76,7 @@ function MosheAbout() {
               I was born and raised in Israel, and enjoy sharing the places I know and helping
               visitors plan their time here.
             </p>
+            <PageUpdated path="/about-me/" />
             <a
               href={tripadvisorProfileUrl}
               target="_blank"

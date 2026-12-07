@@ -44,7 +44,6 @@ import foodPhoto from "@/assets/guides/2026-10/what-to-eat-in-israel.webp";
 import tourPhoto from "@/assets/home/guided-tour-card.webp";
 import calendarPhoto from "@/assets/guides/2026-10/calendar-of-events.webp";
 
-const updatedAt = "2026-11-20";
 const sections = [
   ["choose", "Choose where to shop"],
   ["compare", "Compare shopping areas"],
@@ -293,7 +292,7 @@ export function JerusalemShoppingGuide() {
               the city's arts stalls, my guide will help you decide where to shop in Jerusalem and
               how to combine nearby places.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/shopping-in-jerusalem/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

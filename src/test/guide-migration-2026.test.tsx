@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import {
   createMemoryHistory,
   createRouter,
@@ -88,7 +89,7 @@ describe("October planning, city and heritage guide migration", () => {
     const schema = structured.find((item) => item["@type"] === "Article");
     expect(schema).toMatchObject({
       headline: guide.title,
-      dateModified: guide.updatedAt || "2026-10-20",
+      dateModified: getContentDates(travelGuidePaths[id])!.updatedAt,
       author: { "@type": "Person", name: "Moshe Barak" },
     });
     expect(meta.links[0]?.href).toContain(travelGuidePaths[id]);

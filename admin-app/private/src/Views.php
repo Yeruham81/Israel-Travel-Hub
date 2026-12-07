@@ -21,6 +21,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
         'consents' => ['Cookie consent', '◉'],
         'redirects' => ['301 redirects', '↪'],
         'seo' => ['SEO manager', '◎'],
+        'content' => ['Content', '▤'],
         'pricing' => ['Fares', '₪'],
         'backups' => ['Backups', '▤'],
         'jobs' => ['Automation & logs', '⚙'],
@@ -804,7 +805,7 @@ function render_account_password(array $user): void {
     <p class="muted small">Changing your password signs out other sessions.</p></section><?php
 }
 function render_role_guide(): void {
-    $modules=['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
+    $modules=['dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent','redirects'=>'301 redirects','seo'=>'SEO manager','content'=>'Content','pricing'=>'Fares','jobs'=>'Automation & logs','backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail'];
     ?><details class="account-role-guide"><summary>Role permissions</summary><div class="table-scroll"><table><thead><tr><th>Module</th><?php foreach(account_roles() as $label): ?><th><?=escape($label)?></th><?php endforeach; ?></tr></thead><tbody>
     <?php foreach($modules as $module=>$label): ?><tr><th scope="row"><?=escape($label)?></th><?php foreach(account_roles() as $role=>$unused): ?><td><?=role_allows($role,$module)?'Yes':'—'?></td><?php endforeach; ?></tr><?php endforeach; ?>
     </tbody></table></div><small>Module access only; individual actions also enforce their existing role restrictions. All owners have equal permissions.</small></details><?php
@@ -903,6 +904,7 @@ function render_module(string $page, array $user): void {
         case 'consents': render_consents($user); break;
         case 'redirects': render_redirects($user); break;
         case 'seo': render_seo($user); break;
+        case 'content': require_once __DIR__.'/ContentViews.php'; render_content($user); break;
         case 'pricing': require_once __DIR__.'/FareViews.php'; render_fares($user); break;
         case 'jobs': render_jobs($user); break;
         case 'backups': require_once __DIR__.'/BackupViews.php'; render_backups($user); break;

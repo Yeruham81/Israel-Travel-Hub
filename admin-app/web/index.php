@@ -130,10 +130,20 @@ try {
         require_once $privateSrc.'SeoPageExport.php';
         \ITH\Admin\export_seo_pages_csv($user,$_GET);
     }
+    if ($export === 'content-csv') {
+        if (!\ITH\Admin\role_allows((string)$user['role'],'content')) {
+            \ITH\Admin\audit_access_denied($user,'content');
+            http_response_code(403);render_header('Access denied',$user);
+            echo '<p class="empty-state">You do not have permission to export this module.</p>';
+            render_footer($user);exit;
+        }
+        require_once $privateSrc.'ContentViews.php';
+        \ITH\Admin\export_content_csv($user,$_GET);
+    }
     if ($export === 'pricing') { require_permission($user,'pricing'); redirect('pricing'); }
     if (is_string($export)) export_registry($user, $export);
     $module = $_GET['page'] ?? 'dashboard';
-    if (!is_string($module) || !in_array($module, ['dashboard','analytics','affiliate','inbox','consents','redirects','seo','pricing','jobs','backups','users','audit'], true)) {
+    if (!is_string($module) || !in_array($module, ['dashboard','analytics','affiliate','inbox','consents','redirects','seo','content','pricing','jobs','backups','users','audit'], true)) {
         http_response_code(404);
         $module = 'dashboard';
     }
@@ -155,7 +165,7 @@ try {
     require_permission($user, $module);
     $titles = [
         'dashboard'=>'Dashboard','analytics'=>'Analytics','affiliate'=>'Affiliate','inbox'=>'Messages','consents'=>'Cookie consent',
-        'redirects'=>'301 redirects','seo'=>'SEO manager','pricing'=>'Fares','jobs'=>'Automation & logs',
+        'redirects'=>'301 redirects','seo'=>'SEO manager','content'=>'Content','pricing'=>'Fares','jobs'=>'Automation & logs',
         'backups'=>'Backups','users'=>'Users & access','audit'=>'Audit trail',
     ];
     render_header($titles[$module], $user, $module);

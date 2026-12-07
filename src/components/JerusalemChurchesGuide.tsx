@@ -30,7 +30,6 @@ import calendarPhoto from "@/assets/guides/2026-10/calendar-of-events.webp";
 import guideTourPhoto from "@/assets/home/guided-tour-card.webp";
 import bethlehemTourPhoto from "@/assets/guides/bethlehem/nativity-courtyard.jpg";
 
-const updatedAt = "2026-11-21";
 const sections = [
   ["choose", "Choose your church visits"],
   ["church-map", "Map of churches"],
@@ -418,7 +417,7 @@ export function JerusalemChurchesGuide() {
               I have organised Jerusalem's Christian sites by area to help you choose meaningful
               stops, understand their traditions and plan a practical visit.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/churches-in-jerusalem/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

@@ -33,7 +33,7 @@ describe("What to Eat in Israel — beginner visitor guide", () => {
     expect(ui()).toMatch(
       sourceFragment("<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt}"),
     );
-    expect(ui()).toMatch(sourceFragment("<PageUpdated date={guide.updatedAt"));
+    expect(ui()).toMatch(sourceFragment('<PageUpdated path="/travel-blog/what-to-eat-in-israel/"'));
   });
 
   it("offers all ten specific dishes with their previously owned photos", () => {

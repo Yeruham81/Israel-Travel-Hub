@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { mountTaborDestinationContent as content } from "@/components/MountTaborAttractionPage";
@@ -22,7 +23,13 @@ describe("Mount Tabor individual attraction guide", () => {
     expect(attractionGuides["mount-tabor"].highlights).toHaveLength(0);
     expect(attractionGuides["mount-tabor"].arrival).toHaveLength(0);
     expect(attractionGuides["mount-tabor"].faqs).toHaveLength(0);
-    expect(JSON.stringify(attractionMeta("mount-tabor").scripts)).toContain("2026-11-17");
+    const articleDates = attractionMeta("mount-tabor")
+      .scripts.map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     expect(attractionHubCards.filter((c) => String(c.to) === String(content.path))).toHaveLength(1);
     expect(shell).toContain('["contact", "Contact me"]');
     expect(shell.split("<HomeContactForm").length - 1).toBe(1);

@@ -6,7 +6,6 @@ import { TransferQuoteForm } from "@/components/TransferQuoteForm";
 import { PhotoCreditsDisclosure, photoCreditEntries } from "@/components/PhotoCreditsDisclosure";
 import { getAirportRouteGuide } from "@/data/airportRoutes";
 import {
-  AIRPORT_TRANSFER_UPDATED_DATE,
   airportHomepageRoutePhotos,
   airportHubPhotoSrc,
   airportTransferBenefits,
@@ -287,7 +286,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
           <p data-guide-intro className="mt-4 text-lg leading-relaxed text-muted-foreground">
             {guide.intro}
           </p>
-          <PageUpdated date={AIRPORT_TRANSFER_UPDATED_DATE} />
+          <PageUpdated path={guide.path} />
         </GuideHeroLayout>
         <div className="mt-4 border-t pt-1" data-testid="airport-route-author-position">
           <AuthorCard />

@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import defaultSharePhoto from "@/assets/home/jerusalem-old-city.webp";
 import seoOverrides from "@/data/seo-overrides.json";
 import { mosheBarakAuthor } from "@/data/site-identity";
@@ -55,13 +56,22 @@ export function websiteReference(origin = CANONICAL_ORIGIN) {
   return { "@id": origin + "/#website" };
 }
 
-/** Normalize editorial identity and topic entities without inventing publication dates. */
+/** Normalize canonical editorial identity, topic entities and verified page-level dates. */
 function editorialLd(item: Record<string, unknown>) {
   const type = item["@type"];
   const article = type === "Article";
-  if (!article && type !== "CollectionPage") return item;
+  const collection = type === "CollectionPage";
+  const pageTypes = ["WebPage", "AboutPage", "ProfilePage"];
+  const types = Array.isArray(type) ? type : [type];
+  const page = types.some((value) => typeof value === "string" && pageTypes.includes(value));
+  if (!article && !collection && !(page && (item["@id"] || item["@context"]))) return item;
   const url = article ? item["mainEntityOfPage"] : item["url"];
   if (typeof url !== "string" || !url.startsWith(CANONICAL_ORIGIN + "/")) return item;
+  const dates = getContentDates(url.slice(CANONICAL_ORIGIN.length));
+  const dated = dates
+    ? { ...item, datePublished: dates.publishedAt, dateModified: dates.updatedAt }
+    : item;
+  if (!article && !collection) return dated;
   const editorial = {
     ...(typeof item["description"] === "string" ? { description: item["description"] } : {}),
     ...(typeof item["image"] === "string" ? { image: item["image"] } : {}),
@@ -78,7 +88,7 @@ function editorialLd(item: Record<string, unknown>) {
   ];
   const primaryPlace = places.length === 1 ? places[0] : undefined;
   return {
-    ...item,
+    ...dated,
     "@id": url + (article ? "#article" : "#webpage"),
     inLanguage: "en",
     publisher: organizationPublisherLd(),
@@ -142,6 +152,7 @@ export function pageMeta(
   config = SITE_CONFIG,
 ) {
   const url = config.origin + opts.path;
+  const dates = getContentDates(opts.path);
   const override = (seoOverrides as Record<string, SeoOverride>)[opts.path];
   const title = override?.title ?? opts.title;
   const description = override?.description ?? opts.description;
@@ -168,6 +179,28 @@ export function pageMeta(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: opts.crumbs ? [breadcrumbLd(opts.crumbs, config.origin)] : [],
+    scripts: [
+      ...(opts.crumbs ? [breadcrumbLd(opts.crumbs, config.origin)] : []),
+      ...(dates &&
+      [
+        "/",
+        "/privacy-policy/",
+        "/terms-of-use/",
+        "/airport-transfers/",
+        "/private-driver-in-israel/",
+      ].includes(opts.path)
+        ? [
+            jsonLd({
+              "@context": "https://schema.org",
+              "@type": "WebPage",
+              "@id": url + "#webpage",
+              url,
+              name: title,
+              datePublished: dates.publishedAt,
+              dateModified: dates.updatedAt,
+            }),
+          ]
+        : []),
+    ],
   };
 }

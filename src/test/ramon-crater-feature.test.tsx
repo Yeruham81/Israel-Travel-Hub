@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { ramonCraterDestinationContent as content } from "@/components/RamonCraterAttractionPage";
@@ -33,7 +34,8 @@ describe("Ramon Crater upgraded attraction guide", () => {
     const article = meta.scripts
       .map((x) => JSON.parse(x.children as string))
       .find((x) => x["@type"] === "Article");
-    expect(article.dateModified).toBe("2026-11-18");
+    expect(article.dateModified).toBe(getContentDates(String(content.path))!.updatedAt);
+    expect(article.datePublished).toBe(getContentDates(String(content.path))!.publishedAt);
     expect(article.citation).toContain(site.sources.haiRamon);
   });
 

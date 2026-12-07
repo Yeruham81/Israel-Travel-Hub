@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -39,7 +40,13 @@ describe("Mount Precipice attraction guide", () => {
       .scripts.map((script) => JSON.parse(script.children as string))
       .find((script) => script["@type"] === "Article");
     expect(articleMetadata.citation).toEqual(citations);
-    expect(JSON.stringify(travelGuideMeta("precipice").scripts)).toContain("2026-11-17");
+    const articleDates = travelGuideMeta("precipice")
+      .scripts.map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     expect(
       attractionHubCards.filter((card) => String(card.to) === String(content.path)),
     ).toHaveLength(1);

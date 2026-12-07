@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import "@/test/consent-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -33,7 +34,6 @@ import {
   isPublisherUrl,
   mosheBarakAuthor,
   travelGuidePaths,
-  TRAVEL_GUIDE_CHECK_DATE,
 } from "@/data/registry";
 import { readOutboundClicks } from "@/lib/outbound";
 import { repeatedPhotos } from "@/lib/photo-uniqueness";
@@ -112,7 +112,10 @@ describe("migrated practical guides", () => {
         ).not.toBeNull();
         expect(container.querySelectorAll("#explore-more a")).toHaveLength(6);
         expect(container.querySelectorAll("#contact")).toHaveLength(1);
-        expect(container.querySelector("time")).toHaveAttribute("datetime", guide.updatedAt);
+        expect(container.querySelector("time")).toHaveAttribute(
+          "datetime",
+          getContentDates(path)!.updatedAt,
+        );
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
@@ -130,7 +133,7 @@ describe("migrated practical guides", () => {
         const article = structured.find((item) => item["@type"] === "Article");
         expect(article).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -174,7 +177,10 @@ describe("migrated practical guides", () => {
         expect(
           container.querySelector('#contact [data-photo-role="contact-portrait"]'),
         ).not.toBeNull();
-        expect(container.querySelector("time")).toHaveAttribute("datetime", guide.updatedAt);
+        expect(container.querySelector("time")).toHaveAttribute(
+          "datetime",
+          getContentDates(path)!.updatedAt,
+        );
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
@@ -197,7 +203,7 @@ describe("migrated practical guides", () => {
         );
         expect(ld.find((item) => item["@type"] === "Article")).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         expect(ld.find((item) => item["@type"] === "FAQPage")?.mainEntity).toHaveLength(8);
@@ -219,7 +225,10 @@ describe("migrated practical guides", () => {
         expect(container.querySelector("#getting-there iframe")).not.toBeNull();
         expect(container.querySelector("#contact form")).not.toBeNull();
         expect(container.querySelector("#sources")).not.toBeNull();
-        expect(container.querySelector("time")).toHaveAttribute("datetime", guide.updatedAt);
+        expect(container.querySelector("time")).toHaveAttribute(
+          "datetime",
+          getContentDates(path)!.updatedAt,
+        );
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
@@ -236,7 +245,7 @@ describe("migrated practical guides", () => {
         );
         expect(structured.find((item) => item["@type"] === "Article")).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         expect(structured.find((item) => item["@type"] === "FAQPage")?.mainEntity).toHaveLength(10);
@@ -260,7 +269,10 @@ describe("migrated practical guides", () => {
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
-        expect(container.querySelector("time")).toHaveAttribute("datetime", guide.updatedAt);
+        expect(container.querySelector("time")).toHaveAttribute(
+          "datetime",
+          getContentDates(path)!.updatedAt,
+        );
         expect(container.querySelectorAll("#contact")).toHaveLength(1);
         expect(container.querySelector('a[href*="israel-taxi.com"]')).toBeNull();
         const head = await route.options.head?.({} as never);
@@ -277,7 +289,7 @@ describe("migrated practical guides", () => {
         const article = structured.find((item) => item["@type"] === "Article");
         expect(article).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -311,7 +323,10 @@ describe("migrated practical guides", () => {
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
-        expect(container.querySelector("time")).toHaveAttribute("datetime", guide.updatedAt);
+        expect(container.querySelector("time")).toHaveAttribute(
+          "datetime",
+          getContentDates(path)!.updatedAt,
+        );
         expect(container.querySelector('a[href*="israel-taxi.com"]')).toBeNull();
         const head = await route.options.head?.({} as never);
         expect(head).toMatchObject({
@@ -327,7 +342,7 @@ describe("migrated practical guides", () => {
         const article = structured.find((item) => item["@type"] === "Article");
         expect(article).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -353,7 +368,10 @@ describe("migrated practical guides", () => {
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
-        expect(container.querySelector("time")).toHaveAttribute("datetime", guide.updatedAt);
+        expect(container.querySelector("time")).toHaveAttribute(
+          "datetime",
+          getContentDates(path)!.updatedAt,
+        );
         const head = await route.options.head?.({} as never);
         expect(head).toMatchObject({
           meta: expect.arrayContaining([
@@ -367,7 +385,7 @@ describe("migrated practical guides", () => {
         );
         expect(structured.find((item) => item["@type"] === "Article")).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -412,10 +430,10 @@ describe("migrated practical guides", () => {
         expect(getSource(sourceId)?.url).toMatch(/^https:\/\//);
       expect(container.querySelector("time")).toHaveAttribute(
         "datetime",
-        guide.updatedAt || TRAVEL_GUIDE_CHECK_DATE,
+        getContentDates(path)!.updatedAt,
       );
       const displayedMonth = new Date(
-        `${guide.updatedAt || TRAVEL_GUIDE_CHECK_DATE}T12:00:00Z`,
+        `${getContentDates(path)!.updatedAt}T12:00:00Z`,
       ).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
       expect(container.querySelector("time")).toHaveTextContent(displayedMonth);
       const authorCard = screen.getByRole("complementary", { name: "About the author" });
@@ -464,7 +482,7 @@ describe("migrated practical guides", () => {
       const article = structured.find((item) => item["@type"] === "Article");
       expect(article).toMatchObject({
         headline: guide.title,
-        dateModified: guide.updatedAt || TRAVEL_GUIDE_CHECK_DATE,
+        dateModified: getContentDates(path)!.updatedAt,
         inLanguage: "en",
         author: { "@type": "Person", name: "Moshe Barak", sameAs: [mosheBarakAuthor.reviewsUrl] },
       });
@@ -2013,7 +2031,10 @@ describe("migrated practical guides", () => {
     expect(container.querySelector('[data-testid="contact-reviews-row"]')?.className).toContain(
       "flex-nowrap",
     );
-    expect(container.querySelector("header time")).toHaveAttribute("datetime", "2026-11-24");
+    expect(container.querySelector("header time")).toHaveAttribute(
+      "datetime",
+      getContentDates("/travel-blog/jerusalem-to-the-dead-sea/")!.updatedAt,
+    );
     const source = container.querySelector("#sources")!;
     expect(source).not.toBeNull();
     expect(contact.compareDocumentPosition(source) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

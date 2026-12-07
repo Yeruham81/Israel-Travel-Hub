@@ -1,0 +1,3684 @@
+{
+  "version": 1,
+  "status": "working inventory; verified editorial date evidence recorded; not runtime metadata",
+  "asOf": "2026-12-07",
+  "scope": {
+    "source": "public/sitemap.xml at branch base plus five Eilat routes documented in merged commit",
+    "sitemapBlob": "a447a46f7df88002c1999a8af9c2cd45dd9947df",
+    "sitemapCount": 120,
+    "additionalEilatCount": 5,
+    "liveSitemapVerified": false,
+    "redirectOnlyExcluded": "/tours/bethlehem-from-jerusalem/",
+    "total": 125,
+    "publicLaunchDate": "2026-11-26",
+    "publicLaunchDateSource": "owner-confirmed",
+    "editorialAudit": {
+      "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+      "reviewDate": "2026-11-27",
+      "deployments": [
+        "45987507167",
+        "45989167383",
+        "45996461186",
+        "45997750452",
+        "45999080007",
+        "46005094248",
+        "46008764999",
+        "46012208418",
+        "46014288693"
+      ],
+      "laterEvidencePrs": [
+        172,
+        197,
+        223,
+        231,
+        233
+      ],
+      "scopeNote": "Page-level editorial tracker and targeted later public-copy PR diffs and successful deployment runs. Not a comprehensive rendered snapshot comparison; live sitemap not independently verified. Shared UI labels, links alone, SEO metadata, imagery/performance, unchanged fare refactoring and automatic FX fluctuations do not independently reset editorial dates."
+    }
+  },
+  "rules": [
+    "Publication follows continuity of content rather than URL.",
+    "New tour catalog, accommodation subpages and separate airport transfer pages do not inherit old dates.",
+    "Never invent a day for month-only evidence; distinguish merge date from first live publication.",
+    "Preserve WordPress dates as recorded unless the owner confirms earlier original publication; migration-era page dates are earliest known fallback.",
+    "Do not treat configuration, performance or deployment timestamps as verified substantive content updates.",
+    "No AI API, automatic review or public changes.",
+    "Owner confirmed 2026-11-26 as first public release of the 47 launch-cohort new pages; five Eilat hotel pages first published 2026-12-06. Prelaunch authoring dates are not publication dates.",
+    "All surviving legacy pages underwent substantial editorial revision before public launch, confirmed by owner; their minimum modification date is 2026-11-26. New pages use first publication as the minimum modification date. Subsequent published editorial changes require evidence; technical changes do not reset dates. Removed or consolidated legacy pages have no independent current modification date.",
+    "Page-specific substantive editorial review and deployed new content qualify; link-only navigation and button label changes do not independently reset the date. Keep deployed evidence separately from prelaunch configured dates.",
+    "Last reviewed is independent of published and updated dates; only a documented full-page review changes it. Partial edits, source checks and technical builds do not advance it. Leave unknown dates null."
+  ],
+  "counts": {
+    "legacy": 73,
+    "new": 52,
+    "unresolved": 0,
+    "legacySame": 47,
+    "legacyMoved": 26,
+    "configuredUpdates": 46,
+    "unmappedLegacy": 20,
+    "newLaunch": 47,
+    "newPostLaunch": 5,
+    "updateBaselines": 125,
+    "legacyUpgradeConfirmed": 73,
+    "editorialReviewDeployed": 120,
+    "updateDatesWithEvidence": 125,
+    "wholePageReviewDatesDocumented": 120,
+    "wholePageReviewDatesUnverified": 5
+  },
+  "pages": [
+    {
+      "path": "/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "earliest-known-after-migration",
+        "legacyPath": "/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-published-new-destination-content",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 1,
+          "approvedChanges": 7,
+          "deploymentRun": "45987507167"
+        },
+        {
+          "date": "2026-12-01",
+          "pullRequest": 172,
+          "deploymentRun": "46544213386",
+          "reason": "Rewritten hero introduction"
+        },
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "New Eilat accommodation destination and visitor-facing information added"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/about-me/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "earliest-known-after-migration",
+        "legacyPath": "/about-me/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 1,
+          "approvedChanges": 14,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-published-new-destination-content",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        },
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "New Eilat accommodation destination and visitor-facing information added"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/dead-sea/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 4,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/dead-sea/family/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/dead-sea/spa/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/eilat/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
+        "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
+      },
+      "configuredUpdatedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented publication and same-day editorial review; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "verified-first-publication-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "First publication"
+        }
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
+    },
+    {
+      "path": "/accommodation/eilat/all-inclusive/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
+        "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented publication and same-day editorial review; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "verified-first-publication-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "First publication"
+        }
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
+    },
+    {
+      "path": "/accommodation/eilat/family/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
+        "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented publication and same-day editorial review; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "verified-first-publication-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "First publication"
+        }
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
+    },
+    {
+      "path": "/accommodation/eilat/luxury/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
+        "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented publication and same-day editorial review; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "verified-first-publication-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "First publication"
+        }
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
+    },
+    {
+      "path": "/accommodation/haifa/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/haifa/boutique/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/haifa/family/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 4,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/downtown/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/east-jerusalem/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/german-colony-baka/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/mamilla-king-david/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/jerusalem/old-city/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 4,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/beachfront/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/dizengoff-city-center/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/florentin/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/jaffa/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/kerem-hateimanim/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/neve-tzedek/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/old-north-port/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tel-aviv/rothschild-boulevard/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 5,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tiberias/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 7,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tiberias/family/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/accommodation/tiberias/luxury/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/airport-transfers/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-10-24",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/airport-transfers/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 6,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/airport-transfers/ein-bokek/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 10,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/airport-transfers/haifa/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 11,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/airport-transfers/jerusalem/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 9,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/airport-transfers/tel-aviv/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 8,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 7,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/akko-acre/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-05-10",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/akko-acre/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 7,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/basilica-of-the-annunciation/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-04-03",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/basilica-of-the-annunciation/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/caesarea/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-05-06",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/caesarea/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 3,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/capernaum/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-09",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/capernaum/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 7,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/dead-sea/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/the-dead-sea/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 7,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/eilat/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/eilat/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/ein-gedi/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/ein-gedi/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/haifa/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-05-13",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/haifa/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 6,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/jaffa/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-03-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/jaffa/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 6,
+          "approvedChanges": 5,
+          "deploymentRun": "45997750452"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/magdala/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-23",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/magdala/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 7,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/masada/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/masada/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/mitzpe-ramon-crater/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-04-13",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/mitzpe-ramon-crater/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 5,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/mount-of-beatitudes/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-15",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/mount-of-beatitudes/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/mount-of-olives/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/mount-of-olives/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 6,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/mount-precipice/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-24",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/mount-precipice/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/mount-tabor/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-12-04",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/mount-tabor/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/mount-zion/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/mount-zion/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 5,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/old-city-jerusalem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/old-city-jerusalem/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 4,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/qasr-el-yahud/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-03-31",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/qasr-el-yahud/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/rosh-hanikra/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-05-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/rosh-hanikra/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 5,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/sea-of-galilee/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-26",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/sea-of-galilee/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 6,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/tabgha/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-14",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/tabgha/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/tel-megiddo/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-25",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/tel-megiddo/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 5,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/via-dolorosa/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 6,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/attractions/yardenit/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-18",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/yardenit/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/car-rental/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 8,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/privacy-policy/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-01-01",
+        "precision": "day",
+        "source": "owner-confirmed-original-publication",
+        "status": "recorded-publication",
+        "legacyPath": "/privacy-policy/",
+        "wordpressMigrationDate": "2025-08-01"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-04",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-published-privacy-policy-revision",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 14,
+          "deploymentRun": "46014288693"
+        },
+        {
+          "date": "2026-12-02",
+          "pullRequest": 197,
+          "deploymentRun": "46957387717",
+          "reason": "Turnstile disclosure"
+        },
+        {
+          "date": "2026-12-04",
+          "pullRequest": 223,
+          "deploymentRun": "47254535945",
+          "reason": "Consent receipt and retention disclosure"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/private-driver-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-02",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "earliest-known-after-migration",
+        "legacyPath": "/private-driver-in-israel/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 1,
+          "approvedChanges": 14,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/shore-excursions/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 8,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/shore-excursions/ashdod/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-02",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "earliest-known-after-migration",
+        "legacyPath": "/ashdod-shore-excursions/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 10,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/shore-excursions/haifa/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-02",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "earliest-known-after-migration",
+        "legacyPath": "/haifa-shore-excursions/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 10,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/terms-of-use/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-01-01",
+        "precision": "day",
+        "source": "owner-confirmed-original-publication",
+        "status": "recorded-publication",
+        "legacyPath": "/terms-of-use/",
+        "wordpressMigrationDate": "2025-08-01"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 14,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 4,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/bethlehem-jericho-jordan-river/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 6,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/caesarea-haifa-acre/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 6,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/eilat-red-sea/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 7,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/food-market-tours/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 6,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/golan-heights/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 5,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/jerusalem/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 5,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/masada-dead-sea/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 6,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/nazareth-sea-of-galilee/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 5,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/negev-desert-ramon-crater/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 5,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/tours/tel-aviv-jaffa/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 11,
+          "approvedChanges": 5,
+          "deploymentRun": "46012208418"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "earliest-known-after-migration",
+        "legacyPath": "/travel-blog/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-published-new-destination-content",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 7,
+          "deploymentRun": "46014288693"
+        },
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "New Eilat editorial guide added to guide directory"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/attractions-in-tel-aviv/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-03-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/attractions-in-tel-aviv/"
+      },
+      "configuredUpdatedAt": "2026-11-20",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 6,
+          "approvedChanges": 8,
+          "deploymentRun": "45997750452"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/baptism-in-the-jordan-river/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-12-30",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/baptism-in-the-jordan-river/"
+      },
+      "configuredUpdatedAt": "2026-11-21",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/beaches-in-tel-aviv/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-03-13",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/beaches-in-tel-aviv/"
+      },
+      "configuredUpdatedAt": "2026-11-19",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 6,
+          "approvedChanges": 7,
+          "deploymentRun": "45997750452"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/ben-gurion-airport-arrival-tips/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-06-04",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/ben-gurion-airport-arrival-tips/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 7,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/ben-gurion-airport-taxis/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 6,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/ben-gurion-airport-to-ein-bokek/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-04-20",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/ben-gurion-airport-to-ein-bokek/"
+      },
+      "configuredUpdatedAt": "2026-11-23",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 8,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/ben-gurion-airport-to-haifa/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-04-19",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/ben-gurion-airport-to-haifa/"
+      },
+      "configuredUpdatedAt": "2026-11-23",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 7,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/ben-gurion-airport-to-jerusalem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2023-11-02",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/ben-gurion-airport-to-jerusalem/"
+      },
+      "configuredUpdatedAt": "2026-11-23",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 5,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/ben-gurion-airport-to-tel-aviv/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2023-11-02",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/ben-gurion-airport-to-tel-aviv/"
+      },
+      "configuredUpdatedAt": "2026-11-23",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 8,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/best-dead-sea-hotels/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-01-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/best-dead-sea-hotels/"
+      },
+      "configuredUpdatedAt": "2026-11-19",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/best-esim-for-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/best-esim-for-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 7,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/best-hotels-in-eilat/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
+        "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
+      },
+      "configuredUpdatedAt": "2026-12-06",
+      "updatedAt": "2026-12-06",
+      "updatedStatus": "documented publication and same-day editorial review; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-12-06",
+      "updatedSource": "verified-first-publication-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-12-06",
+          "pullRequest": 231,
+          "deploymentRun": "47605165162",
+          "reason": "First publication"
+        },
+        {
+          "date": "2026-12-06",
+          "pullRequest": 233,
+          "deploymentRun": "47612959594",
+          "reason": "Editorial guide copy refined"
+        }
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
+    },
+    {
+      "path": "/travel-blog/best-hotels-in-haifa/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-01-28",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/best-hotels-in-haifa/"
+      },
+      "configuredUpdatedAt": "2026-11-25",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/best-hotels-in-tiberias/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-01-24",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/best-hotels-in-tiberias/"
+      },
+      "configuredUpdatedAt": "2026-11-19",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/best-time-to-visit-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-03-05",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/best-time-to-visit-israel/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 8,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/calendar-of-events/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-02-26",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/calendar-of-events/"
+      },
+      "configuredUpdatedAt": "2026-11-22",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 7,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/christian-tours-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/christian-tours-in-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-21",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 8,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/churches-in-jerusalem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/churches-in-jerusalem/"
+      },
+      "configuredUpdatedAt": "2026-11-21",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 15,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/dead-sea-attractions/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2023-11-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/dead-sea-attractions/"
+      },
+      "configuredUpdatedAt": "2026-11-20",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 7,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/from-ben-gurion-airport-on-shabbat/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-06-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/from-ben-gurion-airport-on-shabbat/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 2,
+          "approvedChanges": 9,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/getting-around-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/getting-around-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 5,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/getting-around-tel-aviv/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-02-17",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/getting-around-tel-aviv/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 6,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/israel-itinerary-10-days/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-06-01",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/israel-itinerary-10-days/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 4,
+          "approvedChanges": 5,
+          "deploymentRun": "45989167383"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/israel-itinerary-3-days/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/israel-itinerary-3-days/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 4,
+          "approvedChanges": 7,
+          "deploymentRun": "45989167383"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/israel-itinerary-5-days/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/israel-itinerary-5-days/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 4,
+          "approvedChanges": 5,
+          "deploymentRun": "45989167383"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/israel-itinerary-7-days/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-12-29",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/israel-itinerary-7-days/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 4,
+          "approvedChanges": 6,
+          "deploymentRun": "45989167383"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/israel-tours-for-seniors/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/israel-tours-for-seniors/"
+      },
+      "configuredUpdatedAt": "2026-11-21",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 9,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/israel-travel-tips/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-07-24",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/israel-travel-tips/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 9,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/jerusalem-to-bethlehem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-02-03",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/jerusalem-to-bethlehem/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 9,
+          "approvedChanges": 8,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/jerusalem-to-the-dead-sea/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-02-05",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/jerusalem-to-the-dead-sea/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 8,
+          "approvedChanges": 6,
+          "deploymentRun": "46005094248"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/jerusalem-travel-guide/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-07-12",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/jerusalem-travel-guide/"
+      },
+      "configuredUpdatedAt": null,
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 8,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/museums-in-haifa/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-02-14",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/museums-in-haifa/"
+      },
+      "configuredUpdatedAt": "2026-11-21",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 7,
+          "approvedChanges": 10,
+          "deploymentRun": "45999080007"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/museums-in-jerusalem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-01-28",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/museums-in-jerusalem/"
+      },
+      "configuredUpdatedAt": "2026-11-20",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 9,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/museums-in-tel-aviv/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-01-19",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/museums-in-tel-aviv/"
+      },
+      "configuredUpdatedAt": "2026-11-19",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 6,
+          "approvedChanges": 9,
+          "deploymentRun": "45997750452"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/sherut-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-07-08",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/sherut-in-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 5,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/shopping-in-jerusalem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-04-07",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/shopping-in-jerusalem/"
+      },
+      "configuredUpdatedAt": "2026-11-20",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 5,
+          "approvedChanges": 10,
+          "deploymentRun": "45996461186"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/taxi-fares-in-israel/",
+      "origin": "new",
+      "publication": {
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 4,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/taxis-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-08-05",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/taxis-in-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 4,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/top-10-things-to-do-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-03-13",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/top-10-things-to-do-in-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-20",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 9,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/uber-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2026-06-28",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/uber-in-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-24",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 3,
+          "approvedChanges": 4,
+          "deploymentRun": "45987507167"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/what-to-eat-in-israel/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/what-to-eat-in-israel/"
+      },
+      "configuredUpdatedAt": "2026-11-21",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 12,
+          "approvedChanges": 9,
+          "deploymentRun": "46014288693"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/where-to-stay-in-jerusalem/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2024-06-21",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/where-to-stay-in-jerusalem/"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    },
+    {
+      "path": "/travel-blog/where-to-stay-in-tel-aviv/",
+      "origin": "legacy",
+      "publication": {
+        "date": "2025-04-15",
+        "precision": "day",
+        "source": "owner-supplied-wordpress-rest-export",
+        "status": "recorded-publication",
+        "legacyPath": "/travel-blog/where-to-stay-in-tel-aviv/"
+      },
+      "configuredUpdatedAt": "2026-11-26",
+      "updatedAt": "2026-11-27",
+      "updatedStatus": "documented published editorial change; later changes assessed from available repository history",
+      "minimumUpdatedAt": "2026-11-26",
+      "updatedSource": "verified-page-level-editorial-review-and-successful-deployment",
+      "updateEvidence": [
+        {
+          "date": "2026-11-27",
+          "trackerCommit": "3252d8096c9ae78242df837bc890f55fe7cf6c36",
+          "editorialGroup": 10,
+          "approvedChanges": 6,
+          "deploymentRun": "46008764999"
+        }
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
+    }
+  ],
+  "unmappedLegacy": [
+    {
+      "type": "post",
+      "path": "/travel-blog/israel-safe-to-travel/",
+      "date": "2025-08-08",
+      "disposition": "no-direct-current-page-match"
+    },
+    {
+      "type": "post",
+      "path": "/travel-blog/car-service-in-israel/",
+      "date": "2025-08-08",
+      "disposition": "no-direct-current-page-match"
+    },
+    {
+      "type": "post",
+      "path": "/travel-blog/jerusalem-day-trip-from-tel-aviv/",
+      "date": "2025-03-26",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "post",
+      "path": "/travel-blog/day-trips-from-jerusalem/",
+      "date": "2024-06-21",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "post",
+      "path": "/travel-blog/day-trips-from-tel-aviv/",
+      "date": "2024-03-26",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "post",
+      "path": "/travel-blog/caesarea-haifa-akko/",
+      "date": "2023-11-02",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "post",
+      "path": "/travel-blog/nazareth-galilee-jordan-river/",
+      "date": "2023-11-01",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/thank-you/",
+      "date": "2025-08-03",
+      "disposition": "no-direct-current-page-match"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/tel-aviv-day-trip-from-jerusalem/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/nazareth-sea-of-galilee-day-trip-from-tel-aviv/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/nazareth-sea-of-galilee-day-trip-from-jerusalem/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/jerusalem-day-trip-from-tel-aviv/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/dead-sea-masada-day-trip-from-tel-aviv/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/dead-sea-masada-day-trip-from-jerusalem/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/caesarea-haifa-akko-day-trip-from-tel-aviv/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/caesarea-haifa-akko-day-trip-from-jerusalem/",
+      "date": "2025-08-03",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/private-day-trips/",
+      "date": "2025-08-02",
+      "disposition": "no-date-inheritance-to-new-tour-catalog"
+    },
+    {
+      "type": "page",
+      "path": "/reviews/",
+      "date": "2025-08-01",
+      "disposition": "no-direct-current-page-match"
+    },
+    {
+      "type": "page",
+      "path": "/faq/",
+      "date": "2025-08-01",
+      "disposition": "no-direct-current-page-match"
+    },
+    {
+      "type": "page",
+      "path": "/contact-me/",
+      "date": "2025-08-01",
+      "disposition": "no-direct-current-page-match"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import canonicalFares from "../../admin-app/private/src/airport-fares.json";
 import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
@@ -276,7 +277,10 @@ describe("private Ben Gurion transfers", () => {
     );
     const updateLine = within(hubHeader).getByText(/^Updated/);
     expect(updateLine).toHaveTextContent("Updated November 2026");
-    expect(updateLine.querySelector("time")).toHaveAttribute("datetime", "2026-11-23");
+    expect(updateLine.querySelector("time")).toHaveAttribute(
+      "datetime",
+      getContentDates("/airport-transfers/")!.updatedAt,
+    );
     expect(rateTerms.querySelector("time")).toBeNull();
     expect(updateLine.compareDocumentPosition(popular)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(within(hubHeader).queryByRole("link", { name: "Get a quote" })).not.toBeInTheDocument();

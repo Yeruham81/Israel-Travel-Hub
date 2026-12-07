@@ -24,7 +24,6 @@ import { getAirportRouteGuide } from "@/data/airportRoutes";
 import { authorLd } from "@/lib/author";
 import { CANONICAL_ORIGIN, SITE_NAME, jsonLd, pageMeta } from "@/lib/site";
 
-const PUBLISHED_REVIEW = "2026-10-18";
 const sources = [
   { title: "Israel Railways — schedules and actual fares", url: "https://www.rail.co.il/" },
   {
@@ -82,7 +81,6 @@ export function airportJourneyMeta(id: AirportJourneyId) {
         headline: guide.title,
         description: guide.description,
         inLanguage: "en",
-        dateModified: guide.updatedAt || PUBLISHED_REVIEW,
         author: authorLd(),
         publisher: { "@type": "Organization", name: SITE_NAME, url: CANONICAL_ORIGIN },
         image: new URL(guide.photo.src, CANONICAL_ORIGIN).href,
@@ -1050,14 +1048,10 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {g.intro}
           </p>
-          {focusedLayout ? (
-            <PageUpdated date={g.updatedAt || PUBLISHED_REVIEW} />
-          ) : (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Approximate distance: {g.distance} · Editorial review:{" "}
-              {g.updatedAt || PUBLISHED_REVIEW}
-            </p>
+          {!focusedLayout && (
+            <p className="mt-3 text-sm text-muted-foreground">Approximate distance: {g.distance}</p>
           )}
+          <PageUpdated path={g.path} />
         </GuideHeroLayout>
         <div className="mt-4 border-t pt-1" data-testid="airport-journey-author-position">
           <AuthorCard />

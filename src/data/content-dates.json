@@ -1,0 +1,877 @@
+{
+  "/": {
+    "publishedAt": "2025-08-01",
+    "updatedAt": "2026-12-06",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/about-me/": {
+    "publishedAt": "2025-08-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-12-06",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/dead-sea/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/dead-sea/family/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/dead-sea/spa/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/eilat/": {
+    "publishedAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": null
+  },
+  "/accommodation/eilat/all-inclusive/": {
+    "publishedAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": null
+  },
+  "/accommodation/eilat/family/": {
+    "publishedAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": null
+  },
+  "/accommodation/eilat/luxury/": {
+    "publishedAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": null
+  },
+  "/accommodation/haifa/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/haifa/boutique/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/haifa/family/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/downtown/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/east-jerusalem/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/german-colony-baka/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/mahane-yehuda-nachlaot/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/mamilla-king-david/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/jerusalem/old-city/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/beachfront/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/dizengoff-city-center/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/florentin/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/jaffa/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/kerem-hateimanim/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/neve-tzedek/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/old-north-port/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tel-aviv/rothschild-boulevard/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tiberias/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tiberias/family/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/accommodation/tiberias/luxury/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/airport-transfers/": {
+    "publishedAt": "2025-10-24",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/airport-transfers/ein-bokek/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/airport-transfers/haifa/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/airport-transfers/jerusalem/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/airport-transfers/tel-aviv/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/akko-acre/": {
+    "publishedAt": "2024-05-10",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/basilica-of-the-annunciation/": {
+    "publishedAt": "2025-04-03",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/caesarea/": {
+    "publishedAt": "2024-05-06",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/capernaum/": {
+    "publishedAt": "2024-04-09",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/dead-sea/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/eilat/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/ein-gedi/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/haifa/": {
+    "publishedAt": "2024-05-13",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/jaffa/": {
+    "publishedAt": "2025-03-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/magdala/": {
+    "publishedAt": "2024-04-23",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/masada/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/mitzpe-ramon-crater/": {
+    "publishedAt": "2025-04-13",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/mount-of-beatitudes/": {
+    "publishedAt": "2024-04-15",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/mount-of-olives/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/mount-precipice/": {
+    "publishedAt": "2024-04-24",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/mount-tabor/": {
+    "publishedAt": "2024-12-04",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/mount-zion/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/old-city-jerusalem/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/qasr-el-yahud/": {
+    "publishedAt": "2025-03-31",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/rosh-hanikra/": {
+    "publishedAt": "2024-05-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/sea-of-galilee/": {
+    "publishedAt": "2024-04-26",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/tabgha/": {
+    "publishedAt": "2024-04-14",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/tel-megiddo/": {
+    "publishedAt": "2024-04-25",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/via-dolorosa/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/attractions/yardenit/": {
+    "publishedAt": "2024-04-18",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/car-rental/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/privacy-policy/": {
+    "publishedAt": "2024-01-01",
+    "updatedAt": "2026-12-04",
+    "origin": "legacy",
+    "publicationSource": "owner-confirmed-original-publication",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/private-driver-in-israel/": {
+    "publishedAt": "2025-08-02",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/shore-excursions/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/shore-excursions/ashdod/": {
+    "publishedAt": "2025-08-02",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/shore-excursions/haifa/": {
+    "publishedAt": "2025-08-02",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/terms-of-use/": {
+    "publishedAt": "2024-01-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-confirmed-original-publication",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/bethlehem-jericho-jordan-river/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/caesarea-haifa-acre/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/eilat-red-sea/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/food-market-tours/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/golan-heights/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/jerusalem/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/masada-dead-sea/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/nazareth-sea-of-galilee/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/negev-desert-ramon-crater/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/tours/tel-aviv-jaffa/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/": {
+    "publishedAt": "2025-08-01",
+    "updatedAt": "2026-12-06",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/attractions-in-tel-aviv/": {
+    "publishedAt": "2025-03-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/baptism-in-the-jordan-river/": {
+    "publishedAt": "2025-12-30",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/beaches-in-tel-aviv/": {
+    "publishedAt": "2024-03-13",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/ben-gurion-airport-arrival-tips/": {
+    "publishedAt": "2025-06-04",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/ben-gurion-airport-taxis/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/ben-gurion-airport-to-ein-bokek/": {
+    "publishedAt": "2025-04-20",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/ben-gurion-airport-to-haifa/": {
+    "publishedAt": "2025-04-19",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/ben-gurion-airport-to-jerusalem/": {
+    "publishedAt": "2023-11-02",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/ben-gurion-airport-to-tel-aviv/": {
+    "publishedAt": "2023-11-02",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/best-dead-sea-hotels/": {
+    "publishedAt": "2026-01-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/best-esim-for-israel/": {
+    "publishedAt": "2025-08-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/best-hotels-in-eilat/": {
+    "publishedAt": "2026-12-06",
+    "updatedAt": "2026-12-06",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": null
+  },
+  "/travel-blog/best-hotels-in-haifa/": {
+    "publishedAt": "2026-01-28",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/best-hotels-in-tiberias/": {
+    "publishedAt": "2026-01-24",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/best-time-to-visit-israel/": {
+    "publishedAt": "2025-03-05",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/calendar-of-events/": {
+    "publishedAt": "2024-02-26",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/christian-tours-in-israel/": {
+    "publishedAt": "2025-08-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/churches-in-jerusalem/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/dead-sea-attractions/": {
+    "publishedAt": "2023-11-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/from-ben-gurion-airport-on-shabbat/": {
+    "publishedAt": "2025-06-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/getting-around-israel/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/getting-around-tel-aviv/": {
+    "publishedAt": "2026-02-17",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/israel-itinerary-10-days/": {
+    "publishedAt": "2025-06-01",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/israel-itinerary-3-days/": {
+    "publishedAt": "2025-08-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/israel-itinerary-5-days/": {
+    "publishedAt": "2025-08-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/israel-itinerary-7-days/": {
+    "publishedAt": "2025-12-29",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/israel-tours-for-seniors/": {
+    "publishedAt": "2025-08-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/israel-travel-tips/": {
+    "publishedAt": "2026-07-24",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/jerusalem-to-bethlehem/": {
+    "publishedAt": "2026-02-03",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/jerusalem-to-the-dead-sea/": {
+    "publishedAt": "2026-02-05",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/jerusalem-travel-guide/": {
+    "publishedAt": "2026-07-12",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/museums-in-haifa/": {
+    "publishedAt": "2024-02-14",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/museums-in-jerusalem/": {
+    "publishedAt": "2024-01-28",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/museums-in-tel-aviv/": {
+    "publishedAt": "2024-01-19",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/sherut-in-israel/": {
+    "publishedAt": "2026-07-08",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/shopping-in-jerusalem/": {
+    "publishedAt": "2024-04-07",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/taxi-fares-in-israel/": {
+    "publishedAt": "2026-11-26",
+    "updatedAt": "2026-11-27",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-public-launch",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/taxis-in-israel/": {
+    "publishedAt": "2025-08-05",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/top-10-things-to-do-in-israel/": {
+    "publishedAt": "2025-03-13",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/uber-in-israel/": {
+    "publishedAt": "2026-06-28",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/what-to-eat-in-israel/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/where-to-stay-in-jerusalem/": {
+    "publishedAt": "2024-06-21",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/where-to-stay-in-tel-aviv/": {
+    "publishedAt": "2025-04-15",
+    "updatedAt": "2026-11-27",
+    "origin": "legacy",
+    "publicationSource": "owner-supplied-wordpress-rest-export",
+    "lastReviewedAt": "2026-11-27"
+  }
+}
