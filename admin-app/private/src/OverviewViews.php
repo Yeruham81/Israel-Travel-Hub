@@ -112,23 +112,10 @@ function render_overview_performance(array $overview): void {
     endif;
 }
 
-/** Interim task panel will be replaced by System status in stage 4. */
-function render_overview_initial_panels(array $overview): void {
-    $jobs=$overview['sections']['jobs']??null;
-    if($jobs===null)return;
-    require_once __DIR__.'/JobMonitor.php';
-    $tasks=$jobs['data']['tasks']??overview_result('unknown');
-    ?><section class="panel overview-summary" id="overview-operational">
-      <div class="panel-heading"><h2>Operational health</h2><a href="/admin/?page=jobs">View all ↗</a></div>
-      <?php if($tasks['state']!=='available'): ?><p class="empty-state">Scheduled task status unavailable.</p>
-      <?php elseif(!$tasks['data']): ?><p class="empty-state">No monitored scheduled tasks.</p>
-      <?php else: ?><div class="activity-list"><?php foreach($tasks['data'] as $task): ?>
-      <div><span class="dot <?=$task['status']==='healthy'?'good':($task['status']==='failed'?'bad':'neutral')?>"></span><?=escape($task['label'])?><small><?=escape(job_status_label($task['status']))?></small></div>
-      <?php endforeach; ?></div><?php endif; ?>
-    </section><?php
-}
 function render_overview(array $user,?DateTimeImmutable $now=null): void {
     require_once __DIR__.'/OverviewSummaries.php';
-    $data=overview_collect($user,$_GET,$now,null,['analytics','affiliate','inbox','seo','content','consents','jobs']);
-    ?><div class="overview-page"><?php render_overview_performance($data);render_overview_summaries($data);render_overview_initial_panels($data); ?></div><?php
+    require_once __DIR__.'/OverviewHealth.php';
+    $data=overview_collect($user,$_GET,$now,null,['analytics','affiliate','inbox','seo','content','consents','jobs','pricing','backups']);
+    $health=overview_health_model($data);
+    ?><div class="overview-page"><?php render_overview_attention($health);render_overview_performance($data);render_overview_summaries($data);render_overview_system_status($health); ?></div><?php
 }
