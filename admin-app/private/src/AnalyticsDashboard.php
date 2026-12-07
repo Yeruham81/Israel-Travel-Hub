@@ -167,8 +167,8 @@ function render_analytics_source(array $entry): void {
         if ($key==='activeUsers' && $s['days']!==1) continue; ?>
         <div><dt><?=escape($label)?></dt><dd><?=escape(analytics_dashboard_number(isset($s['totals'][$key])?(string)$s['totals'][$key]:null))?></dd></div>
       <?php endforeach; ?></dl>
-      <?php if ($source==='ga4' && $s['days']!==1): ?><p class="small-muted">Active users are not summed across days. Daily active users are available below.</p><?php endif; ?>
-      <?php if ($source==='tp-finance'): ?><p class="small-muted">Latest available balance snapshot in this range: <?=escape($s['latest_date'])?>. Balances are never added across dates.</p><?php endif; ?>
+      <?php if ($source==='ga4' && $s['days']!==1): ?><p class="small-muted">Active users are not summed across days.</p><?php endif; ?>
+      <?php if ($source==='tp-finance'): ?><p class="small-muted">Latest available balance snapshot in this range: <?=escape($s['latest_date'])?>.</p><?php endif; ?>
       <?php if ($source==='awin-transactions'): ?>
         <div class="table-scroll"><table><thead><tr><th>Currency</th><th>Pending</th><th>Approved</th><th>Declined</th><th>Deleted</th></tr></thead><tbody>
         <?php foreach ($s['currencies'] as $currency=>$states): ?><tr><td><?=escape($currency)?></td>
@@ -183,7 +183,7 @@ function render_analytics_source(array $entry): void {
 }
 
 function render_analytics_daily(array $entries,string $module): void {
-    ?><section class="panel"><div class="panel-heading"><h2><?=$module==='affiliate'?'Daily affiliate reports':'Daily traffic &amp; search'?></h2></div>
+    ?><details class="panel job-fold" id="daily-reporting"><summary><h2><?=$module==='affiliate'?'Daily affiliate reports':'Daily traffic &amp; search'?></h2><span class="job-fold-meta"><?=count($entries)?> sources</span></summary><div class="job-fold-body">
     <?php foreach ($entries as $entry): $source=$entry['source'];
     $s=$entry['summary']; $metrics=analytics_dashboard_metrics($source); ?>
     <details class="analytics-daily"><summary><?=escape($entry['label'])?> · <?=escape((string)$s['data'])?> days with data</summary>
@@ -192,7 +192,7 @@ function render_analytics_daily(array $entries,string $module): void {
       <?php foreach (array_reverse($s['daily'],true) as $date=>$row): ?><tr><td><?=escape($date)?></td>
       <?php foreach ($metrics as $key=>$label): $value=$key==='ctr'?number_format((float)$row[$key]*100,2,'.','').'%':(string)$row[$key]; ?><td><?=escape(analytics_dashboard_number($value))?></td><?php endforeach; ?></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?>
-    </details><?php endforeach; ?></section><?php
+    </details><?php endforeach; ?></div></details><?php
 }
 
 function render_analytics(array $user,?array $sources=null,?DateTimeImmutable $now=null): void {
@@ -276,14 +276,13 @@ function render_reporting_module(array $user,string $module,?array $sources=null
         catch (\Throwable $e) { error_log('ITH analytics overview unavailable: '.get_class($e)); render_reporting_overview($entries,$module,$from,$to); }
     }
     if ($affiliate) {
-        ?><h2>Partner network performance</h2>
-        <div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div>
+        ?><details class="panel job-fold" id="partner-network-performance"><summary><h2>Partner network performance</h2><span class="job-fold-meta"><?=count(array_filter($entries,static fn($entry)=>!in_array($entry['source'],['tp-finance','tp-payouts'],true)))?> sources</span></summary><div class="job-fold-body"><div class="analytics-grid"><?php foreach ($entries as $entry) if (!in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div></div></details>
         <h2>Account balances &amp; payments</h2>
         <div class="analytics-grid"><?php foreach ($entries as $entry) if (in_array($entry['source'],['tp-finance','tp-payouts'],true)) render_analytics_source($entry); ?></div><?php
     } else {
-        ?><h2 class="report-section-heading">Reports by source</h2><div class="analytics-grid"><?php
+        ?><details class="panel job-fold" id="analytics-reports-by-source"><summary><h2>Reports by source</h2><span class="job-fold-meta"><?=count($entries)?> sources</span></summary><div class="job-fold-body"><div class="analytics-grid"><?php
         foreach ($entries as $entry) render_analytics_source($entry);
-        ?></div><?php
+        ?></div></div></details><?php
     }
     render_analytics_daily($entries,$module); ?>
     <details class="panel report-status"<?php if (array_filter($entries,static fn($entry)=>($entry['last']['status'] ?? '')==='failed')): ?> open<?php endif; ?>>
@@ -297,5 +296,5 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     </tbody></table></div>
     <?php if ($affiliate && !in_array('cj',array_column($entries,'source'),true)): ?><p class="small-muted">CJ Affiliate is disabled for scheduled collection.</p><?php endif; ?>
     </details>
-    <?php if (!$affiliate): ?><details class="panel report-status"><summary>AI visibility</summary><p class="small-muted">No dedicated AI citation or visibility data source is connected.</p></details><?php endif;
+    <?php
 }
