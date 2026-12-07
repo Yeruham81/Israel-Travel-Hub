@@ -73,7 +73,7 @@ function render_affiliate_pages(PDO $pdo,array $sources,string $from,string $to,
     $report=affiliate_pages_totals($pdo,$sources,$from,$to,$inventory);
     $rows=$inventory['rows'];$index=affiliate_inventory_index($rows);
     $paths=analytics_content_paths();
-    ?><p class="small-muted">Published HTML inventory: <?=escape(israel_time(gmdate('Y-m-d H:i:s',$inventory['created'])))?> · <?=$inventory['pages']?> pages. Local inspection only; no affiliate URLs requested. Lazy-only widgets and opaque short-link tracking may be unavailable. Current placements do not prove historical attribution.</p>
+    ?><p class="small-muted">Published HTML inventory: <?=escape(israel_time(gmdate('Y-m-d H:i:s',$inventory['created'])))?> · <?=$inventory['pages']?> pages. Client-only widgets and opaque tracking may be unavailable. Current placements do not establish historical attribution.</p>
     <p class="report-coverage">Travelpayouts detail: <?=$report['data']?> days with data · <?=$report['empty']?> empty · <?=$report['missing']?> missing. Awin/CJ page attribution is not collected.</p>
     <?php if (!$report['configured']): ?><p class="small-muted">Expanded Travelpayouts collection is disabled; inventory remains available.</p><?php endif;
     if ($section==='pages') {
@@ -99,12 +99,12 @@ function render_affiliate_pages(PDO $pdo,array $sources,string $from,string $to,
         <section class="panel affiliate-table-panel"><h2>Links &amp; widgets</h2>
         <form class="analytics-filters" method="get" action="/admin/"><?php foreach (['page'=>'affiliate','section'=>'links','from'=>$from,'to'=>$to,'compare'=>$options['compare'],'grain'=>$options['grain']] as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?>
         <label>Search<input name="partner" maxlength="80" value="<?=escape($options['partner'])?>"></label><button class="secondary" type="submit">Apply</button></form>
-        <p class="small-muted">No visible SubID may mean tracking is embedded in a short link, not missing. Shared labels are not necessarily errors. No external reachability or booking availability checks are performed. Only uniquely matched targets receive link-level totals.</p>
+        <p class="small-muted">Link-level totals require unique tracking matches. Short links may conceal SubIDs.</p>
         <div class="table-scroll"><table><thead><tr><th>Page</th><th>Link / widget</th><th>Network / host</th><th>Visible tracking</th><th>Placements</th><?php affiliate_pages_headers(); ?></tr></thead><tbody>
         <?php $shown=0;$matches=0;foreach ($rows as $i=>$r):
             if ($options['partner']!==''&&stripos($r['page'].' '.$r['name'].' '.$r['host'].' '.($r['tracking']??''),$options['partner'])===false) continue;
             $matches++;if ($shown>=250) continue;$shown++; ?>
             <tr><td><?=escape($r['page'])?></td><td><?=escape(ucfirst($r['kind']).' · '.$r['name'])?></td><td><?=escape($r['network'].' · '.$r['host'])?></td><td><?=escape($r['tracking']??'Not visible')?><?php if ($r['tracking']!==null&&count($index['id:'.$r['tracking']]??[])>1): ?><br><small>Shared</small><?php endif; ?></td><td><?=$r['placements']?></td><?php affiliate_pages_cells($report['links'][$i]??[]); ?></tr>
-        <?php endforeach; ?></tbody></table></div><p class="small-muted">Showing <?=$shown?> of <?=$matches?> matching targets. Search for other placements.</p></section><?php
+        <?php endforeach; ?></tbody></table></div><p class="small-muted">Showing <?=$shown?> of <?=$matches?> matching targets.</p></section><?php
     }
 }
