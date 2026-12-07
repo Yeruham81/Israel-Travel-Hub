@@ -44,6 +44,19 @@ class InventoryTest(unittest.TestCase):
             self.assertEqual(r["flat_asset_groups"]["rollback_manifest_only"]["files"],1)
             self.assertEqual(r["flat_asset_groups"]["nonstandard_preserve"]["files"],1)
             self.assertEqual(before,{str(p.relative_to(root.parent)):p.read_bytes() for p in root.parent.rglob("*") if p.is_file()})
+            # A 10-day-old file is review-only under the shorter window.
+            p = assets / names[3]
+            os.utime(p,(now-10*86400,now-10*86400))
+            (backups / ".asset-catalog.json").write_text(json.dumps({names[3]:now-10*86400}))
+            r14 = audit(root,now)
+            r7 = audit(root,now,review_days=7)
+            self.assertEqual(r14["flat_asset_groups"]["recent_preserve"]["files"],1)
+            self.assertEqual(r7["review_groups"]["tracked_aged_no_reference_found_review_only"]["files"],1)
+            self.assertEqual(r7["review_days"],7)
+            self.assertEqual(r7["automatic_cleanup_grace_days"],14)
+            self.assertTrue(p.exists())
+            with self.assertRaises(ValueError):
+                audit(root,now,review_days=0)
             (private / "security-static.pending").touch()
             with self.assertRaises(ValueError):
                 audit(root,now)

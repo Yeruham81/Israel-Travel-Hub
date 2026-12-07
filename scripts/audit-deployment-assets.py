@@ -48,7 +48,9 @@ def safe_name(n):
     return isinstance(n, str) and n not in (".", "..") and bool(NAME.fullmatch(n))
 
 
-def audit(root, now=None, seconds=MAX_SECONDS):
+def audit(root, now=None, seconds=MAX_SECONDS, review_days=14):
+    if type(review_days) is not int or review_days not in (7, 14):
+        raise ValueError("unsupported review window")
     now = time.time() if now is None else now
     deadline = time.monotonic() + seconds
     root = safe_dir(root)
@@ -146,7 +148,7 @@ def audit(root, now=None, seconds=MAX_SECONDS):
             m = HASHED.fullmatch(n)
             if not m or not safe_name(n):
                 group = "nonstandard_preserve"
-            elif age < 14*DAY:
+            elif age < review_days*DAY:
                 group = "recent_preserve"
             else:
                 group = "tracked_aged" if n in catalog else ("untracked_aged_matching_family" if (m.group(1),m.group(2)) in families else "untracked_aged_other")
@@ -154,7 +156,7 @@ def audit(root, now=None, seconds=MAX_SECONDS):
         add(totals, group, s.st_size)
     if not protected.issubset(entries):
         raise ValueError("missing or unsafe protected assets")
-    result = {"status":"inventory_complete", "revision":release["revision"], "retained_generations":len(retained),
+    result = {"status":"inventory_complete", "revision":release["revision"], "retained_generations":len(retained), "review_days":review_days, "automatic_cleanup_grace_days":14, "review_candidate_count":len(candidates),
               "catalog_entries":len(catalog),"flat_asset_groups":dict(totals),"extensions":dict(extensions),
               "unprotected_age_groups":dict(ages),"nested_directories":nested,"unsafe_entries":unsafe,
               "reference_scan":"not_started","review_groups":{}}
@@ -229,11 +231,12 @@ def audit(root, now=None, seconds=MAX_SECONDS):
 
 
 def main():
-    if len(sys.argv) != 2 or not re.fullmatch(r"/home/[A-Za-z0-9_-]+/domains/israel-taxi\.com/public_html", sys.argv[1]):
+    if len(sys.argv) not in (2,3) or not re.fullmatch(r"/home/[A-Za-z0-9_-]+/domains/israel-taxi\.com/public_html", sys.argv[1]):
         raise ValueError("unexpected webroot")
     root = Path(sys.argv[1])
     file_stat(root / ".ith-static-deploy-ok")
-    result = audit(root)
+    review_days = int(sys.argv[2]) if len(sys.argv) == 3 else 14
+    result = audit(root, review_days=review_days)
     print(json.dumps(result, indent=2, sort_keys=True), flush=True)
     return 0 if result["reference_scan"] == "complete_bounded_literal_reference_scan" else 1
 
