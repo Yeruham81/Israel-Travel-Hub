@@ -107,10 +107,8 @@ for (const value of urlStrings) {
     ...html.matchAll(/<p\b[^>]*\bdata-content-updated(?:="[^"]*")?[^>]*>([\s\S]*?)<\/p>/gi),
   ];
   for (const [, label] of updateLabels) {
-    assert(
-      label.includes('datetime="' + dates.updatedAt + '"'),
-      "Incorrect public update date: " + url.pathname,
-    );
+    const renderedDate = label.match(/<time\b[^>]*\bdatetime="([^"]+)"/i)?.[1];
+    assert.equal(renderedDate, dates.updatedAt, "Incorrect public update date: " + url.pathname);
   }
   assert(updateLabels.length <= 1, "Duplicate public update date: " + url.pathname);
   for (const node of structuredNodes(url.pathname)) {
