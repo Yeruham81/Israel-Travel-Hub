@@ -5,9 +5,9 @@ namespace ITH\Admin;
 require_once __DIR__.'/ConsentDashboard.php';
 
 /** Fixed labels, escaped values and module-local links; null is never zero. */
-function overview_summary_row(string $label,mixed $value,?string $href=null,string $suffix=''): void {
+function overview_summary_row(string $label,mixed $value,?string $href=null,string $suffix='',?string $band=null): void {
     $display=$value===null?'—':analytics_dashboard_number((string)$value).$suffix;
-    ?><div class="overview-summary-row"><dt><?php if($href!==null): ?><a href="<?=escape($href)?>"><?=escape($label)?></a><?php else: ?><?=escape($label)?><?php endif; ?></dt><dd><?=escape($display)?></dd></div><?php
+    ?><div class="overview-summary-row"><dt><?php if($band!==null): ?><span class="content-review-dot" data-review-band="<?=escape($band)?>" aria-hidden="true"></span><?php endif; ?><?php if($href!==null): ?><a href="<?=escape($href)?>"><?=escape($label)?></a><?php else: ?><?=escape($label)?><?php endif; ?></dt><dd><?=escape($display)?></dd></div><?php
 }
 function overview_summary_heading(string $label,string $href): void {
     ?><div class="panel-heading"><h2><?=escape($label)?></h2><a href="<?=escape($href)?>">View all ↗</a></div><?php
@@ -25,10 +25,10 @@ function render_overview_messages(array $section,array $range): void {
       <?php else: ?>
       <dl class="overview-summary-list">
         <?php overview_summary_row('Messages today',$counts['today'], '/admin/?'.http_build_query(['page'=>'inbox','from'=>$range['to'],'to'=>$range['to']]));
-        overview_summary_row('Selected period',$counts['selected'],overview_period_link('inbox',$range));
+        if($range['preset']!=='today')overview_summary_row('Selected period',$counts['selected'],overview_period_link('inbox',$range));
         overview_summary_row('All enquiries',$counts['total'],'/admin/?page=inbox'); ?>
       </dl>
-      <h3>Recent enquiries</h3>
+      <h3>Latest enquiries · all dates</h3>
       <?php if(!$recent): ?><p class="empty-state">No enquiry records yet.</p>
       <?php else: ?><ul class="overview-recent-messages"><?php foreach(array_slice($recent,0,5) as $row): ?>
         <li><a href="/admin/?page=inbox&amp;id=<?=(int)$row['id']?>"><?=escape($row['subject'])?></a>
@@ -59,7 +59,7 @@ function render_overview_affiliate(array $section,array $range): void {
         $source=$entry['source'];$report=$entry['data']??null;
         if($source==='tp-stats') {
             overview_affiliate_group('Travelpayouts · website project',$report,[
-                ['redirects_count','Redirects',''],['paid_profit_usd_sum','Paid profit',' USD'],
+                ['paid_actions_count','Paid actions',''],['processing_actions_count','Processing actions',''],
                 ['processing_profit_usd_sum','Processing profit',' USD']
             ]);
         } elseif($source==='awin-performance') {
@@ -125,7 +125,7 @@ function render_overview_content(array $section): void {
       overview_summary_row('Reviewed this month',$s['reviewed_this_month']??null);
       ?></dl><h3>Review status</h3><dl class="overview-summary-list"><?php
       foreach(['recent'=>'Recently reviewed','approaching'=>'Review approaching','overdue'=>'Review overdue','unknown'=>'Not recorded'] as $band=>$label) {
-          overview_summary_row($label,$s['review_bands'][$band]??null,'/admin/?'.http_build_query(['page'=>'content','date_type'=>'reviewed','age'=>$band]));
+          overview_summary_row($label,$s['review_bands'][$band]??null,'/admin/?'.http_build_query(['page'=>'content','date_type'=>'reviewed','age'=>$band]),'', $band);
       }
       ?></dl><?php if($section['state']!=='available') overview_summary_note('Content dates unavailable.'); ?>
     </section><?php

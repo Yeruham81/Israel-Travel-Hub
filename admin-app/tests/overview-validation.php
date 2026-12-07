@@ -126,7 +126,7 @@ $content=overview_result('available',['pages'=>100,'published_this_month'=>4,'up
 $consents=overview_result('available',['totals'=>['total'=>10,'classified'=>8,'unknown'=>2,'accept_all'=>4,'essential_only'=>3,'custom'=>1]]);
 $inbox=overview_result('available',['counts'=>['selected'=>1,'today'=>0,'total'=>8],'recent'=>[['id'=>42,'subject'=>'<script>fixture</script>','received_at'=>'2026-12-07 08:00:00']]]);
 ob_start();ITH\Admin\render_overview_summaries(['range'=>$range,'sections'=>compact('inbox','affiliate','seo','content','consents')]);$summary=ob_get_clean();
-foreach(['overview-messages','overview-affiliate','overview-seo','overview-content','overview-consents','Messages today','Recent enquiries','Review overdue','Review approaching','Recently reviewed','Not recorded','Google indexing','Broken internal targets','Unclassified choices'] as $label)
+foreach(['overview-messages','overview-affiliate','overview-seo','overview-content','overview-consents','Messages today','Latest enquiries · all dates','Review overdue','Review approaching','Recently reviewed','Not recorded','Google indexing','Broken internal targets','Unclassified choices'] as $label)
     overview_check(str_contains($summary,$label),'Summary includes '.$label);
 overview_check(str_contains($summary,'id=42')&&str_contains($summary,'&lt;script&gt;fixture&lt;/script&gt;')&&!str_contains($summary,'<script>fixture</script>'),'Recent messages link safely and escape subject');
 overview_check(str_contains($summary,'Travelpayouts · website project')&&str_contains($summary,'Awin · publisher transactions')&&str_contains($summary,'regional traffic (GB)')&&str_contains($summary,'regional traffic (US)'),'Separate provider and regional scopes');
@@ -206,9 +206,22 @@ ob_start();ITH\Admin\render_overview_administration(['users'=>overview_result('u
 overview_check(str_contains($unknownAdmin,'>—</dd>')&&!str_contains($unknownAdmin,'>0</dd>'),'Unavailable accounts are not zero');
 $backups['data']+=['bytes'=>2097152,'budget'=>10485760,'latest'=>$at-3600,'verified'=>$at-3500];
 $fixtureJobs['data']['deployments']['data']['fetched_at']=$at-60;
+$fixtureJobs['data']['deployments']['data']['fresh']=false;
 $inventory=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['jobs'=>$fixtureJobs,'backups'=>$backups,'pricing'=>$pricing]]);
 ob_start();ITH\Admin\render_overview_system_status($inventory);$inventoryHtml=ob_get_clean();
 foreach(['Recognized database backups: 2','Latest database backup:','Last checksum match:','Storage used: 2.00 MiB / 10.00 MiB','Published fares: 5','Total routes: 5','backup_type=database','Confirmed run #43','actions/runs/43','Snapshot:'] as $label)
     overview_check(str_contains($inventoryHtml,$label),'Operational inventory includes '.$label);
 overview_check(!str_contains($inventoryHtml,'actions/runs/42'),'Failed deployment is not linked as confirmed');
 echo "PASS: Overview administration, local backup and fare inventory, confirmed deployment links\n";
+
+
+// Stage 6: only rendered provider scopes are loaded, and all findings remain reachable.
+$sources=[['ga4','1'],['gsc','sc-domain:example.com'],['bing','https://example.com/'],
+    ['tp-stats','1'],['tp-finance','account'],['tp-payouts','account'],['awin-performance','1:GB'],['cj','1:1']];
+overview_check(array_column(ITH\Admin\overview_report_sources($sources,'analytics'),0)===['ga4','gsc'],'Only displayed traffic sources loaded');
+overview_check(array_column(ITH\Admin\overview_report_sources($sources,'affiliate'),0)===['tp-stats','awin-performance','cj'],'No unused account or payout queries');
+$many=$model;$many['issues']=array_fill(0,8,['label'=>'Finding fixture','status'=>'warning','href'=>'/admin/?page=jobs','detail'=>'Current warning']);
+ob_start();ITH\Admin\render_overview_attention($many);$moreHtml=ob_get_clean();
+overview_check(substr_count($moreHtml,'Finding fixture')===8&&str_contains($moreHtml,'3 more findings'),'No findings hidden by truncation');
+overview_check(str_contains($summary,'data-review-band="overdue"')&&str_contains($summary,'data-review-band="unknown"'),'Content review colors use MAIN indicator styles');
+echo "PASS: Overview limited reporting scope, accessible findings and current Content review indicators\n";

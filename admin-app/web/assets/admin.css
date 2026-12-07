@@ -497,3 +497,14 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .overview-status-row:last-child{border-bottom:0}
 .overview-status-row dt{min-width:0;overflow-wrap:anywhere}
 .overview-status-row dd{margin:0;text-align:right;font-size:.8rem;white-space:normal}
+
+/* Overview final responsive refinements, scoped to its own cards. */
+.overview-summary-row .content-review-dot{width:8px;height:8px;margin-right:.45rem;vertical-align:middle}
+.overview-summary-row dt a{color:inherit;text-decoration:none}
+.overview-summary-row dt a:hover{text-decoration:underline}
+.overview-page a:focus-visible,.overview-more-findings summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.overview-more-findings{margin-top:.35rem;font-size:.8rem}
+.overview-more-findings>summary{cursor:pointer;color:var(--blue);padding:.25rem 0}
+.overview-traffic .report-chart h2{font-size:1.05rem}
+.overview-summary-row dd{max-width:100%;min-width:0}
+@media(max-width:400px){.overview-kpis{grid-template-columns:minmax(0,1fr)}.overview-summary{padding:.8rem}.overview-status-row{grid-template-columns:minmax(0,1fr) minmax(0,95px)}.overview-summary-row{gap:.4rem}.overview-toolbar .consent-presets a{padding:.4rem .55rem}}

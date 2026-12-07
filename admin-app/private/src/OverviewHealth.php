@@ -8,13 +8,13 @@ require_once __DIR__.'/BackupInventory.php';
 
 /** Keep observed faults separate from unavailable evidence and maintenance priorities. */
 function overview_health_model(array $overview): array {
-    $sections=$overview['sections'];$rows=[];$issues=[];
+    $sections=$overview['sections'];$rows=[];$issues=[];$incompleteGroups=0;
     $add=static function(string $label,string $status,string $href,string $detail='',?string $issue=null)use(&$rows,&$issues):void {
         if(!in_array($status,['healthy','failed','warning','running','unknown','not_configured'],true))$status='unknown';
         $rows[]=compact('label','status','href','detail');
         if($issue!==null&&in_array($status,['failed','warning'],true))$issues[]=['label'=>$issue,'status'=>$status,'href'=>$href,'detail'=>$detail];
     };
-    $group=static function(array $result,string $label,string $href)use($add,&$issues):void {
+    $group=static function(array $result,string $label,string $href)use($add,&$issues,&$incompleteGroups):void {
         if(($result['state']??'unknown')!=='available'||!$result['data']){
             $add($label,($result['state']??null)==='not_configured'?'not_configured':'unknown',$href);
             return;
@@ -30,6 +30,7 @@ function overview_health_model(array $overview): array {
         $detail=$counts['healthy'].'/'.count($result['data']).' healthy';
         foreach(['failed','warning','running','unknown','not_configured'] as $key)if($counts[$key])$detail.=' · '.$counts[$key].' '.str_replace('_',' ',$key);
         $add($label,$status,$href,$detail);
+        if(in_array($status,['failed','warning'],true)&&($counts['unknown']||$counts['not_configured']))$incompleteGroups++;
     };
     if(isset($sections['jobs'])){
         $j=$sections['jobs']['data'];
@@ -37,6 +38,7 @@ function overview_health_model(array $overview): array {
         if(isset($j['providers']))$group($j['providers'],'Reporting by source','/admin/?page=jobs#provider-reporting');
         $s=$j['security']['data']??[];$status=$s['status']??'unknown';
         $detail=isset($s['at'])?job_time($s['at']):'';
+        if(isset($s['counts']['pass']))$detail.=($detail?' · ':'').$s['counts']['pass'].' passed · '.($s['counts']['fail']??0).' findings · '.($s['counts']['warning']??0).' warnings';
         $add('Security audit',$status,'/admin/?page=jobs#security-audit',$detail,'Security audit findings require review');
         $d=$j['deployments']??overview_result('unknown');
         foreach(['deploy-hostinger-premium.yml'=>'Website deployment','admin-hostinger-deploy.yml'=>'Admin deployment'] as $key=>$label){
@@ -44,7 +46,7 @@ function overview_health_model(array $overview): array {
             $status='unknown';
             $stamp=$confirmed?($confirmed['updated_at']??$confirmed['created_at']):null;
             $detail=$stamp?'Last confirmed: '.israel_time(str_replace(['T','Z'],[' ',''],$stamp)):'No confirmed deployment recorded';
-            if(isset($d['data']['fetched_at']))$detail.=' · Snapshot: '.job_time($d['data']['fetched_at']);
+            if(isset($d['data']['fetched_at'])&&!($d['data']['fresh']??false))$detail.=' · Snapshot: '.job_time($d['data']['fetched_at']);
             // A stale cache is not a current failure or a current success.
             if(($d['data']['fresh']??false)&&($item['available']??false)&&$last){
                 $status=github_monitor_color($last['status']);
@@ -123,7 +125,7 @@ function overview_health_model(array $overview): array {
     }
     // Sort definite failures first, then warnings; unknowns never count as proven faults.
     usort($issues,static fn($a,$b)=>($a['status']==='failed'?0:1)<=>($b['status']==='failed'?0:1));
-    $unverified=count(array_filter($rows,static fn($r)=>in_array($r['status'],['unknown','not_configured'],true)));
+    $unverified=$incompleteGroups+count(array_filter($rows,static fn($r)=>in_array($r['status'],['unknown','not_configured'],true)));
     $running=count(array_filter($rows,static fn($r)=>$r['status']==='running'));
     return ['rows'=>$rows,'issues'=>$issues,'unverified'=>$unverified,'running'=>$running];
 }
@@ -135,7 +137,10 @@ function render_overview_attention(array $health): void {
       <ul class="overview-attention-list"><?php foreach(array_slice($issues,0,5) as $item): ?>
         <li><a href="<?=escape($item['href'])?>"><span class="job-state job-state-<?=escape($item['status'])?>"><?=escape($item['label'])?></span><?php if($item['detail']!==''): ?><small><?=escape($item['detail'])?></small><?php endif; ?></a></li>
       <?php endforeach; ?></ul>
-      <?php if($count>5): ?><a href="#overview-system-status" class="small-muted">View system status · <?=$count-5?> more</a><?php endif; ?>
+      <?php if($count>5): ?><details class="overview-more-findings"><summary><?=$count-5?> more findings</summary>
+      <ul class="overview-attention-list"><?php foreach(array_slice($issues,5) as $item): ?>
+        <li><a href="<?=escape($item['href'])?>"><span class="job-state job-state-<?=escape($item['status'])?>"><?=escape($item['label'])?></span><?php if($item['detail']!==''): ?><small><?=escape($item['detail'])?></small><?php endif; ?></a></li>
+      <?php endforeach; ?></ul></details><?php endif; ?>
     <?php elseif(!$health['rows']): ?><p class="small-muted">No system observations available.</p>
     <?php elseif($health['unverified']||$health['running']): ?><div class="job-state job-state-unknown">No confirmed faults · Some checks unverified or in progress</div>
     <?php else: ?><div class="job-state job-state-healthy">All displayed checks healthy</div><?php endif; ?>
@@ -145,7 +150,7 @@ function render_overview_attention(array $health): void {
 function render_overview_system_status(array $health): void {
     if(!$health['rows'])return;
     ?><section class="panel overview-summary" id="overview-system-status">
-      <div class="panel-heading"><h2>System status</h2></div>
+      <div class="panel-heading"><h2>System status</h2><a href="#overview-attention">Back to top ↑</a></div>
       <dl class="overview-status-list"><?php foreach($health['rows'] as $r): ?>
         <div class="overview-status-row"><dt><a href="<?=escape($r['href'])?>"><?=escape($r['label'])?></a><?php if($r['detail']!==''): ?><small><?=escape($r['detail'])?></small><?php endif; ?>
           <?php foreach($r['metrics']??[] as [$label,$value]): ?><small><?=escape($label)?>: <?=escape($value)?></small><?php endforeach; ?>

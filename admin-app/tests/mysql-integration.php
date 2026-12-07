@@ -336,5 +336,12 @@ $viewerOverview=overview_collect(array_replace($identity,['role'=>'viewer']),[],
 check(!isset($viewerOverview['sections']['analytics'],$viewerOverview['sections']['affiliate'],$viewerOverview['sections']['users']),'Overview hides restricted sources');
 check(!array_intersect(['analytics','affiliate','users','seo','content','pricing','audit','redirects'],array_keys($viewerOverview['sections'])),'Viewer receives only authorized modules');
 check(!isset($viewerOverview['sections']['jobs']['data']['providers']),'Provider reporting remains owner-only');
+$consentRange=overview_range(['period'=>'90'],$overviewNow);
+$fastConsent=overview_consent_totals(db(),$consentRange);
+$fullConsent=consent_dashboard_load(db(),$consentRange)['totals'];
+check($fastConsent===array_intersect_key($fullConsent,$fastConsent),'Overview aggregate matches Consent screen for identical UTC bounds');
+ob_start();render_dashboard(array_replace($identity,['role'=>'viewer']));$overviewViewerHtml=ob_get_clean();
+foreach(['overview-affiliate','overview-seo','overview-content','overview-administration','TP paid profit','Published fares:'] as $restrictedLabel)
+    check(!str_contains($overviewViewerHtml,$restrictedLabel),'Viewer Overview does not expose '.$restrictedLabel);
 fwrite(STDOUT,"PASS: Overview real MySQL data and restricted sources\n");
 require __DIR__ . '/analytics-integration.php';

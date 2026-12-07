@@ -90,6 +90,11 @@ function overview_readers(): array {
 }
 
 /** Date range is Israel calendar dates; individual reports retain their provider calendar and coverage. */
+function overview_report_sources(array $sources,string $module): array {
+    // No account balance, payout history or unrelated detail queries for cards that do not display them.
+    $visible=$module==='analytics'?['ga4','gsc']:['tp-stats','awin-performance','awin-transactions','cj'];
+    return array_values(array_filter(analytics_dashboard_sources($sources,$module),static fn($pair)=>in_array($pair[0],$visible,true)));
+}
 function overview_reporting(string $module,array $range,DateTimeImmutable $now): array {
     require_once __DIR__.'/AnalyticsDashboard.php';
     $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
@@ -98,7 +103,7 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
         if($to<ANALYTICS_START) return overview_result('not_applicable');
         $from=max($from,ANALYTICS_START);
     }
-    $allowed=analytics_dashboard_sources($sources,$module);
+    $allowed=overview_report_sources($sources,$module);
     if(!$allowed) return overview_result('not_configured');
     $reports=[];
     foreach($allowed as $pair) {
@@ -107,7 +112,9 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
             $entry=analytics_dashboard_load(db(),[$pair],$from,$to,$now)[0];
             $summary=$entry['summary'];
             $prior=null;
-            $priorAllowed=$module!=='affiliate'||$range['prior_from']>=ANALYTICS_START;
+            $settled=$now->setTimezone(analytics_zone($pair[0]))->setTime(0,0)->modify('-3 days')->format('Y-m-d');
+            $priorAllowed=in_array($pair[0],['ga4','gsc','tp-stats'],true)&&$range['from']<=$settled
+                &&($module!=='affiliate'||$range['prior_from']>=ANALYTICS_START);
             if($priorAllowed) {
                 $priorResult=overview_attempt(static function()use($pair,$range,$now){
                     $old=analytics_dashboard_load(db(),[$pair],$range['prior_from'],$range['prior_to'],$now)[0];
@@ -118,7 +125,7 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
             $state=$summary['data']===0?'unknown':(($summary['data']<$range['days'])?'partial':'available');
             return overview_result($state,['source'=>$entry['source'],'label'=>$entry['label'],
                 'summary'=>$summary,'previous'=>$prior,'last_success'=>$entry['last_success'],
-                'settled_through'=>$now->setTimezone(analytics_zone($pair[0]))->setTime(0,0)->modify('-3 days')->format('Y-m-d')]);
+                'settled_through'=>$settled]);
         })+['source'=>$pair[0]];
     }
     $states=array_column($reports,'state');
@@ -137,16 +144,28 @@ function overview_messages(array $range,DateTimeImmutable $now): array {
         return (int)$r['n'];
     };
     $r=['total'=>query_count('admin_enquiries'),'today'=>$count($today['start'],$today['end']),
-        'selected'=>$count($range['start'],$range['end']),'previous'=>$count($range['prior_start'],$range['prior_end'])];
+        'selected'=>$range['preset']==='today'?$count($today['start'],$today['end']):$count($range['start'],$range['end'])];
     $recent=query_all('SELECT id,subject,kind,received_at FROM admin_enquiries ORDER BY received_at DESC,id DESC LIMIT 5');
     return overview_result('available',['counts'=>array_map('intval',$r),'recent'=>$recent]);
 }
 
+/** Same classified-choice denominator and UTC bounds as ConsentDashboard, without daily charts or prior-period queries. */
+function overview_consent_totals(\PDO $pdo,array $range): array {
+    require_once __DIR__.'/ConsentDashboard.php';
+    $cols="COUNT(*) AS total, COALESCE(SUM(consent_action IS NOT NULL),0) AS classified,
+        COALESCE(SUM(consent_action IS NULL),0) AS unknown";
+    foreach(CONSENT_ACTIONS as $key=>$label)$cols.=",COALESCE(SUM(consent_action='$key'),0) AS ".$key;
+    $q=$pdo->prepare('SELECT '.$cols.' FROM admin_consent_events WHERE recorded_at>=? AND recorded_at<?');
+    $q->execute([$range['start'],$range['end']]);
+    $row=$q->fetch(\PDO::FETCH_ASSOC);
+    if($row===false)throw new RuntimeException('Consent totals unavailable.');
+    return array_map('intval',$row);
+}
 function overview_consents(array $range,DateTimeImmutable $now): array {
     require_once __DIR__.'/ConsentDashboard.php';
     require_once __DIR__.'/ConsentHealth.php';
     $r=consent_dashboard_range(['from'=>$range['from'],'to'=>$range['to']],$now);
-    $s=consent_dashboard_load(db(),$r);
+    $totals=overview_consent_totals(db(),$r);
     $health=overview_attempt(static function()use($now){
         $build=consent_health_build(dirname(__DIR__),$now->getTimestamp());
         $collection=consent_health_collection(consent_recording_enabled(config()),$build);
@@ -154,7 +173,7 @@ function overview_consents(array $range,DateTimeImmutable $now): array {
         return overview_result('available',['configuration'=>$collection,'storage'=>$storage]);
     });
     return overview_result($health['state']==='unknown'?'partial':'available',
-        ['totals'=>$s['totals'],'previous'=>$s['previous'],'comparison_coverage'=>$s['first']!==null&&$s['first']<=$r['prior_start'],
+        ['totals'=>$totals,
         'health'=>$health]);
 }
 
