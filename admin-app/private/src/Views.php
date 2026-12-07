@@ -660,13 +660,14 @@ function render_seo_proposals(): void {
 function job_section_open(array $query,string $id): bool {
     return ($query['jobs_open']??null)===$id;
 }
-function job_section_summary(array $rows): string {
+function job_section_summary(array $rows,string $noun='tasks'): string {
+    if(!$rows)return 'No data';
     $counts=array_fill_keys(['healthy','warning','failed','running','not_configured','unknown'],0);
     foreach($rows as $row) $counts[$row['status']]++;
     $parts=[];
     foreach(['failed'=>'failed','warning'=>'warnings','running'=>'running','not_configured'=>'disabled','unknown'=>'unknown'] as $key=>$label)
         if($counts[$key]) $parts[]=$counts[$key].' '.$label;
-    return count($rows).' tasks'.($parts?' · '.implode(' · ',$parts):' · All healthy');
+    return count($rows).' '.$noun.($parts?' · '.implode(' · ',$parts):' · All healthy');
 }
 function render_github_monitor(array $github,array $query): void {
     $scopeLabels=['development'=>'Development','deployment'=>'Deployment workflow','main_validation'=>'Main validation','maintenance'=>'Maintenance / other'];
@@ -723,7 +724,7 @@ function render_jobs(array $user): void {
     ?><div class="stat-grid account-stats"><?php foreach([['Monitored scheduled tasks',count($local)],['Healthy',$summary['healthy']],['Warnings',$summary['warning']],['Failed',$summary['failed']]] as [$label,$number]): ?><div class="stat-card"><span class="stat-label"><?=escape($label)?></span><strong class="stat-value"><?=(int)$number?></strong></div><?php endforeach; ?></div>
     <details class="panel job-fold" id="scheduled-tasks"><summary><h2>Scheduled tasks</h2><span class="job-fold-meta"><?=escape(job_section_summary($local))?></span></summary><div class="job-fold-body">
     <?php render_job_health_table($local); ?></div></details>
-    <?php if($providers!==null): ?><details class="panel job-fold" id="provider-reporting"><summary><h2>Recent reporting by source</h2><span class="job-fold-meta"><?=escape($providers['rows']?job_section_summary($providers['rows']):'No data')?></span></summary><div class="job-fold-body"><p class="small-muted">Today and yesterday (provider time zones).</p>
+    <?php if($providers!==null): ?><details class="panel job-fold" id="provider-reporting"><summary><h2>Recent reporting by source</h2><span class="job-fold-meta"><?=escape($providers['rows']?job_section_summary($providers['rows'],'sources'):'No data')?></span></summary><div class="job-fold-body"><p class="small-muted">Today and yesterday (provider time zones).</p>
     <?php if($providers['rows']): render_job_health_table($providers['rows']); else: ?><p class="empty-state"><?=escape($providers['message'])?></p><?php endif; ?></div></details><?php endif;
     $github=github_recent_runs();
     require_once __DIR__.'/FareMonitor.php';
@@ -756,7 +757,8 @@ function render_log_history(array $user,string $type): void {
     $url=static fn(array $extra=[])=>'/admin/?'.http_build_query(['page'=>'jobs','jobs_open'=>$anchor]+array_replace($other,log_history_query($f,$prefix),$extra)).'#'.$anchor;
     $selected=is_string($_GET[$prefix.'detail']??null)?$_GET[$prefix.'detail']:'';
     $detail=null;foreach($rows as $row) if($row['key']===$selected) {$detail=$row;break;}
-    ?><details class="panel job-fold" id="<?=escape($anchor)?>" <?=job_section_open($_GET,$anchor)||$selected!==''?'open':''?>><summary><h2><?=$incident?'Technical logs':'Task execution history'?></h2><span class="job-fold-meta"><?=number_format($total)?> records<?php if($report['warnings']): ?> · <?=count($report['warnings'])?> data warnings<?php endif; ?></span></summary><div class="job-fold-body">
+    $errors=count(array_filter($rows,static fn($row)=>in_array($row['status'],['error','failure'],true)));
+    ?><details class="panel job-fold" id="<?=escape($anchor)?>" <?=job_section_open($_GET,$anchor)||$selected!==''?'open':''?>><summary><h2><?=$incident?'Technical logs':'Task execution history'?></h2><span class="job-fold-meta"><?=number_format($total)?> records<?php if($errors): ?> · <span class="job-state-failed"><?=number_format($errors)?> <?=$incident?'errors':'failures'?></span><?php endif; ?><?php if($report['warnings']): ?> · <span class="job-state-warning"><?=count($report['warnings'])?> data warnings</span><?php endif; ?></span></summary><div class="job-fold-body">
     <div class="panel-heading"><span class="small-muted">Date filters: UTC · Displayed times: local</span><a class="secondary" href="<?=escape($url(['export'=>$incident?'technical-csv':'tasks-csv']))?>">Export CSV</a></div>
     <form method="get" action="/admin/#<?=escape($anchor)?>" class="audit-filters"><input type="hidden" name="page" value="jobs"><input type="hidden" name="jobs_open" value="<?=escape($anchor)?>">
     <?php foreach($other as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape((string)$value)?>"><?php endforeach; ?>
@@ -782,7 +784,7 @@ function render_log_history(array $user,string $type): void {
     <div class="audit-pagination"><span class="small-muted">Showing <?=$total?$offset+1:0?>–<?=min($offset+$f['size'],$total)?> of <?=$total?> records</span><div>
     <?php if($f['p']>1): ?><a href="<?=escape($url([$prefix.'p'=>$f['p']-1]))?>">Previous</a><?php endif; ?><span><?=$f['p']?> of <?=$pages?></span>
     <?php if($f['p']<$pages): ?><a href="<?=escape($url([$prefix.'p'=>$f['p']+1]))?>">Next</a><?php endif; ?></div></div>
-    <?php if(!$incident): ?><p class="small-muted">Retention: 90 days for routine runs; 365 days for failures and incomplete runs.</p><?php endif; ?></div></details>
+    <?php if(!$incident): ?><p class="small-muted">Retention: 90 days for routine runs; 365 days for failures and incomplete runs (subject to maintenance).</p><?php endif; ?></div></details>
     <?php if($selected!==''): ?><dialog class="account-dialog audit-dialog" data-audit-dialog open aria-labelledby="<?=escape($prefix.'dialog-title')?>"><header class="seo-dialog-header"><h2 id="<?=escape($prefix.'dialog-title')?>"><?=$incident?'Incident details':'Task details'?></h2><a class="seo-dialog-close" href="<?=escape($url())?>" aria-label="Close details">×</a></header><div class="account-dialog-content">
     <?php if($detail===null): ?><p class="empty-state">Record not available in the selected history.</p><?php else: ?><h3><?=escape($detail['component'])?></h3><dl class="audit-details">
     <?php $fields=$incident?['Last observed','First observed','UTC group date','Component','Severity','Source','Description','Occurrences']:['Started','Finished','Task','Result','Mode','Duration seconds','Details'];
