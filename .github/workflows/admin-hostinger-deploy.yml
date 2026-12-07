@@ -45,7 +45,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-          extensions: pdo_mysql, mbstring, dom
+          extensions: pdo_mysql, mbstring, dom, curl
           coverage: none
       - name: Lint and test PHP
         run: |
@@ -165,3 +165,14 @@ jobs:
           code="$(base64 -w0 scripts/security-manifest.py)"
           ssh "${SSH[@]}" "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" \
             "python3 -c \"import base64;exec(base64.b64decode('$code'))\" publish '$DOMAIN' admin '$GITHUB_SHA'" < "$RUNNER_TEMP/security-admin.json"
+
+      - name: Verify delivered production admin security policy
+        if: inputs.deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$HOSTINGER_REMOTE_PATH" != *'/domains/israel-taxi.com/public_html'* ]]; then
+            echo "Production admin header verification not applicable to this target."
+            exit 0
+          fi
+          php admin-app/tests/published-admin-security.php

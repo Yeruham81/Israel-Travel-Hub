@@ -8,6 +8,8 @@ use RuntimeException;
 
 const APP_NAME = 'Israel Taxi & Travel · Admin';
 const ADMIN_REFERRER_POLICY = 'same-origin';
+const ADMIN_CONTENT_SECURITY_POLICY = "default-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; upgrade-insecure-requests";
+const ADMIN_PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=()';
 
 final class CsrfRejected extends RuntimeException {}
 
@@ -70,8 +72,8 @@ function web_security(): void {
     header('X-Frame-Options: DENY');
     // Preserve the Origin of same-origin browser form POSTs without leaking URLs externally.
     header('Referrer-Policy: ' . ADMIN_REFERRER_POLICY);
-    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
-    header("Content-Security-Policy: default-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'");
+    header('Permissions-Policy: ' . ADMIN_PERMISSIONS_POLICY);
+    header('Content-Security-Policy: ' . ADMIN_CONTENT_SECURITY_POLICY);
     header('Content-Type: text/html; charset=utf-8');
 }
 
