@@ -437,6 +437,7 @@ jobs:
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-fresh" "$url?page=content&date_type=reviewed&age=unknown"
           grep -q 'data-review-band="unknown".*aria-current="true"' "$tmp/content-fresh"
           grep -q 'data-date-band="unknown"' "$tmp/content-fresh"
+          grep -q 'class="content-review-dot" data-review-band="unknown" role="img" aria-label="No recorded review" title="No recorded review"' "$tmp/content-fresh"
           grep -q 'data-date-band="recent"' "$tmp/content-fresh"
           grep -q 'class="content-date-age">Today</small>' "$tmp/content-fresh"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overview" "$url?page=dashboard"
@@ -448,6 +449,16 @@ jobs:
           grep -q 'No matching pages' "$tmp/content-overdue"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-age-csv" "$url?page=content&date_type=updated&age=overdue&export=content-csv"
           test "$(wc -l < "$tmp/content-age-csv")" -eq 1
+          # Check the actual row indicator for all recorded review bands, even under update-based filtering.
+          for spec in "0:recent" "91:approaching" "181:overdue"; do
+            days="${spec%%:*}"; band="${spec#*:}"
+            review_date="$(php -r 'echo (new DateTimeImmutable($argv[1],new DateTimeZone("UTC")))->modify("-".$argv[2]." days")->format("Y-m-d");' "$content_today" "$days")"
+            printf '{"version":1,"commit":"%s","pages":{"/":{"publishedAt":"2025-08-01","updatedAt":"%s","lastReviewedAt":"%s"}}}' "$content_sha" "$content_today" "$review_date" > "$tmp/private-admin/content-dates-snapshot.json"
+            curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-indicator" "$url?page=content&date_type=updated&age=recent"
+            grep -q "class=\"content-review-dot\" data-review-band=\"$band\" role=\"img\"" "$tmp/content-indicator"
+            grep -q 'class="content-page-name"' "$tmp/content-indicator"
+            grep -q '>Homepage</a>' "$tmp/content-indicator"
+          done
           curl -4 -fsS -D "$tmp/content-anon-headers" -o "$tmp/content-anon" "$url?page=content&export=content-csv"
           ! grep -qi '^Content-Type: text/csv' "$tmp/content-anon-headers"
           ! grep -q '2025-08-01' "$tmp/content-anon"

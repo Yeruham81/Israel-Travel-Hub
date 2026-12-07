@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../private/src/Core.php';
 require_once __DIR__.'/../private/src/ContentViews.php';
-use function ITH\Admin\{content_snapshot_rows,content_filters,content_matching_rows,content_write_csv,content_age_band,content_date_age,content_age_label,content_review_counts,role_allows,seo_categories};
+use function ITH\Admin\{content_snapshot_rows,content_filters,content_matching_rows,content_write_csv,content_age_band,content_date_age,content_age_label,content_review_indicator,content_review_counts,role_allows,seo_categories};
 
 function check(bool $condition,string $message): void {
     if (!$condition) throw new RuntimeException($message);
@@ -41,11 +41,18 @@ foreach ([0=>'recent',1=>'recent',90=>'recent',91=>'approaching',180=>'approachi
 check(content_date_age('2027-03-27','2027-03-29')===2,'DST calendar days');
 check(content_date_age(null,$asOf)===null&&content_age_band(null)==='unknown','Missing review remains unknown');
 check(content_age_label(0)==='Today'&&content_age_label(1)==='1 day ago'&&content_age_label(91)==='91 days ago','Readable date ages');
+foreach ([0=>['recent','Recently reviewed · Today'],1=>['recent','Recently reviewed · 1 day ago'],90=>['recent','Recently reviewed · 90 days ago'],91=>['approaching','Review approaching · 91 days ago'],180=>['approaching','Review approaching · 180 days ago'],181=>['overdue','Review overdue · 181 days ago']] as $days=>[$band,$label]) {
+    check(content_review_indicator($days)===['band'=>$band,'label'=>$label],'Review indicator at '.$days.' days');
+}
+check(content_review_indicator(null)===['band'=>'unknown','label'=>'No recorded review'],'Unknown review indicator');
 $fixture=[];
 foreach (['/attractions/a/'=>[200,0],'/attractions/b/'=>[10,91],'/attractions/c/'=>[20,181],'/attractions/d/'=>[0,null],'/attractions/e/'=>[90,90],'/accommodation/f/'=>[180,180]] as $path=>[$updated,$reviewed]) {
     $fixture[$path]=['publishedAt'=>'2025-01-01','updatedAt'=>$ago($updated),'lastReviewedAt'=>$reviewed===null?null:$ago($reviewed)];
 }
 $fixtureRows=content_snapshot_rows(['version'=>1,'commit'=>$sha,'pages'=>$fixture],$sha,array_keys($fixture),$asOf);
+$indicatorBands=[];
+foreach ($fixtureRows as $row) $indicatorBands[$row['path']]=content_review_indicator($row['reviewed_age'])['band'];
+check($indicatorBands['/attractions/a/']==='recent'&&$indicatorBands['/attractions/c/']==='overdue'&&$indicatorBands['/attractions/d/']==='unknown','Review indicator is independent of update age');
 $fixtureCategories=seo_categories(array_keys($fixture));
 $filter=static fn(array $q)=>content_filters($q,$fixtureCategories);
 $match=static fn(array $q)=>array_column(content_matching_rows($fixtureRows,$filter($q)),'path');
