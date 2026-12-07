@@ -191,7 +191,9 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'wrong-password')" = 401
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
-          grep -q 'Management workspace' "$tmp/dashboard"
+          grep -q 'Messages today' "$tmp/dashboard"
+          ! grep -q 'Management workspace' "$tmp/dashboard"
+          ! grep -q 'Awaiting integration' "$tmp/dashboard"
           # Independent browser sessions exercise owner creation and mandatory-password gate.
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/users" "$url?page=users&add=1"
           grep -q 'Add user' "$tmp/users"
@@ -218,6 +220,11 @@ jobs:
           # Consent log and CSV use the authenticated administration controller.
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/consents" "$url?page=consents"
           grep -q 'Consent log' "$tmp/consents"
+          grep -Eq '<details[^>]*id="consent-log"[[:space:]]*>' "$tmp/consents"
+          grep -Eq '<details[^>]*id="consent-health"[[:space:]]*>' "$tmp/consents"
+          grep -Eq '<details[^>]*id="consent-policy">' "$tmp/consents"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/consents-open" "$url?page=consents&consent_open=log"
+          grep -Eq '<details[^>]*id="consent-log"[[:space:]]+open>' "$tmp/consents-open"
           grep -q 'Export filtered CSV' "$tmp/consents"
           curl -4 -fsS -b "$tmp/cookies" -D "$tmp/consent-csv-headers" -o "$tmp/consent-csv" "$url?page=consents&export=consent-csv&range=today"
           grep -qi '^Content-Type: text/csv' "$tmp/consent-csv-headers"
