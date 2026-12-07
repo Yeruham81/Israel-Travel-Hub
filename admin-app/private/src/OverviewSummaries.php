@@ -158,6 +158,31 @@ function render_overview_consent(array $section,array $range): void {
     </section><?php
 }
 
+/** Current administrative counts, not visitor activity and not tied to the reporting preset. */
+function render_overview_administration(array $sections,int $now): void {
+    if(!isset($sections['users'])&&!isset($sections['audit'])&&!isset($sections['redirects']))return;
+    ?><section class="panel overview-summary" id="overview-administration">
+      <div class="panel-heading"><h2>Administration</h2></div>
+      <dl class="overview-summary-list"><?php
+      if(isset($sections['users'])) {
+          $u=$sections['users']['data'];
+          overview_summary_row('Active accounts',$u['active']??null,'/admin/?page=users&status=active');
+          overview_summary_row('Disabled accounts',isset($u['total'],$u['active'])?$u['total']-$u['active']:null,'/admin/?page=users&status=disabled');
+      }
+      if(isset($sections['audit'])) {
+          $a=$sections['audit']['data'];
+          $local=(new \DateTimeImmutable('@'.$now))->setTimezone(new \DateTimeZone('Asia/Jerusalem'));
+          // Audit filters are calendar dates, not an exact rolling 24-hour filter.
+          $href='/admin/?'.http_build_query(['page'=>'audit','from'=>$local->modify('-1 day')->format('Y-m-d'),'to'=>$local->format('Y-m-d')]);
+          overview_summary_row('Audit events (24h)',$a['recent']??null,$href);
+          overview_summary_row('Sign-ins (24h)',$a['signins']??null,$href.'&action=login');
+          overview_summary_row('Failed sign-ins recorded (24h)',$a['failed']??null,$href.'&action=login_failed');
+      }
+      if(isset($sections['redirects']))overview_summary_row('301 redirects',$sections['redirects']['data']['rules']??null,'/admin/?page=redirects');
+      ?></dl>
+    </section><?php
+}
+
 function render_overview_summaries(array $overview): void {
     $sections=$overview['sections'];$range=$overview['range'];
     ?><div class="overview-summary-grid">
@@ -165,6 +190,7 @@ function render_overview_summaries(array $overview): void {
       if(isset($sections['affiliate'])) render_overview_affiliate($sections['affiliate'],$range);
       if(isset($sections['seo'])) render_overview_seo($sections['seo']);
       if(isset($sections['content'])) render_overview_content($sections['content']);
-      if(isset($sections['consents'])) render_overview_consent($sections['consents'],$range); ?>
+      if(isset($sections['consents'])) render_overview_consent($sections['consents'],$range);
+      render_overview_administration($sections,(int)($overview['as_of']??time())); ?>
     </div><?php
 }

@@ -189,3 +189,26 @@ $fresh=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['jobs'=>$fixtu
 $states=array_column($fresh['rows'],'status','label');
 overview_check($states['Website deployment']==='failed'&&$states['Admin deployment']==='healthy','Only fresh and confirmed deployment evidence establishes current status');
 echo "PASS: Overview current attention, confirmed deployment, maintenance and unverified states\n";
+
+
+// Stage 5: operational inventory and administration use only authorized scope.
+$users=overview_result('available',['active'=>2,'total'=>3,'owners'=>1]);
+$audit=overview_result('available',['recent'=>7,'signins'=>2,'failed'=>0,'total'=>100]);
+$redirects=overview_result('available',['rules'=>67]);
+ob_start();ITH\Admin\render_overview_administration(compact('users','audit','redirects'),$at);$adminHtml=ob_get_clean();
+foreach(['Administration','Active accounts','Disabled accounts','Audit events (24h)','Sign-ins (24h)','Failed sign-ins recorded (24h)','301 redirects','page=users&amp;status=active','action=login_failed','page=redirects'] as $label)
+    overview_check(str_contains($adminHtml,$label),'Administration includes '.$label);
+ob_start();ITH\Admin\render_overview_administration(['redirects'=>$redirects],$at);$restrictedAdmin=ob_get_clean();
+overview_check(str_contains($restrictedAdmin,'301 redirects')&&!str_contains($restrictedAdmin,'Active accounts')&&!str_contains($restrictedAdmin,'Audit events'),'Editor sees redirect totals only');
+ob_start();ITH\Admin\render_overview_administration([],$at);$viewerAdmin=ob_get_clean();
+overview_check($viewerAdmin==='','Viewer has no administration section');
+ob_start();ITH\Admin\render_overview_administration(['users'=>overview_result('unknown')],$at);$unknownAdmin=ob_get_clean();
+overview_check(str_contains($unknownAdmin,'>—</dd>')&&!str_contains($unknownAdmin,'>0</dd>'),'Unavailable accounts are not zero');
+$backups['data']+=['bytes'=>2097152,'budget'=>10485760,'latest'=>$at-3600,'verified'=>$at-3500];
+$fixtureJobs['data']['deployments']['data']['fetched_at']=$at-60;
+$inventory=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['jobs'=>$fixtureJobs,'backups'=>$backups,'pricing'=>$pricing]]);
+ob_start();ITH\Admin\render_overview_system_status($inventory);$inventoryHtml=ob_get_clean();
+foreach(['Recognized database backups: 2','Latest database backup:','Last checksum match:','Storage used: 2.00 MiB / 10.00 MiB','Published fares: 5','Total routes: 5','backup_type=database','Confirmed run #43','actions/runs/43','Snapshot:'] as $label)
+    overview_check(str_contains($inventoryHtml,$label),'Operational inventory includes '.$label);
+overview_check(!str_contains($inventoryHtml,'actions/runs/42'),'Failed deployment is not linked as confirmed');
+echo "PASS: Overview administration, local backup and fare inventory, confirmed deployment links\n";

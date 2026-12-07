@@ -4,6 +4,7 @@ namespace ITH\Admin;
 
 require_once __DIR__.'/JobMonitor.php';
 require_once __DIR__.'/GithubMonitor.php';
+require_once __DIR__.'/BackupInventory.php';
 
 /** Keep observed faults separate from unavailable evidence and maintenance priorities. */
 function overview_health_model(array $overview): array {
@@ -41,13 +42,19 @@ function overview_health_model(array $overview): array {
         foreach(['deploy-hostinger-premium.yml'=>'Website deployment','admin-hostinger-deploy.yml'=>'Admin deployment'] as $key=>$label){
             $item=$d['data']['deployments'][$key]??[];$last=$item['latest']??null;$confirmed=$item['confirmed']??null;
             $status='unknown';
-            $detail=$confirmed?'Last confirmed: '.israel_time(str_replace(['T','Z'],[' ',''],$confirmed['created_at'])):'No confirmed deployment recorded';
+            $stamp=$confirmed?($confirmed['updated_at']??$confirmed['created_at']):null;
+            $detail=$stamp?'Last confirmed: '.israel_time(str_replace(['T','Z'],[' ',''],$stamp)):'No confirmed deployment recorded';
+            if(isset($d['data']['fetched_at']))$detail.=' · Snapshot: '.job_time($d['data']['fetched_at']);
             // A stale cache is not a current failure or a current success.
             if(($d['data']['fresh']??false)&&($item['available']??false)&&$last){
                 $status=github_monitor_color($last['status']);
                 if($status==='healthy'&&(!$confirmed||$last['id']!==$confirmed['id']||$last['attempt']!==$confirmed['attempt']))$status='unknown';
             }
-            $add($label,$status,'/admin/?page=jobs#github-actions',$detail,$label.' requires review');
+            $add($label,$status,'/admin/?page=jobs&gh_branch=main&gh_scope=deployment#github-actions',$detail,$label.' requires review');
+            if($confirmed&&isset($confirmed['id'])&&is_int($confirmed['id'])&&$confirmed['id']>0){
+                $rows[count($rows)-1]['run_href']='https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'.$confirmed['id'];
+                $rows[count($rows)-1]['run_label']='Confirmed run #'.$confirmed['id'];
+            }
         }
     }
     if(isset($sections['backups'])){
@@ -62,12 +69,24 @@ function overview_health_model(array $overview): array {
             if($scheduled===null||$overview['as_of']-$scheduled>97200){$status='warning';if($scheduled===null)$detail='No scheduled backup recorded';}
             elseif(($checks['storage']['status']??null)==='healthy'&&($checks['integrity']['status']??null)==='healthy')$status='healthy';
         }
-        $add('Database backups',$status,'/admin/?page=backups',$detail,'Database backup requires review');
+        $add('Database backups',$status,'/admin/?page=backups&backup_type=database',$detail,'Database backup requires review');
+        $count=$b['count']??null;$used=$b['bytes']??null;$budget=$b['budget']??null;
+        $rows[count($rows)-1]['metrics']=[
+            ['Recognized database backups',$count===null?'Unavailable':number_format($count)],
+            ['Latest database backup',($b['latest']??null)===null?'Not recorded':job_time($b['latest'])],
+            ['Last checksum match',($b['verified']??null)===null?'Not recorded':job_time($b['verified'])],
+            ['Storage used',backup_display_size($used).($budget!==null?' / '.backup_display_size($budget):'')],
+        ];
     }
     if(isset($sections['pricing'])){
         $p=$sections['pricing']['data'];$status=$p['status']??'unknown';$detail='';
         foreach(['failed','overdue','different','pending','unknown'] as $key)if(!empty($p['counts'][$key]))$detail.=($detail?' · ':'').$p['counts'][$key].' '.$key;
         $add('Fare publication',$status,'/admin/?page=pricing',$detail,'Fare publication requires review');
+        $counts=$p['counts']??[];
+        $rows[count($rows)-1]['metrics']=[
+            ['Published fares',isset($counts['published'])?number_format($counts['published']):'Unavailable'],
+            ['Total routes',$counts?number_format(array_sum($counts)):'Unavailable'],
+        ];
     }
     if(isset($sections['consents'])){
         $c=$sections['consents']['data']['health']['data']??[];$status=$c['configuration']['status']??'unknown';
@@ -128,7 +147,10 @@ function render_overview_system_status(array $health): void {
     ?><section class="panel overview-summary" id="overview-system-status">
       <div class="panel-heading"><h2>System status</h2></div>
       <dl class="overview-status-list"><?php foreach($health['rows'] as $r): ?>
-        <div class="overview-status-row"><dt><a href="<?=escape($r['href'])?>"><?=escape($r['label'])?></a><?php if($r['detail']!==''): ?><small><?=escape($r['detail'])?></small><?php endif; ?></dt><dd class="job-state job-state-<?=escape($r['status'])?>"><?=escape(job_status_label($r['status']))?></dd></div>
+        <div class="overview-status-row"><dt><a href="<?=escape($r['href'])?>"><?=escape($r['label'])?></a><?php if($r['detail']!==''): ?><small><?=escape($r['detail'])?></small><?php endif; ?>
+          <?php foreach($r['metrics']??[] as [$label,$value]): ?><small><?=escape($label)?>: <?=escape($value)?></small><?php endforeach; ?>
+          <?php if(isset($r['run_href'],$r['run_label'])): ?><small><a href="<?=escape($r['run_href'])?>" target="_blank" rel="noopener noreferrer"><?=escape($r['run_label'])?></a></small><?php endif; ?>
+        </dt><dd class="job-state job-state-<?=escape($r['status'])?>"><?=escape(job_status_label($r['status']))?></dd></div>
       <?php endforeach; ?></dl>
     </section><?php
 }
