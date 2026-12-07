@@ -550,3 +550,23 @@ require __DIR__.'/notification-settings-validation.php';
 require __DIR__.'/notification-runner-validation.php';
 
 require __DIR__.'/fare-publish-validation.php';
+
+
+// Automation disclosures: native closed state, explicit navigation and visible summaries.
+require_once dirname(__DIR__).'/private/src/Views.php';
+require_once dirname(__DIR__).'/private/src/JobMonitor.php';
+require_once dirname(__DIR__).'/private/src/GithubMonitor.php';
+verify(!job_section_open([],'technical-logs'),'Automation section closed by default');
+verify(job_section_open(['jobs_open'=>'technical-logs'],'technical-logs')&&!job_section_open(['jobs_open'=>'technical-logs'],'task-history'),'Only explicitly selected section opens');
+verify(!job_section_open(['jobs_open'=>['technical-logs']],'technical-logs'),'Malformed section selector ignored');
+verify(job_section_summary([])==='No data','Empty data not reported healthy');
+verify(job_section_summary([['status'=>'healthy'],['status'=>'failed'],['status'=>'unknown']])==='3 tasks · 1 failed · 1 unknown','Collapsed summary preserves failed and unknown counts');
+$ghFixture=['connected'=>true,'stale'=>false,'message'=>null,'fetched_at'=>time(),'groups'=>[],'runs'=>[]];
+ob_start();render_github_monitor($ghFixture,[]);$collapsed=ob_get_clean();
+verify(preg_match('/<details[^>]*id="github-actions"\s*>/',$collapsed)===1,'GitHub section closed by default');
+verify(preg_match('/<details[^>]*id="github-recent-runs"\s*>/',$collapsed)===1,'Recent runs independently closed');
+verify(str_contains($collapsed,'7 unknown'),'Unavailable workflow results remain visible');
+ob_start();render_github_monitor($ghFixture,['jobs_open'=>'github-actions']);$expanded=ob_get_clean();
+verify(preg_match('/<details[^>]*id="github-actions"\s+open>/',$expanded)===1&&preg_match('/<details[^>]*id="github-recent-runs"\s+open>/',$expanded)===1,'GitHub filter navigation reopens parent and child');
+verify(str_contains($expanded,'name="jobs_open" value="github-actions"'),'GitHub filter preserves open target');
+echo "PASS: compact automation sections and filter navigation\n";
