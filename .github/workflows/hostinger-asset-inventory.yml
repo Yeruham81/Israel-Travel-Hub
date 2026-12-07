@@ -2,6 +2,15 @@ name: Hostinger asset inventory (read-only)
 
 on:
   workflow_dispatch:
+    inputs:
+      review_days:
+        description: "Minimum age for review only (does not change cleanup policy)"
+        required: true
+        type: choice
+        options:
+          - "7"
+          - "14"
+        default: "7"
 
 permissions:
   contents: read
@@ -15,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
+      REVIEW_DAYS: ${{ inputs.review_days }}
       GH_TOKEN: ${{ github.token }}
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
       HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
@@ -41,9 +51,10 @@ jobs:
           done
           [[ "$HOSTINGER_REMOTE_PATH" =~ ^/home/[A-Za-z0-9_-]+/domains/israel-taxi\.com/public_html/?$ ]]
           [[ "$HOSTINGER_SSH_HOST" =~ ^[A-Za-z0-9.:-]+$ && "$HOSTINGER_SSH_USER" =~ ^[A-Za-z0-9_-]+$ && "$HOSTINGER_SSH_PORT" =~ ^[0-9]{2,5}$ ]]
+          [[ "$REVIEW_DAYS" == "7" || "$REVIEW_DAYS" == "14" ]]
           install -d -m 700 "$HOME/.ssh"
           printf '%s\n' "$HOSTINGER_SSH_PRIVATE_KEY" > "$HOME/.ssh/hostinger_deploy"
           printf '%s\n' "$HOSTINGER_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           chmod 600 "$HOME/.ssh/hostinger_deploy" "$HOME/.ssh/known_hosts"
           ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
-            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "python3 - '${HOSTINGER_REMOTE_PATH%/}'" < scripts/audit-deployment-assets.py
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "python3 - '${HOSTINGER_REMOTE_PATH%/}' '$REVIEW_DAYS'" < scripts/audit-deployment-assets.py
