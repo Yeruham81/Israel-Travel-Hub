@@ -103,7 +103,9 @@ for (const value of urlStrings) {
   const dates = contentDates[url.pathname];
   assert(dates, "Missing editorial dates for " + url.pathname);
   assert.equal(sitemapLastmods.get(value), dates.updatedAt, "Incorrect lastmod: " + url.pathname);
-  const updateLabels = [...html.matchAll(/<p\b[^>]*\bdata-content-updated(?:="[^"]*")?[^>]*>([\s\S]*?)<\/p>/gi)];
+  const updateLabels = [
+    ...html.matchAll(/<p\b[^>]*\bdata-content-updated(?:="[^"]*")?[^>]*>([\s\S]*?)<\/p>/gi),
+  ];
   for (const [, label] of updateLabels) {
     assert(
       label.includes('datetime="' + dates.updatedAt + '"'),
@@ -113,12 +115,15 @@ for (const value of urlStrings) {
   assert(updateLabels.length <= 1, "Duplicate public update date: " + url.pathname);
   for (const node of structuredNodes(url.pathname)) {
     const types = [node["@type"]].flat();
-    if (
-      (types.includes("Article") && node.mainEntityOfPage === value) ||
-      (types.some((type) => ["CollectionPage", "WebPage", "AboutPage", "ProfilePage"].includes(type)) &&
-        node.url === value && node["@id"])
-    ) {
-      assert.equal(node.datePublished, dates.publishedAt, "Schema publication date: " + url.pathname);
+    const article = types.includes("Article") && node.mainEntityOfPage === value;
+    const pageTypes = ["CollectionPage", "WebPage", "AboutPage", "ProfilePage"];
+    const page = types.some((type) => pageTypes.includes(type)) && node.url === value && node["@id"];
+    if (article || page) {
+      assert.equal(
+        node.datePublished,
+        dates.publishedAt,
+        "Schema publication date: " + url.pathname,
+      );
       assert.equal(node.dateModified, dates.updatedAt, "Schema update date: " + url.pathname);
     }
   }
