@@ -10,12 +10,10 @@ function security_check_labels(): array {
     return [
         'public_scan'=>'Public file scan','public_required_files'=>'Required public files','public_sensitive_entries'=>'Sensitive public entries',
         'public_world_writable'=>'World-writable entries','public_symlinks'=>'Public symbolic links','public_special_entries'=>'Special filesystem entries',
-        'public_php_inventory'=>'Public PHP inventory','private_admin'=>'Private admin directory','private_database_backups'=>'Private database backups',
+        'public_php_inventory'=>'Public PHP inventory','public_unexpected_php'=>'Unexpected public PHP files','private_admin'=>'Private admin directory','private_database_backups'=>'Private database backups',
         'private_admin_config'=>'Private admin configuration','private_site_config'=>'Private site configuration',
         'php_cli_version'=>'PHP CLI version','php_cli_extensions'=>'PHP CLI extensions','database_connection'=>'Database connection',
-        'authentication_events_24h'=>'Recorded authentication events (24h)','integrity_static'=>'Static release integrity','integrity_admin'=>'Admin release integrity',
-        'integrity_legacy'=>'Server-managed file integrity','integrity_unexpected_executables'=>'Unexpected executable/config files',
-        'integrity_unmanaged_public_files'=>'Unmanaged public files','http_home_https'=>'Homepage TLS','http_home_headers'=>'Homepage security headers',
+        'authentication_events_24h'=>'Recorded authentication events (24h)','http_home_https'=>'Homepage TLS','http_home_headers'=>'Homepage security headers',
         'http_home_response'=>'Homepage HTTP status','http_home_certificate'=>'TLS certificate lifetime (days)','http_home_hsts'=>'Homepage HSTS',
         'http_quote_https'=>'Quote API TLS','http_quote_headers'=>'Quote API headers','http_quote_response'=>'Quote API HTTP status',
         'http_admin_https'=>'Admin TLS','http_admin_headers'=>'Admin security headers','http_admin_response'=>'Admin HTTP status',
@@ -127,7 +125,14 @@ function security_latest(string $private,int $now): ?array {
     $r=security_state_read($private,'latest');
     if($r===null)return null;
     $validated=security_report_validate($r,$now);
-    if($validated===null)throw new \RuntimeException('Invalid security report.');
+    if($validated===null){
+        // A pre-simplification snapshot cannot establish current health. Wait for a new scan.
+        $obsolete=['integrity_static','integrity_admin','integrity_legacy','integrity_unexpected_executables','integrity_unmanaged_public_files'];
+        $oldKeys=array_diff(array_keys(security_check_labels()),['public_unexpected_php']);
+        $expected=array_merge($oldKeys,$obsolete);
+        if(is_array($r['checks']??null)&&count($r['checks'])===count($expected)&&!array_diff($expected,array_keys($r['checks'])))return null;
+        throw new \RuntimeException('Invalid security report.');
+    }
     return $validated;
 }
 function security_current(string $private,int $now): array {
