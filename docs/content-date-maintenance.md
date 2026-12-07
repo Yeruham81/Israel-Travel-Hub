@@ -9,8 +9,9 @@ The TypeScript reader in `src/lib/content-dates.ts` supplies typed route lookups
 
 - Keep original publication dates for direct continuations, including rewritten or relocated guides.
 - Use the first public release date for genuinely new content, not a draft or commit timestamp.
-- Change the update date in the same GitHub change as a substantive editorial revision, using the
-  intended public publication day. Verify the actual deployment date and correct it if necessary.
+- Review the entire page as one editorial unit. Change its single update date when substantive
+  revisions are published; do not maintain independent fact, price, or source-check dates.
+  Verify the actual deployment date and correct it if necessary.
 - Do not change dates for image compression, layout, dependency updates, security fixes, tracking,
   shared UI labels, or unchanged data refactoring. Do not use filesystem timestamps or build dates.
 - Add a date record for every new canonical route; remove a record when a page ceases to exist.
@@ -20,6 +21,6 @@ The TypeScript reader in `src/lib/content-dates.ts` supplies typed route lookups
 `src/test/content-dates.test.ts` verifies coverage against the actual sitemap route collector and
 validates calendar dates, chronological order, provenance, and representative historical examples.
 
-This foundation does not yet alter the rendered date label, schema, sitemap XML or administration.
-Those integrations will consume this registry in subsequent stages, without adding AI or scheduled
-content-review jobs.
+Page update labels, canonical editorial schema and generated sitemap lastmod use this registry.
+Source lists retain their reference links and notes, without separate check-date labels.
+The administration screen will consume the same registry in a subsequent stage.

@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -176,7 +177,8 @@ describe("ten search-intent landing pages", () => {
       );
       expect(primary?.author?.name).toBe("Moshe Barak");
       expect(primary?.[index < 4 ? "url" : "mainEntityOfPage"]).toBe(CANONICAL_ORIGIN + path);
-      expect(primary?.datePublished).toBeUndefined();
+      expect(primary?.datePublished).toBe(getContentDates(path)?.publishedAt);
+      expect(primary?.dateModified).toBe(getContentDates(path)?.updatedAt);
       expect(JSON.stringify(schemas)).not.toMatch(
         /"(?:aggregateRating|review|offers)"|"@type":"(?:Product|FAQPage)"/,
       );

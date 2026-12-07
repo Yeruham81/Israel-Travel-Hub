@@ -34,7 +34,6 @@ import {
   isPublisherUrl,
   mosheBarakAuthor,
   travelGuidePaths,
-  TRAVEL_GUIDE_CHECK_DATE,
 } from "@/data/registry";
 import { readOutboundClicks } from "@/lib/outbound";
 import { repeatedPhotos } from "@/lib/photo-uniqueness";
@@ -131,7 +130,7 @@ describe("migrated practical guides", () => {
         const article = structured.find((item) => item["@type"] === "Article");
         expect(article).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -198,7 +197,7 @@ describe("migrated practical guides", () => {
         );
         expect(ld.find((item) => item["@type"] === "Article")).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         expect(ld.find((item) => item["@type"] === "FAQPage")?.mainEntity).toHaveLength(8);
@@ -237,7 +236,7 @@ describe("migrated practical guides", () => {
         );
         expect(structured.find((item) => item["@type"] === "Article")).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         expect(structured.find((item) => item["@type"] === "FAQPage")?.mainEntity).toHaveLength(10);
@@ -278,7 +277,7 @@ describe("migrated practical guides", () => {
         const article = structured.find((item) => item["@type"] === "Article");
         expect(article).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -328,7 +327,7 @@ describe("migrated practical guides", () => {
         const article = structured.find((item) => item["@type"] === "Article");
         expect(article).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -368,7 +367,7 @@ describe("migrated practical guides", () => {
         );
         expect(structured.find((item) => item["@type"] === "Article")).toMatchObject({
           headline: guide.title,
-          dateModified: guide.updatedAt,
+          dateModified: getContentDates(path)!.updatedAt,
           inLanguage: "en",
         });
         return;
@@ -465,7 +464,7 @@ describe("migrated practical guides", () => {
       const article = structured.find((item) => item["@type"] === "Article");
       expect(article).toMatchObject({
         headline: guide.title,
-        dateModified: guide.updatedAt || TRAVEL_GUIDE_CHECK_DATE,
+        dateModified: getContentDates(path)!.updatedAt,
         inLanguage: "en",
         author: { "@type": "Person", name: "Moshe Barak", sameAs: [mosheBarakAuthor.reviewsUrl] },
       });

@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { readFile } from "node:fs/promises";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
@@ -232,6 +233,8 @@ describe("generated XML sitemap and robots.txt", () => {
     const doc = new DOMParser().parseFromString(xml, "application/xml");
     expect(doc.querySelector("parsererror")).toBeNull();
     const urls = [...doc.getElementsByTagNameNS("*", "loc")].map((x) => x.textContent || "");
+    const lastmods = [...doc.getElementsByTagNameNS("*", "lastmod")].map((x) => x.textContent);
+    expect(lastmods).toEqual(paths.map((p) => getContentDates(p)?.updatedAt));
     expect(urls.map((u) => new URL(u).pathname)).toEqual(paths);
     const sitemapOrigin = new URL(urls[0]!).origin;
     expect(robots).toBe(buildRobots(sitemapOrigin));
