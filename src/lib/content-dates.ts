@@ -3,6 +3,7 @@ import registry from "@/data/content-dates.json";
 export type ContentDates = Readonly<{
   publishedAt: string;
   updatedAt: string;
+  lastReviewedAt: string | null;
   origin: "legacy" | "new";
   publicationSource: string;
 }>;
@@ -49,6 +50,13 @@ export function validateContentDates(
     if (record.updatedAt < record.publishedAt) errors.push("Update before publication: " + path);
     if (record.publishedAt > asOf || record.updatedAt > asOf) {
       errors.push("Future editorial date: " + path);
+    }
+    if (record.lastReviewedAt !== null) {
+      if (!isContentDate(record.lastReviewedAt)) {
+        errors.push("Invalid review date: " + path);
+      } else {
+        if (record.lastReviewedAt > asOf) errors.push("Future review date: " + path);
+      }
     }
     if (!["legacy", "new"].includes(record.origin) || !record.publicationSource.trim()) {
       errors.push("Missing publication provenance: " + path);

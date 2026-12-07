@@ -30,6 +30,28 @@ describe("canonical content dates", () => {
     expect(getContentDates("/travel-blog/best-hotels-in-eilat/")?.publishedAt).toBe("2026-12-06");
   });
 
+  it("keeps whole-page reviews independent of substantive updates", () => {
+    const record = getContentDates("/attractions/masada/")!;
+    expect(record.lastReviewedAt).toBe("2026-11-27");
+    expect(getContentDates("/")?.lastReviewedAt).toBe("2026-11-27");
+    expect(getContentDates("/")?.updatedAt).toBe("2026-12-06");
+    expect(getContentDates("/accommodation/eilat/")?.lastReviewedAt).toBeNull();
+    expect(
+      validateContentDates(
+        { "/": { ...record, lastReviewedAt: "2026-12-07" } },
+        ["/"],
+        "2026-12-07",
+      ),
+    ).toEqual([]);
+    expect(
+      validateContentDates(
+        { "/": { ...record, lastReviewedAt: "2026-12-08" } },
+        ["/"],
+        "2026-12-07",
+      ),
+    ).toContain("Future review date: /");
+  });
+
   it("does not guess dates for redirects, API routes or unknown paths", () => {
     expect(getContentDates("/attractions/masada")).toEqual(getContentDates("/attractions/masada/"));
     for (const path of [

@@ -45,7 +45,8 @@
     "No AI API, automatic review or public changes.",
     "Owner confirmed 2026-11-26 as first public release of the 47 launch-cohort new pages; five Eilat hotel pages first published 2026-12-06. Prelaunch authoring dates are not publication dates.",
     "All surviving legacy pages underwent substantial editorial revision before public launch, confirmed by owner; their minimum modification date is 2026-11-26. New pages use first publication as the minimum modification date. Subsequent published editorial changes require evidence; technical changes do not reset dates. Removed or consolidated legacy pages have no independent current modification date.",
-    "Page-specific substantive editorial review and deployed new content qualify; link-only navigation and button label changes do not independently reset the date. Keep deployed evidence separately from prelaunch configured dates."
+    "Page-specific substantive editorial review and deployed new content qualify; link-only navigation and button label changes do not independently reset the date. Keep deployed evidence separately from prelaunch configured dates.",
+    "Last reviewed is independent of published and updated dates; only a documented full-page review changes it. Partial edits, source checks and technical builds do not advance it. Leave unknown dates null."
   ],
   "counts": {
     "legacy": 73,
@@ -60,7 +61,9 @@
     "updateBaselines": 125,
     "legacyUpgradeConfirmed": 73,
     "editorialReviewDeployed": 120,
-    "updateDatesWithEvidence": 125
+    "updateDatesWithEvidence": 125,
+    "wholePageReviewDatesDocumented": 120,
+    "wholePageReviewDatesUnverified": 5
   },
   "pages": [
     {
@@ -98,7 +101,10 @@
           "deploymentRun": "47605165162",
           "reason": "New Eilat accommodation destination and visitor-facing information added"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/about-me/",
@@ -123,7 +129,10 @@
           "approvedChanges": 14,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/",
@@ -153,7 +162,10 @@
           "deploymentRun": "47605165162",
           "reason": "New Eilat accommodation destination and visitor-facing information added"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/dead-sea/",
@@ -177,7 +189,10 @@
           "approvedChanges": 4,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/dead-sea/family/",
@@ -201,7 +216,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/dead-sea/spa/",
@@ -225,7 +243,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/eilat/",
@@ -249,7 +270,10 @@
           "deploymentRun": "47605165162",
           "reason": "First publication"
         }
-      ]
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
     },
     {
       "path": "/accommodation/eilat/all-inclusive/",
@@ -273,7 +297,10 @@
           "deploymentRun": "47605165162",
           "reason": "First publication"
         }
-      ]
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
     },
     {
       "path": "/accommodation/eilat/family/",
@@ -297,7 +324,10 @@
           "deploymentRun": "47605165162",
           "reason": "First publication"
         }
-      ]
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
     },
     {
       "path": "/accommodation/eilat/luxury/",
@@ -321,7 +351,10 @@
           "deploymentRun": "47605165162",
           "reason": "First publication"
         }
-      ]
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
     },
     {
       "path": "/accommodation/haifa/",
@@ -345,7 +378,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/haifa/boutique/",
@@ -369,7 +405,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/haifa/family/",
@@ -393,7 +432,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/",
@@ -417,7 +459,10 @@
           "approvedChanges": 4,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/downtown/",
@@ -441,7 +486,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/east-jerusalem/",
@@ -465,7 +513,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/german-colony-baka/",
@@ -489,7 +540,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
@@ -513,7 +567,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/mamilla-king-david/",
@@ -537,7 +594,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/jerusalem/old-city/",
@@ -561,7 +621,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/",
@@ -585,7 +648,10 @@
           "approvedChanges": 4,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/beachfront/",
@@ -609,7 +675,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/dizengoff-city-center/",
@@ -633,7 +702,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/florentin/",
@@ -657,7 +729,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/jaffa/",
@@ -681,7 +756,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/kerem-hateimanim/",
@@ -705,7 +783,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/neve-tzedek/",
@@ -729,7 +810,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/old-north-port/",
@@ -753,7 +837,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tel-aviv/rothschild-boulevard/",
@@ -777,7 +864,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tiberias/",
@@ -801,7 +891,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tiberias/family/",
@@ -825,7 +918,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/accommodation/tiberias/luxury/",
@@ -849,7 +945,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/airport-transfers/",
@@ -874,7 +973,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/airport-transfers/ein-bokek/",
@@ -898,7 +1000,10 @@
           "approvedChanges": 10,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/airport-transfers/haifa/",
@@ -922,7 +1027,10 @@
           "approvedChanges": 11,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/airport-transfers/jerusalem/",
@@ -946,7 +1054,10 @@
           "approvedChanges": 9,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/airport-transfers/tel-aviv/",
@@ -970,7 +1081,10 @@
           "approvedChanges": 8,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/",
@@ -994,7 +1108,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/akko-acre/",
@@ -1019,7 +1136,10 @@
           "approvedChanges": 7,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/basilica-of-the-annunciation/",
@@ -1044,7 +1164,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/caesarea/",
@@ -1069,7 +1192,10 @@
           "approvedChanges": 3,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/capernaum/",
@@ -1094,7 +1220,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/dead-sea/",
@@ -1119,7 +1248,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/eilat/",
@@ -1144,7 +1276,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/ein-gedi/",
@@ -1169,7 +1304,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/haifa/",
@@ -1194,7 +1332,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/jaffa/",
@@ -1219,7 +1360,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45997750452"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/magdala/",
@@ -1244,7 +1388,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/masada/",
@@ -1269,7 +1416,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/mitzpe-ramon-crater/",
@@ -1294,7 +1444,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/mount-of-beatitudes/",
@@ -1319,7 +1472,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/mount-of-olives/",
@@ -1344,7 +1500,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/mount-precipice/",
@@ -1369,7 +1528,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/mount-tabor/",
@@ -1394,7 +1556,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/mount-zion/",
@@ -1419,7 +1584,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/old-city-jerusalem/",
@@ -1444,7 +1612,10 @@
           "approvedChanges": 4,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/qasr-el-yahud/",
@@ -1469,7 +1640,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/rosh-hanikra/",
@@ -1494,7 +1668,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/sea-of-galilee/",
@@ -1519,7 +1696,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/tabgha/",
@@ -1544,7 +1724,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/tel-megiddo/",
@@ -1569,7 +1752,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/via-dolorosa/",
@@ -1593,7 +1779,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/attractions/yardenit/",
@@ -1618,7 +1807,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/car-rental/",
@@ -1642,7 +1834,10 @@
           "approvedChanges": 8,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/privacy-policy/",
@@ -1680,7 +1875,10 @@
           "deploymentRun": "47254535945",
           "reason": "Consent receipt and retention disclosure"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/private-driver-in-israel/",
@@ -1705,7 +1903,10 @@
           "approvedChanges": 14,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/shore-excursions/",
@@ -1729,7 +1930,10 @@
           "approvedChanges": 8,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/shore-excursions/ashdod/",
@@ -1754,7 +1958,10 @@
           "approvedChanges": 10,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/shore-excursions/haifa/",
@@ -1779,7 +1986,10 @@
           "approvedChanges": 10,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/terms-of-use/",
@@ -1805,7 +2015,10 @@
           "approvedChanges": 14,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/",
@@ -1829,7 +2042,10 @@
           "approvedChanges": 4,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/bethlehem-jericho-jordan-river/",
@@ -1853,7 +2069,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/caesarea-haifa-acre/",
@@ -1877,7 +2096,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/eilat-red-sea/",
@@ -1901,7 +2123,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/food-market-tours/",
@@ -1925,7 +2150,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/golan-heights/",
@@ -1949,7 +2177,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/jerusalem/",
@@ -1973,7 +2204,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/masada-dead-sea/",
@@ -1997,7 +2231,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/nazareth-sea-of-galilee/",
@@ -2021,7 +2258,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/negev-desert-ramon-crater/",
@@ -2045,7 +2285,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/tours/tel-aviv-jaffa/",
@@ -2069,7 +2312,10 @@
           "approvedChanges": 5,
           "deploymentRun": "46012208418"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/",
@@ -2100,7 +2346,10 @@
           "deploymentRun": "47605165162",
           "reason": "New Eilat editorial guide added to guide directory"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/attractions-in-tel-aviv/",
@@ -2125,7 +2374,10 @@
           "approvedChanges": 8,
           "deploymentRun": "45997750452"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/baptism-in-the-jordan-river/",
@@ -2150,7 +2402,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/beaches-in-tel-aviv/",
@@ -2175,7 +2430,10 @@
           "approvedChanges": 7,
           "deploymentRun": "45997750452"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-arrival-tips/",
@@ -2200,7 +2458,10 @@
           "approvedChanges": 7,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-taxis/",
@@ -2224,7 +2485,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-ein-bokek/",
@@ -2249,7 +2513,10 @@
           "approvedChanges": 8,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-haifa/",
@@ -2274,7 +2541,10 @@
           "approvedChanges": 7,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-jerusalem/",
@@ -2299,7 +2569,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-tel-aviv/",
@@ -2324,7 +2597,10 @@
           "approvedChanges": 8,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/best-dead-sea-hotels/",
@@ -2349,7 +2625,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/best-esim-for-israel/",
@@ -2374,7 +2653,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/best-hotels-in-eilat/",
@@ -2404,7 +2686,10 @@
           "deploymentRun": "47612959594",
           "reason": "Editorial guide copy refined"
         }
-      ]
+      ],
+      "lastReviewedAt": null,
+      "reviewSource": null,
+      "reviewStatus": "whole-page review date not independently verified"
     },
     {
       "path": "/travel-blog/best-hotels-in-haifa/",
@@ -2429,7 +2714,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/best-hotels-in-tiberias/",
@@ -2454,7 +2742,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/best-time-to-visit-israel/",
@@ -2479,7 +2770,10 @@
           "approvedChanges": 8,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/calendar-of-events/",
@@ -2504,7 +2798,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/christian-tours-in-israel/",
@@ -2529,7 +2826,10 @@
           "approvedChanges": 8,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/churches-in-jerusalem/",
@@ -2554,7 +2854,10 @@
           "approvedChanges": 15,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/dead-sea-attractions/",
@@ -2579,7 +2882,10 @@
           "approvedChanges": 7,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/from-ben-gurion-airport-on-shabbat/",
@@ -2604,7 +2910,10 @@
           "approvedChanges": 9,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/getting-around-israel/",
@@ -2629,7 +2938,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/getting-around-tel-aviv/",
@@ -2654,7 +2966,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/israel-itinerary-10-days/",
@@ -2679,7 +2994,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45989167383"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/israel-itinerary-3-days/",
@@ -2704,7 +3022,10 @@
           "approvedChanges": 7,
           "deploymentRun": "45989167383"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/israel-itinerary-5-days/",
@@ -2729,7 +3050,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45989167383"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/israel-itinerary-7-days/",
@@ -2754,7 +3078,10 @@
           "approvedChanges": 6,
           "deploymentRun": "45989167383"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/israel-tours-for-seniors/",
@@ -2779,7 +3106,10 @@
           "approvedChanges": 9,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/israel-travel-tips/",
@@ -2804,7 +3134,10 @@
           "approvedChanges": 9,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/jerusalem-to-bethlehem/",
@@ -2829,7 +3162,10 @@
           "approvedChanges": 8,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/jerusalem-to-the-dead-sea/",
@@ -2854,7 +3190,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46005094248"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/jerusalem-travel-guide/",
@@ -2879,7 +3218,10 @@
           "approvedChanges": 8,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/museums-in-haifa/",
@@ -2904,7 +3246,10 @@
           "approvedChanges": 10,
           "deploymentRun": "45999080007"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/museums-in-jerusalem/",
@@ -2929,7 +3274,10 @@
           "approvedChanges": 9,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/museums-in-tel-aviv/",
@@ -2954,7 +3302,10 @@
           "approvedChanges": 9,
           "deploymentRun": "45997750452"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/sherut-in-israel/",
@@ -2979,7 +3330,10 @@
           "approvedChanges": 5,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/shopping-in-jerusalem/",
@@ -3004,7 +3358,10 @@
           "approvedChanges": 10,
           "deploymentRun": "45996461186"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/taxi-fares-in-israel/",
@@ -3028,7 +3385,10 @@
           "approvedChanges": 4,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/taxis-in-israel/",
@@ -3053,7 +3413,10 @@
           "approvedChanges": 4,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/top-10-things-to-do-in-israel/",
@@ -3078,7 +3441,10 @@
           "approvedChanges": 9,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/uber-in-israel/",
@@ -3103,7 +3469,10 @@
           "approvedChanges": 4,
           "deploymentRun": "45987507167"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/what-to-eat-in-israel/",
@@ -3128,7 +3497,10 @@
           "approvedChanges": 9,
           "deploymentRun": "46014288693"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/where-to-stay-in-jerusalem/",
@@ -3153,7 +3525,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     },
     {
       "path": "/travel-blog/where-to-stay-in-tel-aviv/",
@@ -3178,7 +3553,10 @@
           "approvedChanges": 6,
           "deploymentRun": "46008764999"
         }
-      ]
+      ],
+      "lastReviewedAt": "2026-11-27",
+      "reviewSource": "documented-whole-page-editorial-review-2026-11-27",
+      "reviewStatus": "documented"
     }
   ],
   "unmappedLegacy": [

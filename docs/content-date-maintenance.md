@@ -1,7 +1,7 @@
 # Editorial content dates
 
-`src/data/content-dates.json` is the canonical editable registry of publication and substantive
-update dates for public content. It is initialized from the approved historical inventory in
+`src/data/content-dates.json` is the canonical editable registry of publication, substantive
+update and whole-page review dates for public content. It is initialized from the approved historical inventory in
 `docs/content-date-inventory.json`; that file is an evidence snapshot, not a second live registry.
 The TypeScript reader in `src/lib/content-dates.ts` supplies typed route lookups and validation.
 
@@ -9,9 +9,13 @@ The TypeScript reader in `src/lib/content-dates.ts` supplies typed route lookups
 
 - Keep original publication dates for direct continuations, including rewritten or relocated guides.
 - Use the first public release date for genuinely new content, not a draft or commit timestamp.
-- Review the entire page as one editorial unit. Change its single update date when substantive
-  revisions are published; do not maintain independent fact, price, or source-check dates.
-  Verify the actual deployment date and correct it if necessary.
+- Review the entire page as one editorial unit. Set `lastReviewedAt` when a comprehensive review
+  is completed, even if no change is needed. Leave it null if the date is unknown. Do not maintain
+  independent fact, price, or source-check dates.
+- Change `updatedAt` only when substantive revisions are published. A partial edit does not imply
+  a full-page review. Verify the actual deployment date and correct it if necessary.
+- A review without a substantive update does not change Schema dateModified or sitemap lastmod.
+  The administration screen must display all three dates, including an unknown review status.
 - Do not change dates for image compression, layout, dependency updates, security fixes, tracking,
   shared UI labels, or unchanged data refactoring. Do not use filesystem timestamps or build dates.
 - Add a date record for every new canonical route; remove a record when a page ceases to exist.

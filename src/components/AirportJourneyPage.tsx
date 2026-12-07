@@ -1051,9 +1051,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
             {g.intro}
           </p>
           {!focusedLayout && (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Approximate distance: {g.distance}
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">Approximate distance: {g.distance}</p>
           )}
           <PageUpdated path={g.path} />
         </GuideHeroLayout>
