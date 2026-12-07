@@ -126,5 +126,5 @@ function render_analytics_acquisition(PDO $pdo,array $sources,string $from,strin
     foreach ($reports as $key=>[$title,$current,$previous]) render_analytics_breakdown($title,
         $current['metrics']['reports'][$key]??null,$previous['metrics']['reports'][$key]??null,$compareRows);
     ?></div><?php
-    if (!$base||!$extra): ?><p class="small-muted">Use Refresh selected period for core breakdowns and Refresh acquisition &amp; audience for additional reports. No external API is called on page load.</p><?php endif;
+    if (!$base||!$extra): ?><p class="small-muted">Use Refresh selected period for core breakdowns and Refresh acquisition &amp; audience for additional reports.</p><?php endif;
 }
