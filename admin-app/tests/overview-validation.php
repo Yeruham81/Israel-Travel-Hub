@@ -101,3 +101,45 @@ $called=[];$readers=['inbox'=>static function()use(&$called){$called[]='inbox';r
 $limited=overview_collect(['role'=>'owner'],[],$now,$readers,['inbox']);
 overview_check($called===['inbox']&&array_keys($limited['sections'])===['inbox'],'Unused modules are not loaded');
 echo "PASS: Overview performance cards, settled comparisons, zero/missing data and restricted rendering\n";
+
+
+// Stage 3: module summaries remain compact, scope-safe and independent of one another.
+require_once __DIR__.'/../private/src/OverviewSummaries.php';
+$at=$now->getTimestamp();
+$links=ITH\Admin\overview_link_summary(['scanned_at'=>$at-60,'sources'=>['/'=>['/old/','/broken/','/pending/']],
+    'targets'=>['/old/'=>['code'=>404,'checked_at'=>$at-172801],'/broken/'=>['code'=>410,'checked_at'=>$at-30],'/pending/'=>null]],['/'],$at);
+overview_check($links['state']==='partial'&&$links['data']['states']['broken']===1&&$links['data']['states']['stale']===1&&$links['data']['states']['unchecked']===1,'SEO counts only current distinct target observations');
+overview_check(ITH\Admin\overview_link_summary(null,['/'],$at)['state']==='unknown','Absent link scan is unknown');
+overview_check(ITH\Admin\overview_link_summary(['scanned_at'=>$at-172801],['/'],$at)['state']==='unknown','Old graph is unknown');
+$makeReport=static fn($source,$label,$totals,$currencies=[])=>overview_result('available',['source'=>$source,'label'=>$label,
+    'summary'=>['data'=>7,'days'=>7,'totals'=>$totals,'currencies'=>$currencies]])+['source'=>$source];
+$affiliate=overview_result('partial',['from'=>'2026-12-02','to'=>'2026-12-08','reports'=>[
+    $makeReport('tp-stats','TP',['redirects_count'=>'12','paid_profit_usd_sum'=>'10.5','processing_profit_usd_sum'=>'2']),
+    $makeReport('awin-performance','Awin · regional traffic (GB)',['clicks'=>'8']),
+    $makeReport('awin-performance','Awin · regional traffic (US)',['clicks'=>'13']),
+    $makeReport('awin-transactions','Awin',['approved_count'=>'2','pending_count'=>'1'],['EUR'=>['approved'=>'5.75','pending'=>'1.1'],'USD'=>['approved'=>'2.5','pending'=>'0']]),
+    overview_result('unknown')+['source'=>'cj'],
+]]);
+$seo=overview_result('partial',['pages'=>100,'metadata'=>overview_result('partial',['missing'=>1,'noindex'=>0,'unread'=>2]),'links'=>$links,
+    'index'=>overview_result('partial',['indexed'=>70,'excluded'=>5,'error'=>2,'unknown'=>3,'unchecked'=>10,'stale'=>10])]);
+$content=overview_result('available',['pages'=>100,'published_this_month'=>4,'updated_this_month'=>5,'reviewed_this_month'=>6,'review_not_recorded'=>12]);
+$consents=overview_result('available',['totals'=>['total'=>10,'classified'=>8,'unknown'=>2,'accept_all'=>4,'essential_only'=>3,'custom'=>1]]);
+$inbox=overview_result('available',['counts'=>['selected'=>1,'today'=>0,'total'=>8],'recent'=>[['id'=>42,'subject'=>'<script>fixture</script>','received_at'=>'2026-12-07 08:00:00']]]);
+ob_start();ITH\Admin\render_overview_summaries(['range'=>$range,'sections'=>compact('inbox','affiliate','seo','content','consents')]);$summary=ob_get_clean();
+foreach(['overview-messages','overview-affiliate','overview-seo','overview-content','overview-consents','Messages today','Recent enquiries','Review not recorded','Google indexing','Broken internal targets','Unclassified choices'] as $label)
+    overview_check(str_contains($summary,$label),'Summary includes '.$label);
+overview_check(str_contains($summary,'id=42')&&str_contains($summary,'&lt;script&gt;fixture&lt;/script&gt;')&&!str_contains($summary,'<script>fixture</script>'),'Recent messages link safely and escape subject');
+overview_check(str_contains($summary,'Travelpayouts · website project')&&str_contains($summary,'Awin · publisher transactions')&&str_contains($summary,'regional traffic (GB)')&&str_contains($summary,'regional traffic (US)'),'Separate provider and regional scopes');
+overview_check(str_contains($summary,'Approved commission · EUR')&&str_contains($summary,'Approved commission · USD')&&str_contains($summary,'5.75')&&str_contains($summary,'2.5'),'Currencies are not combined');
+overview_check(str_contains($summary,'Internal link coverage incomplete.')&&str_contains($summary,'Metadata coverage incomplete.')&&str_contains($summary,'Index coverage incomplete.'),'Partial SEO coverage visible');
+overview_check(str_contains($summary,'50.0%')&&str_contains($summary,'37.5%')&&str_contains($summary,'12.5%')&&str_contains($summary,'Rates use classified choices only.'),'Consent denominator excludes unclassified choices');
+overview_check(str_contains($summary,'page=consents&amp;range=custom&amp;from=2026-12-02&amp;to=2026-12-08')&&str_contains($summary,'page=content&amp;review=unknown')&&str_contains($summary,'status=link_broken'),'Summary destinations preserve appropriate filters');
+ob_start();ITH\Admin\render_overview_summaries(['range'=>$range,'sections'=>['inbox'=>$inbox,'consents'=>overview_result('unknown')]]);$limitedHtml=ob_get_clean();
+overview_check(str_contains($limitedHtml,'Consent data unavailable.')&&!str_contains($limitedHtml,'overview-seo')&&!str_contains($limitedHtml,'overview-affiliate')&&!str_contains($limitedHtml,'overview-content'),'Restricted or unavailable summaries do not leak data');
+$noIndex=$seo;unset($noIndex['data']['index']);
+ob_start();ITH\Admin\render_overview_seo($noIndex);$noIndexHtml=ob_get_clean();
+overview_check(!str_contains($noIndexHtml,'Google indexing'),'SEO without owner-only index access does not render that section');
+$empty=overview_result('available',['totals'=>['total'=>0,'classified'=>0,'unknown'=>0,'accept_all'=>0,'essential_only'=>0,'custom'=>0]]);
+ob_start();ITH\Admin\render_overview_consent($empty,$range);$emptyHtml=ob_get_clean();
+overview_check(str_contains($emptyHtml,'No classified choices recorded.')&&!str_contains($emptyHtml,'overview-consent-bar')&&!str_contains($emptyHtml,'0.0%'),'No choices is not a measured consent rate');
+echo "PASS: Overview module cards, independent currencies, SEO freshness, consent denominator and restricted rendering\n";
