@@ -171,7 +171,7 @@ function render_affiliate_partner_table(array $entry,array $catalog,array $optio
         <?php else: foreach (['approved','pending','declined','deleted'] as $state): ?><td><?=escape(affiliate_partner_cell($m[$state.'_count']??null))?></td><?php endforeach; ?>
         <td><?php foreach ($m['commission_by_currency']??[] as $currency=>$states): ?><details><summary><?=escape($currency.' · '.affiliate_partner_cell($states['approved']??null).' approved')?></summary><?php foreach ($states as $state=>$amount): ?><div><?=escape(ucfirst($state).': '.affiliate_partner_cell($amount))?></div><?php endforeach; ?></details><?php endforeach; ?></td>
         <?php endif; ?></tr><?php endforeach; ?></tbody></table></div>
-    <?php if (count($rows)>100): ?><p class="small-muted">Showing first 100 matches. Search by name or ID to find another partner.</p><?php endif; ?></section><?php
+    <?php if (count($rows)>100): ?><p class="small-muted">Showing first 100 matches.</p><?php endif; ?></section><?php
 }
 function render_affiliate_partners(PDO $pdo,array $sources,string $from,string $to,?array $compare,array $options,DateTimeImmutable $now): void {
     $entries=affiliate_partner_load($pdo,$sources,$from,$to,$now);
@@ -184,7 +184,7 @@ function render_affiliate_partners(PDO $pdo,array $sources,string $from,string $
       <label>Category<select name="category"><?php foreach (['all'=>'All']+affiliate_partner_categories() as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['category']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
       <label>Sort<select name="sort"><?php foreach (['clicks'=>'Clicks','actions'=>'Actions / transactions','commission'=>'Paid profit (TP)','pending'=>'Processing / pending','cancelled'=>'Cancelled / declined','epc'=>'EPC (TP)','name'=>'Name'] as $k=>$v): ?><option value="<?=escape($k)?>" <?=$options['sort']===$k?'selected':''?>><?=escape($v)?></option><?php endforeach; ?></select></label>
       <label>Partner or ID<input name="partner" maxlength="80" value="<?=escape($options['partner'])?>"></label><button class="secondary" type="submit">Apply</button>
-    </form><p class="small-muted">Only saved reports are read. A missing partner row is not evidence of zero activity. Names without a verified mapping appear as IDs. Incomplete periods and provisional recent dates do not show comparison changes.</p></section><?php
+    </form><p class="small-muted">Missing rows are not measured zeros. Comparisons require complete, settled periods.</p></section><?php
     $stable=$to<$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->modify('-1 day')->format('Y-m-d');
     $days=count(analytics_chart_dates($from,$to));
     foreach (['tp'=>['tp-detail'],'awin'=>['awin-partner-detail','awin-sales-detail']] as $network=>$kinds) {
