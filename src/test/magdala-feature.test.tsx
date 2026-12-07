@@ -26,8 +26,8 @@ describe("Magdala individual attraction guide upgrade", () => {
     expect(travelGuides.magdala.updatedAt).toBe(site.updatedAt);
     expect(travelGuides.magdala.title).toBe(content.title);
     expect(travelGuides.magdala.description).toBe(site.description);
-    const articleDates = travelGuideMeta("magdala").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = travelGuideMeta("magdala")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

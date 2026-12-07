@@ -25,8 +25,8 @@ describe("Yardenit individual attraction upgrade", () => {
     );
     expect(travelGuides.yardenit.updatedAt).toBe(site.updatedAt);
     expect(travelGuides.yardenit.title).toBe(content.title);
-    const articleDates = travelGuideMeta("yardenit").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = travelGuideMeta("yardenit")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

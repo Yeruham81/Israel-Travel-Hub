@@ -23,8 +23,8 @@ describe("Mount Tabor individual attraction guide", () => {
     expect(attractionGuides["mount-tabor"].highlights).toHaveLength(0);
     expect(attractionGuides["mount-tabor"].arrival).toHaveLength(0);
     expect(attractionGuides["mount-tabor"].faqs).toHaveLength(0);
-    const articleDates = attractionMeta("mount-tabor").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = attractionMeta("mount-tabor")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

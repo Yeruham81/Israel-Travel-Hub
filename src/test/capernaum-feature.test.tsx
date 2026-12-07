@@ -35,8 +35,8 @@ describe("Capernaum as the first reusable individual-attraction guide", () => {
     expect(attractionGuides.capernaum.arrival).toHaveLength(0);
     expect(attractionGuides.capernaum.planning).toHaveLength(0);
     expect(attractionGuides.capernaum.faqs).toHaveLength(0);
-    const articleDates = attractionMeta("capernaum").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = attractionMeta("capernaum")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

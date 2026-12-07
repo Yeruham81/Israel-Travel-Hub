@@ -33,8 +33,8 @@ describe("Tabgha visitor guide follows the individual-attraction template", () =
     expect(attractionGuides.tabgha.arrival).toHaveLength(0);
     expect(attractionGuides.tabgha.planning).toHaveLength(0);
     expect(attractionGuides.tabgha.faqs).toHaveLength(0);
-    const articleDates = attractionMeta("tabgha").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = attractionMeta("tabgha")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

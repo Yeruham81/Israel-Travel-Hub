@@ -40,8 +40,8 @@ describe("Mount Precipice attraction guide", () => {
       .scripts.map((script) => JSON.parse(script.children as string))
       .find((script) => script["@type"] === "Article");
     expect(articleMetadata.citation).toEqual(citations);
-    const articleDates = travelGuideMeta("precipice").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = travelGuideMeta("precipice")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

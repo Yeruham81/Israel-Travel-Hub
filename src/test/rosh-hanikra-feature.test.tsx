@@ -28,8 +28,8 @@ describe("Rosh Hanikra attraction guide", () => {
     expect(attractionGuides["rosh-hanikra"].highlights).toHaveLength(0);
     expect(attractionGuides["rosh-hanikra"].arrival).toHaveLength(0);
     expect(attractionGuides["rosh-hanikra"].faqs).toHaveLength(0);
-    const articleDates = attractionMeta("rosh-hanikra").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = attractionMeta("rosh-hanikra")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,

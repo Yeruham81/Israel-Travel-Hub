@@ -26,8 +26,8 @@ describe("Mount of Beatitudes individual attraction upgrade", () => {
     expect(attractionGuides["mount-of-beatitudes"].arrival).toHaveLength(0);
     expect(attractionGuides["mount-of-beatitudes"].planning).toHaveLength(0);
     expect(attractionGuides["mount-of-beatitudes"].faqs).toHaveLength(0);
-    const articleDates = attractionMeta("mount-of-beatitudes").scripts
-      .map((script) => JSON.parse(script.children as string))
+    const articleDates = attractionMeta("mount-of-beatitudes")
+      .scripts.map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
     expect(articleDates).toMatchObject({
       datePublished: getContentDates(String(content.path))!.publishedAt,
