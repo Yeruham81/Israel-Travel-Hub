@@ -13,3 +13,9 @@ The list is read-only; edit dates together with editorial work in GitHub. Use th
 process to publish changes. No database migration or extra credentials are needed. Owner and admin
 roles may view and export the filtered list. Unknown reviews are displayed as Not recorded and
 are blank in CSV. They sort first when sorting by last review, regardless of direction.
+
+Freshness is calculated at request time from calendar dates in Asia/Jerusalem: 0–90,
+91–180, and over 180 days, plus missing review dates. The review summary cards filter the
+list and respect the search and category; date-type and age filters also apply to CSV export.
+Age indicators are maintenance priorities, not assertions that information is incorrect.
+No new date fields, background tasks, or database changes are required.
