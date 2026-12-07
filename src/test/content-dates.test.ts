@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { collectSitemapPaths } from "../../scripts/generate-sitemap.mjs";
-import { contentDates, getContentDates, isContentDate, validateContentDates } from "@/lib/content-dates";
+import {
+  contentDates,
+  getContentDates,
+  isContentDate,
+  validateContentDates,
+} from "@/lib/content-dates";
 
 const asOf = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
 
