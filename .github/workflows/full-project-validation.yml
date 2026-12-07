@@ -34,7 +34,9 @@ jobs:
         run: python3 scripts/verify-retired-domain.py
 
       - name: Test deployment storage maintenance in isolated fixtures
-        run: python3 scripts/test-deployment-storage.py
+        run: |
+          python3 scripts/test-deployment-storage.py
+          python3 scripts/test-audit-deployment-assets.py
 
       - name: Test security release manifests in isolated fixtures
         run: python3 scripts/test-security-manifest.py
