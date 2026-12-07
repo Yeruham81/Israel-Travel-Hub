@@ -548,3 +548,19 @@ async function refreshFarePanel() {
   }
 }
 scheduleFareRefresh();
+
+
+// Keep direct links to automation sections usable while tables are collapsed.
+function openLinkedJobSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  let section = target.closest('details.job-fold');
+  if (!section) return;
+  while (section) {
+    section.open = true;
+    section = section.parentElement?.closest('details.job-fold');
+  }
+  target.scrollIntoView({block: 'start'});
+}
+openLinkedJobSection();
+window.addEventListener('hashchange', openLinkedJobSection);
