@@ -1,6 +1,8 @@
 name: Hostinger asset inventory (read-only)
 
 on:
+  schedule:
+    - cron: "17 3 * * 1"
   workflow_dispatch:
     inputs:
       review_days:
@@ -24,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
-      REVIEW_DAYS: ${{ inputs.review_days }}
+      REVIEW_DAYS: ${{ inputs.review_days || '7' }}
       GH_TOKEN: ${{ github.token }}
       HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
       HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}

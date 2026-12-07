@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import tempfile
 import time
 
 KEEP = 3
@@ -42,6 +43,52 @@ def atomic_json(path, obj):
     with temp.open("x") as out:
         json.dump(obj, out, sort_keys=True)
     temp.replace(path)
+
+
+BASELINE = ".asset-history-protected.json"
+
+
+def historical_assets(root, initialize=False):
+    """Immutable protection for pre-policy names; missing baseline never permits deletion."""
+    backups = root.parent / "deployment-backups"
+    assets = root / "assets"
+    if any(p.is_symlink() or not p.is_dir() for p in (backups, assets)):
+        raise ValueError("unsafe historical inventory directory")
+    path = backups / BASELINE
+    if os.path.lexists(path):
+        if not regular(path):
+            raise ValueError("unsafe historical inventory")
+        data = json.loads(path.read_text())
+        if (not isinstance(data, dict) or data.get("version") != 1
+                or not isinstance(data.get("names"), list)
+                or any(not isinstance(n, str) or n in {".", ".."}
+                       or not SAFE_NAME.fullmatch(n) for n in data["names"])):
+            raise ValueError("invalid historical inventory")
+        return set(data["names"]), True
+
+    names = {p.name for p in assets.iterdir() if SAFE_NAME.fullmatch(p.name)}
+    # Also protect historical catalog names that may temporarily be absent.
+    catalog = backups / ".asset-catalog.json"
+    if os.path.lexists(catalog):
+        if not regular(catalog):
+            raise ValueError("unsafe historical catalog")
+        data = json.loads(catalog.read_text())
+        if not isinstance(data, dict) or any(
+                not SAFE_NAME.fullmatch(n) or n in {".", ".."} for n in data):
+            raise ValueError("invalid historical catalog")
+        names.update(data)
+    if initialize:
+        # Publish atomically without replacing any existing protection file.
+        with tempfile.NamedTemporaryFile(mode="w", dir=backups, prefix=".history-", delete=False) as out:
+            temp = Path(out.name)
+            try:
+                json.dump({"version": 1, "names": sorted(names)}, out)
+                out.flush()
+                os.fsync(out.fileno())
+                os.link(temp, path)
+            finally:
+                temp.unlink()
+    return names, initialize
 
 
 def verified_root(webroot):
@@ -98,28 +145,33 @@ def maintain_verified(root, run, now, dry_run=False):
     else:
         catalog = {}
 
+    historical, baseline_ready = historical_assets(root, initialize=not dry_run)
+    protected.update(historical)
+
     # Track the last time a file was part of a successful build, not only mtime.
     for n in current:
         catalog[n] = now
-    families = {(m.group(1), m.group(2)) for n in current if (m := HASHED.fullmatch(n))}
     candidates = set()
     candidate_stats = {}
+    historical_count = historical_bytes = future_count = future_bytes = 0
     for p in assets.iterdir():
         n = p.name
         m = HASHED.fullmatch(n)
-        if not m or not regular(p) or n in protected:
+        if not regular(p):
             continue
         info = p.stat()
+        if n in historical:
+            historical_count += 1
+            historical_bytes += info.st_size
+        else:
+            future_count += 1
+            future_bytes += info.st_size
+        if not m or n in protected:
+            continue
         if info.st_nlink != 1:
             continue
-        if n in catalog:
-            eligible = now - max(catalog[n], info.st_mtime) >= GRACE
-        else:
-            # Bootstrap existing generated JS/CSS only if a current sibling
-            # confirms its filename family. Never infer ownership of images.
-            eligible = (m.group(2) in {"js", "mjs", "css"}
-                        and (m.group(1), m.group(2)) in families
-                        and now - info.st_mtime >= GRACE)
+        # Only assets observed in a successful post-baseline build are eligible.
+        eligible = (n in catalog and now - max(catalog[n], info.st_mtime) >= GRACE)
         if eligible:
             candidates.add(n)
             candidate_stats[n] = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
@@ -172,6 +224,12 @@ def maintain_verified(root, run, now, dry_run=False):
     if dry_run:
         return {
             "status": "dry_run_complete",
+            "historical_baseline_initialized": baseline_ready,
+            "historical_protected_names": len(historical),
+            "historical_assets_present": historical_count,
+            "historical_asset_bytes": historical_bytes,
+            "post_baseline_assets_present": future_count,
+            "post_baseline_asset_bytes": future_bytes,
             "automatic_cleanup_grace_days": GRACE // 86400,
             "retained_generations": len(retained),
             "eligible_assets": len(candidates),
@@ -216,6 +274,7 @@ def preview_verified(root, now):
     approved = private / "security-static.json"
     pending = private / "security-static.pending"
     catalog = backups / ".asset-catalog.json"
+    baseline = backups / BASELINE
 
     def snapshot():
         if os.path.lexists(pending) or not regular(approved):
@@ -232,7 +291,10 @@ def preview_verified(root, now):
         inventories = tuple((p.name, frozenset(manifest(p / ".asset-manifest"))) for p in retained)
         if os.path.lexists(catalog) and not regular(catalog):
             raise ValueError("unsafe catalog")
-        return approved.read_bytes(), inventories, catalog.read_bytes() if regular(catalog) else None
+        if os.path.lexists(baseline) and not regular(baseline):
+            raise ValueError("unsafe historical inventory")
+        return (approved.read_bytes(), inventories, catalog.read_bytes() if regular(catalog) else None,
+                baseline.read_bytes() if regular(baseline) else None)
 
     before = snapshot()
     release = json.loads(before[0])
@@ -254,8 +316,12 @@ def preview_verified(root, now):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        sys.exit("usage: maintain-deployment-storage.py WEBROOT RUN-ID-ATTEMPT|--dry-run")
-    if sys.argv[2] == "--dry-run":
+        sys.exit("usage: maintain-deployment-storage.py WEBROOT RUN-ID-ATTEMPT|--dry-run|--initialize-history")
+    if sys.argv[2] == "--initialize-history":
+        root = verified_root(sys.argv[1])
+        names, initialized = historical_assets(root, initialize=True)
+        print(json.dumps({"historical_baseline_initialized": initialized, "protected_names": len(names)}))
+    elif sys.argv[2] == "--dry-run":
         root = verified_root(sys.argv[1])
         print(json.dumps(preview_verified(root, time.time()), indent=2, sort_keys=True))
     else:

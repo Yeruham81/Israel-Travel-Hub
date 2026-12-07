@@ -201,6 +201,9 @@ jobs:
           if [[ "$DRY_RUN" == "false" ]]; then
             ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
               "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "python3 -c 'import sys; assert sys.version_info >= (3, 8)' && test ! -L '$BACKUP_ROOT' && umask 077 && mkdir -p '$BACKUP_ROOT' && mkdir '$BACKUP_DIR'"
+            # Freeze all pre-policy asset names before the first actual upload.
+            ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "umask 077 && python3 - '${HOSTINGER_REMOTE_PATH%/}' --initialize-history" < scripts/maintain-deployment-storage.py
             # Invalidate the private deployed-commit marker before updating public files.
             private_dir="$(dirname "$HOSTINGER_REMOTE_PATH")/private-admin"
             ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
