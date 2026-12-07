@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { sourceFragment, sourceIndex } from "@/test-utils/source-fragment";
 import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
@@ -43,7 +44,8 @@ describe("Basilica of the Annunciation attraction guide", () => {
       .scripts.map((script) => JSON.parse(script.children as string))
       .find((script) => script["@type"] === "Article");
     expect(jsonLd.citation).toEqual(citations);
-    expect(jsonLd.dateModified).toBe("2026-11-17");
+    expect(jsonLd.dateModified).toBe(getContentDates(String(content.path))!.updatedAt);
+    expect(jsonLd.datePublished).toBe(getContentDates(String(content.path))!.publishedAt);
     expect(attractionHubCards.filter((c) => String(c.to) === String(content.path))).toHaveLength(1);
     expect(shell).toMatch(sourceFragment('["contact", "Contact me"]'));
     expect(shell.split("<HomeContactForm").length - 1).toBe(1);

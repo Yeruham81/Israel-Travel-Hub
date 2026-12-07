@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { mountBeatitudesDestinationContent as content } from "@/components/MountBeatitudesAttractionPage";
@@ -25,7 +26,13 @@ describe("Mount of Beatitudes individual attraction upgrade", () => {
     expect(attractionGuides["mount-of-beatitudes"].arrival).toHaveLength(0);
     expect(attractionGuides["mount-of-beatitudes"].planning).toHaveLength(0);
     expect(attractionGuides["mount-of-beatitudes"].faqs).toHaveLength(0);
-    expect(JSON.stringify(attractionMeta("mount-of-beatitudes").scripts)).toContain("2026-11-17");
+    const articleDates = attractionMeta("mount-of-beatitudes").scripts
+      .map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     expect(attractionHubCards.filter((c) => String(c.to) === String(content.path))).toHaveLength(1);
   });
 

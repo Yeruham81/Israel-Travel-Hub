@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { mountOlivesDestinationContent as content } from "@/components/MountOlivesAttractionPage";
@@ -29,7 +30,8 @@ describe("Mount of Olives upgraded attraction guide", () => {
     const article = meta.scripts
       .map((script) => JSON.parse(script.children as string))
       .find((schema) => schema["@type"] === "Article");
-    expect(article.dateModified).toBe(mountOlivesSite.updatedAt);
+    expect(article.dateModified).toBe(getContentDates(String(content.path))!.updatedAt);
+    expect(article.datePublished).toBe(getContentDates(String(content.path))!.publishedAt);
     expect(article.citation).toEqual(content.sources.map((source) => source.url));
     expect(article.citation).not.toContain(mountOlivesSite.official.moovit);
   });

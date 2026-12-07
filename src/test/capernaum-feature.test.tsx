@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { sourceFragment, sourceIndex } from "@/test-utils/source-fragment";
 import { describe, expect, it } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
@@ -34,7 +35,13 @@ describe("Capernaum as the first reusable individual-attraction guide", () => {
     expect(attractionGuides.capernaum.arrival).toHaveLength(0);
     expect(attractionGuides.capernaum.planning).toHaveLength(0);
     expect(attractionGuides.capernaum.faqs).toHaveLength(0);
-    expect(JSON.stringify(attractionMeta("capernaum").scripts)).toContain("2026-11-16");
+    const articleDates = attractionMeta("capernaum").scripts
+      .map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     expect(attractionHubCards.filter((card) => card.to === content.path)).toHaveLength(1);
   });
 
