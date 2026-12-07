@@ -129,26 +129,28 @@ function render_consent_health(array $user,array $query): void {
         ['Expired records',$storage===null?'unknown':($storage['expired']||$storage['expired_rate']?'warning':'healthy'),$storage===null?'Unavailable':($storage['expired']||$storage['expired_rate']?'Expired consent receipts or rate-limit hashes remain':'No expired receipts or rate-limit hashes found at check time')],
         ['Consent regression tests',$audit['status'],$audit['note']],
     ];
-    ?><section class="panel" id="consent-health"><div class="panel-heading"><h2>Integration status</h2>
+        $attention=count(array_filter($rows,static fn($row)=>in_array($row[1],['failed','warning'],true)));
+    $unknown=count(array_filter($rows,static fn($row)=>in_array($row[1],['unknown','not_configured'],true)));
+    ?><details class="panel job-fold" id="consent-health" <?=($query['consent_probe']??null)==='1'?'open':''?>><summary><h2>Integration status</h2><span class="job-fold-meta"><?=count($rows)?> checks<?php if($attention): ?> · <span class="job-state-warning"><?=$attention?> need attention</span><?php endif; ?><?php if($unknown): ?> · <?=$unknown?> unknown / disabled<?php endif; ?></span></summary><div class="job-fold-body"><div class="panel-heading"><span></span>
     <?php if (in_array($user['role'],['owner','admin'],true)): ?><a class="small-muted" href="<?=escape('/admin/?'.http_build_query(array_replace(array_intersect_key($query,array_flip(['range','from','to','choice','event_type','category','decision','policy','q','sort','size','p'])),['page'=>'consents','consent_probe'=>'1']),'','&',PHP_QUERY_RFC3986).'#consent-health')?>">Check public endpoint</a><?php endif; ?></div>
-    <p class="small-muted">Configuration, server observations and source tests are separate evidence. The public GET check does not test receipt storage or browser consent enforcement.</p>
+    <p class="small-muted">Public endpoint check: HTTP only.</p>
     <div class="table-scroll"><table class="job-health-table"><thead><tr><th>Check</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
     <?php foreach ($rows as [$label,$status,$note]): ?><tr><td><?=escape($label)?></td><td><span class="job-state job-state-<?=escape($status)?>"><?=escape(job_status_label($status))?></span></td><td><?=escape($note)?><?php if ($label==='Consent regression tests'&&$audit['run']): ?> · <a href="<?=escape($audit['run']['url'])?>" target="_blank" rel="noopener noreferrer">Run</a><?php endif; ?></td></tr><?php endforeach; ?>
     </tbody></table></div>
-    <p class="small-muted">Retention schedule: daily expected; actual cron configuration is not verified here. Absence of journal entries does not prove error-free operation.</p>
-    <p><a href="/admin/?page=jobs">Automation &amp; logs</a> · <a href="/admin/?page=jobs&amp;tl_q=Cookie%20consent">Consent technical incidents</a></p></section>
-    <section class="panel"><div class="panel-heading"><h2>Consent policy &amp; service categories</h2></div>
+    
+    <p><a href="/admin/?page=jobs">Automation &amp; logs</a> · <a href="/admin/?page=jobs&amp;jobs_open=technical-logs&amp;tl_q=Cookie%20consent#technical-logs">Consent technical incidents</a></p></div></details>
+    <details class="panel job-fold" id="consent-policy"><summary><h2>Consent policy &amp; service categories</h2></summary><div class="job-fold-body">
     <dl class="analytics-metrics"><div><dt>Server receipt policy version</dt><dd><?=escape(CONSENT_POLICY_VERSION)?></dd></div>
     <div><dt>Browser receipt policy version</dt><dd><?=escape($build['policy']??'Not verified')?></dd></div>
     <div><dt>Browser preference schema (current code)</dt><dd>2</dd></div><div><dt>Browser preference lifetime (current code)</dt><dd>180 days</dd></div>
     <div><dt>Consent receipt retention</dt><dd>365 days</dd></div><div><dt>Rate-limit hash retention</dt><dd>1 day</dd></div></dl>
-    <p class="small-muted">Optional categories default to denied. Explicit choices can be renewed on expiry or changed at any time. The table describes the current source design, not a live third-party scan.</p>
+    <p class="small-muted">Optional categories default to denied.</p>
     <div class="table-scroll"><table><thead><tr><th>Category</th><th>Services / purpose</th><th>Configured rule</th></tr></thead><tbody>
     <tr><td>Essential</td><td>Security, forms, currency cache, saved preferences</td><td>Always available</td></tr>
     <tr><td>Analytics</td><td>Google Analytics 4 and local interaction records</td><td>Requires Analytics consent</td></tr>
     <tr><td>External content</td><td>Google Maps, MapLibre and external map services</td><td>Requires External content consent</td></tr>
     <tr><td>Booking widgets</td><td>Travelpayouts booking widgets</td><td>Requires Booking widgets consent</td></tr>
     <tr><td>Advertising</td><td>Future advertising integration</td><td>Inactive in current source; Google ad signals denied</td></tr>
-    </tbody></table></div><p class="small-muted">Ordinary outbound links remain available. No settings in this panel change consent or provider behavior.</p>
-    <p><a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="/privacy-policy/#analytics-advertising" target="_blank" rel="noopener">Optional services disclosure</a></p></section><?php
+    </tbody></table></div>
+    <p><a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a> · <a href="/privacy-policy/#analytics-advertising" target="_blank" rel="noopener">Optional services disclosure</a></p></div></details><?php
 }
