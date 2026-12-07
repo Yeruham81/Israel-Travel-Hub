@@ -436,3 +436,28 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .overview-panels{gap:1rem}
 @media(max-width:700px){.overview-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:400px){.overview-kpis{gap:.45rem}.overview-kpi .kpi-number{font-size:1.25rem}.overview-toolbar .consent-presets{width:auto}}
+
+/* Overview: concise module-level summaries. */
+.overview-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.overview-summary{min-width:0;margin:0;padding:1rem}
+.overview-summary .panel-heading{gap:.5rem;margin-bottom:.65rem;align-items:center}
+.overview-summary .panel-heading h2{font-size:1.05rem;margin:0}
+.overview-summary .panel-heading>a{font-size:.8rem;flex-shrink:0}
+.overview-summary h3{font-size:.85rem;margin:.8rem 0 .35rem}
+.overview-summary-list{margin:0;display:grid;gap:0}
+.overview-summary-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:baseline;padding:.38rem 0;border-bottom:1px solid var(--line)}
+.overview-summary-row:last-child{border-bottom:0}
+.overview-summary-row dt{color:var(--muted);font-size:.83rem;overflow-wrap:anywhere}
+.overview-summary-row dd{margin:0;font-size:.88rem;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.overview-summary-row dd small{color:var(--muted);font-weight:400}
+.overview-summary-note{margin:.4rem 0 0;font-size:.75rem}
+.overview-affiliate-group+.overview-affiliate-group{border-top:1px solid var(--line);margin-top:.65rem;padding-top:.2rem}
+.overview-affiliate-group h3{margin:.45rem 0 .2rem}
+.overview-recent-messages{padding:0;margin:0;list-style:none}
+.overview-recent-messages li{display:flex;flex-direction:column;gap:.15rem;padding:.4rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:.85rem}
+.overview-recent-messages li:last-child{border-bottom:0}
+.overview-recent-messages small{font-size:.72rem;color:var(--muted)}
+.overview-consent-bar{display:block;width:100%;height:12px;border-radius:4px;overflow:hidden;margin:.55rem 0}
+.overview-choice-key{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.45rem}
+.overview-choice-accept_all{background:#23845e}.overview-choice-essential_only{background:#8796a8}.overview-choice-custom{background:#bd8c32}
+@media(max-width:850px){.overview-summary-grid{grid-template-columns:minmax(0,1fr)}}
