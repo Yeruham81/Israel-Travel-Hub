@@ -418,6 +418,24 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .job-fold[id]{scroll-margin-top:1rem}
 @media(max-width:560px){.panel.job-fold>summary{padding:.85rem 1rem}.panel.job-fold>.job-fold-body{padding:.4rem 1rem 1rem}.job-fold>summary{flex-wrap:wrap;gap:.4rem .6rem}.job-fold>summary h2,.job-fold>summary h3{flex-basis:55%}.job-fold-meta{text-align:left;flex:1 1 auto}.job-fold>summary::after{margin-left:auto}}
 
+/* Content freshness: compact review navigation and independently colored date values. */
+.content-review-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}
+.content-review-card{--content-tone:var(--muted);display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:.15rem;padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none}
+.content-review-card:hover,.content-review-card[aria-current=true]{border-color:var(--content-tone);text-decoration:none;background:#f7f9fc}
+.content-review-card[aria-current=true]{box-shadow:inset 0 0 0 1px var(--content-tone)}
+.content-review-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.content-review-label{font-size:.8rem;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.content-review-count{font-size:1.65rem;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--content-tone)}
+.content-review-card[data-review-band=recent],.content-dates-table [data-date-band=recent]{--content-tone:var(--green)}
+.content-review-card[data-review-band=approaching],.content-dates-table [data-date-band=approaching]{--content-tone:#87580c}
+.content-review-card[data-review-band=overdue],.content-dates-table [data-date-band=overdue]{--content-tone:var(--red)}
+.content-dates-table [data-date-band=unknown]{--content-tone:var(--muted)}
+.content-filters label{flex:1;min-width:125px}.content-filters input,.content-filters select{width:100%;min-width:0}
+.content-page-count{margin:.65rem 0 .45rem}
+.content-dates-table{min-width:680px}.content-dates-table th a{color:inherit}.content-dates-table td{vertical-align:middle;font-size:.82rem}.content-dates-table td:first-child{overflow-wrap:anywhere}.content-date-value{white-space:nowrap;font-variant-numeric:tabular-nums}.content-dates-table [data-date-band] .content-date-value{color:var(--content-tone);font-weight:650}.content-date-age{display:block;white-space:nowrap;margin-top:.05rem;font-size:.72rem}
+@media(max-width:1050px){.content-review-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.content-review-cards{gap:.45rem}.content-review-card{padding:.55rem .65rem}.content-review-count{font-size:1.4rem}.content-filters label{flex:1 1 42%;min-width:0}.content-filters label:first-of-type{flex-basis:100%}}
+
 /* Overview performance cards and period navigation. */
 .overview-page{display:grid;gap:1rem;min-width:0}
 .overview-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
