@@ -6,6 +6,7 @@ import runpy
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 module = runpy.run_path(str(Path(__file__).with_name("maintain-deployment-storage.py")))
 maintain = module["maintain_verified"]
@@ -96,6 +97,99 @@ class StorageTest(unittest.TestCase):
         self.assertTrue(old.exists())
         self.assertTrue(previous.exists())
         self.assertFalse((self.active / ".successful").exists())
+
+    def test_recently_modified_tracked_asset_is_preserved(self):
+        recent = self.write_asset("entry-BBBBBBBB.js", old=False)
+        (self.backups / ".asset-catalog.json").write_text(json.dumps({
+            recent.name: self.now - GRACE - 60,
+        }))
+        maintain(self.root, "105-1", self.now)
+        self.assertTrue(recent.exists())
+
+    def test_configuration_references_are_preserved(self):
+        htaccess_asset = self.write_asset("entry-BBBBBBBB.js")
+        ini_asset = self.write_asset("entry-CCCCCCCC.js")
+        (self.root / ".htaccess").write_text("/assets/" + htaccess_asset.name)
+        (self.root / "settings.ini").write_text("/assets/" + ini_asset.name)
+        maintain(self.root, "105-1", self.now)
+        self.assertTrue(htaccess_asset.exists())
+        self.assertTrue(ini_asset.exists())
+
+    def test_hardlinked_asset_is_preserved(self):
+        old = self.write_asset("entry-BBBBBBBB.js")
+        target = self.root.parent / "hardlink.js"
+        os.link(old, target)
+        maintain(self.root, "105-1", self.now)
+        self.assertTrue(old.exists())
+        self.assertTrue(target.exists())
+
+    def test_reference_traversal_error_aborts_before_mutation(self):
+        old = self.write_asset("entry-BBBBBBBB.js")
+        previous = self.make_run("101-1", [self.current], success=True)
+        catalog = self.backups / ".asset-catalog.json"
+        original = json.dumps({old.name: self.now - GRACE - 60})
+        catalog.write_text(original)
+
+        def broken_walk(*args, **kwargs):
+            kwargs["onerror"](PermissionError("inaccessible directory"))
+
+        with patch("os.walk", side_effect=broken_walk):
+            with self.assertRaises(PermissionError):
+                maintain(self.root, "105-1", self.now)
+        self.assertTrue(old.exists())
+        self.assertTrue(previous.exists())
+        self.assertEqual(catalog.read_text(), original)
+        self.assertFalse((self.active / ".successful").exists())
+
+    def test_dry_run_matches_cleanup_without_mutation(self):
+        old = self.write_asset("entry-BBBBBBBB.js", "obsolete")
+        referenced = self.write_asset("entry-CCCCCCCC.js", "keep")
+        unknown = self.write_asset("unknown-DDDDDDDD.js", "unknown")
+        (self.root / "old.html").write_text("/assets/" + referenced.name)
+        catalog = self.backups / ".asset-catalog.json"
+        catalog.write_text(json.dumps({old.name: self.now - GRACE - 60}))
+        previous = self.make_run("104-1", [self.current], success=True)
+        previous2 = self.make_run("103-1", [self.current], success=True)
+        expired = self.make_run("102-1", [self.current], success=True)
+        def snapshot():
+            return {str(p.relative_to(self.root.parent)): p.read_bytes()
+                    for p in self.root.parent.rglob("*") if p.is_file()}
+        before = snapshot()
+        report = maintain(self.root, "105-1", self.now, dry_run=True)
+        self.assertEqual(report["eligible_assets"], 2)
+        self.assertEqual(report["referenced_assets_preserved"], 1)
+        self.assertEqual(report["would_remove_assets"], 1)
+        self.assertEqual(report["would_remove_asset_bytes"], len("obsolete"))
+        self.assertEqual(report["would_remove_old_attempts"], 1)
+        self.assertEqual(report["files_changed"], 0)
+        self.assertEqual(snapshot(), before)
+        maintain(self.root, "105-1", self.now)
+        self.assertFalse(old.exists())
+        self.assertFalse(expired.exists())
+        for p in (referenced, unknown, previous, previous2):
+            self.assertTrue(p.exists())
+
+    def test_preview_requires_approved_successful_deployment(self):
+        private = self.root.parent / "private-admin"
+        private.mkdir()
+        approved = private / "security-static.json"
+        release = {"version": 1, "scope": "static", "revision": "a" * 40,
+                   "files": {"public_html/assets/" + self.current: {}}}
+        approved.write_text(json.dumps(release))
+        preview = module["preview_verified"]
+        with self.assertRaises(ValueError):
+            preview(self.root, self.now)
+        (self.active / ".successful").touch()
+        old = self.write_asset("entry-BBBBBBBB.js", "obsolete")
+        report = preview(self.root, self.now)
+        self.assertEqual(report["revision"], "a" * 40)
+        self.assertEqual(report["would_remove_assets"], 1)
+        self.assertTrue(old.exists())
+        self.assertFalse((self.backups / ".asset-catalog.json").exists())
+        (private / "security-static.pending").touch()
+        with self.assertRaises(ValueError):
+            preview(self.root, self.now)
+        self.assertTrue(old.exists())
 
     def test_symlink_not_deleted(self):
         target = self.root.parent / "target.js"
