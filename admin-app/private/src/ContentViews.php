@@ -28,6 +28,18 @@ function content_age_label(int $days): string {
     return $days===0?'Today':($days===1?'1 day ago':$days.' days ago');
 }
 
+/** A page's indicator always uses the whole-page review, not its last update. */
+function content_review_indicator(?int $days): array {
+    $band=content_age_band($days);
+    $label=match($band) {
+        'recent'=>'Recently reviewed',
+        'approaching'=>'Review approaching',
+        'overdue'=>'Review overdue',
+        default=>'No recorded review',
+    };
+    return ['band'=>$band,'label'=>$days===null?$label:$label.' · '.content_age_label($days)];
+}
+
 /** A release snapshot is read-only; the repository registry remains authoritative. */
 function content_snapshot_rows(array $snapshot,string $commit,array $paths,string $today): array {
     if (($snapshot['version']??null)!==1 || ($snapshot['commit']??null)!==$commit ||
@@ -160,8 +172,11 @@ function render_content(array $user): void {
           </th>
         <?php endforeach; ?>
       </tr></thead><tbody>
-        <?php foreach ($rows as $row): ?>
-          <tr><td><a href="<?=escape(SEO_PUBLIC_ORIGIN.$row['path'])?>" target="_blank" rel="noopener noreferrer"><?=escape($row['path']==='/'?'Homepage':$row['path'])?></a></td>
+        <?php foreach ($rows as $row): $indicator=content_review_indicator($row['reviewed_age']); ?>
+          <tr><td><div class="content-page-name">
+            <span class="content-review-dot" data-review-band="<?=escape($indicator['band'])?>" role="img" aria-label="<?=escape($indicator['label'])?>" title="<?=escape($indicator['label'])?>"></span>
+            <a href="<?=escape(SEO_PUBLIC_ORIGIN.$row['path'])?>" target="_blank" rel="noopener noreferrer"><?=escape($row['path']==='/'?'Homepage':$row['path'])?></a>
+          </div></td>
           <td><?=escape(seo_category_label($row['category']))?></td>
           <?php foreach (['published','updated','reviewed'] as $key): ?>
             <td<?php if ($key!=='published'): ?> data-date-band="<?=escape(content_age_band($row[$key.'_age']))?>"<?php endif; ?>>
