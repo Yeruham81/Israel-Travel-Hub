@@ -67,7 +67,7 @@ function security_legacy_replace_root(string $root,string $private,string $old,s
         'before'=>$m['files'][LEGACY_ROOT_CONFIG],'after'=>$next['files'][LEGACY_ROOT_CONFIG]]);
     try {
         if (redirect_read_root($root)!==$old || security_legacy_approved_root($private,$old)!==$m ||
-            is_link($prepared) || file_get_contents($prepared)!==$new)
+            is_link($prepared) || !is_file($prepared) || @file_get_contents($prepared)!==$new)
             throw new RuntimeException('Configuration changed concurrently.');
         security_legacy_begin($private,$record);
         // From this point, any exception leaves the pending marker for explicit review.
