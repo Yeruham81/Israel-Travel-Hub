@@ -106,9 +106,25 @@ $display=redirect_display_row($inventory[1]);
 verify($display['source']==='israel-taxi.com/*' && $display['target']==='www.israel-taxi.com/*','Friendly canonical domain labels');
 verify($inventory[1]['source']==='^(.*)$' && $inventory[1]['target']==='https://www.israel-taxi.com/$1','Raw canonical rule remains unchanged');
 verify(redirect_display_row($inventory[0])===$inventory[0],'Other redirect labels remain unchanged');
-verify(redirect_write_ready($original,$root,$private),'Valid block writable without a persistent layout signature');
+verify(!redirect_write_ready($original,$root,$private),'Missing legacy baseline blocks editing');
+mkdir($root.'/api');mkdir($root.'/api/quote-request');mkdir($root.'/api/exchange-rates');
+foreach (['quote-request','exchange-rates'] as $api) file_put_contents($root.'/api/'.$api.'/index.php','reviewed '.$api);
+$legacyFiles=[];
+foreach (['.htaccess','api/quote-request/index.php','api/exchange-rates/index.php'] as $rel)
+    $legacyFiles['public_html/'.$rel]=hash_file('sha256',$root.'/'.$rel);
+$revision=str_repeat('a',40);
+$wrong=$legacyFiles;$wrong[LEGACY_ROOT_CONFIG]=str_repeat('0',64);
+verify(rejects(fn()=>security_legacy_initialize($dir,$wrong,$revision)),'Baseline rejects changed bytes');
+verify(!file_exists($private.'/security-legacy.json'),'No unreviewed baseline published');
+file_put_contents($root.'/api/extra.php','unexpected');
+verify(rejects(fn()=>security_legacy_initialize($dir,$legacyFiles,$revision)),'Baseline rejects unknown API files');
+unlink($root.'/api/extra.php');
+security_legacy_initialize($dir,$legacyFiles,$revision);
+verify(security_manifest_read($private,'legacy')['files']===$legacyFiles,'Reviewed hashes published exactly');
+verify(rejects(fn()=>security_legacy_initialize($dir,$legacyFiles,$revision)),'Existing baseline cannot be overwritten');
+verify(redirect_write_ready($original,$root,$private),'Approved configuration writable');
 file_put_contents($private.'/redirects-layout.sha256',str_repeat('0',64));
-verify(redirect_write_ready($original,$root,$private),'Obsolete signature does not block writes');
+verify(redirect_write_ready($original,$root,$private),'Obsolete layout-only signature does not block approved writes');
 unlink($private.'/redirects-layout.sha256');
 verify(!redirect_write_ready(str_replace(REDIRECT_BEGIN,'# Missing marker',$original),$root,$private),'Missing managed block still rejected');
 verify(!redirect_write_ready(str_replace(REDIRECT_END,"  RewriteEngine Off\n".REDIRECT_END,$original),$root,$private),'Unexpected managed directive still rejected');
@@ -122,6 +138,10 @@ redirect_add_live($owner,'https://www.israel-taxi.com/new','/destination/',$root
 $updated=file_get_contents($root.'/.htaccess');
 verify(count(redirect_inventory($updated))===3 && str_contains($updated,'  RewriteRule ^new/?$ /destination/ [R=301,L]'),'New exact 301 written');
 verify(redirect_layout_hash($updated)===redirect_layout_hash($original),'Outside block unchanged');
+$afterAdd=security_manifest_read($private,'legacy');
+verify($afterAdd['files'][LEGACY_ROOT_CONFIG]===hash('sha256',$updated),'Approved signature follows authorized add');
+verify(array_diff_key($afterAdd['files'],[LEGACY_ROOT_CONFIG=>true])===array_diff_key($legacyFiles,[LEGACY_ROOT_CONFIG=>true]),'Other legacy hashes unchanged');
+verify(!security_manifest_pending($private,'legacy'),'Completed update clears pending state');
 verify((fileperms($root.'/.htaccess')&0777)===0644,'Original permissions retained');
 $backups=glob($private.'/redirects-backups/*.bak');
 verify(count($backups)===1 && file_get_contents($backups[0])===$original,'Exact private backup retained');
@@ -140,6 +160,7 @@ verify(rejects(fn()=>redirect_change_live($owner,$newId,null,null,$root,$private
 $editId=array_key_first(redirect_managed_ids(redirect_layout($edited)));
 redirect_change_live($owner,$editId,null,null,$root,$private);
 verify(file_get_contents($root.'/.htaccess')===$original,'Delete restores exact original bytes');
+verify(security_manifest_read($private,'legacy')['files']===$legacyFiles,'Authorized delete restores original approved hash');
 $legacy="# unchanged\n".REDIRECT_BEGIN."\n  # preserved comment\n  RewriteRule ^old/?$ https://www.israel-taxi.com/destination/ [R=301,L]\n".REDIRECT_END."\n";
 // Fixture for block with absolute target and comments (not a production migration).
 $legacyLayout=redirect_layout($legacy);
@@ -156,12 +177,29 @@ verify($unsafe['status']==='broken' && redirect_probe_url('https://www.israel-ta
 verify(redirect_check_row($row,fn($url)=>['code'=>0])['status']==='unchecked','Network failure is not broken redirect');
 $external=$updated."# external change\n";
 file_put_contents($root.'/.htaccess',$external);
-verify(redirect_write_ready($external,$root,$private),'External configuration edit no longer locks writer');
-redirect_add_live($owner,'/later/','/destination/',$root,$private);
-$afterExternal=file_get_contents($root.'/.htaccess');
-verify(str_contains($afterExternal,'^later/?$') && redirect_layout_hash($afterExternal)===redirect_layout_hash($external),'Write preserves latest external configuration');
+verify(!redirect_write_ready($external,$root,$private),'External configuration edit blocks writer');
+verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'Unapproved external edit cannot be blessed');
+verify(file_get_contents($root.'/.htaccess')===$external && security_manifest_read($private,'legacy')['files']===$legacyFiles,'Mismatch leaves file and approval unchanged');
+file_put_contents($root.'/.htaccess',$original);
 verify(rejects(fn()=>redirect_mutate_live($owner,fn($old,$layout,$root)=>$old."# forbidden outside edit\n",$root,$private)),'Mutation outside managed block rejected');
-verify(file_get_contents($root.'/.htaccess')===$afterExternal,'Rejected outside mutation leaves file untouched');
+verify(file_get_contents($root.'/.htaccess')===$original,'Rejected outside mutation leaves file untouched');
+$within=redirect_render_layout(redirect_layout($original),"  RewriteRule ^external/?$ /destination/ [R=301,L]\n");
+file_put_contents($root.'/.htaccess',$within);
+verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'Unauthorized valid-looking managed rule still blocks edits');
+file_put_contents($root.'/.htaccess',$original);
+security_legacy_begin($private,"interrupted fixture\n");
+verify(rejects(fn()=>redirect_add_live($owner,'/later/','/destination/',$root,$private)),'Pending update blocks edits');
+verify(security_manifest_read($private,'legacy')['files']===$legacyFiles,'Pending state never changes approved hashes');
+unlink($private.'/security-legacy.pending');
+// Simulate interruption after the marker but before replacing the root file.
+$badPrepared=$private.'/nonexistent';
+verify(rejects(fn()=>security_legacy_replace_root($root,$private,$original,$within,$badPrepared)),'Missing candidate rejected');
+verify(!security_manifest_pending($private,'legacy') && file_get_contents($root.'/.htaccess')===$original,'Failed preparation does not modify live state');
+unlink($private.'/security-legacy.json');
+foreach (['quote-request','exchange-rates'] as $api) {
+    unlink($root.'/api/'.$api.'/index.php');rmdir($root.'/api/'.$api);
+}
+rmdir($root.'/api');
 $backups=glob($private.'/redirects-backups/*.bak');
 foreach ($backups as $backup) unlink($backup);
 rmdir($private.'/redirects-backups');unlink($private.'/redirects.lock');unlink($root.'/.htaccess');unlink($root.'/sitemap.xml');unlink($root.'/destination/index.html');rmdir($root.'/destination');rmdir($root);rmdir($private);rmdir($dir);
