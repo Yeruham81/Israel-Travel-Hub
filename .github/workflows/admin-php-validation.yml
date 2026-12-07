@@ -44,6 +44,7 @@ jobs:
           grep -q "password_hash" admin-app/private/src/Auth.php
           grep -q "audit" admin-app/private/src/Actions.php
           php admin-app/tests/validation.php
+          php admin-app/tests/content-validation.php
           php admin-app/tests/consent-ledger-validation.php
           php admin-app/tests/consent-dashboard-validation.php
           php admin-app/tests/ga4-detail-validation.php

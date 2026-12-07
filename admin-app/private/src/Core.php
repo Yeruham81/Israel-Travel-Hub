@@ -172,8 +172,8 @@ function current_user(): ?array {
 }
 function role_allows(string $role, string $permission): bool {
     $rules = [
-        'owner' => ['dashboard', 'analytics', 'affiliate', 'inbox', 'consents', 'redirects', 'seo', 'pricing', 'jobs', 'backups', 'users', 'audit'],
-        'admin' => ['dashboard', 'inbox', 'consents', 'redirects', 'seo', 'pricing', 'jobs', 'backups', 'audit'],
+        'owner' => ['dashboard', 'analytics', 'affiliate', 'inbox', 'consents', 'redirects', 'seo', 'content', 'pricing', 'jobs', 'backups', 'users', 'audit'],
+        'admin' => ['dashboard', 'inbox', 'consents', 'redirects', 'seo', 'content', 'pricing', 'jobs', 'backups', 'audit'],
         'editor' => ['dashboard', 'inbox', 'redirects', 'seo', 'pricing'],
         'viewer' => ['dashboard', 'inbox', 'consents', 'jobs', 'backups'],
     ];
@@ -202,7 +202,7 @@ function audit_best_effort(?int $actor,string $action,string $module,?string $it
 /** Bound anonymous/security traffic globally; only fixed codes and known account IDs are recorded. */
 function audit_security(?int $actor,string $action,string $module='users',?string $target=null): void {
     if (!in_array($action,['login_failed','login_blocked','access_denied','csrf_rejected'],true)) return;
-    if (!in_array($module,['users','dashboard','analytics','affiliate','inbox','consents','redirects','seo','pricing','jobs','backups','audit'],true)) $module='users';
+    if (!in_array($module,['users','dashboard','analytics','affiliate','inbox','consents','redirects','seo','content','pricing','jobs','backups','audit'],true)) $module='users';
     try {
         $pdo=db();
         if ((int)$pdo->query("SELECT GET_LOCK('ith_admin_security_audit',0)")->fetchColumn()!==1) return;
