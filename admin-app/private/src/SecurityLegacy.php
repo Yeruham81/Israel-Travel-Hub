@@ -41,11 +41,14 @@ function security_legacy_json(array $m): string {
 
 /** Use exclusive marker creation. An interrupted transaction is never auto-approved. */
 function security_legacy_begin(string $private,string $record): void {
-    $tmp=security_legacy_temp($private,$record);
+    $marker=$private.'/security-legacy.pending';
+    $fp=@fopen($marker,'xb');
+    if (!$fp) throw new RuntimeException('Another legacy security update is pending.');
     try {
-        if (!@link($tmp,$private.'/security-legacy.pending'))
-            throw new RuntimeException('Another legacy security update is pending.');
-    } finally { @unlink($tmp); }
+        if (!@chmod($marker,0600) || fwrite($fp,$record)!==strlen($record) ||
+            !fflush($fp) || !fsync($fp))
+            throw new RuntimeException('Cannot persist pending legacy security state.');
+    } finally { fclose($fp); }
 }
 
 /** Called under redirects.lock, after the ordinary redirect validation and backup.
@@ -53,6 +56,10 @@ function security_legacy_begin(string $private,string $record): void {
  */
 function security_legacy_replace_root(string $root,string $private,string $old,string $new,string $prepared): void {
     $m=security_legacy_approved_root($private,$old);
+    $beforeLayout=redirect_layout($old);$afterLayout=redirect_layout($new);
+    foreach (['prefix','suffix','eol'] as $part)
+        if ($beforeLayout[$part]!==$afterLayout[$part])
+            throw new RuntimeException('The reviewed configuration boundary would change.');
     $next=$m;$next['files'][LEGACY_ROOT_CONFIG]=hash('sha256',$new);
     $manifest=$private.'/security-legacy.json';$pending=$private.'/security-legacy.pending';
     $tmp=security_legacy_temp($private,security_legacy_json($next));
@@ -122,9 +129,19 @@ function security_legacy_initialize(string $domain,array $files,string $revision
         redirect_layout(redirect_read_root($root));
         $m=['version'=>1,'scope'=>'legacy','revision'=>$revision,'files'=>$files];
         $tmp=security_legacy_temp($private,security_legacy_json($m));
-        // Exclusive publication, no re-baselining existing state.
-        if (!@link($tmp,$manifest)) throw new RuntimeException('Cannot install reviewed baseline.');
-        if (security_manifest_read($private,'legacy')!==$m)
+        $record=security_legacy_json(['kind'=>'baseline-initialize','revision'=>$revision]);
+        security_legacy_begin($private,$record);
+        // Publication under the shared lock; an interruption leaves pending state.
+        if (file_exists($manifest)||is_link($manifest)||!@rename($tmp,$manifest))
+            throw new RuntimeException('Cannot install reviewed baseline.');
+        $tmp=null;
+        foreach ($files as $rel=>$hash) {
+            $p=$domain.'/'.$rel;clearstatcache(true,$p);
+            if (realpath($p)!==$p || !is_file($p) || !hash_equals($hash,(string)@hash_file('sha256',$p)))
+                throw new RuntimeException('Baseline changed during installation.');
+        }
+        if (security_manifest_read($private,'legacy')!==$m || is_link($pending) ||
+            @file_get_contents($pending)!==$record || !@unlink($pending))
             throw new RuntimeException('Installed baseline needs manual review.');
     } finally {
         if (is_string($tmp)) @unlink($tmp);
