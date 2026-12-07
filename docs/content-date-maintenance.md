@@ -25,6 +25,8 @@ The TypeScript reader in `src/lib/content-dates.ts` supplies typed route lookups
 `src/test/content-dates.test.ts` verifies coverage against the actual sitemap route collector and
 validates calendar dates, chronological order, provenance, and representative historical examples.
 
-Page update labels, canonical editorial schema and generated sitemap lastmod use this registry.
+Public page labels display publication, substantive update and whole-page review independently.
+The HTML retains exact calendar dates, and the sitemap lastmod follows only substantive updates.
+The canonical editorial schema uses the same publication and update dates.
 Source lists retain their reference links and notes, without separate check-date labels.
 The administration screen will consume the same registry in a subsequent stage.
