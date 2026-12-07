@@ -157,7 +157,19 @@ jobs:
           set -euo pipefail
           tmp="$(mktemp -d)"
           server_pid=""
-          trap 'if [ -n "$server_pid" ]; then kill "$server_pid" 2>/dev/null || true; fi; rm -rf "$tmp"' EXIT
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ] && [ -f "$tmp/server.log" ]; then
+              echo "::group::Local PHP integration server log"
+              tail -n 100 "$tmp/server.log"
+              echo "::endgroup::"
+            fi
+            if [ -n "$server_pid" ]; then kill "$server_pid" 2>/dev/null || true; fi
+            rm -rf "$tmp"
+            exit "$status"
+          }
+          trap cleanup EXIT
+          trap 'echo "::error::Browser integration assertion failed at script line $LINENO"' ERR
           mkdir -p "$tmp/public_html/admin" "$tmp/private-admin"
           cp -a admin-app/web/. "$tmp/public_html/admin/"
           cp -a admin-app/private/. "$tmp/private-admin/"
@@ -171,10 +183,23 @@ jobs:
           php -S 127.0.0.1:8765 -t "$tmp/public_html" "$tmp/router.php" >"$tmp/server.log" 2>&1 &
           server_pid=$!
           url="http://localhost:8765/admin/"
+          ready=false
           for i in $(seq 1 20); do
-            if curl -4 -fsS -c "$tmp/cookies" -D "$tmp/headers" -o "$tmp/page" "$url"; then break; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              echo "::error::Local PHP server exited before readiness"
+              exit 1
+            fi
+            if curl -4 -fs --connect-timeout 2 --max-time 5 -c "$tmp/cookies" -D "$tmp/headers" -o "$tmp/page" "$url"; then
+              ready=true
+              break
+            fi
             sleep 1
           done
+          if [ "$ready" != true ]; then
+            echo "::error::Local PHP server did not return a successful readiness response"
+            exit 1
+          fi
+          echo "PASS: Local PHP server ready"
           grep -qi '^Referrer-Policy: same-origin' "$tmp/headers"
           grep -qi '^Cache-Control: .*no-store' "$tmp/headers"
           csrf="$(sed -n 's/.*name="csrf" value="\([a-f0-9]\{64\}\)".*/\1/p' "$tmp/page" | head -n 1)"
@@ -356,6 +381,7 @@ jobs:
           grep -Eq '<details[^>]*id="technical-logs"[[:space:]]*>' "$tmp/jobs-history"
           grep -q 'name="jobs_open" value="task-history"' "$tmp/jobs-history"
           # Content: published snapshot, authenticated display and filtered export.
+          echo "Checking Content screen and freshness filters"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-unavailable" "$url?page=content"
           grep -q 'Content dates are unavailable' "$tmp/content-unavailable"
           content_sha="$(printf 'a%.0s' {1..40})"
@@ -368,7 +394,7 @@ jobs:
           ! grep -q 'Dates reflect the deployed GitHub registry' "$tmp/content"
           ! grep -q 'A review covers the whole page' "$tmp/content"
           ! grep -q 'matching pages' "$tmp/content"
-          grep -q 'class="content-page-count">1 page</p>' "$tmp/content"
+          grep -Eq 'class="([^"]* )?content-page-count( [^"]*)?">1 page</p>' "$tmp/content"
           for band in recent approaching overdue unknown; do
             grep -q "data-review-band=\"$band\"" "$tmp/content"
           done
@@ -392,7 +418,7 @@ jobs:
           grep -q 'data-date-band="recent"' "$tmp/content-fresh"
           grep -q 'class="content-date-age">Today</small>' "$tmp/content-fresh"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-updated" "$url?page=content&date_type=updated&age=recent"
-          grep -q 'class="content-page-count">1 page</p>' "$tmp/content-updated"
+          grep -Eq 'class="([^"]* )?content-page-count( [^"]*)?">1 page</p>' "$tmp/content-updated"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overdue" "$url?page=content&date_type=updated&age=overdue"
           grep -q 'No matching pages' "$tmp/content-overdue"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-age-csv" "$url?page=content&date_type=updated&age=overdue&export=content-csv"
@@ -405,6 +431,7 @@ jobs:
           grep -q 'Content dates are unavailable' "$tmp/content-pending"
           test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/content-export-pending" -w '%{http_code}' "$url?page=content&export=content-csv")" = 503
           rm "$tmp/private-admin/content-dates-snapshot.json"
+          echo "PASS: Content display, freshness filters, CSV and access control"
           # The message preview is authenticated and cannot expose missing or malformed records.
           test "$(curl -4 -sS -b "$tmp/cookies" -o "$tmp/message" -D "$tmp/message-headers" -w '%{http_code}' "$url?page=inbox&message_detail=0")" = 404
           grep -qi '^Content-Type: application/json' "$tmp/message-headers"
