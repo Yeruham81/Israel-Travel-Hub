@@ -95,41 +95,10 @@ function render_login(?string $error = null): void {
     render_footer();
 }
 function render_dashboard(array $user): void {
-    $today = query_one('SELECT COUNT(*) AS n FROM admin_enquiries WHERE received_at >= ?', [inbox_utc_date('today')]);
-    $messages = query_count('admin_enquiries');
-    $consents = query_count('admin_consent_events');
-    try { $redirects=count(redirect_inventory(redirect_read_root(redirect_webroot()))); } catch (\RuntimeException $e) { $redirects='—'; }
-    $seo = query_count('admin_seo_overrides');
-    $github = github_recent_runs();
-    $failures = $github['connected'] ? count(array_filter($github['runs'], fn($run) => in_array($run['status'],['failure','timed_out','startup_failure'],true) && github_monitor_scope($run)!=='development')) : '—';
-    $cards = [
-        ['Messages today', (int)($today['n'] ?? 0), 'inbox','Local date'],
-        ['All enquiries', $messages, 'inbox',''],
-        ['Consent events', $consents, 'consents',''],
-        ['301 redirects', $redirects, 'redirects',''],
-        ['Legacy SEO overrides', $seo, 'seo',''],
-        ['Main workflow failures', $failures, 'jobs', $github['connected'] ? 'Recent runs' : 'Live monitor not connected'],
-    ];
-    ?>
-    <div class="stat-grid"><?php foreach ($cards as [$label,$count,$target,$note]): ?>
-      <a class="stat-card" href="/admin/?page=<?=escape($target)?>"><span class="stat-label"><?=escape($label)?></span>
-      <strong class="stat-value"><?=is_numeric($count) ? number_format((int)$count) : escape((string)$count)?></strong><?php if($note!==''): ?><span class="stat-note"><?=escape($note)?></span><?php endif; ?></a>
-    <?php endforeach; ?></div>
-    <div class="dashboard-grid">
-      <section class="panel"><div class="panel-heading"><h2>Recent enquiries</h2><a href="/admin/?page=inbox">View all</a></div>
-      <?php $rows=query_all('SELECT id,subject,kind,received_at FROM admin_enquiries ORDER BY received_at DESC LIMIT 6');
-      if (!$rows): ?><p class="empty-state">No enquiry records yet.</p>
-      <?php else: ?><div class="table-scroll"><table><thead><tr><th>Subject</th><th>Form</th><th>Received</th></tr></thead><tbody>
-      <?php foreach ($rows as $row): ?><tr><td><a href="/admin/?page=inbox&amp;id=<?=(int)$row['id']?>"><?=escape($row['subject'])?></a></td><td><?=escape($row['kind'])?></td><td><?=escape(israel_time((string)$row['received_at']))?></td></tr><?php endforeach; ?>
-      </tbody></table></div><?php endif; ?></section>
-      <section class="panel"><div class="panel-heading"><h2>Operational health</h2><a href="/admin/?page=jobs">All workflows</a></div>
-      <?php $rows=query_all('SELECT job_name,status,observed_at FROM admin_job_events ORDER BY observed_at DESC LIMIT 6');
-      if (!$rows): ?><p class="empty-state">No recent task events recorded.</p>
-      <?php else: ?><div class="activity-list"><?php foreach ($rows as $row): ?><div><span class="dot <?=$row['status']==='success'?'good':($row['status']==='failure'?'bad':'neutral')?>"></span><?=escape($row['job_name'])?><small><?=escape($row['status'])?> · <?=escape($row['observed_at'])?></small></div><?php endforeach; ?></div><?php endif; ?>
-      </section>
-    </div>
-<?php
+    require_once __DIR__.'/OverviewViews.php';
+    render_overview($user);
 }
+
 function inbox_message(mixed $rawId): ?array {
     $id=filter_var($rawId,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
     if (!$id) return null;

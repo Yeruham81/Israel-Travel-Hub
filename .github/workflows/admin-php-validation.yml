@@ -45,6 +45,7 @@ jobs:
           grep -q "audit" admin-app/private/src/Actions.php
           php admin-app/tests/validation.php
           php admin-app/tests/content-validation.php
+          php admin-app/tests/overview-validation.php
           php admin-app/tests/consent-ledger-validation.php
           php admin-app/tests/consent-dashboard-validation.php
           php admin-app/tests/ga4-detail-validation.php
@@ -218,6 +219,27 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
           grep -q 'Messages today' "$tmp/dashboard"
+          grep -q 'Overview reporting period' "$tmp/dashboard"
+          grep -q 'period=7" aria-current="page"' "$tmp/dashboard"
+          grep -q 'Website traffic · Sessions' "$tmp/dashboard"
+          grep -q 'TP paid profit' "$tmp/dashboard"
+          for section in messages affiliate seo content consents; do
+            grep -q "id=\"overview-$section\"" "$tmp/dashboard"
+          done
+          grep -q 'Review overdue' "$tmp/dashboard"
+          grep -q 'page=content&amp;date_type=reviewed&amp;age=overdue' "$tmp/dashboard"
+          grep -q 'id="overview-attention"' "$tmp/dashboard"
+          grep -q 'id="overview-system-status"' "$tmp/dashboard"
+          grep -q 'id="overview-administration"' "$tmp/dashboard"
+          grep -q 'Active accounts' "$tmp/dashboard"
+          grep -q 'Failed sign-ins recorded (24h)' "$tmp/dashboard"
+          grep -q '301 redirects' "$tmp/dashboard"
+          grep -q 'Recognized database backups:' "$tmp/dashboard"
+          grep -q 'Published fares:' "$tmp/dashboard"
+          grep -q 'Broken internal targets' "$tmp/dashboard"
+          ! grep -q 'Legacy SEO overrides' "$tmp/dashboard"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/overview-30" "${url}?page=dashboard&period=30"
+          grep -q 'period=30" aria-current="page"' "$tmp/overview-30"
           ! grep -q 'Management workspace' "$tmp/dashboard"
           ! grep -q 'Awaiting integration' "$tmp/dashboard"
           # Independent browser sessions exercise owner creation and mandatory-password gate.
@@ -428,6 +450,9 @@ jobs:
           grep -q 'class="content-review-dot" data-review-band="unknown" role="img" aria-label="No recorded review" title="No recorded review"' "$tmp/content-fresh"
           grep -q 'data-date-band="recent"' "$tmp/content-fresh"
           grep -q 'class="content-date-age">Today</small>' "$tmp/content-fresh"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overview" "$url?page=dashboard"
+          grep -q 'Content review backlog' "$tmp/content-overview"
+          grep -q '1 not recorded' "$tmp/content-overview"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-updated" "$url?page=content&date_type=updated&age=recent"
           grep -Eq 'class="([^"]* )?content-page-count( [^"]*)?">1 page</p>' "$tmp/content-updated"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overdue" "$url?page=content&date_type=updated&age=overdue"

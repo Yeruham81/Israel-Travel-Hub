@@ -324,4 +324,24 @@ check($viewerNotificationHtml==='','Viewer cannot access notification settings')
 try { notification_require_owner(array_replace($identity,['role'=>'admin']));check(false,'Nonowner notification action rejected'); } catch (\RuntimeException $e) {}
 http_response_code(200);
 fwrite(STDOUT,"PASS: owner-only notification settings interface and access checks\n");
+require_once dirname(__DIR__).'/private/src/OverviewData.php';
+$overviewNow=new \DateTimeImmutable('now',new \DateTimeZone('UTC'));
+$overview=overview_collect($identity,[],$overviewNow);
+check($overview['sections']['inbox']['state']==='available'&&$overview['sections']['inbox']['data']['counts']['total']===query_count('admin_enquiries'),'Overview reads real stored message totals');
+check(count($overview['sections']['inbox']['data']['recent'])<=5,'Overview limits recent messages');
+check($overview['sections']['users']['state']==='available'&&$overview['sections']['users']['data']['active']===(int)query_one('SELECT COUNT(*) AS n FROM admin_users WHERE active=1 AND deleted_at IS NULL')['n'],'Overview reads current active account count');
+check($overview['sections']['audit']['state']==='available','Overview reuses audit scope');
+check($overview['sections']['jobs']['data']['tasks']['state']==='available','Overview reads scheduled task evidence');
+$viewerOverview=overview_collect(array_replace($identity,['role'=>'viewer']),[],$overviewNow);
+check(!isset($viewerOverview['sections']['analytics'],$viewerOverview['sections']['affiliate'],$viewerOverview['sections']['users']),'Overview hides restricted sources');
+check(!array_intersect(['analytics','affiliate','users','seo','content','pricing','audit','redirects'],array_keys($viewerOverview['sections'])),'Viewer receives only authorized modules');
+check(!isset($viewerOverview['sections']['jobs']['data']['providers']),'Provider reporting remains owner-only');
+$consentRange=overview_range(['period'=>'90'],$overviewNow);
+$fastConsent=overview_consent_totals(db(),$consentRange);
+$fullConsent=consent_dashboard_load(db(),$consentRange)['totals'];
+check($fastConsent===array_intersect_key($fullConsent,$fastConsent),'Overview aggregate matches Consent screen for identical UTC bounds');
+ob_start();render_dashboard(array_replace($identity,['role'=>'viewer']));$overviewViewerHtml=ob_get_clean();
+foreach(['overview-affiliate','overview-seo','overview-content','overview-administration','TP paid profit','Published fares:'] as $restrictedLabel)
+    check(!str_contains($overviewViewerHtml,$restrictedLabel),'Viewer Overview does not expose '.$restrictedLabel);
+fwrite(STDOUT,"PASS: Overview real MySQL data and restricted sources\n");
 require __DIR__ . '/analytics-integration.php';
