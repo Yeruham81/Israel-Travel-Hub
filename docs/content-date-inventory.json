@@ -9,7 +9,9 @@
     "additionalEilatCount": 5,
     "liveSitemapVerified": false,
     "redirectOnlyExcluded": "/tours/bethlehem-from-jerusalem/",
-    "total": 125
+    "total": 125,
+    "publicLaunchDate": "2026-11-26",
+    "publicLaunchDateSource": "owner-confirmed"
   },
   "rules": [
     "Publication follows continuity of content rather than URL.",
@@ -17,7 +19,9 @@
     "Never invent a day for month-only evidence; distinguish merge date from first live publication.",
     "Preserve WordPress dates as recorded unless the owner confirms earlier original publication; migration-era page dates are earliest known fallback.",
     "Do not treat configuration, performance or deployment timestamps as verified substantive content updates.",
-    "No AI API, automatic review or public changes."
+    "No AI API, automatic review or public changes.",
+    "Owner confirmed 2026-11-26 as first public release of the 47 launch-cohort new pages; five Eilat hotel pages first published 2026-12-06. Prelaunch authoring dates are not publication dates.",
+    "First-publication date is the minimum modification date for new pages; for legacy pages, material changes made before launch take effect on the public launch date, while unchanged pages retain the previous substantive modification date. Later editorial changes require evidence; technical changes do not reset dates."
   ],
   "counts": {
     "legacy": 73,
@@ -26,7 +30,9 @@
     "legacySame": 47,
     "legacyMoved": 26,
     "configuredUpdates": 46,
-    "unmappedLegacy": 20
+    "unmappedLegacy": 20,
+    "newLaunch": 47,
+    "newPostLaunch": 5
   },
   "pages": [
     {
@@ -61,399 +67,425 @@
       "path": "/accommodation/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/dead-sea/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/dead-sea/family/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/dead-sea/spa/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/eilat/",
       "origin": "new",
       "publication": {
-        "date": "2026-12",
-        "precision": "month",
-        "source": "owner-confirmed-new-content-and-github-merge",
-        "status": "exact-live-date-unverified",
-        "mergeCandidate": "2026-12-06",
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": "2026-12-06",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-12-06"
     },
     {
       "path": "/accommodation/eilat/all-inclusive/",
       "origin": "new",
       "publication": {
-        "date": "2026-12",
-        "precision": "month",
-        "source": "owner-confirmed-new-content-and-github-merge",
-        "status": "exact-live-date-unverified",
-        "mergeCandidate": "2026-12-06",
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-12-06"
     },
     {
       "path": "/accommodation/eilat/family/",
       "origin": "new",
       "publication": {
-        "date": "2026-12",
-        "precision": "month",
-        "source": "owner-confirmed-new-content-and-github-merge",
-        "status": "exact-live-date-unverified",
-        "mergeCandidate": "2026-12-06",
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-12-06"
     },
     {
       "path": "/accommodation/eilat/luxury/",
       "origin": "new",
       "publication": {
-        "date": "2026-12",
-        "precision": "month",
-        "source": "owner-confirmed-new-content-and-github-merge",
-        "status": "exact-live-date-unverified",
-        "mergeCandidate": "2026-12-06",
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-12-06"
     },
     {
       "path": "/accommodation/haifa/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/haifa/boutique/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/haifa/family/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/downtown/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/east-jerusalem/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/german-colony-baka/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/mahane-yehuda-nachlaot/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/mamilla-king-david/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/jerusalem/old-city/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/beachfront/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/dizengoff-city-center/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/florentin/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/jaffa/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/kerem-hateimanim/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/neve-tzedek/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/old-north-port/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tel-aviv/rothschild-boulevard/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tiberias/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-26",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tiberias/family/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/accommodation/tiberias/luxury/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/airport-transfers/",
@@ -473,66 +505,71 @@
       "path": "/airport-transfers/ein-bokek/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/airport-transfers/haifa/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/airport-transfers/jerusalem/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/airport-transfers/tel-aviv/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/attractions/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/attractions/akko-acre/",
@@ -860,14 +897,15 @@
       "path": "/attractions/via-dolorosa/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/attractions/yardenit/",
@@ -887,14 +925,15 @@
       "path": "/car-rental/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/privacy-policy/",
@@ -929,14 +968,15 @@
       "path": "/shore-excursions/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/shore-excursions/ashdod/",
@@ -985,144 +1025,155 @@
       "path": "/tours/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/bethlehem-jericho-jordan-river/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/caesarea-haifa-acre/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/eilat-red-sea/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/food-market-tours/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/golan-heights/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/jerusalem/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/masada-dead-sea/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/nazareth-sea-of-galilee/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/negev-desert-ramon-crater/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/tours/tel-aviv-jaffa/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": null,
       "updatedAt": null,
-      "updatedStatus": "requires editorial history review"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/travel-blog/",
@@ -1198,14 +1249,15 @@
       "path": "/travel-blog/ben-gurion-airport-taxis/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-24",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/travel-blog/ben-gurion-airport-to-ein-bokek/",
@@ -1295,16 +1347,16 @@
       "path": "/travel-blog/best-hotels-in-eilat/",
       "origin": "new",
       "publication": {
-        "date": "2026-12",
-        "precision": "month",
-        "source": "owner-confirmed-new-content-and-github-merge",
-        "status": "exact-live-date-unverified",
-        "mergeCandidate": "2026-12-06",
+        "date": "2026-12-06",
+        "precision": "day",
+        "source": "owner-confirmed-publication-cohort-and-github-merge",
+        "status": "recorded-publication",
         "commit": "0101dbd600ba46ca6eff32d237f00ab563996df6"
       },
       "configuredUpdatedAt": "2026-12-06",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-12-06"
     },
     {
       "path": "/travel-blog/best-hotels-in-haifa/",
@@ -1646,14 +1698,15 @@
       "path": "/travel-blog/taxi-fares-in-israel/",
       "origin": "new",
       "publication": {
-        "date": "2026-11",
-        "precision": "month",
-        "source": "owner-confirmed-new-content",
-        "status": "exact-live-date-unverified"
+        "date": "2026-11-26",
+        "precision": "day",
+        "source": "owner-confirmed-public-launch",
+        "status": "recorded-publication"
       },
       "configuredUpdatedAt": "2026-11-24",
       "updatedAt": null,
-      "updatedStatus": "configured-date; verify substantive editorial revision"
+      "updatedStatus": "first-publication baseline established; verify any subsequent substantive published edits",
+      "minimumUpdatedAt": "2026-11-26"
     },
     {
       "path": "/travel-blog/taxis-in-israel/",
