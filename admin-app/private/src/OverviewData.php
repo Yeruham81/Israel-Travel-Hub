@@ -124,7 +124,8 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
     $state=count(array_filter($states,static fn($s)=>$s==='available'))===count($reports)?'available':
         (array_intersect($states,['available','partial'])?'partial':'unknown');
     return overview_result($state,['from'=>$from,'to'=>$to,'reports'=>$reports,
-        'comparison_eligible'=>$from===$range['from']&&($module!=='affiliate'||$range['prior_from']>=ANALYTICS_START)]);
+        'comparison_eligible'=>$from===$range['from']&&($module!=='affiliate'||$range['prior_from']>=ANALYTICS_START),
+        'recent_period_provisional'=>$to>=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->modify('-2 days')->format('Y-m-d')]);
 }
 
 function overview_messages(array $range,DateTimeImmutable $now): array {
@@ -227,7 +228,7 @@ function overview_jobs(array $user,DateTimeImmutable $now): array {
     ],job_local_status($stamp))));
     $security=overview_attempt(static function()use($stamp){
         $s=security_current(dirname(__DIR__),$stamp);
-        return overview_result('available',['status'=>$s['status'],'at'=>$s['report']['at']??null,
+        return overview_result(match($s['status']){'unknown'=>'unknown','not_configured'=>'not_configured',default=>'available'},['status'=>$s['status'],'at'=>$s['report']['at']??null,
             'counts'=>$s['status']==='unknown'?null:($s['report']['counts']??null)]);
     });
     $deployments=overview_attempt(static function()use($stamp){
@@ -241,7 +242,8 @@ function overview_jobs(array $user,DateTimeImmutable $now): array {
                 'latest'=>$latest&&github_monitor_scope($latest)==='deployment'?$latest:null,
                 'confirmed'=>$confirmed&&github_monitor_scope($confirmed)==='deployment'?$confirmed:null];
         }
-        return overview_result($s['stale']?'partial':'available',['fetched_at'=>$s['fetched_at'],'deployments'=>$items]);
+        $complete=count(array_filter($items,static fn($g)=>$g['available']&&$g['confirmed']!==null))===count($items);
+        return overview_result($s['stale']||!$complete?'partial':'available',['fetched_at'=>$s['fetched_at'],'deployments'=>$items]);
     });
     $data=['tasks'=>$tasks,'security'=>$security,'deployments'=>$deployments];
     // Provider reporting in Automation & Logs is also owner-only.
