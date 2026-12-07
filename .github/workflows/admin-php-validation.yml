@@ -194,6 +194,13 @@ jobs:
           test "$(post 'https://localhost:8765' "$csrf" 'Test-Only-Secure-Passphrase-123!')" = 303
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/dashboard" "${url}?page=dashboard"
           grep -q 'Messages today' "$tmp/dashboard"
+          grep -q 'Overview reporting period' "$tmp/dashboard"
+          grep -q 'period=7" aria-current="page"' "$tmp/dashboard"
+          grep -q 'Website traffic · Sessions' "$tmp/dashboard"
+          grep -q 'TP paid profit' "$tmp/dashboard"
+          ! grep -q 'Legacy SEO overrides' "$tmp/dashboard"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/overview-30" "${url}?page=dashboard&period=30"
+          grep -q 'period=30" aria-current="page"' "$tmp/overview-30"
           ! grep -q 'Management workspace' "$tmp/dashboard"
           ! grep -q 'Awaiting integration' "$tmp/dashboard"
           # Independent browser sessions exercise owner creation and mandatory-password gate.
