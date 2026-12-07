@@ -122,18 +122,18 @@ $affiliate=overview_result('partial',['from'=>'2026-12-02','to'=>'2026-12-08','r
 ]]);
 $seo=overview_result('partial',['pages'=>100,'metadata'=>overview_result('partial',['missing'=>1,'noindex'=>0,'unread'=>2]),'links'=>$links,
     'index'=>overview_result('partial',['indexed'=>70,'excluded'=>5,'error'=>2,'unknown'=>3,'unchecked'=>10,'stale'=>10])]);
-$content=overview_result('available',['pages'=>100,'published_this_month'=>4,'updated_this_month'=>5,'reviewed_this_month'=>6,'review_not_recorded'=>12]);
+$content=overview_result('available',['pages'=>100,'published_this_month'=>4,'updated_this_month'=>5,'reviewed_this_month'=>6,'review_not_recorded'=>12,'review_bands'=>['recent'=>65,'approaching'=>18,'overdue'=>5,'unknown'=>12]]);
 $consents=overview_result('available',['totals'=>['total'=>10,'classified'=>8,'unknown'=>2,'accept_all'=>4,'essential_only'=>3,'custom'=>1]]);
 $inbox=overview_result('available',['counts'=>['selected'=>1,'today'=>0,'total'=>8],'recent'=>[['id'=>42,'subject'=>'<script>fixture</script>','received_at'=>'2026-12-07 08:00:00']]]);
 ob_start();ITH\Admin\render_overview_summaries(['range'=>$range,'sections'=>compact('inbox','affiliate','seo','content','consents')]);$summary=ob_get_clean();
-foreach(['overview-messages','overview-affiliate','overview-seo','overview-content','overview-consents','Messages today','Recent enquiries','Review not recorded','Google indexing','Broken internal targets','Unclassified choices'] as $label)
+foreach(['overview-messages','overview-affiliate','overview-seo','overview-content','overview-consents','Messages today','Recent enquiries','Review overdue','Review approaching','Recently reviewed','Not recorded','Google indexing','Broken internal targets','Unclassified choices'] as $label)
     overview_check(str_contains($summary,$label),'Summary includes '.$label);
 overview_check(str_contains($summary,'id=42')&&str_contains($summary,'&lt;script&gt;fixture&lt;/script&gt;')&&!str_contains($summary,'<script>fixture</script>'),'Recent messages link safely and escape subject');
 overview_check(str_contains($summary,'Travelpayouts · website project')&&str_contains($summary,'Awin · publisher transactions')&&str_contains($summary,'regional traffic (GB)')&&str_contains($summary,'regional traffic (US)'),'Separate provider and regional scopes');
 overview_check(str_contains($summary,'Approved commission · EUR')&&str_contains($summary,'Approved commission · USD')&&str_contains($summary,'5.75')&&str_contains($summary,'2.5'),'Currencies are not combined');
 overview_check(str_contains($summary,'Internal link coverage incomplete.')&&str_contains($summary,'Metadata coverage incomplete.')&&str_contains($summary,'Index coverage incomplete.'),'Partial SEO coverage visible');
 overview_check(str_contains($summary,'50.0%')&&str_contains($summary,'37.5%')&&str_contains($summary,'12.5%')&&str_contains($summary,'Rates use classified choices only.'),'Consent denominator excludes unclassified choices');
-overview_check(str_contains($summary,'page=consents&amp;range=custom&amp;from=2026-12-02&amp;to=2026-12-08')&&str_contains($summary,'page=content&amp;review=unknown')&&str_contains($summary,'status=link_broken'),'Summary destinations preserve appropriate filters');
+overview_check(str_contains($summary,'page=consents&amp;range=custom&amp;from=2026-12-02&amp;to=2026-12-08')&&str_contains($summary,'page=content&amp;date_type=reviewed&amp;age=unknown')&&str_contains($summary,'status=link_broken'),'Summary destinations preserve appropriate filters');
 ob_start();ITH\Admin\render_overview_summaries(['range'=>$range,'sections'=>['inbox'=>$inbox,'consents'=>overview_result('unknown')]]);$limitedHtml=ob_get_clean();
 overview_check(str_contains($limitedHtml,'Consent data unavailable.')&&!str_contains($limitedHtml,'overview-seo')&&!str_contains($limitedHtml,'overview-affiliate')&&!str_contains($limitedHtml,'overview-content'),'Restricted or unavailable summaries do not leak data');
 $noIndex=$seo;unset($noIndex['data']['index']);
@@ -143,3 +143,49 @@ $empty=overview_result('available',['totals'=>['total'=>0,'classified'=>0,'unkno
 ob_start();ITH\Admin\render_overview_consent($empty,$range);$emptyHtml=ob_get_clean();
 overview_check(str_contains($emptyHtml,'No classified choices recorded.')&&!str_contains($emptyHtml,'overview-consent-bar')&&!str_contains($emptyHtml,'0.0%'),'No choices is not a measured consent rate');
 echo "PASS: Overview module cards, independent currencies, SEO freshness, consent denominator and restricted rendering\n";
+
+
+// Stage 4: only current, authorized evidence is actionable.
+require_once __DIR__.'/../private/src/OverviewHealth.php';
+$at=$now->getTimestamp();
+$jobs=overview_result('partial',[
+    'tasks'=>overview_result('available',[
+        ['key'=>'fx-refresh','label'=>'Exchange rates','status'=>'healthy','last_success'=>$at-3600,'note'=>'Latest completion within cadence'],
+        ['key'=>'seo-links','label'=>'Internal link scan','status'=>'failed','last_success'=>$at-90000,'note'=>'Latest run failed'],
+        ['key'=>'retention','label'=>'Retention','status'=>'unknown','last_success'=>null,'note'=>'No recorded run'],
+    ]),
+    'providers'=>overview_result('available',[['label'=>'Awin · publisher','status'=>'warning','last_success'=>$at-90000,'note'=>'Latest run incomplete']]),
+    'security'=>overview_result('unknown',['status'=>'unknown','at'=>null,'counts'=>null]),
+    'deployments'=>overview_result('partial',['fresh'=>false,'deployments'=>[
+        'deploy-hostinger-premium.yml'=>['available'=>true,'latest'=>['status'=>'failure','id'=>42,'attempt'=>1],'confirmed'=>null]
+    ]]),
+]);
+$backups=overview_result('available',['count'=>2,'scheduled'=>$at-100000,'checks'=>['storage'=>['status'=>'healthy'],'integrity'=>['status'=>'healthy']]]);
+$pricing=overview_result('available',['status'=>'healthy','counts'=>['published'=>5]]);
+$model=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>compact('jobs','backups','pricing','seo','content','consents')]);
+$labels=array_column($model['issues'],'label');
+overview_check($labels[0]==='Internal link scan'&&in_array('Awin · publisher',$labels,true)&&in_array('Database backup requires review',$labels,true)&&in_array('Content review backlog',$labels,true),'Current failures first and maintenance warnings included');
+overview_check(!in_array('Website deployment requires review',$labels,true)&&!in_array('Security audit findings require review',$labels,true),'Stale deployment failure and unknown security do not count as confirmed faults');
+overview_check($model['unverified']>=2,'Unverified evidence remains distinct');
+ob_start();ITH\Admin\render_overview_attention($model);ITH\Admin\render_overview_system_status($model);$healthHtml=ob_get_clean();
+overview_check(str_contains($healthHtml,'Attention required')&&str_contains($healthHtml,'System status')&&str_contains($healthHtml,'page=jobs#scheduled-tasks')&&str_contains($healthHtml,'job-state-failed'),'Attention and status navigation');
+$good=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['pricing'=>$pricing]]);
+ob_start();ITH\Admin\render_overview_attention($good);$goodHtml=ob_get_clean();
+overview_check(str_contains($goodHtml,'All displayed checks healthy'),'Healthy result limited to observed authorized scope');
+$unknown=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['pricing'=>overview_result('unknown')]]);
+ob_start();ITH\Admin\render_overview_attention($unknown);$unknownHtml=ob_get_clean();
+overview_check(!str_contains($unknownHtml,'All displayed checks healthy')&&str_contains($unknownHtml,'Some checks unverified'),'Unavailable evidence never green');
+$restricted=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['content'=>$content]]);
+overview_check(array_column($restricted['rows'],'label')===['Content review'],'No unauthorized system rows');
+$zero=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>[]]);
+overview_check(!$zero['rows']&&!$zero['issues'],'Empty scope is not healthy');
+$fixtureJobs=$jobs;
+$fixtureJobs['data']['deployments']=overview_result('available',['fresh'=>true,'deployments'=>[
+    'deploy-hostinger-premium.yml'=>['available'=>true,'latest'=>['status'=>'failure','id'=>42,'attempt'=>2],'confirmed'=>null],
+    'admin-hostinger-deploy.yml'=>['available'=>true,'latest'=>['status'=>'success','id'=>43,'attempt'=>1],
+        'confirmed'=>['status'=>'success','id'=>43,'attempt'=>1,'created_at'=>'2026-12-07T08:00:00Z']]
+]]);
+$fresh=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['jobs'=>$fixtureJobs]]);
+$states=array_column($fresh['rows'],'status','label');
+overview_check($states['Website deployment']==='failed'&&$states['Admin deployment']==='healthy','Only fresh and confirmed deployment evidence establishes current status');
+echo "PASS: Overview current attention, confirmed deployment, maintenance and unverified states\n";
