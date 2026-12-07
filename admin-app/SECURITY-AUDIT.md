@@ -1,25 +1,79 @@
-# Hostinger security audit — stage 1
+# Hostinger security monitoring
 
-Private CLI, read-only with respect to website files and database records:
+The operational policy is deliberately lightweight: detect meaningful security
+or availability problems, do not block legitimate administration, do not
+automatically repair files, and do not require manual hash maintenance.
+
+## Read-only production check
+
+Run from the private admin directory:
 ```sh
 cd ~/domains/israel-taxi.com/private-admin
 php bin/security-audit.php --check
 ```
 
-Reports fixed check IDs, counts, UTC time and pass/info/warning/fail/unknown. Nonzero exit means at least one warning, failure or incomplete observation; inspect before scheduling. No raw paths, secrets, file contents, account identifiers or SQL results are printed. Public traversal does not follow symlinks and is limited to 150,000 entries / 25 seconds; incomplete evidence is not a pass. Symlinks and group/other private permissions are review findings, not proof of compromise. PHP inventory is a count, not an approved list; CLI PHP version/extensions are not evidence of the web SAPI patch status. Login counts are sampled audit records, with an initial review threshold of 30 per day, not a complete attack count. The script does not change permissions, delete files, submit forms, send emails or enable Cron.
+The report includes fixed check IDs, counts, UTC time and
+pass/info/warning/fail/unknown. A nonzero exit is a warning, failure or
+incomplete observation. No secrets, file contents, raw paths, account
+identifiers or SQL results are printed.
 
-Next stages: reviewed release integrity manifests including separately managed PHP and .htaccess; independent HTTPS/header/certificate checks; database security policy; durable private results, monitoring and notification activation, owner-only manual action. Existing backup integrity/health checks stay authoritative. Keep GitHub dependency audit and external header audit. No schedule should be installed until monitoring integration and actual Hostinger baseline have been reviewed.
+- A single public filesystem traversal (150,000 entries / 25 seconds) checks
+  required files, sensitive names, world-writable entries, symlinks, special
+  entries and unexpected PHP-like filenames. It does not follow symlinks or
+  hash file contents. An incomplete scan cannot pass.
+- The public PHP allowlist consists of seven exact paths: admin/index.php,
+  admin/consent.php, api/quote-request/index.php, api/exchange-rates/index.php,
+  api/_internal/shared.php, api/_internal/quote.php, api/_internal/fx.php.
+  Names are checked case-insensitively for PHP-like extensions, including
+  double extensions, but the allowlist is exact and case-sensitive. If a new
+  legitimate public PHP entrypoint is introduced, update the list in
+  SecurityAudit.php with its reviewed code change. The list cannot detect
+  malicious modifications to an already-known file or every possible
+  server-specific executable extension.
+- Private configuration/storage permissions, PHP CLI version/extensions,
+  read-only database connection, recorded authentication events (initial
+  warning threshold 30/day), CLI allow_url_include, database global grants
+  and local_infile remain checked. CLI results are not web SAPI patch
+  evidence; database grants are not a complete effective-privilege audit.
+- Fixed anonymous GET probes check canonical homepage, quote API, admin
+  login page and HTTP-to-HTTPS redirect. TLS peer and hostname verification
+  are mandatory; no redirects followed, no cookies sent, bodies discarded.
+  Admin GET may create an ordinary anonymous session. Each request has a
+  12-second timeout and bounded response/header sizes. Existing header,
+  HSTS, CSP, noindex, session cookie and cache policies are checked. Certificate
+  lifetime below 14 days warns where observable.
 
-## Stage 2 — release integrity
+## Deployment verification stays independent
 
-Static and admin deployments build independent SHA-256 manifests from reviewed inputs, mark pending before upload, and verify destination hashes after successful smoke/endpoint checks before atomically installing mode-0600 manifests. Failed or interrupted releases retain pending evidence. Missing/changed approved files and unexpected PHP/config handlers are flagged within covered scopes. Unmanaged public non-executable files are counted for review, not automatically called malicious: older assets and manually maintained data are deliberately preserved. Public and private executable inventory traversal has a shared 150,000-entry cap (90-second overall integrity deadline unchanged); approved manifest size and file-count limits remain unchanged. Exhaustion still reports unknown. Mutable BOI FX data, credentials, logs and caches are not hashed. The legacy scope (root .htaccess, optional .user.ini, API tree) is not automatically trusted. Generate only from independently reviewed copies, not the unreviewed live tree; explicitly approve a revision and verify actual bytes before publishing. Legacy coverage remains unknown until approval. A privileged compromise capable of modifying both code and manifests is outside this local check's trust model. No Cron or notifications are activated yet.
+Existing static and admin GitHub deployment workflows still verify SHA-256
+against their reviewed release inputs and install private deployment
+manifests after successful checks. This is automatic deployment-time
+verification, not a prerequisite for operational monitoring. The old PHP
+integrity scanner is no longer invoked by the production audit; there is
+no need to initialize a legacy manifest, maintain live hashes, clear pending
+deployment manifests to enable monitoring, or change the Redirects screen.
+Do not schedule the obsolete integrity scanner. GitHub dependency and
+external published-header audits remain unchanged. Existing backup integrity
+checks remain authoritative. No new services or credentials.
 
-## Stage 3 — production environment
+## Monitoring and manual requests
 
-Fixed anonymous GET probes target the canonical public homepage, quote API, admin login page, and HTTP-to-HTTPS redirect. TLS peer and hostname verification are mandatory; redirects are not followed, no cookies are stored or sent, and response bodies are discarded. Anonymous admin GET may create an ordinary anonymous server-side session; no credentials or form submissions are used. Per-request timeout is 12 seconds and response/header sizes are bounded. Checks enforce the existing header baseline, private/no-store admin and API caching, admin frame protection, CSP, noindex, and secure session cookie attributes when the cookie is present. Missing observations remain unknown. Certificate lifetime is checked when available from cURL; less than 14 days warns. Missing HSTS warns, not an automatic policy change. CLI allow_url_include is checked separately; no claim about web-SAPI ini values or current patch status. Read-only SHOW GRANTS and global local_infile observations flag non-USAGE global grants, grant option, and local_infile for review. Role-based or unrecognized grant syntax remains unknown; this is not a full effective-privilege audit. No raw grant strings, cookie values, headers or secrets are included in results. No cron or email activation yet; independent GitHub checks remain active.
+The Security Audit panel in Automation & Logs shows the latest validated
+per-check result, observation time and summary counts. A pre-simplification
+snapshot is superseded and cannot establish current health. Existing task
+execution summaries and retention remain unchanged. Execution success means
+the report was saved, not that every check passed. Failed controls use the
+existing notification incident engine, warnings/unknowns appear in the daily
+report, and stale or incomplete observations cannot clear an active incident.
 
-## Stage 4 — monitoring and manual requests
-
-The Security Audit panel in Automation & Logs shows the latest validated per-check result, observation time and summary counts. Task execution history retains scheduled/manual execution summaries under the existing retention policy. Execution success means the report was saved, not that every control passed. A failed control uses the existing notification incident engine, warning/unknown results appear in the daily report, and stale or incomplete observations cannot clear an active security incident. Existing GitHub monitoring additionally tracks the dependency and published-header workflows on main (their audit policies remain unchanged). No new email credentials or delivery subsystem.
-
-The private CLI supports --check (no stored state), --enable and --disable (explicit activation), and --tick (private worker). Configure a single tick cron every five minutes only at activation; idle ticks do no network or file scan. Full scheduled scan at most once per UTC day after 05:00 UTC; explicit owner-only manual request is queued via CSRF-protected POST and consumed by the same private worker. Exclusive lock prevents overlapping scans. Interrupted requests are marked interrupted; no automatic manual replay. A missing result is unknown, and scheduled execution overdue monitoring starts only after activation. Keep state in mode-0600 files outside public_html; only fixed check names and numeric counts are stored. The latest per-check snapshot is retained, with historical totals in existing task execution records, not historical copies of every individual observation. The stage 5 activation must validate both manifests and the legacy baseline and confirm real Hostinger execution before declaring production coverage.
+After merging and deploying the reviewed admin code, run --check on Hostinger
+and review actual results before activation. The private CLI supports
+--enable, --disable and --tick. Configure one tick Cron every five minutes
+only at activation; idle ticks do no network or filesystem scan. At most
+one scheduled full scan per UTC day after 05:00 UTC; an explicit owner-only
+manual request is queued through the existing CSRF-protected action and
+consumed by the same worker. The exclusive lock prevents overlapping scans.
+Verify the first saved report, job execution and existing notifications.
+Do not introduce new approval workflows, automatic remediation or redirect
+restrictions. Report unexpected PHP findings for investigation rather than
+deleting files automatically.
