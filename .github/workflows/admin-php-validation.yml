@@ -198,6 +198,11 @@ jobs:
           grep -q 'period=7" aria-current="page"' "$tmp/dashboard"
           grep -q 'Website traffic · Sessions' "$tmp/dashboard"
           grep -q 'TP paid profit' "$tmp/dashboard"
+          for section in messages affiliate seo content consents; do
+            grep -q "id=\"overview-$section\"" "$tmp/dashboard"
+          done
+          grep -q 'Review not recorded' "$tmp/dashboard"
+          grep -q 'Broken internal targets' "$tmp/dashboard"
           ! grep -q 'Legacy SEO overrides' "$tmp/dashboard"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/overview-30" "${url}?page=dashboard&period=30"
           grep -q 'period=30" aria-current="page"' "$tmp/overview-30"
