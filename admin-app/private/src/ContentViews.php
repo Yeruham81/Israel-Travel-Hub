@@ -96,7 +96,7 @@ function render_content(array $user): void {
     ?>
     <section class="panel">
       <div class="panel-heading"><h2>Website pages</h2><a href="<?=escape($nav(['export'=>'content-csv']))?>">Export CSV</a></div>
-      <p class="small-muted"><?=count($all)?> pages · <?=count($all)-$unknown?> with a recorded review · <?=$unknown?> without a recorded review</p>
+      <p class="small-muted"><?=count($all)?> pages · <?=count($all)-$unknown?> reviews recorded · <?=$unknown?> not recorded</p>
       <form method="get" action="/admin/" class="analytics-filters">
         <input type="hidden" name="page" value="content">
         <input type="hidden" name="sort" value="<?=escape($filters['sort'])?>">
@@ -106,7 +106,7 @@ function render_content(array $user): void {
         <label>Review status<?php form_select('review',[''=>'All pages','recorded'=>'Recorded','unknown'=>'Not recorded'],$filters['review']); ?></label>
         <button type="submit" class="primary">Filter</button><a href="/admin/?page=content">Reset</a>
       </form>
-      <p class="small-muted"><?=count($rows)?> matching pages</p>
+      <?php if(count($rows)!==count($all)): ?><p class="small-muted"><?=count($rows)?> matching pages</p><?php endif; ?>
       <div class="table-scroll"><table><thead><tr>
         <?php foreach ($labels as $key=>$label):
           $active=$filters['sort']===$key;$next=$active&&$filters['dir']==='asc'?'desc':'asc'; ?>
@@ -124,7 +124,6 @@ function render_content(array $user): void {
         <?php endforeach; ?>
         <?php if (!$rows): ?><tr><td colspan="5" class="empty-state">No matching pages.</td></tr><?php endif; ?>
       </tbody></table></div>
-      <p class="small-muted">Dates reflect the deployed GitHub registry. A review covers the whole page and may leave the content unchanged.</p>
     </section><?php
 }
 
