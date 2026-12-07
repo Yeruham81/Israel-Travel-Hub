@@ -9,6 +9,8 @@ try {
     $web=$root.'/public_html';
     foreach(['admin','api','api/quote-request','api/exchange-rates'] as $d) mkdir($web.'/'.$d,0755);
     foreach(['index.html','.htaccess','admin/index.php','api/quote-request/index.php','api/exchange-rates/index.php'] as $f) file_put_contents($web.'/'.$f,'fixture');
+    sec_check(SECURITY_INVENTORY_LIMIT===150000,'Production inventory capacity');
+    sec_check((new \ReflectionFunction(__NAMESPACE__.'\\security_audit_public'))->getParameters()[1]->getDefaultValue()===SECURITY_INVENTORY_LIMIT,'Shared default traversal cap');
     $r=security_audit_public($web);
     sec_check($r['public_scan']['status']==='pass'&&$r['public_php_inventory']['count']===3,'Complete public fixture');
     sec_check($r['public_sensitive_entries']['status']==='pass','No sensitive candidates');
