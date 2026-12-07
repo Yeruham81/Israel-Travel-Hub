@@ -17,7 +17,7 @@ GRACE = 14 * 86400
 RUN = re.compile(r"[0-9]+-[0-9]+")
 # Vite's default 8-character hash. Unknown legacy images are never removed.
 HASHED = re.compile(r"(.+)-[A-Za-z0-9_-]{8}\.(js|css|mjs|woff2?|ttf|png|jpe?g|webp|avif|svg|gif|ico)")
-TEXT = {".html", ".htm", ".js", ".mjs", ".css", ".json", ".webmanifest", ".xml", ".svg", ".php", ".txt", ".map"}
+TEXT = {".html", ".htm", ".js", ".mjs", ".css", ".json", ".webmanifest", ".xml", ".svg", ".php", ".txt", ".map", ".ini", ".htaccess"}
 TOKEN = re.compile(rb"[A-Za-z0-9_.-]+\.(?:js|css|mjs|woff2?|ttf|png|jpe?g|webp|avif|svg|gif|ico)")
 SAFE_NAME = re.compile(r"[A-Za-z0-9_.-]+")
 
@@ -98,21 +98,26 @@ def maintain_verified(root, run, now):
         catalog[n] = now
     families = {(m.group(1), m.group(2)) for n in current if (m := HASHED.fullmatch(n))}
     candidates = set()
+    candidate_stats = {}
     for p in assets.iterdir():
         n = p.name
         m = HASHED.fullmatch(n)
         if not m or not regular(p) or n in protected:
             continue
+        info = p.stat()
+        if info.st_nlink != 1:
+            continue
         if n in catalog:
-            eligible = now - catalog[n] >= GRACE
+            eligible = now - max(catalog[n], info.st_mtime) >= GRACE
         else:
             # Bootstrap existing generated JS/CSS only if a current sibling
             # confirms its filename family. Never infer ownership of images.
             eligible = (m.group(2) in {"js", "mjs", "css"}
                         and (m.group(1), m.group(2)) in families
-                        and now - p.stat().st_mtime >= GRACE)
+                        and now - info.st_mtime >= GRACE)
         if eligible:
             candidates.add(n)
+            candidate_stats[n] = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
 
     # Mark dependencies reachable from all live text files other than proposed
     # obsolete assets; follow candidate-to-candidate imports transitively.
@@ -120,18 +125,21 @@ def maintain_verified(root, run, now):
     def references(path):
         return {t.decode("ascii") for t in TOKEN.findall(path.read_bytes())} & candidates
 
+    def traversal_error(error):
+        raise error
+
     reachable = set()
     if candidates:
         # Also protect dependencies of rollback HTML and scripts in the
         # three retained backups, including the version preceding the oldest.
         for source in [root] + retained:
-            for directory, dirs, files in os.walk(source, followlinks=False):
+            for directory, dirs, files in os.walk(source, followlinks=False, onerror=traversal_error):
                 base = Path(directory)
                 if any((base / d).is_symlink() for d in dirs):
                     raise ValueError("symlink directory; asset cleanup aborted")
                 for name in files:
                     path = base / name
-                    if path.suffix.lower() not in TEXT:
+                    if path.suffix.lower() not in TEXT and name != ".htaccess":
                         continue
                     if base == assets and name in candidates:
                         continue
@@ -144,6 +152,15 @@ def maintain_verified(root, run, now):
             new = references(assets / n) - reachable
             reachable.update(new)
             todo.extend(new)
+
+    # Abort before changing the catalog or deleting anything if candidates changed.
+    for n, expected in candidate_stats.items():
+        path = assets / n
+        if not regular(path):
+            raise ValueError("candidate changed during maintenance")
+        info = path.stat()
+        if info.st_nlink != 1 or (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns) != expected:
+            raise ValueError("candidate changed during maintenance")
 
     # Persist inventory before deletion. Record success only after the caller's
     # smoke test, so a failed transfer never triggers retention cleanup.
