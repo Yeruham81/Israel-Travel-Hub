@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__.'/../private/src/OverviewData.php';
+require_once __DIR__.'/../private/src/OverviewViews.php';
 require_once __DIR__.'/../private/src/SeoIndexInspection.php';
 
 use function ITH\Admin\{overview_range,overview_collect,overview_result,overview_attempt,overview_index_summary,role_allows};
@@ -56,3 +56,48 @@ $index=overview_index_summary(['rows'=>[
 overview_check($index['state']==='partial'&&$index['data']===['indexed'=>1,'excluded'=>1,'error'=>1,'unknown'=>0,'unchecked'=>1,'stale'=>1],
     'Only current sitemap, fresh verified observations, missing and stale kept separate');
 echo "PASS: Overview ranges, permission isolation, zero versus unknown, source failures and index freshness\n";
+
+
+// A renderer fixture, without any DB, network or credentials.
+$range=overview_range(['period'=>'7'],$now);
+$dates=ITH\Admin\analytics_chart_dates($range['from'],$range['to']);
+$previous=ITH\Admin\analytics_chart_dates($range['prior_from'],$range['prior_to']);
+$daily=[];$old=[];
+foreach($dates as $i=>$day) {
+    $daily[$day]=['sessions'=>$i===0?'0':'20','screenPageViews'=>'30'];
+    $old[$previous[$i]]=['sessions'=>'10','screenPageViews'=>'20'];
+}
+$report=['source'=>'ga4','label'=>'Google Analytics 4',
+    'summary'=>['days'=>7,'data'=>6,'totals'=>['sessions'=>'100','screenPageViews'=>'180'],'daily'=>$daily],
+    'previous'=>['daily'=>$old],'settled_through'=>$dates[3]];
+// Today's date and one other recent date are missing, but settled days are complete.
+unset($report['summary']['daily'][$dates[5]],$report['summary']['daily'][$dates[6]]);
+$report['summary']['data']=5;$report['summary']['totals']=['sessions'=>'80','screenPageViews'=>'150'];
+$section=overview_result('partial',['comparison_eligible'=>true,'reports'=>[overview_result('partial',$report)+['source'=>'ga4']]]);
+$delta=ITH\Admin\overview_settled_delta($section,$report,$range,'sessions');
+overview_check($delta===['value'=>'+50.0%','days'=>4],'Only equal settled dates compared, measured zero included');
+$gap=$report;unset($gap['summary']['daily'][$dates[1]]);
+overview_check(ITH\Admin\overview_settled_delta($section,$gap,$range,'sessions')===null,'Missing settled date prevents percentage');
+$gap=$report;unset($gap['previous']['daily'][$previous[1]]);
+overview_check(ITH\Admin\overview_settled_delta($section,$gap,$range,'sessions')===null,'Missing prior date prevents percentage');
+$gap=$report;foreach($previous as $day)$gap['previous']['daily'][$day]['sessions']='0';
+overview_check(ITH\Admin\overview_settled_delta($section,$gap,$range,'sessions')===null,'No percent growth from zero denominator');
+$clipped=$section;$clipped['data']['comparison_eligible']=false;
+overview_check(ITH\Admin\overview_settled_delta($clipped,$report,$range,'sessions')===null,'Attribution cutoff prohibits full comparison');
+$today=overview_range(['period'=>'today'],$now);
+overview_check(ITH\Admin\overview_settled_delta($section,$report,$today,'sessions')===null,'Provisional today has no comparison');
+$inbox=overview_result('available',['counts'=>['selected'=>0,'today'=>0,'total'=>0],'recent'=>[]]);
+$affiliate=overview_result('not_configured');
+ob_start();ITH\Admin\render_overview_performance(['range'=>$range,'sections'=>['analytics'=>$section,'affiliate'=>$affiliate,'inbox'=>$inbox]]);$html=ob_get_clean();
+overview_check(str_contains($html,'period=7" aria-current="page"')&&str_contains($html,'period=90'),'Period presets and selected state');
+overview_check(str_contains($html,'Sessions')&&str_contains($html,'Page views')&&str_contains($html,'Google clicks')&&str_contains($html,'TP paid profit'),'Owner business KPI labels');
+overview_check(str_contains($html,'5/7 days with data')&&str_contains($html,'+50.0%')&&str_contains($html,'4 settled days'),'Coverage and settled comparison explicitly labeled');
+overview_check(str_contains($html,'>0</strong>')&&str_contains($html,'>—</strong>')&&str_contains($html,'Not configured'),'Recorded zero and unavailable values differ');
+overview_check(str_contains($html,'report-plot')&&str_contains($html,'from=2026-12-02&amp;to=2026-12-08'),'Chart and period-preserving destination');
+ob_start();ITH\Admin\render_overview_performance(['range'=>$range,'sections'=>['inbox'=>$inbox]]);$viewer=ob_get_clean();
+overview_check(str_contains($viewer,'Enquiries')&&!str_contains($viewer,'Google clicks')&&!str_contains($viewer,'TP paid profit')&&!str_contains($viewer,'report-plot'),'Restricted user renders only permitted performance cards');
+$called=[];$readers=['inbox'=>static function()use(&$called){$called[]='inbox';return overview_result('available');},
+    'seo'=>static function()use(&$called){$called[]='seo';return overview_result('available');}];
+$limited=overview_collect(['role'=>'owner'],[],$now,$readers,['inbox']);
+overview_check($called===['inbox']&&array_keys($limited['sections'])===['inbox'],'Unused modules are not loaded');
+echo "PASS: Overview performance cards, settled comparisons, zero/missing data and restricted rendering\n";
