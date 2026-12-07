@@ -1050,14 +1050,12 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {g.intro}
           </p>
-          {focusedLayout ? (
-            <PageUpdated date={g.updatedAt || PUBLISHED_REVIEW} />
-          ) : (
+          {!focusedLayout && (
             <p className="mt-3 text-sm text-muted-foreground">
-              Approximate distance: {g.distance} · Editorial review:{" "}
-              {g.updatedAt || PUBLISHED_REVIEW}
+              Approximate distance: {g.distance}
             </p>
           )}
+          <PageUpdated path={g.path} />
         </GuideHeroLayout>
         <div className="mt-4 border-t pt-1" data-testid="airport-journey-author-position">
           <AuthorCard />

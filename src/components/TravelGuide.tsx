@@ -865,7 +865,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
               {guide.intro}
             </p>
-            <PageUpdated date={guide.updatedAt || TRAVEL_GUIDE_CHECK_DATE} />
+            <PageUpdated path={travelGuidePaths[id]} />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

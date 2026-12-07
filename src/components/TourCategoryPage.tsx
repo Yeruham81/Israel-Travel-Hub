@@ -19,7 +19,6 @@ import { GuideHeroLayout, GuideHeroMedia } from "@/components/GuideHeroMedia";
 import { MoreTourCategories, TourCruiseCallout } from "@/components/TourDiscovery";
 import { TourCatalog } from "@/components/TourCatalog";
 import {
-  TOURS_UPDATED_DATE,
   getTourCategory,
   tourCategories,
   tourCruisePhoto,
@@ -275,7 +274,7 @@ export function TourCategoryPage({
           >
             {category.intro}
           </p>
-          <PageUpdated date={TOURS_UPDATED_DATE} />
+          <PageUpdated path={path} />
           {!isCityTemplate && (
             <a href="#tour-catalog" className="btn btn-primary mt-5">
               Explore {category.shortTitle} experiences

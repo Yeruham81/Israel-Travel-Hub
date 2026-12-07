@@ -237,7 +237,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
             <span className="rounded-full bg-secondary px-3 py-2">{presentation.bases}</span>
             <span className="rounded-full bg-secondary px-3 py-2">{presentation.transport}</span>
           </div>
-          <PageUpdated date={g.reviewedAt ?? REVIEWED_AT} />
+          <PageUpdated path={g.path} />
         </GuideHeroLayout>
         <AuthorCard />
       </header>

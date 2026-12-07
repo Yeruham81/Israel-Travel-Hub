@@ -151,7 +151,7 @@ export function PortPage({
           >
             {port.intro}
           </p>
-          <PageUpdated date={SHORE_EXCURSION_UPDATED_DATE} />
+          <PageUpdated path={port.path} />
         </GuideHeroLayout>
         <AuthorCard />
       </header>
