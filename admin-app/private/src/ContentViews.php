@@ -133,7 +133,7 @@ function render_content(array $user): void {
     ?>
     <section class="panel">
       <div class="panel-heading"><h2>Website pages</h2><a href="<?=escape($nav(['export'=>'content-csv']))?>">Export CSV</a></div>
-      <div class="content-review-cards" aria-label="Review status">
+      <div class="content-review-cards" role="group" aria-label="Review status">
         <?php foreach ($cards as $band=>[$label,$detail]):
           $selected=$filters['date_type']==='reviewed'&&$filters['age']===$band; ?>
           <a class="content-review-card" data-review-band="<?=escape($band)?>" href="<?=escape($nav(['date_type'=>'reviewed','age'=>$selected?'':$band,'sort'=>'reviewed','dir'=>'asc']))?>"<?=$selected?' aria-current="true"':''?>>
@@ -145,8 +145,6 @@ function render_content(array $user): void {
       </div>
       <form method="get" action="/admin/" class="analytics-filters content-filters">
         <input type="hidden" name="page" value="content">
-        <input type="hidden" name="sort" value="<?=escape($filters['sort'])?>">
-        <input type="hidden" name="dir" value="<?=escape($filters['dir'])?>">
         <label>Search pages<input name="q" type="search" maxlength="200" value="<?=escape($filters['q'])?>"></label>
         <label>Category<?php form_select('category',[''=>'All categories']+$categories,$filters['category']); ?></label>
         <label>Date type<?php form_select('date_type',['reviewed'=>'Last reviewed','updated'=>'Last updated'],$filters['date_type']); ?></label>
