@@ -90,7 +90,7 @@ function consent_log_page(PDO $pdo,array $range,array $f): array {
 }
 
 function consent_log_url(array $range,array $f,array $overrides=[]): string {
-    return '/admin/?'.http_build_query(array_replace(['page'=>'consents','range'=>'custom','from'=>$range['from'],'to'=>$range['to']],$f,$overrides),'','&',PHP_QUERY_RFC3986).'#consent-log';
+    return '/admin/?'.http_build_query(array_replace(['page'=>'consents','range'=>'custom','from'=>$range['from'],'to'=>$range['to'],'consent_open'=>'log'],$f,$overrides),'','&',PHP_QUERY_RFC3986).'#consent-log';
 }
 
 function consent_log_revoked(array $r): string {
@@ -150,9 +150,9 @@ function render_consent_log(array $user,array $range,array $query): void {
     require_permission($user,'consents');
     try {$f=consent_log_filters($query);}
     catch (RuntimeException $e) {render_admin_notice($e->getMessage(),'error');$f=consent_log_filters([]);}
-    ?><section class="panel consent-log" id="consent-log"><div class="panel-heading"><h2>Consent log</h2><span class="small-muted">Selected reporting period · read only</span></div>
+    ?><details class="panel consent-log job-fold" id="consent-log" <?=($query['consent_open']??null)==='log'?'open':''?>><summary><h2>Consent log</h2><span class="job-fold-meta">Selected period</span></summary><div class="job-fold-body">
     <form class="consent-log-filters audit-filters" action="/admin/#consent-log" method="get">
-    <input type="hidden" name="page" value="consents"><input type="hidden" name="range" value="custom">
+    <input type="hidden" name="page" value="consents"><input type="hidden" name="range" value="custom"><input type="hidden" name="consent_open" value="log">
     <input type="hidden" name="from" value="<?=escape($range['from'])?>"><input type="hidden" name="to" value="<?=escape($range['to'])?>">
     <?php foreach ([
         'choice'=>['Choice',[''=>'All choices']+CONSENT_ACTIONS+['unknown'=>'Unknown / legacy']],
@@ -169,9 +169,9 @@ function render_consent_log(array $user,array $range,array $query): void {
     <label>Source page<input name="q" maxlength="150" value="<?=escape($f['q'])?>" placeholder="Search path"></label>
     <div class="consent-log-actions"><button class="secondary" type="submit">Apply filters</button><a href="<?=escape(consent_log_url($range,consent_log_filters([])))?>">Clear</a></div>
     </form>
-    <p class="small-muted">Category and decision are used together. Log filters do not change the summary statistics above. Legacy source paths are withheld.</p>
+    <p class="small-muted">Log filters apply only to this table.</p>
     <?php try {$result=consent_log_page(db(),$range,$f);}
-    catch (\Throwable $e) {error_log('ITH consent log read failed.');render_admin_notice('Consent log is temporarily unavailable.','error');echo '</section>';return;}
+    catch (\Throwable $e) {error_log('ITH consent log read failed.');render_admin_notice('Consent log is temporarily unavailable.','error');echo '</div></details>';return;}
     $rows=$result['rows'];$page=$result['page'];$pages=$result['pages'];$total=$result['total'];
     if (!$rows): ?><p class="empty-state">No consent events match the selected filters.</p>
     <?php else: ?><div class="table-scroll"><table class="consent-log-table"><thead><tr><th>Date · Israel time</th><th>Choice</th><th>Event type</th><th>Policy</th><?php foreach (CONSENT_METRICS as $label): ?><th><?=escape($label)?></th><?php endforeach; ?><th>Withdrawn categories</th><th>Source page</th></tr></thead><tbody>
@@ -183,5 +183,5 @@ function render_consent_log(array $user,array $range,array $query): void {
     <span>Page <?=$page?> / <?=$pages?></span>
     <?php if ($page<$pages): ?><a href="<?=escape(consent_log_url($range,$f,['p'=>$page+1]))?>">Next</a><?php endif; ?></div>
     <?php if (consent_log_can_export($user)): ?><a href="<?=escape(consent_log_url($range,$f,['export'=>'consent-csv','p'=>1]))?>">Export filtered CSV</a><?php endif; ?></div>
-    </section><?php
+    </div></details><?php
 }

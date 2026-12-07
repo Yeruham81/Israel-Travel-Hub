@@ -591,12 +591,15 @@ check(array_column(analytics_dashboard_sources($splitSources,'analytics'),0)===[
 check(array_column(analytics_dashboard_sources($splitSources,'affiliate'),0)===['tp-stats','tp-finance','tp-payouts','awin-performance','awin-transactions','cj'],'Affiliate excludes website analytics sources before queries');
 $_GET=['page'=>'analytics','from'=>'2026-12-01','to'=>'2026-12-01'];
 ob_start(); render_analytics($identity,$splitSources,$dashNow); $onlyAnalytics=ob_get_clean();
-check(str_contains($onlyAnalytics,'Google Analytics 4') && str_contains($onlyAnalytics,'AI visibility') && str_contains($onlyAnalytics,'name="page" value="analytics"'),'Analytics page and date filter');
+check(str_contains($onlyAnalytics,'Google Analytics 4') && str_contains($onlyAnalytics,'Search &amp; AI') && str_contains($onlyAnalytics,'name="page" value="analytics"'),'Analytics page and date filter');
+check(!str_contains($onlyAnalytics,'AI visibility'),'Obsolete AI visibility panel removed');
+check(preg_match('/<details[^>]*id="analytics-reports-by-source"\s*>/',$onlyAnalytics)===1 && preg_match('/<details[^>]*id="daily-reporting"\s*>/',$onlyAnalytics)===1,'Secondary analytics reports closed by default');
 foreach (['Travelpayouts','Awin','CJ Affiliate','Account balances'] as $label) check(!str_contains($onlyAnalytics,$label),'No affiliate content in analytics page');
 $_GET=['page'=>'affiliate','from'=>'2026-12-01','to'=>'2026-12-01'];
 ob_start(); render_affiliate($identity,$splitSources,$dashNow); $onlyAffiliate=ob_get_clean();
 check(str_contains($onlyAffiliate,'Travelpayouts') && str_contains($onlyAffiliate,'Awin') && str_contains($onlyAffiliate,'CJ Affiliate') && str_contains($onlyAffiliate,'Account balances &amp; payments') && str_contains($onlyAffiliate,'Daily affiliate reports') && str_contains($onlyAffiliate,'name="page" value="affiliate"'),'Affiliate page and independent date filter');
 foreach (['Google Analytics 4','Google Search Console','Bing Webmaster Tools','AI visibility'] as $label) check(!str_contains($onlyAffiliate,$label),'No analytics content in affiliate page');
+check(preg_match('/<details[^>]*id="partner-network-performance"\s*>/',$onlyAffiliate)===1 && preg_match('/<details[^>]*id="daily-reporting"\s*>/',$onlyAffiliate)===1,'Secondary affiliate reports closed by default');
 ob_start(); render_affiliate($identity,array_filter($splitSources,static fn($pair)=>$pair[0]!=='cj'),$dashNow); $disabledAffiliate=ob_get_clean();
 check(str_contains($disabledAffiliate,'CJ Affiliate is disabled'),'Disabled CJ status only in affiliate');
 foreach (['admin','editor','viewer'] as $role) {

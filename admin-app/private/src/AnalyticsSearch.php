@@ -117,7 +117,7 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
             ?><div class="report-kpi"><div class="kpi-source"><?=escape($entry['label'])?></div><div class="kpi-label"><?=escape($label)?></div><strong class="kpi-number"><?=escape(analytics_dashboard_number($value).($key==='ctr'&&$value!==null?'%':''))?></strong><?php if ($delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?><span class="kpi-coverage"><?=escape((string)$entry['summary']['data'])?>/<?=escape((string)count($dates))?> days with data</span></div><?php
         endforeach;
     endforeach; ?></div>
-    <p class="small-muted">CTR uses total reported clicks / impressions, not a mean of daily percentages. Bing position is not available in the current stored reports. For page-level queries, indexing and technical checks, use SEO.<?php if ($compare&&!$settled): ?> Recent comparisons withheld.<?php endif; ?></p>
+    <p class="small-muted">CTR uses total reported clicks / impressions, not a mean of daily percentages. Bing position is not available in the current stored reports.<?php if ($compare&&!$settled): ?> Recent comparisons withheld.<?php endif; ?></p>
     </section><div class="report-charts"><?php
     foreach (['clicks'=>'Search clicks','impressions'=>'Search impressions','ctr'=>'Search CTR (%)','position'=>'Google average position'] as $metric=>$title) {
         $lines=[];

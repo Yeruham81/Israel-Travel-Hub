@@ -82,7 +82,7 @@ function render_login(?string $error = null): void {
     render_header('Sign in');
     ?><main class="login-card">
       <div class="login-brand"><span class="brand-mark">IT</span><span>Israel Taxi & Travel<small>Secure administration</small></span></div>
-      <h1>Welcome back</h1><p class="muted">Sign in to manage the website, communications and operations.</p>
+      <h1>Welcome back</h1>
       <?php if ($error): ?><div class="alert alert-error" role="alert"><?=escape($error)?></div><?php endif; ?>
       <form method="post" action="/admin/" autocomplete="on">
         <?=csrf_field()?><input type="hidden" name="action" value="login">
@@ -104,37 +104,31 @@ function render_dashboard(array $user): void {
     $failures = $github['connected'] ? count(array_filter($github['runs'], fn($run) => in_array($run['status'],['failure','timed_out','startup_failure'],true) && github_monitor_scope($run)!=='development')) : '—';
     $cards = [
         ['Messages today', (int)($today['n'] ?? 0), 'inbox','Local date'],
-        ['All enquiries', $messages, 'inbox','From server-side form logging'],
-        ['Consent events', $consents, 'consents','Recorded choices'],
-        ['301 redirects', $redirects, 'redirects','Root server configuration'],
-        ['SEO overrides', $seo, 'seo','Awaiting static export'],
-        ['Main workflow failures', $failures, 'jobs', $github['connected'] ? 'Recent main runs; not site health' : 'Live monitor not connected'],
+        ['All enquiries', $messages, 'inbox',''],
+        ['Consent events', $consents, 'consents',''],
+        ['301 redirects', $redirects, 'redirects',''],
+        ['Legacy SEO overrides', $seo, 'seo',''],
+        ['Main workflow failures', $failures, 'jobs', $github['connected'] ? 'Recent runs' : 'Live monitor not connected'],
     ];
-    ?><div class="notice-strip"><strong>Management workspace</strong><span> Data is shown only when its server-side source has been connected. No placeholder statistics are used.</span></div>
+    ?>
     <div class="stat-grid"><?php foreach ($cards as [$label,$count,$target,$note]): ?>
       <a class="stat-card" href="/admin/?page=<?=escape($target)?>"><span class="stat-label"><?=escape($label)?></span>
-      <strong class="stat-value"><?=is_numeric($count) ? number_format((int)$count) : escape((string)$count)?></strong><span class="stat-note"><?=escape($note)?></span></a>
+      <strong class="stat-value"><?=is_numeric($count) ? number_format((int)$count) : escape((string)$count)?></strong><?php if($note!==''): ?><span class="stat-note"><?=escape($note)?></span><?php endif; ?></a>
     <?php endforeach; ?></div>
     <div class="dashboard-grid">
       <section class="panel"><div class="panel-heading"><h2>Recent enquiries</h2><a href="/admin/?page=inbox">View all</a></div>
       <?php $rows=query_all('SELECT id,subject,kind,received_at FROM admin_enquiries ORDER BY received_at DESC LIMIT 6');
-      if (!$rows): ?><p class="empty-state">No enquiry records yet. Existing Brevo email delivery is separate and must be connected server-side.</p>
+      if (!$rows): ?><p class="empty-state">No enquiry records yet.</p>
       <?php else: ?><div class="table-scroll"><table><thead><tr><th>Subject</th><th>Form</th><th>Received</th></tr></thead><tbody>
       <?php foreach ($rows as $row): ?><tr><td><a href="/admin/?page=inbox&amp;id=<?=(int)$row['id']?>"><?=escape($row['subject'])?></a></td><td><?=escape($row['kind'])?></td><td><?=escape(israel_time((string)$row['received_at']))?></td></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?></section>
       <section class="panel"><div class="panel-heading"><h2>Operational health</h2><a href="/admin/?page=jobs">All workflows</a></div>
       <?php $rows=query_all('SELECT job_name,status,observed_at FROM admin_job_events ORDER BY observed_at DESC LIMIT 6');
-      if (!$rows): ?><p class="empty-state">No workflow events have been connected. GitHub Actions is currently the source of record.</p>
+      if (!$rows): ?><p class="empty-state">No recent task events recorded.</p>
       <?php else: ?><div class="activity-list"><?php foreach ($rows as $row): ?><div><span class="dot <?=$row['status']==='success'?'good':($row['status']==='failure'?'bad':'neutral')?>"></span><?=escape($row['job_name'])?><small><?=escape($row['status'])?> · <?=escape($row['observed_at'])?></small></div><?php endforeach; ?></div><?php endif; ?>
       </section>
     </div>
-    <section class="panel"><div class="panel-heading"><h2>Integration status</h2></div>
-    <div class="integration-grid">
-      <div><strong>Messages archive</strong><p>Archive integration requires the reviewed PHP quote bridge. Email delivery is separate.</p><span class="status">Database ready</span></div>
-      <div><strong>Consent ledger</strong><p>Database ready; public consent endpoint and privacy disclosure must be connected.</p><span class="status warn">Awaiting integration</span></div>
-      <div><strong>SEO & redirects</strong><p>301 redirects are read from the root server configuration. SEO proposals still require a static deployment.</p></div>
-      <div><strong>Backups & GitHub jobs</strong><p>Local website, admin and database backup inventory; optional fine-grained GitHub Actions monitoring.</p><span class="status warn"><?= $github['connected'] ? 'GitHub monitor connected' : 'Configure GitHub read token' ?></span></div>
-    </div></section><?php
+<?php
 }
 function inbox_message(mixed $rawId): ?array {
     $id=filter_var($rawId,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
@@ -201,7 +195,7 @@ function render_inbox(array $user): void {
         </div>
       </form>
       <?php if (!$rows): ?>
-        <p class="empty-state">No recorded messages match these filters. Historical emails are not imported automatically.</p>
+        <p class="empty-state">No recorded messages match these filters.</p>
       <?php else: ?>
         <?php if (can_delete_enquiry($user)): ?>
         <form method="post" action="/admin/?page=inbox" id="inbox-delete-form" data-delete-messages>
@@ -395,7 +389,7 @@ function render_redirects(array $user): void {
       <?php foreach ($filtered as $r): ?><tr><td><code><?=escape($r['source'])?></code><?php if ($r['exact']===null || $r['conditional']): ?><small class="redirect-rule-note"><?=escape($r['canonical']?'Domain canonicalization (all paths)':($r['conditional']?'Conditional / special rule':'Pattern / prefix rule'))?></small><?php endif; ?></td><td><code><?=escape($r['target'])?></code></td><td data-redirect-check-id="<?=escape($r['check_id'])?>" hidden></td>
       <?php if ($canWrite): ?><td><?php if ($r['edit_id']!==null): ?><div class="redirect-actions"><a href="/admin/?page=redirects&amp;edit=<?=escape($r['edit_id'])?>">Edit</a><form method="post" action="/admin/?page=redirects" data-delete-redirect data-source="<?=escape($r['source'])?>"><?=csrf_field()?><input type="hidden" name="action" value="delete_live_redirect"><input type="hidden" name="rule_id" value="<?=escape($r['edit_id'])?>"><input type="hidden" name="confirmed" value="0"><button class="text-danger" type="submit">Delete</button></form></div><?php else: ?><span class="small-muted">Protected</span><?php endif; ?></td><?php endif; ?></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?>
-      <p class="small-muted redirect-rule-note">Source: root .htaccess. Other pattern rules are shown as configured. Hosting or CDN redirects outside this file are not included. Checks sample each listed URL; the domain rule is tested on /airport-transfers/.</p>
+      <p class="small-muted redirect-rule-note">Source: root .htaccess (excludes hosting/CDN rules). Domain-wide check samples /airport-transfers/.</p>
     </section><?php
 }
 function render_seo_values(array $values): void {
@@ -435,7 +429,7 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
           <label>Open Graph image<select name="og_image" data-seo-field="og_image">
             <option value="" <?=$currentImage===null?'selected':''?>>Keep current image</option>
             <?php foreach ($images as $url=>$label): ?><option value="<?=escape($url)?>" <?=$url===$currentImage?'selected':''?>><?=escape($label)?></option><?php endforeach; ?>
-          </select><small>Existing local images used in published Open Graph tags.</small></label>
+          </select></label>
           <label>Robots<input value="<?=escape($metadata['robots']?implode(' · ',$metadata['robots']):'Not present')?>" readonly><small>Protected: sitemap pages must remain indexable under the current publication policy.</small></label>
           <div class="seo-publish-actions"><button class="primary" type="submit" <?=$canPublish&&!$ambiguous?'':'disabled'?>>Save &amp; Publish</button><button class="secondary" type="button" data-seo-reset>Reset to published values</button> <button class="secondary" type="button" data-seo-dialog-close>Cancel</button></div>
         </form>
@@ -443,14 +437,14 @@ function render_seo_preview_editor(array $user,string $root,string $path,array $
           <section class="seo-preview-card"><h4>Search result preview</h4><div class="seo-search-site">Israel Taxi &amp; Travel</div><div class="seo-preview-url"><?=escape(SEO_PUBLIC_ORIGIN.$path)?></div>
             <div class="seo-search-title" data-seo-preview="title"><?=escape($fields['title']?:'No title')?></div>
             <p class="seo-search-description" data-seo-preview="description"><?=escape($fields['description']?:'No description')?></p>
-            <small>Illustrative only. Search engines may rewrite or truncate the title and description.</small></section>
+            </section>
           <section class="seo-preview-card"><h4>Social share preview</h4>
             <div class="seo-share-image" data-seo-image-wrap <?=$currentImage===null?'hidden':''?>>
               <img data-seo-image <?php if ($currentImage!==null): ?>src="<?=escape($currentImage)?>"<?php endif; ?> alt="Selected social share image" loading="lazy">
             </div>
             <div class="seo-share-content"><div class="seo-preview-url">www.israel-taxi.com</div><strong data-seo-preview="og_title"><?=escape($fields['og_title']?:'No Open Graph title')?></strong><p data-seo-preview="og_description"><?=escape($fields['og_description']?:'No Open Graph description')?></p></div>
-            <small>Illustrative only. Social platforms can render cards differently.</small></section>
-          <p class="small-muted">Character ranges are editorial guidance. Production validation limits descriptions to 160 characters and checks neutral wording, unique titles and other SEO invariants.</p>
+            </section>
+          <p class="small-muted">Publication checks enforce unique titles, neutral wording and the 160-character description limit.</p>
         </div>
       </div>
     </div><?php
@@ -484,7 +478,7 @@ function render_seo_link_details(?array $snapshot,string $path,?array $incoming,
     ?><details class="seo-current-metadata seo-link-detail"><summary>Internal links<?php if ($results!==null): ?> (<?=count($results['broken'])?> broken)<?php endif; ?></summary>
     <?php if ($incoming!==null&&$snapshot!==null): ?>
       <div class="seo-link-incoming"><strong>Incoming links</strong> · <?=number_format($incoming['count'])?> referring sitemap pages<?=$incoming['complete']?'':' (partial or stale scan)'?>
-      <?php if ($incoming['orphan']): ?><span class="seo-note seo-note-warning">No incoming internal links found.</span><?php elseif (!$incoming['count']&&!$incoming['complete']): ?><small>Cannot determine absence of incoming links until a complete fresh scan is available.</small><?php elseif ($path==='/'&&!$incoming['count']): ?><small>Homepage excluded from orphan alerts.</small><?php endif; ?>
+      <?php if ($incoming['orphan']): ?><span class="seo-note seo-note-warning">No incoming internal links found.</span><?php elseif (!$incoming['count']&&!$incoming['complete']): ?><small>Cannot determine absence of incoming links until a complete fresh scan is available.</small><?php endif; ?>
       <?php if ($incoming['sources']): ?><div class="seo-related-paths"><?php foreach ($incoming['sources'] as $source): ?><a href="<?=escape($nav(['inspect'=>$source]))?>"><?=escape($source)?></a><?php endforeach; ?></div><?php endif; ?>
       </div>
     <?php endif; ?>
@@ -840,7 +834,7 @@ function render_users(array $user): void {
     <div class="table-scroll"><table class="account-table"><thead><tr><th>Username</th><th>Full name</th><th>Role</th><th>Status</th><th>Created</th><th>Last sign-in</th><th>Action</th></tr></thead><tbody>
     <?php foreach($filtered as $r): ?><tr><td><strong><?=escape($r['username'])?></strong><?php if ((int)$r['id']===(int)$user['id']): ?> <small>(You)</small><?php endif; ?></td><td><?=escape($r['full_name']??'—')?></td><td><?=escape(account_roles()[$r['role']])?></td><td><?= $r['deleted_at']!==null?'Deleted':((bool)$r['active']?'Active':'Disabled') ?><?php if ((bool)$r['must_change_password']&&$r['deleted_at']===null): ?><small class="account-pending">Password change required</small><?php endif; ?></td><td><?=escape(israel_time($r['created_at']))?></td><td><?=escape($r['last_login_at']?israel_time($r['last_login_at']):'Never')?></td><td><a href="<?=escape($nav(['account'=>(int)$r['id']]))?>">Manage</a></td></tr><?php endforeach; ?>
     </tbody></table></div><?php if (!$filtered): ?><p class="empty-state">No matching accounts.</p><?php endif; ?>
-    <?php render_role_guide(); ?><p class="small-muted">Only owners can manage accounts. There is no public registration.</p></section>
+    <?php render_role_guide(); ?></section>
     <?php if ($add||$selected!==null): $self=$selected!==null&&(int)$selected['id']===(int)$user['id'];$archived=$selected!==null&&$selected['deleted_at']!==null; ?>
     <dialog class="account-dialog" data-account-dialog open aria-labelledby="account-dialog-title">
     <header class="seo-dialog-header"><h2 id="account-dialog-title"><?=$add?'Add user':escape($selected['username'])?></h2><a class="seo-dialog-close" href="<?=escape($nav())?>" aria-label="Close details">×</a></header><div class="account-dialog-content">
@@ -886,7 +880,7 @@ function render_audit(array $user): void {
     <?php foreach($rows as $row): ?><tr><td><?=escape(israel_time($row['occurred_at']))?></td><td><?=escape(audit_actor($row))?></td><td><?=escape(audit_modules()[$row['module']]??'Other module')?></td><td class="<?=in_array($row['action'],audit_security_actions(),true)?'audit-security':($row['action']==='login'?'audit-signin':'')?>"><?=escape(audit_event_label($row))?></td><td><?=escape(audit_item($row)?:'—')?></td><td><a href="<?=escape($url(['event'=>(int)$row['id']]))?>">View</a></td></tr><?php endforeach; ?></tbody></table></div>
     <?php if(!$rows): ?><p class="empty-state">No matching events.</p><?php endif; ?>
     <div class="audit-pagination"><span class="small-muted">Showing <?=$total?$offset+1:0?>–<?=min($offset+count($rows),$total)?> of <?=$total?> events</span><div><?php if($f['p']>1): ?><a href="<?=escape($url(['p'=>$f['p']-1]))?>">Previous</a><?php endif; ?> <span><?=$f['p']?> of <?=$pages?></span> <?php if($f['p']<$pages): ?><a href="<?=escape($url(['p'=>$f['p']+1]))?>">Next</a><?php endif; ?></div></div>
-    <p class="small-muted">Security counters reflect recorded events; repeated rejected requests may be sampled. Routine page views and scheduled jobs are not included.</p></section>
+    <p class="small-muted">Repeated rejected requests may be sampled. Page views and scheduled jobs are excluded.</p></section>
     <?php $event=filter_var($_GET['event']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
     if($event): $row=audit_rows($user,$f,1,0,$event)[0]??null; ?>
     <dialog class="account-dialog audit-dialog" data-audit-dialog open aria-labelledby="audit-dialog-title"><header class="seo-dialog-header"><h2 id="audit-dialog-title">Activity details</h2><a class="seo-dialog-close" href="<?=escape($url())?>" aria-label="Close details">×</a></header><div class="account-dialog-content">

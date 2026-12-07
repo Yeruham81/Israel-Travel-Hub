@@ -116,7 +116,7 @@ function render_consent_dashboard(array $query,?DateTimeImmutable $now=null): ar
         <a href="/admin/?page=consents&amp;range=<?=escape((string)$key)?>"<?php if ($range['preset']===(string)$key): ?> aria-current="page"<?php endif; ?>><?=escape($label)?></a>
     <?php endforeach; ?></nav></div>
     <p class="small-muted">Israel time · <?=escape($range['from'])?> to <?=escape($range['to'])?> · Comparison: <?=escape($range['prior_from'])?> to <?=escape($range['prior_to'])?></p>
-    <p class="notice-strip">Counts represent recorded consent actions, not unique visitors or all banner impressions. Rates describe only recorded choices; a missing receipt does not imply refusal. Comparisons are against retained receipts, not independently verified coverage. Today is incomplete.</p><?php
+    <p class="notice-strip">Recorded consent choices, not unique visitors.<?php if($range['to']===$range['today']): ?> Today's data is incomplete.<?php endif; ?></p><?php
     try { $data=consent_dashboard_load(db(),$range); }
     catch (\Throwable $e) {
         error_log('ITH consent dashboard read failed.');
@@ -135,20 +135,20 @@ function render_consent_statistics(array $data,array $range): void {
     <?php foreach (CONSENT_ACTIONS as $key=>$label): $rate=consent_percentage($t[$key],$t['classified']); ?>
       <div class="report-kpi"><div class="kpi-label"><?=escape($label)?> rate</div><strong class="kpi-number"><?=escape(consent_rate_text($rate))?></strong><span class="kpi-coverage"><?=number_format($t[$key])?> choices · <?=escape($compare?consent_rate_delta($rate,consent_percentage($p[$key],$p['classified'])):'Previous period coverage unknown')?></span></div>
     <?php endforeach; ?></div>
-    <?php if (!$t['total']): ?><p class="empty-state">No consent choices recorded for this period. This does not mean no visitors or refusals.</p><?php endif; ?>
+    <?php if (!$t['total']): ?><p class="empty-state">No consent choices recorded for this period.</p><?php endif; ?>
     <div class="analytics-grid consent-distribution">
       <section class="panel"><div class="panel-heading"><h2>Consent distribution</h2></div>
       <?php foreach (CONSENT_ACTIONS as $key=>$label): $rate=consent_percentage($t[$key],$t['classified']); ?>
         <div class="consent-bar-row"><div><strong><?=escape($label)?></strong><span><?=number_format($t[$key])?> · <?=escape(consent_rate_text($rate))?></span></div>
         <?php if ($rate!==null): ?><progress class="consent-bar consent-<?=escape($key)?>" max="100" value="<?=$rate?>" aria-label="<?=escape($label)?>"></progress><?php endif; ?></div>
       <?php endforeach; ?>
-      <p class="small-muted"><?=number_format($t['classified'])?> classified choices<?php if ($t['unknown']): ?> · <?=number_format($t['unknown'])?> legacy choices with unknown action, excluded from action rates<?php endif; ?>. Based on the selected button, not inferred from category combinations.</p></section>
+      <p class="small-muted"><?=number_format($t['classified'])?> classified choices<?php if ($t['unknown']): ?> · <?=number_format($t['unknown'])?> legacy choices with unknown action, excluded from action rates<?php endif; ?></p></section>
       <section class="panel"><div class="panel-heading"><h2>Consent by category</h2></div>
       <?php foreach (CONSENT_METRICS as $key=>$label): $rate=consent_percentage($t[$key],$t['total']); ?>
         <div class="consent-bar-row"><div><strong><?=escape($label)?><?php if ($key==='advertising'): ?> <small>(inactive)</small><?php endif; ?></strong><span><?=number_format($t[$key])?> · <?=escape(consent_rate_text($rate))?></span></div>
         <?php if ($rate!==null): ?><progress class="consent-bar" max="100" value="<?=$rate?>" aria-label="<?=escape($label)?>"></progress><?php endif; ?>
         <span class="small-muted"><?=escape($compare?consent_rate_delta($rate,consent_percentage($p[$key],$p['total'])):'Previous period coverage unknown')?></span></div>
-      <?php endforeach; ?><p class="small-muted">Advertising preference does not activate advertising. Category rates include legacy events with recorded category flags.</p></section>
+      <?php endforeach; ?><p class="small-muted">Category rates include legacy events with recorded category flags.</p></section>
     </div>
     <div class="report-kpis consent-event-kpis"><?php foreach (CONSENT_TYPES as $key=>$label): ?><div class="report-kpi"><div class="kpi-label"><?=escape($label)?></div><strong class="kpi-number"><?=number_format($t[$key])?></strong><span class="kpi-coverage"><?=escape($compare?consent_delta($t[$key],$p[$key]):'Previous period coverage unknown')?></span></div><?php endforeach; ?></div>
     <section class="panel"><div class="panel-heading"><h2>Withdrawn categories</h2></div>
@@ -160,7 +160,7 @@ function render_consent_statistics(array $data,array $range): void {
             $series[]=['label'=>$label,'color'=>$colors[$i++],'values'=>$values];
         }
         ?><div class="consent-trends"><?php render_reporting_chart('Consent choices by day',array_keys($data['daily']),$series); ?></div>
-        <p class="small-muted">Gaps indicate days without classified choices; receipt coverage is not independently measured.</p>
+        <p class="small-muted">Gaps indicate days without classified choices.</p>
         <details class="panel analytics-daily"><summary>Daily consent totals</summary><div class="table-scroll"><table><thead><tr><th>Date</th><th>Recorded</th><th>Accept all</th><th>Essential only</th><th>Custom</th><th>Unknown action</th><th>Withdrawals</th></tr></thead><tbody>
         <?php foreach (array_reverse($data['daily'],true) as $day=>$row): ?><tr><td><?=escape($day)?></td><?php foreach (['total','accept_all','essential_only','custom','unknown','withdrawal'] as $key): ?><td><?=number_format($row[$key])?></td><?php endforeach; ?></tr><?php endforeach; ?>
         </tbody></table></div></details><?php

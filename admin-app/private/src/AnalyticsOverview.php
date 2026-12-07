@@ -237,7 +237,7 @@ function render_analytics_overview(PDO $pdo,array $entries,array $previous,array
         <?php if ($delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?>
         <span class="kpi-coverage"><?=escape($hint)?></span></div><?php
     } ?></div>
-    <?php if ($property!==null): ?><p class="small-muted">Exact GA4 totals: <?=escape($period?israel_time($period['collected_at']):'not collected')?><?php if ($period&&$period['status']==='data'&&!analytics_overview_quality($period)): ?> · Provider quality limitation<?php endif; ?>. Use Refresh selected period to update.</p>
+    <?php if ($property!==null): ?><p class="small-muted">Exact GA4 totals: <?=escape($period?israel_time($period['collected_at']):'not collected')?><?php if ($period&&$period['status']==='data'&&!analytics_overview_quality($period)): ?> · Provider quality limitation<?php endif; ?>.</p>
     <?php else: ?><p class="small-muted">Expanded GA4 collection is disabled. Existing daily reports remain available.</p><?php endif; ?>
     </section><?php
     $metric=$options['metric'];$values=match($metric){'generate_lead'=>$property?analytics_overview_detail($pdo,$property,$from,$to):[],
@@ -256,7 +256,7 @@ function render_analytics_overview(PDO $pdo,array $entries,array $previous,array
     if ($options['average']==='1'&&$options['grain']==='day') $series[]=['label'=>'7-day mean','color'=>'#16845b','values'=>analytics_overview_moving($dates,$values)];
     $chartTitle='Website traffic · '.$labels[$metric].($mean?' (daily average)':'');
     render_reporting_chart($chartTitle,$chartDates,$series);
-    ?><p class="small-muted">Incomplete days or buckets are left blank. Previous dates are aligned by day offset. Inbox history shows stored records only.</p><?php
+    ?><p class="small-muted">Incomplete days are left blank.</p><?php
     ?><div class="report-charts"><?php
     foreach (['clicks'=>'Search clicks','impressions'=>'Search impressions','ctr'=>'Google CTR (%)','position'=>'Google average position'] as $key=>$title) {
         $lines=[];

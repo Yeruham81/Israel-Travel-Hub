@@ -83,6 +83,6 @@ function render_fare_table(array $user,?array $snapshot,array $last,bool $config
         <?php if($canEdit): ?><td><button type="submit" class="secondary" name="save_route" value="<?=escape($id)?>" data-fare-row-save>Save</button></td><?php endif; ?></tr>
       <?php endforeach; ?></tbody></table></div>
       <?php if($canEdit): ?><div class="fare-footer"><small class="small-muted" data-fare-form-status aria-live="polite">Changes are published automatically after validation.</small><button class="primary" type="submit" name="save_route" value="all" data-fare-save-all>Save all changes</button></div></form><?php endif; ?>
-      <p class="small-muted">Published means the public HTML and currency inputs were verified through normal requests to all fare pages. Verified at is the most recent public verification, not necessarily the original publication time. Last updated is the time of the saved change.</p>
+      <p class="small-muted">Published: verified on all live fare pages. Verified at: latest public check. Last updated: saved change.</p>
     </section><?php
 }

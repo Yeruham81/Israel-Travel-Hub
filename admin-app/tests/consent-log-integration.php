@@ -50,6 +50,10 @@ try {
     consent_log_check(count(consent_log_export_rows($pdo,$owner,$range,$filtered))===1,'CSV uses same combined filters');
     ob_start();render_consent_log($owner,$range,['size'=>'25']);$html=ob_get_clean();
     consent_log_check(str_contains($html,'Showing 1–25 of 52')&&str_contains($html,'Export filtered CSV')&&str_contains($html,'Next')&&!str_contains($html,'old-private-path'),'Owner log renders pagination and export');
+    consent_log_check(preg_match('/<details[^>]*id="consent-log"\s*>/',$html)===1,'Consent log closed by default');
+    consent_log_check(str_contains($html,'consent_open=log')&&str_contains($html,'name="consent_open" value="log"'),'Log navigation preserves open state');
+    ob_start();render_consent_log($owner,$range,['consent_open'=>'log','size'=>'25']);$html=ob_get_clean();
+    consent_log_check(preg_match('/<details[^>]*id="consent-log"\s+open>/',$html)===1,'Filtered log opens');
     ob_start();render_consent_log($viewer,$range,[]);$html=ob_get_clean();
     consent_log_check(!str_contains($html,'Export filtered CSV')&&str_contains($html,'Consent log'),'Viewer can read but cannot export');
 } finally {$pdo->rollBack();}
