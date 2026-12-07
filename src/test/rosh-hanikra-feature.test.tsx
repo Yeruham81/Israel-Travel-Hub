@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
@@ -27,7 +28,13 @@ describe("Rosh Hanikra attraction guide", () => {
     expect(attractionGuides["rosh-hanikra"].highlights).toHaveLength(0);
     expect(attractionGuides["rosh-hanikra"].arrival).toHaveLength(0);
     expect(attractionGuides["rosh-hanikra"].faqs).toHaveLength(0);
-    expect(JSON.stringify(attractionMeta("rosh-hanikra").scripts)).toContain("2026-11-17");
+    const articleDates = attractionMeta("rosh-hanikra").scripts
+      .map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     const metaCitation = attractionMeta("rosh-hanikra")
       .scripts.map((script) => JSON.parse(script.children as string))
       .find((script) => script["@type"] === "Article");

@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { sourceFragment, sourceIndex } from "@/test-utils/source-fragment";
 import { readRouteSource } from "@/test-utils/read-route-source";
 import { describe, expect, it } from "vitest";
@@ -42,7 +43,8 @@ describe("Tel Megiddo attraction guide", () => {
       .scripts.map((script) => JSON.parse(script.children as string))
       .find((script) => script["@type"] === "Article");
     expect(articleLd.citation).toEqual(citations);
-    expect(articleLd.dateModified).toBe("2026-11-17");
+    expect(articleLd.dateModified).toBe(getContentDates(String(content.path))!.updatedAt);
+    expect(articleLd.datePublished).toBe(getContentDates(String(content.path))!.publishedAt);
     expect(attractionHubCards.filter((c) => String(c.to) === String(content.path))).toHaveLength(1);
     expect(shell).toMatch(sourceFragment('["contact", "Contact me"]'));
     expect(shell.split("<HomeContactForm").length - 1).toBe(1);

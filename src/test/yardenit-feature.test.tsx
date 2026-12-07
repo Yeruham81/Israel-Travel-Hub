@@ -1,3 +1,4 @@
+import { getContentDates } from "@/lib/content-dates";
 import { sourceFragment, sourceIndex } from "@/test-utils/source-fragment";
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
@@ -24,7 +25,13 @@ describe("Yardenit individual attraction upgrade", () => {
     );
     expect(travelGuides.yardenit.updatedAt).toBe(site.updatedAt);
     expect(travelGuides.yardenit.title).toBe(content.title);
-    expect(JSON.stringify(travelGuideMeta("yardenit").scripts)).toContain("2026-11-17");
+    const articleDates = travelGuideMeta("yardenit").scripts
+      .map((script) => JSON.parse(script.children as string))
+      .find((schema) => schema["@type"] === "Article");
+    expect(articleDates).toMatchObject({
+      datePublished: getContentDates(String(content.path))!.publishedAt,
+      dateModified: getContentDates(String(content.path))!.updatedAt,
+    });
     expect(
       attractionHubCards.filter((item) => String(item.to) === String(content.path)),
     ).toHaveLength(1);
