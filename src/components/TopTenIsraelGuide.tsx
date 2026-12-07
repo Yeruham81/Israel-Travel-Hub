@@ -49,7 +49,6 @@ import tenDaysCard from "@/assets/home/hero-eilat-mountains-sm.webp";
 import trainCard from "@/assets/airport-journeys/ben-gurion-rail-platform.webp";
 import seasonsCard from "@/assets/guides/2026-10/best-time-to-visit-israel.webp";
 
-const updatedAt = "2026-11-20";
 const iconList = [
   Waves,
   Landmark,
@@ -372,7 +371,7 @@ export function TopTenIsraelGuide() {
               night sky, these are ten experiences I'd consider when planning a trip to Israel.
               Explore the ones that interest you most and use my tips to build a comfortable route.
             </p>
-            <PageUpdated date={updatedAt} />
+            <PageUpdated path="/travel-blog/top-10-things-to-do-in-israel/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

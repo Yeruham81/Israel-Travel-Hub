@@ -38,7 +38,6 @@ import {
   telAvivRouteNavigation,
   telAvivFaqs,
   telAvivMapPoints,
-  telAvivAttractionsUpdatedAt,
   telAvivAttractionsHero,
   type TelAvivExperience,
 } from "@/data/telAvivAttractionsGuide";
@@ -580,7 +579,7 @@ export function TelAvivAttractionsGuide() {
               these are ten of my favourite places and experiences in Tel Aviv. I've also suggested
               walking routes that combine nearby sights.
             </p>
-            <PageUpdated date={telAvivAttractionsUpdatedAt} />
+            <PageUpdated path="/travel-blog/attractions-in-tel-aviv/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

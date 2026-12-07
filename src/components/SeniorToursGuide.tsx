@@ -20,7 +20,6 @@ import { SourcesDisclosure } from "@/components/SourcesDisclosure";
 import { HomeContactForm } from "@/components/HomeContactForm";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import {
-  seniorUpdatedAt,
   seniorPath,
   seniorHero,
   seniorDayTrips,
@@ -300,7 +299,7 @@ export function SeniorToursGuide() {
               flexible itineraries tailored to your interests and mobility needs. Tell me about your
               preferred destinations and walking distances, and I'll help plan your trip.
             </p>
-            <PageUpdated date={seniorUpdatedAt} />
+            <PageUpdated path="/travel-blog/israel-tours-for-seniors/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>

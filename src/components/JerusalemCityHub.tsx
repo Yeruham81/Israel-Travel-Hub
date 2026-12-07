@@ -26,7 +26,6 @@ import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import {
   JERUSALEM_HUB_PATH,
   JERUSALEM_HUB_TITLE,
-  JERUSALEM_HUB_UPDATED,
   jerusalemTopicCards,
   jerusalemDayPlans,
   jerusalemStayAreas,
@@ -226,7 +225,7 @@ export function JerusalemCityHubPage() {
               I recommend exploring Jerusalem one area at a time. My guide will help you decide what
               to see, how long to stay, where to book a hotel and how to get around.
             </p>
-            <PageUpdated date={JERUSALEM_HUB_UPDATED} />
+            <PageUpdated path="/travel-blog/jerusalem-travel-guide/" />
           </GuideHeroLayout>
           <AuthorCard />
         </header>
