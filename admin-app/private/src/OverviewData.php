@@ -256,7 +256,7 @@ function overview_jobs(array $user,DateTimeImmutable $now): array {
                 'confirmed'=>$confirmed&&github_monitor_scope($confirmed)==='deployment'?$confirmed:null];
         }
         $complete=count(array_filter($items,static fn($g)=>$g['available']&&$g['confirmed']!==null))===count($items);
-        return overview_result($s['stale']||!$complete?'partial':'available',['fetched_at'=>$s['fetched_at'],'deployments'=>$items]);
+        return overview_result($s['stale']||!$complete?'partial':'available',['fetched_at'=>$s['fetched_at'],'fresh'=>!$s['stale'],'deployments'=>$items]);
     });
     $data=['tasks'=>$tasks,'security'=>$security,'deployments'=>$deployments];
     // Provider reporting in Automation & Logs is also owner-only.
