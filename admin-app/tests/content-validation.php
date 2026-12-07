@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../private/src/Core.php';
 require_once __DIR__.'/../private/src/ContentViews.php';
-use function ITH\Admin\{content_snapshot_rows,content_filters,content_matching_rows,content_write_csv,role_allows,seo_categories};
+use function ITH\Admin\{content_snapshot_rows,content_filters,content_matching_rows,content_write_csv,content_age_band,content_date_age,content_age_label,content_review_counts,role_allows,seo_categories};
 
 function check(bool $condition,string $message): void {
     if (!$condition) throw new RuntimeException($message);
@@ -31,5 +31,33 @@ foreach ([
     try { content_snapshot_rows($bad,$sha,$paths,$today); } catch (RuntimeException $e) { $rejected=true; }
     check($rejected,'Invalid or unsynchronized snapshot rejected');
 }
+// Deterministic calendar-day thresholds, independent review and update ages, and scoped counts.
+$asOf='2027-06-01';
+$clock=new DateTimeImmutable($asOf,new DateTimeZone('UTC'));
+$ago=static fn(int $n): string=>$clock->modify('-'.$n.' days')->format('Y-m-d');
+foreach ([0=>'recent',1=>'recent',90=>'recent',91=>'approaching',180=>'approaching',181=>'overdue'] as $days=>$band) {
+    check(content_date_age($ago($days),$asOf)===$days&&content_age_band($days)===$band,'Calendar age boundary '.$days);
+}
+check(content_date_age('2027-03-27','2027-03-29')===2,'DST calendar days');
+check(content_date_age(null,$asOf)===null&&content_age_band(null)==='unknown','Missing review remains unknown');
+check(content_age_label(0)==='Today'&&content_age_label(1)==='1 day ago'&&content_age_label(91)==='91 days ago','Readable date ages');
+$fixture=[];
+foreach (['/attractions/a/'=>[200,0],'/attractions/b/'=>[10,91],'/attractions/c/'=>[20,181],'/attractions/d/'=>[0,null],'/attractions/e/'=>[90,90],'/accommodation/f/'=>[180,180]] as $path=>[$updated,$reviewed]) {
+    $fixture[$path]=['publishedAt'=>'2025-01-01','updatedAt'=>$ago($updated),'lastReviewedAt'=>$reviewed===null?null:$ago($reviewed)];
+}
+$fixtureRows=content_snapshot_rows(['version'=>1,'commit'=>$sha,'pages'=>$fixture],$sha,array_keys($fixture),$asOf);
+$fixtureCategories=seo_categories(array_keys($fixture));
+$filter=static fn(array $q)=>content_filters($q,$fixtureCategories);
+$match=static fn(array $q)=>array_column(content_matching_rows($fixtureRows,$filter($q)),'path');
+check($match([])===['/attractions/d/','/attractions/c/','/accommodation/f/','/attractions/b/','/attractions/e/','/attractions/a/'],'Default order prioritizes missing and oldest reviews');
+check($match(['age'=>'recent'])===['/attractions/e/','/attractions/a/'],'Recent review filter');
+check($match(['age'=>'approaching'])===['/accommodation/f/','/attractions/b/'],'Approaching boundaries');
+check($match(['age'=>'overdue'])===['/attractions/c/'],'Overdue review filter');
+check($match(['date_type'=>'updated','age'=>'overdue'])===['/attractions/a/'],'Old update does not imply old review');
+check($match(['review'=>'unknown'])===['/attractions/d/'],'Legacy review filter');
+check($match(['date_type'=>'updated','age'=>'recent','category'=>'attractions','q'=>'/b/'])===['/attractions/b/'],'Age combines with search and category');
+check($filter(['date_type'=>'updated','age'=>'unknown'])['age']==='','Unknown is not applicable to update dates');
+check($filter(['date_type'=>['bad'],'age'=>['bad']])['age']==='','Malformed filter rejected');
+check(content_review_counts($fixtureRows,$filter(['category'=>'attractions','date_type'=>'updated','age'=>'recent']))===['recent'=>2,'approaching'=>1,'overdue'=>1,'unknown'=>1],'Review cards respect search/category but not age selection');
 check(role_allows('owner','content')&&role_allows('admin','content')&&!role_allows('viewer','content')&&!role_allows('editor','content'),'Content permissions');
 echo "Content date validation passed\n";
