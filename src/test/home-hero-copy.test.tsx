@@ -219,7 +219,11 @@ describe("homepage marketing copy and service sections", () => {
     expect(guideCards).toHaveLength(6);
     for (const card of guideCards) {
       expect(card).toHaveClass("editorial-card-link");
-      expect(within(card).getAllByRole("link")[0]).toHaveAttribute("href");
+      const titleLink = within(card).getAllByRole("link")[0]!;
+      expect(titleLink).toHaveAttribute("href");
+      expect(titleLink).toHaveAttribute("data-card-title-link");
+      expect(titleLink.textContent?.trim()).toBe(card.querySelector("h3")?.textContent?.trim());
+      expect(titleLink.querySelector("img, p")).toBeNull();
       expect(card).not.toHaveTextContent("Read more");
     }
 
@@ -309,15 +313,27 @@ describe("homepage marketing copy and service sections", () => {
       expect.stringContaining("From Ashdod Port"),
       expect.stringContaining("From Haifa Port"),
     ]);
-    expect(portLinks[0]).toHaveTextContent("Tel Aviv–Jaffa, Masada or the Dead Sea");
-    expect(portLinks[1]).toHaveTextContent("Akko, Nazareth and the Galilee");
-    for (const portLink of portLinks) {
-      expect(portLink).toHaveClass("h-full", "editorial-card-link");
-      const photo = within(portLink).getByRole("img");
+    expect(portLinks.map((link) => link.textContent?.trim())).toEqual([
+      "From Ashdod Port",
+      "From Haifa Port",
+    ]);
+    const portDescriptions = [
+      "Tel Aviv–Jaffa, Masada or the Dead Sea",
+      "Akko, Nazareth and the Galilee",
+    ];
+    for (const [index, portLink] of portLinks.entries()) {
+      const card = portLink.closest("[data-stretched-card]")!;
+      expect(card).toHaveClass("h-full", "editorial-card-link", "stretched-card");
+      expect(portLink).toHaveClass("stretched-card-link");
+      expect(portLink).toHaveAttribute("data-card-title-link");
+      expect(card).toHaveTextContent(portDescriptions[index]!);
+      expect(portLink).not.toHaveTextContent(portDescriptions[index]!);
+      const photo = within(card as HTMLElement).getByRole("img");
+      expect(portLink).not.toContainElement(photo);
       expect(photo).toHaveClass("h-full", "object-cover");
       expect(photo.parentElement).toHaveClass("aspect-[16/9]", "min-[480px]:aspect-auto");
-      expect(portLink.querySelector(".line-clamp-2")).toBeInTheDocument();
-      expect(portLink.textContent).not.toContain("→");
+      expect(card.querySelector(".line-clamp-2")).toBeInTheDocument();
+      expect(card.textContent).not.toContain("→");
     }
     expect(within(shoreSection).getAllByRole("img")).toHaveLength(3);
 
@@ -403,9 +419,14 @@ describe("homepage marketing copy and service sections", () => {
     expect(homeGuideCards.first.find((guide) => guide.id === "uber")?.photo?.src).toBe(
       guideHeroPhotoForPath("/travel-blog/uber-in-israel/")?.src,
     );
-    expect(
-      guidesSection.querySelector('a[href="/travel-blog/uber-in-israel/"] img'),
-    ).toHaveAttribute("src", guideHeroPhotoForPath("/travel-blog/uber-in-israel/")?.src);
+    const uberLink = guidesSection.querySelector('a[href="/travel-blog/uber-in-israel/"]')!;
+    const uberCard = uberLink.closest("[data-stretched-card]")!;
+    expect(uberLink).toHaveAttribute("data-card-title-link");
+    expect(uberLink.querySelector("img")).toBeNull();
+    expect(uberCard.querySelector("img")).toHaveAttribute(
+      "src",
+      guideHeroPhotoForPath("/travel-blog/uber-in-israel/")?.src,
+    );
     const guideButton = within(guidesSection).getByRole("link", { name: /Browse all guides/i });
     expect(guideButton).toHaveAttribute("href", "/travel-blog/");
     expect(guidesSection.lastElementChild).toContainElement(guideButton);

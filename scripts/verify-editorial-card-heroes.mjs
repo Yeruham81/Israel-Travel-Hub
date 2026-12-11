@@ -84,7 +84,11 @@ export function verifyEditorialCardHeroes({ root, paths }) {
     for (const link of dom.window.document.querySelectorAll("a[href]")) {
       const target = toPath(link.getAttribute("href"));
       if (!target || !known.has(target) || target === page) continue;
-      const img = link.querySelector("img[src]");
+      // Stretched title links keep the associated image outside the anchor.
+      const card = link.hasAttribute("data-card-title-link")
+        ? link.closest("[data-stretched-card]")
+        : null;
+      const img = link.querySelector("img[src]") ?? card?.querySelector("img[src]");
       if (!img) continue;
       const actual = img.getAttribute("src");
       const expected = expectedFor(target);

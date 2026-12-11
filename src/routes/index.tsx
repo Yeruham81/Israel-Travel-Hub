@@ -385,9 +385,9 @@ function CompactCard({ c }: { c: Card }) {
   const srcSet = homeCardSrcSet(src);
   return (
     <li className="min-w-0">
-      <Link
-        to={c.to}
-        className="photo-card group grid w-full min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-xl border bg-background p-2.5 pr-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[112px_minmax(0,1fr)]"
+      <div
+        data-stretched-card=""
+        className="photo-card group stretched-card grid w-full min-w-0 grid-cols-[96px_minmax(0,1fr)] items-center gap-4 rounded-xl border bg-background p-2.5 pr-4 transition-colors hover:border-primary focus-within:ring-2 focus-within:ring-ring sm:grid-cols-[112px_minmax(0,1fr)]"
       >
         <span className="block overflow-hidden rounded-lg">
           <HeavyResponsiveImage
@@ -403,14 +403,18 @@ function CompactCard({ c }: { c: Card }) {
           />
         </span>
         <div className="min-w-0">
-          <h3 className="font-serif text-lg leading-tight group-hover:text-primary">{c.label}</h3>
+          <h3 className="font-serif text-lg leading-tight group-hover:text-primary">
+            <Link to={c.to} className="stretched-card-link" data-card-title-link="">
+              {c.label}
+            </Link>
+          </h3>
           {c.text && (
             <span className="mt-0.5 block text-sm text-muted-foreground">
               {c.text} <span aria-hidden>→</span>
             </span>
           )}
         </div>
-      </Link>
+      </div>
     </li>
   );
 }
@@ -496,9 +500,9 @@ function ShoreExcursionCard({ c }: { c: Card }) {
   const srcSet = homeCardSrcSet(c.img.src);
   return (
     <li className="min-h-0">
-      <Link
-        to={c.to}
-        className="editorial-card-link photo-card group grid h-full min-w-0 grid-cols-1 overflow-hidden rounded-xl border bg-background transition-colors min-[480px]:grid-cols-[43%_minmax(0,1fr)] hover:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
+      <div
+        data-stretched-card=""
+        className="editorial-card-link photo-card group stretched-card grid h-full min-w-0 grid-cols-1 overflow-hidden rounded-xl border bg-background transition-colors min-[480px]:grid-cols-[43%_minmax(0,1fr)] hover:border-primary focus-within:ring-4 focus-within:ring-ring"
       >
         <span className="relative block aspect-[16/9] overflow-hidden min-[480px]:aspect-auto">
           <HeavyResponsiveImage
@@ -514,12 +518,16 @@ function ShoreExcursionCard({ c }: { c: Card }) {
           />
         </span>
         <span className="flex min-w-0 flex-col gap-1 p-3">
-          <span className="font-serif text-base font-semibold leading-tight text-foreground sm:text-lg">
+          <Link
+            to={c.to}
+            className="stretched-card-link font-serif text-base font-semibold leading-tight text-foreground sm:text-lg"
+            data-card-title-link=""
+          >
             {c.label}
-          </span>
+          </Link>
           <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">{c.text}</span>
         </span>
-      </Link>
+      </div>
     </li>
   );
 }

@@ -71,7 +71,7 @@ export function PhotoCreditsDisclosure({
         <ul className="space-y-2 border-t px-4 py-4 text-xs leading-relaxed">
           {credits.map((entry, index) => (
             <li key={entry.label + index}>
-              <strong className="text-foreground">{entry.label}:</strong>{" "}
+              <span className="font-bold text-foreground">{entry.label}:</span>{" "}
               {entry.credit || "See the original source"}
               {entry.sourceUrl && (
                 <>

@@ -102,10 +102,7 @@ export function GuideCardView({
       className="editorial-card-link flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-card"
       data-testid="guide-directory-card"
     >
-      <Link
-        to={guide.to}
-        className="group flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
-      >
+      <div className="group stretched-card flex flex-1 flex-col" data-stretched-card="">
         {displayedPhoto ? (
           <GuideResponsiveImage
             src={displayedPhoto.src}
@@ -134,7 +131,9 @@ export function GuideCardView({
         )}
         <div className="flex flex-1 flex-col p-5">
           <Heading className="text-2xl font-semibold leading-tight group-hover:text-primary">
-            {guide.title}
+            <Link to={guide.to} className="stretched-card-link" data-card-title-link="">
+              {guide.title}
+            </Link>
           </Heading>
           <p
             className={
@@ -146,7 +145,7 @@ export function GuideCardView({
             {guide.description}
           </p>
         </div>
-      </Link>
+      </div>
       <div className={compactHomeLayout ? "px-5 pb-4 pt-1" : "px-5 pb-5"}>
         <GuideTags topics={guide.topics} compact={compactHomeLayout} />
       </div>

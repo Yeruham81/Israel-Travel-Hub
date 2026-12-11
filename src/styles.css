@@ -178,6 +178,27 @@
     .editorial-card-link img { transform: none; }
   }
 
+  /* The real anchor contains only the title. Its pseudo-element extends the
+     native hit area to the image and description, without JavaScript click
+     handlers. Topic chips sit outside the positioned guide-card body. */
+  .stretched-card {
+    position: relative;
+  }
+  .stretched-card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .stretched-card-link:focus-visible {
+    outline: none;
+  }
+  .stretched-card-link:focus-visible::after {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+    border-radius: inherit;
+  }
+
   /* Guide and itinerary H1s: slightly more compact than promotional headings.
      Balanced wrapping keeps long destination names readable on narrow screens. */
   .guide-page-title {

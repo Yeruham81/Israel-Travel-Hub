@@ -11,6 +11,7 @@ import { verifyEditorialCardHeroes } from "./verify-editorial-card-heroes.mjs";
 import { auditSiteMeta } from "./audit-site-meta.mjs";
 import { verifyPhotoCredits } from "./verify-photo-credits.mjs";
 import { verifyImageAlts } from "./verify-image-alts.mjs";
+import { verifySemanticCardLinks } from "./verify-semantic-card-links.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
@@ -1020,6 +1021,7 @@ auditSiteMeta({
 });
 verifyPhotoCredits({ root, paths });
 verifyImageAlts({ root, paths });
+verifySemanticCardLinks({ root, paths, origin });
 console.log(`Hostinger prerender verified: ${paths.size}/${paths.size} sitemap pages.`);
 console.log(`Target canonical origin: ${origin}; indexable: ${indexable}`);
 console.log(`PHP API source/credentials are not part of this static deployment.`);
