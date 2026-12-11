@@ -36,7 +36,10 @@ export function verifySemanticCardLinks({ root, paths, origin }) {
           if (topic) topics.add(topic);
         }
         assert.equal(topics.size, 9, "All nine guide filters must remain available");
-        assert([...paths].every((path) => !path.includes("?")), "Filtered URL in sitemap");
+        assert(
+          [...paths].every((path) => !path.includes("?")),
+          "Filtered URL in sitemap",
+        );
         console.log("Guide filter links and base canonical verified (static HTML).");
       }
     } finally {
