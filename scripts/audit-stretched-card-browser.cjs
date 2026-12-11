@@ -46,7 +46,10 @@ async function main() {
                 target?.closest("a") === node.closest("[data-stretched-card]").querySelector(title)
               );
             }, titleSelector);
-            assert(hit, "Image or description misses card link: " + (await link.getAttribute("href")));
+            assert(
+              hit,
+              "Image or description misses card link: " + (await link.getAttribute("href")),
+            );
           }
         }
         console.log("[card-browser] Hit areas verified " + viewport.width + " " + path);
@@ -64,11 +67,11 @@ async function main() {
       }
 
       await page.goto(base + "/travel-blog/", { waitUntil: "networkidle" });
-      const topics = await page.locator(topicSelector).evaluateAll((links) =>
-        links
-          .map((link) => new URL(link.href).searchParams.get("topic"))
-          .filter(Boolean),
-      );
+      const topics = await page
+        .locator(topicSelector)
+        .evaluateAll((links) =>
+          links.map((link) => new URL(link.href).searchParams.get("topic")).filter(Boolean),
+        );
       assert.equal(new Set(topics).size, 9);
       const expected = await page.locator(guideSelector).evaluateAll((cards) =>
         cards.map((card) => ({
@@ -87,9 +90,9 @@ async function main() {
           ({ count, selector }) => document.querySelectorAll(selector).length === count,
           { count: matching.length, selector: guideSelector },
         );
-        const actual = await page.locator(guideSelector + " " + titleSelector).evaluateAll((links) =>
-          links.map((link) => link.getAttribute("href")).sort(),
-        );
+        const actual = await page
+          .locator(guideSelector + " " + titleSelector)
+          .evaluateAll((links) => links.map((link) => link.getAttribute("href")).sort());
         assert.deepEqual(actual, matching.map((card) => card.href).sort(), topic);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical);
         console.log("[card-browser] Direct topic " + topic + " guides=" + actual.length);

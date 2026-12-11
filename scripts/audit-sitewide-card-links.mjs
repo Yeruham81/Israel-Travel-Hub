@@ -64,7 +64,8 @@ for (const page of paths) {
       );
       const className = link.getAttribute("class") || "";
       const explicitCard = /\b(?:editorial-card-link|photo-card)\b/.test(className);
-      const layoutCard = /\b(?:rounded|border)/.test(className) && /\b(?:flex|grid)\b/.test(className);
+      const layoutCard =
+        /\b(?:rounded|border)/.test(className) && /\b(?:flex|grid)\b/.test(className);
       const hasImage = Boolean(link.querySelector("img"));
       const hasDescription = Boolean(link.querySelector("p"));
       const moreThanTitle = Boolean(title && title !== text && text.includes(title));
