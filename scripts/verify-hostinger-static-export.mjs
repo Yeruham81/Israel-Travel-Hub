@@ -89,7 +89,11 @@ execFileSync(process.execPath, ["scripts/guide-hero-preload.mjs", root, "--verif
   stdio: "inherit",
 });
 const appleIcon = readFileSync(join(root, "images", "apple-touch-icon.png"));
-assert.equal(appleIcon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Invalid Apple icon PNG");
+assert.equal(
+  appleIcon.subarray(0, 8).toString("hex"),
+  "89504e470d0a1a0a",
+  "Invalid Apple icon PNG",
+);
 assert.equal(appleIcon.readUInt32BE(16), 180, "Apple icon width");
 assert.equal(appleIcon.readUInt32BE(20), 180, "Apple icon height");
 const paths = new Set();
@@ -106,7 +110,10 @@ for (const value of urlStrings) {
   const html = readFileSync(file, "utf8");
   const appleLinks = [...html.matchAll(/<link\b[^>]*\brel="apple-touch-icon"[^>]*>/gi)];
   assert.equal(appleLinks.length, 1, "Missing or duplicate Apple touch icon: " + url.pathname);
-  assert(appleLinks[0][0].includes('href="/images/apple-touch-icon.png"'), "Apple icon URL: " + url.pathname);
+  assert(
+    appleLinks[0][0].includes('href="/images/apple-touch-icon.png"'),
+    "Apple icon URL: " + url.pathname,
+  );
   assert(appleLinks[0][0].includes('sizes="180x180"'), "Apple icon size: " + url.pathname);
   const dates = contentDates[url.pathname];
   assert(dates, "Missing editorial dates for " + url.pathname);
