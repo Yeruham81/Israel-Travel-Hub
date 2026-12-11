@@ -116,6 +116,7 @@ export const Route = createRootRoute({
         href: appCss,
       },
       { rel: "icon", href: "/favicon-taxi-41111365.ico", type: "image/x-icon" },
+      { rel: "apple-touch-icon", href: "/images/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
