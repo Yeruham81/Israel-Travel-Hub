@@ -240,12 +240,7 @@ function Status({ value }: { value: SeasonalFit }) {
 function GuideCard({ item }: { item: { title: string; to: LinkProps["to"]; desc: string } }) {
   const photo = guideHeroPhotoForPath(String(item.to));
   return (
-    <RelatedPhotoCard
-      to={item.to}
-      title={item.title}
-      description={item.desc}
-      appearance="seasonal"
-    >
+    <RelatedPhotoCard to={item.to} title={item.title} description={item.desc} appearance="seasonal">
       {photo && (
         <GuideResponsiveImage
           src={photo.src}

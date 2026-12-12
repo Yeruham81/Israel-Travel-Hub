@@ -34,7 +34,8 @@ const appearances = {
   journey: {
     frame: "h-full hover:border-primary/60 hover:bg-secondary/20 hover:shadow-sm",
     body: "p-3 sm:p-4",
-    title: "text-sm font-semibold leading-snug text-foreground group-hover:text-primary sm:text-base",
+    title:
+      "text-sm font-semibold leading-snug text-foreground group-hover:text-primary sm:text-base",
     description: "mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm",
     strong: false,
   },
