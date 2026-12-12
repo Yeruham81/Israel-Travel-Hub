@@ -198,11 +198,9 @@ for (const value of urlStrings) {
 }
 // Isolate the full-site card DOM audit before the remaining HTML audits
 // accumulate memory. A failed child process still blocks the deployment.
-execFileSync(
-  process.execPath,
-  ["scripts/verify-semantic-card-links.mjs", root, origin, ...paths],
-  { stdio: "inherit" },
-);
+execFileSync(process.execPath, ["scripts/verify-semantic-card-links.mjs", root, origin, ...paths], {
+  stdio: "inherit",
+});
 auditFareExport(root, readFares(readFileSync("admin-app/private/src/airport-fares.json", "utf8")));
 
 // Hostinger serves the standalone error document for unknown paths. It must
