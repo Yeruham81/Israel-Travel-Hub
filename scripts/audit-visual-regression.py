@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compare every sitemap page in two static exports, on the same browser and runner.
 
-Capture the entire document in bounded-height tiles, preserving pixel alignment.
+Capture each entire document once, then split into bounded-height comparison tiles.
+This avoids browser clipping and layout changes between individual screenshots.
 Keep before/after/diff PNGs for changed tiles and hashes for every captured tile.
 This is a read-only review report, not automatic approval of visual differences.
 """
@@ -81,20 +82,49 @@ def prepare(page, origin, path):
     })""")
 
 
-def capture(page, y, width, height):
-    if height <= 0:
-        return None, None
+def capture(page, meta, viewport_width, viewport_height):
+    # Let Chromium capture the complete document without a clip rectangle.
+    # Measure again immediately afterwards: do not derive tile lengths from
+    # potentially stale pre-screenshot layout measurements.
     png = page.screenshot(
         full_page=True,
-        clip={"x": 0, "y": y, "width": width, "height": height},
         animations="disabled",
         caret="hide",
         scale="css",
         timeout=60000,
     )
     image = Image.open(io.BytesIO(png)).convert("RGB")
-    assert image.size == (width, height), f"Unexpected screenshot size {image.size}"
-    return image, hashlib.sha256(png).hexdigest()
+    final_size = page.evaluate("""() => ({
+      height: Math.max(document.documentElement.scrollHeight, innerHeight),
+      width: document.documentElement.scrollWidth
+    })""")
+    meta["postCaptureHeight"] = final_size["height"]
+    meta["postCaptureWidth"] = final_size["width"]
+    meta["captureHeight"] = image.height
+    meta["captureWidth"] = image.width
+    assert image.width >= viewport_width and image.height >= viewport_height, (
+        f"Screenshot smaller than viewport: {page.url} {image.size}"
+    )
+    # Retain both DOM and captured dimensions in the evidence. A mismatch
+    # is flagged for review, rather than silently dropping or stretching pixels.
+    meta["captureSizeMismatch"] = (
+        image.height != final_size["height"] or image.width != final_size["width"]
+        or meta["height"] != final_size["height"]
+        or meta["width"] != final_size["width"]
+    )
+    return image
+
+
+def capture_tile(image, y):
+    height = max(0, min(TILE, image.height - y))
+    if not height:
+        return None, None
+    tile = image.crop((0, y, image.width, y + height))
+    # Hash actual RGB pixels and dimensions; no dependence on PNG compression.
+    digest = hashlib.sha256()
+    digest.update(f"{tile.width}x{tile.height}:".encode("ascii"))
+    digest.update(tile.tobytes())
+    return tile, digest.hexdigest()
 
 
 def compare(before, after, width, height):
@@ -174,19 +204,24 @@ def main():
             for index, path in enumerate(baseline_paths, 1):
                 before_meta = prepare(before_page, before_origin, path)
                 after_meta = prepare(after_page, after_origin, path)
-                max_height = max(before_meta["height"], after_meta["height"])
+                before_image = capture(before_page, before_meta, args.width, args.height)
+                after_image = capture(after_page, after_meta, args.width, args.height)
+                max_height = max(before_image.height, after_image.height)
+                max_width = max(before_image.width, after_image.width)
                 pixels = 0
                 strong = 0
                 tiles = []
                 folder = args.out / f"{index:03d}"
                 for y in range(0, max_height, TILE):
-                    bh = max(0, min(TILE, before_meta["height"] - y))
-                    ah = max(0, min(TILE, after_meta["height"] - y))
-                    before, before_hash = capture(before_page, y, args.width, bh)
-                    after, after_hash = capture(after_page, y, args.width, ah)
+                    before, before_hash = capture_tile(before_image, y)
+                    after, after_hash = capture_tile(after_image, y)
+                    bh = before.height if before is not None else 0
+                    ah = after.height if after is not None else 0
+                    bw = before.width if before is not None else 0
+                    aw = after.width if after is not None else 0
                     height = max(bh, ah)
                     a, b, delta, changed, large, bbox = compare(
-                        before, after, args.width, height
+                        before, after, max_width, height
                     )
                     pixels += changed
                     strong += large
@@ -194,13 +229,15 @@ def main():
                         "y": y,
                         "beforeHeight": bh,
                         "afterHeight": ah,
+                        "beforeWidth": bw,
+                        "afterWidth": aw,
                         "beforeSha256": before_hash,
                         "afterSha256": after_hash,
                         "changedPixels": changed,
                         "strongChangedPixels": large,
                         "bounds": bbox,
                     }
-                    if changed or bh != ah:
+                    if changed or bh != ah or bw != aw:
                         folder.mkdir(exist_ok=True)
                         prefix = folder / f"{y:06d}"
                         a.save(str(prefix) + "-before.png")
@@ -210,7 +247,7 @@ def main():
                         )
                         tile["images"] = str(prefix.relative_to(args.out))
                     tiles.append(tile)
-                total = args.width * max_height
+                total = max_width * max_height
                 item = {
                     "path": path,
                     "before": before_meta,
@@ -224,6 +261,7 @@ def main():
                 print("[visual-page] " + json.dumps({
                     k: v for k, v in item.items() if k != "tiles"
                 }), flush=True)
+                del before_image, after_image
                 # Preserve completed results if a later page fails.
                 (args.out / "pages.json").write_text(
                     json.dumps(results, indent=2), encoding="utf-8"
@@ -240,6 +278,10 @@ def main():
         x for x in results
         if x["changedPixels"] or x["before"]["height"] != x["after"]["height"]
         or x["before"]["width"] != x["after"]["width"]
+        or x["before"]["captureHeight"] != x["after"]["captureHeight"]
+        or x["before"]["captureWidth"] != x["after"]["captureWidth"]
+        or x["before"]["captureSizeMismatch"] or x["after"]["captureSizeMismatch"]
+        or x["before"]["brokenLocalImages"] or x["after"]["brokenLocalImages"]
     ]
     lines = [
         f"# Visual review: {args.width} × {args.height}",
@@ -247,18 +289,24 @@ def main():
         f"Compared {len(results)} pages; {len(changed_pages)} require visual review.",
         "Differences are observations, not automatic pass/fail decisions.",
         "External HTTP requests blocked; essential consent; light mode; DPR 1.",
-        "Percentages cover the full document at viewport width. Strong differences",
-        "have a maximum RGB channel delta above 12. Exact differences are also reported.",
+        "Percentages cover the full captured document, including horizontal overflow.",
+        "Strong differences have a maximum RGB channel delta above 12.",
+        "Tile hashes cover RGB pixels and tile dimensions.",
+        "Capture/DOM dimension discrepancies and broken local images require review.",
         "",
-        "| Page | Changed % | Strong % | Height before → after | Scroll width before → after |",
-        "|---|---:|---:|---:|---:|",
+        "| Page | Changed % | Strong % | DOM height before → after | DOM width before → after | Capture size before → after | Capture/DOM mismatch | Broken local images |",
+        "|---|---:|---:|---:|---:|---|---|---|",
     ]
     for x in sorted(results, key=lambda p: p["changedPercent"], reverse=True):
         lines.append(
             f'| {x["path"]} | {x["changedPercent"]:.5f} | '
             f'{x["strongChangedPercent"]:.5f} | '
             f'{x["before"]["height"]} → {x["after"]["height"]} | '
-            f'{x["before"]["width"]} → {x["after"]["width"]} |'
+            f'{x["before"]["width"]} → {x["after"]["width"]} | '
+            f'{x["before"]["captureWidth"]}×{x["before"]["captureHeight"]} → '
+            f'{x["after"]["captureWidth"]}×{x["after"]["captureHeight"]} | '
+            f'{x["before"]["captureSizeMismatch"]} → {x["after"]["captureSizeMismatch"]} | '
+            f'{len(x["before"]["brokenLocalImages"])} → {len(x["after"]["brokenLocalImages"])} |'
         )
     (args.out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"[visual-summary] {len(results)} pages, {len(changed_pages)} changed", flush=True)
