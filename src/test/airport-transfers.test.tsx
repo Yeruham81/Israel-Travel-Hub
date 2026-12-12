@@ -338,11 +338,13 @@ describe("private Ben Gurion transfers", () => {
     const planning = screen.getByRole("region", { name: "Plan the rest of your stay" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(within(planning).queryAllByRole("img")).toHaveLength(0);
-    expect(
-      within(planning)
-        .getAllByRole("link")
-        .every((link) => link.querySelector("svg") !== null),
-    ).toBe(true);
+    for (const link of within(planning).getAllByRole("link")) {
+      const card = link.closest("[data-stretched-card]")!;
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(card.querySelector("svg")).not.toBeNull();
+      expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+      expect(link.querySelector("svg")).toBeNull();
+    }
     expect(
       new Set(
         within(planning)

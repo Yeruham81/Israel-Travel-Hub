@@ -469,8 +469,18 @@ describe.each([
     expect(
       within(planning as HTMLElement).getByRole("heading", { name: "Plan the rest of your trip" }),
     ).toBeInTheDocument();
-    expect(local.querySelectorAll("a img")).toHaveLength(6);
-    expect(planning.querySelectorAll("a img")).toHaveLength(6);
+    for (const section of [local, planning]) {
+      const cards = section.querySelectorAll("[data-stretched-card]");
+      expect(cards).toHaveLength(6);
+      expect(section.querySelectorAll("img")).toHaveLength(6);
+      for (const card of cards) {
+        expect(card.querySelectorAll("img")).toHaveLength(1);
+        expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+        const link = card.querySelector("a[data-card-title-link]")!;
+        expect(link).toHaveAttribute("href");
+        expect(link.querySelector("img")).toBeNull();
+      }
+    }
     expect(faq.compareDocumentPosition(local) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(local.compareDocumentPosition(planning) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(
