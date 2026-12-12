@@ -12,8 +12,8 @@
     "lint:refresh": "eslint \"src/**/*.{ts,tsx}\" --rule \"react-refresh/only-export-components: [warn, {allowConstantExport: true}]\"",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "test": "node scripts/generate-guide-directory.mjs && vitest run",
-    "test:watch": "node scripts/generate-guide-directory.mjs && vitest",
+    "test": "node scripts/generate-guide-directory.mjs && node scripts/generate-sitemap.mjs --mode production && vitest run",
+    "test:watch": "node scripts/generate-guide-directory.mjs && node scripts/generate-sitemap.mjs --mode production && vitest",
     "generate:guide-directory": "node scripts/generate-guide-directory.mjs"
   },
   "overrides": {
