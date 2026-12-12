@@ -142,7 +142,9 @@ describe.each(destinations)("Regional accommodation: $name", (guide) => {
     const cards = screen.getAllByTestId("stay-category-card");
     expect(cards).toHaveLength(2);
     for (const item of categoryGuides) {
-      const card = cards.find((node) => node.getAttribute("href") === item.path)!;
+      const card = cards.find(
+        (node) => within(node).getByRole("link").getAttribute("href") === item.path,
+      )!;
       expect(card).toBeDefined();
       expect(card.querySelector("img")).toHaveAttribute("src", item.photo.src);
     }

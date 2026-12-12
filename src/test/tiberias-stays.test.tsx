@@ -105,7 +105,10 @@ describe("Tiberias destination and distinct hotel intents", () => {
     const cards = screen.getAllByTestId("stay-category-card");
     expect(cards).toHaveLength(2);
     for (const guide of categories) {
-      const card = cards.find((card) => card.getAttribute("href") === guide.path)!;
+      const card = cards.find(
+        (card) => within(card).getByRole("link").getAttribute("href") === guide.path,
+      )!;
+      expect(card).toBeDefined();
       expect(card.querySelector("img")).toHaveAttribute("src", guide.photo.src);
     }
     const map = new URL(

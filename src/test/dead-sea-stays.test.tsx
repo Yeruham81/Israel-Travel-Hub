@@ -97,7 +97,10 @@ describe("Dead Sea destination → travel intent → booking", () => {
     const categoryCards = screen.getAllByTestId("stay-category-card");
     expect(categoryCards).toHaveLength(2);
     for (const guide of categories) {
-      const card = categoryCards.find((card) => card.getAttribute("href") === guide.path)!;
+      const card = categoryCards.find(
+        (card) => within(card).getByRole("link").getAttribute("href") === guide.path,
+      )!;
+      expect(card).toBeDefined();
       expect(card.querySelector("img")).toHaveAttribute("src", guide.photo.src);
       expect(within(card).getByRole("heading", { name: guide.shortTitle })).toBeInTheDocument();
     }
