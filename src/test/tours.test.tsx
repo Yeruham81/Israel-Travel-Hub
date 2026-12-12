@@ -407,9 +407,7 @@ describe("tours hub and SEO category pages", () => {
         expect(new URL(href).hostname).toMatch(/^(viator|getyourguide)\.tpm\.li$/),
       );
       expect(
-        document
-          .querySelector(`section[aria-labelledby="${local}"]`)
-          ?.querySelectorAll(cardImages),
+        document.querySelector(`section[aria-labelledby="${local}"]`)?.querySelectorAll(cardImages),
       ).toHaveLength(6);
       expect(
         document
