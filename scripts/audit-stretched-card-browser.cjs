@@ -8,6 +8,51 @@ const titleSelector = "[data-card-title-link]";
 const topicSelector = 'nav[aria-label="Filter guides by topic"] a[href]';
 const guideSelector = '[data-testid="guide-directory-card"]';
 
+async function inspectHit(element) {
+  return element.evaluate((node, title) => {
+    const card = node.closest("[data-stretched-card]");
+    const link = card.querySelector(title);
+    const rect = node.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const inViewport = x >= 0 && x < innerWidth && y >= 0 && y < innerHeight;
+    const target = inViewport ? document.elementFromPoint(x, y) : null;
+    const summarize = (el) => {
+      if (!el) return null;
+      const style = getComputedStyle(el);
+      return {
+        tag: el.tagName,
+        id: el.id,
+        classes: el.getAttribute("class"),
+        href: el.closest("a")?.getAttribute("href") ?? null,
+        position: style.position,
+        zIndex: style.zIndex,
+        pointerEvents: style.pointerEvents,
+        rect: el.getBoundingClientRect().toJSON(),
+      };
+    };
+    const overlay = getComputedStyle(link, "::after");
+    return {
+      hit: inViewport && target?.closest("a") === link,
+      inViewport,
+      x,
+      y,
+      scrollY,
+      target: summarize(target),
+      targetStack: inViewport ? document.elementsFromPoint(x, y).slice(0, 5).map(summarize) : [],
+      element: summarize(node),
+      card: summarize(card),
+      link: summarize(link),
+      overlay: {
+        content: overlay.content,
+        position: overlay.position,
+        zIndex: overlay.zIndex,
+        pointerEvents: overlay.pointerEvents,
+      },
+    };
+  }, titleSelector);
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -37,19 +82,32 @@ async function main() {
             const element = card.locator(selector).first();
             if (!(await element.count()) || !(await element.isVisible())) continue;
             await element.scrollIntoViewIfNeeded();
-            const hit = await element.evaluate((node, title) => {
-              const rect = node.getBoundingClientRect();
-              const x = Math.min(innerWidth - 2, Math.max(2, rect.left + rect.width / 2));
-              const y = Math.min(innerHeight - 2, Math.max(2, rect.top + rect.height / 2));
-              const target = document.elementFromPoint(x, y);
-              return (
-                target?.closest("a") === node.closest("[data-stretched-card]").querySelector(title)
-              );
-            }, titleSelector);
-            assert(
-              hit,
-              "Image or description misses card link: " + (await link.getAttribute("href")),
+            const initial = await inspectHit(element);
+            if (!initial.hit) {
+              console.log("[card-browser] Initial hit diagnostic " + JSON.stringify(initial));
+            }
+            // Center the actual element rather than clamping a hidden point into the viewport.
+            // A sticky header can cover an element that Playwright considers in view.
+            await element.evaluate((node) => {
+              node.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+            });
+            await page.evaluate(
+              () =>
+                new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
             );
+            const centered = await inspectHit(element);
+            const diagnostic = {
+              viewport,
+              path,
+              selector,
+              href: await link.getAttribute("href"),
+              initial,
+              centered,
+            };
+            if (!initial.hit || !centered.hit) {
+              console.log("[card-browser] Centered hit diagnostic " + JSON.stringify(diagnostic));
+            }
+            assert(centered.hit, "Card hit area failure: " + JSON.stringify(diagnostic));
           }
         }
         console.log("[card-browser] Hit areas verified " + viewport.width + " " + path);
