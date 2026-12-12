@@ -1847,16 +1847,14 @@ describe("migrated practical guides", () => {
     ).toHaveLength(6);
     expect(next.querySelectorAll("li")).toHaveLength(6);
     expect(next).toHaveAttribute("data-testid", "icon-trip-planning-links");
-    expect(
-      within(next)
-        .getAllByRole("link")
-        .every((link) => link.querySelector("svg") !== null),
-    ).toBe(true);
-    expect(
-      within(next)
-        .getAllByRole("link")
-        .every((link) => link.querySelectorAll("span").length >= 3),
-    ).toBe(true);
+    for (const link of within(next).getAllByRole("link")) {
+      const card = link.closest("[data-stretched-card]")!;
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(card.querySelector("svg")).not.toBeNull();
+      expect(card.querySelectorAll("span").length).toBeGreaterThanOrEqual(2);
+      expect(link.querySelector("svg, p")).toBeNull();
+      expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+    }
     expect(
       within(next).getByText("Rental options and Saturday pickup arrangements."),
     ).toBeInTheDocument();

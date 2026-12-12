@@ -3,6 +3,7 @@ import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import telAvivTourHero from "@/assets/home/hero-tel-aviv-large.webp";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { Link, type LinkProps } from "@tanstack/react-router";
+import { CardTitleLink } from "@/components/CardTitleLink";
 import type { ReactNode } from "react";
 import museumJerusalem from "@/assets/guides/museums-in-jerusalem.jpg";
 import telAvivAttractions from "@/assets/attractions-hub/related-tel-aviv-360.webp";
@@ -639,9 +640,9 @@ export function StayTripLinks({
     <ul className={`mt-5 grid gap-4 ${grid}`} data-testid={testId}>
       {items.map((item) => (
         <li key={item.to} className="min-w-0">
-          <Link
-            to={item.to as LinkProps["to"]}
-            className={`editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden ${isEditorial ? "rounded-xl" : "rounded-2xl"} border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+          <div
+            className={`stretched-card editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden ${isEditorial ? "rounded-xl" : "rounded-2xl"} border bg-card transition-colors hover:border-primary`}
+            data-stretched-card=""
           >
             <GuideResponsiveImage
               src={item.photo}
@@ -655,7 +656,8 @@ export function StayTripLinks({
               className="aspect-[16/10] w-full object-cover"
             />
             <span className={`flex flex-1 flex-col ${isEditorial ? "p-4" : "p-3 sm:p-4"}`}>
-              <span
+              <CardTitleLink
+                to={item.to as LinkProps["to"]}
                 className={
                   isEditorial
                     ? "text-base font-bold leading-snug text-foreground group-hover:text-primary"
@@ -663,7 +665,7 @@ export function StayTripLinks({
                 }
               >
                 {item.title}
-              </span>
+              </CardTitleLink>
               <span
                 className={
                   isEditorial
@@ -674,7 +676,7 @@ export function StayTripLinks({
                 {item.note}
               </span>
             </span>
-          </Link>
+          </div>
         </li>
       ))}
     </ul>

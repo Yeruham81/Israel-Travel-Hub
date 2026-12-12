@@ -1,6 +1,6 @@
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link as RouterLink } from "@tanstack/react-router";
-import { SiteLink as Link } from "@/components/SiteLink";
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { BookOpen } from "lucide-react";
 import { guideTopics, type GuideTopicId } from "@/data/guide-topics";
 import type { GuideDirectoryEntry, GuidePhoto } from "@/data/travelGuides";
@@ -131,9 +131,7 @@ export function GuideCardView({
         )}
         <div className="flex flex-1 flex-col p-5">
           <Heading className="text-2xl font-semibold leading-tight group-hover:text-primary">
-            <Link to={guide.to} className="stretched-card-link" data-card-title-link="">
-              {guide.title}
-            </Link>
+            <CardTitleLink to={guide.to}>{guide.title}</CardTitleLink>
           </Heading>
           <p
             className={

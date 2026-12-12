@@ -71,14 +71,19 @@ async function main() {
       await page.goto(base + "/", { waitUntil: "domcontentloaded" });
       await page.getByRole("button", { name: "Accept essential", exact: true }).click();
       await page.getByRole("dialog", { name: "Cookie settings" }).waitFor({ state: "hidden" });
-      for (const path of ["/", "/travel-blog/"]) {
+      for (const path of [
+        "/",
+        "/travel-blog/",
+        "/travel-blog/from-ben-gurion-airport-on-shabbat/",
+        "/accommodation/eilat/",
+      ]) {
         await page.goto(base + path, { waitUntil: "networkidle" });
         const cards = page.locator(cardSelector);
         assert((await cards.count()) > 0, "No stretched cards: " + path);
         for (const card of await cards.all()) {
           const link = card.locator(titleSelector);
           assert.equal(await link.count(), 1, "Card needs one title link");
-          for (const selector of ["img", "p", ".line-clamp-2"]) {
+          for (const selector of ["img", "p", ".line-clamp-2", ".text-muted-foreground"]) {
             const element = card.locator(selector).first();
             if (!(await element.count()) || !(await element.isVisible())) continue;
             await element.scrollIntoViewIfNeeded();

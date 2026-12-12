@@ -1,4 +1,5 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
+import type { LinkProps } from "@tanstack/react-router";
+import { CardTitleLink } from "@/components/CardTitleLink";
 import type { LucideIcon } from "lucide-react";
 
 export type IconTripPlanningLink = {
@@ -36,20 +37,23 @@ export function IconTripPlanningLinks({
           const Icon = item.icon;
           return (
             <li key={String(item.to)}>
-              <Link
-                to={item.to}
-                className="group flex h-full items-start gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              <div
+                className="stretched-card group flex h-full items-start gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20"
+                data-stretched-card=""
               >
                 <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
                 <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
+                  <CardTitleLink
+                    to={item.to}
+                    className="block text-sm font-semibold text-foreground group-hover:text-primary"
+                  >
                     {item.title}
-                  </span>
+                  </CardTitleLink>
                   <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                     {item.description}
                   </span>
                 </span>
-              </Link>
+              </div>
             </li>
           );
         })}
