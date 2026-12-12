@@ -1,3 +1,4 @@
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { BadgeCheck, CalendarCheck, CheckCircle2, PlaneLanding } from "lucide-react";
@@ -441,9 +442,9 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
         <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {relatedCards.map((card) => (
             <li key={card.to} className="min-w-0">
-              <Link
-                to={card.to}
-                className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-2.5 transition-[border-color,background-color,box-shadow] hover:border-primary/50 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              <div
+                className="stretched-card editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-2.5 transition-[border-color,background-color,box-shadow] hover:border-primary/50 hover:bg-secondary/20 hover:shadow-md"
+                data-stretched-card=""
               >
                 <span className="block w-full overflow-hidden rounded-lg">
                   <HeavyResponsiveImage
@@ -457,14 +458,17 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
                   />
                 </span>
                 <span className="mt-2 block min-w-0 px-0.5 pb-1">
-                  <span className="block text-sm font-semibold leading-snug group-hover:text-primary">
+                  <CardTitleLink
+                    to={card.to}
+                    className="block text-sm font-semibold leading-snug group-hover:text-primary"
+                  >
                     {card.title}
-                  </span>
+                  </CardTitleLink>
                   <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                     {card.description}
                   </span>
                 </span>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>

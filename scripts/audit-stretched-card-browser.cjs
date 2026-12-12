@@ -76,6 +76,11 @@ async function main() {
         "/travel-blog/",
         "/travel-blog/from-ben-gurion-airport-on-shabbat/",
         "/accommodation/eilat/",
+        "/airport-transfers/jerusalem/",
+        "/tours/",
+        "/tours/jerusalem/",
+        "/shore-excursions/ashdod/",
+        "/attractions/masada/",
       ]) {
         await page.goto(base + path, { waitUntil: "networkidle" });
         const cards = page.locator(cardSelector);

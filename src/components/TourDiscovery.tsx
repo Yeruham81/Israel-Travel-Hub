@@ -1,3 +1,4 @@
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Anchor } from "lucide-react";
@@ -69,9 +70,9 @@ export function TourCategoryExplorer() {
               data-category-id={category.id}
               className="min-w-0 scroll-mt-24"
             >
-              <Link
-                to={tourCategoryPaths[category.id]}
-                className="editorial-card-link group flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-2xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-4"
+              <div
+                className="stretched-card editorial-card-link group flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-2xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 sm:gap-4"
+                data-stretched-card=""
               >
                 <div className="h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-28">
                   <HeavyResponsiveImage
@@ -88,13 +89,13 @@ export function TourCategoryExplorer() {
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-start">
                   <h3 className="text-base font-semibold leading-snug text-foreground sm:text-lg">
-                    {copy.title}
+                    <CardTitleLink to={tourCategoryPaths[category.id]}>{copy.title}</CardTitleLink>
                   </h3>
                   <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                     {copy.description}
                   </p>
                 </div>
-              </Link>
+              </div>
             </li>
           );
         })}

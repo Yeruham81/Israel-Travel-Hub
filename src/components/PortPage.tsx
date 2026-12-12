@@ -1,8 +1,8 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { IconTripPlanningLinks } from "@/components/IconTripPlanningLinks";
 import { ShorePortPlanning } from "@/components/ShorePlanning";
 import { shoreLegacyCardSrcSet } from "@/lib/shore-variants";
-import { Link } from "@tanstack/react-router";
 import { CalendarDays, Compass, Smartphone, TrainFront, CarFront, CloudSun } from "lucide-react";
 import { useState } from "react";
 import { Breadcrumbs, FaqList, SourceList, OnThisPage } from "@/components/Guide";
@@ -265,9 +265,10 @@ export function PortPage({
         >
           {port.related.map((guide) => (
             <li key={guide.to} className="min-w-0">
-              <Link
+              <RelatedPhotoCard
                 to={guide.to}
-                className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
+                title={guide.title}
+                description={guide.description}
               >
                 <HeavyResponsiveImage
                   src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
@@ -282,15 +283,7 @@ export function PortPage({
                   decoding="async"
                   className="aspect-[16/9] w-full object-cover"
                 />
-                <span className="flex flex-1 flex-col p-3.5">
-                  <span className="text-base font-semibold leading-snug text-foreground group-hover:text-primary">
-                    {guide.title}
-                  </span>
-                  <span className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {guide.description}
-                  </span>
-                </span>
-              </Link>
+              </RelatedPhotoCard>
             </li>
           ))}
         </ul>
