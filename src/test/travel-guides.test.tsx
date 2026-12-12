@@ -368,6 +368,15 @@ describe("migrated practical guides", () => {
         expect(
           container.querySelectorAll('[data-testid="travel-tips-related-guides"] > li'),
         ).toHaveLength(6);
+        const stayCards = container.querySelectorAll(
+          '[data-testid="israel-stay-cards"] > li > [data-stretched-card]',
+        );
+        expect(stayCards).toHaveLength(5);
+        for (const card of stayCards) {
+          expect(card).toHaveClass("flex", "h-full", "min-w-0", "flex-col");
+          expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+          expect(card.querySelector("a[data-card-title-link]")).not.toBeNull();
+        }
         expect(container.querySelectorAll("#faq details")).toHaveLength(8);
         for (const section of ["before-you-travel", "arriving", "plan-your-stay", "everyday"]) {
           expect(container.querySelector(`#${section}`)).not.toBeNull();
@@ -2021,7 +2030,11 @@ describe("migrated practical guides", () => {
       "/attractions/ein-gedi/",
       "/attractions/qasr-el-yahud/",
     ]) {
-      expect(stops.some((a) => a.getAttribute("href") === href)).toBe(true);
+      expect(
+        stops.some(
+          (card) => card.querySelector("a[data-card-title-link]")?.getAttribute("href") === href,
+        ),
+      ).toBe(true);
     }
     expect(
       stops.find((a) => a.getAttribute("href")?.includes("qumran"))?.getAttribute("target"),
