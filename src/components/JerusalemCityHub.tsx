@@ -485,7 +485,7 @@ export function JerusalemCityHubPage() {
             .
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="jerusalem-transport-links">
-            {[
+            {([
               {
                 to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
                 title: "How to get to Jerusalem",
@@ -510,7 +510,7 @@ export function JerusalemCityHubPage() {
                 description: "Arrange a confirmed pickup to your specified destination.",
                 icon: <CarFront className="h-5 w-5" />,
               },
-            ].map((item) => (
+            ] as const).map((item) => (
               <div
                 key={item.to}
                 className="stretched-card editorial-card-link group flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-primary/50"

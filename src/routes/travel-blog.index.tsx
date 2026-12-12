@@ -1,7 +1,7 @@
 import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { IconTripPlanningCard } from "@/components/IconTripPlanningLinks";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 import { BookOpen, CalendarDays, MapPinned, Smartphone, Sun, TrainFront } from "lucide-react";
 import { GuideCard } from "@/components/GuideCard";

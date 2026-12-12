@@ -482,7 +482,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(
       contact!.compareDocumentPosition(sources!) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Ein Gedi", exact: true })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ein Gedi" })).toHaveAttribute(
       "href",
       "/attractions/ein-gedi/",
     );

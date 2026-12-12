@@ -1,6 +1,7 @@
 import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import type { ReactNode } from "react";
+import type { LinkProps } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { Breadcrumbs, FaqList, OnThisPage } from "@/components/Guide";
 import { AuthorCard } from "@/components/AuthorCard";
@@ -230,7 +231,7 @@ function PhotoCard({
   alt: string;
   name: string;
   description: string;
-  href: string;
+  href: LinkProps["to"] & string;
   cta: string;
 }) {
   const photo = guideHeroPhotoForPath(href);
