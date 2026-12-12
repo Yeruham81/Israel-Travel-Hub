@@ -33,6 +33,7 @@ const editorialCardFiles = [
   "src/components/DeadSeaGuideFollowUps.tsx",
   "src/components/PortPage.tsx",
   "src/components/TourCategoryPage.tsx",
+  "src/components/RelatedPhotoCard.tsx",
   "src/routes/travel-blog.index.tsx",
   "src/routes/attractions.index.tsx",
   "src/routes/airport-transfers.index.tsx",
@@ -43,7 +44,13 @@ const editorialCardFiles = [
 
 describe("whole-card editorial navigation without redundant CTA footers", () => {
   it.each(editorialCardFiles)("%s uses shared hover and focus styles", (file) => {
-    expect(read(file)).toContain("editorial-card-link");
+    const source = read(file);
+    if (file === "src/components/PortPage.tsx" || file === "src/components/TourCategoryPage.tsx") {
+      expect(source).toContain("<RelatedPhotoCard");
+      expect(read("src/components/RelatedPhotoCard.tsx")).toContain("editorial-card-link");
+    } else {
+      expect(source).toContain("editorial-card-link");
+    }
   });
 
   it("omits repeated explore/read prompts from the related-card template", () => {
