@@ -91,10 +91,10 @@ async function main() {
             await element.evaluate((node) => {
               node.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
             });
-            await page.evaluate(
-              () =>
-                new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-            );
+            await page.evaluate(async () => {
+              await new Promise((resolve) => requestAnimationFrame(resolve));
+              await new Promise((resolve) => requestAnimationFrame(resolve));
+            });
             const centered = await inspectHit(element);
             const diagnostic = {
               viewport,
