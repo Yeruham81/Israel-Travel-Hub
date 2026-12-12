@@ -219,8 +219,15 @@ describe("migrated practical guides", () => {
         expect(container.querySelector("[data-testid='baptism-mobile-comparison']")).toBeNull();
         expect(container.querySelectorAll("#compare-sites tbody tr")).toHaveLength(6);
         expect(container.querySelectorAll('[data-testid="baptism-tour-card"]')).toHaveLength(6);
-        expect(container.querySelectorAll("#attractions .grid > a")).toHaveLength(6);
-        expect(container.querySelectorAll("#related .grid > a")).toHaveLength(6);
+        for (const section of ["attractions", "related"]) {
+          const cards = container.querySelectorAll(`#${section} .grid > [data-stretched-card]`);
+          expect(cards).toHaveLength(6);
+          for (const card of cards) {
+            const links = card.querySelectorAll("a[href]");
+            expect(links).toHaveLength(1);
+            expect(links[0]?.hasAttribute("data-card-title-link")).toBe(true);
+          }
+        }
         expect(container.querySelectorAll("#faq details")).toHaveLength(10);
         expect(container.querySelector("#getting-there iframe")).not.toBeNull();
         expect(container.querySelector("#contact form")).not.toBeNull();

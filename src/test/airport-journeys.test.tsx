@@ -856,7 +856,7 @@ describe("four independent airport transportation comparisons", () => {
         const linked = guide.featuredRelated[i]!;
         const links = card.querySelectorAll("a[href]");
         expect(links).toHaveLength(1);
-        expect(links[0]).toHaveAttribute("data-card-title-link");
+        expect(links[0]?.hasAttribute("data-card-title-link")).toBe(true);
         expect(links[0]?.getAttribute("href")).toBe(linked.to);
         const pageHero = guideHeroPhotoForPath(String(linked.to));
         expect(pageHero, id + ": missing featured image for " + linked.to).toBeDefined();
