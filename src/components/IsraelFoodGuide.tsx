@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -598,9 +599,11 @@ function RelatedCard({ item }: { item: NavCard }) {
   const canonicalPhoto = guideHeroPhotoForPath(String(item.to));
   const image = canonicalPhoto ?? { src: item.image, alt: item.alt };
   return (
-    <Link
+    <RelatedPhotoCard
       to={item.to}
-      className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
+      title={item.title}
+      description={item.description}
+      appearance="seasonal"
     >
       <GuideResponsiveImage
         src={image.src}
@@ -611,15 +614,7 @@ function RelatedCard({ item }: { item: NavCard }) {
         decoding="async"
         className="aspect-[16/10] w-full object-cover"
       />
-      <span className="flex flex-1 flex-col p-3 sm:p-4">
-        <strong className="text-sm leading-snug group-hover:text-primary sm:text-base">
-          {item.title}
-        </strong>
-        <span className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          {item.description}
-        </span>
-      </span>
-    </Link>
+    </RelatedPhotoCard>
   );
 }
 
