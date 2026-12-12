@@ -36,3 +36,7 @@ dist-ssr
 
 # Temporary editorial directory generator output
 .guide-directory-*/
+
+# Build-generated SEO files (generated from routes and editorial dates)
+/public/sitemap.xml
+/public/robots.txt

@@ -30,6 +30,17 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Reject tracked generated SEO files
+        run: |
+          set -euo pipefail
+          tracked="$(git ls-files -- public/sitemap.xml public/robots.txt)"
+          if [[ -n "$tracked" ]]; then
+            echo "::error::Generated SEO files must not be tracked in Git."
+            printf '%s\n' "$tracked"
+            exit 1
+          fi
+          git check-ignore -- public/sitemap.xml public/robots.txt
+
       - name: Reject retired temporary domain in active tracked files
         run: python3 scripts/verify-retired-domain.py
 
