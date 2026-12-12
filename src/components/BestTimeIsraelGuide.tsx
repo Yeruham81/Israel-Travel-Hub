@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { useState, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -239,9 +240,11 @@ function Status({ value }: { value: SeasonalFit }) {
 function GuideCard({ item }: { item: { title: string; to: LinkProps["to"]; desc: string } }) {
   const photo = guideHeroPhotoForPath(String(item.to));
   return (
-    <Link
+    <RelatedPhotoCard
       to={item.to}
-      className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
+      title={item.title}
+      description={item.desc}
+      appearance="seasonal"
     >
       {photo && (
         <GuideResponsiveImage
@@ -254,15 +257,7 @@ function GuideCard({ item }: { item: { title: string; to: LinkProps["to"]; desc:
           className="aspect-[16/10] w-full object-cover"
         />
       )}
-      <span className="flex flex-1 flex-col p-3 sm:p-4">
-        <strong className="text-sm leading-snug group-hover:text-primary sm:text-base">
-          {item.title}
-        </strong>
-        <span className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          {item.desc}
-        </span>
-      </span>
-    </Link>
+    </RelatedPhotoCard>
   );
 }
 function MonthMatrix() {

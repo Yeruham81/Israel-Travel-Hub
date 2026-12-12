@@ -34,6 +34,7 @@ const editorialCardFiles = [
   "src/components/PortPage.tsx",
   "src/components/TourCategoryPage.tsx",
   "src/components/RelatedPhotoCard.tsx",
+  "src/components/AirportJourneyPage.tsx",
   "src/routes/travel-blog.index.tsx",
   "src/routes/attractions.index.tsx",
   "src/routes/airport-transfers.index.tsx",
@@ -45,7 +46,7 @@ const editorialCardFiles = [
 describe("whole-card editorial navigation without redundant CTA footers", () => {
   it.each(editorialCardFiles)("%s uses shared hover and focus styles", (file) => {
     const source = read(file);
-    if (file === "src/components/PortPage.tsx" || file === "src/components/TourCategoryPage.tsx") {
+    if (source.includes("<RelatedPhotoCard")) {
       expect(source).toContain("<RelatedPhotoCard");
       expect(read("src/components/RelatedPhotoCard.tsx")).toContain("editorial-card-link");
     } else {

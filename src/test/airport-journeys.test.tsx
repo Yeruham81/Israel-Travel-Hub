@@ -189,7 +189,7 @@ describe("four independent airport transportation comparisons", () => {
       "Getting Around Tel Aviv must be displayed as a relevant guide",
     ).not.toBeNull();
     expect(
-      gettingAroundCard?.querySelector("img[src]"),
+      gettingAroundCard?.closest("[data-stretched-card]")?.querySelector("img[src]"),
       "Getting Around Tel Aviv card must show a genuine photo",
     ).not.toBeNull();
     expect(doc.querySelector('aside a[href="#request-quote"]')).not.toBeNull();
@@ -850,11 +850,14 @@ describe("four independent airport transportation comparisons", () => {
       const grid = related.querySelector("ul")!;
       expect(grid.className).toContain("grid-cols-2");
       expect(grid.className).toContain("lg:grid-cols-3");
-      const cards = [...grid.querySelectorAll("li > a")];
+      const cards = [...grid.querySelectorAll("li > [data-stretched-card]")];
       expect(cards).toHaveLength(6);
       const cardPhotos = cards.map((card, i) => {
         const linked = guide.featuredRelated[i]!;
-        expect(card.getAttribute("href")).toBe(linked.to);
+        const links = card.querySelectorAll("a[href]");
+        expect(links).toHaveLength(1);
+        expect(links[0]).toHaveAttribute("data-card-title-link");
+        expect(links[0]?.getAttribute("href")).toBe(linked.to);
         const pageHero = guideHeroPhotoForPath(String(linked.to));
         expect(pageHero, id + ": missing featured image for " + linked.to).toBeDefined();
         const img = card.querySelector("img");
