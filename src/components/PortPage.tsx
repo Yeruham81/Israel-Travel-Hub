@@ -265,11 +265,7 @@ export function PortPage({
         >
           {port.related.map((guide) => (
             <li key={guide.to} className="min-w-0">
-              <RelatedPhotoCard
-                to={guide.to}
-                title={guide.title}
-                description={guide.description}
-              >
+              <RelatedPhotoCard to={guide.to} title={guide.title} description={guide.description}>
                 <HeavyResponsiveImage
                   src={guideHeroPhotoForPath(String(guide.to))?.src ?? guide.photo.src}
                   srcSet={shoreLegacyCardSrcSet(
