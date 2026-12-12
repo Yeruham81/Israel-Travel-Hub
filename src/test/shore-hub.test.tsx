@@ -157,11 +157,13 @@ describe("Israel shore excursion hub", () => {
     const practical = screen.getByRole("region", { name: "Plan your trip to Israel" });
     expect(within(practical).getAllByRole("link")).toHaveLength(6);
     expect(within(practical).queryAllByRole("img")).toHaveLength(0);
-    expect(
-      within(practical)
-        .getAllByRole("link")
-        .every((link) => link.querySelector("svg") !== null),
-    ).toBe(true);
+    for (const link of within(practical).getAllByRole("link")) {
+      const card = link.closest("[data-stretched-card]")!;
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(card.querySelector("svg")).not.toBeNull();
+      expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+      expect(link.querySelector("svg")).toBeNull();
+    }
     expect(
       related.every(
         (link) =>

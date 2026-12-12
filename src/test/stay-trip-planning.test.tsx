@@ -124,10 +124,16 @@ describe("hotel and neighborhood guide navigation", () => {
     expect(onward.map((item) => item.getAttribute("href"))).toContain(
       "/tours/nazareth-sea-of-galilee/",
     );
-    expect(
-      new Set([...local, ...onward].map((item) => item.querySelector("img")?.getAttribute("src")))
-        .size,
-    ).toBe(12);
+    const photos = [...local, ...onward].map((link) => {
+      const card = link.closest("[data-stretched-card]")!;
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+      expect(link.querySelector("img")).toBeNull();
+      const image = card.querySelector("img")!;
+      expect(image).toHaveAttribute("src");
+      return image.getAttribute("src");
+    });
+    expect(new Set(photos).size).toBe(12);
   });
 
   it("shows six Dead Sea destination guides and six distinct onward guides", () => {
@@ -149,22 +155,20 @@ describe("hotel and neighborhood guide navigation", () => {
       (link) => link.getAttribute("href") === "/travel-blog/dead-sea-attractions/",
     )!;
     const masada = local.find((link) => link.getAttribute("href") === "/attractions/masada/")!;
-    expect(einGedi.querySelector("img")).toHaveAttribute("src", einGediWaterfall);
-    expect(einGedi.querySelector("img")).toHaveAttribute(
-      "alt",
-      expect.stringContaining("Waterfall"),
-    );
-    expect(attractions.querySelector("img")).toHaveAttribute(
+    const einGediPhoto = einGedi.closest("[data-stretched-card]")!.querySelector("img")!;
+    const attractionsPhoto = attractions.closest("[data-stretched-card]")!.querySelector("img")!;
+    const masadaPhoto = masada.closest("[data-stretched-card]")!.querySelector("img")!;
+    expect(einGediPhoto).toHaveAttribute("src", einGediWaterfall);
+    expect(einGediPhoto).toHaveAttribute("alt", expect.stringContaining("Waterfall"));
+    expect(attractionsPhoto).toHaveAttribute(
       "src",
       guideHeroPhotoForPath("/travel-blog/dead-sea-attractions/")!.src,
     );
-    expect(attractions.querySelector("img")).toHaveAttribute(
+    expect(attractionsPhoto).toHaveAttribute(
       "alt",
       guideHeroPhotoForPath("/travel-blog/dead-sea-attractions/")!.alt,
     );
-    expect(attractions.querySelector("img")!.getAttribute("src")).not.toBe(
-      masada.querySelector("img")!.getAttribute("src"),
-    );
+    expect(attractionsPhoto.getAttribute("src")).not.toBe(masadaPhoto.getAttribute("src"));
     expect(onward.map((link) => link.getAttribute("href"))).toContain(
       "/travel-blog/calendar-of-events/",
     );

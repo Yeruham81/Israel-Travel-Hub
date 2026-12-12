@@ -26,6 +26,9 @@ import {
 import { guideDirectory } from "@/data/travelGuides";
 import { tourCategories, tourCategoryPaths, tourPhotos } from "@/data/tours";
 import { repeatedPhotos } from "@/lib/photo-uniqueness";
+
+const cardImages = "[data-stretched-card].group img";
+const cardLinks = "[data-stretched-card].group a[data-card-title-link]";
 /** Keep adjacent editorial guide cards and third-party tour-product cards
  * individually distinct without replacing a linked guide's canonical photo. */
 function expectDistinctGuideAndProductCards(root: ParentNode) {
@@ -33,7 +36,7 @@ function expectDistinctGuideAndProductCards(root: ParentNode) {
     [...root.querySelectorAll<HTMLImageElement>(selector)].map(
       (img) => img.getAttribute("src") ?? "",
     );
-  expect(repeatedPhotos(sources("a.editorial-card-link img"))).toEqual([]);
+  expect(repeatedPhotos(sources(".editorial-card-link img"))).toEqual([]);
   expect(repeatedPhotos(sources('[data-testid="tour-card"] img'))).toEqual([]);
 }
 
@@ -404,14 +407,12 @@ describe("tours hub and SEO category pages", () => {
         expect(new URL(href).hostname).toMatch(/^(viator|getyourguide)\.tpm\.li$/),
       );
       expect(
-        document
-          .querySelector(`section[aria-labelledby="${local}"]`)
-          ?.querySelectorAll("a.group img"),
+        document.querySelector(`section[aria-labelledby="${local}"]`)?.querySelectorAll(cardImages),
       ).toHaveLength(6);
       expect(
         document
           .querySelector(`section[aria-labelledby="${planning}"]`)
-          ?.querySelectorAll("a.group"),
+          ?.querySelectorAll(cardLinks),
       ).toHaveLength(6);
       const contact = document.querySelector("section#contact")!;
       expect(contact).not.toBeNull();
@@ -521,10 +522,10 @@ describe("tours hub and SEO category pages", () => {
                             ? "food-planning-h"
                             : "eilat-planning-h";
         expect(
-          doc.querySelectorAll(`section[aria-labelledby="${localId}"] a.group img`),
+          doc.querySelectorAll(`section[aria-labelledby="${localId}"] ${cardImages}`),
         ).toHaveLength(6);
         expect(
-          doc.querySelectorAll(`section[aria-labelledby="${planningId}"] a.group`),
+          doc.querySelectorAll(`section[aria-labelledby="${planningId}"] ${cardLinks}`),
         ).toHaveLength(6);
       } else {
         expect(
@@ -599,7 +600,7 @@ describe("tours hub and SEO category pages", () => {
                             : "eilat-local-h";
         const more = doc.querySelector(`section[aria-labelledby="${localId}"]`)!;
         expect(more).not.toBeNull();
-        expect(more.querySelectorAll("a.group img")).toHaveLength(6);
+        expect(more.querySelectorAll(cardImages)).toHaveLength(6);
         expect(doc.querySelector('section[aria-labelledby="more-tour-categories-h"]')).toBeNull();
       } else {
         const more = doc.querySelector('section[aria-labelledby="more-tour-categories-h"]')!;
@@ -722,12 +723,12 @@ describe("tours hub and SEO category pages", () => {
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="tel-aviv-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="tel-aviv-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
+    expect(local.querySelectorAll(cardImages)).toHaveLength(6);
     expect(
-      new Set([...local.querySelectorAll("a.group img")].map((image) => image.getAttribute("src")))
+      new Set([...local.querySelectorAll(cardImages)].map((image) => image.getAttribute("src")))
         .size,
     ).toBe(6);
-    expect(planning.querySelectorAll("a.group")).toHaveLength(6);
+    expect(planning.querySelectorAll(cardLinks)).toHaveLength(6);
     const owner = document.querySelector('[data-section="moshe-private-tours"]')!;
     expect(owner.querySelectorAll('[data-testid="owner-tour-card"]')).toHaveLength(1);
     expect(owner.querySelector('a[href="#contact"]')).not.toBeNull();
@@ -779,8 +780,8 @@ describe("tours hub and SEO category pages", () => {
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="masada-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="masada-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
-    expect(planning.querySelectorAll("a.group")).toHaveLength(6);
+    expect(local.querySelectorAll(cardImages)).toHaveLength(6);
+    expect(planning.querySelectorAll(cardLinks)).toHaveLength(6);
     const contact = document.querySelector("section#contact")!;
     expect(contact.querySelector('[data-photo-role="contact-portrait"]')).not.toBeNull();
     expect(contact.querySelector('input[name="subject"]')).toHaveValue("");
@@ -833,8 +834,8 @@ describe("tours hub and SEO category pages", () => {
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="galilee-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="galilee-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
-    expect(planning.querySelectorAll("a.group")).toHaveLength(6);
+    expect(local.querySelectorAll(cardImages)).toHaveLength(6);
+    expect(planning.querySelectorAll(cardLinks)).toHaveLength(6);
     expect(local.textContent).toContain("Yardenit");
     const contact = document.querySelector("section#contact")!;
     expect(contact.querySelector('[data-photo-role="contact-portrait"]')).not.toBeNull();
@@ -897,8 +898,8 @@ describe("tours hub and SEO category pages", () => {
     const planning = document.querySelector(
       'section[aria-labelledby="northern-coast-planning-h"]',
     )!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
-    expect(planning.querySelectorAll("a.group")).toHaveLength(6);
+    expect(local.querySelectorAll(cardImages)).toHaveLength(6);
+    expect(planning.querySelectorAll(cardLinks)).toHaveLength(6);
     expect(local.textContent).toContain("Rosh Hanikra");
     expect(local.textContent).toContain("Akko");
     const contact = document.querySelector("section#contact")!;
@@ -970,12 +971,12 @@ describe("tours hub and SEO category pages", () => {
       expect(
         document
           .querySelector('section[aria-labelledby="' + local + '"]')!
-          .querySelectorAll("a.group img"),
+          .querySelectorAll(cardImages),
       ).toHaveLength(6);
       expect(
         document
           .querySelector('section[aria-labelledby="' + planning + '"]')!
-          .querySelectorAll("a.group"),
+          .querySelectorAll(cardLinks),
       ).toHaveLength(6);
       expect(document.querySelector('section#contact input[name="subject"]')).toHaveValue("");
       expect(document.querySelector('section#contact textarea[name="message"]')).toHaveValue("");
@@ -1038,8 +1039,8 @@ describe("tours hub and SEO category pages", () => {
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="bethlehem-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="bethlehem-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
-    expect(planning.querySelectorAll("a.group")).toHaveLength(6);
+    expect(local.querySelectorAll(cardImages)).toHaveLength(6);
+    expect(planning.querySelectorAll(cardLinks)).toHaveLength(6);
     const contact = document.querySelector("section#contact")!;
     expect(contact.querySelector('[data-photo-role="contact-portrait"]')).not.toBeNull();
     expect(contact.querySelector('input[name="subject"]')).toHaveValue("");

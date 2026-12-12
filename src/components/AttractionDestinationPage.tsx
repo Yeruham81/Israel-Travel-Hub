@@ -1,10 +1,10 @@
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { attractionRawSrcSet } from "@/lib/attraction-variants";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure, type PagePhotoCredit } from "@/components/PhotoCreditsDisclosure";
 import type { LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { SiteLink as Link } from "@/components/SiteLink";
 import {
   ArrowUpRight,
   BookOpen,
@@ -443,24 +443,27 @@ export function AttractionDestinationPage({ content }: { content: AttractionDest
               const Icon = planningIcons[item.icon ?? "region"];
               return (
                 <li key={String(item.to)} className="min-w-0">
-                  <Link
-                    to={item.to}
-                    className="editorial-card-link group flex h-full min-w-0 flex-col items-start gap-2.5 rounded-lg border sm:flex-row border-border/75 bg-card px-3 py-3 text-foreground no-underline shadow-sm transition-all hover:border-primary/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  <div
+                    className="stretched-card editorial-card-link group flex h-full min-w-0 flex-col items-start gap-2.5 rounded-lg border sm:flex-row border-border/75 bg-card px-3 py-3 text-foreground no-underline shadow-sm transition-all hover:border-primary/50 hover:shadow-md"
+                    data-stretched-card=""
                   >
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <Icon className="size-4" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold leading-snug group-hover:text-primary">
+                      <CardTitleLink
+                        to={item.to}
+                        className="block text-sm font-semibold leading-snug group-hover:text-primary"
+                      >
                         {item.label}
-                      </span>
+                      </CardTitleLink>
                       {item.description && (
                         <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                           {item.description}
                         </span>
                       )}
                     </span>
-                  </Link>
+                  </div>
                 </li>
               );
             })}

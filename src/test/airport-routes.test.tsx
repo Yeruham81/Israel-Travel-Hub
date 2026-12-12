@@ -182,7 +182,10 @@ describe("four dedicated airport transfer routes", () => {
         ).size,
       ).toBe(6);
       for (const link of within(related).getAllByRole("link")) {
-        const photo = within(link).getByRole("img") as HTMLImageElement;
+        const card = link.closest<HTMLElement>("[data-stretched-card]")!;
+        expect(card).not.toBeNull();
+        expect(within(card).getAllByRole("link")).toEqual([link]);
+        const photo = within(card).getByRole("img") as HTMLImageElement;
         const expectedPhoto = guideHeroPhotoForPath(link.getAttribute("href")!);
         if (expectedPhoto) expect(photo).toHaveAttribute("src", expectedPhoto.src);
         expect(photo).toHaveClass("group-hover:scale-[1.045]");

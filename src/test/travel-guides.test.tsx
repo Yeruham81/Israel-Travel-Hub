@@ -142,7 +142,7 @@ describe("migrated practical guides", () => {
         // The city overview is now a navigation-first planning hub, not the old
         // generic comparison + checklist layout.
         expect(container.querySelector("#quick-answer")).toHaveTextContent("Old City");
-        expect(container.querySelectorAll("#choose .grid > a")).toHaveLength(6);
+        expect(container.querySelectorAll("#choose .grid > [data-stretched-card]")).toHaveLength(6);
         expect(container.querySelectorAll("#how-many-days article")).toHaveLength(3);
         expect(container.querySelectorAll("#where-to-stay article")).toHaveLength(6);
         expect(
@@ -157,11 +157,15 @@ describe("migrated practical guides", () => {
         expect(container.querySelector('#day-trip-tours a[href="/tours/"]')).not.toBeNull();
         expect(
           container.querySelectorAll(
-            "#getting-around [data-testid='jerusalem-transport-links'] > a",
+            "#getting-around [data-testid='jerusalem-transport-links'] > [data-stretched-card]",
           ),
         ).toHaveLength(4);
-        expect(container.querySelectorAll("#day-trips .grid > a")).toHaveLength(6);
-        expect(container.querySelectorAll("#explore-more .grid > a")).toHaveLength(6);
+        expect(container.querySelectorAll("#day-trips .grid > [data-stretched-card]")).toHaveLength(
+          6,
+        );
+        expect(
+          container.querySelectorAll("#explore-more .grid > [data-stretched-card]"),
+        ).toHaveLength(6);
         expect(container.querySelectorAll('[data-testid="jerusalem-hub-tour-card"]')).toHaveLength(
           6,
         );
@@ -219,8 +223,15 @@ describe("migrated practical guides", () => {
         expect(container.querySelector("[data-testid='baptism-mobile-comparison']")).toBeNull();
         expect(container.querySelectorAll("#compare-sites tbody tr")).toHaveLength(6);
         expect(container.querySelectorAll('[data-testid="baptism-tour-card"]')).toHaveLength(6);
-        expect(container.querySelectorAll("#attractions .grid > a")).toHaveLength(6);
-        expect(container.querySelectorAll("#related .grid > a")).toHaveLength(6);
+        for (const section of ["attractions", "related"]) {
+          const cards = container.querySelectorAll(`#${section} .grid > [data-stretched-card]`);
+          expect(cards).toHaveLength(6);
+          for (const card of cards) {
+            const links = card.querySelectorAll("a[href]");
+            expect(links).toHaveLength(1);
+            expect(links[0]?.hasAttribute("data-card-title-link")).toBe(true);
+          }
+        }
         expect(container.querySelectorAll("#faq details")).toHaveLength(10);
         expect(container.querySelector("#getting-there iframe")).not.toBeNull();
         expect(container.querySelector("#contact form")).not.toBeNull();
@@ -357,6 +368,15 @@ describe("migrated practical guides", () => {
         expect(
           container.querySelectorAll('[data-testid="travel-tips-related-guides"] > li'),
         ).toHaveLength(6);
+        const stayCards = container.querySelectorAll(
+          '[data-testid="israel-stay-cards"] > li > [data-stretched-card]',
+        );
+        expect(stayCards).toHaveLength(5);
+        for (const card of stayCards) {
+          expect(card).toHaveClass("flex", "h-full", "min-w-0", "flex-col");
+          expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+          expect(card.querySelector("a[data-card-title-link]")).not.toBeNull();
+        }
         expect(container.querySelectorAll("#faq details")).toHaveLength(8);
         for (const section of ["before-you-travel", "arriving", "plan-your-stay", "everyday"]) {
           expect(container.querySelector(`#${section}`)).not.toBeNull();
@@ -548,8 +568,12 @@ describe("migrated practical guides", () => {
     const planning = doc.querySelector("section#plan-israel-trip")!;
     expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel further");
     expect(planning.querySelector("h2")?.textContent).toBe("Plan your trip to Israel");
-    const exploreLinks = [...explore.querySelectorAll("li > a")];
-    const planningLinks = [...planning.querySelectorAll("li > a")];
+    const exploreLinks = [
+      ...explore.querySelectorAll("li > [data-stretched-card] a[data-card-title-link]"),
+    ];
+    const planningLinks = [
+      ...planning.querySelectorAll("li > [data-stretched-card] a[data-card-title-link]"),
+    ];
     expect(exploreLinks).toHaveLength(6);
     expect(planningLinks).toHaveLength(6);
     expect(explore.querySelectorAll("li img")).toHaveLength(6);
@@ -1847,16 +1871,14 @@ describe("migrated practical guides", () => {
     ).toHaveLength(6);
     expect(next.querySelectorAll("li")).toHaveLength(6);
     expect(next).toHaveAttribute("data-testid", "icon-trip-planning-links");
-    expect(
-      within(next)
-        .getAllByRole("link")
-        .every((link) => link.querySelector("svg") !== null),
-    ).toBe(true);
-    expect(
-      within(next)
-        .getAllByRole("link")
-        .every((link) => link.querySelectorAll("span").length >= 3),
-    ).toBe(true);
+    for (const link of within(next).getAllByRole("link")) {
+      const card = link.closest("[data-stretched-card]")!;
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(card.querySelector("svg")).not.toBeNull();
+      expect(card.querySelectorAll("span").length).toBeGreaterThanOrEqual(2);
+      expect(link.querySelector("svg, p")).toBeNull();
+      expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+    }
     expect(
       within(next).getByText("Rental options and Saturday pickup arrangements."),
     ).toBeInTheDocument();
@@ -2008,7 +2030,11 @@ describe("migrated practical guides", () => {
       "/attractions/ein-gedi/",
       "/attractions/qasr-el-yahud/",
     ]) {
-      expect(stops.some((a) => a.getAttribute("href") === href)).toBe(true);
+      expect(
+        stops.some(
+          (card) => card.querySelector("a[data-card-title-link]")?.getAttribute("href") === href,
+        ),
+      ).toBe(true);
     }
     expect(
       stops.find((a) => a.getAttribute("href")?.includes("qumran"))?.getAttribute("target"),

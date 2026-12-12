@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { type LinkProps } from "@tanstack/react-router";
@@ -741,35 +742,26 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
             {g.relatedGuides.map((item) => {
               const picture = guideHeroPhotoForPath(String(item.to)) ?? migrationPhotos[item.image];
               return (
-                <article
+                <RelatedPhotoCard
                   key={item.to}
-                  className="editorial-card-link min-w-0 overflow-hidden rounded-xl border bg-card transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-secondary/30 hover:shadow-md"
+                  as="article"
+                  to={item.to}
+                  title={item.title}
+                  description={item.description}
+                  appearance="itineraryRelated"
                 >
-                  <Link
-                    to={item.to}
-                    className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <span className="overflow-hidden">
-                      <GuideResponsiveImage
-                        src={picture.src}
-                        alt={picture.alt}
-                        width={500}
-                        height={333}
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                    </span>
-                    <span className="flex flex-1 flex-col p-3.5 sm:p-4">
-                      <span className="text-sm font-bold leading-snug text-foreground group-hover:text-primary sm:text-base">
-                        {item.title}
-                      </span>
-                      <span className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                        {item.description}
-                      </span>
-                    </span>
-                  </Link>
-                </article>
+                  <span className="overflow-hidden">
+                    <GuideResponsiveImage
+                      src={picture.src}
+                      alt={picture.alt}
+                      width={500}
+                      height={333}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[3/2] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                    />
+                  </span>
+                </RelatedPhotoCard>
               );
             })}
           </div>
@@ -806,30 +798,24 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
               const choicePhoto =
                 guideHeroPhotoForPath(String(choice.path)) ?? migrationPhotos[choice.hero];
               return (
-                <article key={other} className="overflow-hidden rounded-xl border bg-card">
-                  <Link
-                    to={choice.path as LinkProps["to"]}
-                    className="group block hover:bg-secondary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <GuideResponsiveImage
-                      src={choicePhoto.src}
-                      alt={choicePhoto.alt}
-                      width={440}
-                      height={300}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                    <span className="block p-4">
-                      <span className="block font-semibold text-primary underline-offset-2 group-hover:underline">
-                        {other}-day Israel itinerary
-                      </span>
-                      <span className="mt-1.5 block text-xs leading-relaxed text-muted-foreground">
-                        {choice.description}
-                      </span>
-                    </span>
-                  </Link>
-                </article>
+                <RelatedPhotoCard
+                  key={other}
+                  as="article"
+                  to={choice.path as LinkProps["to"]}
+                  title={other + "-day Israel itinerary"}
+                  description={choice.description}
+                  appearance="itineraryDuration"
+                >
+                  <GuideResponsiveImage
+                    src={choicePhoto.src}
+                    alt={choicePhoto.alt}
+                    width={440}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                </RelatedPhotoCard>
               );
             })}
         </div>

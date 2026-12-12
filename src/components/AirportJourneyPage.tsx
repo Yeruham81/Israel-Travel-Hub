@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
@@ -216,9 +217,11 @@ function JourneyRelatedCards({ guide }: { guide: AirportJourneyGuide }) {
           const photo = guideHeroPhotoForPath(String(item.to));
           return (
             <li key={String(item.to)} className="min-w-0">
-              <Link
+              <RelatedPhotoCard
                 to={item.to}
-                className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/60 hover:bg-secondary/20 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                title={item.label}
+                description={item.note}
+                appearance="journey"
               >
                 {photo && (
                   <span className="aspect-[3/2] overflow-hidden bg-secondary/30">
@@ -233,15 +236,7 @@ function JourneyRelatedCards({ guide }: { guide: AirportJourneyGuide }) {
                     />
                   </span>
                 )}
-                <span className="flex flex-1 flex-col p-3 sm:p-4">
-                  <span className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary sm:text-base">
-                    {item.label}
-                  </span>
-                  <span className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                    {item.note}
-                  </span>
-                </span>
-              </Link>
+              </RelatedPhotoCard>
             </li>
           );
         })}

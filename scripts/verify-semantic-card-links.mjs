@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
+import { pathToFileURL } from "node:url";
 
 export function verifySemanticCardLinks({ root, paths, origin }) {
   let count = 0;
@@ -48,4 +49,11 @@ export function verifySemanticCardLinks({ root, paths, origin }) {
   }
   assert(count > 0, "No stretched cards found");
   console.log("Semantic card links verified: " + count);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [root, origin, ...paths] = process.argv.slice(2);
+  assert(root && origin && paths.length, "Pass export root, canonical origin and sitemap paths");
+  assert.equal(new Set(paths).size, paths.length, "Duplicate sitemap path");
+  verifySemanticCardLinks({ root, origin, paths });
 }

@@ -1,5 +1,7 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import type { ReactNode } from "react";
+import type { LinkProps } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { Breadcrumbs, FaqList, OnThisPage } from "@/components/Guide";
 import { AuthorCard } from "@/components/AuthorCard";
@@ -229,16 +231,13 @@ function PhotoCard({
   alt: string;
   name: string;
   description: string;
-  href: string;
+  href: LinkProps["to"] & string;
   cta: string;
 }) {
   const photo = guideHeroPhotoForPath(href);
   return (
     <li className="min-w-0">
-      <a
-        href={href}
-        className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-all duration-200 hover:border-primary/60 hover:bg-secondary/40 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
+      <RelatedPhotoCard to={href} title={name} description={description} appearance="tipsBase">
         <span className="block overflow-hidden">
           <GuideResponsiveImage
             src={photo?.src ?? image}
@@ -250,11 +249,7 @@ function PhotoCard({
             className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
           />
         </span>
-        <span className="flex flex-1 flex-col p-4">
-          <strong className="text-lg group-hover:text-primary">{name}</strong>
-          <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</span>
-        </span>
-      </a>
+      </RelatedPhotoCard>
     </li>
   );
 }
@@ -751,11 +746,13 @@ export function IsraelTravelTipsGuide() {
             data-testid="travel-tips-related-guides"
           >
             {related.map((card) => (
-              <li
-                key={card.href}
-                className="editorial-card-link min-w-0 overflow-hidden rounded-xl border bg-card"
-              >
-                <a href={card.href} className="group flex h-full flex-col">
+              <li key={card.href} className="min-w-0">
+                <RelatedPhotoCard
+                  to={card.href}
+                  title={card.title}
+                  description={card.description}
+                  appearance="tipsRelated"
+                >
                   <GuideResponsiveImage
                     src={guideHeroPhotoForPath(card.href)?.src ?? card.image}
                     alt={guideHeroPhotoForPath(card.href)?.alt ?? card.alt}
@@ -765,13 +762,7 @@ export function IsraelTravelTipsGuide() {
                     decoding="async"
                     className="aspect-[16/9] w-full object-cover"
                   />
-                  <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-bold group-hover:text-primary">{card.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {card.description}
-                    </p>
-                  </div>
-                </a>
+                </RelatedPhotoCard>
               </li>
             ))}
           </ul>

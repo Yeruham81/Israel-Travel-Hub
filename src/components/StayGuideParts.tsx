@@ -1,10 +1,11 @@
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { PhotoCreditsDisclosure, photoCreditEntries } from "@/components/PhotoCreditsDisclosure";
 import { resortHotelPhoto } from "@/data/resortHotelPhotos";
 import { ExternalLink } from "lucide-react";
-import { Link, type LinkProps } from "@tanstack/react-router";
+import type { LinkProps } from "@tanstack/react-router";
 import type { HotelCategoryGuide, StayGuidePhoto } from "@/data/content";
 import {
   deadSeaHotelRecommendations,
@@ -106,10 +107,10 @@ export function StayComparison({
 
 export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
   return (
-    <Link
-      to={guide.path as LinkProps["to"]}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/20 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    <div
+      className="stretched-card group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-secondary/20 hover:shadow-md"
       data-testid="stay-category-card"
+      data-stretched-card=""
     >
       <div className="overflow-hidden bg-muted">
         <GuideResponsiveImage
@@ -135,11 +136,11 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="eyebrow">Hotel comparison</p>
         <h3 className="mt-2 text-xl font-semibold group-hover:text-primary sm:text-2xl">
-          {guide.shortTitle}
+          <CardTitleLink to={guide.path as LinkProps["to"]}>{guide.shortTitle}</CardTitleLink>
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{guide.summary}</p>
       </div>
-    </Link>
+    </div>
   );
 }
 

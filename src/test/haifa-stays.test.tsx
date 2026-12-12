@@ -107,10 +107,13 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
       expect(container.querySelectorAll(`#hotel-${hotel.id}`)).toHaveLength(1);
     const cards = screen.getAllByTestId("stay-category-card");
     expect(cards).toHaveLength(2);
-    for (const guide of categories)
-      expect(
-        cards.find((card) => card.getAttribute("href") === guide.path)!.querySelector("img"),
-      ).toHaveAttribute("src", guide.photo.src);
+    for (const guide of categories) {
+      const card = cards.find(
+        (card) => within(card).getByRole("link").getAttribute("href") === guide.path,
+      )!;
+      expect(card).toBeDefined();
+      expect(card.querySelector("img")).toHaveAttribute("src", guide.photo.src);
+    }
     const map = new URL(
       container.querySelector("#location iframe")!.getAttribute("src")!,
       "https://example.test",

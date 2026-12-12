@@ -1,0 +1,100 @@
+name: Visual Regression Audit (read only)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-regression-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    name: Compare ${{ matrix.device }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: mobile
+            width: 390
+            height: 844
+          - device: tablet
+            width: 768
+            height: 1024
+          - device: desktop
+            width: 1365
+            height: 900
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: https://www.israel-taxi.com
+      VITE_INDEXABLE: "true"
+    steps:
+      - name: Checkout baseline
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - name: Checkout candidate
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build baseline static export
+        working-directory: baseline
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+      - name: Build candidate static export
+        working-directory: candidate
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+      - name: Install pinned visual comparison tools
+        run: |
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Capture and compare every sitemap page
+        run: |
+          python candidate/scripts/audit-visual-regression.py \
+            --baseline baseline/.output/public \
+            --candidate candidate/.output/public \
+            --width ${{ matrix.width }} \
+            --height ${{ matrix.height }} \
+            --out visual-report \
+            --expected-pages 125
+      - name: Add comparison summary
+        if: always()
+        run: |
+          echo "Baseline: ${{ github.event.pull_request.base.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Candidate: ${{ github.event.pull_request.head.sha }}" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f visual-report/report.md ]; then
+            cat visual-report/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Comparison incomplete; inspect the failed step and partial results." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload visual review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-regression-${{ matrix.device }}
+          path: visual-report/
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0

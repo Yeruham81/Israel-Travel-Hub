@@ -1,3 +1,5 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { useState } from "react";
 import { PageUpdated } from "@/components/PageUpdated";
@@ -533,10 +535,11 @@ export function TourCategoryPage({
               }
             >
               {localCards.map((item) => (
-                <Link
+                <RelatedPhotoCard
                   key={item.to}
                   to={item.to}
-                  className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
+                  title={item.title}
+                  description={item.description}
                 >
                   <HeavyResponsiveImage
                     src={
@@ -565,15 +568,7 @@ export function TourCategoryPage({
                     decoding="async"
                     className="aspect-[16/9] w-full object-cover"
                   />
-                  <span className="flex flex-1 flex-col p-3.5">
-                    <span className="text-base font-semibold leading-snug text-foreground group-hover:text-primary">
-                      {item.title}
-                    </span>
-                    <span className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
+                </RelatedPhotoCard>
               ))}
             </div>
           </section>
@@ -598,23 +593,26 @@ export function TourCategoryPage({
               {jerusalemTourPlanningCards.map((item) => {
                 const Icon = jerusalemPlanningIcons[item.icon];
                 return (
-                  <Link
+                  <div
                     key={item.to}
-                    to={item.to}
-                    className="group flex min-w-0 flex-col items-start gap-3 rounded-xl border bg-secondary/25 sm:flex-row p-3.5 transition-colors hover:border-primary hover:bg-secondary/50 focus-visible:outline-2 focus-visible:outline-primary"
+                    className="stretched-card group flex min-w-0 flex-col items-start gap-3 rounded-xl border bg-secondary/25 sm:flex-row p-3.5 transition-colors hover:border-primary hover:bg-secondary/50"
+                    data-stretched-card=""
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-background text-primary">
                       <Icon size={20} aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
+                      <CardTitleLink
+                        to={item.to}
+                        className="block text-sm font-semibold text-foreground group-hover:text-primary"
+                      >
                         {item.title}
-                      </span>
+                      </CardTitleLink>
                       <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                         {item.description}
                       </span>
                     </span>
-                  </Link>
+                  </div>
                 );
               })}
             </div>

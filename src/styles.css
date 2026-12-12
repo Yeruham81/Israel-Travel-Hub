@@ -184,6 +184,7 @@
   .stretched-card {
     position: relative;
   }
+  .prose-guide a.stretched-card-link { color: inherit; text-decoration: none; }
   .stretched-card-link::after {
     content: "";
     position: absolute;

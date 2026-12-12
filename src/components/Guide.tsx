@@ -3,6 +3,7 @@ import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { type LinkProps } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { type GuideDirectoryEntry } from "@/data/travelGuides";
 import { guideDirectory, type GuideTopicId } from "@/data/generated/guide-directory";
 import { attractionHubCards } from "@/data/attractionsHub";
@@ -628,22 +629,25 @@ export function RelatedLinks({
           >
             {pictured.map(({ item, guide, cardPhoto }) => (
               <li key={String(item.to)} className="min-w-0">
-                <Link
-                  to={item.to}
-                  className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                <div
+                  className="stretched-card editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary"
+                  data-stretched-card=""
                 >
                   <GuideCardPhoto photo={cardPhoto ?? null} />
                   <span className="flex flex-1 flex-col p-4">
-                    <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
+                    <CardTitleLink
+                      to={item.to}
+                      className="text-base font-bold leading-snug text-foreground group-hover:text-primary"
+                    >
                       {item.label}
-                    </span>
+                    </CardTitleLink>
                     <span
                       className={`mt-2 flex-1 text-sm leading-relaxed text-muted-foreground ${descriptionLines === 2 ? "line-clamp-2" : "line-clamp-3"}`}
                     >
                       {item.note || guide.description}
                     </span>
                   </span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -662,19 +666,22 @@ export function RelatedLinks({
             >
               {remaining.map((item) => (
                 <li key={String(item.to)}>
-                  <Link
-                    to={item.to}
-                    className="group flex h-full flex-col justify-center rounded-xl border bg-card px-4 py-3 text-sm transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  <div
+                    className="stretched-card group flex h-full flex-col justify-center rounded-xl border bg-card px-4 py-3 text-sm transition-colors hover:border-primary"
+                    data-stretched-card=""
                   >
-                    <span className="font-semibold text-foreground group-hover:text-primary">
+                    <CardTitleLink
+                      to={item.to}
+                      className="font-semibold text-foreground group-hover:text-primary"
+                    >
                       {item.label}
-                    </span>
+                    </CardTitleLink>
                     {item.note && (
                       <span className="mt-1 text-xs leading-relaxed text-muted-foreground">
                         {item.note}
                       </span>
                     )}
-                  </Link>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -841,20 +848,23 @@ export function RelatedLinks({
         >
           {pairedGuides.map(({ item, guide, cardPhoto }) => (
             <li key={String(guide.to)} className="min-w-0">
-              <Link
-                to={guide.to}
-                className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              <div
+                className="stretched-card editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary"
+                data-stretched-card=""
               >
                 <GuideCardPhoto photo={cardPhoto ?? null} />
                 <span className="flex flex-1 flex-col p-4">
-                  <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
+                  <CardTitleLink
+                    to={guide.to}
+                    className="text-base font-bold leading-snug text-foreground group-hover:text-primary"
+                  >
                     {item.label}
-                  </span>
+                  </CardTitleLink>
                   <span className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {item.note || guide.description}
                   </span>
                 </span>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>
@@ -868,15 +878,17 @@ export function RelatedLinks({
         >
           {items.map((item) => (
             <li key={String(item.to)}>
-              <Link
-                to={item.to}
-                className="block h-full rounded-xl border bg-card p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
+              <div
+                className="stretched-card block h-full rounded-xl border bg-card p-4 hover:border-primary"
+                data-stretched-card=""
               >
-                <span className="font-medium">{item.label}</span>
+                <CardTitleLink to={item.to} className="font-medium">
+                  {item.label}
+                </CardTitleLink>
                 {item.note && (
                   <span className="mt-1 block text-sm text-muted-foreground">{item.note}</span>
                 )}
-              </Link>
+              </div>
             </li>
           ))}
         </ul>

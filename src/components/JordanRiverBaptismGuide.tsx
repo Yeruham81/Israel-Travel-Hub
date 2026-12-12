@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
@@ -167,10 +168,12 @@ function PhotoCards({
         {items.map((item) => {
           const photo = guideHeroPhotoForPath(item.to);
           return (
-            <Link
+            <RelatedPhotoCard
               key={item.to}
               to={item.to}
-              className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
+              title={item.title}
+              description={item.note}
+              appearance="pilgrimage"
             >
               {photo && (
                 <GuideResponsiveImage
@@ -183,13 +186,7 @@ function PhotoCards({
                   className="aspect-[16/9] w-full object-cover"
                 />
               )}
-              <span className="flex flex-1 flex-col p-3 sm:p-4">
-                <strong className="text-sm leading-snug sm:text-base">{item.title}</strong>
-                <span className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {item.note}
-                </span>
-              </span>
-            </Link>
+            </RelatedPhotoCard>
           );
         })}
       </div>

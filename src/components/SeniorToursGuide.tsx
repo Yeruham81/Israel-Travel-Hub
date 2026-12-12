@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -144,9 +145,11 @@ function CompactResourceLinks({
 }
 function PhotoLink({ item }: { item: SeniorRelated }) {
   return (
-    <Link
+    <RelatedPhotoCard
       to={item.to}
-      className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
+      title={item.title}
+      description={item.description}
+      appearance="senior"
     >
       <GuideResponsiveImage
         src={guideHeroPhotoForPath(String(item.to))?.src ?? item.image}
@@ -157,13 +160,7 @@ function PhotoLink({ item }: { item: SeniorRelated }) {
         decoding="async"
         className="aspect-[16/10] w-full object-cover"
       />
-      <span className="flex flex-1 flex-col p-3 sm:p-4">
-        <strong className="text-base leading-snug group-hover:text-primary">{item.title}</strong>
-        <span className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {item.description}
-        </span>
-      </span>
-    </Link>
+    </RelatedPhotoCard>
   );
 }
 function TripCard({ item }: { item: SeniorDay }) {

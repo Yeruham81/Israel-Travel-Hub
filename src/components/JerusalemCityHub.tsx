@@ -1,3 +1,5 @@
+import { CardTitleLink } from "@/components/CardTitleLink";
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { Link } from "@tanstack/react-router";
@@ -92,10 +94,12 @@ function CardGrid({
         {items.map((item) => {
           const photo = guideHeroPhotoForPath(item.to);
           return (
-            <Link
+            <RelatedPhotoCard
               key={item.to}
               to={item.to}
-              className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
+              title={item.title}
+              description={item.description}
+              appearance="citySoft"
             >
               {photo ? (
                 <GuideResponsiveImage
@@ -115,15 +119,7 @@ function CardGrid({
                   Photo to be added
                 </span>
               )}
-              <span className="flex flex-1 flex-col p-3 sm:p-4">
-                <strong className="text-sm leading-snug group-hover:text-primary sm:text-base">
-                  {item.title}
-                </strong>
-                <span className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {item.description}
-                </span>
-              </span>
-            </Link>
+            </RelatedPhotoCard>
           );
         })}
       </div>
@@ -407,31 +403,37 @@ export function JerusalemCityHubPage() {
             ))}
           </div>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Link
-              to="/travel-blog/where-to-stay-in-jerusalem/"
-              className="editorial-card-link group flex flex-col rounded-xl border border-primary/20 bg-secondary/40 p-4 hover:border-primary/60"
+            <div
+              className="stretched-card editorial-card-link group flex flex-col rounded-xl border border-primary/20 bg-secondary/40 p-4 hover:border-primary/60"
+              data-stretched-card=""
             >
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">
                 Choose your area
               </span>
-              <strong className="mt-1 text-base">Where to Stay in Jerusalem</strong>
+              <strong className="mt-1 text-base">
+                <CardTitleLink to="/travel-blog/where-to-stay-in-jerusalem/">
+                  Where to Stay in Jerusalem
+                </CardTitleLink>
+              </strong>
               <span className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 My detailed comparison of the city's six most useful neighborhoods for visitors.
               </span>
-            </Link>
-            <Link
-              to="/accommodation/jerusalem/"
-              className="editorial-card-link group flex flex-col rounded-xl border border-primary/20 bg-secondary/40 p-4 hover:border-primary/60"
+            </div>
+            <div
+              className="stretched-card editorial-card-link group flex flex-col rounded-xl border border-primary/20 bg-secondary/40 p-4 hover:border-primary/60"
+              data-stretched-card=""
             >
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">
                 Compare places to stay
               </span>
-              <strong className="mt-1 text-base">Hotels in Jerusalem</strong>
+              <strong className="mt-1 text-base">
+                <CardTitleLink to="/accommodation/jerusalem/">Hotels in Jerusalem</CardTitleLink>
+              </strong>
               <span className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Browse accommodation areas and selected hotels, then check rooms and terms with the
                 booking provider.
               </span>
-            </Link>
+            </div>
           </div>
           <Tip>
             A hotel close to the Old City on a map may still involve steps or a long walk with
@@ -483,47 +485,52 @@ export function JerusalemCityHubPage() {
             .
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="jerusalem-transport-links">
-            {[
-              {
-                to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
-                title: "How to get to Jerusalem",
-                description: "Compare airport trains, taxis, buses and private transfers.",
-                icon: <TrainFront className="h-5 w-5" />,
-              },
-              {
-                to: "/travel-blog/getting-around-israel/",
-                title: "Public transport and travel in Israel",
-                description: "Rav-Kav or approved apps, buses, trains and local connections.",
-                icon: <Footprints className="h-5 w-5" />,
-              },
-              {
-                to: "/travel-blog/from-ben-gurion-airport-on-shabbat/",
-                title: "Shabbat and holiday transport",
-                description: "Understand when regular services stop and how to plan alternatives.",
-                icon: <CalendarDays className="h-5 w-5" />,
-              },
-              {
-                to: "/airport-transfers/jerusalem/",
-                title: "Direct airport transfer to Jerusalem",
-                description: "Arrange a confirmed pickup to your specified destination.",
-                icon: <CarFront className="h-5 w-5" />,
-              },
-            ].map((item) => (
-              <Link
+            {(
+              [
+                {
+                  to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
+                  title: "How to get to Jerusalem",
+                  description: "Compare airport trains, taxis, buses and private transfers.",
+                  icon: <TrainFront className="h-5 w-5" />,
+                },
+                {
+                  to: "/travel-blog/getting-around-israel/",
+                  title: "Public transport and travel in Israel",
+                  description: "Rav-Kav or approved apps, buses, trains and local connections.",
+                  icon: <Footprints className="h-5 w-5" />,
+                },
+                {
+                  to: "/travel-blog/from-ben-gurion-airport-on-shabbat/",
+                  title: "Shabbat and holiday transport",
+                  description:
+                    "Understand when regular services stop and how to plan alternatives.",
+                  icon: <CalendarDays className="h-5 w-5" />,
+                },
+                {
+                  to: "/airport-transfers/jerusalem/",
+                  title: "Direct airport transfer to Jerusalem",
+                  description: "Arrange a confirmed pickup to your specified destination.",
+                  icon: <CarFront className="h-5 w-5" />,
+                },
+              ] as const
+            ).map((item) => (
+              <div
                 key={item.to}
-                to={item.to}
-                className="editorial-card-link group flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-primary/50"
+                className="stretched-card editorial-card-link group flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-primary/50"
+                data-stretched-card=""
               >
                 <span className="mt-0.5 shrink-0 text-primary" aria-hidden="true">
                   {item.icon}
                 </span>
                 <span className="flex-1">
-                  <strong className="text-sm group-hover:text-primary">{item.title}</strong>
+                  <strong className="text-sm group-hover:text-primary">
+                    <CardTitleLink to={item.to}>{item.title}</CardTitleLink>
+                  </strong>
                   <span className="mt-1 block text-xs leading-relaxed text-muted-foreground sm:text-sm">
                     {item.description}
                   </span>
                 </span>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

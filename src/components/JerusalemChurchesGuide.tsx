@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
@@ -756,10 +757,12 @@ export function JerusalemChurchesGuide() {
           />
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {related.map((item) => (
-              <Link
+              <RelatedPhotoCard
                 key={item.to}
                 to={item.to}
-                className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
+                title={item.title}
+                description={item.text}
+                appearance="standardPlain"
               >
                 {guideHeroPhotoForPath(item.to) && (
                   <GuideResponsiveImage
@@ -772,11 +775,7 @@ export function JerusalemChurchesGuide() {
                     className="aspect-[16/9] w-full object-cover"
                   />
                 )}
-                <span className="flex flex-1 flex-col p-4">
-                  <strong>{item.title}</strong>
-                  <span className="mt-2 text-sm text-muted-foreground">{item.text}</span>
-                </span>
-              </Link>
+              </RelatedPhotoCard>
             ))}
           </div>
         </section>

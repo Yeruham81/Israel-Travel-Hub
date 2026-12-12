@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -855,10 +856,12 @@ export function HaifaMuseumsGuide() {
                       }
                     : undefined);
               return (
-                <Link
+                <RelatedPhotoCard
                   key={item.to}
                   to={item.to}
-                  className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
+                  title={item.title}
+                  description={item.note}
+                  appearance="museum"
                 >
                   {photo && (
                     <GuideResponsiveImage
@@ -871,13 +874,7 @@ export function HaifaMuseumsGuide() {
                       className="aspect-[16/9] w-full object-cover"
                     />
                   )}
-                  <span className="flex flex-1 flex-col p-4">
-                    <strong className="text-base">{item.title}</strong>
-                    <span className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.note}
-                    </span>
-                  </span>
-                </Link>
+                </RelatedPhotoCard>
               );
             })}
           </div>

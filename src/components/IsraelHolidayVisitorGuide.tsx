@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -270,10 +271,12 @@ function RelatedGuides() {
         {related.map((item) => {
           const photo = guideHeroPhotoForPath(item.to);
           return (
-            <Link
+            <RelatedPhotoCard
               key={item.to}
               to={item.to}
-              className="editorial-card-link group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/40 hover:bg-secondary/20"
+              title={item.title}
+              description={item.note}
+              appearance="holiday"
             >
               {photo && (
                 <GuideResponsiveImage
@@ -286,13 +289,7 @@ function RelatedGuides() {
                   className="aspect-[16/9] w-full object-cover"
                 />
               )}
-              <span className="flex flex-1 flex-col p-3 sm:p-4">
-                <strong className="text-sm leading-snug sm:text-base">{item.title}</strong>
-                <span className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {item.note}
-                </span>
-              </span>
-            </Link>
+            </RelatedPhotoCard>
           );
         })}
       </div>

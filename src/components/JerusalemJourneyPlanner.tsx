@@ -1,3 +1,4 @@
+import { CardTitleLink } from "@/components/CardTitleLink";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -268,21 +269,25 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
                     {item.tag}
                   </span>
                   <h3 className="text-lg font-semibold text-foreground group-hover:text-primary">
-                    {item.title}
+                    {item.to ? (
+                      <CardTitleLink to={item.to}>{item.title}</CardTitleLink>
+                    ) : (
+                      item.title
+                    )}
                   </h3>
                   <p className="text-sm leading-snug text-muted-foreground">{item.description}</p>
                 </div>
               </>
             );
             return item.to ? (
-              <Link
+              <div
                 key={item.title}
-                to={item.to}
-                className={className}
+                className={"stretched-card " + className}
+                data-stretched-card=""
                 data-testid="deadsea-attraction-card"
               >
                 {card}
-              </Link>
+              </div>
             ) : (
               <a
                 key={item.title}
