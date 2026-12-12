@@ -68,7 +68,7 @@ jobs:
           bash scripts/build-validated-static.sh
       - name: Install pinned visual comparison tools
         run: |
-          python -m pip install playwright==1.56.1 Pillow==11.3.0
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
           python -m playwright install --with-deps chromium
       - name: Capture and compare every sitemap page
         run: |
