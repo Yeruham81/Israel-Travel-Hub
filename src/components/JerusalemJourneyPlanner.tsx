@@ -269,7 +269,11 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
                     {item.tag}
                   </span>
                   <h3 className="text-lg font-semibold text-foreground group-hover:text-primary">
-                    {item.to ? <CardTitleLink to={item.to}>{item.title}</CardTitleLink> : item.title}
+                    {item.to ? (
+                      <CardTitleLink to={item.to}>{item.title}</CardTitleLink>
+                    ) : (
+                      item.title
+                    )}
                   </h3>
                   <p className="text-sm leading-snug text-muted-foreground">{item.description}</p>
                 </div>

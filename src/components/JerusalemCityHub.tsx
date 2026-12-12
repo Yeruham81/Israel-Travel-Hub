@@ -411,7 +411,9 @@ export function JerusalemCityHubPage() {
                 Choose your area
               </span>
               <strong className="mt-1 text-base">
-                <CardTitleLink to="/travel-blog/where-to-stay-in-jerusalem/">Where to Stay in Jerusalem</CardTitleLink>
+                <CardTitleLink to="/travel-blog/where-to-stay-in-jerusalem/">
+                  Where to Stay in Jerusalem
+                </CardTitleLink>
               </strong>
               <span className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 My detailed comparison of the city's six most useful neighborhoods for visitors.

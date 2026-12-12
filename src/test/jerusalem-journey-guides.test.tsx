@@ -358,9 +358,9 @@ describe("Jerusalem independent day-trip planning guides", () => {
       "/attractions/ein-gedi/",
       "/attractions/qasr-el-yahud/",
     ]) {
-      expect(internalStops.some((card) => card.querySelector("a")?.getAttribute("href") === href)).toBe(
-        true,
-      );
+      expect(
+        internalStops.some((card) => card.querySelector("a")?.getAttribute("href") === href),
+      ).toBe(true);
     }
     expect(
       stopCards

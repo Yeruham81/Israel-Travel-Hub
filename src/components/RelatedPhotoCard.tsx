@@ -4,7 +4,8 @@ import { CardTitleLink } from "@/components/CardTitleLink";
 
 const appearances = {
   explore: {
-    frame: "h-full gap-3 p-3 hover:border-primary/50 hover:bg-secondary/20 sm:flex-row sm:items-center",
+    frame:
+      "h-full gap-3 p-3 hover:border-primary/50 hover:bg-secondary/20 sm:flex-row sm:items-center",
     body: "min-w-0",
     title: "block text-sm font-semibold leading-snug text-foreground group-hover:text-primary",
     description: "mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground",
@@ -18,7 +19,8 @@ const appearances = {
     strong: false,
   },
   itineraryRelated: {
-    frame: "h-full hover:-translate-y-0.5 hover:border-primary hover:bg-secondary/30 hover:shadow-md",
+    frame:
+      "h-full hover:-translate-y-0.5 hover:border-primary hover:bg-secondary/30 hover:shadow-md",
     body: "p-3.5 sm:p-4",
     title: "text-sm font-bold leading-snug text-foreground group-hover:text-primary sm:text-base",
     description: "mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm",
