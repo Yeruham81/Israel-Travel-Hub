@@ -1,3 +1,4 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { Link } from "@tanstack/react-router";
@@ -92,10 +93,12 @@ function CardGrid({
         {items.map((item) => {
           const photo = guideHeroPhotoForPath(item.to);
           return (
-            <Link
+            <RelatedPhotoCard
               key={item.to}
               to={item.to}
-              className="editorial-card-link group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-primary"
+              title={item.title}
+              description={item.description}
+              appearance="citySoft"
             >
               {photo ? (
                 <GuideResponsiveImage
@@ -115,15 +118,7 @@ function CardGrid({
                   Photo to be added
                 </span>
               )}
-              <span className="flex flex-1 flex-col p-3 sm:p-4">
-                <strong className="text-sm leading-snug group-hover:text-primary sm:text-base">
-                  {item.title}
-                </strong>
-                <span className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {item.description}
-                </span>
-              </span>
-            </Link>
+            </RelatedPhotoCard>
           );
         })}
       </div>

@@ -17,6 +17,27 @@ const appearances = {
     description: "mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm",
     strong: true,
   },
+  citySoft: {
+    frame: "hover:border-primary/50 hover:bg-secondary/20",
+    body: "p-3 sm:p-4",
+    title: "text-sm leading-snug group-hover:text-primary sm:text-base",
+    description: "mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm",
+    strong: true,
+  },
+  senior: {
+    frame: "hover:border-primary/50 hover:bg-secondary/20",
+    body: "p-3 sm:p-4",
+    title: "text-base leading-snug group-hover:text-primary",
+    description: "mt-2 text-sm leading-relaxed text-muted-foreground",
+    strong: true,
+  },
+  followUp: {
+    frame: "h-full hover:border-primary",
+    body: "p-4",
+    title: "text-base font-bold leading-snug text-foreground group-hover:text-primary",
+    description: "mt-2 flex-1 text-sm leading-relaxed text-muted-foreground",
+    strong: false,
+  },
   seasonal: {
     frame: "h-full hover:border-primary/50 hover:bg-secondary/20",
     body: "p-3 sm:p-4",

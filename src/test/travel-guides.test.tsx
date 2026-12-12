@@ -142,7 +142,7 @@ describe("migrated practical guides", () => {
         // The city overview is now a navigation-first planning hub, not the old
         // generic comparison + checklist layout.
         expect(container.querySelector("#quick-answer")).toHaveTextContent("Old City");
-        expect(container.querySelectorAll("#choose .grid > a")).toHaveLength(6);
+        expect(container.querySelectorAll("#choose .grid > [data-stretched-card]")).toHaveLength(6);
         expect(container.querySelectorAll("#how-many-days article")).toHaveLength(3);
         expect(container.querySelectorAll("#where-to-stay article")).toHaveLength(6);
         expect(
@@ -160,8 +160,12 @@ describe("migrated practical guides", () => {
             "#getting-around [data-testid='jerusalem-transport-links'] > a",
           ),
         ).toHaveLength(4);
-        expect(container.querySelectorAll("#day-trips .grid > a")).toHaveLength(6);
-        expect(container.querySelectorAll("#explore-more .grid > a")).toHaveLength(6);
+        expect(
+          container.querySelectorAll("#day-trips .grid > [data-stretched-card]"),
+        ).toHaveLength(6);
+        expect(
+          container.querySelectorAll("#explore-more .grid > [data-stretched-card]"),
+        ).toHaveLength(6);
         expect(container.querySelectorAll('[data-testid="jerusalem-hub-tour-card"]')).toHaveLength(
           6,
         );

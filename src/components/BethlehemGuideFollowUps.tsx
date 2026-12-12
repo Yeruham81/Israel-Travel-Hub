@@ -1,6 +1,8 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
+import { IconTripPlanningCard } from "@/components/IconTripPlanningLinks";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
-import { Link, type LinkProps } from "@tanstack/react-router";
+import type { LinkProps } from "@tanstack/react-router";
 import {
   BookOpen,
   CalendarDays,
@@ -120,9 +122,11 @@ export function BethlehemGuideFollowUps() {
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
             <li key={String(item.to)} className="min-w-0">
-              <Link
+              <RelatedPhotoCard
                 to={item.to}
-                className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                title={item.title}
+                description={item.description}
+                appearance="followUp"
               >
                 <GuideResponsiveImage
                   src={guideHeroPhotoForPath(String(item.to))?.src ?? item.image}
@@ -133,15 +137,7 @@ export function BethlehemGuideFollowUps() {
                   decoding="async"
                   className="aspect-[3/2] w-full object-cover"
                 />
-                <span className="flex flex-1 flex-col p-4">
-                  <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
-                    {item.title}
-                  </span>
-                  <span className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </span>
-                </span>
-              </Link>
+              </RelatedPhotoCard>
             </li>
           ))}
         </ul>
@@ -157,18 +153,10 @@ export function BethlehemGuideFollowUps() {
         <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {next.map(({ title, description, to, icon: Icon }) => (
             <li key={String(to)} className="min-w-0">
-              <Link
-                to={to}
-                className="group flex h-full flex-col gap-2 rounded-xl border bg-card p-3.5 transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-secondary/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-4"
-              >
-                <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden />
-                <span className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary sm:text-base">
-                  {title}
-                </span>
-                <span className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                  {description}
-                </span>
-              </Link>
+              <IconTripPlanningCard
+                item={{ title, description, to, icon: Icon }}
+                appearance="vertical"
+              />
             </li>
           ))}
         </ul>

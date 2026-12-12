@@ -235,7 +235,9 @@ describe("Jerusalem independent day-trip planning guides", () => {
     const related = screen.getByTestId("bethlehem-related-guides");
     expect(within(related).getAllByRole("img")).toHaveLength(6);
     const oldCityGuideCard = within(related).getByRole("link", { name: /Jerusalem's Old City/i });
-    expect(within(oldCityGuideCard).getByRole("img").getAttribute("src")).toBe(
+    const oldCityCard = oldCityGuideCard.closest<HTMLElement>("[data-stretched-card]")!;
+    expect(oldCityCard).not.toBeNull();
+    expect(within(oldCityCard).getByRole("img").getAttribute("src")).toBe(
       oldCityJerusalemSite.hero.src,
     );
     expect(
