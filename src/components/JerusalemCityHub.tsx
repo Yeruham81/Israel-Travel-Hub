@@ -485,32 +485,35 @@ export function JerusalemCityHubPage() {
             .
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2" data-testid="jerusalem-transport-links">
-            {([
-              {
-                to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
-                title: "How to get to Jerusalem",
-                description: "Compare airport trains, taxis, buses and private transfers.",
-                icon: <TrainFront className="h-5 w-5" />,
-              },
-              {
-                to: "/travel-blog/getting-around-israel/",
-                title: "Public transport and travel in Israel",
-                description: "Rav-Kav or approved apps, buses, trains and local connections.",
-                icon: <Footprints className="h-5 w-5" />,
-              },
-              {
-                to: "/travel-blog/from-ben-gurion-airport-on-shabbat/",
-                title: "Shabbat and holiday transport",
-                description: "Understand when regular services stop and how to plan alternatives.",
-                icon: <CalendarDays className="h-5 w-5" />,
-              },
-              {
-                to: "/airport-transfers/jerusalem/",
-                title: "Direct airport transfer to Jerusalem",
-                description: "Arrange a confirmed pickup to your specified destination.",
-                icon: <CarFront className="h-5 w-5" />,
-              },
-            ] as const).map((item) => (
+            {(
+              [
+                {
+                  to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
+                  title: "How to get to Jerusalem",
+                  description: "Compare airport trains, taxis, buses and private transfers.",
+                  icon: <TrainFront className="h-5 w-5" />,
+                },
+                {
+                  to: "/travel-blog/getting-around-israel/",
+                  title: "Public transport and travel in Israel",
+                  description: "Rav-Kav or approved apps, buses, trains and local connections.",
+                  icon: <Footprints className="h-5 w-5" />,
+                },
+                {
+                  to: "/travel-blog/from-ben-gurion-airport-on-shabbat/",
+                  title: "Shabbat and holiday transport",
+                  description:
+                    "Understand when regular services stop and how to plan alternatives.",
+                  icon: <CalendarDays className="h-5 w-5" />,
+                },
+                {
+                  to: "/airport-transfers/jerusalem/",
+                  title: "Direct airport transfer to Jerusalem",
+                  description: "Arrange a confirmed pickup to your specified destination.",
+                  icon: <CarFront className="h-5 w-5" />,
+                },
+              ] as const
+            ).map((item) => (
               <div
                 key={item.to}
                 className="stretched-card editorial-card-link group flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-primary/50"
