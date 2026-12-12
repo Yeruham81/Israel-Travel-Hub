@@ -160,9 +160,9 @@ describe("migrated practical guides", () => {
             "#getting-around [data-testid='jerusalem-transport-links'] > a",
           ),
         ).toHaveLength(4);
-        expect(
-          container.querySelectorAll("#day-trips .grid > [data-stretched-card]"),
-        ).toHaveLength(6);
+        expect(container.querySelectorAll("#day-trips .grid > [data-stretched-card]")).toHaveLength(
+          6,
+        );
         expect(
           container.querySelectorAll("#explore-more .grid > [data-stretched-card]"),
         ).toHaveLength(6);
