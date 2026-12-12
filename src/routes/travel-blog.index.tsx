@@ -1,3 +1,5 @@
+import { RelatedPhotoCard } from "@/components/RelatedPhotoCard";
+import { IconTripPlanningCard } from "@/components/IconTripPlanningLinks";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
@@ -243,9 +245,11 @@ function Guides() {
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {exploreLinks.map((item) => (
               <li key={item.to} className="min-w-0">
-                <Link
+                <RelatedPhotoCard
                   to={item.to}
-                  className="editorial-card-link group flex h-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  title={item.title}
+                  description={item.description}
+                  appearance="explore"
                 >
                   <GuideResponsiveImage
                     src={item.photo.src}
@@ -262,15 +266,7 @@ function Guides() {
                     decoding="async"
                     className="aspect-[3/2] w-full sm:shrink-0 rounded-lg object-cover sm:w-28"
                   />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
-                      {item.title}
-                    </span>
-                    <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
+                </RelatedPhotoCard>
               </li>
             ))}
           </ul>
@@ -281,27 +277,11 @@ function Guides() {
             Plan your trip to Israel
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
-            {tripPlanningLinks.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.to} className="min-w-0">
-                  <Link
-                    to={item.to}
-                    className="group flex h-full items-start gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  >
-                    <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
-                        {item.title}
-                      </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
-                        {item.description}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+            {tripPlanningLinks.map((item) => (
+              <li key={item.to} className="min-w-0">
+                <IconTripPlanningCard item={item} />
+              </li>
+            ))}
           </ul>
         </section>
       </div>

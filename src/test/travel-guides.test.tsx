@@ -157,7 +157,7 @@ describe("migrated practical guides", () => {
         expect(container.querySelector('#day-trip-tours a[href="/tours/"]')).not.toBeNull();
         expect(
           container.querySelectorAll(
-            "#getting-around [data-testid='jerusalem-transport-links'] > a",
+            "#getting-around [data-testid='jerusalem-transport-links'] > [data-stretched-card]",
           ),
         ).toHaveLength(4);
         expect(container.querySelectorAll("#day-trips .grid > [data-stretched-card]")).toHaveLength(
@@ -559,8 +559,12 @@ describe("migrated practical guides", () => {
     const planning = doc.querySelector("section#plan-israel-trip")!;
     expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel further");
     expect(planning.querySelector("h2")?.textContent).toBe("Plan your trip to Israel");
-    const exploreLinks = [...explore.querySelectorAll("li > a")];
-    const planningLinks = [...planning.querySelectorAll("li > a")];
+    const exploreLinks = [
+      ...explore.querySelectorAll("li > [data-stretched-card] a[data-card-title-link]"),
+    ];
+    const planningLinks = [
+      ...planning.querySelectorAll("li > [data-stretched-card] a[data-card-title-link]"),
+    ];
     expect(exploreLinks).toHaveLength(6);
     expect(planningLinks).toHaveLength(6);
     expect(explore.querySelectorAll("li img")).toHaveLength(6);

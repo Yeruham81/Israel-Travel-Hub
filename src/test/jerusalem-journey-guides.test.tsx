@@ -347,13 +347,20 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(
       new Set(stopCards.map((card) => within(card).getByRole("img").getAttribute("src"))).size,
     ).toBe(4);
-    expect(stopCards.every((card) => card.tagName === "A")).toBe(true);
+    const internalStops = stopCards.filter((card) => card.hasAttribute("data-stretched-card"));
+    expect(internalStops).toHaveLength(3);
+    for (const card of internalStops) {
+      expect(card.querySelectorAll("a[href]")).toHaveLength(1);
+      expect(card.querySelector("a[data-card-title-link]")).not.toBeNull();
+    }
     for (const href of [
       "/attractions/masada/",
       "/attractions/ein-gedi/",
       "/attractions/qasr-el-yahud/",
     ]) {
-      expect(stopCards.some((card) => card.getAttribute("href") === href)).toBe(true);
+      expect(internalStops.some((card) => card.querySelector("a")?.getAttribute("href") === href)).toBe(
+        true,
+      );
     }
     expect(
       stopCards
@@ -475,7 +482,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(
       contact!.compareDocumentPosition(sources!) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Ein Gedi.*Explore an oasis/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ein Gedi", exact: true })).toHaveAttribute(
       "href",
       "/attractions/ein-gedi/",
     );
