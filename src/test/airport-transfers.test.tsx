@@ -341,11 +341,9 @@ describe("private Ben Gurion transfers", () => {
     const planningCards = within(planning).getAllByRole("listitem");
     expect(planningCards).toHaveLength(6);
     for (const card of planningCards) {
-      const links = within(card).getAllByRole("link");
-      expect(links).toHaveLength(1);
-      const link = links[0];
-      const title = card.querySelector("span.font-semibold");
-      const description = card.querySelector("span.leading-relaxed");
+      const link = within(card).getByRole("link");
+      const title = card.querySelector<HTMLSpanElement>("span.font-semibold");
+      const description = card.querySelector<HTMLSpanElement>("span.leading-relaxed");
       expect(card).toHaveClass("stretched-card");
       expect(card).toHaveAttribute("data-stretched-card");
       expect(link).toHaveClass("stretched-card-link");
