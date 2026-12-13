@@ -80,7 +80,7 @@ jobs:
         run: bash scripts/install-ci-dependencies.sh
 
       - name: Validate content editor source inventory
-        run: node --test scripts/admin/content-source-inventory.test.mjs
+        run: node --test scripts/admin/content-source-inventory.test.mjs admin-app/tests/content-text-index.test.mjs
 
       - name: Test airport fare HTML audit fixtures
         run: node --test scripts/admin/verify-airport-fare-html.test.mjs scripts/admin/fare-panel.test.mjs
@@ -259,6 +259,7 @@ jobs:
           VITE_INDEXABLE: "true"
         run: |
           bash scripts/build-validated-static.sh
+          node scripts/admin/content-text-index.mjs .output/public "$GITHUB_SHA" > "$RUNNER_TEMP/content-text-index.json"
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             node scripts/verify-hostinger-static-export.mjs --editorial
           else

@@ -79,6 +79,11 @@ try {
         echo json_encode($message??['error'=>'Message not found.'],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
         exit;
     }
+    if (($_GET['page']??null)==='content'&&array_key_exists('text_matches',$_GET)) {
+        require_permission($user,'content');
+        require_once $privateSrc.'ContentViews.php';
+        \ITH\Admin\content_text_endpoint($user,$_GET);
+    }
     $export = $_GET['export'] ?? null;
     if ($export==='affiliate-csv') {
         if ($user['role']!=='owner'||!\ITH\Admin\role_allows((string)$user['role'],'affiliate')) {

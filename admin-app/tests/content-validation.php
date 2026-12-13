@@ -97,8 +97,18 @@ try {
     $rejected=false;try {\ITH\Admin\content_source_html($root,$sourcePaths,'/../');}catch(RuntimeException $e){$rejected=true;}
     check($rejected,'Unsafe HTML path rejected');
 } finally {unlink($root.'/index.html');rmdir($root);}
-ob_start();\ITH\Admin\render_content_source_editor("\n</textarea><script>alert(1)</script>");$editor=ob_get_clean();
-check(str_contains($editor,'data-editor-source')&&str_contains($editor,'data-editor-replace')&&str_contains($editor,'data-editor-compare'),'Local editor controls');
-check(str_contains($editor,'readonly')&&!str_contains($editor,'<script>')&&str_contains($editor,'&lt;/textarea&gt;'),'Source escaped and read-only before JS');
-check(!str_contains($editor,'<form')&&!str_contains($editor,'type="submit"'),'Local editor cannot submit source');
-echo "Content date and source validation passed\n";
+$textIndex=['version'=>1,'commit'=>$sha,'pages'=>[
+    '/'=>[['Adult ₪37','p','main'],['Hours 08:00','p','main']],
+    '/attractions/masada/'=>[['Adult ₪37','td','main'],['Child ₪21','td','main'],['₪37 and ₪37','p','shared']],
+]];
+$valid=\ITH\Admin\content_text_validate($textIndex,$sha,$sourcePaths);
+$result=\ITH\Admin\content_text_matches($valid,'/','0','₪37');
+check(count($result['matches'])===3&&$result['occurrences']===4,'All indexed matching occurrences counted');
+check($result['matches'][1]['after']==='Child ₪21','Match context preserved');
+foreach ([['/','0','missing'],['/','999','₪37'],['/unknown/','0','₪37']] as $args) {
+    $rejected=false;try {\ITH\Admin\content_text_matches($valid,...$args);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Invalid match input rejected');
+}
+$rejected=false;try {\ITH\Admin\content_text_validate($valid,str_repeat('b',40),$sourcePaths);}catch(RuntimeException $e){$rejected=true;}
+check($rejected,'Stale text inventory rejected');
+echo "Content date, source and text validation passed\n";

@@ -1,0 +1,105 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+
+use RuntimeException;
+
+/** The text index is generated from canonical prerendered HTML, never from user input. */
+function content_text_index(string $private,string $root): array {
+    $commit=seo_published_commit($private);
+    if ($commit===null) throw new RuntimeException('Verified deployment required.');
+    $data=json_decode(seo_read_file($private,'content-text-snapshot.json',16_000_000),true,32,JSON_THROW_ON_ERROR);
+    if (!is_array($data)) throw new RuntimeException('Invalid text index.');
+    return content_text_validate($data,$commit,seo_sitemap_paths($root));
+}
+function content_text_validate(array $data,string $commit,array $paths): array {
+    if (($data['version']??null)!==1||($data['commit']??null)!==$commit||
+        !preg_match('/^[a-f0-9]{40}$/D',$commit)||!is_array($data['pages']??null)) throw new RuntimeException('Text index is not synchronized.');
+    $actual=array_keys($data['pages']);sort($actual,SORT_STRING);sort($paths,SORT_STRING);
+    if ($actual!==$paths) throw new RuntimeException('Text index does not match sitemap.');
+    foreach ($data['pages'] as $path=>$entries) {
+        if (!is_string($path)||!seo_page_path($path)||!is_array($entries)||!array_is_list($entries)||!$entries) throw new RuntimeException('Invalid indexed page.');
+        foreach ($entries as $entry) {
+            if (!is_array($entry)||!array_is_list($entry)||count($entry)!==3||
+                !is_string($entry[0])||$entry[0]===''||!is_string($entry[1])||
+                !preg_match('/^[a-z][a-z0-9-]*$/D',$entry[1])||!in_array($entry[2],['main','shared'],true)) throw new RuntimeException('Invalid indexed text.');
+        }
+    }
+    return $data;
+}
+/** Search only a literal fragment of the selected original text, preserving each occurrence. */
+function content_text_matches(array $index,mixed $page,mixed $id,mixed $fragment): array {
+    if (!is_string($page)||!isset($index['pages'][$page])||!is_string($id)||
+        !preg_match('/^(?:0|[1-9][0-9]{0,6})$/D',$id)||!isset($index['pages'][$page][(int)$id])||
+        !is_string($fragment)||trim($fragment)===''||strlen($fragment)>8000||
+        !str_contains($index['pages'][$page][(int)$id][0],$fragment)) throw new RuntimeException('Invalid selected text.');
+    $matches=[];$total=0;
+    foreach ($index['pages'] as $path=>$entries) {
+        foreach ($entries as $i=>$entry) {
+            $count=substr_count($entry[0],$fragment);
+            if (!$count) continue;
+            $total+=$count;
+            if (count($matches)>=2000) throw new RuntimeException('Too many matches. Select a longer text fragment.');
+            $matches[]=['page'=>$path,'id'=>$i,'text'=>$entry[0],'tag'=>$entry[1],'region'=>$entry[2],
+                'count'=>$count,'before'=>$entries[$i-1][0]??'','after'=>$entries[$i+1][0]??''];
+        }
+    }
+    return ['commit'=>$index['commit'],'matches'=>$matches,'occurrences'=>$total];
+}
+
+function content_text_endpoint(array $user,array $query): never {
+    require_permission($user,'content');
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: private, no-store, max-age=0');
+    try {
+        $private=dirname(__DIR__);
+        $index=content_text_index($private,seo_webroot());
+        if (($query['commit']??null)!==$index['commit']) throw new RuntimeException('Text index changed.');
+        $result=content_text_matches($index,$query['edit']??null,$query['text_matches']??null,$query['fragment']??null);
+        if (seo_published_commit($private)!==$index['commit']) throw new RuntimeException('Deployment changed.');
+        echo json_encode($result,JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
+    } catch (RuntimeException|\JsonException $e) {
+        http_response_code(409);
+        echo json_encode(['error'=>'Text matches unavailable. Select a longer fragment or reload the page.'],JSON_THROW_ON_ERROR);
+    }
+    exit;
+}
+
+function render_content_text(array $user,string $page,string $private,string $root): void {
+    require_permission($user,'content');
+    try {
+        $index=content_text_index($private,$root);
+        $entries=$index['pages'][$page]??null;
+        if (!is_array($entries)||seo_published_commit($private)!==$index['commit']) throw new RuntimeException('Text unavailable.');
+    } catch (RuntimeException|\JsonException $e) {
+        ?><p class="empty-state">Text inventory unavailable. Complete a verified website deployment.</p><?php
+        return;
+    }
+    ?>
+    <div data-content-editor data-page="<?=escape($page)?>" data-commit="<?=escape($index['commit'])?>">
+      <p class="small-muted">Select text in page order. Changes are local proposals only; no GitHub saving yet.</p>
+      <div class="content-text-list">
+        <?php foreach ($entries as $i=>[$text,$tag,$region]): ?>
+          <button type="button" class="content-text-item" data-text-id="<?=$i?>"><small><?=escape($tag.($region==='shared'?' · shared area':''))?></small><span data-text-original><?=escape($text)?></span></button>
+        <?php endforeach; ?>
+      </div>
+      <section data-text-edit hidden>
+        <h3>Edit selected text</h3>
+        <label>Original text or fragment<textarea data-text-fragment rows="3"></textarea></label>
+        <label>Replacement<textarea data-text-replacement rows="3"></textarea></label>
+        <button type="button" data-text-search>Find matching pages</button>
+        <p role="status" data-text-status></p>
+        <div data-text-scope hidden>
+          <p data-text-summary></p>
+          <label><input type="radio" name="content-text-scope" value="current" checked> Current page only</label>
+          <label><input type="radio" name="content-text-scope" value="all"> All matching pages</label>
+          <label><input type="radio" name="content-text-scope" value="selected"> Selected pages</label>
+          <div data-text-results></div>
+          <button type="button" data-text-stage>Confirm local change</button>
+        </div>
+      </section>
+      <section data-text-pending hidden><h3>Pending changes</h3><div data-text-proposals></div>
+        <button type="button" data-text-clear>Discard all changes</button></section>
+    </div>
+    <?php
+}

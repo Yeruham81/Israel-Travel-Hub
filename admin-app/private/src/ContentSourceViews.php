@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace ITH\Admin;
 
 use RuntimeException;
+require_once __DIR__.'/ContentTextViews.php';
 
 const CONTENT_SOURCE_LIMIT=1_000_000;
 
@@ -72,32 +73,6 @@ function content_source_html(string $root,array $paths,mixed $page): string {
     return seo_read_file($root,trim($page,'/').($page==='/'?'':'/').'index.html',SEO_HTML_LIMIT,true);
 }
 
-/** Local working copy only; no form submission or server persistence. */
-function render_content_source_editor(string $raw): void {
-    ?>
-    <div data-content-editor>
-      <div class="content-editor-tools" data-editor-tools hidden>
-        <label>Find text<input type="text" data-editor-find autocomplete="off"></label>
-        <label>Replace with<input type="text" data-editor-replacement autocomplete="off"></label>
-        <button type="button" data-editor-next>Find next</button>
-        <button type="button" data-editor-replace>Replace selection</button>
-        <button type="button" data-editor-compare>Compare changes</button>
-        <button type="button" data-editor-reset>Discard edits</button>
-      </div>
-      <p class="small-muted" data-editor-status role="status">Local editing requires JavaScript. Saving is not enabled yet.</p>
-      <textarea class="content-source-code" data-editor-source aria-label="Editable source code" rows="25" wrap="off" spellcheck="false" readonly><?="\n".escape($raw)?></textarea>
-      <section data-editor-diff hidden>
-        <h3>Changed source region</h3>
-        <p class="small-muted" data-editor-diff-range></p>
-        <div class="content-editor-diff">
-          <div><h4>Original</h4><pre data-editor-before></pre></div>
-          <div><h4>Edited</h4><pre data-editor-after></pre></div>
-        </div>
-      </section>
-    </div>
-    <?php
-}
-
 function render_content_source(array $user,array $rows,array $query,string $private,string $root): void {
     require_permission($user,'content');
     $paths=array_column($rows,'path');$page=$query['edit']??null;
@@ -106,7 +81,7 @@ function render_content_source(array $user,array $rows,array $query,string $priv
         ?><section class="panel"><a href="<?=escape($back)?>">Back to Content</a><p class="empty-state">Unknown content page.</p></section><?php
         return;
     }
-    $mode=($query['view']??null)==='html'?'html':'source';
+    $mode=in_array($query['view']??null,['source','html'],true)?$query['view']:'text';
     $nav=static fn(array $extra=[]):string=>'/admin/?'.http_build_query(['page'=>'content','edit'=>$page]+$extra);
     $raw=null;$selection=null;$error=null;
     try {
@@ -114,7 +89,7 @@ function render_content_source(array $user,array $rows,array $query,string $priv
         if ($commit===null) throw new RuntimeException('A verified deployment is required.');
         if ($mode==='html') {
             $raw=content_source_html($root,$paths,$page);
-        } else {
+        } elseif ($mode==='source') {
             $snapshot=json_decode(seo_read_file($private,'content-source-snapshot.json',8_000_000),true,32,JSON_THROW_ON_ERROR);
             if (!is_array($snapshot)) throw new RuntimeException('Invalid source inventory.');
             $selection=content_source_selection($snapshot,$commit,$paths,$page,$query['file']??null);
@@ -126,10 +101,11 @@ function render_content_source(array $user,array $rows,array $query,string $priv
     }
     ?>
     <section class="panel">
-      <div class="panel-heading"><h2>Page source</h2><a href="<?=escape($back)?>">Back to Content</a></div>
+      <div class="panel-heading"><h2>Edit content</h2><a href="<?=escape($back)?>">Back to Content</a></div>
       <p><a href="<?=escape(SEO_PUBLIC_ORIGIN.$page)?>" target="_blank" rel="noopener noreferrer"><?=escape($page)?></a></p>
-      <p class="small-muted"><?=$mode==='html'?'Read only · Published HTML':'Local working copy · GitHub saving is not enabled yet.'?></p>
-      <p><a href="<?=escape($nav(['view'=>'source']))?>"<?=$mode==='source'?' aria-current="page"':''?>>Source code</a> ·
+      <p class="small-muted"><?=$mode==='text'?'Text only · Local proposals': 'Read only'?></p>
+      <p><a href="<?=escape($nav(['view'=>'text']))?>"<?=$mode==='text'?' aria-current="page"':''?>>Page text</a> ·
+        <a href="<?=escape($nav(['view'=>'source']))?>"<?=$mode==='source'?' aria-current="page"':''?>>Source code</a> ·
         <a href="<?=escape($nav(['view'=>'html']))?>"<?=$mode==='html'?' aria-current="page"':''?>>Published HTML</a></p>
       <?php if ($mode==='source'&&$selection!==null): ?>
         <form method="get" action="/admin/" class="analytics-filters">
@@ -146,7 +122,7 @@ function render_content_source(array $user,array $rows,array $query,string $priv
           <a href="<?=escape('https://github.com/Yeruham81/Israel-Travel-Hub/blob/'.$selection['commit'].'/'.$selection['file'])?>" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
       <?php endif; ?>
       <?php if ($error!==null): ?><p class="empty-state"><?=escape($error)?></p>
-      <?php elseif ($raw!==null&&$mode==='source'): render_content_source_editor($raw); ?>
+      <?php elseif ($mode==='text'): render_content_text($user,$page,$private,$root); ?>
       <?php elseif ($raw!==null): ?><textarea class="content-source-code" aria-label="Page source code" rows="25" wrap="off" readonly><?=escape($raw)?></textarea><?php endif; ?>
     </section>
     <?php

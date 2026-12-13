@@ -42,3 +42,16 @@ occur. The comparison displays literal text, not executable HTML. This is not ye
 structured field editor or a validated source patch; phase 4 must establish the write policy
 and server-side validation before accepting changes. The local editor is not an authorization
 boundary. No production credentials are changed.
+
+## Revised scope — text only (owner approved)
+
+Supersedes the free source editor from phase 3. The default Edit view now presents extracted
+text in document order, without preconfigured content fields. Source and HTML are read-only.
+A private index of literal text nodes from the canonical static export is tied to the deployed
+commit. Matching fragments are searched across all indexed pages, with adjacent context,
+occurrence counts, current-page default and all/selected-page choices. Proposals are held
+only in browser memory. The index is not a browser visibility measurement: CSS-hidden and
+client-only states, attributes and phrases split across text nodes are not fully covered.
+No write or source transformation is enabled. A later phase must prove source mapping and
+page-specific isolation (including hydration and shared data) before accepting changes;
+never silently write a shared source when only one page is selected.
