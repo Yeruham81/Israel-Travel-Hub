@@ -7,9 +7,7 @@ const hash = (text) => createHash("sha256").update(text).digest("hex");
 
 function allowedFile(file) {
   return (
-    /^src\/(?:routes|components|data)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.tsx?$/.test(
-      file,
-    ) &&
+    /^src\/(?:routes|components|data)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.tsx?$/.test(file) &&
     !file.includes("..") &&
     !file.startsWith("src/data/generated/") &&
     !/\/(?:api\.|__root\.)|\.(?:test|spec|server|generated)\./.test(file)
