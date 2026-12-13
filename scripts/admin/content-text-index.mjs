@@ -12,12 +12,18 @@ export function extractText(html) {
       const parent = node.parentElement;
       if (
         !parent ||
-        parent.closest("script,style,template,svg,noscript,textarea,[hidden],[aria-hidden=true],[inert]")
+        parent.closest(
+          "script,style,template,svg,noscript,textarea,[hidden],[aria-hidden=true],[inert]",
+        )
       )
         continue;
       const text = node.nodeValue.replace(/\s+/gu, " ").trim();
       if (!text) continue;
-      entries.push([text, parent.tagName.toLowerCase(), parent.closest("main") ? "main" : "shared"]);
+      entries.push([
+        text,
+        parent.tagName.toLowerCase(),
+        parent.closest("main") ? "main" : "shared",
+      ]);
     }
     return entries;
   } finally {
