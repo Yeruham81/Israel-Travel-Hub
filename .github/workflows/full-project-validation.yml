@@ -80,7 +80,7 @@ jobs:
         run: bash scripts/install-ci-dependencies.sh
 
       - name: Validate content editor source inventory
-        run: node --test scripts/admin/content-source-inventory.test.mjs admin-app/tests/content-text-index.test.mjs
+        run: node --test scripts/admin/content-source-inventory.test.mjs admin-app/tests/content-text-index.test.mjs scripts/admin/content-text-plan.test.mjs
 
       - name: Test airport fare HTML audit fixtures
         run: node --test scripts/admin/verify-airport-fare-html.test.mjs scripts/admin/fare-panel.test.mjs

@@ -55,3 +55,17 @@ client-only states, attributes and phrases split across text nodes are not fully
 No write or source transformation is enabled. A later phase must prove source mapping and
 page-specific isolation (including hydration and shared data) before accepting changes;
 never silently write a shared source when only one page is selected.
+
+## Phase 4a — conservative text-patch planning (not a write endpoint)
+
+The standalone planner builds an in-memory candidate patch for an exact indexed occurrence.
+It currently recognizes only unambiguous JSX text and direct string-valued data properties,
+rejects overlapping edits, and refuses a shared source unless every known consumer is selected.
+The expected complete text index is calculated from the selected occurrences; verification
+rejects any unexpected change on any canonical page. A separate main-element structure
+comparison detects changed element tags and attributes (including link destinations).
+These are building blocks, not a complete publication guarantee: the planner is not yet
+connected to the admin or invoked against a rebuilt candidate site. The dependency graph
+is conservative and incomplete; shared-source isolation, generated/dynamic data, hydration,
+metadata and structure verification at build time still need explicit implementation.
+No credentials, GitHub writes, or changes to live page content are introduced.

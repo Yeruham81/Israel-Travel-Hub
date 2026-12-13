@@ -1,0 +1,68 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { planTextChanges, verifyTextChanges, editorialStructure } from "./content-text-plan.mjs";
+
+const a = "src/routes/a.tsx";
+const b = "src/routes/b.tsx";
+const shared = "src/data/guide.ts";
+const base = {
+  version: 1,
+  commit: "a".repeat(40),
+  pages: {
+    "/a/": [["Adult ₪37", "p", "main"]],
+    "/b/": [["Adult ₪37", "p", "main"]],
+  },
+};
+const change = { page: "/a/", id: 0, original: "₪37", replacement: "₪40" };
+function inventory(fileA = a, fileB = b) {
+  return {
+    pages: [
+      { path: "/a/", files: [fileA] },
+      { path: "/b/", files: [fileB] },
+    ],
+    files: {
+      [fileA]: { pages: fileA === fileB ? ["/a/", "/b/"] : ["/a/"] },
+      [fileB]: { pages: fileA === fileB ? ["/a/", "/b/"] : ["/b/"] },
+    },
+  };
+}
+
+test("single-page literal plan does not edit the other matching page", () => {
+  const source = "export const A = () => <p>Adult ₪37</p>;";
+  const plan = planTextChanges(base, inventory(), { [a]: source, [b]: source }, [change]);
+  assert.equal(plan.files.length, 1);
+  assert.equal(plan.files[0].file, a);
+  assert.equal(plan.files[0].content, source.replace("₪37", "₪40"));
+  assert.equal(plan.expected["/b/"][0][0], "Adult ₪37");
+  verifyTextChanges(plan, { pages: plan.expected });
+  const unexpected = structuredClone(plan.expected);
+  unexpected["/b/"][0][0] = "Adult ₪40";
+  assert.throws(() => verifyTextChanges(plan, { pages: unexpected }), /Unexpected rendered text/);
+});
+
+test("shared literal only proposed when all known consumers are selected", () => {
+  const graph = inventory(shared, shared);
+  const sources = { [shared]: 'export const guide = { adult: "Adult ₪37" };' };
+  assert.throws(() => planTextChanges(base, graph, sources, [change]), /cannot be isolated/);
+  const plan = planTextChanges(base, graph, sources, [change, { ...change, page: "/b/" }]);
+  assert.equal(plan.files.length, 1);
+  assert.equal(plan.files[0].content, 'export const guide = { adult: "Adult ₪40" };');
+});
+
+test("ambiguous occurrences and JSX injection fail closed", () => {
+  const sources = { [a]: "const A = () => <><p>Adult ₪37</p><p>Adult ₪37</p></>;" };
+  assert.throws(() => planTextChanges(base, inventory(), sources, [change]), /ambiguous/);
+  const single = { [a]: "const A = () => <p>Adult ₪37</p>;" };
+  assert.throws(
+    () => planTextChanges(base, inventory(), single, [{ ...change, replacement: "{alert(1)}" }]),
+    /reviewed patch/,
+  );
+  assert.throws(() => planTextChanges(base, inventory(), single, [change, change]), /Overlapping/);
+});
+
+test("structure guard ignores prose but detects changed links and markup", () => {
+  const baseline = editorialStructure('<main><a href="/a/">Old</a></main>');
+  assert.deepEqual(baseline, editorialStructure('<main><a href="/a/">New</a></main>'));
+  assert.notDeepEqual(baseline, editorialStructure('<main><a href="/b/">New</a></main>'));
+  assert.notDeepEqual(baseline, editorialStructure('<main><a href="/a/"><b>New</b></a></main>'));
+});
