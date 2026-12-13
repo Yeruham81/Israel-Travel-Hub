@@ -71,6 +71,35 @@ if (mode === "--prepare") {
   await writeFile(capture, JSON.stringify({ plan, baselineStructure }), { mode: 0o600 });
   for (const patch of plan.files) await writeFile(patch.file, patch.content);
   console.log("Prepared isolated text probes for " + page + " and " + chosen.page);
+} else if (mode === "--prepare-repeat") {
+  const { plan: previous, baselineStructure } = JSON.parse(await readFile(capture, "utf8"));
+  if (previous.baseCommit !== commit) throw new Error("Probe baseline commit mismatch");
+  verifyTextChanges(previous, index);
+  const inventory = await buildContentSourceInventory();
+  const matches = Object.entries(index.pages).flatMap(([url, entries]) =>
+    entries
+      .map((item, id) => ({ item, id, page: url }))
+      .filter(({ item }) => item[0] === sharedReplacement && item[2] === "main"),
+  );
+  if (matches.length !== 1) throw new Error("Expected unique route-specific text override");
+  const chosen = matches[0];
+  const entry = inventory.pages.find((item) => item.path === chosen.page);
+  const sources = {};
+  for (const name of entry.files) sources[name] = await readFile(name, "utf8");
+  const plan = planTextChanges(index, inventory, sources, [
+    {
+      page: chosen.page,
+      id: chosen.id,
+      original: sharedReplacement,
+      replacement: "A revised hotel shortlist for your trip",
+    },
+  ]);
+  if (plan.files.length !== 1 || plan.files[0].file !== sharedFile) {
+    throw new Error("Unexpected repeat patch destination");
+  }
+  await writeFile(capture, JSON.stringify({ plan, baselineStructure }), { mode: 0o600 });
+  await writeFile(sharedFile, plan.files[0].content);
+  console.log("Prepared repeat edit for " + chosen.page);
 } else if (mode === "--compare") {
   const { plan, baselineStructure } = JSON.parse(await readFile(capture, "utf8"));
   if (plan.baseCommit !== commit) throw new Error("Probe baseline commit mismatch");

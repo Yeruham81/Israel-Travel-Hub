@@ -83,3 +83,27 @@ test("shared JSX text can be isolated to the selected route without an extra HTM
   ]);
   assert.equal(all.files[0].content, source.replace("₪37", "₪40"));
 });
+
+test("existing per-page text overrides can be edited, extended and reverted", () => {
+  const file = "src/components/SharedGuide.tsx";
+  const source = "export const Guide = () => <p>Adult ₪37</p>;";
+  const graph = inventory(file, file);
+  const first = planTextChanges(base, graph, { [file]: source }, [change]);
+  const updated = { ...base, pages: first.expected };
+  const second = planTextChanges(updated, graph, { [file]: first.files[0].content }, [
+    { ...change, original: "₪40", replacement: "₪45" },
+    { ...change, page: "/b/", replacement: "₪50" },
+  ]);
+  assert.ok(second.files[0].content.includes('overrides={{"/a/":"Adult ₪45","/b/":"Adult ₪50"}}'));
+  assert.equal(second.expected["/a/"][0][0], "Adult ₪45");
+  assert.equal(second.expected["/b/"][0][0], "Adult ₪50");
+  const third = planTextChanges(
+    { ...base, pages: second.expected },
+    graph,
+    { [file]: second.files[0].content },
+    [{ ...change, original: "₪45", replacement: "₪37" }],
+  );
+  assert.ok(third.files[0].content.includes('overrides={{"/b/":"Adult ₪50"}}'));
+  assert.equal(third.expected["/a/"][0][0], "Adult ₪37");
+  assert.equal(third.expected["/b/"][0][0], "Adult ₪50");
+});

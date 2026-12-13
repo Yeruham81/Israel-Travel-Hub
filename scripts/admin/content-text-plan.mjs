@@ -14,7 +14,57 @@ function allowedFile(file) {
   );
 }
 
-function literalCandidates(file, source, original) {
+const editorialImport = 'import { EditorialPageText } from "@/components/EditorialPageText";';
+
+function readEditorialText(node, tree) {
+  if (
+    !ts.isJsxSelfClosingElement(node) ||
+    node.tagName.getText(tree) !== "EditorialPageText" ||
+    node.attributes.properties.length !== 2 ||
+    !tree.statements.some((statement) => statement.getText(tree) === editorialImport)
+  ) {
+    return null;
+  }
+  const attributes = new Map();
+  for (const attribute of node.attributes.properties) {
+    if (!ts.isJsxAttribute(attribute) || !attribute.initializer) return null;
+    if (!ts.isJsxExpression(attribute.initializer)) return null;
+    const name = attribute.name.getText(tree);
+    if (attributes.has(name)) return null;
+    attributes.set(name, attribute.initializer.expression);
+  }
+  const original = attributes.get("original");
+  const object = attributes.get("overrides");
+  if (!original || !ts.isStringLiteral(original) || !object || !ts.isObjectLiteralExpression(object)) {
+    return null;
+  }
+  const overrides = new Map();
+  for (const property of object.properties) {
+    if (
+      !ts.isPropertyAssignment(property) ||
+      !ts.isStringLiteral(property.name) ||
+      !/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(property.name.text) ||
+      !ts.isStringLiteral(property.initializer) ||
+      overrides.has(property.name.text)
+    ) {
+      return null;
+    }
+    overrides.set(property.name.text, property.initializer.text);
+  }
+  return { original: original.text, overrides };
+}
+
+function editorialNode(original, overrides) {
+  return (
+    "<EditorialPageText original={" +
+    JSON.stringify(original) +
+    "} overrides={" +
+    JSON.stringify(Object.fromEntries([...overrides].sort(([a], [b]) => a.localeCompare(b)))) +
+    "} />"
+  );
+}
+
+function literalCandidates(file, source, original, page) {
   if (!allowedFile(file)) return [];
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   if (tree.parseDiagnostics.length) throw new Error("Invalid source syntax");
@@ -22,7 +72,11 @@ function literalCandidates(file, source, original) {
   function visit(node) {
     let value;
     let kind;
-    if (ts.isJsxText(node)) {
+    const editorial = readEditorialText(node, tree);
+    if (editorial) {
+      value = editorial.overrides.get(page) ?? editorial.original;
+      kind = "override";
+    } else if (ts.isJsxText(node)) {
       // Reject entities and multiline nodes rather than guessing JSX whitespace semantics.
       if (!/[&\r\n]/.test(node.getText(tree))) {
         value = node.getText(tree);
@@ -47,6 +101,7 @@ function literalCandidates(file, source, original) {
         end: node.getEnd(),
         value,
         kind,
+        editorial,
       });
     }
     ts.forEachChild(node, visit);
@@ -62,6 +117,7 @@ function replacementValue(value, original, replacement, kind) {
   }
   const next = value.slice(0, at) + replacement + value.slice(at + original.length);
   if (kind === "data") return JSON.stringify(next);
+  if (kind === "override") return next;
   // A JSX text token stays text. Do not insert tags, expressions or entities from user input.
   if (/[&<>{}\r\n]/.test(next)) throw new Error("JSX text requires a reviewed patch");
   return next;
@@ -113,7 +169,9 @@ export function planTextChanges(index, inventory, sources, changes) {
     const page = inventory.pages.find((item) => item.path === change.page);
     if (!page) throw new Error("Unknown source mapping");
     const candidates = page.files.flatMap((file) =>
-      typeof sources[file] === "string" ? literalCandidates(file, sources[file], entry[0]) : [],
+      typeof sources[file] === "string"
+        ? literalCandidates(file, sources[file], entry[0], change.page)
+        : [],
     );
     if (candidates.length !== 1) throw new Error("Source literal is missing or ambiguous");
     const candidate = candidates[0];
@@ -125,8 +183,15 @@ export function planTextChanges(index, inventory, sources, changes) {
       candidate.kind,
     );
     const existing = patches.get(patchKey);
-    if (existing && existing.next !== next) throw new Error("Conflicting shared literal edits");
-    patches.set(patchKey, { ...candidate, next });
+    if (candidate.kind === "override") {
+      const updates = existing?.updates || new Map();
+      if (updates.has(change.page)) throw new Error("Multiple edits to the same page override");
+      updates.set(change.page, next);
+      patches.set(patchKey, { ...candidate, updates });
+    } else {
+      if (existing && existing.next !== next) throw new Error("Conflicting shared literal edits");
+      patches.set(patchKey, { ...candidate, next });
+    }
     if (!selected.has(patchKey)) selected.set(patchKey, new Set());
     selected.get(patchKey).add(change.page);
     expected[change.page][change.id][0] = entry[0].replace(
@@ -144,17 +209,19 @@ export function planTextChanges(index, inventory, sources, changes) {
     if ([...chosen].some((page) => !consumers.includes(page))) {
       throw new Error("Inconsistent source consumers");
     }
-    if (consumers.some((page) => !chosen.has(page))) {
+    if (patch.kind === "override") {
+      const { original, overrides } = patch.editorial;
+      for (const [page, value] of patch.updates) {
+        if (value === original) overrides.delete(page);
+        else overrides.set(page, value);
+      }
+      patch.next = editorialNode(original, overrides);
+    } else if (consumers.some((page) => !chosen.has(page))) {
       if (patch.kind !== "jsx" || !patch.file.startsWith("src/components/")) {
         throw new Error("Shared source cannot be isolated for the selected pages");
       }
-      const overrides = Object.fromEntries([...chosen].sort().map((page) => [page, patch.next]));
-      patch.next =
-        "<EditorialPageText original={" +
-        JSON.stringify(patch.value) +
-        "} overrides={" +
-        JSON.stringify(overrides) +
-        "} />";
+      const overrides = new Map([...chosen].map((page) => [page, patch.next]));
+      patch.next = editorialNode(patch.value, overrides);
       patch.isolated = true;
     }
     if (!files.has(patch.file)) files.set(patch.file, []);
@@ -171,10 +238,9 @@ export function planTextChanges(index, inventory, sources, changes) {
       boundary = edit.start;
     }
     if (edits.some((edit) => edit.isolated)) {
-      const statement = 'import { EditorialPageText } from "@/components/EditorialPageText";';
-      if (!original.includes(statement)) {
+      if (!original.includes(editorialImport)) {
         if (/\bEditorialPageText\b/.test(original)) throw new Error("Editorial import conflict");
-        content = statement + "\n" + content;
+        content = editorialImport + "\n" + content;
       }
     }
     if (ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true).parseDiagnostics.length) {

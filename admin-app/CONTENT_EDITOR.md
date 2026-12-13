@@ -90,3 +90,14 @@ of the same heading must keep their original text and structure. Both modified c
 files are restored after the CI-only probe. This does not yet support partial updates of
 shared data properties, repeated edits of generated overrides, or actual browser hydration
 verification. The planner remains disconnected from admin writes.
+
+## Phase 4d — repeat edits of generated route-specific text
+
+The planner recognizes its own exact imported EditorialPageText component and parses only
+literal original text and explicit canonical-path string overrides. It can update an existing
+override, add another page override, or remove an override by restoring the original text.
+Unselected overrides are preserved. Arbitrary JSX expressions, spread properties and
+duplicate or invalid override keys are not accepted as editable source.
+The CI-only real-build probe now prepares a second edit from the first rebuilt site's index,
+rebuilds again and checks the complete expected text and original structure fingerprints.
+Shared data isolation and admin persistence are still not implemented.
