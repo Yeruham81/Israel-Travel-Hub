@@ -1,0 +1,22 @@
+# Content editor — phase 1: source discovery
+
+The canonical content dates registry currently contains 125 pages. The static HTML is a build
+artifact and is not an editable source. This phase adds a read-only source inventory derived
+from the same route declarations as the sitemap. It validates exact content-date coverage and
+records literal local imports (including literal dynamic imports), transitive dependencies,
+and reverse page references. Run `node scripts/admin/content-source-inventory.mjs` in a
+checkout with installed dependencies to emit JSON. Full Project Validation tests the inventory.
+
+This is a discovery graph, not proof that a particular field is rendered on each page.
+It excludes the root/layout as entry pages, does not trace runtime-computed imports, and does
+not provide symbol-level usage, global layout effects or an editable allowlist. Shared sources
+must be reviewed before writes are enabled. Generated sources must not be edited.
+
+Next phases: integrate read-only source selection in Content, establish a reviewed editable
+field/file policy, enforce owner/admin permissions and CSRF, implement conflict-safe GitHub
+draft branch writes and compare views, validate before explicit publication, then track
+deployment and audit history. Do not expose arbitrary file writes or raw executable source
+editing using the existing production SEO token. Review credentials and branch restrictions
+separately. Published/Updated/Last reviewed dates retain their existing independent semantics.
+
+No production admin or frontend behavior is changed in phase 1.
