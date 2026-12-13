@@ -18,6 +18,38 @@ xml.window.close();
 assert(paths.length >= 50, "Incomplete sitemap");
 assert.equal(new Set(paths).size, paths.length, "Duplicate sitemap paths");
 
+// Source locations verified against MAIN. Identical test IDs can belong to
+// different renderers, so section context is retained as part of the mapping.
+function sourceHint(testId, section) {
+  if (testId === "stay-local-photo-grid") return "src/components/StayTripLinks.tsx";
+  if (testId === "stay-trip-photo-grid") {
+    return section === "trip-planning"
+      ? "src/components/StayTripLinks.tsx"
+      : "src/components/Guide.tsx (RelatedLinks)";
+  }
+  const sources = {
+    "attraction-trip-planning": "src/components/AttractionDestinationPage.tsx",
+    "icon-trip-planning-links": "src/components/IconTripPlanningLinks.tsx",
+    "related-neighborhood-grid": "src/components/NeighborhoodStayPage.tsx",
+    "neighborhood-card": "src/components/JerusalemStayHub.tsx or TelAvivStayHub.tsx",
+    "stay-category-card": "src/components/StayGuideParts.tsx",
+    "airport-related-guides": "src/components/AirportJourneyPage.tsx",
+    "airport-taxi-destination-cards": "src/components/AirportTaxiDestinationCards.tsx",
+    "attraction-card": "src/routes/attractions.index.tsx",
+    "hotel-style-card": "src/routes/accommodation.index.tsx",
+    "accommodation-area-guide-card": "src/routes/accommodation.index.tsx",
+    "author-card": "src/components/AuthorCard.tsx",
+    "contact-tripadvisor-reviews": "src/components/HomeContactForm.tsx",
+  };
+  if (Object.hasOwn(sources, testId)) return sources[testId];
+  if (testId?.startsWith("service-layout-")) return "src/routes/index.tsx";
+  if (section === "tour-local" || section === "tour-planning") {
+    return "src/components/TourCategoryPage.tsx";
+  }
+  if (section === "shore-local") return "src/components/PortPage.tsx";
+  return null;
+}
+
 const pages = [];
 for (const page of paths) {
   const file = join(root, page === "/" ? "index.html" : page.slice(1) + "index.html");
@@ -61,7 +93,14 @@ for (const page of paths) {
         // Retain malformed hrefs in the inventory instead of silently dropping them.
       }
       let classification = "ordinary";
+      // Review-platform actions are buttons/CTAs, not editorial cards.
+      // Keep them visible in a separate category, including all original hrefs.
+      const reviewAction =
+        href ===
+          "https://www.tripadvisor.com/Attraction_Review-g293984-d14803612-Reviews-Moshe_Barak-Tel_Aviv_Tel_Aviv_District.html" &&
+        /^(TripAdvisor|Read all (?:my )?TripAdvisor reviews)$/.test(title);
       if (isStretched) classification = "existing-title-link";
+      else if (reviewAction) classification = "review-platform-action";
       else if (cardLike && title && hasExtraContent) classification = "candidate";
       else if (
         hasHeading ||
@@ -71,6 +110,8 @@ for (const page of paths) {
       ) {
         classification = "review";
       }
+      const testId = link.closest("[data-testid]")?.getAttribute("data-testid") || null;
+      const section = link.closest("section[id]")?.id || null;
       links.push({
         index,
         href,
@@ -86,8 +127,9 @@ for (const page of paths) {
         ariaLabel: link.getAttribute("aria-label"),
         target: link.getAttribute("target"),
         rel: link.getAttribute("rel"),
-        testId: link.closest("[data-testid]")?.getAttribute("data-testid") || null,
-        section: link.closest("section[id]")?.id || null,
+        testId,
+        section,
+        sourceHint: sourceHint(testId, section),
       });
     }
     const counts = {};
@@ -128,5 +170,45 @@ for (const page of pages) {
     }
   }
 }
-writeFileSync(output, JSON.stringify({ totals, pages }, null, 2) + "\n");
+const grouped = new Map();
+for (const page of pages) {
+  for (const link of page.links) {
+    if (!["candidate", "review", "review-platform-action"].includes(link.classification)) continue;
+    const key = JSON.stringify([
+      link.classification,
+      link.scope,
+      link.sourceHint,
+      link.testId,
+      link.section,
+    ]);
+    if (!grouped.has(key)) {
+      grouped.set(key, {
+        classification: link.classification,
+        scope: link.scope,
+        sourceHint: link.sourceHint,
+        testId: link.testId,
+        section: link.section,
+        count: 0,
+        pages: new Set(),
+        examples: [],
+      });
+    }
+    const group = grouped.get(key);
+    group.count++;
+    group.pages.add(page.page);
+    if (group.examples.length < 3) {
+      group.examples.push({ page: page.page, href: link.href, title: link.title });
+    }
+  }
+}
+const groups = [...grouped.values()]
+  .map((group) => ({ ...group, pages: [...group.pages].sort() }))
+  .sort((a, b) => b.count - a.count);
+for (const group of groups) {
+  console.log(
+    "[title-link-inventory] GROUP " +
+      JSON.stringify({ ...group, pages: group.pages.length }),
+  );
+}
+writeFileSync(output, JSON.stringify({ totals, groups, pages }, null, 2) + "\n");
 console.log("[title-link-inventory] TOTAL " + JSON.stringify(totals));
