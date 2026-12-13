@@ -35,7 +35,12 @@ function readEditorialText(node, tree) {
   }
   const original = attributes.get("original");
   const object = attributes.get("overrides");
-  if (!original || !ts.isStringLiteral(original) || !object || !ts.isObjectLiteralExpression(object)) {
+  if (
+    !original ||
+    !ts.isStringLiteral(original) ||
+    !object ||
+    !ts.isObjectLiteralExpression(object)
+  ) {
     return null;
   }
   const overrides = new Map();
