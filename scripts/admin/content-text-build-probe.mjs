@@ -61,7 +61,9 @@ if (mode === "--prepare") {
   if (
     plan.files.length !== 2 ||
     !plan.files.some((patch) => patch.file === file) ||
-    !plan.files.some((patch) => patch.file === sharedFile && patch.content.includes("EditorialPageText"))
+    !plan.files.some(
+      (patch) => patch.file === sharedFile && patch.content.includes("EditorialPageText"),
+    )
   ) {
     throw new Error("Unexpected probe patch destination");
   }
