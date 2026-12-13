@@ -93,8 +93,9 @@ function validateChange(index, change) {
 
 /**
  * Produce an in-memory proposal, never write files. The dependency graph is conservative:
- * do not edit a literal in a shared source unless every known consumer is selected.
- * Even then, a subsequent independent static build and exact output comparison are required.
+ * isolate shared JSX text by route when a subset of known consumers is selected.
+ * Shared data is still refused unless every known consumer is selected.
+ * An independent static build and exact output comparison are required.
  */
 export function planTextChanges(index, inventory, sources, changes) {
   if (!Array.isArray(changes) || !changes.length || changes.length > 200) {
@@ -136,12 +137,25 @@ export function planTextChanges(index, inventory, sources, changes) {
   const files = new Map();
   for (const [key, patch] of patches) {
     const consumers = inventory.files[patch.file]?.pages;
-    if (
-      !Array.isArray(consumers) ||
-      !consumers.length ||
-      consumers.some((page) => !selected.get(key).has(page))
-    ) {
-      throw new Error("Shared source cannot be isolated for the selected pages");
+    const chosen = selected.get(key);
+    if (!Array.isArray(consumers) || !consumers.length) {
+      throw new Error("Missing source consumers");
+    }
+    if ([...chosen].some((page) => !consumers.includes(page))) {
+      throw new Error("Inconsistent source consumers");
+    }
+    if (consumers.some((page) => !chosen.has(page))) {
+      if (patch.kind !== "jsx" || !patch.file.startsWith("src/components/")) {
+        throw new Error("Shared source cannot be isolated for the selected pages");
+      }
+      const overrides = Object.fromEntries([...chosen].sort().map((page) => [page, patch.next]));
+      patch.next =
+        "<EditorialPageText original={" +
+        JSON.stringify(patch.value) +
+        "} overrides={" +
+        JSON.stringify(overrides) +
+        "} />";
+      patch.isolated = true;
     }
     if (!files.has(patch.file)) files.set(patch.file, []);
     files.get(patch.file).push(patch);
@@ -155,6 +169,13 @@ export function planTextChanges(index, inventory, sources, changes) {
       if (edit.end > boundary) throw new Error("Overlapping source ranges");
       content = content.slice(0, edit.start) + edit.next + content.slice(edit.end);
       boundary = edit.start;
+    }
+    if (edits.some((edit) => edit.isolated)) {
+      const statement = 'import { EditorialPageText } from "@/components/EditorialPageText";';
+      if (!original.includes(statement)) {
+        if (/\bEditorialPageText\b/.test(original)) throw new Error("Editorial import conflict");
+        content = statement + "\n" + content;
+      }
     }
     if (ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true).parseDiagnostics.length) {
       throw new Error("Proposed source does not parse");

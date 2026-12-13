@@ -66,3 +66,20 @@ test("structure guard ignores prose but detects changed links and markup", () =>
   assert.notDeepEqual(baseline, editorialStructure('<main><a href="/b/">New</a></main>'));
   assert.notDeepEqual(baseline, editorialStructure('<main><a href="/a/"><b>New</b></a></main>'));
 });
+
+test("shared JSX text can be isolated to the selected route without an extra HTML element", () => {
+  const file = "src/components/SharedGuide.tsx";
+  const source = "export const Guide = () => <p>Adult ₪37</p>;";
+  const plan = planTextChanges(base, inventory(file, file), { [file]: source }, [change]);
+  assert.equal(plan.files.length, 1);
+  assert.ok(plan.files[0].content.includes("import { EditorialPageText }"));
+  assert.ok(plan.files[0].content.includes('original={"Adult ₪37"}'));
+  assert.ok(plan.files[0].content.includes('overrides={{"/a/":"Adult ₪40"}}'));
+  assert.ok(!plan.files[0].content.includes('"/b/"'));
+  assert.equal(plan.expected["/b/"][0][0], "Adult ₪37");
+  const all = planTextChanges(base, inventory(file, file), { [file]: source }, [
+    change,
+    { ...change, page: "/b/" },
+  ]);
+  assert.equal(all.files[0].content, source.replace("₪37", "₪40"));
+});

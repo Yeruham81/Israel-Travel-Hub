@@ -7,6 +7,9 @@ import { planTextChanges, verifyTextChanges, editorialStructure } from "./conten
 
 const page = "/attractions/masada/";
 const file = "src/components/MasadaAttractionPage.tsx";
+const sharedFile = "src/components/HotelCategoryPage.tsx";
+const sharedOriginal = "A shortlist for your trip";
+const sharedReplacement = "A hotel shortlist for your trip";
 const original = "National park hours";
 const replacement = "National park opening hours";
 const root = ".output/public";
@@ -28,8 +31,23 @@ if (mode === "--prepare") {
   const inventory = await buildContentSourceInventory();
   const entry = inventory.pages.find((item) => item.path === page);
   if (!entry) throw new Error("Probe page missing");
+  const sharedMatches = Object.entries(index.pages).flatMap(([url, entries]) =>
+    entries
+      .map((item, id) => ({ item, id, page: url }))
+      .filter(({ item }) => item[0] === sharedOriginal && item[2] === "main"),
+  );
+  const consumers = inventory.files[sharedFile]?.pages || [];
+  const eligible = sharedMatches.filter((match) => consumers.includes(match.page));
+  if (new Set(eligible.map((match) => match.page)).size < 2) {
+    throw new Error("Shared probe needs at least two rendered consumers");
+  }
+  const chosen = eligible.find(
+    (match) => eligible.filter((other) => other.page === match.page).length === 1,
+  );
+  if (!chosen) throw new Error("No unique shared probe occurrence");
+  const sharedEntry = inventory.pages.find((item) => item.path === chosen.page);
   const sources = {};
-  for (const name of entry.files) {
+  for (const name of new Set([...entry.files, ...sharedEntry.files])) {
     sources[name] = await readFile(name, "utf8");
   }
   const matches = index.pages[page]
@@ -38,14 +56,19 @@ if (mode === "--prepare") {
   if (matches.length !== 1) throw new Error("Probe heading is not unique");
   const plan = planTextChanges(index, inventory, sources, [
     { page, id: matches[0].id, original, replacement },
+    { page: chosen.page, id: chosen.id, original: sharedOriginal, replacement: sharedReplacement },
   ]);
-  if (plan.files.length !== 1 || plan.files[0].file !== file) {
+  if (
+    plan.files.length !== 2 ||
+    !plan.files.some((patch) => patch.file === file) ||
+    !plan.files.some((patch) => patch.file === sharedFile && patch.content.includes("EditorialPageText"))
+  ) {
     throw new Error("Unexpected probe patch destination");
   }
   const baselineStructure = await structures(index.pages);
   await writeFile(capture, JSON.stringify({ plan, baselineStructure }), { mode: 0o600 });
-  await writeFile(file, plan.files[0].content);
-  console.log("Prepared isolated text probe for " + page);
+  for (const patch of plan.files) await writeFile(patch.file, patch.content);
+  console.log("Prepared isolated text probes for " + page + " and " + chosen.page);
 } else if (mode === "--compare") {
   const { plan, baselineStructure } = JSON.parse(await readFile(capture, "utf8"));
   if (plan.baseCommit !== commit) throw new Error("Probe baseline commit mismatch");

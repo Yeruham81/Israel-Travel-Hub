@@ -79,3 +79,14 @@ expected text of every canonical page plus the unchanged main-element tags and a
 The workflow restores the original source file and baseline build output on exit before
 any subsequent fare probe. This is a test fixture, not a general draft publication pipeline;
 shared-source isolation, dynamic states, metadata, hydration and admin saving remain open.
+
+## Phase 4c — route-isolated shared JSX text
+
+A shared component's unambiguous JSX text node can now be replaced by a plain-text
+EditorialPageText component whose explicit per-route overrides are selected through
+the TanStack router, not the browser DOM. It returns a string and adds no HTML element.
+The real-build probe additionally edits one hotel category page while other consumers
+of the same heading must keep their original text and structure. Both modified component
+files are restored after the CI-only probe. This does not yet support partial updates of
+shared data properties, repeated edits of generated overrides, or actual browser hydration
+verification. The planner remains disconnected from admin writes.

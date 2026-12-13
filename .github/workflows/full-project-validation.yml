@@ -280,9 +280,12 @@ jobs:
           set -euo pipefail
           probe="$(mktemp -d)"
           source="src/components/MasadaAttractionPage.tsx"
+          shared_source="src/components/HotelCategoryPage.tsx"
           cp "$source" "$probe/original"
+          cp "$shared_source" "$probe/shared-original"
           restore_probe() {
             cp "$probe/original" "$source"
+            cp "$probe/shared-original" "$shared_source"
             if [[ -d "$probe/dist" ]]; then
               rm -rf -- dist
               mv "$probe/dist" dist
