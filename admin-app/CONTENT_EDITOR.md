@@ -32,3 +32,13 @@ registries are excluded; shared dependency counts are conservative, not field-le
 Published HTML is read locally as escaped text, never executed or saved. Both views fail
 closed on an invalid page or changing deployment. No source write endpoint is introduced.
 A verified static deployment and separate admin deployment are required before live use.
+
+## Phase 3 — local source working copy
+
+Source mode offers direct editing, literal find/replace of the selected match, a bounded
+line-region comparison and reset. Published HTML stays read-only. All edits are confined
+to browser memory, with a leave-page warning. No storage, requests, commits or publication
+occur. The comparison displays literal text, not executable HTML. This is not yet a
+structured field editor or a validated source patch; phase 4 must establish the write policy
+and server-side validation before accepting changes. The local editor is not an authorization
+boundary. No production credentials are changed.

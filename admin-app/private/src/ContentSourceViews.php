@@ -72,6 +72,32 @@ function content_source_html(string $root,array $paths,mixed $page): string {
     return seo_read_file($root,trim($page,'/').($page==='/'?'':'/').'index.html',SEO_HTML_LIMIT,true);
 }
 
+/** Local working copy only; no form submission or server persistence. */
+function render_content_source_editor(string $raw): void {
+    ?>
+    <div data-content-editor>
+      <div class="content-editor-tools" data-editor-tools hidden>
+        <label>Find text<input type="text" data-editor-find autocomplete="off"></label>
+        <label>Replace with<input type="text" data-editor-replacement autocomplete="off"></label>
+        <button type="button" data-editor-next>Find next</button>
+        <button type="button" data-editor-replace>Replace selection</button>
+        <button type="button" data-editor-compare>Compare changes</button>
+        <button type="button" data-editor-reset>Discard edits</button>
+      </div>
+      <p class="small-muted" data-editor-status role="status">Local editing requires JavaScript. Saving is not enabled yet.</p>
+      <textarea class="content-source-code" data-editor-source aria-label="Editable source code" rows="25" wrap="off" spellcheck="false" readonly><?="\n".escape($raw)?></textarea>
+      <section data-editor-diff hidden>
+        <h3>Changed source region</h3>
+        <p class="small-muted" data-editor-diff-range></p>
+        <div class="content-editor-diff">
+          <div><h4>Original</h4><pre data-editor-before></pre></div>
+          <div><h4>Edited</h4><pre data-editor-after></pre></div>
+        </div>
+      </section>
+    </div>
+    <?php
+}
+
 function render_content_source(array $user,array $rows,array $query,string $private,string $root): void {
     require_permission($user,'content');
     $paths=array_column($rows,'path');$page=$query['edit']??null;
@@ -102,7 +128,7 @@ function render_content_source(array $user,array $rows,array $query,string $priv
     <section class="panel">
       <div class="panel-heading"><h2>Page source</h2><a href="<?=escape($back)?>">Back to Content</a></div>
       <p><a href="<?=escape(SEO_PUBLIC_ORIGIN.$page)?>" target="_blank" rel="noopener noreferrer"><?=escape($page)?></a></p>
-      <p class="small-muted">Read only · GitHub saving is not enabled yet.</p>
+      <p class="small-muted"><?=$mode==='html'?'Read only · Published HTML':'Local working copy · GitHub saving is not enabled yet.'?></p>
       <p><a href="<?=escape($nav(['view'=>'source']))?>"<?=$mode==='source'?' aria-current="page"':''?>>Source code</a> ·
         <a href="<?=escape($nav(['view'=>'html']))?>"<?=$mode==='html'?' aria-current="page"':''?>>Published HTML</a></p>
       <?php if ($mode==='source'&&$selection!==null): ?>
@@ -120,6 +146,7 @@ function render_content_source(array $user,array $rows,array $query,string $priv
           <a href="<?=escape('https://github.com/Yeruham81/Israel-Travel-Hub/blob/'.$selection['commit'].'/'.$selection['file'])?>" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
       <?php endif; ?>
       <?php if ($error!==null): ?><p class="empty-state"><?=escape($error)?></p>
+      <?php elseif ($raw!==null&&$mode==='source'): render_content_source_editor($raw); ?>
       <?php elseif ($raw!==null): ?><textarea class="content-source-code" aria-label="Page source code" rows="25" wrap="off" readonly><?=escape($raw)?></textarea><?php endif; ?>
     </section>
     <?php

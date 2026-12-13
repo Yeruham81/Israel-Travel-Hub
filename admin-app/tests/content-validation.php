@@ -97,4 +97,8 @@ try {
     $rejected=false;try {\ITH\Admin\content_source_html($root,$sourcePaths,'/../');}catch(RuntimeException $e){$rejected=true;}
     check($rejected,'Unsafe HTML path rejected');
 } finally {unlink($root.'/index.html');rmdir($root);}
+ob_start();\ITH\Admin\render_content_source_editor("\n</textarea><script>alert(1)</script>");$editor=ob_get_clean();
+check(str_contains($editor,'data-editor-source')&&str_contains($editor,'data-editor-replace')&&str_contains($editor,'data-editor-compare'),'Local editor controls');
+check(str_contains($editor,'readonly')&&!str_contains($editor,'<script>')&&str_contains($editor,'&lt;/textarea&gt;'),'Source escaped and read-only before JS');
+check(!str_contains($editor,'<form')&&!str_contains($editor,'type="submit"'),'Local editor cannot submit source');
 echo "Content date and source validation passed\n";
