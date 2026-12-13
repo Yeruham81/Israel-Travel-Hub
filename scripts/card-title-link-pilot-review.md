@@ -8,3 +8,7 @@ Reviewed run [49054806763](https://github.com/Yeruham81/Israel-Travel-Hub/action
 - The user approved proceeding after this targeted visual review. No general change to the pixel thresholds is authorized.
 
 The raw LCD-neutral check remains strict and publishes its original outcome. This review applies only to the four cases above and the reviewed taxi-card implementation, not to later groups. Any other failure must be investigated separately.
+
+## Reproducible acceptance
+
+Run [49057400113](https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/49057400113) reproduced exactly the four reviewed differences. The audit now records their raw result as failed and their separate manual-review status as accepted only for the original two source blobs, the exact destinations, the 1365px LCD-neutral comparison and the two specified states, within the measured per-case maxima. Geometry, CSS metadata, repeat capture and navigation checks still must pass. A larger deviation, a change in either taxi-card source blob, or any other failing case remains a failure. The shared raster threshold and the icon-card checks are unchanged.

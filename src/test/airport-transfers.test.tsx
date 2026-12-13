@@ -338,11 +338,27 @@ describe("private Ben Gurion transfers", () => {
     const planning = screen.getByRole("region", { name: "Plan the rest of your stay" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(within(planning).queryAllByRole("img")).toHaveLength(0);
-    expect(
-      within(planning)
-        .getAllByRole("link")
-        .every((link) => link.querySelector("svg") !== null),
-    ).toBe(true);
+    const planningCards = within(planning).getAllByRole("listitem");
+    expect(planningCards).toHaveLength(6);
+    for (const card of planningCards) {
+      const links = within(card).getAllByRole("link");
+      expect(links).toHaveLength(1);
+      const link = links[0];
+      const title = card.querySelector("span.font-semibold");
+      const description = card.querySelector("span.leading-relaxed");
+      expect(card).toHaveClass("stretched-card");
+      expect(card).toHaveAttribute("data-stretched-card");
+      expect(link).toHaveClass("stretched-card-link");
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(title).toContainElement(link);
+      expect(link.textContent?.trim()).toBe(title?.textContent?.trim());
+      expect(link.textContent?.trim()).not.toBe("");
+      expect(link.children).toHaveLength(0);
+      expect(card.querySelectorAll("svg")).toHaveLength(1);
+      expect(link.querySelector("svg")).toBeNull();
+      expect(description?.textContent?.trim()).toBeTruthy();
+      expect(link).not.toContainElement(description);
+    }
     expect(
       new Set(
         within(planning)

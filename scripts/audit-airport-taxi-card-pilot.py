@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare the four existing taxi destination cards, without masking differences."""
 import argparse
+import hashlib
 import io
 import json
 import math
@@ -234,6 +235,44 @@ def raster_only(diff):
     )
 
 
+# Manual review of run 49054806763, reproduced in run 49057400113.
+# Keys include the precise destination and state; no other group uses this.
+# All measured maxima are from the reviewed capture, not general tolerances.
+REVIEWED_RASTER = {
+    (1365, 2, "hover", "/travel-blog/ben-gurion-airport-to-haifa"):
+        (26883, 2211, 39, 49, 1.118065),
+    (1365, 2, "focus", "/travel-blog/ben-gurion-airport-to-haifa"):
+        (288, 24, 4, 62, 0.008263),
+    (1365, 3, "hover", "/travel-blog/ben-gurion-airport-to-ein-bokek"):
+        (20761, 659, 2, 34, 0.438516),
+    (1365, 3, "focus", "/travel-blog/ben-gurion-airport-to-ein-bokek"):
+        (322, 39, 2, 53, 0.010958),
+}
+
+
+def reviewed_implementation(baseline, candidate):
+    def blob_id(root):
+        file = root.resolve().parents[1] / "src/components/AirportTaxiDestinationCards.tsx"
+        if not file.is_file():
+            return None
+        data = file.read_bytes()
+        return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+
+    return (
+        blob_id(baseline) == "164c4f3a662deb0b7d26c6a4278b918489276d8b"
+        and blob_id(candidate) == "ec839fd24f4ab080d978f45447621ce27b3ccc0b"
+    )
+
+
+def reviewed_raster(width, index, name, href, diff):
+    limits = REVIEWED_RASTER.get((width, index, name, urlsplit(href).path.rstrip("/")))
+    if limits is None or "sizeMismatch" in diff:
+        return False
+    keys = ("changedPixels", "pixelsOver8", "pixelsOver32",
+            "maxChannelDifference", "meanChannelDifference")
+    return all(diff[key] <= maximum for key, maximum in zip(keys, limits))
+
+
 def state(page, card, link, name):
     page.bring_to_front()
     page.mouse.move(0, 0)
@@ -340,6 +379,8 @@ def main():
     results = []
     failures = []
     navigation = []
+    reviewed = []
+    review_enabled = args.disable_lcd_text and reviewed_implementation(args.baseline, args.candidate)
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(
@@ -386,13 +427,24 @@ def main():
                         visual_pass = raster_only(diff) if args.disable_lcd_text else (
                             "sizeMismatch" not in diff
                         )
+                        manual_review = (
+                            review_enabled and not visual_pass and stable and equal_meta
+                            and reviewed_raster(width, i, name, nm["href"], diff)
+                        )
                         item["states"][name] = {
                             "baselineControl": control_before, "candidateControl": control_after,
                             "comparison": diff, "metadataEqual": equal_meta,
                             "visualPass": visual_pass,
+                            "manualReview": manual_review,
+                            "accepted": stable and equal_meta and (visual_pass or manual_review),
                             "mode": "lcd-neutral" if args.disable_lcd_text else "ordinary",
                         }
-                        if not stable or not equal_meta or not visual_pass:
+                        if manual_review:
+                            record = {"viewport": width, "card": i, "state": name,
+                                      "href": nm["href"], "comparison": diff}
+                            reviewed.append(record)
+                            print("[card-pilot-manual-review] " + json.dumps(record), flush=True)
+                        if not stable or not equal_meta or not (visual_pass or manual_review):
                             failures.append(f"{width}/{i}/{name}: visual, stability or metadata difference")
                         if not stable or not equal_meta or not diff.get("equal", False):
                             prefix = args.out / f"{width}-{i}-{name}"
@@ -427,10 +479,11 @@ def main():
         new_server.shutdown()
         (args.out / "report.json").write_text(
             json.dumps({
-                "results": results, "navigation": navigation, "failures": failures
+                "results": results, "navigation": navigation, "failures": failures,
+                "manualReview": reviewed
             }, indent=2), encoding="utf-8"
         )
-    print(f"[card-pilot-summary] {len(results)} cards, {len(failures)} failures", flush=True)
+    print(f"[card-pilot-summary] {len(results)} cards, {len(failures)} failures, {len(reviewed)} previously reviewed raster differences", flush=True)
     assert len(results) == 12 and len(navigation) == 24 and not failures, failures
 
 
