@@ -206,8 +206,7 @@ const groups = [...grouped.values()]
   .sort((a, b) => b.count - a.count);
 for (const group of groups) {
   console.log(
-    "[title-link-inventory] GROUP " +
-      JSON.stringify({ ...group, pages: group.pages.length }),
+    "[title-link-inventory] GROUP " + JSON.stringify({ ...group, pages: group.pages.length }),
   );
 }
 writeFileSync(output, JSON.stringify({ totals, groups, pages }, null, 2) + "\n");
