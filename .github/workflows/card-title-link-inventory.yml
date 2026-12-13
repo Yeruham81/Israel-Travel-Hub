@@ -1,0 +1,48 @@
+name: Card title link inventory (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/audit-card-title-links.mjs"
+      - ".github/workflows/card-title-link-inventory.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: card-title-link-inventory-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    if: startsWith(github.head_ref, 'feature/card-title-links-only')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - run: bash scripts/install-ci-dependencies.sh
+      - name: Build and inventory every sitemap page
+        run: |
+          bash scripts/build-validated-static.sh
+          node scripts/audit-card-title-links.mjs .output/public "$RUNNER_TEMP/card-title-link-inventory.json"
+      - name: Publish exhaustive link inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-title-link-inventory
+          path: ${{ runner.temp }}/card-title-link-inventory.json
+          if-no-files-found: error
