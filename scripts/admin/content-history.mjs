@@ -49,7 +49,8 @@ export async function buildContentHistory(root, commit) {
     records.push(receipt);
   }
   records.sort(
-    (a, b) => b.recordedAt.localeCompare(a.recordedAt) || a.draftCommit.localeCompare(b.draftCommit),
+    (a, b) =>
+      b.recordedAt.localeCompare(a.recordedAt) || a.draftCommit.localeCompare(b.draftCommit),
   );
   const recent = [];
   let bytes = 0;
