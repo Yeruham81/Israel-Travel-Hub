@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from PIL import Image, ImageChops
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 PAGE = "/travel-blog/ben-gurion-airport-taxis/"
 GRID = '[data-testid="airport-taxi-destination-cards"]'
@@ -159,11 +159,33 @@ def wait_settled(card):
     }""")
 
 
+def center_card(card):
+    card.evaluate("""el => el.scrollIntoView({
+      block: "center", inline: "nearest", behavior: "instant"
+    })""")
+    wait_settled(card)
+    box = card.bounding_box()
+    viewport = card.page.viewport_size
+    assert box and viewport
+    assert (
+        box["x"] >= 5 and box["y"] >= 5
+        and box["x"] + box["width"] <= viewport["width"] - 5
+        and box["y"] + box["height"] <= viewport["height"] - 5
+    ), f"Card not fully inside viewport: {box}, {viewport}"
+    return box
+
+
 def image(page, card):
     # Capture the actual viewport, then crop on a fixed device-pixel grid.
     # Include the outside focus outline rather than clipping it at the card edge.
     box = card.bounding_box()
-    assert box
+    viewport = page.viewport_size
+    assert box and viewport
+    assert (
+        box["x"] >= 5 and box["y"] >= 5
+        and box["x"] + box["width"] <= viewport["width"] - 5
+        and box["y"] + box["height"] <= viewport["height"] - 5
+    ), f"Screenshot would clip card: {box}"
     shot = Image.open(io.BytesIO(page.screenshot(
         animations="allow", caret="hide", scale="css", timeout=30000
     ))).convert("RGB")
@@ -216,15 +238,18 @@ def state(page, card, link, name):
     page.bring_to_front()
     page.mouse.move(0, 0)
     page.evaluate("() => document.activeElement?.blur()")
+    if name == "focus":
+        # Enter keyboard modality before positioning the card. Tab can scroll
+        # to an unrelated control; do not preserve that scroll position.
+        page.keyboard.press("Tab")
+        link.evaluate("(el) => el.focus({preventScroll: true})")
     ready(page, card)
+    box = center_card(card)
     if name == "hover":
-        box = card.bounding_box()
         page.mouse.move(box["x"] + 12, box["y"] + 20)
         assert card.evaluate("(el) => el.matches(':hover')")
     elif name == "focus":
-        page.keyboard.press("Tab")
-        link.evaluate("(el) => el.focus({preventScroll: true})")
-        assert link.evaluate("(el) => el.matches(':focus-visible')")
+        assert link.evaluate("(el) => document.activeElement === el && el.matches(':focus-visible')")
     wait_settled(card)
     initial = metadata(card)
     assert initial["hover"] == (name == "hover")
@@ -235,6 +260,71 @@ def state(page, card, link, name):
     final = metadata(card)
     assert initial == final, "Card metadata changed during capture"
     return first, second, final
+
+
+def navigation_check(browser, origin, width, height, index, candidate):
+    # An independent context prevents prior focus, hover, scroll or navigation
+    # from influencing this test. Compare ordinary pointer clicks on both builds.
+    context, page = open_page(browser, origin, width, height)
+    details = {"viewport": width, "card": index, "candidate": candidate, "ok": False}
+    try:
+        selector = GRID + (" li > div" if candidate else " li > a")
+        card = page.locator(selector).nth(index)
+        link = card.locator("a[data-card-title-link]") if candidate else card
+        href = link.get_attribute("href")
+        assert href
+        details["expected"] = urlsplit(href).path.rstrip("/")
+        page.mouse.move(0, 0)
+        page.evaluate("() => document.activeElement?.blur()")
+        ready(page, card)
+        center_card(card)
+        image_box = card.locator("img").bounding_box()
+        assert image_box
+        x = image_box["x"] + image_box["width"] / 2
+        y = image_box["y"] + image_box["height"] / 2
+        page.mouse.move(x, y)
+        wait_settled(card)
+        # Recalculate after the hover transformation and verify the actual target.
+        image_box = card.locator("img").bounding_box()
+        x = image_box["x"] + image_box["width"] / 2
+        y = image_box["y"] + image_box["height"] / 2
+        details["hit"] = page.evaluate("""([x,y]) => {
+          const el = document.elementFromPoint(x,y);
+          const a = el?.closest("a[href]");
+          return {tag: el?.tagName, href: a?.getAttribute("href") || null,
+            viewport: [innerWidth, innerHeight], scroll: [scrollX, scrollY]};
+        }""", [x, y])
+        assert details["hit"]["href"] == href, f"Click target mismatch: {details['hit']}"
+        events = []
+        page.on("console", lambda msg: events.append(msg.text)
+                if msg.text.startswith("[pilot-click]") else None)
+        page.evaluate("""() => {
+          document.addEventListener("click", e => {
+            const a = e.target.closest?.("a[href]");
+            console.log("[pilot-click] " + JSON.stringify({
+              href: a?.getAttribute("href"), tag: e.target.tagName,
+              trusted: e.isTrusted, x: e.clientX, y: e.clientY
+            }));
+          }, {capture: true, once: true});
+        }""")
+        page.mouse.click(x, y)
+        try:
+            page.wait_for_url(
+                lambda url: urlsplit(url).path.rstrip("/") == details["expected"],
+                wait_until="domcontentloaded", timeout=15000,
+            )
+        except PlaywrightTimeoutError:
+            details["error"] = "Navigation timed out"
+        details["actual"] = urlsplit(page.url).path.rstrip("/")
+        details["events"] = events
+        details["ok"] = details["actual"] == details["expected"]
+    except Exception as exc:
+        details["error"] = str(exc)
+        details["actual"] = page.url
+    finally:
+        context.close()
+    print("[card-pilot-navigation] " + json.dumps(details), flush=True)
+    return details
 
 
 def main():
@@ -249,6 +339,7 @@ def main():
     new_server, new_origin = serve(args.candidate)
     results = []
     failures = []
+    navigation = []
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(
@@ -276,8 +367,14 @@ def main():
                     if hits[0] != hits[1] or not all(hits[0]):
                         failures.append(f"{width}/{i}: hit area mismatch {hits}")
                     for name in ("rest", "hover", "focus"):
-                        ba, bb, bm = state(bp, old, old, name)
-                        na, nb, nm = state(np, new, title, name)
+                        try:
+                            ba, bb, bm = state(bp, old, old, name)
+                            na, nb, nm = state(np, new, title, name)
+                        except Exception as exc:
+                            item["states"][name] = {"error": str(exc)}
+                            failures.append(f"{width}/{i}/{name}: capture error: {exc}")
+                            print("[card-pilot-capture-error] " + failures[-1], flush=True)
+                            continue
                         control_before = compare(ba, bb)
                         control_after = compare(na, nb)
                         diff = compare(bb, nb)
@@ -314,27 +411,27 @@ def main():
                             )
                     results.append(item)
                     print("[card-pilot] " + json.dumps(item), flush=True)
-                # Check real native clicks on images, including router navigation.
-                for i in range(4):
-                    new = np.locator(GRID + " li > div").nth(i)
-                    ready(np, new)
-                    href = new.locator("a[data-card-title-link]").get_attribute("href")
-                    box = new.locator("img").bounding_box()
-                    np.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-                    np.wait_for_url(lambda url: urlsplit(url).path.rstrip("/") == href.rstrip("/"))
-                    response = np.goto(new_origin + PAGE, wait_until="load", timeout=60000)
-                    assert response and response.ok
                 bc.close()
                 nc.close()
+            # Complete all visual checks before running the isolated navigation tests.
+            for width, height in [(390, 844), (768, 1024), (1365, 900)]:
+                for i in range(4):
+                    for origin, candidate in [(base_origin, False), (new_origin, True)]:
+                        result = navigation_check(browser, origin, width, height, i, candidate)
+                        navigation.append(result)
+                        if not result["ok"]:
+                            failures.append(f"{width}/{i}/navigation/{candidate}: {result}")
             browser.close()
     finally:
         base_server.shutdown()
         new_server.shutdown()
         (args.out / "report.json").write_text(
-            json.dumps({"results": results, "failures": failures}, indent=2), encoding="utf-8"
+            json.dumps({
+                "results": results, "navigation": navigation, "failures": failures
+            }, indent=2), encoding="utf-8"
         )
     print(f"[card-pilot-summary] {len(results)} cards, {len(failures)} failures", flush=True)
-    assert len(results) == 12 and not failures, failures
+    assert len(results) == 12 and len(navigation) == 24 and not failures, failures
 
 
 if __name__ == "__main__":
