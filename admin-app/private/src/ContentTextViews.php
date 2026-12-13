@@ -113,6 +113,10 @@ function render_content_text(array $user,string $page,string $private,string $ro
           <button type="button" data-text-refresh>Refresh status</button>
           <p role="status" data-text-validation-status></p>
           <a data-text-run-link hidden target="_blank" rel="noopener noreferrer">View validation run</a>
+          <button type="button" data-text-approve hidden>Prepare pull request</button>
+          <p role="status" data-text-review-status></p>
+          <a data-text-review-link hidden target="_blank" rel="noopener noreferrer">View review preparation</a>
+          <a data-text-pr-link hidden target="_blank" rel="noopener noreferrer">Review pull requests on GitHub</a>
         </section>
       <?php endif; ?>
     </div>

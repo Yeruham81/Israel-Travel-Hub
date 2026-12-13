@@ -153,3 +153,18 @@ The endpoint never updates a branch or publishes anything. Status discovery uses
 latest 100 manual runs of this one workflow; older runs may need GitHub history.
 A session cooldown reduces duplicate dispatch while GitHub indexes a new run.
 Live API dispatch and the manual workflow still require a deployed installation.
+
+## Phase 6a — prepare an explicitly approved review
+
+The owner-only Prepare pull request action requires a fresh successful validation of the
+exact draft and run ID. A separate workflow runs from MAIN, checks the run provenance,
+original parent, immutable draft, and artifact identity. It applies only a verified
+patch modifying existing regular allowed source files, without executing candidate code.
+It creates a deterministic review branch (never force-pushes), opens a PR and explicitly
+dispatches Full Project Validation on the review branch, because bot-created PR events
+may not start ordinary checks. No merge, date update, or production deployment occurs.
+The owner must review and merge the PR explicitly only after the required checks pass.
+GitHub repository settings must allow Actions to create pull requests and dispatch
+workflows; MAIN branch protection and the existing deployment gate remain required.
+The review status is shown in the editor; successful preparation links to the PR search.
+This workflow has not yet run with a real draft on MAIN.

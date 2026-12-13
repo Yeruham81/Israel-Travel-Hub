@@ -55,8 +55,8 @@ function content_draft_request(string $method,string $endpoint,?array $body=null
     $allowed=($method==='GET'&&preg_match('~^/git/(?:ref/heads/main|commits/[a-f0-9]{40})$~D',$endpoint))||
         ($method==='POST'&&in_array($endpoint,['/git/trees','/git/commits','/git/refs'],true));
     if ($method==='GET'&&preg_match('~^/git/ref/heads/content-draft/[a-f0-9]{32}$~D',$endpoint)) $allowed=true;
-    if ($method==='GET'&&$endpoint==='/actions/workflows/validate-content-draft.yml/runs?branch=main&event=workflow_dispatch&per_page=100') $allowed=true;
-    if ($method==='POST'&&$endpoint==='/actions/workflows/validate-content-draft.yml/dispatches') $allowed=true;
+    if ($method==='GET'&&in_array($endpoint,['/actions/workflows/validate-content-draft.yml/runs?branch=main&event=workflow_dispatch&per_page=100','/actions/workflows/prepare-content-review.yml/runs?branch=main&event=workflow_dispatch&per_page=100'],true)) $allowed=true;
+    if ($method==='POST'&&in_array($endpoint,['/actions/workflows/validate-content-draft.yml/dispatches','/actions/workflows/prepare-content-review.yml/dispatches'],true)) $allowed=true;
     $token=content_draft_token();
     if (!$allowed||$token===''||!function_exists('curl_init')) throw new RuntimeException('Content draft connection unavailable.');
     $ch=curl_init('https://api.github.com/repos/Yeruham81/Israel-Travel-Hub'.$endpoint);
@@ -75,7 +75,7 @@ function content_draft_request(string $method,string $endpoint,?array $body=null
     if ($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,json_encode($body,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
     $ok=curl_exec($ch);$status=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);
     if ($ok===false||$status<200||$status>=300) throw new RuntimeException('GitHub draft request was not confirmed. Check GitHub before retrying.');
-    if ($status===204&&$method==='POST'&&$endpoint==='/actions/workflows/validate-content-draft.yml/dispatches') return [];
+    if ($status===204&&$method==='POST'&&str_ends_with($endpoint,'/dispatches')) return [];
     $data=json_decode($response,true,32,JSON_THROW_ON_ERROR);
     if (!is_array($data)) throw new RuntimeException('Unexpected GitHub response.');
     return $data;
@@ -151,8 +151,8 @@ function content_draft_identity(mixed $branch,mixed $commit,callable $request): 
         throw new RuntimeException('Invalid draft parent.');
     return ['branch'=>$branch,'commit'=>$commit,'base'=>seo_github_sha($data['parents'][0]['sha']??null)];
 }
-function content_draft_run_status(array $identity,array $response): array {
-    $title='Content draft '.$identity['branch'].' @ '.$identity['commit'];
+function content_draft_run_status(array $identity,array $response,string $prefix='Content draft '): array {
+    $title=$prefix.$identity['branch'].' @ '.$identity['commit'];
     $runs=$response['workflow_runs']??null;
     if (!is_array($runs)) throw new RuntimeException('Validation runs unavailable.');
     $matched=[];
@@ -215,6 +215,61 @@ function content_draft_validation_action(array $user,array $input,bool $dispatch
             $_SESSION['content_validation_requested']=array_filter($_SESSION['content_validation_requested']??[],static fn($at)=>is_int($at)&&$at>time()-600);
             $_SESSION['content_validation_requested'][$key]=time();
             audit_best_effort((int)$user['id'],'content_validation_requested','content',$key,['branch'=>$identity['branch']]);
+        }
+        if ($result['status']==='completed'&&$result['conclusion']==='success') {
+            $result['review']=content_review_status($identity,$request);
+        }
+        echo json_encode($result,JSON_THROW_ON_ERROR);
+    } catch (RuntimeException|\JsonException $e) {
+        http_response_code(409);echo json_encode(['error'=>$e->getMessage()],JSON_THROW_ON_ERROR);
+    } finally {
+        if (is_resource($lock)) {flock($lock,LOCK_UN);fclose($lock);}
+    }
+    exit;
+}
+
+/** Only a successful, still-current validation may be prepared for explicit review. */
+function content_review_plan(array $identity,array $validation,mixed $approvedRun): array {
+    if (($validation['fresh']??false)!==true||($validation['status']??null)!=='completed'||
+        ($validation['conclusion']??null)!=='success'||!is_int($validation['run_id']??null)||
+        !is_string($approvedRun)||!preg_match('/^[1-9][0-9]{0,15}$/D',$approvedRun)||
+        (string)$validation['run_id']!==$approvedRun) throw new RuntimeException('A fresh successful validation is required.');
+    return ['ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$identity['commit'],
+        'validation_run_id'=>$approvedRun]];
+}
+function content_review_status(array $identity,callable $request): array {
+    $runs=$request('GET','/actions/workflows/prepare-content-review.yml/runs?branch=main&event=workflow_dispatch&per_page=100');
+    return content_draft_run_status($identity,$runs,'Content review ');
+}
+function content_review_action(array $user,array $input): never {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: private, no-store, max-age=0');
+    if (!content_draft_allowed($user)) {
+        audit_access_denied($user,'content');http_response_code(403);
+        echo '{"error":"Only the owner may approve a content review."}';exit;
+    }
+    $lock=null;
+    try {
+        $private=dirname(__DIR__);$lockPath=$private.'/content-review.lock';
+        if (is_link($lockPath)) throw new RuntimeException('Review lock unavailable.');
+        $lock=@fopen($lockPath,'c');
+        if (!$lock) throw new RuntimeException('Review lock unavailable.');
+        @chmod($lockPath,0600);
+        if (!flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('Another review is being requested.');
+        $request=__NAMESPACE__.'\content_draft_request';
+        $identity=content_draft_identity($input['branch']??null,$input['draft_commit']??null,$request);
+        $validation=content_draft_validation($identity,false,$request,static fn()=>seo_published_commit($private));
+        $plan=content_review_plan($identity,$validation,$input['validation_run_id']??null);
+        $result=content_review_status($identity,$request);
+        $key=$identity['commit'];
+        $recent=(int)($_SESSION['content_review_requested'][$key]??0);
+        if ($result['status']==='not_found'&&$recent<=time()-120) {
+            $request('POST','/actions/workflows/prepare-content-review.yml/dispatches',$plan);
+            $_SESSION['content_review_requested']=array_filter($_SESSION['content_review_requested']??[],static fn($at)=>is_int($at)&&$at>time()-600);
+            $_SESSION['content_review_requested'][$key]=time();
+            $result=['status'=>'requested','conclusion'=>null,'run_id'=>null];
+            audit_best_effort((int)$user['id'],'content_review_requested','content',$key,
+                ['branch'=>$identity['branch'],'validation_run_id'=>$validation['run_id']]);
         }
         echo json_encode($result,JSON_THROW_ON_ERROR);
     } catch (RuntimeException|\JsonException $e) {

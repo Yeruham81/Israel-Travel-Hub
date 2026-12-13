@@ -166,4 +166,20 @@ check($status['status']==='requested'&&$calls[2][2]===['ref'=>'main','inputs'=>[
 $calls=[];$rejected=false;
 try {\ITH\Admin\content_draft_validation($identity,true,$validationRequest,static fn()=>str_repeat('f',40));}catch(RuntimeException $e){$rejected=true;}
 check($rejected&&count($calls)===2,'Stale draft cannot dispatch');
-echo "Content date, source, text, draft and validation status checks passed\n";
+$approved=['fresh'=>true,'status'=>'completed','conclusion'=>'success','run_id'=>123];
+$review=\ITH\Admin\content_review_plan($identity,$approved,'123');
+check($review===['ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$newCommit,'validation_run_id'=>'123']],'Review pinned to verified draft and run');
+foreach ([
+    [array_replace($approved,['fresh'=>false]),'123'],
+    [array_replace($approved,['conclusion'=>'failure']),'123'],
+    [array_replace($approved,['status'=>'in_progress']),'123'],
+    [$approved,'124'],
+    [$approved,'123;echo bad'],
+] as [$bad,$runId]) {
+    $rejected=false;try {\ITH\Admin\content_review_plan($identity,$bad,$runId);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Unverified or stale review rejected');
+}
+$reviewRun=array_replace($run,['display_title'=>'Content review '.$identity['branch'].' @ '.$newCommit]);
+check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run,$reviewRun]],'Content review ')['run_id']===123,'Review lookup uses distinct title');
+check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run]],'Content review ')['status']==='not_found','Validation run cannot count as review');
+echo "Content date, source, text, draft, validation and review checks passed\n";

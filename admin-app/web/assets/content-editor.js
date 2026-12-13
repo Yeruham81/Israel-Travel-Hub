@@ -13,10 +13,35 @@ function initContentEditor(root) {
   const current = root.dataset.page, commit = root.dataset.commit;
   let selected = null, found = null, generation = 0, saving = false;
   const pending = [];
-  let draft = null, checking = false;
+  let draft = null, checking = false, approving = false, approvedRun = null;
+  function showReview(review, fresh) {
+    const button = get('approve'), output = get('review-status'), run = get('review-link'), pr = get('pr-link');
+    if (!button) return;
+    button.hidden = !fresh || !approvedRun || (review && review.status !== 'not_found');
+    run.hidden = !Number.isSafeInteger(review?.run_id) || review.run_id < 1;
+    if (!run.hidden) run.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+review.run_id;
+    pr.hidden = !(review?.status === 'completed' && review.conclusion === 'success');
+    if (!pr.hidden) pr.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/pulls?q='+encodeURIComponent('is:pr head:content-review/'+draft.branch.split('/')[1]);
+    output.textContent = !review || review.status === 'not_found' ? '' : 'Review preparation: '+(review.status === 'completed' ? review.conclusion : review.status)+'. No automatic merge.';
+  }
+  get('approve')?.addEventListener('click',async()=>{
+    if (!draft || !approvedRun || checking || approving) return;
+    if (!window.confirm('Prepare a pull request from the verified draft? This does not merge or publish.')) return;
+    approving = true; get('approve').disabled = true;
+    try {
+      const body = new URLSearchParams({...draft,action:'approve_content_review',csrf:root.dataset.csrf,validation_run_id:String(approvedRun)});
+      const response = await fetch('/admin/?page=content',{method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Review request not confirmed.');
+      showReview(data,true);
+    } catch (error) { get('review-status').textContent = error.message; }
+    finally { approving = false; get('approve').disabled = false; }
+  });
   function setDraft(branch, draftCommit) {
     if (!/^content-draft\/[a-f0-9]{32}$/.test(branch) || !/^[a-f0-9]{40}$/.test(draftCommit)) return;
     draft = {branch,draft_commit:draftCommit};
+    approvedRun = null;
+    showReview(null,false);
     const link = get('draft-link');
     link.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/tree/' + branch;
     link.hidden = false;
@@ -27,8 +52,10 @@ function initContentEditor(root) {
     window.history.replaceState(null,'',url);
   }
   async function checkValidation(dispatch) {
-    if (!draft || checking) return;
+    if (!draft || checking || approving) return;
     checking = true;
+    approvedRun = null;
+    showReview(null,false);
     const output = get('validation-status'), runLink = get('run-link');
     const start = get('validate'), refresh = get('refresh');
     start.disabled = true; refresh.disabled = true;
@@ -51,6 +78,8 @@ function initContentEditor(root) {
       runLink.hidden = !Number.isSafeInteger(data.run_id) || data.run_id < 1;
       if (!runLink.hidden) runLink.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+data.run_id;
       start.disabled = !data.fresh || data.status !== 'not_found';
+      approvedRun = data.status === 'completed' && data.conclusion === 'success' && data.fresh && Number.isSafeInteger(data.run_id) ? data.run_id : null;
+      showReview(data.review || null,data.fresh);
     } catch (error) {
       output.textContent = error.message;
       start.disabled = false;
@@ -158,7 +187,7 @@ function initContentEditor(root) {
     updatePending(); invalidate(); edit.hidden = true;
   });
   get('save')?.addEventListener('click', async () => {
-    if (saving || !pending.length) return;
+    if (saving || checking || approving || !pending.length) return;
     if (!window.confirm('Save these text changes as a GitHub draft? This will not publish the website.')) return;
     saving = true; updatePending();
     const output = get('save-status'), link = get('draft-link');

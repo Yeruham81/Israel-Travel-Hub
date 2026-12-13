@@ -46,6 +46,10 @@ try {
             require_once $privateSrc.'ContentViews.php';
             \ITH\Admin\content_draft_validation_action($user,$_POST,true);
         }
+        if ($action==='approve_content_review') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_review_action($user,$_POST);
+        }
         if ($action==='refresh_reports') {
             require_once $privateSrc.'AnalyticsRefresh.php';
             \ITH\Admin\analytics_refresh_action($user);
