@@ -66,10 +66,20 @@ jobs:
             --baseline baseline/.output/public \
             --candidate candidate/.output/public \
             --out pilot-report
+      - name: Diagnostic comparison with LCD subpixel rendering disabled
+        if: always() && !cancelled()
+        run: |
+          python candidate/scripts/audit-airport-taxi-card-pilot.py \
+            --baseline baseline/.output/public \
+            --candidate candidate/.output/public \
+            --out pilot-report-lcd-disabled \
+            --disable-lcd-text
       - name: Upload comparison evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: card-title-link-pilot
-          path: pilot-report/
+          path: |
+            pilot-report/
+            pilot-report-lcd-disabled/
           if-no-files-found: warn

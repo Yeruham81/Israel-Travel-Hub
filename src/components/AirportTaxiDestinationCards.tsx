@@ -16,7 +16,7 @@ export function AirportTaxiDestinationCards() {
         {airportTaxiFareRoutes.map((route) => {
           const photo = airportJourneyGuides[route.id].photo;
           return (
-            <li key={route.id} className="relative min-w-0" data-stretched-card="">
+            <li key={route.id} className="stretched-card min-w-0" data-stretched-card="">
               <div className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary">
                 <GuideResponsiveImage
                   src={photo.src}
@@ -33,7 +33,7 @@ export function AirportTaxiDestinationCards() {
                   <span className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary sm:text-base">
                     <Link
                       to={route.to}
-                      className="stretched-card-link after:rounded-xl focus-visible:after:outline-none"
+                      className="stretched-card-link after:z-auto after:rounded-xl focus-visible:after:outline-none"
                       data-card-title-link=""
                     >
                       {route.label}

@@ -118,7 +118,17 @@ def compare(a, b):
     if a.size != b.size:
         return {"sizeMismatch": [a.size, b.size]}
     d = ImageChops.difference(a, b)
-    return {"equal": d.getbbox() is None, "bounds": d.getbbox()}
+    red, green, blue = d.split()
+    peak = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    histogram = peak.histogram()
+    total = a.width * a.height
+    return {
+        "equal": d.getbbox() is None, "bounds": d.getbbox(),
+        "changedPixels": total - histogram[0],
+        "changedPercent": round(100 * (total - histogram[0]) / total, 6),
+        "pixelsOver8": sum(histogram[9:]),
+        "pixelsOver32": sum(histogram[33:]),
+    }
 
 
 def state(page, card, link, name):
@@ -143,6 +153,7 @@ def main():
     parser.add_argument("--baseline", type=Path, required=True)
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--disable-lcd-text", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     base_server, base_origin = serve(args.baseline)
@@ -151,7 +162,10 @@ def main():
     failures = []
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(headless=True)
+            browser = pw.chromium.launch(
+                headless=True,
+                args=["--disable-lcd-text"] if args.disable_lcd_text else [],
+            )
             for width, height in [(390, 844), (768, 1024), (1365, 900)]:
                 bc, bp = open_page(browser, base_origin, width, height)
                 nc, np = open_page(browser, new_origin, width, height)
@@ -192,7 +206,11 @@ def main():
                             if bb.size == nb.size:
                                 ImageChops.difference(bb, nb).save(str(prefix) + "-diff.png")
                             (args.out / f"{width}-{i}-{name}-metadata.json").write_text(
-                                json.dumps({"before": bm, "after": nm}, indent=2)
+                                json.dumps({
+                                    "before": bm, "after": nm,
+                                    "beforePosition": old.bounding_box(),
+                                    "afterPosition": new.bounding_box(),
+                                }, indent=2)
                             )
                     results.append(item)
                     print("[card-pilot] " + json.dumps(item), flush=True)
