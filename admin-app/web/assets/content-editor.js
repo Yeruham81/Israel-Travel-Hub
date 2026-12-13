@@ -6,6 +6,11 @@ function contentScope(matches, current, scope, selected) {
   return pages.filter(page => page === current || scope === 'all' || (scope === 'selected' && selected.includes(page)));
 }
 
+function contentRetryable(result) {
+  return result?.status === 'not_found' || (result?.status === 'completed' &&
+    ['failure','cancelled','timed_out','startup_failure'].includes(result.conclusion));
+}
+
 function initContentEditor(root) {
   const get = name => root.querySelector('[data-text-' + name + ']');
   const edit = get('edit'), fragment = get('fragment'), replacement = get('replacement');
@@ -17,7 +22,7 @@ function initContentEditor(root) {
   function showReview(review, fresh) {
     const button = get('approve'), output = get('review-status'), run = get('review-link'), pr = get('pr-link');
     if (!button) return;
-    button.hidden = !fresh || !approvedRun || (review && review.status !== 'not_found');
+    button.hidden = !fresh || !approvedRun || (review && !contentRetryable(review));
     run.hidden = !Number.isSafeInteger(review?.run_id) || review.run_id < 1;
     if (!run.hidden) run.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+review.run_id;
     pr.hidden = !(review?.status === 'completed' && review.conclusion === 'success');
@@ -52,7 +57,7 @@ function initContentEditor(root) {
     window.history.replaceState(null,'',url);
   }
   async function checkValidation(dispatch) {
-    if (!draft || checking || approving) return;
+    if (!draft || checking || approving || saving) return;
     checking = true;
     approvedRun = null;
     showReview(null,false);
@@ -77,7 +82,8 @@ function initContentEditor(root) {
       output.textContent = (messages[data.status] || 'Validation status: '+data.status) + (data.fresh ? '' : ' Draft is stale; create a new draft.');
       runLink.hidden = !Number.isSafeInteger(data.run_id) || data.run_id < 1;
       if (!runLink.hidden) runLink.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+data.run_id;
-      start.disabled = !data.fresh || data.status !== 'not_found';
+      start.disabled = !data.fresh || !contentRetryable(data);
+      start.textContent = data.status === 'completed' && contentRetryable(data) ? 'Retry validation' : 'Validate draft';
       approvedRun = data.status === 'completed' && data.conclusion === 'success' && data.fresh && Number.isSafeInteger(data.run_id) ? data.run_id : null;
       showReview(data.review || null,data.fresh);
     } catch (error) {

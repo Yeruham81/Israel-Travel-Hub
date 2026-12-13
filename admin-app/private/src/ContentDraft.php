@@ -172,6 +172,10 @@ function content_draft_run_status(array $identity,array $response,string $prefix
         throw new RuntimeException('Unknown validation result.');
     return ['status'=>$status,'conclusion'=>$conclusion,'run_id'=>$run['id']];
 }
+function content_draft_retryable(array $result): bool {
+    return ($result['status']??null)==='not_found'||(($result['status']??null)==='completed'&&
+        in_array($result['conclusion']??null,['failure','cancelled','timed_out','startup_failure'],true));
+}
 function content_draft_validation(array $identity,bool $dispatch,callable $request,callable $deployed): array {
     $head=seo_github_sha($request('GET','/git/ref/heads/main')['object']['sha']??null);
     $fresh=$head===$identity['base']&&$deployed()===$identity['base'];
@@ -180,7 +184,7 @@ function content_draft_validation(array $identity,bool $dispatch,callable $reque
     $result['fresh']=$fresh;
     if (!$dispatch) return $result;
     if (!$fresh) throw new RuntimeException('MAIN or deployment changed. Create a new draft.');
-    if ($result['status']!=='not_found') return $result;
+    if (!content_draft_retryable($result)) return $result;
     $request('POST','/actions/workflows/validate-content-draft.yml/dispatches',[
         'ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$identity['commit']],
     ]);
@@ -263,7 +267,7 @@ function content_review_action(array $user,array $input): never {
         $result=content_review_status($identity,$request);
         $key=$identity['commit'];
         $recent=(int)($_SESSION['content_review_requested'][$key]??0);
-        if ($result['status']==='not_found'&&$recent<=time()-120) {
+        if (content_draft_retryable($result)&&$recent<=time()-120) {
             $request('POST','/actions/workflows/prepare-content-review.yml/dispatches',$plan);
             $_SESSION['content_review_requested']=array_filter($_SESSION['content_review_requested']??[],static fn($at)=>is_int($at)&&$at>time()-600);
             $_SESSION['content_review_requested'][$key]=time();

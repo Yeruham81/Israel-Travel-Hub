@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import prettier from "prettier";
 import { planTextChanges, verifyTextChanges, editorialStructure } from "./content-text-plan.mjs";
 
 const a = "src/routes/a.tsx";
@@ -128,4 +129,24 @@ test("a second matching occurrence on the same page is not silently edited", () 
   const sources = { [shared]: 'export const guide = { adult: "Adult ₪37" };' };
   const changes = [change, { ...change, page: "/b/" }];
   assert.throws(() => planTextChanges(index, graph, sources, changes), /cannot be isolated/);
+});
+
+test("repeat edits work on the actual formatted source", async () => {
+  const file = "src/components/SharedGuide.tsx";
+  const graph = inventory(file, file);
+  const source = "export const Guide = () => <p>Adult ₪37</p>;";
+  const first = planTextChanges(base, graph, { [file]: source }, [change]);
+  const formatted = await prettier.format(first.files[0].content, {
+    ...(await prettier.resolveConfig(file)),
+    filepath: file,
+  });
+  const second = planTextChanges({ ...base, pages: first.expected }, graph, { [file]: formatted }, [
+    { ...change, original: "₪40", replacement: "₪45" },
+  ]);
+  assert.equal(second.expected["/a/"][0][0], "Adult ₪45");
+  const quoted = formatted.replace('original={"Adult ₪37"}', 'original="Adult ₪37"');
+  const third = planTextChanges({ ...base, pages: first.expected }, graph, { [file]: quoted }, [
+    { ...change, original: "₪40", replacement: "₪45" },
+  ]);
+  assert.equal(third.expected["/a/"][0][0], "Adult ₪45");
 });

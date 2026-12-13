@@ -28,10 +28,15 @@ function readEditorialText(node, tree) {
   const attributes = new Map();
   for (const attribute of node.attributes.properties) {
     if (!ts.isJsxAttribute(attribute) || !attribute.initializer) return null;
-    if (!ts.isJsxExpression(attribute.initializer)) return null;
     const name = attribute.name.getText(tree);
     if (attributes.has(name)) return null;
-    attributes.set(name, attribute.initializer.expression);
+    if (ts.isJsxExpression(attribute.initializer)) {
+      attributes.set(name, attribute.initializer.expression);
+    } else if (name === "original" && ts.isStringLiteral(attribute.initializer)) {
+      attributes.set(name, attribute.initializer);
+    } else {
+      return null;
+    }
   }
   const original = attributes.get("original");
   const object = attributes.get("overrides");

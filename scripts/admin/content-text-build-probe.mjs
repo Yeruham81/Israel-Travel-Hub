@@ -33,7 +33,7 @@ async function structures(pages) {
 }
 
 const index = await buildTextIndex(root, commit);
-if (mode === "--prepare") {
+if (mode === "--request") {
   const inventory = await buildContentSourceInventory();
   const entry = inventory.pages.find((item) => item.path === page);
   if (!entry) throw new Error("Probe page missing");
@@ -89,10 +89,10 @@ if (mode === "--prepare") {
   ) {
     throw new Error("Unexpected probe patch destination");
   }
-  const baselineStructure = await structures(index.pages);
-  await writeFile(capture, JSON.stringify({ plan, baselineStructure }), { mode: 0o600 });
-  for (const patch of plan.files) await writeFile(patch.file, patch.content);
-  console.log("Prepared isolated text probes for " + page + " and " + chosen.page);
+  await writeFile(capture, JSON.stringify({ version: 1, baseCommit: commit, changes }), {
+    mode: 0o600,
+  });
+  console.log("Prepared isolated draft request for " + page + " and " + chosen.page);
 } else if (mode === "--prepare-repeat") {
   const { plan: previous, baselineStructure } = JSON.parse(await readFile(capture, "utf8"));
   if (previous.baseCommit !== commit) throw new Error("Probe baseline commit mismatch");

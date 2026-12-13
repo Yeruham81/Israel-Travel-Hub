@@ -161,6 +161,6 @@ jobs:
             gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --title "Content: validated text changes" --body "Validated draft: $DRAFT_SHA. Validation run: $VALIDATION_RUN_ID. Owner approval is required before merging. Content dates are unchanged."
           fi
           # PRs created with GITHUB_TOKEN may not trigger ordinary pull_request checks.
-          # An explicit manual validation is allowed; it runs on the review branch, never MAIN.
+          # Run the validation explicitly on the review branch, not MAIN.
           gh workflow run full-project-validation.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
           echo "Review prepared. No merge or production deployment was performed."

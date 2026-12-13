@@ -247,7 +247,7 @@ jobs:
         env:
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
           VITE_INDEXABLE: "true"
-          CI_FUNCTIONAL_ONLY: ${{ github.event_name != 'workflow_dispatch' }}
+          CI_FUNCTIONAL_ONLY: ${{ github.event_name != 'workflow_dispatch' || startsWith(github.ref_name, 'content-review/') }}
         run: bun run test
 
       # Match the same static build that will be published to Premium hosting.
@@ -260,7 +260,7 @@ jobs:
         run: |
           bash scripts/build-validated-static.sh
           node scripts/admin/content-text-index.mjs .output/public "$GITHUB_SHA" > "$RUNNER_TEMP/content-text-index.json"
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_REF_NAME" != content-review/* ]]; then
             node scripts/verify-hostinger-static-export.mjs --editorial
           else
             node scripts/verify-hostinger-static-export.mjs
@@ -270,7 +270,7 @@ jobs:
           fi
 
       - name: Prove isolated content edit against all prerendered pages
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && (github.head_ref == 'feature/content-editor-source-inventory' || github.ref_name == 'feature/content-editor-source-inventory')
         env:
           HOSTINGER_STATIC_BUILD: "true"
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
@@ -300,11 +300,19 @@ jobs:
             rm -rf -- "$probe"
           }
           trap restore_probe EXIT
-          node scripts/admin/content-text-build-probe.mjs --prepare "$probe/capture.json" "$GITHUB_SHA"
+          node scripts/admin/content-text-build-probe.mjs --request "$probe/request.json" "$GITHUB_SHA"
+          node scripts/admin/content-text-draft.mjs --prepare "$probe/request.json" "$probe/capture.json" "$GITHUB_SHA"
           mv dist "$probe/dist"
           mv .output "$probe/output"
           bash scripts/build-validated-static.sh
-          node scripts/admin/content-text-build-probe.mjs --compare "$probe/capture.json" "$GITHUB_SHA"
+          node scripts/admin/content-text-draft.mjs --verify "$probe/request.json" "$probe/capture.json" "$GITHUB_SHA" "$probe/history.json" "$GITHUB_SHA"
+          node --input-type=module - "$probe/history.json" "$GITHUB_SHA" <<'JS'
+          import { readFileSync } from "node:fs";
+          import { validReceipt } from "./scripts/admin/content-history.mjs";
+          const [file, sha] = process.argv.slice(2);
+          const receipt = JSON.parse(readFileSync(file, "utf8"));
+          if (!validReceipt(receipt, sha + ".json") || receipt.changes.length !== 3) throw Error("Invalid probe receipt");
+          JS
           node scripts/admin/content-text-build-probe.mjs --prepare-repeat "$probe/capture.json" "$GITHUB_SHA"
           bash scripts/build-validated-static.sh
           node scripts/admin/content-text-build-probe.mjs --compare "$probe/capture.json" "$GITHUB_SHA"

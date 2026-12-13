@@ -181,3 +181,23 @@ in the current index, with matching tag and region. The owner still chooses scop
 new draft, validates, and approves review; no whole-file revert or date change occurs.
 Ambiguous, changed or oversized text requires manual review. History starts with changes
 published using this mechanism; earlier edits are not reconstructed automatically.
+
+## Final review — production-path validation and remaining gates
+
+The development branch's real-build probe now generates a genuine draft request, runs
+the production prepare/format/verify CLI, checks the emitted history receipt and repeats
+an edit against the formatted source. The site-specific fixed-text probe is confined to
+the editor development branch so future legitimate changes to those sample headings
+cannot block unrelated PRs. Manual checks on content-review branches use the ordinary
+functional regression and static-export gate. Failed/cancelled/timed-out validation
+or review preparation may be retried explicitly; successful or active runs are not
+re-dispatched. No automatic merge is introduced.
+
+Before enabling credentials, verify that MAIN rules enforce the intended approval and
+required-check policy and that Actions may open PRs. A fine-grained token with Contents
+write and Actions write is repository-scoped, not path-scoped; application endpoint
+restrictions do not replace repository enforcement. Existing SEO/fare writers use MAIN
+directly, so do not silently change branch rules and break those features.
+The editor remains conservative: multiline JSX, computed text, ambiguous sources,
+and partially selected shared data may be rejected. A passing development test does
+not prove universal text-edit coverage or actual production dispatch/PR creation.
