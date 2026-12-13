@@ -201,3 +201,10 @@ directly, so do not silently change branch rules and break those features.
 The editor remains conservative: multiline JSX, computed text, ambiguous sources,
 and partially selected shared data may be rejected. A passing development test does
 not prove universal text-edit coverage or actual production dispatch/PR creation.
+
+The production-path probe exposed pre-existing tracked build-generated drift. The draft
+CLI now permits only three explicitly identified generated files at baseline, hashes
+their actual built contents, requires an identical generated snapshot after the candidate
+build, and restores only those files to HEAD after all rendered output checks. Any
+unrelated authored modification or generated output difference still fails validation.
+The exported Git patch contains only the verified authored changes.

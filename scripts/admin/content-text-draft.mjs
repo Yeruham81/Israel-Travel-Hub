@@ -64,6 +64,35 @@ function trackedChanges() {
     .sort();
 }
 
+// The trusted build regenerates these tracked files, even with no editorial edits.
+const generatedFiles = [
+  "src/routeTree.gen.ts",
+  "src/data/generated/guide-directory.ts",
+  "src/data/generated/service-search-index.ts",
+];
+
+export function authoredChanges(changes) {
+  return changes.filter((file) => !generatedFiles.includes(file)).sort();
+}
+
+async function generatedSnapshot() {
+  const tracked = execFileSync("git", ["ls-files", "-z", "--", ...generatedFiles], {
+    encoding: "utf8",
+  })
+    .split("\0")
+    .filter(Boolean)
+    .sort();
+  const entries = [];
+  for (const file of tracked) entries.push([file, sha(await readFile(file))]);
+  return Object.fromEntries(entries);
+}
+
+export function verifyGeneratedSnapshot(baseline, candidate) {
+  if (JSON.stringify(baseline) !== JSON.stringify(candidate)) {
+    throw new Error("Unexpected generated file changes during candidate build");
+  }
+}
+
 async function run(mode, requestPath, capturePath, commit, receiptPath, draftCommit) {
   if (!requestPath || !capturePath || !/^[a-f0-9]{40}$/.test(commit || "")) {
     throw new Error("Invalid draft build arguments");
@@ -78,7 +107,13 @@ async function run(mode, requestPath, capturePath, commit, receiptPath, draftCom
   const changes = validateDraftRequest(request, commit);
   const index = await buildTextIndex(root, commit);
   if (mode === "--prepare") {
-    if (trackedChanges().length) throw new Error("Baseline working tree is not clean");
+    const baselineChanges = trackedChanges();
+    const unexpected = authoredChanges(baselineChanges);
+    if (unexpected.length) {
+      throw new Error("Baseline working tree has unexpected changes: " + unexpected.join(", "));
+    }
+    const generated = await generatedSnapshot();
+    console.log("Baseline regenerated tracked files: " + baselineChanges.join(", "));
     const inventory = await buildContentSourceInventory();
     const sources = {};
     for (const page of new Set(changes.map((change) => change.page))) {
@@ -106,7 +141,7 @@ async function run(mode, requestPath, capturePath, commit, receiptPath, draftCom
       tag: index.pages[page][id][1],
       region: index.pages[page][id][2],
     }));
-    const capture = { plan, baselineStructure, files, history, requestHash: sha(raw) };
+    const capture = { plan, baselineStructure, files, history, generated, requestHash: sha(raw) };
     await writeFile(capturePath, JSON.stringify(capture), { mode: 0o600 });
     console.log("Prepared " + changes.length + " text occurrences");
   } else if (mode === "--verify") {
@@ -115,9 +150,11 @@ async function run(mode, requestPath, capturePath, commit, receiptPath, draftCom
       throw new Error("Draft changed during validation");
     }
     const expectedFiles = capture.files.map((item) => item.file).sort();
-    if (JSON.stringify(trackedChanges()) !== JSON.stringify(expectedFiles)) {
-      throw new Error("Unexpected tracked file changes");
+    const actualFiles = authoredChanges(trackedChanges());
+    if (JSON.stringify(actualFiles) !== JSON.stringify(expectedFiles)) {
+      throw new Error("Unexpected tracked file changes: " + actualFiles.join(", "));
     }
+    verifyGeneratedSnapshot(capture.generated, await generatedSnapshot());
     for (const item of capture.files) {
       if (sha(await readFile(item.file, "utf8")) !== item.sha256) {
         throw new Error("Candidate source changed during build");
@@ -129,6 +166,15 @@ async function run(mode, requestPath, capturePath, commit, receiptPath, draftCom
       if (actual[page] !== capture.baselineStructure[page]) {
         throw new Error("Unexpected page structure or attribute change: " + page);
       }
+    }
+    // Restore only the explicitly allowlisted generated drift, after all output checks.
+    // The candidate patch must contain authored source changes only.
+    const generatedDrift = trackedChanges().filter((file) => generatedFiles.includes(file));
+    if (generatedDrift.length) {
+      execFileSync("git", ["restore", "--source=HEAD", "--worktree", "--", ...generatedDrift]);
+    }
+    if (JSON.stringify(trackedChanges()) !== JSON.stringify(expectedFiles)) {
+      throw new Error("Candidate patch contains unexpected tracked changes");
     }
     if (receiptPath) {
       if (!/^[a-f0-9]{40}$/.test(draftCommit || "")) throw new Error("Invalid history draft");
