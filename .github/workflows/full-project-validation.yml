@@ -269,6 +269,37 @@ jobs:
             python3 scripts/indexnow_manifest.py --output "$RUNNER_TEMP/indexnow-current.json"
           fi
 
+      - name: Prove isolated content edit against all prerendered pages
+        if: github.event_name != 'push'
+        env:
+          HOSTINGER_STATIC_BUILD: "true"
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="$(mktemp -d)"
+          source="src/components/MasadaAttractionPage.tsx"
+          cp "$source" "$probe/original"
+          restore_probe() {
+            cp "$probe/original" "$source"
+            if [[ -d "$probe/dist" ]]; then
+              rm -rf -- dist
+              mv "$probe/dist" dist
+            fi
+            if [[ -d "$probe/output" ]]; then
+              rm -rf -- .output
+              mv "$probe/output" .output
+            fi
+            rm -rf -- "$probe"
+          }
+          trap restore_probe EXIT
+          node scripts/admin/content-text-build-probe.mjs --prepare "$probe/capture.json" "$GITHUB_SHA"
+          mv dist "$probe/dist"
+          mv .output "$probe/output"
+          bash scripts/build-validated-static.sh
+          node scripts/admin/content-text-build-probe.mjs --compare "$probe/capture.json" "$GITHUB_SHA"
+
       - name: Prove fare propagation with an isolated changed-price static build
         if: github.event_name != 'push'
         env:

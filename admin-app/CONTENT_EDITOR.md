@@ -69,3 +69,13 @@ connected to the admin or invoked against a rebuilt candidate site. The dependen
 is conservative and incomplete; shared-source isolation, generated/dynamic data, hydration,
 metadata and structure verification at build time still need explicit implementation.
 No credentials, GitHub writes, or changes to live page content are introduced.
+
+## Phase 4b — isolated real-build probe
+
+Full Project Validation now tests a unique Masada heading using the real source inventory
+and planner. It saves the baseline text index and main-element structure fingerprints,
+rebuilds the complete static site with one temporary text change, and verifies the exact
+expected text of every canonical page plus the unchanged main-element tags and attributes.
+The workflow restores the original source file and baseline build output on exit before
+any subsequent fare probe. This is a test fixture, not a general draft publication pipeline;
+shared-source isolation, dynamic states, metadata, hydration and admin saving remain open.
