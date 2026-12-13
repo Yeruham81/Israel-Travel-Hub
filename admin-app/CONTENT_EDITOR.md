@@ -20,3 +20,15 @@ editing using the existing production SEO token. Review credentials and branch r
 separately. Published/Updated/Last reviewed dates retain their existing independent semantics.
 
 No production admin or frontend behavior is changed in phase 1.
+
+## Phase 2 — authenticated read-only source viewer
+
+Content adds an Actions/Edit link for each canonical page, preserving date filters and CSV.
+A private, commit-tagged inventory is deployed before the existing verified commit marker.
+Source code is loaded from the public repository at the exact deployed SHA via a bounded,
+credential-free HTTPS request to a fixed host. Only mapped route, data, component and metadata
+files passing the server-side path policy can be selected. Generated files and special
+registries are excluded; shared dependency counts are conservative, not field-level usage.
+Published HTML is read locally as escaped text, never executed or saved. Both views fail
+closed on an invalid page or changing deployment. No source write endpoint is introduced.
+A verified static deployment and separate admin deployment are required before live use.

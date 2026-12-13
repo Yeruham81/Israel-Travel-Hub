@@ -508,3 +508,6 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .overview-traffic .report-chart h2{font-size:1.05rem}
 .overview-summary-row dd{max-width:100%;min-width:0}
 @media(max-width:400px){.overview-kpis{grid-template-columns:minmax(0,1fr)}.overview-summary{padding:.8rem}.overview-status-row{grid-template-columns:minmax(0,1fr) minmax(0,95px)}.overview-summary-row{gap:.4rem}.overview-toolbar .consent-presets a{padding:.4rem .55rem}}
+
+/* Content source viewer: keep long source lines inside the editor. */
+.content-source-code { display:block; width:100%; max-width:100%; box-sizing:border-box; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; line-height:1.5; white-space:pre; overflow:auto; resize:vertical; }

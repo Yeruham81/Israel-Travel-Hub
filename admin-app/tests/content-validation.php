@@ -71,4 +71,30 @@ check($filter(['date_type'=>'updated','age'=>'unknown'])['age']==='','Unknown is
 check($filter(['date_type'=>['bad'],'age'=>['bad']])['age']==='','Malformed filter rejected');
 check(content_review_counts($fixtureRows,$filter(['category'=>'attractions','date_type'=>'updated','age'=>'recent']))===['recent'=>2,'approaching'=>1,'overdue'=>1,'unknown'=>1],'Review cards respect search/category but not age selection');
 check(role_allows('owner','content')&&role_allows('admin','content')&&!role_allows('viewer','content')&&!role_allows('editor','content'),'Content permissions');
-echo "Content date validation passed\n";
+// Read-only source selection: canonical page, deployment commit and per-page file scope.
+$sourcePaths=['/','/attractions/masada/'];
+$home='src/routes/index.tsx';$masada='src/routes/attractions.masada.tsx';$shared='src/components/Guide.tsx';
+$source=['version'=>1,'commit'=>$sha,'pages'=>[
+    '/'=>['route'=>$home,'files'=>[$home,$shared,'src/data/generated/guide-directory.ts']],
+    '/attractions/masada/'=>['route'=>$masada,'files'=>[$masada,$shared]],
+],'files'=>[$home=>['kind'=>'route','count'=>1],$masada=>['kind'=>'route','count'=>1],$shared=>['kind'=>'component','count'=>2]]];
+$select=static fn($page,$file=null,$snapshot=null)=>\ITH\Admin\content_source_selection($snapshot??$source,$sha,$sourcePaths,$page,$file);
+check($select('/')['file']===$home,'Default source route');
+check($select('/',$shared)['options'][$shared]['count']===2,'Shared source warning count');
+check(!isset($select('/')['options']['src/data/generated/guide-directory.ts']),'Generated source excluded');
+foreach ([['/',$masada],['/','../../config.php'],['/',['bad']],['/api/quote-request/',null],['/unknown/',null],['/',null,array_replace($source,['commit'=>str_repeat('b',40)])]] as $args) {
+    $rejected=false;try {$select(...$args);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Invalid source selection rejected');
+}
+check(\ITH\Admin\content_source_url($sha,$home)==='https://raw.githubusercontent.com/Yeruham81/Israel-Travel-Hub/'.$sha.'/'.$home,'Immutable source URL');
+foreach (['src/routes/api.quote-request.ts','src/routes/__root.tsx','src/data/../config.ts','admin-app/private/config.php','src/data/example.server.ts'] as $bad) check(!\ITH\Admin\content_source_path($bad),'Unsafe source path rejected');
+$root=sys_get_temp_dir().'/ith-content-source-'.bin2hex(random_bytes(8));mkdir($root);
+try {
+    $html='<html><script>alert(1)</script><textarea></textarea></html>';
+    file_put_contents($root.'/index.html',$html);
+    check(\ITH\Admin\content_source_html($root,$sourcePaths,'/')===$html,'Published HTML read as text');
+    check(!str_contains(\ITH\Admin\escape($html),'<script>'),'Source code escaped');
+    $rejected=false;try {\ITH\Admin\content_source_html($root,$sourcePaths,'/../');}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Unsafe HTML path rejected');
+} finally {unlink($root.'/index.html');rmdir($root);}
+echo "Content date and source validation passed\n";
