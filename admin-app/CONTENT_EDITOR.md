@@ -127,3 +127,17 @@ The UI retains unsaved changes on errors and reports the confirmed GitHub branch
 The next phase must consume this request in a trusted build pipeline, generate and verify
 the source patch, and permit publication only after approval. Until a separate private token
 is configured, the draft-save button is unavailable.
+
+## Phase 5b — read-only validation of saved drafts
+
+The manual Validate saved content draft workflow runs only on MAIN. It fetches the draft
+ref without checking it out, requires exactly one parent matching the trusted base and
+only the fixed request JSON as its diff, and checks its size and file mode. The strict
+request schema feeds the existing occurrence planner; source files are formatted and
+then checked through lint, TypeScript, functional tests and a full static rebuild.
+Verification requires the same base, unchanged request, exact candidate source hashes,
+only intended tracked files, identical unselected text and original main structure.
+The workflow uploads a review patch and the exact base/draft references only after
+freshness checks; it has read-only repository permission and never publishes or merges.
+The existing full-site probe uses the same request validator and planner. The new manual
+workflow requires MAIN installation and a real saved draft for end-to-end validation.

@@ -1,0 +1,96 @@
+name: Validate saved content draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_branch:
+        description: "Saved content-draft/<32 lowercase hex characters> branch"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+      DRAFT_BRANCH: ${{ inputs.draft_branch }}
+    steps:
+      - name: Checkout trusted MAIN
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Read only the exact draft JSON from its branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DRAFT_BRANCH" =~ ^content-draft/[a-f0-9]{32}$ ]]
+          base="$(git rev-parse HEAD)"
+          git fetch --no-tags origin "refs/heads/$DRAFT_BRANCH"
+          draft="$(git rev-parse FETCH_HEAD)"
+          [[ "$(git rev-list --parents -n 1 "$draft")" == "$draft $base" ]]
+          [[ "$(git diff-tree --no-commit-id --name-only -r "$draft")" == "content-drafts/request.json" ]]
+          [[ "$(git ls-tree "$draft" content-drafts/request.json | cut -d ' ' -f 1)" == "100644" ]]
+          [[ "$(git cat-file -s "$draft:content-drafts/request.json")" -le 1000000 ]]
+          git show "$draft:content-drafts/request.json" > "$RUNNER_TEMP/content-request.json"
+          printf '%s\n' "$draft" > "$RUNNER_TEMP/content-draft-sha"
+          echo "Draft request read without checking out its branch."
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Install dependencies
+        run: bash scripts/install-ci-dependencies.sh
+
+      - name: Build baseline and prepare exact candidate
+        run: |
+          bash scripts/build-validated-static.sh
+          node scripts/admin/content-text-draft.mjs --prepare "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-capture.json" "$GITHUB_SHA"
+
+      - name: Validate candidate
+        run: |
+          bun run lint
+          npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
+          CI_FUNCTIONAL_ONLY=true bun run test
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+          node scripts/admin/content-text-draft.mjs --verify "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-capture.json" "$GITHUB_SHA"
+          git diff --check
+
+      - name: Export verified patch without writing any branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git ls-remote origin refs/heads/main | cut -f 1)" == "$GITHUB_SHA" ]]
+          [[ "$(git ls-remote origin "refs/heads/$DRAFT_BRANCH" | cut -f 1)" == "$(cat "$RUNNER_TEMP/content-draft-sha")" ]]
+          mkdir "$RUNNER_TEMP/content-result"
+          git diff --binary HEAD > "$RUNNER_TEMP/content-result/candidate.patch"
+          test -s "$RUNNER_TEMP/content-result/candidate.patch"
+          cp "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-result/request.json"
+          cp "$RUNNER_TEMP/content-draft-sha" "$RUNNER_TEMP/content-result/draft-sha"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/content-result/base-sha"
+
+      - name: Upload verified review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-content-candidate
+          path: ${{ runner.temp }}/content-result/
+          retention-days: 7
+          if-no-files-found: error

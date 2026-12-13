@@ -3,7 +3,8 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { buildContentSourceInventory } from "./content-source-inventory.mjs";
 import { buildTextIndex } from "./content-text-index.mjs";
-import { planTextChanges, verifyTextChanges, editorialStructure } from "./content-text-plan.mjs";
+import { verifyTextChanges, editorialStructure } from "./content-text-plan.mjs";
+import { planDraft } from "./content-text-draft.mjs";
 
 const page = "/attractions/masada/";
 const file = "src/components/MasadaAttractionPage.tsx";
@@ -67,7 +68,7 @@ if (mode === "--prepare") {
     .map((item, id) => ({ item, id }))
     .filter(({ item }) => item[0] === original && item[2] === "main");
   if (matches.length !== 1) throw new Error("Probe heading is not unique");
-  const plan = planTextChanges(index, inventory, sources, [
+  const changes = [
     { page, id: matches[0].id, original, replacement },
     { page: chosen.page, id: chosen.id, original: sharedOriginal, replacement: sharedReplacement },
     {
@@ -76,7 +77,8 @@ if (mode === "--prepare") {
       original: "The best option",
       replacement: dataReplacement,
     },
-  ]);
+  ];
+  const plan = planDraft(index, inventory, sources, { version: 1, baseCommit: commit, changes });
   if (
     plan.files.length !== 3 ||
     !plan.files.some((patch) => patch.file === dataFile) ||
@@ -106,14 +108,15 @@ if (mode === "--prepare") {
   const entry = inventory.pages.find((item) => item.path === chosen.page);
   const sources = {};
   for (const name of entry.files) sources[name] = await readFile(name, "utf8");
-  const plan = planTextChanges(index, inventory, sources, [
+  const changes = [
     {
       page: chosen.page,
       id: chosen.id,
       original: sharedReplacement,
       replacement: "A revised hotel shortlist for your trip",
     },
-  ]);
+  ];
+  const plan = planDraft(index, inventory, sources, { version: 1, baseCommit: commit, changes });
   if (plan.files.length !== 1 || plan.files[0].file !== sharedFile) {
     throw new Error("Unexpected repeat patch destination");
   }
