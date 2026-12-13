@@ -35,21 +35,24 @@ export function IconTripPlanningLinks({
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <li key={String(item.to)}>
-              <Link
-                to={item.to}
-                className="group flex h-full items-start gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
+            <li key={String(item.to)} className="stretched-card" data-stretched-card="">
+              <div className="group flex h-full items-start gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-secondary/20 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary">
                 <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-foreground group-hover:text-primary">
-                    {item.title}
+                    <Link
+                      to={item.to}
+                      className="stretched-card-link after:z-auto after:rounded-xl focus-visible:after:outline-none"
+                      data-card-title-link=""
+                    >
+                      {item.title}
+                    </Link>
                   </span>
                   <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">
                     {item.description}
                   </span>
                 </span>
-              </Link>
+              </div>
             </li>
           );
         })}

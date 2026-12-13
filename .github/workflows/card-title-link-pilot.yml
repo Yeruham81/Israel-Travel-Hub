@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "src/components/AirportTaxiDestinationCards.tsx"
+      - "src/components/IconTripPlanningLinks.tsx"
+      - "scripts/audit-icon-trip-planning-cards.py"
       - "scripts/audit-airport-taxi-card-pilot.py"
       - ".github/workflows/card-title-link-pilot.yml"
 
@@ -74,6 +76,13 @@ jobs:
             --candidate candidate/.output/public \
             --out pilot-report-lcd-disabled \
             --disable-lcd-text
+      - name: Verify icon trip-planning card group
+        if: always() && !cancelled()
+        run: |
+          python candidate/scripts/audit-icon-trip-planning-cards.py \
+            --baseline baseline/.output/public \
+            --candidate candidate/.output/public \
+            --out icon-card-report
       - name: Upload comparison evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -82,4 +91,5 @@ jobs:
           path: |
             pilot-report/
             pilot-report-lcd-disabled/
+            icon-card-report/
           if-no-files-found: warn
