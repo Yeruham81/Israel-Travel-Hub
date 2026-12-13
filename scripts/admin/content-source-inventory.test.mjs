@@ -20,17 +20,13 @@ test("canonical pages have source mappings with consistent reverse references", 
   }
   const page = (url) => inventory.pages.find((entry) => entry.path === url);
   assert.equal(page("/").route, "src/routes/index.tsx");
-  assert.ok(
-    page("/accommodation/eilat/family/").files.includes("src/data/eilatCategoryGuides.ts"),
-  );
+  assert.ok(page("/accommodation/eilat/family/").files.includes("src/data/eilatCategoryGuides.ts"));
   assert.ok(
     page("/travel-blog/ben-gurion-airport-to-jerusalem/").files.includes(
       "src/components/AirportJourneyPage.tsx",
     ),
   );
-  assert.ok(
-    page("/attractions/masada/").files.includes("src/data/masadaSite.ts"),
-  );
+  assert.ok(page("/attractions/masada/").files.includes("src/data/masadaSite.ts"));
   assert.ok(inventory.files["src/components/AirportJourneyPage.tsx"].shared);
   assert.ok(!inventory.pages.some((entry) => entry.path.startsWith("/api/")));
   assert.ok(!inventory.files["src/routes/__root.tsx"]);

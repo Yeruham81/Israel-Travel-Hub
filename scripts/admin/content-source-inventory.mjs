@@ -118,14 +118,16 @@ export async function buildContentSourceInventory(root = process.cwd()) {
     version: 1,
     pages,
     files: Object.fromEntries(
-      [...consumers].sort(([a], [b]) => a.localeCompare(b, "en")).map(([file, paths]) => [
-        file,
-        {
-          kind: kind(file),
-          shared: paths.length > 1,
-          pages: paths,
-        },
-      ]),
+      [...consumers]
+        .sort(([a], [b]) => a.localeCompare(b, "en"))
+        .map(([file, paths]) => [
+          file,
+          {
+            kind: kind(file),
+            shared: paths.length > 1,
+            pages: paths,
+          },
+        ]),
     ),
   };
 }
