@@ -64,7 +64,7 @@ function trackedChanges() {
     .sort();
 }
 
-async function run(mode, requestPath, capturePath, commit) {
+async function run(mode, requestPath, capturePath, commit, receiptPath, draftCommit) {
   if (!requestPath || !capturePath || !/^[a-f0-9]{40}$/.test(commit || "")) {
     throw new Error("Invalid draft build arguments");
   }
@@ -99,7 +99,14 @@ async function run(mode, requestPath, capturePath, commit) {
       await writeFile(patch.file, content);
       files.push({ file: patch.file, sha256: sha(content) });
     }
-    const capture = { plan, baselineStructure, files, requestHash: sha(raw) };
+    const history = changes.map(({ page, id }) => ({
+      page,
+      before: index.pages[page][id][0],
+      after: plan.expected[page][id][0],
+      tag: index.pages[page][id][1],
+      region: index.pages[page][id][2],
+    }));
+    const capture = { plan, baselineStructure, files, history, requestHash: sha(raw) };
     await writeFile(capturePath, JSON.stringify(capture), { mode: 0o600 });
     console.log("Prepared " + changes.length + " text occurrences");
   } else if (mode === "--verify") {
@@ -122,6 +129,19 @@ async function run(mode, requestPath, capturePath, commit) {
       if (actual[page] !== capture.baselineStructure[page]) {
         throw new Error("Unexpected page structure or attribute change: " + page);
       }
+    }
+    if (receiptPath) {
+      if (!/^[a-f0-9]{40}$/.test(draftCommit || "")) throw new Error("Invalid history draft");
+      const receipt = {
+        version: 1,
+        baseCommit: commit,
+        draftCommit,
+        recordedAt: new Date().toISOString(),
+        changes: capture.history,
+      };
+      const content = JSON.stringify(receipt, null, 2) + "\n";
+      if (Buffer.byteLength(content) > 4_000_000) throw new Error("History receipt too large");
+      await writeFile(receiptPath, content, { mode: 0o600 });
     }
     console.log("CONTENT_DRAFT_VERIFIED: " + Object.keys(index.pages).length + " pages");
   } else {

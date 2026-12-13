@@ -78,7 +78,7 @@ jobs:
           CI_FUNCTIONAL_ONLY=true bun run test
           bash scripts/build-validated-static.sh
           node scripts/verify-hostinger-static-export.mjs
-          node scripts/admin/content-text-draft.mjs --verify "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-capture.json" "$GITHUB_SHA"
+          node scripts/admin/content-text-draft.mjs --verify "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-capture.json" "$GITHUB_SHA" "$RUNNER_TEMP/content-history.json" "$DRAFT_SHA"
           git diff --check
 
       - name: Export verified patch without writing any branch
@@ -91,6 +91,7 @@ jobs:
           git diff --binary HEAD > "$RUNNER_TEMP/content-result/candidate.patch"
           test -s "$RUNNER_TEMP/content-result/candidate.patch"
           cp "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-result/request.json"
+          cp "$RUNNER_TEMP/content-history.json" "$RUNNER_TEMP/content-result/history.json"
           cp "$RUNNER_TEMP/content-draft-sha" "$RUNNER_TEMP/content-result/draft-sha"
           printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/content-result/base-sha"
 

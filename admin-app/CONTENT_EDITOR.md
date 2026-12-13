@@ -168,3 +168,16 @@ GitHub repository settings must allow Actions to create pull requests and dispat
 workflows; MAIN branch protection and the existing deployment gate remain required.
 The review status is shown in the editor; successful preparation links to the PR search.
 This workflow has not yet run with a real draft on MAIN.
+
+## Phase 6b — published text history and conservative restoration
+
+A successful validation exports a before/after receipt. Review preparation verifies its
+identity and correspondence to the draft and commits it as a separate JSON record alongside
+the source patch. Deployment builds a bounded private snapshot from the deployed checkout,
+so unmerged drafts do not appear as published history. The editor shows up to 50 changes
+for the current page (full receipts remain in GitHub). A restore button loads the original
+text into the existing editor only if the complete replacement node is uniquely identifiable
+in the current index, with matching tag and region. The owner still chooses scope, saves a
+new draft, validates, and approves review; no whole-file revert or date change occurs.
+Ambiguous, changed or oversized text requires manual review. History starts with changes
+published using this mechanism; earlier edits are not reconstructed automatically.

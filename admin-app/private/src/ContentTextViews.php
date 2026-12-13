@@ -4,6 +4,7 @@ namespace ITH\Admin;
 
 use RuntimeException;
 require_once __DIR__.'/ContentDraft.php';
+require_once __DIR__.'/ContentHistory.php';
 
 /** The text index is generated from canonical prerendered HTML, never from user input. */
 function content_text_index(string $private,string $root): array {
@@ -85,6 +86,7 @@ function render_content_text(array $user,string $page,string $private,string $ro
           <button type="button" class="content-text-item" data-text-id="<?=$i?>"><small><?=escape($tag.($region==='shared'?' · shared area':''))?></small><span data-text-original><?=escape($text)?></span></button>
         <?php endforeach; ?>
       </div>
+      <?php render_content_history($private,$index['commit'],$page,$entries,$canSave); ?>
       <section data-text-edit hidden>
         <h3>Edit selected text</h3>
         <label>Original text or fragment<textarea data-text-fragment rows="3"></textarea></label>

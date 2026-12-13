@@ -132,6 +132,21 @@ function initContentEditor(root) {
       fragment.focus();
     });
   }
+  for (const button of root.querySelectorAll('[data-text-restore-id]')) {
+    button.addEventListener('click', () => {
+      if (saving || checking || approving) return;
+      const node = [...root.querySelectorAll('[data-text-id]')].find(item => item.dataset.textId === button.dataset.textRestoreId);
+      if (!node || node.querySelector('[data-text-original]').textContent !== button.dataset.textRestoreAfter) {
+        status.textContent = 'Current text changed. Reload before restoring.'; return;
+      }
+      node.click();
+      fragment.value = button.dataset.textRestoreAfter;
+      replacement.value = button.dataset.textRestoreBefore;
+      invalidate();
+      status.textContent = 'Previous text loaded. Find matching pages and confirm to create a new draft.';
+      edit.scrollIntoView({block:'nearest'});
+    });
+  }
   fragment.addEventListener('input', invalidate);
   replacement.addEventListener('input', invalidate);
   radios.forEach(radio => radio.addEventListener('change', updateChecks));

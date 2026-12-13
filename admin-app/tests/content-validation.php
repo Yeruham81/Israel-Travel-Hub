@@ -183,3 +183,15 @@ $reviewRun=array_replace($run,['display_title'=>'Content review '.$identity['bra
 check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run,$reviewRun]],'Content review ')['run_id']===123,'Review lookup uses distinct title');
 check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run]],'Content review ')['status']==='not_found','Validation run cannot count as review');
 echo "Content date, source, text, draft, validation and review checks passed\n";
+
+$receipt=['draftCommit'=>$newCommit,'recordedAt'=>'2026-12-13T10:00:00.000Z','changes'=>[
+    ['page'=>'/','before'=>'Adult ₪37','after'=>'Adult ₪40','tag'=>'p','region'=>'main'],
+]];
+$history=['version'=>1,'commit'=>$sha,'records'=>[$receipt]];
+$current=[['Adult ₪40','p','main'],['Unrelated later edit','p','main']];
+$rows=\ITH\Admin\content_history_rows($history,$sha,'/',$current);
+check(count($rows)===1&&$rows[0]['restoreId']===0,'History identifies exact current text');
+check(\ITH\Admin\content_history_restore_id([['Adult ₪41','p','main']],$receipt['changes'][0])===null,'Changed text cannot be automatically restored');
+check(\ITH\Admin\content_history_restore_id([$current[0],$current[0]],$receipt['changes'][0])===null,'Ambiguous history restore rejected');
+$rejected=false;try {\ITH\Admin\content_history_rows($history,str_repeat('f',40),'/',$current);}catch(RuntimeException $e){$rejected=true;}
+check($rejected,'Stale history rejected');
