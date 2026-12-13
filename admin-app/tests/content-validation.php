@@ -111,4 +111,37 @@ foreach ([['/','0','missing'],['/','999','₪37'],['/unknown/','0','₪37']] as 
 }
 $rejected=false;try {\ITH\Admin\content_text_validate($valid,str_repeat('b',40),$sourcePaths);}catch(RuntimeException $e){$rejected=true;}
 check($rejected,'Stale text inventory rejected');
-echo "Content date, source and text validation passed\n";
+$groups=[['id'=>0,'original'=>'₪37','replacement'=>'₪40','scope'=>'current','pages'=>['/']]];
+$plan=\ITH\Admin\content_draft_plan($valid,'/',$groups);
+check($plan['changes']===[['page'=>'/','id'=>0,'original'=>'₪37','replacement'=>'₪40']],'Current draft isolates selected occurrence');
+check(\ITH\Admin\content_draft_allowed(['role'=>'owner'])&&!\ITH\Admin\content_draft_allowed(['role'=>'admin']),'Owner only draft permission');
+foreach ([
+    [array_replace($groups[0],['pages'=>['/','/unknown/']])],
+    [array_replace($groups[0],['scope'=>'all'])],
+    [array_replace($groups[0],['scope'=>'all','pages'=>$sourcePaths])],
+    [$groups[0],$groups[0]],
+] as $bad) {
+    $rejected=false;try {\ITH\Admin\content_draft_plan($valid,'/',$bad);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Invalid, incomplete, ambiguous or overlapping draft rejected');
+}
+$calls=[];$newCommit=str_repeat('c',40);$newTree=str_repeat('d',40);$id=str_repeat('e',32);
+$request=static function(string $method,string $endpoint,?array $body=null) use (&$calls,$sha,$newTree,$newCommit,$id):array {
+    $calls[]=[$method,$endpoint,$body];
+    return match($method.' '.$endpoint) {
+        'GET /git/ref/heads/main'=>['object'=>['sha'=>$sha]],
+        'GET /git/commits/'.$sha=>['tree'=>['sha'=>str_repeat('b',40)]],
+        'POST /git/trees'=>['sha'=>$newTree],
+        'POST /git/commits'=>['sha'=>$newCommit],
+        'POST /git/refs'=>['ref'=>'refs/heads/content-draft/'.$id,'object'=>['sha'=>$newCommit]],
+        default=>throw new RuntimeException('Unexpected API request'),
+    };
+};
+$saved=\ITH\Admin\content_draft_commit($plan,$id,$request,static fn()=>$sha);
+check($saved['commit']===$newCommit&&$saved['branch']==='content-draft/'.$id,'Draft branch creation confirmed');
+check(count($calls)===6&&$calls[2][2]['tree'][0]['path']==='content-drafts/request.json','Only fixed draft JSON written');
+check(json_decode($calls[2][2]['tree'][0]['content'],true)===$plan,'Exact validated draft stored');
+check($calls[5][2]['ref']==='refs/heads/content-draft/'.$id,'No MAIN ref update');
+$calls=[];$rejected=false;
+try {\ITH\Admin\content_draft_commit($plan,$id,$request,static fn()=>str_repeat('f',40));}catch(RuntimeException $e){$rejected=true;}
+check($rejected&&count($calls)===1,'Stale deployment rejects before any write');
+echo "Content date, source, text and draft validation passed\n";

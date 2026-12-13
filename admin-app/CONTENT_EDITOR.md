@@ -113,3 +113,17 @@ in addition to the existing JSX tests, and restores the file afterward. A truly 
 value with unselected matching occurrences remains blocked; no context-dependent module
 mutation or unsafe data cloning is introduced. Indirect rendering effects still require the
 candidate rebuild; this planner must not be used alone as a write authorization boundary.
+
+## Phase 5a — owner-only GitHub request drafts
+
+The admin can now save a draft request on a new content-draft/<random-id> branch, using a
+separate optional private github_content_write_token. The server reconstructs exact
+occurrences and scopes from the deployed text index, rejects repeated fragments and
+overlaps, checks MAIN and deployed SHA before creating the ref, and audits the confirmed
+branch and commit. Only the fixed content-drafts/request.json file is written; no executable
+source, MAIN updates, PR creation or live publication are performed. Draft JSON is stored
+in the public repository, so only intended public website text should be submitted.
+The UI retains unsaved changes on errors and reports the confirmed GitHub branch.
+The next phase must consume this request in a trusted build pipeline, generate and verify
+the source patch, and permit publication only after approval. Until a separate private token
+is configured, the draft-save button is unavailable.

@@ -1,6 +1,6 @@
 'use strict';
 
-// No source-code editing, persistent storage or writes. Proposals remain local.
+// Text-only proposals. GitHub draft saving is separate from publication.
 function contentScope(matches, current, scope, selected) {
   const pages = [...new Set(matches.map(match => match.page))];
   return pages.filter(page => page === current || scope === 'all' || (scope === 'selected' && selected.includes(page)));
@@ -11,7 +11,7 @@ function initContentEditor(root) {
   const edit = get('edit'), fragment = get('fragment'), replacement = get('replacement');
   const status = get('status'), scope = get('scope'), results = get('results');
   const current = root.dataset.page, commit = root.dataset.commit;
-  let selected = null, found = null, generation = 0;
+  let selected = null, found = null, generation = 0, saving = false;
   const pending = [];
   const leave = event => { event.preventDefault(); event.returnValue = ''; };
   const radios = [...root.querySelectorAll('input[name="content-text-scope"]')];
@@ -31,16 +31,19 @@ function initContentEditor(root) {
       const text = document.createElement('p');
       text.textContent = change.original + ' → ' + change.replacement + ' · ' + change.pages.join(', ');
       const remove = document.createElement('button');
-      remove.type = 'button'; remove.textContent = 'Remove';
+      remove.type = 'button'; remove.textContent = 'Remove'; remove.disabled = saving;
       remove.addEventListener('click', () => { pending.splice(index,1); updatePending(); });
       row.append(text,remove); list.append(row);
     });
     get('pending').hidden = pending.length === 0;
+    get('clear').disabled = saving;
+    if (get('save')) get('save').disabled = saving;
     if (pending.length) window.addEventListener('beforeunload',leave);
     else window.removeEventListener('beforeunload',leave);
   }
   for (const button of root.querySelectorAll('[data-text-id]')) {
     button.addEventListener('click', () => {
+      if (saving) return;
       selected = button; invalidate();
       fragment.value = button.querySelector('[data-text-original]').textContent;
       replacement.value = fragment.value; edit.hidden = false;
@@ -96,16 +99,38 @@ function initContentEditor(root) {
     }
   });
   get('stage').addEventListener('click', () => {
-    if (!found) return;
+    if (!found || saving) return;
     const pages = contentScope(found.matches,current,scopeValue(),
       [...results.querySelectorAll('input:checked')].map(input=>input.value));
-    // Stage exact occurrence references; publication and overlap checks are not enabled yet.
-    pending.push({original:found.original,replacement:found.replacement,pages,
-      occurrences:found.matches.filter(match=>pages.includes(match.page) && (match.page !== current || match.id === found.id))});
+    pending.push({id:found.id,original:found.original,replacement:found.replacement,pages,scope:scopeValue()});
     updatePending(); invalidate(); edit.hidden = true;
   });
+  get('save')?.addEventListener('click', async () => {
+    if (saving || !pending.length) return;
+    if (!window.confirm('Save these text changes as a GitHub draft? This will not publish the website.')) return;
+    saving = true; updatePending();
+    const output = get('save-status'), link = get('draft-link');
+    link.hidden = true;
+    output.textContent = 'Saving GitHub draft…';
+    try {
+      const body = new URLSearchParams({action:'save_content_draft',csrf:root.dataset.csrf,
+        current,commit,changes:JSON.stringify(pending)});
+      const response = await fetch('/admin/?page=content',{method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Draft not confirmed.');
+      if (!/^content-draft\/[a-f0-9]{32}$/.test(data.branch) || !/^[a-f0-9]{40}$/.test(data.commit)) throw new Error('Draft not confirmed.');
+      pending.length = 0;
+      link.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/tree/' + data.branch;
+      link.hidden = false;
+      output.textContent = 'Draft saved. No content published.' + (data.audited ? '' : ' Audit record unavailable.');
+    } catch (error) {
+      output.textContent = 'Save not confirmed: ' + error.message + ' Check GitHub before retrying.';
+    } finally {
+      saving = false; updatePending();
+    }
+  });
   get('clear').addEventListener('click', () => {
-    if (!window.confirm('Discard all local content changes?')) return;
+    if (saving || !window.confirm('Discard all local content changes?')) return;
     pending.length=0; updatePending();
   });
 }

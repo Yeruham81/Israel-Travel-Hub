@@ -38,6 +38,10 @@ try {
             exit;
         }
         if (!empty($user['must_change_password']) && !in_array($action,['change_own_password','logout'],true)) redirect('password');
+        if ($action==='save_content_draft') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_draft_action($user,$_POST);
+        }
         if ($action==='refresh_reports') {
             require_once $privateSrc.'AnalyticsRefresh.php';
             \ITH\Admin\analytics_refresh_action($user);
