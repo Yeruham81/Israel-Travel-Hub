@@ -144,4 +144,26 @@ check($calls[5][2]['ref']==='refs/heads/content-draft/'.$id,'No MAIN ref update'
 $calls=[];$rejected=false;
 try {\ITH\Admin\content_draft_commit($plan,$id,$request,static fn()=>str_repeat('f',40));}catch(RuntimeException $e){$rejected=true;}
 check($rejected&&count($calls)===1,'Stale deployment rejects before any write');
-echo "Content date, source, text and draft validation passed\n";
+$identity=['branch'=>'content-draft/'.$id,'commit'=>$newCommit,'base'=>$sha];
+$title='Content draft '.$identity['branch'].' @ '.$newCommit;
+$run=['id'=>123,'display_title'=>$title,'head_sha'=>$sha,'head_branch'=>'main','event'=>'workflow_dispatch','status'=>'completed','conclusion'=>'success'];
+check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run]])['conclusion']==='success','Exact draft run identified');
+foreach (['head_sha'=>str_repeat('f',40),'display_title'=>'wrong','event'=>'push','head_branch'=>'other'] as $key=>$value) {
+    check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[array_replace($run,[$key=>$value])]])['status']==='not_found','Unrelated run ignored');
+}
+$calls=[];
+$validationRequest=static function(string $method,string $endpoint,?array $body=null) use (&$calls,$sha):array {
+    $calls[]=[$method,$endpoint,$body];
+    return match($method.' '.$endpoint) {
+        'GET /git/ref/heads/main'=>['object'=>['sha'=>$sha]],
+        'GET /actions/workflows/validate-content-draft.yml/runs?branch=main&event=workflow_dispatch&per_page=100'=>['workflow_runs'=>[]],
+        'POST /actions/workflows/validate-content-draft.yml/dispatches'=>[],
+        default=>throw new RuntimeException('Unexpected validation request'),
+    };
+};
+$status=\ITH\Admin\content_draft_validation($identity,true,$validationRequest,static fn()=>$sha);
+check($status['status']==='requested'&&$calls[2][2]===['ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$newCommit]],'Dispatch pinned to MAIN and exact draft SHA');
+$calls=[];$rejected=false;
+try {\ITH\Admin\content_draft_validation($identity,true,$validationRequest,static fn()=>str_repeat('f',40));}catch(RuntimeException $e){$rejected=true;}
+check($rejected&&count($calls)===2,'Stale draft cannot dispatch');
+echo "Content date, source, text, draft and validation status checks passed\n";

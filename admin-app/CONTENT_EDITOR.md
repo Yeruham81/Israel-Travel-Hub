@@ -141,3 +141,15 @@ The workflow uploads a review patch and the exact base/draft references only aft
 freshness checks; it has read-only repository permission and never publishes or merges.
 The existing full-site probe uses the same request validator and planner. The new manual
 workflow requires MAIN installation and a real saved draft for end-to-end validation.
+
+## Phase 5c — validation dispatch and status from the editor
+
+An owner can request validation and manually refresh its status from the saved draft
+panel. The URL retains the branch and commit so a reload can recover the status. Every
+lookup checks the exact draft ref, single parent, workflow title and MAIN base; stale
+drafts cannot be dispatched. The workflow takes an immutable draft SHA in addition to
+its branch. The separate content token needs Actions write as well as Contents write.
+The endpoint never updates a branch or publishes anything. Status discovery uses the
+latest 100 manual runs of this one workflow; older runs may need GitHub history.
+A session cooldown reduces duplicate dispatch while GitHub indexes a new run.
+Live API dispatch and the manual workflow still require a deployed installation.

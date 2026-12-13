@@ -106,6 +106,15 @@ function render_content_text(array $user,string $page,string $private,string $ro
       </section>
       <p role="status" data-text-save-status></p>
       <a data-text-draft-link hidden target="_blank" rel="noopener noreferrer">View saved GitHub draft</a>
+      <?php if ($canSave): ?>
+        <section data-text-validation hidden>
+          <h3>Draft validation</h3>
+          <button type="button" data-text-validate>Validate draft</button>
+          <button type="button" data-text-refresh>Refresh status</button>
+          <p role="status" data-text-validation-status></p>
+          <a data-text-run-link hidden target="_blank" rel="noopener noreferrer">View validation run</a>
+        </section>
+      <?php endif; ?>
     </div>
     <?php
 }

@@ -42,6 +42,10 @@ try {
             require_once $privateSrc.'ContentViews.php';
             \ITH\Admin\content_draft_action($user,$_POST);
         }
+        if ($action==='validate_content_draft') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_draft_validation_action($user,$_POST,true);
+        }
         if ($action==='refresh_reports') {
             require_once $privateSrc.'AnalyticsRefresh.php';
             \ITH\Admin\analytics_refresh_action($user);
@@ -87,6 +91,10 @@ try {
         require_permission($user,'content');
         require_once $privateSrc.'ContentViews.php';
         \ITH\Admin\content_text_endpoint($user,$_GET);
+    }
+    if (($_GET['page']??null)==='content'&&array_key_exists('draft_status',$_GET)) {
+        require_once $privateSrc.'ContentViews.php';
+        \ITH\Admin\content_draft_validation_action($user,$_GET,false);
     }
     $export = $_GET['export'] ?? null;
     if ($export==='affiliate-csv') {

@@ -54,6 +54,9 @@ function content_draft_plan(array $index,mixed $current,mixed $groups): array {
 function content_draft_request(string $method,string $endpoint,?array $body=null): array {
     $allowed=($method==='GET'&&preg_match('~^/git/(?:ref/heads/main|commits/[a-f0-9]{40})$~D',$endpoint))||
         ($method==='POST'&&in_array($endpoint,['/git/trees','/git/commits','/git/refs'],true));
+    if ($method==='GET'&&preg_match('~^/git/ref/heads/content-draft/[a-f0-9]{32}$~D',$endpoint)) $allowed=true;
+    if ($method==='GET'&&$endpoint==='/actions/workflows/validate-content-draft.yml/runs?branch=main&event=workflow_dispatch&per_page=100') $allowed=true;
+    if ($method==='POST'&&$endpoint==='/actions/workflows/validate-content-draft.yml/dispatches') $allowed=true;
     $token=content_draft_token();
     if (!$allowed||$token===''||!function_exists('curl_init')) throw new RuntimeException('Content draft connection unavailable.');
     $ch=curl_init('https://api.github.com/repos/Yeruham81/Israel-Travel-Hub'.$endpoint);
@@ -72,6 +75,7 @@ function content_draft_request(string $method,string $endpoint,?array $body=null
     if ($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,json_encode($body,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES));
     $ok=curl_exec($ch);$status=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);
     if ($ok===false||$status<200||$status>=300) throw new RuntimeException('GitHub draft request was not confirmed. Check GitHub before retrying.');
+    if ($status===204&&$method==='POST'&&$endpoint==='/actions/workflows/validate-content-draft.yml/dispatches') return [];
     $data=json_decode($response,true,32,JSON_THROW_ON_ERROR);
     if (!is_array($data)) throw new RuntimeException('Unexpected GitHub response.');
     return $data;
@@ -127,6 +131,93 @@ function content_draft_action(array $user,array $input): never {
     } catch (\JsonException $e) {
         http_response_code(409);echo '{"error":"Invalid draft request or GitHub response."}';
     } catch (RuntimeException $e) {
+        http_response_code(409);echo json_encode(['error'=>$e->getMessage()],JSON_THROW_ON_ERROR);
+    } finally {
+        if (is_resource($lock)) {flock($lock,LOCK_UN);fclose($lock);}
+    }
+    exit;
+}
+
+/** Bind every validation lookup to one immutable draft and its original MAIN parent. */
+function content_draft_identity(mixed $branch,mixed $commit,callable $request): array {
+    if (!is_string($branch)||!preg_match('~^content-draft/[a-f0-9]{32}$~D',$branch))
+        throw new RuntimeException('Invalid draft branch.');
+    $commit=seo_github_sha($commit);
+    $ref=$request('GET','/git/ref/heads/'.$branch);
+    if (($ref['ref']??null)!=='refs/heads/'.$branch||seo_github_sha($ref['object']['sha']??null)!==$commit)
+        throw new RuntimeException('Draft branch changed.');
+    $data=$request('GET','/git/commits/'.$commit);
+    if (!is_array($data['parents']??null)||count($data['parents'])!==1)
+        throw new RuntimeException('Invalid draft parent.');
+    return ['branch'=>$branch,'commit'=>$commit,'base'=>seo_github_sha($data['parents'][0]['sha']??null)];
+}
+function content_draft_run_status(array $identity,array $response): array {
+    $title='Content draft '.$identity['branch'].' @ '.$identity['commit'];
+    $runs=$response['workflow_runs']??null;
+    if (!is_array($runs)) throw new RuntimeException('Validation runs unavailable.');
+    $matched=[];
+    foreach ($runs as $run) {
+        if (!is_array($run)||($run['display_title']??null)!==$title||
+            ($run['head_sha']??null)!==$identity['base']||($run['head_branch']??null)!=='main'||
+            ($run['event']??null)!=='workflow_dispatch'||!is_int($run['id']??null)||$run['id']<1) continue;
+        $matched[]=$run;
+    }
+    if (!$matched) return ['status'=>'not_found','conclusion'=>null,'run_id'=>null];
+    usort($matched,static fn($a,$b)=>$b['id']<=>$a['id']);
+    $run=$matched[0];$status=$run['status']??null;
+    if (!in_array($status,['queued','in_progress','completed','waiting','requested','pending'],true))
+        throw new RuntimeException('Unknown validation status.');
+    $conclusion=$status==='completed'?($run['conclusion']??null):null;
+    if ($status==='completed'&&!in_array($conclusion,['success','failure','cancelled','skipped','timed_out','action_required','neutral','stale','startup_failure'],true))
+        throw new RuntimeException('Unknown validation result.');
+    return ['status'=>$status,'conclusion'=>$conclusion,'run_id'=>$run['id']];
+}
+function content_draft_validation(array $identity,bool $dispatch,callable $request,callable $deployed): array {
+    $head=seo_github_sha($request('GET','/git/ref/heads/main')['object']['sha']??null);
+    $fresh=$head===$identity['base']&&$deployed()===$identity['base'];
+    $runs=$request('GET','/actions/workflows/validate-content-draft.yml/runs?branch=main&event=workflow_dispatch&per_page=100');
+    $result=content_draft_run_status($identity,$runs);
+    $result['fresh']=$fresh;
+    if (!$dispatch) return $result;
+    if (!$fresh) throw new RuntimeException('MAIN or deployment changed. Create a new draft.');
+    if ($result['status']!=='not_found') return $result;
+    $request('POST','/actions/workflows/validate-content-draft.yml/dispatches',[
+        'ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$identity['commit']],
+    ]);
+    return ['status'=>'requested','conclusion'=>null,'run_id'=>null,'fresh'=>true];
+}
+function content_draft_validation_action(array $user,array $input,bool $dispatch): never {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: private, no-store, max-age=0');
+    if (!content_draft_allowed($user)) {
+        audit_access_denied($user,'content');http_response_code(403);
+        echo '{"error":"Only the owner may validate content drafts."}';exit;
+    }
+    $lock=null;
+    try {
+        $private=dirname(__DIR__);
+        if ($dispatch) {
+            $lockPath=$private.'/content-validation.lock';
+            if (is_link($lockPath)) throw new RuntimeException('Validation lock unavailable.');
+            $lock=@fopen($lockPath,'c');
+            if (!$lock) throw new RuntimeException('Validation lock unavailable.');
+            @chmod($lockPath,0600);
+            if (!flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('Another validation request is in progress.');
+        }
+        $request=__NAMESPACE__.'\content_draft_request';
+        $identity=content_draft_identity($input['branch']??null,$input['draft_commit']??null,$request);
+        // Avoid duplicate dispatch while GitHub's newly created run is not visible in its list.
+        $key=$identity['commit'];
+        $recent=(int)($_SESSION['content_validation_requested'][$key]??0);
+        if ($dispatch&&$recent>time()-120) $dispatch=false;
+        $result=content_draft_validation($identity,$dispatch,$request,static fn()=>seo_published_commit($private));
+        if ($dispatch&&$result['status']==='requested') {
+            $_SESSION['content_validation_requested']=array_filter($_SESSION['content_validation_requested']??[],static fn($at)=>is_int($at)&&$at>time()-600);
+            $_SESSION['content_validation_requested'][$key]=time();
+            audit_best_effort((int)$user['id'],'content_validation_requested','content',$key,['branch'=>$identity['branch']]);
+        }
+        echo json_encode($result,JSON_THROW_ON_ERROR);
+    } catch (RuntimeException|\JsonException $e) {
         http_response_code(409);echo json_encode(['error'=>$e->getMessage()],JSON_THROW_ON_ERROR);
     } finally {
         if (is_resource($lock)) {flock($lock,LOCK_UN);fclose($lock);}

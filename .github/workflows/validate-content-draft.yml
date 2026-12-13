@@ -1,10 +1,15 @@
 name: Validate saved content draft
+run-name: Content draft ${{ inputs.draft_branch }} @ ${{ inputs.draft_sha }}
 
 on:
   workflow_dispatch:
     inputs:
       draft_branch:
         description: "Saved content-draft/<32 lowercase hex characters> branch"
+        required: true
+        type: string
+      draft_sha:
+        description: "Exact saved draft commit"
         required: true
         type: string
 
@@ -22,6 +27,7 @@ jobs:
       VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
       VITE_INDEXABLE: "true"
       DRAFT_BRANCH: ${{ inputs.draft_branch }}
+      DRAFT_SHA: ${{ inputs.draft_sha }}
     steps:
       - name: Checkout trusted MAIN
         uses: actions/checkout@v7
@@ -37,6 +43,7 @@ jobs:
           base="$(git rev-parse HEAD)"
           git fetch --no-tags origin "refs/heads/$DRAFT_BRANCH"
           draft="$(git rev-parse FETCH_HEAD)"
+          [[ "$DRAFT_SHA" =~ ^[a-f0-9]{40}$ && "$draft" == "$DRAFT_SHA" ]]
           [[ "$(git rev-list --parents -n 1 "$draft")" == "$draft $base" ]]
           [[ "$(git diff-tree --no-commit-id --name-only -r "$draft")" == "content-drafts/request.json" ]]
           [[ "$(git ls-tree "$draft" content-drafts/request.json | cut -d ' ' -f 1)" == "100644" ]]

@@ -13,6 +13,58 @@ function initContentEditor(root) {
   const current = root.dataset.page, commit = root.dataset.commit;
   let selected = null, found = null, generation = 0, saving = false;
   const pending = [];
+  let draft = null, checking = false;
+  function setDraft(branch, draftCommit) {
+    if (!/^content-draft\/[a-f0-9]{32}$/.test(branch) || !/^[a-f0-9]{40}$/.test(draftCommit)) return;
+    draft = {branch,draft_commit:draftCommit};
+    const link = get('draft-link');
+    link.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/tree/' + branch;
+    link.hidden = false;
+    if (get('validation')) get('validation').hidden = false;
+    const url = new URL(window.location.href);
+    url.searchParams.set('draft_branch',branch);
+    url.searchParams.set('draft_commit',draftCommit);
+    window.history.replaceState(null,'',url);
+  }
+  async function checkValidation(dispatch) {
+    if (!draft || checking) return;
+    checking = true;
+    const output = get('validation-status'), runLink = get('run-link');
+    const start = get('validate'), refresh = get('refresh');
+    start.disabled = true; refresh.disabled = true;
+    output.textContent = dispatch ? 'Requesting validation…' : 'Checking validation…';
+    try {
+      const params = new URLSearchParams(draft);
+      let response;
+      if (dispatch) {
+        params.set('action','validate_content_draft');
+        params.set('csrf',root.dataset.csrf);
+        response = await fetch('/admin/?page=content',{method:'POST',body:params,credentials:'same-origin',cache:'no-store',redirect:'error'});
+      } else {
+        params.set('page','content'); params.set('draft_status','1');
+        response = await fetch('/admin/?'+params,{credentials:'same-origin',cache:'no-store',redirect:'error'});
+      }
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Validation status unavailable.');
+      const messages = {not_found:'No validation run found yet.',requested:'Validation requested. Refresh status to check progress.',queued:'Validation queued.',in_progress:'Validation running.',waiting:'Validation waiting.',pending:'Validation pending.',completed:'Validation result: '+data.conclusion};
+      output.textContent = (messages[data.status] || 'Validation status: '+data.status) + (data.fresh ? '' : ' Draft is stale; create a new draft.');
+      runLink.hidden = !Number.isSafeInteger(data.run_id) || data.run_id < 1;
+      if (!runLink.hidden) runLink.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+data.run_id;
+      start.disabled = !data.fresh || data.status !== 'not_found';
+    } catch (error) {
+      output.textContent = error.message;
+      start.disabled = false;
+    } finally {
+      checking = false; refresh.disabled = false;
+    }
+  }
+  get('validate')?.addEventListener('click',()=>checkValidation(true));
+  get('refresh')?.addEventListener('click',()=>checkValidation(false));
+  if (get('validation')) {
+    const query = new URLSearchParams(window.location.search);
+    const branch = query.get('draft_branch'), draftCommit = query.get('draft_commit');
+    if (branch && draftCommit) { setDraft(branch,draftCommit); checkValidation(false); }
+  }
   const leave = event => { event.preventDefault(); event.returnValue = ''; };
   const radios = [...root.querySelectorAll('input[name="content-text-scope"]')];
   function invalidate() { generation++; found = null; scope.hidden = true; }
@@ -120,8 +172,8 @@ function initContentEditor(root) {
       if (!response.ok) throw new Error(data.error || 'Draft not confirmed.');
       if (!/^content-draft\/[a-f0-9]{32}$/.test(data.branch) || !/^[a-f0-9]{40}$/.test(data.commit)) throw new Error('Draft not confirmed.');
       pending.length = 0;
-      link.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/tree/' + data.branch;
-      link.hidden = false;
+      setDraft(data.branch,data.commit);
+      if (get('validate')) get('validate').disabled = false;
       output.textContent = 'Draft saved. No content published.' + (data.audited ? '' : ' Audit record unavailable.');
     } catch (error) {
       output.textContent = 'Save not confirmed: ' + error.message + ' Check GitHub before retrying.';
