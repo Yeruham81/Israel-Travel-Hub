@@ -40,7 +40,7 @@ test("single-page literal plan does not edit the other matching page", () => {
   assert.throws(() => verifyTextChanges(plan, { pages: unexpected }), /Unexpected rendered text/);
 });
 
-test("shared literal only proposed when all known consumers are selected", () => {
+test("shared data literal only proposed when all matching occurrences are selected", () => {
   const graph = inventory(shared, shared);
   const sources = { [shared]: 'export const guide = { adult: "Adult ₪37" };' };
   assert.throws(() => planTextChanges(base, graph, sources, [change]), /cannot be isolated/);
@@ -106,4 +106,26 @@ test("existing per-page text overrides can be edited, extended and reverted", ()
   assert.ok(third.files[0].content.includes('overrides={{"/b/":"Adult ₪50"}}'));
   assert.equal(third.expected["/a/"][0][0], "Adult ₪37");
   assert.equal(third.expected["/b/"][0][0], "Adult ₪50");
+});
+
+test("independent data values in a shared file do not require unrelated pages to be selected", () => {
+  const graph = inventory(shared, shared);
+  const index = structuredClone(base);
+  index.pages["/b/"][0][0] = "Child ₪21";
+  const sources = { [shared]: 'export const guide = { adult: "Adult ₪37", child: "Child ₪21" };' };
+  const plan = planTextChanges(index, graph, sources, [change]);
+  assert.equal(plan.files[0].content, sources[shared].replace("₪37", "₪40"));
+  assert.equal(plan.expected["/b/"][0][0], "Child ₪21");
+  const indirect = structuredClone(plan.expected);
+  indirect["/b/"][0][0] = "Child ₪40";
+  assert.throws(() => verifyTextChanges(plan, { pages: indirect }), /Unexpected rendered text/);
+});
+
+test("a second matching occurrence on the same page is not silently edited", () => {
+  const graph = inventory(shared, shared);
+  const index = structuredClone(base);
+  index.pages["/a/"].push(["Adult ₪37", "p", "main"]);
+  const sources = { [shared]: 'export const guide = { adult: "Adult ₪37" };' };
+  const changes = [change, { ...change, page: "/b/" }];
+  assert.throws(() => planTextChanges(index, graph, sources, changes), /cannot be isolated/);
 });

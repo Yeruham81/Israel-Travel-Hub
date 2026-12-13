@@ -155,7 +155,8 @@ function validateChange(index, change) {
 /**
  * Produce an in-memory proposal, never write files. The dependency graph is conservative:
  * isolate shared JSX text by route when a subset of known consumers is selected.
- * Shared data is still refused unless every known consumer is selected.
+ * Shared data files may contain independent values; require every matching rendered occurrence
+ * of a data value to be selected, rather than every importing page.
  * An independent static build and exact output comparison are required.
  */
 export function planTextChanges(index, inventory, sources, changes) {
@@ -221,6 +222,18 @@ export function planTextChanges(index, inventory, sources, changes) {
         else overrides.set(page, value);
       }
       patch.next = editorialNode(original, overrides);
+    } else if (patch.kind === "data") {
+      // A file dependency is not evidence that each page displays each data property.
+      // Require all exact rendered occurrences and let the full rebuild detect indirect effects.
+      for (const [page, entries] of Object.entries(index.pages)) {
+        for (const [id, entry] of entries.entries()) {
+          if (normalize(patch.value) !== entry[0]) continue;
+          const edited = expected[page][id][0];
+          if (edited !== normalize(JSON.parse(patch.next))) {
+            throw new Error("Shared data cannot be isolated for the selected occurrences");
+          }
+        }
+      }
     } else if (consumers.some((page) => !chosen.has(page))) {
       if (patch.kind !== "jsx" || !patch.file.startsWith("src/components/")) {
         throw new Error("Shared source cannot be isolated for the selected pages");

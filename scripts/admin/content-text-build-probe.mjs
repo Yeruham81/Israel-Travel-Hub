@@ -8,6 +8,11 @@ import { planTextChanges, verifyTextChanges, editorialStructure } from "./conten
 const page = "/attractions/masada/";
 const file = "src/components/MasadaAttractionPage.tsx";
 const sharedFile = "src/components/HotelCategoryPage.tsx";
+const dataFile = "src/data/airportJourneyGuides.ts";
+const dataPage = "/travel-blog/ben-gurion-airport-to-jerusalem/";
+const dataOriginal =
+  "You can travel from Ben Gurion Airport to Jerusalem by train, taxi, private transfer or bus. The best option depends on your arrival time, luggage and where you're staying.";
+const dataReplacement = "Your best option";
 const sharedOriginal = "A shortlist for your trip";
 const sharedReplacement = "A hotel shortlist for your trip";
 const original = "National park hours";
@@ -46,8 +51,16 @@ if (mode === "--prepare") {
   );
   if (!chosen) throw new Error("No unique shared probe occurrence");
   const sharedEntry = inventory.pages.find((item) => item.path === chosen.page);
+  const dataEntry = inventory.pages.find((item) => item.path === dataPage);
+  if (!dataEntry || (inventory.files[dataFile]?.pages.length || 0) < 2) {
+    throw new Error("Expected a shared data file");
+  }
+  const dataMatches = index.pages[dataPage]
+    .map((item, id) => ({ item, id }))
+    .filter(({ item }) => item[0] === dataOriginal && item[2] === "main");
+  if (dataMatches.length !== 1) throw new Error("Expected unique data text occurrence");
   const sources = {};
-  for (const name of new Set([...entry.files, ...sharedEntry.files])) {
+  for (const name of new Set([...entry.files, ...sharedEntry.files, ...dataEntry.files])) {
     sources[name] = await readFile(name, "utf8");
   }
   const matches = index.pages[page]
@@ -57,9 +70,16 @@ if (mode === "--prepare") {
   const plan = planTextChanges(index, inventory, sources, [
     { page, id: matches[0].id, original, replacement },
     { page: chosen.page, id: chosen.id, original: sharedOriginal, replacement: sharedReplacement },
+    {
+      page: dataPage,
+      id: dataMatches[0].id,
+      original: "The best option",
+      replacement: dataReplacement,
+    },
   ]);
   if (
-    plan.files.length !== 2 ||
+    plan.files.length !== 3 ||
+    !plan.files.some((patch) => patch.file === dataFile) ||
     !plan.files.some((patch) => patch.file === file) ||
     !plan.files.some(
       (patch) => patch.file === sharedFile && patch.content.includes("EditorialPageText"),

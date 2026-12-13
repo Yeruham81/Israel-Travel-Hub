@@ -281,11 +281,14 @@ jobs:
           probe="$(mktemp -d)"
           source="src/components/MasadaAttractionPage.tsx"
           shared_source="src/components/HotelCategoryPage.tsx"
+          data_source="src/data/airportJourneyGuides.ts"
           cp "$source" "$probe/original"
           cp "$shared_source" "$probe/shared-original"
+          cp "$data_source" "$probe/data-original"
           restore_probe() {
             cp "$probe/original" "$source"
             cp "$probe/shared-original" "$shared_source"
+            cp "$probe/data-original" "$data_source"
             if [[ -d "$probe/dist" ]]; then
               rm -rf -- dist
               mv "$probe/dist" dist

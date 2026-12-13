@@ -101,3 +101,15 @@ duplicate or invalid override keys are not accepted as editable source.
 The CI-only real-build probe now prepares a second edit from the first rebuilt site's index,
 rebuilds again and checks the complete expected text and original structure fingerprints.
 Shared data isolation and admin persistence are still not implemented.
+
+## Phase 4e — independent values in shared data files
+
+The planner no longer requires every importing route to be selected for a direct string-valued
+data property. Instead it requires all exact matching indexed occurrences to have the requested
+replacement, even when several occurrences are on one page. Unrelated data values can therefore
+be edited in shared files, subject to the exact full-site rebuild and structure verification.
+A real-build probe changes an introductory phrase in the shared airport journey guide data,
+in addition to the existing JSX tests, and restores the file afterward. A truly shared data
+value with unselected matching occurrences remains blocked; no context-dependent module
+mutation or unsafe data cloning is introduced. Indirect rendering effects still require the
+candidate rebuild; this planner must not be used alone as a write authorization boundary.
