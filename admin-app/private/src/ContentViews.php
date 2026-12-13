@@ -6,6 +6,7 @@ use RuntimeException;
 
 require_once __DIR__.'/SeoInventory.php';
 require_once __DIR__.'/SeoPublish.php';
+require_once __DIR__.'/ContentSourceViews.php';
 
 function content_valid_date(mixed $value): bool {
     return is_string($value) && preg_match('/^\d{4}-\d{2}-\d{2}$/D',$value)===1 &&
@@ -146,6 +147,10 @@ function render_content(array $user): void {
         return;
     }
     $categories=seo_categories(array_column($all,'path'));$filters=content_filters($_GET,$categories);
+    if (array_key_exists('edit',$_GET)) {
+        render_content_source($user,$all,$_GET,dirname(__DIR__),seo_webroot());
+        return;
+    }
     $rows=content_matching_rows($all,$filters);
     $counts=content_review_counts($all,$filters);
     $cards=[
@@ -185,6 +190,7 @@ function render_content(array $user): void {
             <a href="<?=escape($nav(['sort'=>$key,'dir'=>$next]))?>"><?=escape($label)?><?=$active?($filters['dir']==='asc'?' ↑':' ↓'):''?></a>
           </th>
         <?php endforeach; ?>
+        <th scope="col">Actions</th>
       </tr></thead><tbody>
         <?php foreach ($rows as $row): $indicator=content_review_indicator($row['reviewed_age']); ?>
           <tr><td class="content-status-cell">
@@ -198,9 +204,9 @@ function render_content(array $user): void {
                 <?php if ($key!=='published'): ?><small class="content-date-age"><?=escape(content_age_label($row[$key.'_age']))?></small><?php endif; ?>
               <?php endif; ?>
             </td>
-          <?php endforeach; ?></tr>
+          <?php endforeach; ?><td><a href="<?=escape($nav(['edit'=>$row['path']]))?>">Edit</a></td></tr>
         <?php endforeach; ?>
-        <?php if (!$rows): ?><tr><td colspan="6" class="empty-state">No matching pages.</td></tr><?php endif; ?>
+        <?php if (!$rows): ?><tr><td colspan="7" class="empty-state">No matching pages.</td></tr><?php endif; ?>
       </tbody></table></div>
     </section><?php
 }

@@ -43,8 +43,8 @@ async function allRouteFiles(dir) {
 }
 
 /** Static HTML pages, excluding API endpoints, layouts, parameters and redirect-only routes. */
-export async function collectSitemapPaths(dir = routesDir) {
-  const paths = new Set();
+export async function collectSitemapRoutes(dir = routesDir) {
+  const paths = new Map();
   for (const file of await allRouteFiles(dir)) {
     if (path.basename(file) === "__root.tsx") continue;
     // The Travel Blog layout shares the index route URL but has no document of its own.
@@ -65,9 +65,15 @@ export async function collectSitemapPaths(dir = routesDir) {
       continue;
     const canonicalPath = normalizePath(route);
     if (paths.has(canonicalPath)) throw new Error("Duplicate sitemap route: " + canonicalPath);
-    paths.add(canonicalPath);
+    paths.set(canonicalPath, file);
   }
-  return [...paths].sort((a, b) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b, "en")));
+  return [...paths]
+    .sort(([a], [b]) => (a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b, "en")))
+    .map(([canonicalPath, file]) => ({ path: canonicalPath, file }));
+}
+
+export async function collectSitemapPaths(dir = routesDir) {
+  return (await collectSitemapRoutes(dir)).map((route) => route.path);
 }
 
 export function normalizeOrigin(value) {

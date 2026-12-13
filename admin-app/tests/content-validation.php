@@ -71,4 +71,127 @@ check($filter(['date_type'=>'updated','age'=>'unknown'])['age']==='','Unknown is
 check($filter(['date_type'=>['bad'],'age'=>['bad']])['age']==='','Malformed filter rejected');
 check(content_review_counts($fixtureRows,$filter(['category'=>'attractions','date_type'=>'updated','age'=>'recent']))===['recent'=>2,'approaching'=>1,'overdue'=>1,'unknown'=>1],'Review cards respect search/category but not age selection');
 check(role_allows('owner','content')&&role_allows('admin','content')&&!role_allows('viewer','content')&&!role_allows('editor','content'),'Content permissions');
-echo "Content date validation passed\n";
+// Read-only source selection: canonical page, deployment commit and per-page file scope.
+$sourcePaths=['/','/attractions/masada/'];
+$home='src/routes/index.tsx';$masada='src/routes/attractions.masada.tsx';$shared='src/components/Guide.tsx';
+$source=['version'=>1,'commit'=>$sha,'pages'=>[
+    '/'=>['route'=>$home,'files'=>[$home,$shared,'src/data/generated/guide-directory.ts']],
+    '/attractions/masada/'=>['route'=>$masada,'files'=>[$masada,$shared]],
+],'files'=>[$home=>['kind'=>'route','count'=>1],$masada=>['kind'=>'route','count'=>1],$shared=>['kind'=>'component','count'=>2]]];
+$select=static fn($page,$file=null,$snapshot=null)=>\ITH\Admin\content_source_selection($snapshot??$source,$sha,$sourcePaths,$page,$file);
+check($select('/')['file']===$home,'Default source route');
+check($select('/',$shared)['options'][$shared]['count']===2,'Shared source warning count');
+check(!isset($select('/')['options']['src/data/generated/guide-directory.ts']),'Generated source excluded');
+foreach ([['/',$masada],['/','../../config.php'],['/',['bad']],['/api/quote-request/',null],['/unknown/',null],['/',null,array_replace($source,['commit'=>str_repeat('b',40)])]] as $args) {
+    $rejected=false;try {$select(...$args);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Invalid source selection rejected');
+}
+check(\ITH\Admin\content_source_url($sha,$home)==='https://raw.githubusercontent.com/Yeruham81/Israel-Travel-Hub/'.$sha.'/'.$home,'Immutable source URL');
+foreach (['src/routes/api.quote-request.ts','src/routes/__root.tsx','src/data/../config.ts','admin-app/private/config.php','src/data/example.server.ts'] as $bad) check(!\ITH\Admin\content_source_path($bad),'Unsafe source path rejected');
+$root=sys_get_temp_dir().'/ith-content-source-'.bin2hex(random_bytes(8));mkdir($root);
+try {
+    $html='<html><script>alert(1)</script><textarea></textarea></html>';
+    file_put_contents($root.'/index.html',$html);
+    check(\ITH\Admin\content_source_html($root,$sourcePaths,'/')===$html,'Published HTML read as text');
+    check(!str_contains(\ITH\Admin\escape($html),'<script>'),'Source code escaped');
+    $rejected=false;try {\ITH\Admin\content_source_html($root,$sourcePaths,'/../');}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Unsafe HTML path rejected');
+} finally {unlink($root.'/index.html');rmdir($root);}
+$textIndex=['version'=>1,'commit'=>$sha,'pages'=>[
+    '/'=>[['Adult ₪37','p','main'],['Hours 08:00','p','main']],
+    '/attractions/masada/'=>[['Adult ₪37','td','main'],['Child ₪21','td','main'],['₪37 and ₪37','p','shared']],
+]];
+$valid=\ITH\Admin\content_text_validate($textIndex,$sha,$sourcePaths);
+$result=\ITH\Admin\content_text_matches($valid,'/','0','₪37');
+check(count($result['matches'])===3&&$result['occurrences']===4,'All indexed matching occurrences counted');
+check($result['matches'][1]['after']==='Child ₪21','Match context preserved');
+foreach ([['/','0','missing'],['/','999','₪37'],['/unknown/','0','₪37']] as $args) {
+    $rejected=false;try {\ITH\Admin\content_text_matches($valid,...$args);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Invalid match input rejected');
+}
+$rejected=false;try {\ITH\Admin\content_text_validate($valid,str_repeat('b',40),$sourcePaths);}catch(RuntimeException $e){$rejected=true;}
+check($rejected,'Stale text inventory rejected');
+$groups=[['id'=>0,'original'=>'₪37','replacement'=>'₪40','scope'=>'current','pages'=>['/']]];
+$plan=\ITH\Admin\content_draft_plan($valid,'/',$groups);
+check($plan['changes']===[['page'=>'/','id'=>0,'original'=>'₪37','replacement'=>'₪40']],'Current draft isolates selected occurrence');
+check(\ITH\Admin\content_draft_allowed(['role'=>'owner'])&&!\ITH\Admin\content_draft_allowed(['role'=>'admin']),'Owner only draft permission');
+foreach ([
+    [array_replace($groups[0],['pages'=>['/','/unknown/']])],
+    [array_replace($groups[0],['scope'=>'all'])],
+    [array_replace($groups[0],['scope'=>'all','pages'=>$sourcePaths])],
+    [$groups[0],$groups[0]],
+] as $bad) {
+    $rejected=false;try {\ITH\Admin\content_draft_plan($valid,'/',$bad);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Invalid, incomplete, ambiguous or overlapping draft rejected');
+}
+$calls=[];$newCommit=str_repeat('c',40);$newTree=str_repeat('d',40);$id=str_repeat('e',32);
+$request=static function(string $method,string $endpoint,?array $body=null) use (&$calls,$sha,$newTree,$newCommit,$id):array {
+    $calls[]=[$method,$endpoint,$body];
+    return match($method.' '.$endpoint) {
+        'GET /git/ref/heads/main'=>['object'=>['sha'=>$sha]],
+        'GET /git/commits/'.$sha=>['tree'=>['sha'=>str_repeat('b',40)]],
+        'POST /git/trees'=>['sha'=>$newTree],
+        'POST /git/commits'=>['sha'=>$newCommit],
+        'POST /git/refs'=>['ref'=>'refs/heads/content-draft/'.$id,'object'=>['sha'=>$newCommit]],
+        default=>throw new RuntimeException('Unexpected API request'),
+    };
+};
+$saved=\ITH\Admin\content_draft_commit($plan,$id,$request,static fn()=>$sha);
+check($saved['commit']===$newCommit&&$saved['branch']==='content-draft/'.$id,'Draft branch creation confirmed');
+check(count($calls)===6&&$calls[2][2]['tree'][0]['path']==='content-drafts/request.json','Only fixed draft JSON written');
+check(json_decode($calls[2][2]['tree'][0]['content'],true)===$plan,'Exact validated draft stored');
+check($calls[5][2]['ref']==='refs/heads/content-draft/'.$id,'No MAIN ref update');
+$calls=[];$rejected=false;
+try {\ITH\Admin\content_draft_commit($plan,$id,$request,static fn()=>str_repeat('f',40));}catch(RuntimeException $e){$rejected=true;}
+check($rejected&&count($calls)===1,'Stale deployment rejects before any write');
+$identity=['branch'=>'content-draft/'.$id,'commit'=>$newCommit,'base'=>$sha];
+$title='Content draft '.$identity['branch'].' @ '.$newCommit;
+$run=['id'=>123,'display_title'=>$title,'head_sha'=>$sha,'head_branch'=>'main','event'=>'workflow_dispatch','status'=>'completed','conclusion'=>'success'];
+check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run]])['conclusion']==='success','Exact draft run identified');
+foreach (['head_sha'=>str_repeat('f',40),'display_title'=>'wrong','event'=>'push','head_branch'=>'other'] as $key=>$value) {
+    check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[array_replace($run,[$key=>$value])]])['status']==='not_found','Unrelated run ignored');
+}
+$calls=[];
+$validationRequest=static function(string $method,string $endpoint,?array $body=null) use (&$calls,$sha):array {
+    $calls[]=[$method,$endpoint,$body];
+    return match($method.' '.$endpoint) {
+        'GET /git/ref/heads/main'=>['object'=>['sha'=>$sha]],
+        'GET /actions/workflows/validate-content-draft.yml/runs?branch=main&event=workflow_dispatch&per_page=100'=>['workflow_runs'=>[]],
+        'POST /actions/workflows/validate-content-draft.yml/dispatches'=>[],
+        default=>throw new RuntimeException('Unexpected validation request'),
+    };
+};
+$status=\ITH\Admin\content_draft_validation($identity,true,$validationRequest,static fn()=>$sha);
+check($status['status']==='requested'&&$calls[2][2]===['ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$newCommit]],'Dispatch pinned to MAIN and exact draft SHA');
+$calls=[];$rejected=false;
+try {\ITH\Admin\content_draft_validation($identity,true,$validationRequest,static fn()=>str_repeat('f',40));}catch(RuntimeException $e){$rejected=true;}
+check($rejected&&count($calls)===2,'Stale draft cannot dispatch');
+$approved=['fresh'=>true,'status'=>'completed','conclusion'=>'success','run_id'=>123];
+$review=\ITH\Admin\content_review_plan($identity,$approved,'123');
+check($review===['ref'=>'main','inputs'=>['draft_branch'=>$identity['branch'],'draft_sha'=>$newCommit,'validation_run_id'=>'123']],'Review pinned to verified draft and run');
+foreach ([
+    [array_replace($approved,['fresh'=>false]),'123'],
+    [array_replace($approved,['conclusion'=>'failure']),'123'],
+    [array_replace($approved,['status'=>'in_progress']),'123'],
+    [$approved,'124'],
+    [$approved,'123;echo bad'],
+] as [$bad,$runId]) {
+    $rejected=false;try {\ITH\Admin\content_review_plan($identity,$bad,$runId);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Unverified or stale review rejected');
+}
+$reviewRun=array_replace($run,['display_title'=>'Content review '.$identity['branch'].' @ '.$newCommit]);
+check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run,$reviewRun]],'Content review ')['run_id']===123,'Review lookup uses distinct title');
+check(\ITH\Admin\content_draft_run_status($identity,['workflow_runs'=>[$run]],'Content review ')['status']==='not_found','Validation run cannot count as review');
+echo "Content date, source, text, draft, validation and review checks passed\n";
+
+$receipt=['draftCommit'=>$newCommit,'recordedAt'=>'2026-12-13T10:00:00.000Z','changes'=>[
+    ['page'=>'/','before'=>'Adult ₪37','after'=>'Adult ₪40','tag'=>'p','region'=>'main'],
+]];
+$history=['version'=>1,'commit'=>$sha,'records'=>[$receipt]];
+$current=[['Adult ₪40','p','main'],['Unrelated later edit','p','main']];
+$rows=\ITH\Admin\content_history_rows($history,$sha,'/',$current);
+check(count($rows)===1&&$rows[0]['restoreId']===0,'History identifies exact current text');
+check(\ITH\Admin\content_history_restore_id([['Adult ₪41','p','main']],$receipt['changes'][0])===null,'Changed text cannot be automatically restored');
+check(\ITH\Admin\content_history_restore_id([$current[0],$current[0]],$receipt['changes'][0])===null,'Ambiguous history restore rejected');
+$rejected=false;try {\ITH\Admin\content_history_rows($history,str_repeat('f',40),'/',$current);}catch(RuntimeException $e){$rejected=true;}
+check($rejected,'Stale history rejected');

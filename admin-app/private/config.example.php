@@ -21,6 +21,9 @@ return [
     'github_read_token' => '',
     // Optional separate fine-grained token: this repository only, Contents read/write.
     'github_seo_write_token' => '',
+    // Separate repository-scoped token: Contents write and Actions write (validation dispatch).
+    // Restrict MAIN with GitHub branch protection; the admin adapter never updates MAIN.
+    'github_content_write_token' => '',
     // Optional notifications transport. Reuse a valid Brevo key if desired.
     // Configure only in the private Hostinger config.php, never in the UI/repo.
     // A Brevo-verified sender is required; this alone does not activate alerts.

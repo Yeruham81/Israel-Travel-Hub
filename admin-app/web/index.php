@@ -38,6 +38,18 @@ try {
             exit;
         }
         if (!empty($user['must_change_password']) && !in_array($action,['change_own_password','logout'],true)) redirect('password');
+        if ($action==='save_content_draft') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_draft_action($user,$_POST);
+        }
+        if ($action==='validate_content_draft') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_draft_validation_action($user,$_POST,true);
+        }
+        if ($action==='approve_content_review') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_review_action($user,$_POST);
+        }
         if ($action==='refresh_reports') {
             require_once $privateSrc.'AnalyticsRefresh.php';
             \ITH\Admin\analytics_refresh_action($user);
@@ -78,6 +90,15 @@ try {
         if ($message===null) http_response_code(404);
         echo json_encode($message??['error'=>'Message not found.'],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
         exit;
+    }
+    if (($_GET['page']??null)==='content'&&array_key_exists('text_matches',$_GET)) {
+        require_permission($user,'content');
+        require_once $privateSrc.'ContentViews.php';
+        \ITH\Admin\content_text_endpoint($user,$_GET);
+    }
+    if (($_GET['page']??null)==='content'&&array_key_exists('draft_status',$_GET)) {
+        require_once $privateSrc.'ContentViews.php';
+        \ITH\Admin\content_draft_validation_action($user,$_GET,false);
     }
     $export = $_GET['export'] ?? null;
     if ($export==='affiliate-csv') {

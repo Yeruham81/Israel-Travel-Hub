@@ -64,6 +64,8 @@ jobs:
           php admin-app/tests/security-integrity-validation.php
           php admin-app/tests/security-environment-validation.php
           php admin-app/tests/security-monitor-validation.php
+      - name: Test local content editor behavior
+        run: node --test admin-app/tests/content-editor.test.mjs
       - name: Validate the canonical airport fare registry
         run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates
@@ -413,6 +415,25 @@ jobs:
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content" "$url?page=content"
           grep -q '<h1>Content</h1>' "$tmp/content"
           grep -q 'Last reviewed' "$tmp/content"
+          grep -q '<th scope="col">Actions</th>' "$tmp/content"
+          grep -q 'edit=%2F">Edit</a>' "$tmp/content"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-html" "$url?page=content&edit=%2F&view=html"
+          grep -q 'Published HTML' "$tmp/content-html"
+          grep -q 'readonly>&lt;html&gt;' "$tmp/content-html"
+          grep -q '&lt;h1&gt;Fixture heading&lt;/h1&gt;' "$tmp/content-html"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-source-unavailable" "$url?page=content&edit=%2F&view=source"
+          grep -q 'Source unavailable' "$tmp/content-source-unavailable"
+          printf '%s' '{"version":1,"commit":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","pages":{"/":[["Fixture heading","h1","main"],["Fixture heading","p","main"]]}}' > "$tmp/private-admin/content-text-snapshot.json"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-text" "$url?page=content&edit=%2F"
+          grep -q 'data-content-editor' "$tmp/content-text"
+          grep -q 'data-text-original>Fixture heading' "$tmp/content-text"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-matches" "$url?page=content&edit=%2F&text_matches=0&fragment=Fixture&commit=$content_sha"
+          grep -q '"occurrences":2' "$tmp/content-matches"
+          test "$(curl -4 -sS -b "$tmp/cookies" -o /dev/null -w '%{http_code}' "$url?page=content&edit=%2F&text_matches=0&fragment=missing&commit=$content_sha")" = 409
+          rm "$tmp/private-admin/content-text-snapshot.json"
+          curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-invalid-page" "$url?page=content&edit=%2Funknown%2F&view=html"
+          grep -q 'Unknown content page' "$tmp/content-invalid-page"
+          ! grep -q 'class="content-source-code"' "$tmp/content-invalid-page"
           ! grep -q 'Dates reflect the deployed GitHub registry' "$tmp/content"
           ! grep -q 'A review covers the whole page' "$tmp/content"
           ! grep -q 'matching pages' "$tmp/content"
@@ -456,7 +477,7 @@ jobs:
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-updated" "$url?page=content&date_type=updated&age=recent"
           grep -Eq 'class="([^"]* )?content-page-count( [^"]*)?">1 page</p>' "$tmp/content-updated"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-overdue" "$url?page=content&date_type=updated&age=overdue"
-          grep -q '<td colspan="6" class="empty-state">No matching pages.</td>' "$tmp/content-overdue"
+          grep -q '<td colspan="7" class="empty-state">No matching pages.</td>' "$tmp/content-overdue"
           curl -4 -fsS -b "$tmp/cookies" -o "$tmp/content-age-csv" "$url?page=content&date_type=updated&age=overdue&export=content-csv"
           test "$(wc -l < "$tmp/content-age-csv")" -eq 1
           # Check the actual row indicator for all recorded review bands, even under update-based filtering.
