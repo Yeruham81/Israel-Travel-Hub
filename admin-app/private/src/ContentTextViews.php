@@ -119,6 +119,13 @@ function render_content_text(array $user,string $page,string $private,string $ro
           <p role="status" data-text-review-status></p>
           <a data-text-review-link hidden target="_blank" rel="noopener noreferrer">View review preparation</a>
           <a data-text-pr-link hidden target="_blank" rel="noopener noreferrer">Review pull requests on GitHub</a>
+          <section data-text-publication hidden>
+            <h3>Publication</h3>
+            <p role="status" data-text-publication-status></p>
+            <button type="button" class="primary" data-text-publish hidden>Publish changes</button>
+            <button type="button" data-text-publish-retry hidden>Retry publication</button>
+            <a data-text-live-link hidden href="<?=escape($page)?>" target="_blank" rel="noopener noreferrer">View published page</a>
+          </section>
         </section>
       <?php endif; ?>
     </div>

@@ -195,3 +195,23 @@ check(\ITH\Admin\content_history_restore_id([['Adult ₪41','p','main']],$receip
 check(\ITH\Admin\content_history_restore_id([$current[0],$current[0]],$receipt['changes'][0])===null,'Ambiguous history restore rejected');
 $rejected=false;try {\ITH\Admin\content_history_rows($history,str_repeat('f',40),'/',$current);}catch(RuntimeException $e){$rejected=true;}
 check($rejected,'Stale history rejected');
+
+$finalRun=['id'=>124,'head_sha'=>$newTree,'head_branch'=>'content-review/'.$id,'event'=>'workflow_dispatch','status'=>'completed','conclusion'=>'success'];
+$final=\ITH\Admin\content_publication_run(['workflow_runs'=>[$finalRun]],$newTree,'content-review/'.$id,'workflow_dispatch');
+check(\ITH\Admin\content_publication_passed($final),'Final validation pinned to candidate');
+foreach (['head_sha'=>$sha,'event'=>'pull_request','head_branch'=>'main'] as $field=>$value) {
+    check(\ITH\Admin\content_publication_run(['workflow_runs'=>[array_replace($finalRun,[$field=>$value])]],$newTree,'content-review/'.$id,'workflow_dispatch')['status']==='not_found','Unrelated publication check rejected');
+}
+$publication=['head'=>$newTree,'ready'=>true,'final'=>$final];
+$publishPlan=\ITH\Admin\content_publication_plan($identity,$publication,$approved,$newTree);
+check($publishPlan['inputs']===['draft_branch'=>$identity['branch'],'draft_sha'=>$newCommit,'validation_run_id'=>'123','review_sha'=>$newTree,'final_run_id'=>'124'],'Publication pinned to both verified runs');
+foreach ([
+    [array_replace($publication,['ready'=>false]),$approved,$newTree],
+    [$publication,array_replace($approved,['fresh'=>false]),$newTree],
+    [$publication,$approved,$sha],
+    [array_replace($publication,['final'=>array_replace($final,['conclusion'=>'failure'])]),$approved,$newTree],
+] as [$badState,$badValidation,$badHead]) {
+    $rejected=false;try {\ITH\Admin\content_publication_plan($identity,$badState,$badValidation,$badHead);}catch(RuntimeException $e){$rejected=true;}
+    check($rejected,'Stale or unverified publication rejected');
+}
+echo "Publication plan checks passed\n";
