@@ -73,7 +73,8 @@ if (mode === "--request") {
     throw new Error("Expected the actual Eilat draft occurrence");
   }
   const otherPages = Object.entries(index.pages).filter(
-    ([url, entries]) => url !== overridePage && entries.some((item) => item[0] === overrideOriginal),
+    ([url, entries]) =>
+      url !== overridePage && entries.some((item) => item[0] === overrideOriginal),
   );
   if (!otherPages.length) throw new Error("Expected shared Expedia summaries");
   const sources = {};

@@ -310,8 +310,7 @@ export function planTextChanges(index, inventory, sources, changes) {
         Object.entries(index.pages).every(([page, entries]) =>
           entries.every(
             (entry, id) =>
-              normalize(patch.value) !== entry[0] ||
-              expected[page][id][0] === normalize(next),
+              normalize(patch.value) !== entry[0] || expected[page][id][0] === normalize(next),
           ),
         );
       if (allSelected) {
