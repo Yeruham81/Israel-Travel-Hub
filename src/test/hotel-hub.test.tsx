@@ -161,8 +161,8 @@ describe("Accommodation booking hub", () => {
     expect(
       screen.getAllByTestId("hotel-style-card").every((card) => card.querySelector("img")),
     ).toBe(true);
-    expect(screen.getByRole("heading", { name: "Plan the rest of your trip" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Frequently asked questions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Plan the Rest of Your Trip" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Frequently Asked Questions" })).toBeInTheDocument();
     expect(neighborhoodGuidesForCity("jerusalem")).toHaveLength(6);
     expect(neighborhoodGuidesForCity("telaviv")).toHaveLength(8);
     expect(hotelCategoryGuides).toHaveLength(9);
@@ -174,7 +174,7 @@ describe("Accommodation booking hub", () => {
     const stylesSection = container.querySelector("#styles")!;
     const bookingTipsSection = container.querySelector("#booking-tips")!;
     const areaGuidesSection = screen.getByTestId("accommodation-area-guides");
-    const faqs = screen.getByRole("heading", { name: "Frequently asked questions" });
+    const faqs = screen.getByRole("heading", { name: "Frequently Asked Questions" });
 
     expect(bookingSection).toHaveAttribute("aria-label", "Search hotels with Booking.com");
     expect(agodaSection).toHaveAttribute("aria-label", "Search hotels with Agoda");

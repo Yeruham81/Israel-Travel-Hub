@@ -157,7 +157,7 @@ describe("private driver page and inquiry", () => {
     const guideSection = screen.getByRole("region", { name: "Related travel guides" });
     expect(guideSection.querySelector("ul")).toHaveClass("grid-cols-2", "lg:grid-cols-3");
     expect(privateDriverFaqs).toHaveLength(6);
-    expect(screen.getByRole("region", { name: "Frequently asked questions" })).toHaveTextContent(
+    expect(screen.getByRole("region", { name: "Frequently Asked Questions" })).toHaveTextContent(
       "How do payment, cancellation and extra hours work?",
     );
     const afterFaq = screen.getByTestId("driver-after-faq-cta");

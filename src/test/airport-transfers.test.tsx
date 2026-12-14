@@ -318,7 +318,7 @@ describe("private Ben Gurion transfers", () => {
     expect(benefits).toHaveTextContent("no extra charges");
     expect(benefits).toHaveTextContent("Flight tracking");
     expect(benefits).toHaveTextContent("Free cancellation up to 24 hours");
-    const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+    const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(faq.querySelectorAll("details")).toHaveLength(8);
     expect(faq).toHaveTextContent("When can I cancel for free?");
     const related = screen.getByRole("region", { name: "Airport arrival and transport guides" });

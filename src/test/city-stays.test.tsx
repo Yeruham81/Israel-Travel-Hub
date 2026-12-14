@@ -470,7 +470,7 @@ describe.each([
       within(local as HTMLElement).getByRole("heading", { name: `Explore more around ${g.city}` }),
     ).toBeInTheDocument();
     expect(
-      within(planning as HTMLElement).getByRole("heading", { name: "Plan the rest of your trip" }),
+      within(planning as HTMLElement).getByRole("heading", { name: "Plan the Rest of Your Trip" }),
     ).toBeInTheDocument();
     expect(local.querySelectorAll("a img")).toHaveLength(6);
     expect(planning.querySelectorAll("a img")).toHaveLength(6);

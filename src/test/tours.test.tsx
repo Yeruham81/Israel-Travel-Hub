@@ -351,7 +351,7 @@ describe("tours hub and SEO category pages", () => {
     expect(
       within(cruise).getByRole("navigation", { name: "Shore excursions by port" }),
     ).toBeInTheDocument();
-    const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+    const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(
       within(faq).getAllByText("What's the difference between a guided tour and a private driver?"),
     ).toHaveLength(1);

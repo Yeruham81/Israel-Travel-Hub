@@ -39,7 +39,7 @@ afterEach(() => {
 describe("approved sharing coverage", () => {
   it("renders the panel for a successful editorial leaf", async () => {
     render(<PageContentSharePanel />);
-    expect(await screen.findByRole("region", { name: "Share this page" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Share This Page" })).toBeInTheDocument();
   });
   it.each([
     path,
@@ -81,17 +81,17 @@ describe("approved sharing coverage", () => {
   it.each(["pending", "error", "notFound"])("omits a leaf with %s status", (status) => {
     route.matches[0]!.status = status;
     render(<PageContentSharePanel />);
-    expect(screen.queryByRole("region", { name: "Share this page" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Share This Page" })).toBeNull();
   });
 
   it("omits a 404 caught by a parent and a flagged not-found leaf", () => {
     route.location.pathname = "/travel-blog/missing-page/";
     const view = render(<PageContentSharePanel />);
-    expect(screen.queryByRole("region", { name: "Share this page" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Share This Page" })).toBeNull();
     route.location.pathname = path;
     route.matches[0]!._notFound = true;
     view.rerender(<PageContentSharePanel />);
-    expect(screen.queryByRole("region", { name: "Share this page" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Share This Page" })).toBeNull();
   });
 });
 

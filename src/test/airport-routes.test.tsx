@@ -193,7 +193,7 @@ describe("four dedicated airport transfer routes", () => {
       expect(
         screen.getByRole("link", { name: /Ben Gurion Airport to .* transport guide/ }),
       ).toHaveAttribute("href", expect.stringMatching(/\/travel-blog\/ben-gurion-airport-to-/));
-      const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+      const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
       expect(faq.querySelectorAll("details")).toHaveLength(6);
       expect(faq).toHaveTextContent("Where will I meet my driver at Ben Gurion Airport?");
       expect(faq).toHaveTextContent("How can I pay for my transfer?");

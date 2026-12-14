@@ -69,13 +69,13 @@ describe("hotel and neighborhood guide navigation", () => {
       name: `Explore more around ${stayGuideGroups[region].name}`,
     });
     const onwardTitle = within(wrapper).getByRole("heading", {
-      name: "Plan the rest of your trip",
+      name: "Plan the Rest of Your Trip",
     });
     expect(
       localTitle.compareDocumentPosition(onwardTitle) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      within(wrapper).getAllByRole("heading", { name: "Plan the rest of your trip" }),
+      within(wrapper).getAllByRole("heading", { name: "Plan the Rest of Your Trip" }),
     ).toHaveLength(1);
     expect(container.textContent).not.toContain("More ways to plan your stay");
   });
