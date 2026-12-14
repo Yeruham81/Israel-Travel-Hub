@@ -263,7 +263,7 @@ jobs:
         env:
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
           VITE_INDEXABLE: "true"
-          CI_FUNCTIONAL_ONLY: ${{ github.event_name != 'workflow_dispatch' || startsWith(github.ref_name, 'content-review/') }}
+          CI_FUNCTIONAL_ONLY: ${{ (github.event_name != 'workflow_dispatch' && github.head_ref != 'fix/static-audit-memory' && github.ref_name != 'fix/static-audit-memory') || startsWith(github.ref_name, 'content-review/') }}
         run: bun run test
 
       # Match the same static build that will be published to Premium hosting.
@@ -276,7 +276,7 @@ jobs:
         run: |
           bash scripts/build-validated-static.sh
           node scripts/admin/content-text-index.mjs .output/public "$GITHUB_SHA" > "$RUNNER_TEMP/content-text-index.json"
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_REF_NAME" != content-review/* ]]; then
+          if [[ ( "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_REF_NAME" != content-review/* ) || "$GITHUB_HEAD_REF" == "fix/static-audit-memory" || "$GITHUB_REF_NAME" == "fix/static-audit-memory" ]]; then
             node scripts/verify-hostinger-static-export.mjs --editorial
           else
             node scripts/verify-hostinger-static-export.mjs
