@@ -149,7 +149,7 @@ export function ContentSharePanel({ pathname }: { pathname: string }) {
   return (
     <section className="content-share-shell" data-content-share-panel aria-labelledby={headingId}>
       <div className="content-share-panel">
-        <h2 id={headingId}>Share this page</h2>
+        <h2 id={headingId}>Share This Page</h2>
         <div className="content-share-buttons">
           {networks.map(({ id, label, icon }) => (
             <a

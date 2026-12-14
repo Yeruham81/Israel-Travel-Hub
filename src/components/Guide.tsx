@@ -358,7 +358,7 @@ export function FaqList({
   return (
     <section id="faq" aria-labelledby="faq-h" className={compact ? "mt-9" : "mt-14"}>
       <h2 id="faq-h" className={compact ? "text-2xl font-semibold" : "text-3xl"}>
-        Frequently asked questions
+        Frequently Asked Questions
       </h2>
       {groups?.length ? (
         <div className="mt-5 space-y-7">
@@ -605,6 +605,7 @@ export function RelatedLinks({
   maxPhotoCards?: number;
   descriptionLines?: 2 | 3;
 }) {
+  const heading = title === "Plan the rest of your trip" ? "Plan the Rest of Your Trip" : title;
   // Use the same licensed, locally stored guide photographs as the taxi and Shabbat
   // recommendation cards. Only explicitly selected related links are illustrated.
   // Keep service/directory links as compact secondary navigation rather than dropping them.
@@ -633,7 +634,7 @@ export function RelatedLinks({
     if (!pictured.length && !remaining.length) return null;
     return (
       <section aria-label={title} className="mt-12" data-testid="stay-trip-planning">
-        <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{heading}</h2>
         {pictured.length > 0 && (
           <ul
             className={
@@ -847,7 +848,7 @@ export function RelatedLinks({
 
   return (
     <section aria-label={title} className="mt-12">
-      <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{heading}</h2>
       {guideSection ? (
         <ul
           className={

@@ -710,7 +710,7 @@ export function StayTripLinks({
       {onward.length > 0 && (
         <section id="trip-planning" aria-labelledby="stay-planning-h" className="scroll-mt-32">
           <h2 id="stay-planning-h" className="text-2xl font-bold sm:text-3xl">
-            Plan the rest of your trip
+            Plan the Rest of Your Trip
           </h2>
           {renderCards(
             onward,

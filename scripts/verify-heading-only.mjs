@@ -6,6 +6,11 @@ import { JSDOM } from "jsdom";
 import { primaryHeadingText } from "../src/lib/primary-heading-case.ts";
 
 const headings = "h1,h2,h3,h4,h5,h6";
+const reviewedSharedH2 = new Map([
+  ["Frequently asked questions", "Frequently Asked Questions"],
+  ["Share this page", "Share This Page"],
+  ["Plan the rest of your trip", "Plan the Rest of Your Trip"],
+]);
 const excluded =
   "nav,aside,footer,dialog,[role=dialog],[hidden],[aria-hidden=true],[inert],.sr-only";
 const caseKey = (text) => text.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
@@ -122,6 +127,15 @@ function audit(before, after) {
     const beforeTitle = primary[0].text;
     const afterTitle = result.changes.find((entry) => entry.tag === "h1")?.after ?? beforeTitle;
     assert.equal(afterTitle, primaryHeadingText(beforeTitle), page + ": unreviewed H1 casing");
+    for (const [beforeTitle, afterTitle] of reviewedSharedH2) {
+      const expected = result.inventory.filter(
+        (entry) => entry.tag === "h2" && entry.text === beforeTitle,
+      ).length;
+      const actual = result.changes.filter(
+        (entry) => entry.tag === "h2" && entry.before === beforeTitle && entry.after === afterTitle,
+      ).length;
+      assert.equal(actual, expected, page + ": missing reviewed shared H2: " + beforeTitle);
+    }
     changes.push(...result.changes);
     for (const entry of result.inventory) {
       const key = JSON.stringify(entry);
