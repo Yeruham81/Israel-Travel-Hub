@@ -4,6 +4,8 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { services, homeGuideCards } from "@/routes/index";
+import { eilatSite } from "@/data/eilatSite";
+import { caesareaSite } from "@/data/caesareaSite";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { homeCardSrcSet } from "@/lib/home-card-variants";
 import { attractionSrcSet } from "@/lib/attraction-variants";
@@ -341,7 +343,23 @@ describe("home mobile performance optimizations", () => {
     expect(homepage).toContain("benGurionApronPhotoMobile");
   });
 
-  it("provides responsive candidates for all 30 homepage card placements without replacing the canonical image", () => {
+  it("moves Eilat’s waterfront image to accommodation and replaces its attraction tile with Caesarea", () => {
+    const stays = services.find((service) => service.id === "accommodation")!.cards;
+    const attractions = services.find((service) => service.id === "attractions")!.cards;
+    const eilat = stays.find((card) => card.to === "/accommodation/eilat/")!;
+    expect(eilat.img).toEqual(eilatSite.hero);
+    expect(guideHeroPhotoForPath(String(eilat.to)) ?? eilat.img).toEqual(eilatSite.hero);
+    expect(attractions).toHaveLength(6);
+    expect(attractions.some((card) => card.to === "/attractions/eilat/")).toBe(false);
+    expect(attractions.at(-1)).toEqual({
+      label: "Caesarea",
+      to: "/attractions/caesarea/",
+      img: caesareaSite.hero,
+    });
+    expect(guideHeroPhotoForPath("/attractions/caesarea/")).toEqual(caesareaSite.hero);
+  });
+
+  it("provides responsive candidates for homepage raster cards without replacing the canonical image", () => {
     const sources = [
       ...services.flatMap((service) =>
         service.cards.map((card) =>
@@ -356,10 +374,11 @@ describe("home mobile performance optimizations", () => {
     expect(new Set(sources).size).toBe(30);
     for (const src of sources) {
       expect(src).toBeTruthy();
-      if (src === "/images/attractions/eilat-at-dusk.webp") {
-        const candidates = attractionSrcSet(src);
-        expect(candidates).toMatch(/448w/);
-        expect(candidates).toMatch(/755w/);
+      if (src === caesareaSite.hero.src) {
+        // The established destination hero is a self-contained SVG image.
+        expect(src).toMatch(/\.svg$/);
+        expect(read(`public${src}`)).toContain("data:image/webp;base64,");
+        expect(bytes(`public${src}`)).toBeLessThan(140000);
         continue;
       }
       const candidates = homeCardSrcSet(src!);
