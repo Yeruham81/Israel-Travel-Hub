@@ -14,6 +14,11 @@ const dataPage = "/travel-blog/ben-gurion-airport-to-jerusalem/";
 const dataOriginal =
   "You can travel from Ben Gurion Airport to Jerusalem by train, taxi, private transfer or bus. The best option depends on your arrival time, luggage and where you're staying.";
 const dataReplacement = "Your best option";
+const overrideFile = "src/data/editorialDataOverrides.ts";
+const overridePage = "/accommodation/eilat/";
+const overrideOriginal =
+  "Explore other properties for your dates. Check the map, country and exact accommodation type before choosing a room.";
+const overrideReplacement = overrideOriginal.replace("choosing", "booking");
 const sharedOriginal = "A shortlist for your trip";
 const sharedReplacement = "A hotel shortlist for your trip";
 const original = "National park hours";
@@ -60,8 +65,24 @@ if (mode === "--request") {
     .map((item, id) => ({ item, id }))
     .filter(({ item }) => item[0] === dataOriginal && item[2] === "main");
   if (dataMatches.length !== 1) throw new Error("Expected unique data text occurrence");
+  const overrideEntry = inventory.pages.find((item) => item.path === overridePage);
+  const overrideMatches = index.pages[overridePage]
+    .map((item, id) => ({ item, id }))
+    .filter(({ item }) => item[0] === overrideOriginal && item[2] === "main");
+  if (overrideMatches.length !== 1 || !overrideEntry?.files.includes(overrideFile)) {
+    throw new Error("Expected the actual Eilat draft occurrence");
+  }
+  const otherPages = Object.entries(index.pages).filter(
+    ([url, entries]) => url !== overridePage && entries.some((item) => item[0] === overrideOriginal),
+  );
+  if (!otherPages.length) throw new Error("Expected shared Expedia summaries");
   const sources = {};
-  for (const name of new Set([...entry.files, ...sharedEntry.files, ...dataEntry.files])) {
+  for (const name of new Set([
+    ...entry.files,
+    ...sharedEntry.files,
+    ...dataEntry.files,
+    ...overrideEntry.files,
+  ])) {
     sources[name] = await readFile(name, "utf8");
   }
   const matches = index.pages[page]
@@ -77,10 +98,18 @@ if (mode === "--request") {
       original: "The best option",
       replacement: dataReplacement,
     },
+    {
+      page: overridePage,
+      id: overrideMatches[0].id,
+      original: overrideOriginal,
+      replacement: overrideReplacement,
+    },
   ];
   const plan = planDraft(index, inventory, sources, { version: 1, baseCommit: commit, changes });
   if (
-    plan.files.length !== 3 ||
+    plan.files.length !== 4 ||
+    !plan.files.some((patch) => patch.file === overrideFile) ||
+    plan.files.some((patch) => patch.file === "src/data/registry.ts") ||
     !plan.files.some((patch) => patch.file === dataFile) ||
     !plan.files.some((patch) => patch.file === file) ||
     !plan.files.some(
@@ -106,8 +135,15 @@ if (mode === "--request") {
   if (matches.length !== 1) throw new Error("Expected unique route-specific text override");
   const chosen = matches[0];
   const entry = inventory.pages.find((item) => item.path === chosen.page);
+  const dataEntry = inventory.pages.find((item) => item.path === overridePage);
+  const dataMatches = index.pages[overridePage]
+    .map((item, id) => ({ item, id }))
+    .filter(({ item }) => item[0] === overrideReplacement && item[2] === "main");
+  if (dataMatches.length !== 1 || !dataEntry) throw new Error("Expected the isolated Eilat text");
   const sources = {};
-  for (const name of entry.files) sources[name] = await readFile(name, "utf8");
+  for (const name of new Set([...entry.files, ...dataEntry.files])) {
+    sources[name] = await readFile(name, "utf8");
+  }
   const changes = [
     {
       page: chosen.page,
@@ -115,13 +151,23 @@ if (mode === "--request") {
       original: sharedReplacement,
       replacement: "A revised hotel shortlist for your trip",
     },
+    {
+      page: overridePage,
+      id: dataMatches[0].id,
+      original: overrideReplacement,
+      replacement: overrideOriginal,
+    },
   ];
   const plan = planDraft(index, inventory, sources, { version: 1, baseCommit: commit, changes });
-  if (plan.files.length !== 1 || plan.files[0].file !== sharedFile) {
+  if (
+    plan.files.length !== 2 ||
+    !plan.files.some((patch) => patch.file === sharedFile) ||
+    !plan.files.some((patch) => patch.file === overrideFile)
+  ) {
     throw new Error("Unexpected repeat patch destination");
   }
   await writeFile(capture, JSON.stringify({ plan, baselineStructure }), { mode: 0o600 });
-  await writeFile(sharedFile, plan.files[0].content);
+  for (const patch of plan.files) await writeFile(patch.file, patch.content);
   console.log("Prepared repeat edit for " + chosen.page);
 } else if (mode === "--compare") {
   const { plan, baselineStructure } = JSON.parse(await readFile(capture, "utf8"));

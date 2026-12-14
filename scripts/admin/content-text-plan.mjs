@@ -74,8 +74,57 @@ function editorialNode(original, overrides) {
   );
 }
 
+const dataOverridesFile = "src/data/editorialDataOverrides.ts";
+
+function readDataOverrides(source) {
+  if (source === undefined) return null;
+  const tree = ts.createSourceFile(dataOverridesFile, source, ts.ScriptTarget.Latest, true);
+  if (tree.parseDiagnostics.length || tree.statements.length !== 1) {
+    throw new Error("Invalid editorial data override registry");
+  }
+  const statement = tree.statements[0];
+  if (!ts.isVariableStatement(statement)) throw new Error("Invalid editorial override statement");
+  const declarations = statement.declarationList.declarations;
+  const declaration = declarations[0];
+  if (
+    declarations.length !== 1 ||
+    declaration.name.getText(tree) !== "editorialDataOverrides" ||
+    !declaration.initializer ||
+    !ts.isArrayLiteralExpression(declaration.initializer)
+  ) {
+    throw new Error("Invalid editorial override array");
+  }
+  const rows = new Map();
+  for (const row of declaration.initializer.elements) {
+    if (
+      !ts.isArrayLiteralExpression(row) ||
+      row.elements.length !== 3 ||
+      !row.elements.every(ts.isStringLiteral)
+    ) {
+      throw new Error("Invalid editorial override row");
+    }
+    const [page, original, replacement] = row.elements.map((element) => element.text);
+    const key = JSON.stringify([page, original]);
+    if (
+      !/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(page) ||
+      !original.trim() ||
+      !replacement.trim() ||
+      original === replacement ||
+      rows.has(key)
+    ) {
+      throw new Error("Invalid editorial override value");
+    }
+    rows.set(key, [page, original, replacement]);
+  }
+  return {
+    rows,
+    start: declaration.initializer.getStart(tree),
+    end: declaration.initializer.getEnd(),
+  };
+}
+
 function literalCandidates(file, source, original, page) {
-  if (!allowedFile(file)) return [];
+  if (!allowedFile(file) || file === dataOverridesFile) return [];
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   if (tree.parseDiagnostics.length) throw new Error("Invalid source syntax");
   const candidates = [];
@@ -160,8 +209,8 @@ function validateChange(index, change) {
 /**
  * Produce an in-memory proposal, never write files. The dependency graph is conservative:
  * isolate shared JSX text by route when a subset of known consumers is selected.
- * Shared data files may contain independent values; require every matching rendered occurrence
- * of a data value to be selected, rather than every importing page.
+ * Shared data values can be isolated at supported plain-text render boundaries.
+ * Unmapped or ambiguous changes still fail closed during exact output verification.
  * An independent static build and exact output comparison are required.
  */
 export function planTextChanges(index, inventory, sources, changes) {
@@ -172,6 +221,9 @@ export function planTextChanges(index, inventory, sources, changes) {
   const seen = new Set();
   const patches = new Map();
   const selected = new Map();
+  const dataOverrides = readDataOverrides(sources[dataOverridesFile]);
+  const originalOverrides = [...(dataOverrides?.rows.values() || [])];
+  const touchedOverrides = new Map();
   for (const change of changes) {
     const entry = validateChange(index, change);
     const key = JSON.stringify([change.page, change.id]);
@@ -179,16 +231,29 @@ export function planTextChanges(index, inventory, sources, changes) {
     seen.add(key);
     const page = inventory.pages.find((item) => item.path === change.page);
     if (!page) throw new Error("Unknown source mapping");
+    const previous = originalOverrides.filter(
+      ([url, , value]) => url === change.page && normalize(value) === entry[0],
+    );
+    if (previous.length > 1) throw new Error("Ambiguous existing data override");
+    const original = previous.length ? normalize(previous[0][1]) : entry[0];
     const candidates = page.files.flatMap((file) =>
       typeof sources[file] === "string"
-        ? literalCandidates(file, sources[file], entry[0], change.page)
+        ? literalCandidates(file, sources[file], original, change.page)
         : [],
     );
+    if (
+      previous.length &&
+      (candidates.length !== 1 ||
+        candidates[0].kind !== "data" ||
+        candidates[0].value !== previous[0][1])
+    ) {
+      throw new Error("Existing data override has no unique source");
+    }
     if (candidates.length !== 1) throw new Error("Source literal is missing or ambiguous");
     const candidate = candidates[0];
     const patchKey = JSON.stringify([candidate.file, candidate.start, candidate.end]);
     const next = replacementValue(
-      candidate.value,
+      previous.length ? previous[0][2] : candidate.value,
       change.original,
       change.replacement,
       candidate.kind,
@@ -198,6 +263,14 @@ export function planTextChanges(index, inventory, sources, changes) {
       const updates = existing?.updates || new Map();
       if (updates.has(change.page)) throw new Error("Multiple edits to the same page override");
       updates.set(change.page, next);
+      patches.set(patchKey, { ...candidate, updates });
+    } else if (candidate.kind === "data") {
+      const updates = existing?.updates || new Map();
+      const value = JSON.parse(next);
+      if (updates.has(change.page) && updates.get(change.page) !== value) {
+        throw new Error("Conflicting data edits on one page");
+      }
+      updates.set(change.page, value);
       patches.set(patchKey, { ...candidate, updates });
     } else {
       if (existing && existing.next !== next) throw new Error("Conflicting shared literal edits");
@@ -228,16 +301,39 @@ export function planTextChanges(index, inventory, sources, changes) {
       }
       patch.next = editorialNode(original, overrides);
     } else if (patch.kind === "data") {
-      // A file dependency is not evidence that each page displays each data property.
-      // Require all exact rendered occurrences and let the full rebuild detect indirect effects.
-      for (const [page, entries] of Object.entries(index.pages)) {
-        for (const [id, entry] of entries.entries()) {
-          if (normalize(patch.value) !== entry[0]) continue;
-          const edited = expected[page][id][0];
-          if (edited !== normalize(JSON.parse(patch.next))) {
-            throw new Error("Shared data cannot be isolated for the selected occurrences");
-          }
+      const values = new Set(patch.updates.values());
+      const next = patch.updates.values().next().value;
+      const hasOverrides = originalOverrides.some(([, original]) => original === patch.value);
+      const allSelected =
+        values.size === 1 &&
+        !hasOverrides &&
+        Object.entries(index.pages).every(([page, entries]) =>
+          entries.every(
+            (entry, id) =>
+              normalize(patch.value) !== entry[0] ||
+              expected[page][id][0] === normalize(next),
+          ),
+        );
+      if (allSelected) {
+        patch.next = JSON.stringify(next);
+      } else {
+        if (!dataOverrides) {
+          throw new Error("Shared data cannot be isolated for the selected occurrences");
         }
+        for (const [page, value] of patch.updates) {
+          const mapping = inventory.pages.find((entry) => entry.path === page);
+          if (!mapping?.files.includes(dataOverridesFile)) {
+            throw new Error("Page has no supported data text render boundary");
+          }
+          const overrideKey = JSON.stringify([page, patch.value]);
+          if (touchedOverrides.has(overrideKey) && touchedOverrides.get(overrideKey) !== value) {
+            throw new Error("Conflicting data text overrides");
+          }
+          touchedOverrides.set(overrideKey, value);
+          if (value === patch.value) dataOverrides.rows.delete(overrideKey);
+          else dataOverrides.rows.set(overrideKey, [page, patch.value, value]);
+        }
+        continue;
       }
     } else if (consumers.some((page) => !chosen.has(page))) {
       if (patch.kind !== "jsx" || !patch.file.startsWith("src/components/")) {
@@ -249,6 +345,18 @@ export function planTextChanges(index, inventory, sources, changes) {
     }
     if (!files.has(patch.file)) files.set(patch.file, []);
     files.get(patch.file).push(patch);
+  }
+  if (touchedOverrides.size) {
+    const rows = [...dataOverrides.rows.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([, row]) => row);
+    files.set(dataOverridesFile, [
+      {
+        start: dataOverrides.start,
+        end: dataOverrides.end,
+        next: JSON.stringify(rows),
+      },
+    ]);
   }
   const result = [];
   for (const [file, edits] of files) {

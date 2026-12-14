@@ -150,3 +150,67 @@ test("repeat edits work on the actual formatted source", async () => {
   ]);
   assert.equal(third.expected["/a/"][0][0], "Adult ₪45");
 });
+
+const dataRegistry = "src/data/editorialDataOverrides.ts";
+const emptyRegistry =
+  "export const editorialDataOverrides: ReadonlyArray<readonly [string, string, string]> = [];";
+
+test("shared data can be isolated, edited again, extended and restored", async () => {
+  const graph = inventory(shared, shared);
+  for (const page of graph.pages) page.files.push(dataRegistry);
+  const sources = {
+    [shared]: 'export const guide = { adult: "Adult ₪37" };',
+    [dataRegistry]: emptyRegistry,
+  };
+  const first = planTextChanges(base, graph, sources, [change]);
+  assert.equal(first.files.length, 1);
+  assert.equal(first.files[0].file, dataRegistry);
+  assert.ok(first.files[0].content.includes('["/a/","Adult ₪37","Adult ₪40"]'));
+  assert.equal(first.expected["/b/"][0][0], "Adult ₪37");
+  const formatted = await prettier.format(first.files[0].content, {
+    ...(await prettier.resolveConfig(dataRegistry)),
+    filepath: dataRegistry,
+  });
+  sources[dataRegistry] = formatted;
+  const second = planTextChanges({ ...base, pages: first.expected }, graph, sources, [
+    { ...change, original: "₪40", replacement: "₪45" },
+    { ...change, page: "/b/", replacement: "₪50" },
+  ]);
+  assert.equal(second.files.length, 1);
+  assert.equal(second.files[0].file, dataRegistry);
+  assert.ok(second.files[0].content.includes('["/a/","Adult ₪37","Adult ₪45"]'));
+  assert.ok(second.files[0].content.includes('["/b/","Adult ₪37","Adult ₪50"]'));
+  sources[dataRegistry] = second.files[0].content;
+  const restored = planTextChanges({ ...base, pages: second.expected }, graph, sources, [
+    { ...change, original: "₪45", replacement: "₪37" },
+  ]);
+  assert.ok(!restored.files[0].content.includes('"/a/"'));
+  assert.ok(restored.files[0].content.includes('["/b/","Adult ₪37","Adult ₪50"]'));
+});
+
+test("partial data overrides require an actual mapped render boundary", () => {
+  const graph = inventory(shared, shared);
+  const sources = {
+    [shared]: 'export const guide = { adult: "Adult ₪37" };',
+    [dataRegistry]: emptyRegistry,
+  };
+  assert.throws(
+    () => planTextChanges(base, graph, sources, [change]),
+    /no supported data text render boundary/,
+  );
+});
+
+test("the full rendered comparison still rejects an unintended same-page occurrence", () => {
+  const graph = inventory(shared, shared);
+  for (const page of graph.pages) page.files.push(dataRegistry);
+  const index = structuredClone(base);
+  index.pages["/a/"].push(["Adult ₪37", "p", "main"]);
+  const sources = {
+    [shared]: 'export const guide = { adult: "Adult ₪37" };',
+    [dataRegistry]: emptyRegistry,
+  };
+  const plan = planTextChanges(index, graph, sources, [change]);
+  const actual = structuredClone(plan.expected);
+  actual["/a/"][1][0] = "Adult ₪40";
+  assert.throws(() => verifyTextChanges(plan, { pages: actual }), /Unexpected rendered text/);
+});

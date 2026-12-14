@@ -208,3 +208,15 @@ their actual built contents, requires an identical generated snapshot after the 
 build, and restores only those files to HEAD after all rendered output checks. Any
 unrelated authored modification or generated output difference still fails validation.
 The exported Git patch contains only the verified authored changes.
+
+## Isolating shared data text
+
+The page-specific plain-text registry permits selected-page overrides at shared Guide
+render boundaries without modifying provider records, URLs, IDs, or HTML. Existing
+overrides remain editable and can be removed by restoring their original text.
+The planner preserves direct data-source edits when every occurrence is selected and
+there are no existing overrides. For partial edits it requires the mapped registry;
+the exact full-site rebuild remains mandatory. Data text rendered outside supported
+boundaries, ambiguous source values, or unintended duplicate changes fail closed.
+The real Eilat Expedia summary is included in the isolated draft build probe,
+including restoring its original value on the next build.

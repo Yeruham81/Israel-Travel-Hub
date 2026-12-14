@@ -1,3 +1,4 @@
+import { EditorialDataText } from "@/components/EditorialDataText";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
@@ -280,10 +281,10 @@ export function GuideHeader({
       <GuideHeroLayout
         image={image && <GuideHeroMedia src={image.src} alt={image.alt} srcSet={image.srcSet} />}
       >
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="guide-page-title mt-3">{title}</h1>
+        <p className="eyebrow"><EditorialDataText value={eyebrow} /></p>
+        <h1 className="guide-page-title mt-3"><EditorialDataText value={title} /></h1>
         <div data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
-          {intro}
+          <EditorialDataText value={intro} />
         </div>
         <PageUpdated path={String(crumbs.at(-1)?.to ?? "")} />
       </GuideHeroLayout>
@@ -306,7 +307,7 @@ export function Section({
   return (
     <section id={id} aria-labelledby={`${id}-h`} className={`mt-14 ${className}`}>
       <h2 id={`${id}-h`} className="text-3xl">
-        {title}
+        <EditorialDataText value={title} />
       </h2>
       <div className="prose-guide">{children}</div>
     </section>
@@ -316,7 +317,7 @@ export function Section({
 export function Checklist({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="rounded-xl border bg-card p-5">
-      <h3 className="font-serif text-lg">{title}</h3>
+      <h3 className="font-serif text-lg"><EditorialDataText value={title} /></h3>
       <ul className="mt-2 space-y-1 text-sm">
         {items.map((i) => (
           <li key={i}>✓ {i}</li>
@@ -338,12 +339,12 @@ export function FaqList({
   const renderAnswer = (f: { q: string; a: string }) => (
     <details key={f.q} className="group p-5">
       <summary className="flex cursor-pointer list-none justify-between gap-4 font-semibold">
-        {f.q}
+        <EditorialDataText value={f.q} />
         <span aria-hidden className="text-primary transition-transform group-open:rotate-45">
           +
         </span>
       </summary>
-      <p className="mt-3 leading-relaxed text-foreground">{f.a}</p>
+      <p className="mt-3 leading-relaxed text-foreground"><EditorialDataText value={f.a} /></p>
     </details>
   );
   return (
@@ -479,19 +480,19 @@ export function ProviderCard({ link: l, pageId }: { link: ProviderLink; pageId: 
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {relationshipLabel[l.relationship]} · {l.providerName}
       </p>
-      <h3 className="mt-1 text-2xl">{l.title}</h3>
+      <h3 className="mt-1 text-2xl"><EditorialDataText value={l.title} /></h3>
       {l.relationship === "publisher_operator" && (
         <p className="mt-1 text-sm font-medium text-warning">
           Disclosure: operated by the publisher's local transport business.
         </p>
       )}
-      <p className="mt-2 text-muted-foreground">{l.summary}</p>
+      <p className="mt-2 text-muted-foreground"><EditorialDataText value={l.summary} /></p>
       <p className="mt-3 text-sm">
         <span className="font-medium">Confirm on the offer:</span> {l.confirm.join(", ")}.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <ProviderAction link={l} pageId={pageId} className="btn btn-primary">
-          {l.ctaLabel}
+          <EditorialDataText value={l.ctaLabel} />
         </ProviderAction>
         <p className="text-xs text-muted-foreground">
           {l.url.startsWith("/")
@@ -522,7 +523,7 @@ export function ProviderSection({
       <h2 id={`${id}-h`} className="text-3xl">
         {title}
       </h2>
-      {intro && <p className="mt-2 max-w-3xl text-muted-foreground">{intro}</p>}
+      {intro && <p className="mt-2 max-w-3xl text-muted-foreground"><EditorialDataText value={intro} /></p>}
       <ul className="mt-5 space-y-4">
         {links.map((l) => (
           <ProviderCard key={l.id} link={l} pageId={pageId} />
@@ -933,8 +934,8 @@ export function HubCard({
       className="group flex h-full flex-col rounded-2xl border bg-card p-6 transition-colors hover:border-primary"
     >
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h3 className="mt-2 text-2xl">{title}</h3>
-      <p className="mt-2 flex-1 text-muted-foreground">{text}</p>
+      <h3 className="mt-2 text-2xl"><EditorialDataText value={title} /></h3>
+      <p className="mt-2 flex-1 text-muted-foreground"><EditorialDataText value={text} /></p>
       <span className="mt-4 font-semibold text-primary">{cta} →</span>
     </Link>
   );
@@ -966,12 +967,12 @@ export function HubHeader({
   const content = (
     <>
       {eyebrow && <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{eyebrow}</p>}
-      <h1 className="guide-page-title mt-3 max-w-4xl">{title}</h1>
+      <h1 className="guide-page-title mt-3 max-w-4xl"><EditorialDataText value={title} /></h1>
       <div
         data-guide-intro
         className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground"
       >
-        {intro}
+        <EditorialDataText value={intro} />
       </div>
       {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
     </>
