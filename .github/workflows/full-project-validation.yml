@@ -270,7 +270,7 @@ jobs:
           fi
 
       - name: Prove isolated content edit against all prerendered pages
-        if: github.event_name != 'push' && (github.head_ref == 'feature/content-editor-source-inventory' || github.ref_name == 'feature/content-editor-source-inventory')
+        if: github.event_name != 'push' && (github.head_ref == 'feature/content-editor-shared-data' || github.ref_name == 'feature/content-editor-shared-data')
         env:
           HOSTINGER_STATIC_BUILD: "true"
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
@@ -285,10 +285,13 @@ jobs:
           cp "$source" "$probe/original"
           cp "$shared_source" "$probe/shared-original"
           cp "$data_source" "$probe/data-original"
+          override_source="src/data/editorialDataOverrides.ts"
+          cp "$override_source" "$probe/override-original"
           restore_probe() {
             cp "$probe/original" "$source"
             cp "$probe/shared-original" "$shared_source"
             cp "$probe/data-original" "$data_source"
+            cp "$probe/override-original" "$override_source"
             if [[ -d "$probe/dist" ]]; then
               rm -rf -- dist
               mv "$probe/dist" dist
@@ -311,7 +314,7 @@ jobs:
           import { validReceipt } from "./scripts/admin/content-history.mjs";
           const [file, sha] = process.argv.slice(2);
           const receipt = JSON.parse(readFileSync(file, "utf8"));
-          if (!validReceipt(receipt, sha + ".json") || receipt.changes.length !== 3) throw Error("Invalid probe receipt");
+          if (!validReceipt(receipt, sha + ".json") || receipt.changes.length !== 4) throw Error("Invalid probe receipt");
           JS
           node scripts/admin/content-text-build-probe.mjs --prepare-repeat "$probe/capture.json" "$GITHUB_SHA"
           bash scripts/build-validated-static.sh
