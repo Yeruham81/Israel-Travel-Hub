@@ -35,5 +35,5 @@
 ## Editorial heading capitalization (sitewide)
 
 - Use English Title Case for H1–H6 editorial headings, card titles, navigation group headings, eyebrows and table titles/captions. Capitalize the first and last words and significant words; keep short articles, conjunctions and prepositions lowercase unless at a title boundary. Preserve established brand spelling, acronyms, proper names, punctuation and hyphenation.
-- Use sentence case for FAQ questions, action buttons and links, form and filter labels, table column headers, breadcrumbs, photo captions, prose, consent and system messages. Classify by semantic purpose, not tag alone. Keep editorial title changes independent of URL paths, SEO metadata, link destinations and body text.
+- Use sentence case for FAQ questions, action buttons and links, form and filter labels, table column headers, breadcrumbs, photo captions, verbatim third-party review titles and quotations, prose, consent and system messages. Classify by semantic purpose, not tag alone. Keep editorial title changes independent of URL paths, SEO metadata, link destinations and body text.
 - Use the shared `pageTitleCase` helper for dynamic title text, or author static headings in Title Case. Do not use CSS `text-transform: capitalize` for editorial capitalization.

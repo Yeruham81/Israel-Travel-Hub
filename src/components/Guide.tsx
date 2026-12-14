@@ -990,7 +990,7 @@ export function HubHeader({
       {eyebrow && (
         <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{pageTitleCase(eyebrow)}</p>
       )}
-      <h1 className="guide-page-title mt-3 max-w-4xl">
+      <h1 className="guide-page-title mt-3 max-w-4xl" data-quote-source-title={title}>
         <EditorialDataText value={title} pageHeading />
       </h1>
       <div

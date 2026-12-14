@@ -33,8 +33,9 @@ export function useQuoteSubmission() {
 
   async function submit(request: QuoteRequest) {
     if (sending.current) return;
+    const heading = document.querySelector("main h1");
     const sourceTitle =
-      (document.querySelector("main h1")?.textContent || document.title)
+      (heading?.getAttribute("data-quote-source-title") || heading?.textContent || document.title)
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, 300) || undefined;

@@ -143,7 +143,9 @@ export function PortPage({
           }
         >
           <p className="eyebrow">Private Excursions, Guided Tours & Cruise-Port Pickup</p>
-          <h1 className="guide-page-title mt-3 font-semibold">{pageTitleCase(port.title)}</h1>
+          <h1 className="guide-page-title mt-3 font-semibold" data-quote-source-title={port.title}>
+            {pageTitleCase(port.title)}
+          </h1>
           <p
             data-guide-intro
             className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground"
