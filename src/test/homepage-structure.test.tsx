@@ -32,12 +32,12 @@ describe("homepage navigation and review sources", () => {
   });
   it("keeps six ordered primary entries and rental only in the sidebar", () => {
     expect(serviceDomains.map((x) => x.label)).toEqual([
-      "Airport transfers",
-      "Tours & day trips",
-      "Shore excursions",
+      "Airport Transfers",
+      "Tours & Day Trips",
+      "Shore Excursions",
       "Accommodation",
       "Attractions",
-      "Travel guides",
+      "Travel Guides",
     ]);
     expect(serviceDomains.map((x) => x.to)).not.toContain("/car-rental/");
     expect(serviceDomains.map((x) => x.to)).not.toContain("/tickets/");

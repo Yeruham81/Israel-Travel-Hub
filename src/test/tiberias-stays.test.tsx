@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -98,7 +99,7 @@ describe("Tiberias destination and distinct hotel intents", () => {
     expect(screen.getByTestId("regional-hotel-browser")).toBeInTheDocument();
     expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(6);
     expect(screen.queryByTestId("stay-comparison-row")).toBeNull();
-    expect(screen.getByTestId("regional-hotel-count")).toHaveTextContent("Showing 6 of 10 hotels");
+    expect(screen.getByTestId("regional-hotel-count")).toHaveTextContent("Showing 6 of 10 Hotels");
     fireEvent.click(screen.getByTestId("regional-hotel-expand"));
     expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(10);
     for (const h of hotels) expect(container.querySelectorAll(`#hotel-${h.id}`)).toHaveLength(1);
@@ -133,7 +134,9 @@ describe("Tiberias destination and distinct hotel intents", () => {
     "$shortTitle contains only its own shortlist, parent, sibling and relevant sources",
     (guide) => {
       const { container } = render(<HotelCategoryPage guide={guide} destination={destination} />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        pageTitleCase(guide.title),
+      );
       expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(3);
       expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(3);
       for (const column of guide.comparison)

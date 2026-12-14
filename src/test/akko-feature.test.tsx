@@ -49,7 +49,7 @@ describe("Old Akko heritage attractions guide", () => {
   it("explains combined tickets, distinct opening hours and the tunnel access caveat", () => {
     const component = readFileSync("src/components/AkkoAttractionPage.tsx", "utf8");
     expect(akkoSite.visitor.comboAdult).toBe("₪55");
-    expect(component).toMatch(sourceFragment("Combined heritage ticket"));
+    expect(component).toMatch(sourceFragment("Combined Heritage Ticket"));
     expect(component).toMatch(sourceFragment("Al-Jazzar Mosque"));
     expect(component).toMatch(sourceFragment("Separate admission"));
     expect(component).toMatch(sourceFragment("Templars’ Tunnel"));

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -100,7 +101,7 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
     expect(screen.getByTestId("regional-hotel-browser")).toBeInTheDocument();
     expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(6);
     expect(screen.queryByTestId("stay-comparison-row")).toBeNull();
-    expect(screen.getByTestId("regional-hotel-count")).toHaveTextContent("Showing 6 of 10 hotels");
+    expect(screen.getByTestId("regional-hotel-count")).toHaveTextContent("Showing 6 of 10 Hotels");
     fireEvent.click(screen.getByTestId("regional-hotel-expand"));
     expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(10);
     for (const hotel of hotels)
@@ -133,7 +134,9 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
     "$shortTitle has a distinct comparison with correct parent, sibling and sources",
     (guide) => {
       const { container } = render(<HotelCategoryPage guide={guide} destination={destination} />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        pageTitleCase(guide.title),
+      );
       expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(3);
       expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(3);
       for (const column of guide.comparison)
@@ -241,7 +244,7 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
       "weekends, holidays and July–August",
     );
     expect(container.querySelector("#hotel-haifa-crowne-plaza")).toHaveTextContent(
-      "Check whether the hotel offers a children's activity club",
+      "Check whether the Hotel offers a children's activity club",
     );
     const danCarmel = container.querySelector("#hotel-haifa-dan-carmel");
     expect(danCarmel).toHaveTextContent(
@@ -262,7 +265,7 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
     expect(container.querySelector("#hotel-haifa-nof")).toHaveTextContent(
       "now presented by Nara Hotels as Nof Hotel",
     );
-    expect(getSource("hotel-haifa-nof-official").url).toBe("https://www.nara-hotels.com/nof");
+    expect(getSource("hotel-haifa-nof-official").url).toBe("https://www.nara-Hotels.com/nof");
     expect(getSource("hotel-haifa-port-inn-official").note).toMatch(
       /name and downtown address only/,
     );

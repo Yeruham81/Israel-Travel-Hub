@@ -18,7 +18,7 @@ describe("Qasr el-Yahud upgraded attraction guide", () => {
     expect(content.updatedAt).toBe(site.updatedAt);
     expect(content.facts).toHaveLength(6);
     expect(content.facts.find((x) => x.label === "Admission")?.value).toBe("Free");
-    expect(content.facts.find((x) => x.label === "Time needed")?.value).toBe("45–90 minutes");
+    expect(content.facts.find((x) => x.label === "Time needed")?.value).toBe("45–90 Minutes");
     expect(content.visitorNavLabel).toBe("Visit information");
     expect(content.nearby).toHaveLength(6);
     expect(content.nearby?.map((x) => x.to)).toContain("/attractions/yardenit/");
@@ -55,7 +55,7 @@ describe("Qasr el-Yahud upgraded attraction guide", () => {
     expect(site.visit.winterFriday).toBe("08:00–15:00");
     expect(site.visit.holidayEves).toBe("08:00–13:00");
     expect(site.visit.sitePhone).toBe("02-6504844");
-    expect(page).toMatch(sourceFragment("Free entry — reserve first"));
+    expect(page).toMatch(sourceFragment("Free Entry — Reserve First"));
     expect(page).toMatch(sourceFragment("Book a free Qasr el-Yahud visit"));
     expect(page).toMatch(sourceFragment("up to two weeks in advance"));
     expect(page).toMatch(sourceFragment("href={official.operatorEnglish}"));

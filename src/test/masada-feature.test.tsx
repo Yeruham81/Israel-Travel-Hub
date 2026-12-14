@@ -118,7 +118,7 @@ describe("Masada upgraded attraction guide", () => {
     expect(page).toContain("Herod's Northern Palace");
     expect(page).toContain("The Roman siege camps and ramp");
     expect(page).toContain("Yigael Yadin Masada Museum");
-    expect(page).toContain("2–3 hours on the mountain");
+    expect(page).toContain("2–3 Hours on the Mountain");
     expect(page).not.toContain("I don't reproduce hours or prices here");
   });
 });

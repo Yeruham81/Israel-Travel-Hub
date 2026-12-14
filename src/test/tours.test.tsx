@@ -278,7 +278,7 @@ describe("tours hub and SEO category pages", () => {
     const router = await renderPage("/tours/");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { name: "Tours & day trips in Israel" }),
+      screen.getByRole("heading", { name: "Tours & Day Trips in Israel" }),
     ).toBeInTheDocument();
     expect(document.querySelector("main > header")).toBe(screen.getByTestId("hub-header"));
     expect(document.querySelector('[data-section="moshe-private-tours"]')).toBeNull();
@@ -324,7 +324,7 @@ describe("tours hub and SEO category pages", () => {
     }
     expect(document.querySelector("a a")).toBeNull();
 
-    const planning = screen.getByRole("region", { name: "Plan your trip to Israel" });
+    const planning = screen.getByRole("region", { name: "Plan Your Trip to Israel" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(
       within(planning).getByRole("link", { name: /Israel holidays & events/ }),
@@ -341,7 +341,7 @@ describe("tours hub and SEO category pages", () => {
         href.replace(/\/$/, ""),
       );
     }
-    const cruise = screen.getByRole("region", { name: "Shore excursions from Haifa and Ashdod" });
+    const cruise = screen.getByRole("region", { name: "Shore Excursions from Haifa and Ashdod" });
     expect(within(cruise).queryAllByRole("img")).toHaveLength(0);
     expect(
       within(cruise)
@@ -351,7 +351,7 @@ describe("tours hub and SEO category pages", () => {
     expect(
       within(cruise).getByRole("navigation", { name: "Shore excursions by port" }),
     ).toBeInTheDocument();
-    const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+    const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(
       within(faq).getAllByText("What's the difference between a guided tour and a private driver?"),
     ).toHaveLength(1);
@@ -1123,7 +1123,7 @@ describe("tours hub and SEO category pages", () => {
       /How to get from Jerusalem to Bethlehem/i,
     );
     const breadcrumbs = screen.getByRole("navigation", { name: "Breadcrumb" });
-    expect(within(breadcrumbs).getByRole("link", { name: "Travel guides" })).toHaveAttribute(
+    expect(within(breadcrumbs).getByRole("link", { name: "Travel Guides" })).toHaveAttribute(
       "href",
       "/travel-blog/",
     );
@@ -1145,7 +1145,7 @@ describe("tours hub and SEO category pages", () => {
     expect(parsePrivateDriverSearch({ tour: "eilat-snorkeling" })).toEqual({});
     expect(
       parsePrivateDriverSearch({ tour: "my-masada-day", port: "haifa", transfer: "airport" }),
-    ).toEqual({ port: "haifa", transfer: "airport" });
+    ).toEqual({ port: "haifa", transfer: "Airport" });
   });
 
   it("prefills only the subject of the selected private day trip and preserves other form entries", async () => {

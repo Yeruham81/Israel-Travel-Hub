@@ -16,10 +16,10 @@ describe("compact shore excursions hub", () => {
     expect(page).toContain("image={<GuideHeroMedia");
     expect(page).toContain("checkedAt={SHORE_EXCURSION_UPDATED_DATE}");
     expect(page).toContain('className="mt-8 scroll-mt-24"');
-    expect(page).toContain("Choose your cruise port");
-    expect(page).toContain("Popular shore excursion routes");
-    expect(page).toContain("Private driver or guided excursion?");
-    expect(page).toContain("Before booking your shore excursion");
+    expect(page).toContain("Choose Your Cruise Port");
+    expect(page).toContain("Popular Shore Excursion Routes");
+    expect(page).toContain("Private Driver or Guided Excursion?");
+    expect(page).toContain("Before Booking Your Shore Excursion");
     expect(page).toContain("<FaqList faqs={shoreHubFaqs} compact />");
     expect(page).not.toContain("<OnThisPage");
     expect(page).not.toContain("Small details that make a better day ashore");
@@ -43,12 +43,12 @@ describe("compact shore excursions hub", () => {
     expect(shoreHubGuides).toHaveLength(6);
     expect(page).toContain("icon: Sun");
     expect(page).toContain("icon: CarFront");
-    expect(page).toContain("Plan your trip to Israel");
+    expect(page).toContain("Plan Your Trip to Israel");
     expect(page).toContain("editorial-card-link");
     expect(page).not.toContain(">Read more</span>");
     expect(page).not.toContain(">Read guide</span>");
     expect(page).not.toContain("travelGuides.bestTime");
-    expect(page).toContain("Discover Israel's main attractions");
+    expect(page).toContain("Discover Israel's Main Attractions");
     expect(page).not.toContain("Pickup arrangements differ:");
     expect(page).not.toContain("Ashdod is a useful starting point");
     expect(

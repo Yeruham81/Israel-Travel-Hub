@@ -204,7 +204,7 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
           ).toBe(true);
           expect(within(section).getAllByTestId("jerusalem-editorial-hotel-card")).toHaveLength(2);
           const popularHotelsHeading = within(section).getByRole("heading", {
-            name: /^Popular hotels in /,
+            name: /^Popular Hotels in /,
           });
           expect(popularHotelsHeading).toBeInTheDocument();
           expect(popularHotelsHeading.querySelector("svg")).toBeNull();
@@ -229,7 +229,7 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
         }
         expect(container).not.toHaveTextContent("The maps show the general location of each area");
         expect(container).not.toHaveTextContent(
-          "Photos illustrate the surrounding neighbourhoods, not the hotels themselves",
+          "Photos illustrate the surrounding neighbourhoods, not the Hotels themselves",
         );
         expect(container).toHaveTextContent(
           "Hotels and booking websites are independent providers.",
@@ -333,8 +333,8 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
           expect(hotelType).toHaveClass("whitespace-nowrap", "truncate");
         }
         expect(container).not.toHaveTextContent("Historic cinema building on Dizengoff Square");
-        expect(container).not.toHaveTextContent("Luxury heritage hotel in Old Jaffa");
-        expect(container).not.toHaveTextContent("Small hotel with digital self check-in");
+        expect(container).not.toHaveTextContent("Luxury heritage Hotel in Old Jaffa");
+        expect(container).not.toHaveTextContent("Small Hotel with digital self check-in");
         for (const area of areas) {
           const section = container.querySelector("#area-" + area.id)!;
           const hotelCards = within(section as HTMLElement).getAllByTestId(

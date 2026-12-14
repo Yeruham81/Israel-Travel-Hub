@@ -140,7 +140,7 @@ describe("migrated Israel itineraries", () => {
     expect(widgetComponent).not.toContain("onToggle");
     expect(widgetComponent).not.toContain("useState");
     expect(widgetComponent).toMatch(sourceFragment("<h4"));
-    expect(widgetComponent).toMatch(sourceFragment("More things to do in {config.name}"));
+    expect(widgetComponent).toMatch(sourceFragment("More Things to Do in {config.name}"));
     expect(widgetComponent).toMatch(
       sourceFragment("><BookingWidgetFrame scriptUrl={getYourGuideCityWidgetSrc(city, page)}"),
     );
@@ -217,7 +217,7 @@ describe("migrated Israel itineraries", () => {
     expect(cards).not.toMatch(sourceFragment("<summary"));
     expect(cards).toMatch(
       sourceFragment(
-        '<h4 className="font-semibold text-primary">Alternative day tours from Jerusalem</h4>',
+        '<h4 className="font-semibold text-primary">Alternative Day Tours from Jerusalem</h4>',
       ),
     );
     expect(cards).toMatch(sourceFragment('data-testid="itinerary-jerusalem-tours"'));
@@ -247,7 +247,9 @@ describe("migrated Israel itineraries", () => {
 
     expect(view).not.toMatch(sourceFragment("Each day offers a different side of Israel"));
     expect(view).not.toMatch(sourceFragment("Each day distinguishes a workable core"));
-    expect(view).toMatch(sourceFragment('{g.dayTipHeadings?.[index] ?? "Worth knowing"}'));
+    expect(view).toMatch(
+      sourceFragment('{pageTitleCase(g.dayTipHeadings?.[index] ?? "Worth knowing")}'),
+    );
     expect(itineraries["3"].dayTipHeadings).toEqual([
       "Old City access and walking",
       "Desert-day essentials",
@@ -453,7 +455,7 @@ describe("migrated Israel itineraries", () => {
     );
     expect(view).toMatch(
       sourceFragment(
-        'id !== "5" && id !== "7" && id !== "10" ? <h3 className="mt-6 text-xl font-semibold">Transport and hotel planning</h3>',
+        'id !== "5" && id !== "7" && id !== "10" ? <h3 className="mt-6 text-xl font-semibold">Transport and Hotel Planning</h3>',
       ),
     );
     expect(view).toMatch(sourceFragment("Have more or fewer than 5 days in Israel?"));
@@ -479,7 +481,7 @@ describe("migrated Israel itineraries", () => {
     expect(g.intro).toMatch(/a week in Israel/i);
     expect(g.reviewedAt).toBe("2026-11-24");
     expect(g.reality).toContain("Allow extra travel time on Days 4 and 6");
-    expect(g.reality).toContain("changing hotels");
+    expect(g.reality).toContain("changing Hotels");
     expect(g.hotelBases).toContain("after Days 1–3");
     expect(g.hotelBases).toContain("after Days 4–5");
     expect(g.hotelBases).toContain("after Day 6");
@@ -547,7 +549,7 @@ describe("migrated Israel itineraries", () => {
 
     expect(tourComponent).toMatch(
       sourceFragment(
-        '<h4 className="font-semibold text-primary">Alternative day tours from Jerusalem</h4>',
+        '<h4 className="font-semibold text-primary">Alternative Day Tours from Jerusalem</h4>',
       ),
     );
     expect(tourComponent).toMatch(sourceFragment("Each replaces that day's planned sightseeing."));
@@ -656,8 +658,8 @@ describe("migrated Israel itineraries", () => {
     expect(view).toMatch(sourceFragment("const compactOverview = true"));
     expect(view).toMatch(sourceFragment("Daily route, transport and overnight stays"));
     expect(view).toMatch(sourceFragment("Have more or fewer than 7 days in Israel?"));
-    expect(view).toMatch(sourceFragment("Before you book"));
-    expect(view).toMatch(sourceFragment("Related practical guides"));
+    expect(view).toMatch(sourceFragment("Before You Book"));
+    expect(view).toMatch(sourceFragment("Related Practical Guides"));
     expect(view).toMatch(
       sourceFragment('days={id === "10" ? 10 : id === "7" ? 7 : id === "5" ? 5 : 3}'),
     );
@@ -714,7 +716,7 @@ describe("migrated Israel itineraries", () => {
     }
 
     const view = file("src/components/IsraelItineraryPage.tsx");
-    expect(view).toMatch(sourceFragment("Related practical guides"));
+    expect(view).toMatch(sourceFragment("Related Practical Guides"));
     expect(view).toMatch(sourceFragment("Daily route and hotel bases"));
     expect(view).toMatch(sourceFragment("<SourcesDisclosure>"));
     expect(sourceIndex(view, "<HomeContactForm")).toBeLessThan(
@@ -851,7 +853,7 @@ describe("migrated Israel itineraries", () => {
       sourceFragment('...(g.alternatives.length ? [["alternatives", "Adjust the route"]'),
     );
     expect(view).toMatch(sourceFragment('id="alternatives"'));
-    expect(view).toMatch(sourceFragment("Adjust this itinerary to your trip"));
+    expect(view).toMatch(sourceFragment("Adjust This Itinerary to Your Trip"));
     expect(view).toMatch(sourceFragment('id="transport"'));
     expect(view).toMatch(sourceFragment("<FaqList faqs={g.faqs} />"));
   });
@@ -954,7 +956,7 @@ describe("migrated Israel itineraries", () => {
 
     const view = file("src/components/IsraelItineraryPage.tsx");
     expect(view).toMatch(sourceFragment("day-${index + 1}-highlights"));
-    expect(view).toMatch(sourceFragment("Suggested highlights"));
+    expect(view).toMatch(sourceFragment("Suggested Highlights"));
     expect(view).toMatch(sourceFragment('<ul className="mt-3 space-y-2">'));
     expect(view).not.toMatch(sourceFragment("approximate times</span>"));
     expect(view).toMatch(sourceFragment('data-testid="departure-scenarios"'));
@@ -986,23 +988,23 @@ describe("migrated Israel itineraries", () => {
     expect(view).not.toMatch(sourceFragment('id="before-you-go"'));
     expect(view).not.toMatch(sourceFragment('id="planning-checklist"'));
     expect(view).toMatch(sourceFragment("My practical planning tips"));
-    expect(view).toMatch(sourceFragment("Transport and hotel planning"));
-    expect(view).toMatch(sourceFragment("Before you book"));
+    expect(view).toMatch(sourceFragment("Transport and Hotel Planning"));
+    expect(view).toMatch(sourceFragment("Before You Book"));
     expect(view).toMatch(sourceFragment("Have more than 3 days in Israel?"));
     expect(sourceIndex(view, 'id="days"')).toBeLessThan(sourceIndex(view, 'id="transport"'));
     expect(sourceIndex(view, 'id="transport"')).toBeLessThan(
       sourceIndex(view, 'id="alternatives"'),
     );
-    expect(sourceIndex(view, "Transport and hotel planning")).toBeLessThan(
-      sourceIndex(view, "Before you book"),
+    expect(sourceIndex(view, "Transport and Hotel Planning")).toBeLessThan(
+      sourceIndex(view, "Before You Book"),
     );
-    expect(sourceIndex(view, "Before you book")).toBeLessThan(
+    expect(sourceIndex(view, "Before You Book")).toBeLessThan(
       sourceIndex(view, 'id="alternatives"'),
     );
     expect(sourceIndex(view, 'id="alternatives"')).toBeLessThan(
       sourceIndex(view, 'id="other-durations"'),
     );
-    expect(sourceIndex(view, "Before you book")).toBeLessThan(
+    expect(sourceIndex(view, "Before You Book")).toBeLessThan(
       sourceIndex(view, "<HomeContactForm"),
     );
     expect(view).toMatch(sourceFragment("g.beforeYouGo.map((tip, index) =>"));
@@ -1022,7 +1024,7 @@ describe("migrated Israel itineraries", () => {
       sourceFragment('<h4 className="font-semibold">My practical planning tip</h4>'),
     );
     expect(view).toMatch(sourceFragment("Tips for transport and hotel planning"));
-    expect(view).toMatch(sourceFragment("Adjust this itinerary to your trip"));
+    expect(view).toMatch(sourceFragment("Adjust This Itinerary to Your Trip"));
     expect(view).toContain("<PhotoCreditsDisclosure");
     expect(view).toContain("hasPublicPhotoCredit");
     expect(view).toMatch(sourceFragment("list-disc space-y-4"));

@@ -112,7 +112,7 @@ describe("Jerusalem Old City — upgraded visitor guide", () => {
     ]) {
       expect(page).toMatch(sourceFragment(required));
     }
-    expect(page).toMatch(sourceFragment("The Old City's major landmarks"));
+    expect(page).toMatch(sourceFragment("The Old City's Major Landmarks"));
     expect(page).toMatch(sourceFragment("Via Dolorosa and the Christian Quarter"));
     expect(page).toMatch(sourceFragment("The <strong>southern route</strong>"));
     expect(page).toMatch(sourceFragment("The <strong>northern route</strong>"));
@@ -148,7 +148,7 @@ describe("Jerusalem Old City — upgraded visitor guide", () => {
   });
 
   it("shows six relevant Jerusalem guides and links to the published Via Dolorosa page", () => {
-    expect(content.relatedTitle).toBe("Continue exploring Jerusalem");
+    expect(content.relatedTitle).toBe("Continue Exploring Jerusalem");
     const expected = [
       "/attractions/mount-of-olives/",
       "/attractions/mount-zion/",

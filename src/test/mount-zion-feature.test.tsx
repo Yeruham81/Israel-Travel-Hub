@@ -64,7 +64,7 @@ describe("Mount Zion full attraction guide", () => {
     expect(page).toContain("Zion Gate to Gallicantu");
     expect(page).toContain("Zion Gate to Western Wall");
     expect(page).toContain('data-testid="mount-zion-visit-choices"');
-    expect(page).toContain("Two suggested walking routes");
+    expect(page).toContain("Two Suggested Walking Routes");
     expect(page).toContain("min-w-[790px]");
     expect(page).toContain("Driving to the gate area");
     expect(page).toContain("Monday and Thursday departures generally visit Yad Vashem");

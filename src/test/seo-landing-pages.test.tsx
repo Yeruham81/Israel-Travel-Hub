@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { getContentDates } from "@/lib/content-dates";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
@@ -88,7 +89,7 @@ describe("ten search-intent landing pages", () => {
   it("keeps the four airport destinations private-service landings instead of all-mode comparisons", () => {
     for (const id of ["jerusalem", "tel-aviv", "haifa", "dead-sea"] as const) {
       const guide = getAirportRouteGuide(id);
-      expect(guide.title.toLowerCase()).toContain("private transfer");
+      expect(guide.title.toLowerCase()).toContain("Private Transfer");
       expect(guide.journeyText).toMatch(/after pickup/);
       expect(guide.journeyText).not.toMatch(/original (?:route )?guide/i);
       expect(guide.areas.length).toBeGreaterThanOrEqual(3);
@@ -97,7 +98,7 @@ describe("ten search-intent landing pages", () => {
 
   it("keeps Shabbat terminal and restart coverage on the dedicated guide", () => {
     expect(travelGuides.shabbat.sections.map((section) => section.id)).toEqual(
-      expect.arrayContaining(["weekend-711", "terminal-transfer", "destinations", "restart"]),
+      expect.arrayContaining(["weekend-711", "terminal-transfer", "Destinations", "restart"]),
     );
     expect(
       travelGuides.shabbat.sections
@@ -113,7 +114,7 @@ describe("ten search-intent landing pages", () => {
     expect(cityStayGuides.telaviv.areas).toHaveLength(8);
     expect(deadSeaStayGuide.locations.map((location) => location.name)).toEqual([
       "Ein Bokek",
-      "Neve Zohar & the southern hotel district",
+      "Neve Zohar & the southern Hotel district",
       "Ein Gedi",
     ]);
     for (const city of [cityStayGuides.jerusalem, cityStayGuides.telaviv]) {
@@ -166,7 +167,7 @@ describe("ten search-intent landing pages", () => {
       expect(description.content.length, path).toBeLessThanOrEqual(165);
       expect(document.querySelectorAll("h1"), path).toHaveLength(1);
       expect(document.querySelector("h1")?.textContent).toBe(
-        path === landingPaths[4] ? travelGuides.shabbat.title : title,
+        pageTitleCase(path === landingPaths[4] ? travelGuides.shabbat.title : title),
       );
       const schemas = (head?.scripts || []).flatMap((script) =>
         typeof script?.children === "string" ? [JSON.parse(script.children)] : [],

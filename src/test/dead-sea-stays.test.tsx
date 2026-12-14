@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -91,7 +92,7 @@ describe("Dead Sea destination → travel intent → booking", () => {
     expect(screen.getByTestId("regional-hotel-browser")).toBeInTheDocument();
     expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(6);
     expect(screen.queryByTestId("stay-comparison-row")).toBeNull();
-    expect(screen.getByTestId("regional-hotel-count")).toHaveTextContent("Showing 6 of 11 hotels");
+    expect(screen.getByTestId("regional-hotel-count")).toHaveTextContent("Showing 6 of 11 Hotels");
     fireEvent.click(screen.getByTestId("regional-hotel-expand"));
     expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(11);
     const categoryCards = screen.getAllByTestId("stay-category-card");
@@ -99,7 +100,9 @@ describe("Dead Sea destination → travel intent → booking", () => {
     for (const guide of categories) {
       const card = categoryCards.find((card) => card.getAttribute("href") === guide.path)!;
       expect(card.querySelector("img")).toHaveAttribute("src", guide.photo.src);
-      expect(within(card).getByRole("heading", { name: guide.shortTitle })).toBeInTheDocument();
+      expect(
+        within(card).getByRole("heading", { name: pageTitleCase(guide.shortTitle) }),
+      ).toBeInTheDocument();
     }
     const map = container.querySelector("#location iframe")!;
     expect(new URL(map.getAttribute("src")!, "https://example.test").hostname).toBe(
@@ -121,7 +124,9 @@ describe("Dead Sea destination → travel intent → booking", () => {
       const { container } = render(
         <HotelCategoryPage guide={guide} destination={deadSeaStayGuide} />,
       );
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        pageTitleCase(guide.title),
+      );
       expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(
         guide.id === "spa" ? 5 : 4,
       );
@@ -189,7 +194,7 @@ describe("Dead Sea destination → travel intent → booking", () => {
     expect(container.querySelector("#hotel-ds-oasis")).toBeNull();
     expect(container.querySelector("#hotel-ds-noga")).toHaveTextContent("Spa entry is 16+");
     expect(
-      screen.getByRole("heading", { name: "What all-inclusive means here" }),
+      screen.getByRole("heading", { name: "What All-Inclusive Means Here" }),
     ).toBeInTheDocument();
   });
 });

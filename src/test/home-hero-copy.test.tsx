@@ -270,7 +270,7 @@ describe("homepage marketing copy and service sections", () => {
       "/attractions/capernaum/",
       "/attractions/mount-tabor/",
       "/attractions/mount-of-olives/",
-      "/attractions/eilat/",
+      "/attractions/caesarea/",
     ]);
     expect(attractionTiles.map((tile) => tile.textContent?.trim())).toEqual([
       "Rosh Hanikra",
@@ -278,7 +278,7 @@ describe("homepage marketing copy and service sections", () => {
       "Capernaum",
       "Mount Tabor",
       "Mount of Olives",
-      "Eilat",
+      "Caesarea",
     ]);
     for (const tile of attractionTiles) {
       expect(tile).toHaveClass("group", "relative");

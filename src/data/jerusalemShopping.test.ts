@@ -68,7 +68,7 @@ describe("Jerusalem shopping guide editorial regression", () => {
       "utf8",
     );
     const data = readFileSync(resolve(process.cwd(), "src/data/jerusalemShopping.ts"), "utf8");
-    expect(page).toContain("Tourist VAT refunds");
+    expect(page).toContain("Tourist VAT Refunds");
     expect(page).toContain("The First Station");
     expect(page).toContain("Contact me");
     expect(data).toContain("Bezalel and Shatz");

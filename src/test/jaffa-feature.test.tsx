@@ -28,7 +28,7 @@ describe("Jaffa multi-stop city attractions guide", () => {
       "food",
       "Food & cafés",
     ]);
-    expect(content.navigationSections?.at(-1)).toEqual(["contact", "Contact me"]);
+    expect(content.navigationSections?.at(-1)).toEqual(["Contact", "Contact me"]);
     expect(content.foodContent).toBeTruthy();
     expect(content.practicalContent).toBeTruthy();
     expect(content.visitorContent).toBeTruthy();
@@ -42,8 +42,8 @@ describe("Jaffa multi-stop city attractions guide", () => {
     expect(component).toMatch(sourceFragment("src: photos.mosque"));
     expect(component).toMatch(sourceFragment("src: photos.square"));
     expect(component).toMatch(sourceFragment('data-testid="jaffa-walking-routes"'));
-    expect(component).toMatch(sourceFragment("around 2–3 hours"));
-    expect(component).toMatch(sourceFragment("around 4–5 hours"));
+    expect(component).toMatch(sourceFragment("Around 2–3 Hours"));
+    expect(component).toMatch(sourceFragment("Around 4–5 Hours"));
     expect(component).toMatch(sourceFragment("<JaffaAttractionsMap />"));
     expect(component).toContain("jaffa-gentler-walk");
     expect(component).toContain("jaffa-hours-admission-table");

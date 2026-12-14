@@ -17,7 +17,7 @@ describe("Capernaum as the first reusable individual-attraction guide", () => {
       "Location",
       "Time needed",
       "Entry fee",
-      "Opening hours",
+      "Opening Hours",
       "Highlights",
       "Getting there",
     ]);
@@ -121,7 +121,7 @@ describe("Capernaum as the first reusable individual-attraction guide", () => {
     expect(article).toMatch(sourceFragment('href="tel:+972532840991"'));
     expect(article).toContain("053-2840991");
     expect(article.match(/whitespace-nowrap/g)).toHaveLength(3);
-    expect(article).toMatch(sourceFragment("A full-day Galilee and Sea of Galilee trip"));
+    expect(article).toMatch(sourceFragment("A Full-Day Galilee and Sea of Galilee Trip"));
     expect(article).toMatch(/I recommend visiting three to five sites, including Capernaum/);
     expect(article).not.toMatch(
       sourceFragment("These are options, not a checklist for a single day"),
@@ -174,7 +174,7 @@ describe("Capernaum as the first reusable individual-attraction guide", () => {
       sourceFragment('className="h-52 w-full object-cover object-center sm:h-64"'),
     );
     expect(article).toContain("capernaum-synagogue-aerial.webp");
-    expect(article).toMatch(sourceFragment("Facilities and visitor essentials"));
+    expect(article).toMatch(sourceFragment("Facilities and Visitor Essentials"));
     expect(article).not.toMatch(sourceFragment("If you find a public bench"));
     expect(article).toMatch(sourceFragment('to="/tours/nazareth-sea-of-galilee/"'));
     expect(article).not.toContain("viator.tpm.li");

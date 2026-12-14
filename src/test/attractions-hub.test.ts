@@ -68,7 +68,7 @@ describe("Attractions hub redesign", () => {
     expect(card).toContain("guideHeroPhotoForPath(String(card.to)) ?? card.photo");
     expect(card).toContain("srcSet={attractionHubCardImageSets[photo.src]}");
     expect(card).toContain("<h3");
-    expect(card).toContain("{card.title}");
+    expect(card).toContain("{pageTitleCase(card.title)}");
     expect(card).toContain("{card.description}");
     expect(card).not.toContain("<ArrowUpRight");
     expect(card).not.toMatch(/Explore this page|Read more|Show more/i);
@@ -91,7 +91,7 @@ describe("Attractions hub redesign", () => {
     expect(page).toContain('data-testid="attraction-region-guides"');
     expect(page).toContain("region.relatedGuides.length > 0");
     expect(page).toContain("alt={region.image.alt}");
-    expect(page).toContain("More {region.navLabel ?? region.title} travel guides");
+    expect(page).toContain("More {region.navLabel ?? region.title} Travel Guides");
   });
 
   it("uses six photo-based related guides and six compact icon-based planning links", () => {
@@ -111,11 +111,11 @@ describe("Attractions hub redesign", () => {
       ).toBe(true);
     }
     expect(attractionPlanningPaths.map((item) => item.id)).toEqual([
-      "transport",
+      "Transport",
       "seasons",
-      "hotels",
+      "Hotels",
       "tips",
-      "calendar",
+      "Calendar",
       "esim",
     ]);
     expect(attractionPlanningPaths.find((item) => item.id === "hotels")?.to).toBe(
@@ -133,8 +133,8 @@ describe("Attractions hub redesign", () => {
     const page = readFileSync("src/routes/attractions.index.tsx", "utf8");
     expect(page).toContain('id="attractions-related"');
     expect(page).toContain('id="attractions-trip-planning"');
-    expect(page).toContain("Related travel guides");
-    expect(page).toContain("Plan your trip to Israel");
+    expect(page).toContain("Related Travel Guides");
+    expect(page).toContain("Plan Your Trip to Israel");
     expect(page).toContain("attractionRelatedGuides.map");
     expect(page).toContain("attractionPlanningPaths.map");
     expect(page).toMatch(

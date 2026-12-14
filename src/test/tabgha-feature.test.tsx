@@ -89,7 +89,7 @@ describe("Tabgha visitor guide follows the individual-attraction template", () =
         'const tabghaMapLarger = "https://www.google.com/maps/search/?api=1&query=Tabgha%2C%20Israel&hl=en"',
       ),
     );
-    expect(article).toMatch(sourceFragment("Where is Tabgha?"));
+    expect(article).toMatch(sourceFragment("Where Is Tabgha?"));
     expect(article).toMatch(sourceFragment("View larger map"));
     expect(article).not.toContain("maps/tabgha-churches.html");
     expect(article).not.toMatch(sourceFragment("The two Tabgha churches"));
@@ -123,8 +123,8 @@ describe("Tabgha visitor guide follows the individual-attraction template", () =
     expect(article).toContain("tabghaSite.sources.primacyAccessibility");
     expect(article).toMatch(sourceFragment("An access ramp was installed at the Primacy chapel"));
     expect(article).toMatch(sourceFragment("Car and coach parking is available around Tabgha"));
-    expect(content.visitorTitle).toBe("Opening hours and visitor information");
-    expect(content.visitorNavLabel).toBe("Opening hours & visits");
+    expect(content.visitorTitle).toBe("Opening Hours and visitor information");
+    expect(content.visitorNavLabel).toBe("Opening Hours & visits");
     expect(shell).toMatch(
       sourceFragment('content.visitorTitle ?? "Opening hours, tickets and practical information"'),
     );
@@ -133,8 +133,8 @@ describe("Tabgha visitor guide follows the individual-attraction template", () =
     expect(article).not.toMatch(sourceFragment(">Official hours</a>"));
     expect(article).toMatch(sourceFragment('href={"tel:" + site.phoneHref}'));
     expect(article).toContain("whitespace-nowrap");
-    expect(article).toMatch(sourceFragment("A short visit: about one hour"));
-    expect(article).toMatch(sourceFragment("A full-day Galilee and Sea of Galilee trip"));
+    expect(article).toMatch(sourceFragment("A Short Visit: About One Hour"));
+    expect(article).toMatch(sourceFragment("A Full-Day Galilee and Sea of Galilee Trip"));
     expect(article).toMatch(sourceFragment("choosing three to five stops"));
     expect(article).toMatch(sourceFragment('to="/tours/nazareth-sea-of-galilee/"'));
     expect(article).toMatch(sourceFragment('href="#contact"'));

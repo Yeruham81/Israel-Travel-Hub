@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -79,7 +80,9 @@ describe.each([
     expect(cards).toHaveLength(areas.length);
     expect(neighborhoodGuidesForCity(g.id)).toEqual(areas);
     for (const area of areas) {
-      const card = cards.find((card) => within(card).queryByRole("heading", { name: area.name }))!;
+      const card = cards.find((card) =>
+        within(card).queryByRole("heading", { name: pageTitleCase(area.name) }),
+      )!;
       expect(card).toBeDefined();
       const image = card.querySelector("img")!;
       expect(image.getAttribute("src")).toBe(area.photo.src);
@@ -100,7 +103,9 @@ describe.each([
       expect(within(card).queryByText("Explore Area & Hotels")).toBeNull();
       expect(card.textContent).not.toMatch(/Area guide & [0-9]+ hotel picks/);
     }
-    expect(screen.getByRole("heading", { name: `Compare areas in ${g.city}` })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: pageTitleCase(`Compare areas in ${g.city}`) }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: /Compare (the six|all [0-9]+) areas/ }),
     ).not.toBeInTheDocument();
@@ -125,7 +130,9 @@ describe.each([
   for (const area of areas) {
     it(`${area.name}: presents hotels prominently with working booking links and useful location guidance`, () => {
       const { container, unmount } = render(<NeighborhoodStayPage area={area} />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(area.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        pageTitleCase(area.title),
+      );
       expect(container.querySelectorAll("main")).toHaveLength(1);
       expect(container.querySelector("main main")).toBeNull();
       expect(
@@ -319,7 +326,7 @@ describe.each([
           expect(link.getAttribute("rel")).not.toContain("sponsored");
         }
         const card = cards.find((entry) =>
-          within(entry).queryByRole("heading", { name: hotel.name }),
+          within(entry).queryByRole("heading", { name: pageTitleCase(hotel.name) }),
         )!;
         expect(card).toBeDefined();
         expect(
@@ -364,7 +371,7 @@ describe.each([
       jerusalemHotelCatalog.find((hotel) => hotel.id === "herbert-samuel")!,
     );
     expect(ibis.src).toBe(downtownCardPhoto);
-    expect(styles.src).toBe("/images/hotel-cards/jlm-ibis-styles.webp");
+    expect(styles.src).toBe("/images/Hotel-cards/jlm-ibis-styles.webp");
     expect(styles.src).not.toBe(herbert.src);
     expect(styles.src).not.toBe(ibis.src);
     const paamonim = jerusalemHotelCatalog.find((hotel) => hotel.id === "jlm-paamonim")!;
@@ -373,7 +380,7 @@ describe.each([
     const browse = within(section).getByTestId("jerusalem-area-browse-expedia");
     const offer = linksForPage("stay-area-downtown-browse")[0]!;
     expect(offer.id).toBe("area-downtown-expedia");
-    expect(browse).toHaveTextContent("Browse more Downtown hotels");
+    expect(browse).toHaveTextContent("Browse more Downtown Hotels");
     expect(browse).toHaveClass("btn-primary");
     expect(browse).toHaveAttribute("href", hotelBrowseAffiliateUrl(offer, "stay-area-downtown"));
     expect(browse.getAttribute("href")).toContain(
@@ -389,10 +396,10 @@ describe.each([
       }),
     );
     expect(
-      screen.getByRole("heading", { name: "Getting around Downtown Jerusalem" }),
+      screen.getByRole("heading", { name: "Getting Around Downtown Jerusalem" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Not sure where to base yourself in Jerusalem?" }),
+      screen.getByRole("heading", { name: "Not Sure Where to Base Yourself in Jerusalem?" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/In my guide, I compare six Jerusalem neighborhoods/),
@@ -464,10 +471,12 @@ describe.each([
     const contact = container.querySelector("#contact")!;
     const sources = container.querySelector("#sources");
     expect(
-      within(local as HTMLElement).getByRole("heading", { name: `Explore more around ${g.city}` }),
+      within(local as HTMLElement).getByRole("heading", {
+        name: pageTitleCase(`Explore more around ${g.city}`),
+      }),
     ).toBeInTheDocument();
     expect(
-      within(planning as HTMLElement).getByRole("heading", { name: "Plan the rest of your trip" }),
+      within(planning as HTMLElement).getByRole("heading", { name: "Plan the Rest of Your Trip" }),
     ).toBeInTheDocument();
     expect(local.querySelectorAll("a img")).toHaveLength(6);
     expect(planning.querySelectorAll("a img")).toHaveLength(6);
@@ -554,7 +563,7 @@ describe("Accommodation hubs keep booking tools distinct from planning articles"
       expect(within(neighborhoods as HTMLElement).getAllByTestId("neighborhood-card")).toHaveLength(
         areaCount,
       );
-      expect(screen.getByRole("link", { name: "Compare neighborhoods" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Compare Neighborhoods" })).toHaveAttribute(
         "href",
         editorialPath,
       );
@@ -570,7 +579,7 @@ describe("Tel Aviv direct hotel catalog", () => {
     const { container } = render(<CityStayPage g={cityStayGuides.telaviv} />);
     const catalog = container.querySelector("#book") as HTMLElement;
     expect(
-      within(catalog).getByRole("heading", { name: "Choose a Tel Aviv hotel" }),
+      within(catalog).getByRole("heading", { name: "Choose a Tel Aviv Hotel" }),
     ).toBeInTheDocument();
     expect(within(catalog).getAllByTestId("tel-aviv-hotel-card")).toHaveLength(16);
     fireEvent.click(within(catalog).getByRole("button", { name: "Show more hotels" }));
@@ -670,7 +679,7 @@ describe("Tel Aviv direct hotel catalog", () => {
     fireEvent.click(ja);
     expect(ja).toHaveAttribute("aria-pressed", "true");
     expect(within(catalog).getAllByTestId("tel-aviv-hotel-card")).toHaveLength(4);
-    expect(within(catalog).getByRole("status")).toHaveTextContent("hotels");
+    expect(within(catalog).getByRole("status")).toHaveTextContent("Hotels");
     fireEvent.click(within(filter).getByRole("button", { name: /^All areas/i }));
     expect(within(catalog).getAllByTestId("tel-aviv-hotel-card")).toHaveLength(16);
     fireEvent.click(within(catalog).getByRole("button", { name: "Show more hotels" }));
@@ -688,7 +697,7 @@ describe("Tel Aviv direct hotel catalog", () => {
     fireEvent.change(select, { target: { value: "telaviv-florentin" } });
     expect(select.value).toBe("telaviv-florentin");
     expect(within(catalog).getAllByTestId("tel-aviv-hotel-card")).toHaveLength(4);
-    expect(within(catalog).getByRole("status")).toHaveTextContent("hotels");
+    expect(within(catalog).getByRole("status")).toHaveTextContent("Hotels");
     fireEvent.click(within(catalog).getByRole("button", { name: "View all Tel Aviv hotels" }));
     expect(select.value).toBe("all");
     expect(within(catalog).getAllByTestId("tel-aviv-hotel-card")).toHaveLength(16);
@@ -722,7 +731,7 @@ describe("Jerusalem direct hotel catalog", () => {
     const { container } = render(<CityStayPage g={cityStayGuides.jerusalem} />);
     const catalog = container.querySelector("#book") as HTMLElement;
     expect(
-      within(catalog).getByRole("heading", { name: "Choose a Jerusalem hotel" }),
+      within(catalog).getByRole("heading", { name: "Choose a Jerusalem Hotel" }),
     ).toBeInTheDocument();
     expect(
       catalog.compareDocumentPosition(container.querySelector("#areas")!) &
@@ -824,7 +833,7 @@ describe("Jerusalem direct hotel catalog", () => {
       (item) => item.id === "hotels-jerusalem-expedia",
     )!;
     const browseAll = within(catalog).getByTestId("jerusalem-all-hotels-expedia");
-    expect(browseAll).toHaveTextContent("Browse all Jerusalem hotels");
+    expect(browseAll).toHaveTextContent("Browse all Jerusalem Hotels");
     expect(browseAll).toHaveAttribute("href", hotelBrowseAffiliateUrl(cityOffer, "stay-jerusalem"));
     expect(browseAll).toHaveClass("btn-primary");
     expect(browseAll.getAttribute("rel")).toContain("sponsored");
@@ -867,7 +876,7 @@ describe("Jerusalem direct hotel catalog", () => {
     ).toBeTruthy();
     expect(
       within(areaGuide).getByRole("heading", {
-        name: "Not sure where to base yourself in Jerusalem?",
+        name: "Not Sure Where to Base Yourself in Jerusalem?",
       }),
     ).toBeInTheDocument();
     expect(areaGuide.querySelector("img")).toHaveAttribute("src", jerusalemEditorialHero);
@@ -892,7 +901,7 @@ describe("Jerusalem direct hotel catalog", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      within(comparison as HTMLElement).getAllByRole("link", { name: "Browse hotels" }),
+      within(comparison as HTMLElement).getAllByRole("link", { name: "Browse Hotels" }),
     ).toHaveLength(6);
     expect(screen.getByTestId("stay-local-photo-grid").querySelectorAll("a")).toHaveLength(6);
     expect(

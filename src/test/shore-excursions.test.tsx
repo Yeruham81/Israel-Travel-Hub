@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { getContentDates } from "@/lib/content-dates";
 import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
@@ -46,7 +47,7 @@ describe("shore excursions", () => {
       </RouterContextProvider>,
     );
     const nav = screen.getByRole("navigation", { name: "Explore Israel" });
-    expect(within(nav).getAllByRole("link", { name: "Shore excursions" })).toHaveLength(1);
+    expect(within(nav).getAllByRole("link", { name: "Shore Excursions" })).toHaveLength(1);
     expect(
       within(nav).queryByRole("button", { name: "Choose a shore excursion port" }),
     ).not.toBeInTheDocument();
@@ -152,7 +153,9 @@ describe("shore excursions", () => {
         "sm:grid-cols-2",
       );
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(port.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        pageTitleCase(port.title),
+      );
       expect(router.matchRoutes(port.path).at(-1)?.routeId).toBe(port.path.replace(/\/$/, ""));
       const services = screen.getAllByTestId("shore-service-card");
       expect(services).toHaveLength(servicesForPort(id).length);
@@ -234,7 +237,7 @@ describe("shore excursions", () => {
         expect(externalCard).toMatchObject({
           dataset: expect.objectContaining({ serviceKind: "guided-tour" }),
         });
-        const booking = within(externalCard).getByRole("link", { name: /^View tour:/ });
+        const booking = within(externalCard).getByRole("link", { name: /^View Tour:/ });
         expect(booking).toHaveAttribute("target", "_blank");
         expect(booking).toHaveAttribute("rel", expect.stringContaining("noopener noreferrer"));
         expect(externalCard).not.toHaveTextContent(
@@ -327,7 +330,7 @@ describe("shore excursions", () => {
         container.querySelector("#route-fit, #benefits-h, #timing, #format, #check, #ready-h"),
       ).toBeNull();
       expect(
-        screen.getByRole("heading", { name: "Plan the next part of your trip" }),
+        screen.getByRole("heading", { name: "Plan the Next Part of Your Trip" }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("table", { name: "Compare destinations from " + port.name }),

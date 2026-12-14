@@ -179,7 +179,7 @@ describe("shared sidebar navigation", () => {
         <GlobalNav />
       </RouterContextProvider>,
     );
-    const trips = screen.getByRole("region", { name: "Tours & trips" });
+    const trips = screen.getByRole("region", { name: "Tours & Trips" });
     expect(within(trips).queryByRole("button")).not.toBeInTheDocument();
     const categories = within(trips).getByRole("list", { name: "Tour categories" });
     expect(categories).toBeVisible();
@@ -191,7 +191,7 @@ describe("shared sidebar navigation", () => {
     }
     expect(trips.querySelector('a[href="/tours/bethlehem-from-jerusalem/"]')).toBeNull();
     expect(trips.querySelector(`a[href="${travelGuidePaths.bethlehem}"]`)).toBeNull();
-    const guides = screen.getByRole("region", { name: "Travel guides" });
+    const guides = screen.getByRole("region", { name: "Travel Guides" });
     expect(
       within(guides).getByRole("link", { name: "How to get from Jerusalem to Bethlehem" }),
     ).toHaveAttribute("href", travelGuidePaths.bethlehem);
@@ -212,7 +212,7 @@ describe("shared sidebar navigation", () => {
       within(nav)
         .getAllByRole("heading")
         .map((heading) => heading.textContent),
-    ).toEqual(["Transportation", "Tours & trips", "Accommodation", "Attractions", "Travel guides"]);
+    ).toEqual(["Transportation", "Tours & trips", "Accommodation", "Attractions", "Travel Guides"]);
     expect(within(nav).queryByRole("region", { name: "Popular Links" })).not.toBeInTheDocument();
     expect(within(nav).getByRole("link", { name: "Hotels in Jerusalem" })).toHaveAttribute(
       "aria-current",
@@ -235,13 +235,13 @@ describe("shared sidebar navigation", () => {
         .getAllByRole("link")
         .map((link) => [link.textContent, link.getAttribute("href")]),
     ).toEqual([
-      ["Airport transfers", "/airport-transfers/"],
+      ["Airport Transfers", "/airport-transfers/"],
       ["To Jerusalem", "/airport-transfers/jerusalem/"],
       ["To Tel Aviv & Jaffa", "/airport-transfers/tel-aviv/"],
       ["To Haifa", "/airport-transfers/haifa/"],
       ["To Ein Bokek at the Dead Sea", "/airport-transfers/ein-bokek/"],
       ["To other destinations", "/airport-transfers/"],
-      ["Private driver service", "/private-driver-in-israel/"],
+      ["Private Driver Service", "/private-driver-in-israel/"],
       ["Rent a car in Israel", "/car-rental/"],
     ]);
   });
@@ -277,7 +277,7 @@ describe("shared sidebar navigation", () => {
         count: 2,
       },
     ];
-    const guides = screen.getByRole("region", { name: "Travel guides" });
+    const guides = screen.getByRole("region", { name: "Travel Guides" });
     const nonLinkHeading = within(guides).getByText("Israel Itineraries");
     expect(nonLinkHeading).toHaveClass("font-semibold", "text-foreground");
 
@@ -299,8 +299,8 @@ describe("shared sidebar navigation", () => {
         <GlobalNav />
       </RouterContextProvider>,
     );
-    const guides = screen.getByRole("region", { name: "Travel guides" });
-    expect(within(guides).getByRole("link", { name: "All travel guides" })).toHaveAttribute(
+    const guides = screen.getByRole("region", { name: "Travel Guides" });
+    expect(within(guides).getByRole("link", { name: "All Travel Guides" })).toHaveAttribute(
       "href",
       "/travel-blog/",
     );
@@ -331,7 +331,7 @@ describe("shared sidebar navigation", () => {
         .getAllByRole("link")
         .map((link) => [link.textContent, link.getAttribute("href")]),
     ).toEqual([
-      ["Israel travel tips", travelGuidePaths.travelTips],
+      ["Israel Travel Tips", travelGuidePaths.travelTips],
       ["Best time to visit Israel", travelGuidePaths.bestTime],
       ["Holidays & events", travelGuidePaths.calendar],
       ["Best eSIM for Israel", travelGuidePaths.esim],
@@ -380,7 +380,7 @@ describe("shared sidebar navigation", () => {
         .getAllByRole("link")
         .map((link) => [link.textContent, link.getAttribute("href")]),
     ).toEqual([
-      ["Getting around Israel", "/travel-blog/getting-around-israel/"],
+      ["Getting Around Israel", "/travel-blog/getting-around-israel/"],
       ["Getting around Tel Aviv", "/travel-blog/getting-around-tel-aviv/"],
       ["How to get from Jerusalem to Bethlehem", "/travel-blog/jerusalem-to-bethlehem/"],
       ["How to get from Jerusalem to the Dead Sea", "/travel-blog/jerusalem-to-the-dead-sea/"],
@@ -403,7 +403,7 @@ describe("shared sidebar navigation", () => {
         <GlobalNav onNavigate={onNavigate} />
       </RouterContextProvider>,
     );
-    const guides = screen.getByRole("region", { name: "Travel guides" });
+    const guides = screen.getByRole("region", { name: "Travel Guides" });
     for (const [label, path] of [
       ["Is there Uber in Israel?", "uber-in-israel"],
       ["Best eSIM for Israel", "best-esim-for-israel"],
@@ -427,7 +427,7 @@ describe("shared sidebar navigation", () => {
     );
     const transportation = screen.getByRole("region", { name: "Transportation" });
     expect(within(transportation).queryByRole("button")).not.toBeInTheDocument();
-    expect(within(transportation).getByRole("link", { name: "Airport transfers" })).toHaveAttribute(
+    expect(within(transportation).getByRole("link", { name: "Airport Transfers" })).toHaveAttribute(
       "href",
       "/airport-transfers/",
     );
@@ -516,15 +516,15 @@ describe("shared sidebar navigation", () => {
       within(nav).queryByRole("button", { name: "Show tour categories" }),
     ).not.toBeInTheDocument();
     expect(within(nav).queryByText("Popular Links")).not.toBeInTheDocument();
-    fireEvent.click(within(nav).getByRole("link", { name: "Private driver service" }));
+    fireEvent.click(within(nav).getByRole("link", { name: "Private Driver Service" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     await waitFor(() => expect(router.state.location.pathname).toBe("/private-driver-in-israel/"));
 
     fireEvent.click(trigger);
     dialog = await screen.findByRole("dialog");
     nav = within(dialog).getByRole("navigation", { name: "Explore Israel" });
-    const guides = within(nav).getByRole("region", { name: "Travel guides" });
-    expect(within(guides).getByRole("link", { name: "All travel guides" })).toHaveAttribute(
+    const guides = within(nav).getByRole("region", { name: "Travel Guides" });
+    expect(within(guides).getByRole("link", { name: "All Travel Guides" })).toHaveAttribute(
       "href",
       "/travel-blog/",
     );
@@ -584,7 +584,7 @@ describe("accommodation destination hub", () => {
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
-      "Dead Sea hotels",
+      "Dead Sea Hotels",
       "Hotels in Eilat",
     ]);
     for (const card of cards) {

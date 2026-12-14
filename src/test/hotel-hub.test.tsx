@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
@@ -62,7 +63,7 @@ describe("Accommodation booking hub", () => {
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
-      "Dead Sea hotels",
+      "Dead Sea Hotels",
       "Hotels in Eilat",
     ]);
     expect(allCards.every((card) => !card.closest("li")?.classList.contains("md:col-span-2"))).toBe(
@@ -144,25 +145,25 @@ describe("Accommodation booking hub", () => {
         'a[href^="/travel-blog/where-to-stay"], a[href^="/travel-blog/best-hotels"], a[href^="/travel-blog/best-dead-sea"]',
       ),
     ).toHaveLength(6);
-    expect(areaGuides).toHaveTextContent("Not sure where to base yourself?");
+    expect(areaGuides).toHaveTextContent("Not Sure Where to Base Yourself?");
     expect(areaGuides).toHaveTextContent("Explore my destination guides");
-    expect(areaGuides).toHaveTextContent("practical advice on neighborhoods");
-    expect(areaGuides).toHaveTextContent("recommended hotels");
+    expect(areaGuides).toHaveTextContent("practical advice on Neighborhoods");
+    expect(areaGuides).toHaveTextContent("recommended Hotels");
     expect(areaGuides.querySelectorAll("img")).toHaveLength(0);
   });
   it("shows hotel styles that lead to the actual area or category catalogues", () => {
     page();
     expect(hotelStyles).toHaveLength(6);
     for (const style of hotelStyles) {
-      expect(screen.getByRole("heading", { name: style.title })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: pageTitleCase(style.title) })).toBeInTheDocument();
       expect(style.link?.to).toMatch(/^\/accommodation\//);
     }
     expect(screen.getAllByTestId("hotel-style-card")).toHaveLength(6);
     expect(
       screen.getAllByTestId("hotel-style-card").every((card) => card.querySelector("img")),
     ).toBe(true);
-    expect(screen.getByRole("heading", { name: "Plan the rest of your trip" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Frequently asked questions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Plan the Rest of Your Trip" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Frequently Asked Questions" })).toBeInTheDocument();
     expect(neighborhoodGuidesForCity("jerusalem")).toHaveLength(6);
     expect(neighborhoodGuidesForCity("telaviv")).toHaveLength(8);
     expect(hotelCategoryGuides).toHaveLength(9);
@@ -174,7 +175,7 @@ describe("Accommodation booking hub", () => {
     const stylesSection = container.querySelector("#styles")!;
     const bookingTipsSection = container.querySelector("#booking-tips")!;
     const areaGuidesSection = screen.getByTestId("accommodation-area-guides");
-    const faqs = screen.getByRole("heading", { name: "Frequently asked questions" });
+    const faqs = screen.getByRole("heading", { name: "Frequently Asked Questions" });
 
     expect(bookingSection).toHaveAttribute("aria-label", "Search hotels with Booking.com");
     expect(agodaSection).toHaveAttribute("aria-label", "Search hotels with Agoda");
@@ -198,7 +199,7 @@ describe("Accommodation booking hub", () => {
     expect(bookingSection).not.toContainElement(screen.getByTestId("agoda-hotel-search-widget"));
     expect(agodaSection).not.toContainElement(screen.getByTestId("booking-hotel-search-widget"));
 
-    expect(hotelSearchWidgets.map((widget) => widget.id).sort()).toEqual(["agoda", "booking"]);
+    expect(hotelSearchWidgets.map((widget) => widget.id).sort()).toEqual(["agoda", "Booking"]);
     expect(hotelSearchWidgets).toHaveLength(2);
     for (const widget of hotelSearchWidgets) {
       const card = screen.getByTestId(`${widget.id}-hotel-search-widget`);
@@ -250,16 +251,16 @@ describe("Accommodation booking hub", () => {
     expect(guideLinks.map((link) => link.getAttribute("href"))).toEqual([
       "/travel-blog/where-to-stay-in-jerusalem/",
       "/travel-blog/where-to-stay-in-tel-aviv/",
-      "/travel-blog/best-hotels-in-haifa/",
-      "/travel-blog/best-hotels-in-tiberias/",
-      "/travel-blog/best-dead-sea-hotels/",
-      "/travel-blog/best-hotels-in-eilat/",
+      "/travel-blog/best-Hotels-in-haifa/",
+      "/travel-blog/best-Hotels-in-tiberias/",
+      "/travel-blog/best-dead-sea-Hotels/",
+      "/travel-blog/best-Hotels-in-eilat/",
     ]);
     expect(guides).toHaveTextContent(
-      "Compare hotels in Haifa's German Colony, on Mount Carmel and along the beachfront.",
+      "Compare Hotels in Haifa's German Colony, on Mount Carmel and along the beachfront.",
     );
     expect(screen.getByTestId("hub-header").querySelector("[data-guide-intro]")).toHaveTextContent(
-      "Find the right place to stay in Israel, from Jerusalem's historic neighborhoods and Tel Aviv's beaches to Haifa, the Sea of Galilee, the Dead Sea and Eilat.",
+      "Find the right place to stay in Israel, from Jerusalem's historic Neighborhoods and Tel Aviv's beaches to Haifa, the Sea of Galilee, the Dead Sea and Eilat.",
     );
     expect(
       screen.getByText("Which hotel areas are best if I travel without a car?"),
@@ -270,7 +271,7 @@ describe("Accommodation booking hub", () => {
     expect(checklist.querySelectorAll("li")).toHaveLength(4);
     expect(checklist.querySelectorAll("svg")).toHaveLength(4);
     expect(checklist).toHaveTextContent("Compare the full price");
-    expect(checklist).toHaveTextContent("Plan your arrival");
+    expect(checklist).toHaveTextContent("Plan Your Arrival");
     expect(screen.queryByText(/unverified live room rates/i)).toBeNull();
     const meta = await HubRoute.options.head?.({} as never);
     expect(meta).toMatchObject({

@@ -137,7 +137,7 @@ describe("private Ben Gurion transfers", () => {
           (input) => input.className.includes("h-11") && input.className.includes("text-base"),
         ),
     ).toBe(true);
-    const popular = screen.getByRole("region", { name: "Popular private transfers" });
+    const popular = screen.getByRole("region", { name: "Popular Private Transfers" });
     expect(
       within(popular)
         .getAllByTestId("airport-destination-card")
@@ -172,7 +172,7 @@ describe("private Ben Gurion transfers", () => {
         expect(
           within(card).getByText(`From ₪${rate.price.amount.toLocaleString("en-US")}`),
         ).toHaveClass("text-[13px]", "font-bold");
-        const routeLink = within(card).getByRole("link", { name: /View transfer details/ });
+        const routeLink = within(card).getByRole("link", { name: /View Transfer Details/ });
         expect(
           router
             .matchRoutes(new URL(routeLink.getAttribute("href")!, "https://example.test").pathname)
@@ -200,7 +200,7 @@ describe("private Ben Gurion transfers", () => {
       expect(card).toHaveTextContent(rate.price.amount.toLocaleString("en-US"));
       expect(card.querySelector('[data-testid="currency-price"]')).toBeNull();
     }
-    const more = screen.getByRole("region", { name: "More destinations from Ben Gurion Airport" });
+    const more = screen.getByRole("region", { name: "More Destinations from Ben Gurion Airport" });
     expect(
       within(more)
         .getAllByTestId("airport-destination-card")
@@ -313,15 +313,15 @@ describe("private Ben Gurion transfers", () => {
     ).not.toMatch(/\b(metered|taxi rank|buses)\b/i);
     expect(container.querySelector("#after-request-h")).toBeNull();
     expect(screen.queryByText("Why arrange your airport pickup with me?")).not.toBeInTheDocument();
-    const benefits = screen.getByRole("region", { name: "Private transfer benefits" });
+    const benefits = screen.getByRole("region", { name: "Private Transfer Benefits" });
     expect(within(benefits).getAllByRole("heading", { level: 3 })).toHaveLength(3);
     expect(benefits).toHaveTextContent("no extra charges");
     expect(benefits).toHaveTextContent("Flight tracking");
     expect(benefits).toHaveTextContent("Free cancellation up to 24 hours");
-    const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+    const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(faq.querySelectorAll("details")).toHaveLength(8);
     expect(faq).toHaveTextContent("When can I cancel for free?");
-    const related = screen.getByRole("region", { name: "Airport arrival and transport guides" });
+    const related = screen.getByRole("region", { name: "Airport Arrival and Transport Guides" });
     const relatedGrid = related.querySelector("ul");
     expect(relatedGrid).toHaveClass("grid", "grid-cols-2", "lg:grid-cols-3");
     expect(relatedGrid).not.toHaveClass("lg:grid-cols-2");
@@ -335,7 +335,7 @@ describe("private Ben Gurion transfers", () => {
           .map((image) => image.getAttribute("src")),
       ).size,
     ).toBe(6);
-    const planning = screen.getByRole("region", { name: "Plan the rest of your stay" });
+    const planning = screen.getByRole("region", { name: "Plan the Rest of Your Stay" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(within(planning).queryAllByRole("img")).toHaveLength(0);
     expect(
@@ -473,7 +473,7 @@ describe("private Ben Gurion transfers", () => {
     expect(screen.getByLabelText("Pickup hotel or address *")).toBeRequired();
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Enter the hotel or address for your airport pickup.",
+      "Enter the Hotel or address for your airport pickup.",
     );
     fireEvent.change(screen.getByLabelText("Full name *"), { target: { value: "Jamie Smith" } });
     fireEvent.change(screen.getByLabelText("Email address *"), {
@@ -494,7 +494,7 @@ describe("private Ben Gurion transfers", () => {
     fireEvent.click(screen.getByRole("button", { name: "Send quote request" }));
     expect(await screen.findByText("Thank you for your message")).toBeInTheDocument();
     const payload = JSON.parse(String(quotePostCalls(fetchSpy.mock.calls)[0]![1]?.body));
-    expect(payload.request.kind).toBe("contact");
+    expect(payload.request.kind).toBe("Contact");
     expect(payload.request.fields).toMatchObject({
       email: "jamie@example.com",
       subject: "Private transfer to Ben Gurion Airport",
@@ -503,7 +503,7 @@ describe("private Ben Gurion transfers", () => {
       "Airport transfer: To Ben Gurion Airport (TLV)",
     );
     expect(payload.request.fields.message).toContain(
-      "Pickup hotel / address: Example Hotel, Tel Aviv",
+      "Pickup Hotel / address: Example Hotel, Tel Aviv",
     );
     expect(payload.request.fields.message).toContain("Flight departure: 2099-11-01 at 14:30");
     expect(payload.request.fields.message).not.toContain("Pickup: Ben Gurion Airport (TLV)");
@@ -617,7 +617,7 @@ describe("private Ben Gurion transfers", () => {
       expect(button).toHaveClass("border", "shadow-sm");
       expect(banner.querySelector(".bg-navy")).toBeNull();
     }
-    const providerSection = screen.getByRole("region", { name: "Prefer to book online?" });
+    const providerSection = screen.getByRole("region", { name: "Prefer to Book Online?" });
     expect(providerSection).toHaveTextContent(
       "You can also search for an airport transfer on one of the booking websites below.",
     );
@@ -674,7 +674,7 @@ describe("transfer request validation", () => {
     };
     expect(buildTransferQuoteDraft(custom).subject).not.toMatch(/[\r\n]/);
     expect(validateTransferQuote({ ...good, address: "" }, now, "dropoff")).toContain(
-      "Enter the hotel or address for your airport pickup.",
+      "Enter the Hotel or address for your airport pickup.",
     );
     const outgoing = {
       ...good,
@@ -684,7 +684,7 @@ describe("transfer request validation", () => {
     };
     expect(validateTransferQuote(outgoing, now, "dropoff")).toEqual([]);
     expect(buildAirportDropoffMessage(outgoing)).toContain(
-      "Pickup hotel / address: Hotel near Jaffa Gate",
+      "Pickup Hotel / address: Hotel near Jaffa Gate",
     );
     expect(buildAirportDropoffMessage(outgoing)).toContain("Flight departure: 2026-10-18 at 09:00");
   });

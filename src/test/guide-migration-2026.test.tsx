@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { getContentDates } from "@/lib/content-dates";
 import {
   createMemoryHistory,
@@ -65,7 +66,10 @@ describe("October planning, city and heritage guide migration", () => {
     );
     const article = container.querySelector("main > article")!;
     expect(
-      within(article as HTMLElement).getByRole("heading", { level: 1, name: guide.title }),
+      within(article as HTMLElement).getByRole("heading", {
+        level: 1,
+        name: pageTitleCase(guide.title),
+      }),
     ).toBeInTheDocument();
     expect(article.textContent!.split(/\s+/).length).toBeGreaterThan(380);
     expect(guide.sections.length).toBeGreaterThanOrEqual(4);
@@ -231,7 +235,7 @@ describe("October planning, city and heritage guide migration", () => {
     expect(
       within(container).getByRole("heading", {
         level: 1,
-        name: "Israel's Calendar of events: A practical guide for visitors",
+        name: "Israel's Calendar of Events: A Practical Guide for Visitors",
       }),
     ).toBeInTheDocument();
     expect(

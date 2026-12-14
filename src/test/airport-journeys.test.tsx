@@ -75,14 +75,14 @@ describe("four independent airport transportation comparisons", () => {
       expect(decisionTable).not.toBeNull();
       expect([...decisionTable!.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual([
         "Option",
-        "Travel time",
+        "Travel Time",
         "Cost",
         "Best for",
         "Availability",
       ]);
       expect(decisionTable!.textContent).not.toMatch(/₪270–410/);
       expect(decisionTable!.querySelectorAll("thead th")).toHaveLength(5);
-      expect(decisionTable!.textContent).not.toContain("To hotel?");
+      expect(decisionTable!.textContent).not.toContain("To Hotel?");
       expect(
         doc.querySelector('#comparison a[href="https://www.gov.il/he/pages/prices_update_2025"]'),
       ).not.toBeNull();
@@ -222,7 +222,7 @@ describe("four independent airport transportation comparisons", () => {
     const comparison = doc.querySelector("#comparison table")!;
     expect([...comparison.querySelectorAll("thead th")].map((el) => el.textContent)).toEqual([
       "Option",
-      "Travel time",
+      "Travel Time",
       "Cost",
       "Best for",
       "Availability",
@@ -244,7 +244,7 @@ describe("four independent airport transportation comparisons", () => {
     expect(doc.querySelectorAll("#option-rail figure img")).toHaveLength(2);
     expect(doc.querySelectorAll("figure img")).toHaveLength(4);
     expect(doc.querySelectorAll('#options p[data-testid="useful-journey-link"]')).toHaveLength(4);
-    expect(doc.querySelector("#options")?.textContent).not.toContain("Before choosing this option");
+    expect(doc.querySelector("#options")?.textContent).not.toContain("Before Choosing This Option");
     expect(doc.querySelector('#option-rail a[href="https://www.rail.co.il/"]')).not.toBeNull();
     expect(doc.querySelector('#option-bus a[href="https://bus.gov.il/en/home"]')).not.toBeNull();
     expect(
@@ -370,7 +370,7 @@ describe("four independent airport transportation comparisons", () => {
     expect(comparison.querySelectorAll("thead th")).toHaveLength(5);
     expect([...comparison.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual([
       "Option",
-      "Travel time",
+      "Travel Time",
       "Cost",
       "Best for",
       "Availability",
@@ -385,7 +385,7 @@ describe("four independent airport transportation comparisons", () => {
     expect(priceNote).toMatch(/^Standard adult one-way public transport fares/);
     expect(priceNote.length).toBeLessThan(370);
     expect(doc.querySelectorAll("#options h4").length).toBeGreaterThanOrEqual(1);
-    expect(doc.querySelector("#options")?.textContent).not.toContain("Before choosing this option");
+    expect(doc.querySelector("#options")?.textContent).not.toContain("Before Choosing This Option");
     const usefulLinks = [...doc.querySelectorAll('#options p[data-testid="useful-journey-link"]')];
     expect(usefulLinks).toHaveLength(2);
     expect(usefulLinks.every((link) => link.querySelector("a[href]"))).toBe(true);
@@ -418,7 +418,7 @@ describe("four independent airport transportation comparisons", () => {
       'aside[aria-label="Important Jerusalem train ticket information"]',
     )!;
     expect(voucher).not.toBeNull();
-    expect(voucher.textContent).toContain("free personal voucher");
+    expect(voucher.textContent).toContain("Free Personal Voucher");
     expect(voucher.textContent).not.toContain("scheduled to start on November 14, 2026");
     expect(voucher.querySelector('a[href*="vouchers-jerusalem"]')).not.toBeNull();
     expect(voucher.querySelector('a[href="https://www.rail.co.il/"]')).not.toBeNull();
@@ -541,7 +541,7 @@ describe("four independent airport transportation comparisons", () => {
     ).toHaveLength(6);
     expect(doc.querySelector('section[aria-label="Plan the next part of your trip"]')).toBeNull();
     expect(doc.querySelectorAll('#options p[data-testid="useful-journey-link"]')).toHaveLength(3);
-    expect(doc.querySelector("#options")?.textContent).not.toContain("Before choosing this option");
+    expect(doc.querySelector("#options")?.textContent).not.toContain("Before Choosing This Option");
     expect(doc.body.textContent).not.toMatch(/≈ ₪30–45|≈ ₪20–30|≈ ₪500–600/);
   });
 
@@ -768,7 +768,7 @@ describe("four independent airport transportation comparisons", () => {
 
     expect(jerusalem.intro).toContain("The best option depends on your arrival time");
     expect(jerusalem.options.find((o) => o.id === "rail")?.checklist).toContain(
-      "Plan how to get from Yitzhak Navon station to your hotel.",
+      "Plan how to get from Yitzhak Navon station to your Hotel.",
     );
     expect(jerusalem.options.find((o) => o.id === "rail")?.paragraphs.join(" ")).not.toContain(
       "voucher instructions and official railway links follow here",

@@ -93,7 +93,7 @@ describe("Israel tours for seniors: private transport guide", () => {
     expect(component).toMatch(
       sourceFragment("I arrange comfortable private day trips with a driver in Israel"),
     );
-    expect(component).toMatch(sourceFragment("A suggested, unhurried visit"));
+    expect(component).toMatch(sourceFragment("A Suggested, Unhurried Visit"));
     expect(component).toMatch(sourceFragment("If you prefer a shorter day:"));
     for (const trip of seniorDayTrips) {
       expect(trip.sampleOrder).toHaveLength(3);

@@ -180,7 +180,7 @@ describe("independent author identity and page credits", () => {
     const { container } = await pageAt("/about-me/");
     expect(container.querySelector("#moshe-barak")).toHaveTextContent("Moshe Barak");
     expect(
-      screen.getByRole("heading", { level: 1, name: "Let me help you discover Israel" }),
+      screen.getByRole("heading", { level: 1, name: "Let Me Help You Discover Israel" }),
     ).toBeInTheDocument();
     const head = await AboutRoute.options.head?.({} as never);
     const schemas = head!.scripts!.flatMap((script) =>
