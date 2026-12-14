@@ -188,13 +188,14 @@ async function repair(file, failureLines, first) {
     const statement = parents.find(ts.isExpressionStatement) ?? calls[0];
     const failing = containsFailed(query) || containsFailed(matcher) || containsFailed(statement);
     const role = roleOf(query);
+    const inExpected = Boolean(matcher?.arguments.some((arg) => node.getStart(tree) >= arg.getStart(tree) && node.getEnd() <= arg.getEnd()));
     const headingQuery = ["heading","region","table","link"].includes(role) && prop?.name.getText(tree) === "name" && prop.initializer === node;
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const value = node.text;
       // For code assertions, require the old fragment to be present in the corresponding
       // pre-change source and its replacement to match the new source.
-      const sourceContext = calls.some((c) => ["sourceFragment","sourceIndex"].includes(methodName(c))) ||
-        (matcher && ["toContain","toMatch"].includes(methodName(matcher)) && /readFileSync|readRouteSource|const file =|sourceFragment/.test(text));
+      const sourceContext = calls.some((c) => ["sourceFragment","sourceIndex"].includes(methodName(c)) && c.arguments.some((arg, i) => (methodName(c) === "sourceFragment" || i === 1) && node.getStart(tree) >= arg.getStart(tree) && node.getEnd() <= arg.getEnd())) ||
+        (inExpected && matcher && ["toContain","toMatch"].includes(methodName(matcher)) && /readFileSync|readRouteSource|const file =|sourceFragment/.test(text));
       let replacement = null;
       if (sourceContext && (first || failing)) replacement = sourceCandidate(value, related);
       if (!replacement && headingQuery && (first || failing)) {
@@ -204,10 +205,10 @@ async function repair(file, failureLines, first) {
           if (normalized !== value) replacement = normalized;
         }
       }
-      if (!replacement && matcher && (first || failing) && ["toHaveTextContent","toBe","toEqual","toContain"].includes(methodName(matcher))) {
+      if (!replacement && inExpected && matcher && (first || failing) && ["toHaveTextContent","toBe","toEqual","toContain"].includes(methodName(matcher)) && value.length >= 6) {
         replacement = runtimeCandidate(value);
       }
-      if (replacement && replacement !== value) put(node, replaceLiteral(node,replacement), sourceContext ? "verified source fragment" : "changed editorial heading");
+      if (replacement && replacement !== value && (inExpected || headingQuery || sourceContext)) put(node, replaceLiteral(node,replacement), sourceContext ? "verified source fragment" : "changed editorial heading");
     }
     if (ts.isTemplateExpression(node) && headingQuery && failing) {
       const formatted = node.getText(tree).replace(/^(\x60)([^\x60$]*)/, (m, tick, part) => tick + pageTitleCase(part.trimEnd()) + part.slice(part.trimEnd().length));
@@ -216,7 +217,7 @@ async function repair(file, failureLines, first) {
     if (headingQuery && failing && ["heading","table","region"].includes(role) && !ts.isStringLiteral(node) && !ts.isNoSubstitutionTemplateLiteral(node) && !ts.isTemplateExpression(node) && !ts.isRegularExpressionLiteral(node) && ts.isExpression(node)) {
       if (/^(?:\w+\.)+(?:title|caption|shortTitle|heading|label|name)$/.test(node.getText(tree)) || /^(title|caption|heading)$/.test(node.getText(tree))) wrap(node);
     }
-    if (ts.isRegularExpressionLiteral(node) && (headingQuery || (matcher && methodName(matcher)==="toHaveTextContent")) && failing) {
+    if (ts.isRegularExpressionLiteral(node) && (headingQuery || (inExpected && matcher && methodName(matcher)==="toHaveTextContent")) && failing) {
       const raw=node.text, end=raw.lastIndexOf("/");
       const body=raw.slice(1,end), flags=raw.slice(end+1);
       if (!flags.includes("i") && /^[\^$A-Za-z0-9 ’'&:,?!–—/-]+$/.test(body)) {
