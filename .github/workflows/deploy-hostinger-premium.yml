@@ -31,7 +31,7 @@ jobs:
   deploy:
     if: >-
       ${{ github.event_name == 'workflow_dispatch'
-          || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && vars.HOSTINGER_AUTO_DEPLOY == 'true' && vars.HOSTINGER_CUTOVER_FREEZE != 'true') }}
+          || ((github.event.workflow_run.event == 'push' || (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.display_title == format('Content publication {0}', github.event.workflow_run.head_sha))) && github.event.workflow_run.conclusion == 'success' && vars.HOSTINGER_AUTO_DEPLOY == 'true' && vars.HOSTINGER_CUTOVER_FREEZE != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 32
     env:

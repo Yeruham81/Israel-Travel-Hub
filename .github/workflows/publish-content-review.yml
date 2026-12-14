@@ -1,0 +1,176 @@
+name: Publish approved content review
+run-name: Content publish ${{ inputs.draft_branch }} @ ${{ inputs.draft_sha }} -> ${{ inputs.review_sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_branch:
+        description: "Exact validated draft branch"
+        required: true
+        type: string
+      draft_sha:
+        description: "Exact validated draft commit"
+        required: true
+        type: string
+      validation_run_id:
+        description: "Successful validation run ID"
+        required: true
+        type: string
+
+      review_sha:
+        description: "Exact reviewed candidate commit"
+        required: true
+        type: string
+      final_run_id:
+        description: "Successful final candidate validation run ID"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: content-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: read
+    env:
+      DRAFT_BRANCH: ${{ inputs.draft_branch }}
+      DRAFT_SHA: ${{ inputs.draft_sha }}
+      VALIDATION_RUN_ID: ${{ inputs.validation_run_id }}
+      REVIEW_SHA: ${{ inputs.review_sha }}
+      FINAL_RUN_ID: ${{ inputs.final_run_id }}
+    steps:
+      - name: Checkout exact trusted MAIN
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Check validated draft provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DRAFT_BRANCH" =~ ^content-draft/[a-f0-9]{32}$ ]]
+          [[ "$DRAFT_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$VALIDATION_RUN_ID" =~ ^[1-9][0-9]{0,15}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$(git ls-remote origin refs/heads/main | cut -f 1)" == "$GITHUB_SHA" ]]
+          [[ "$(git ls-remote origin "refs/heads/$DRAFT_BRANCH" | cut -f 1)" == "$DRAFT_SHA" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN_ID" |
+            jq -e --arg base "$GITHUB_SHA" --arg title "Content draft $DRAFT_BRANCH @ $DRAFT_SHA" '
+              .path == ".github/workflows/validate-content-draft.yml" and
+              .head_sha == $base and .head_branch == "main" and
+              .event == "workflow_dispatch" and .status == "completed" and
+              .conclusion == "success" and .display_title == $title'
+          git fetch --no-tags origin "refs/heads/$DRAFT_BRANCH"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$DRAFT_SHA" ]]
+          [[ "$(git rev-list --parents -n 1 "$DRAFT_SHA")" == "$DRAFT_SHA $GITHUB_SHA" ]]
+          [[ "$(git diff-tree --no-commit-id --name-only -r "$DRAFT_SHA")" == "content-drafts/request.json" ]]
+          [[ "$(git ls-tree "$DRAFT_SHA" content-drafts/request.json | cut -d ' ' -f 1)" == "100644" ]]
+          [[ "$(git cat-file -s "$DRAFT_SHA:content-drafts/request.json")" -le 1000000 ]]
+          git show "$DRAFT_SHA:content-drafts/request.json" > "$RUNNER_TEMP/expected-request.json"
+          gh run download "$VALIDATION_RUN_ID" --name verified-content-candidate --dir "$RUNNER_TEMP/verified-candidate"
+
+      - name: Apply verified patch without executing candidate code
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifact="$RUNNER_TEMP/verified-candidate"
+          for file in candidate.patch request.json base-sha draft-sha history.json; do
+            test -f "$artifact/$file" && test ! -L "$artifact/$file"
+          done
+          [[ "$(cat "$artifact/base-sha")" == "$GITHUB_SHA" ]]
+          [[ "$(cat "$artifact/draft-sha")" == "$DRAFT_SHA" ]]
+          cmp "$artifact/request.json" "$RUNNER_TEMP/expected-request.json"
+          [[ "$(wc -c < "$artifact/candidate.patch")" -le 20000000 ]]
+          git apply --check --index "$artifact/candidate.patch"
+          git apply --index "$artifact/candidate.patch"
+          git diff --cached --check
+          python3 - <<'PY'
+          import re
+          import subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          records = git("diff", "--cached", "--raw", "-z", "--no-renames", "HEAD").split(b"\0")
+          if not records[-1] == b"" or len(records) < 3 or len(records) % 2 != 1:
+              raise SystemExit("Invalid or empty candidate diff")
+          for meta, raw_path in zip(records[0:-1:2], records[1:-1:2]):
+              fields = meta.decode("ascii").split()
+              name = raw_path.decode("ascii")
+              if len(fields) != 5 or fields[0:2] != [":100644", "100644"] or fields[4] != "M":
+                  raise SystemExit("Only modifications to regular source files are permitted")
+              if not re.fullmatch(r"src/(?:routes|components|data)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.tsx?", name):
+                  raise SystemExit("Unexpected candidate source path")
+              if ".." in name or name.startswith("src/data/generated/") or re.search(r"/(?:api\.|__root\.)|\.(?:test|spec|server|generated)\.", name):
+                  raise SystemExit("Protected candidate source path")
+          PY
+          git diff --quiet
+          [[ "$(wc -c < "$artifact/history.json")" -le 4000000 ]]
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "verified-candidate"
+          history = json.loads((root / "history.json").read_text())
+          request = json.loads((root / "request.json").read_text())
+          if history["version"] != 1 or history["draftCommit"] != os.environ["DRAFT_SHA"] or history["baseCommit"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("History identity mismatch")
+          if len(history["changes"]) != len(request["changes"]):
+              raise SystemExit("History length mismatch")
+          for row, change in zip(history["changes"], request["changes"]):
+              if row["page"] != change["page"] or row["before"].count(change["original"]) != 1 or row["before"].replace(change["original"], change["replacement"], 1) != row["after"]:
+                  raise SystemExit("History change mismatch")
+          PY
+          mkdir -p content-history
+          history_file="content-history/$DRAFT_SHA.json"
+          test ! -e "$history_file"
+          cp "$artifact/history.json" "$history_file"
+          git add -- "$history_file"
+
+      - name: Verify reviewed candidate and publish by non-force fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVIEW_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$FINAL_RUN_ID" =~ ^[1-9][0-9]{0,15}$ ]]
+          branch="content-review/${DRAFT_BRANCH#content-draft/}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FINAL_RUN_ID" |
+            jq -e --arg sha "$REVIEW_SHA" --arg branch "$branch" '
+              .path == ".github/workflows/full-project-validation.yml" and
+              .head_sha == $sha and .head_branch == $branch and
+              .event == "workflow_dispatch" and .status == "completed" and .conclusion == "success"'
+          git fetch --no-tags origin "refs/heads/$branch"
+          [[ "$(git rev-parse FETCH_HEAD)" == "$REVIEW_SHA" ]]
+          [[ "$(git rev-list --parents -n 1 "$REVIEW_SHA")" == "$REVIEW_SHA $GITHUB_SHA" ]]
+          [[ "$(git rev-parse "$REVIEW_SHA^{tree}")" == "$(git write-tree)" ]]
+          gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json headRefOid,baseRefOid,isDraft |
+            jq -e --arg sha "$REVIEW_SHA" --arg base "$GITHUB_SHA" '
+              length == 1 and .[0].headRefOid == $sha and .[0].baseRefOid == $base and .[0].isDraft == false'
+          [[ "$(git ls-remote origin refs/heads/main | cut -f 1)" == "$GITHUB_SHA" ]]
+          [[ "$(git ls-remote origin "refs/heads/$DRAFT_BRANCH" | cut -f 1)" == "$DRAFT_SHA" ]]
+          [[ "$(git ls-remote origin "refs/heads/$branch" | cut -f 1)" == "$REVIEW_SHA" ]]
+          # The single-parent candidate can only fast-forward the exact validated base.
+          gh auth setup-git
+          git -c core.hooksPath=/dev/null push origin "$REVIEW_SHA:refs/heads/main"
+          [[ "$(git ls-remote origin refs/heads/main | cut -f 1)" == "$REVIEW_SHA" ]]
+          echo "Exact validated candidate merged into MAIN."
+          # GITHUB_TOKEN pushes do not trigger ordinary push workflows.
+          gh workflow run full-project-validation.yml --repo "$GITHUB_REPOSITORY" --ref main -f publication_sha="$REVIEW_SHA"
+          echo "Production validation requested. Deployment follows its success."
