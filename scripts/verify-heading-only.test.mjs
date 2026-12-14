@@ -12,7 +12,7 @@ const wrap = (content) =>
 
 const original = wrap(
   '<h1 id="title">Travel <a href="/guide/">tips</a></h1><h2>Area A</h2>' +
-    '<p>travel tips</p><nav><h2>travel tips</h2></nav><button>travel tips</button>',
+    "<p>travel tips</p><nav><h2>travel tips</h2></nav><button>travel tips</button>",
 );
 
 test("accepts case-only heading text changes, including a nested title link", () => {
