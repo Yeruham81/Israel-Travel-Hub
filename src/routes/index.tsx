@@ -2,7 +2,7 @@ import { PageUpdated } from "@/components/PageUpdated";
 import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { eilatSite } from "@/data/eilatSite";
-import { caesareaSite } from "@/data/caesareaSite";
+import caesareaTheaterPhoto from "@/assets/home/caesarea-theatre.webp";
 import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import benGurionApronPhoto from "@/assets/airport-transfers/airport.webp";
 import benGurionApronPhotoMobile from "@/assets/airport-transfers/airport-mobile.webp";
@@ -321,7 +321,14 @@ export const services: Service[] = [
           alt: "Churches and historic sites on the Mount of Olives in Jerusalem",
         },
       },
-      { label: "Caesarea", to: "/attractions/caesarea/", img: caesareaSite.hero },
+      {
+        label: "Caesarea",
+        to: "/attractions/caesarea/",
+        img: {
+          src: caesareaTheaterPhoto,
+          alt: "Tiered stone seating and stage area of the Roman theater at Caesarea",
+        },
+      },
     ],
     hub: { label: "Explore all attractions & experiences", to: "/attractions/" },
   },
@@ -461,7 +468,7 @@ function AirportTransferCard({ c }: { c: Card }) {
 /** Compact destination tile shared by the homepage tours and attractions sections. */
 function DestinationImageCard({ c }: { c: Card }) {
   const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.thumb ?? c.img.src;
-  const srcSet = homeCardSrcSet(src);
+  const srcSet = homeCardSrcSet(src) ?? attractionSrcSet(src);
   return (
     <Link
       to={c.to}

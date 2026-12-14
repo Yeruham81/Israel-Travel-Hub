@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { HomeHero } from "@/components/HomeHero";
 import { eilatSite } from "@/data/eilatSite";
-import { caesareaSite } from "@/data/caesareaSite";
+import caesareaTheaterPhoto from "@/assets/home/caesarea-theatre.webp";
 import { Route as HomeRoute, services, homeGuideCards } from "@/routes/index";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { routeTree } from "@/routeTree.gen";
@@ -283,8 +283,13 @@ describe("homepage marketing copy and service sections", () => {
       "Caesarea",
     ]);
     const caesareaImage = within(attractionTiles[5]!).getByRole("img");
-    expect(caesareaImage).toHaveAttribute("src", caesareaSite.hero.src);
-    expect(caesareaImage).toHaveAttribute("alt", caesareaSite.hero.alt);
+    expect(caesareaImage).toHaveAttribute("src", caesareaTheaterPhoto);
+    expect(caesareaImage).toHaveAttribute(
+      "alt",
+      "Tiered stone seating and stage area of the Roman theater at Caesarea",
+    );
+    expect(caesareaImage.getAttribute("srcset")).toMatch(/320w.*640w.*768w/);
+    expect(caesareaImage).toHaveAttribute("sizes", expect.stringContaining("auto,"));
     for (const tile of attractionTiles) {
       expect(tile).toHaveClass("group", "relative");
       expect(within(tile).getByRole("img")).toHaveAttribute("loading", "lazy");
