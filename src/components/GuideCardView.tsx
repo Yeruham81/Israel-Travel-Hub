@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link as RouterLink } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -132,7 +133,7 @@ export function GuideCardView({
         <div className="flex flex-1 flex-col p-5">
           <Heading className="text-2xl font-semibold leading-tight group-hover:text-primary">
             <Link to={guide.to} className="stretched-card-link" data-card-title-link="">
-              {guide.title}
+              {pageTitleCase(guide.title)}
             </Link>
           </Heading>
           <p

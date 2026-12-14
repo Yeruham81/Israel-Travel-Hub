@@ -341,7 +341,9 @@ export function AttractionDestinationPage({ content }: { content: AttractionDest
           }
         >
           <p className="eyebrow">{content.region} · Attractions</p>
-          <h1 className="guide-page-title mt-3">{pageTitleCase(content.heroTitle ?? content.title)}</h1>
+          <h1 className="guide-page-title mt-3">
+            {pageTitleCase(content.heroTitle ?? content.title)}
+          </h1>
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {content.intro}
           </p>

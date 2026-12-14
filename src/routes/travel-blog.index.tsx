@@ -31,42 +31,42 @@ import driverPhoto from "@/assets/home/road-trip.webp";
 
 const exploreLinks = [
   {
-    title: "Attractions & experiences",
+    title: "Attractions & Experiences",
     description: "Historic landmarks, nature reserves and archaeological sites.",
     to: "/attractions/",
     action: "See attractions",
     photo: { src: attractionsPhoto, alt: "Ancient ruins on the Mediterranean coast at Caesarea" },
   },
   {
-    title: "Tours & day trips",
+    title: "Tours & Day Trips",
     description: "Guided sightseeing, walking tours and full-day excursions.",
     to: "/tours/",
     action: "Browse tours",
     photo: { src: toursPhoto, alt: "Travellers on a guided sightseeing tour in Israel" },
   },
   {
-    title: "Shore excursions",
+    title: "Shore Excursions",
     description: "Discover Israel's highlights from Ashdod or Haifa cruise ports.",
     to: "/shore-excursions/",
     action: "View excursions",
     photo: { src: shorePhoto, alt: "Cruise ship at an Israeli Mediterranean port" },
   },
   {
-    title: "Airport transfers",
+    title: "Airport Transfers",
     description: "Arrange a comfortable private pickup from Ben Gurion Airport.",
     to: "/airport-transfers/",
     action: "Explore transfers",
     photo: { src: airportPhoto, alt: "Aircraft at Ben Gurion Airport terminal" },
   },
   {
-    title: "Where to stay",
+    title: "Where to Stay",
     description: "Choose a hotel area that fits your itinerary and travel style.",
     to: "/accommodation/",
     action: "Find accommodation",
     photo: { src: accommodationPhoto, alt: "Comfortable hotel room ready for guests" },
   },
   {
-    title: "Private driver",
+    title: "Private Driver",
     description: "Explore Israel at your own pace with a private car and driver.",
     to: "/private-driver-in-israel/",
     action: "Plan a private day",
@@ -76,25 +76,25 @@ const exploreLinks = [
 
 const tripPlanningLinks = [
   {
-    title: "Israel travel tips",
+    title: "Israel Travel Tips",
     description: "Helpful advice for first-time visitors.",
     to: travelGuidePaths.travelTips,
     icon: BookOpen,
   },
   {
-    title: "Best time to visit",
+    title: "Best Time to Visit",
     description: "Seasons, weather and sightseeing ideas.",
     to: travelGuidePaths.bestTime,
     icon: Sun,
   },
   {
-    title: "Getting around Israel",
+    title: "Getting Around Israel",
     description: "Trains, buses, taxis and intercity trips.",
     to: travelGuidePaths.israel,
     icon: TrainFront,
   },
   {
-    title: "Israel holidays & events",
+    title: "Israel Holidays & Events",
     description: "Festivals and special dates to plan around.",
     to: travelGuidePaths.calendar,
     icon: CalendarDays,
@@ -106,7 +106,7 @@ const tripPlanningLinks = [
     icon: Smartphone,
   },
   {
-    title: "7-day Israel itinerary",
+    title: "7-Day Israel Itinerary",
     description: "A week exploring Israel's main attractions.",
     to: "/travel-blog/israel-itinerary-7-days/",
     icon: MapPinned,
@@ -166,7 +166,7 @@ function Guides() {
           { name: "Home", to: "/" },
           { name: "Travel guides", to: "/travel-blog/" },
         ]}
-        eyebrow="Local travel advice & destination guides"
+        eyebrow="Local Travel Advice & Destination Guides"
         title="Travel Guides & Practical Tips"
         intro="My travel guides cover airport arrivals, transport, accommodation, sightseeing, religious heritage and local markets across Israel."
       />

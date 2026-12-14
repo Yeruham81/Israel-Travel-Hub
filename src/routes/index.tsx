@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { PageUpdated } from "@/components/PageUpdated";
 import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
@@ -372,7 +373,7 @@ function PhotoCard({ c }: { c: Card }) {
         className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] font-serif text-base font-semibold leading-tight text-white sm:bottom-3 sm:left-3 sm:text-lg"
         style={{ textShadow: photoTitleShadow }}
       >
-        {c.label}
+        {pageTitleCase(c.label)}
       </span>
     </Link>
   );
@@ -403,7 +404,7 @@ function CompactCard({ c }: { c: Card }) {
         <div className="min-w-0">
           <h3 className="font-serif text-lg leading-tight group-hover:text-primary">
             <Link to={c.to} className="stretched-card-link" data-card-title-link="">
-              {c.label}
+              {pageTitleCase(c.label)}
             </Link>
           </h3>
           {c.text && (
@@ -451,7 +452,7 @@ function AirportTransferCard({ c }: { c: Card }) {
           className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] font-serif text-sm font-semibold leading-tight text-white sm:bottom-3 sm:left-3 sm:text-base"
           style={{ textShadow: photoTitleShadow }}
         >
-          {c.label}
+          {pageTitleCase(c.label)}
         </span>
       </Link>
     </li>
@@ -487,7 +488,7 @@ function DestinationImageCard({ c }: { c: Card }) {
         className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] font-serif text-sm font-semibold leading-tight text-white sm:bottom-3 sm:left-3 sm:text-base"
         style={{ textShadow: photoTitleShadow }}
       >
-        {c.label}
+        {pageTitleCase(c.label)}
       </span>
     </Link>
   );
@@ -521,7 +522,7 @@ function ShoreExcursionCard({ c }: { c: Card }) {
             className="stretched-card-link font-serif text-base font-semibold leading-tight text-foreground sm:text-lg"
             data-card-title-link=""
           >
-            {c.label}
+            {pageTitleCase(c.label)}
           </Link>
           <span className="line-clamp-2 text-sm leading-snug text-muted-foreground">{c.text}</span>
         </span>
@@ -543,9 +544,9 @@ function Home() {
           >
             <header className="border-b pb-5">
               <div className="min-w-0">
-                <p className="eyebrow">{s.tagline}</p>
+                <p className="eyebrow">{pageTitleCase(s.tagline)}</p>
                 <h2 id={`${s.id}-h`} className="mt-2 text-3xl md:text-4xl">
-                  {s.title}
+                  {pageTitleCase(s.title)}
                 </h2>
                 <p className="mt-2 text-muted-foreground">{s.text}</p>
               </div>
@@ -601,9 +602,9 @@ function Home() {
           >
             <header className="border-b pb-5">
               <div className="min-w-0">
-                <p className="eyebrow">{s.tagline}</p>
+                <p className="eyebrow">{pageTitleCase(s.tagline)}</p>
                 <h2 id={`${s.id}-h`} className="mt-2 text-3xl md:text-4xl">
-                  {s.title}
+                  {pageTitleCase(s.title)}
                 </h2>
                 <p className="mt-2 text-muted-foreground">{s.text}</p>
               </div>

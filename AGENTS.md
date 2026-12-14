@@ -31,3 +31,9 @@
 - Avoid referring to the operator as `we` / `our` or as `Moshe` in third person when the sentence is directly addressed from the owner. Named attribution still belongs in SEO metadata, structured data, bylines, external provider records and transparent consent wording.
 - Preserve plural language where it is genuinely another speaker or a collective (e.g. a **visitor's** FAQ question `Will all our suitcases fit?`, a quotation/testimonial, an independent operator's identity, or a truly shared visitor-and-owner planning invitation). Do not modify third-party URLs, organization names or verbatim quotes to satisfy a global string replacement.
 - Keep on-page owner voice and server/system messages semantically honest: a delivery failure may be described neutrally rather than suggesting Moshe himself personally handled the failure. Ensure paragraph `inlineLinks[].text` continues matching the displayed anchor phrase after copy edits.
+
+## Editorial heading capitalization (sitewide)
+
+- Use English Title Case for H1–H6 editorial headings, card titles, navigation group headings, eyebrows and table titles/captions. Capitalize the first and last words and significant words; keep short articles, conjunctions and prepositions lowercase unless at a title boundary. Preserve established brand spelling, acronyms, proper names, punctuation and hyphenation.
+- Use sentence case for FAQ questions, action buttons and links, form and filter labels, table column headers, breadcrumbs, photo captions, prose, consent and system messages. Classify by semantic purpose, not tag alone. Keep editorial title changes independent of URL paths, SEO metadata, link destinations and body text.
+- Use the shared `pageTitleCase` helper for dynamic title text, or author static headings in Title Case. Do not use CSS `text-transform: capitalize` for editorial capitalization.

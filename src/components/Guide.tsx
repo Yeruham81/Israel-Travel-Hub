@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { EditorialDataText } from "@/components/EditorialDataText";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
@@ -282,7 +283,7 @@ export function GuideHeader({
         image={image && <GuideHeroMedia src={image.src} alt={image.alt} srcSet={image.srcSet} />}
       >
         <p className="eyebrow">
-          <EditorialDataText value={eyebrow} />
+          <EditorialDataText value={eyebrow} pageHeading />
         </p>
         <h1 className="guide-page-title mt-3">
           <EditorialDataText value={title} pageHeading />
@@ -311,7 +312,7 @@ export function Section({
   return (
     <section id={id} aria-labelledby={`${id}-h`} className={`mt-14 ${className}`}>
       <h2 id={`${id}-h`} className="text-3xl">
-        <EditorialDataText value={title} />
+        <EditorialDataText value={title} pageHeading />
       </h2>
       <div className="prose-guide">{children}</div>
     </section>
@@ -322,7 +323,7 @@ export function Checklist({ title, items }: { title: string; items: string[] }) 
   return (
     <div className="rounded-xl border bg-card p-5">
       <h3 className="font-serif text-lg">
-        <EditorialDataText value={title} />
+        <EditorialDataText value={title} pageHeading />
       </h3>
       <ul className="mt-2 space-y-1 text-sm">
         {items.map((i) => (
@@ -358,13 +359,13 @@ export function FaqList({
   return (
     <section id="faq" aria-labelledby="faq-h" className={compact ? "mt-9" : "mt-14"}>
       <h2 id="faq-h" className={compact ? "text-2xl font-semibold" : "text-3xl"}>
-        Frequently asked questions
+        Frequently Asked Questions
       </h2>
       {groups?.length ? (
         <div className="mt-5 space-y-7">
           {groups.map((group) => (
             <section key={group.title} aria-label={group.title}>
-              <h3 className="mb-3 text-xl font-semibold">{group.title}</h3>
+              <h3 className="mb-3 text-xl font-semibold">{pageTitleCase(group.title)}</h3>
               <div className="divide-y rounded-2xl border bg-card">
                 {group.indexes
                   .map((i) => faqs[i])
@@ -489,7 +490,7 @@ export function ProviderCard({ link: l, pageId }: { link: ProviderLink; pageId: 
         {relationshipLabel[l.relationship]} · {l.providerName}
       </p>
       <h3 className="mt-1 text-2xl">
-        <EditorialDataText value={l.title} />
+        <EditorialDataText value={l.title} pageHeading />
       </h3>
       {l.relationship === "publisher_operator" && (
         <p className="mt-1 text-sm font-medium text-warning">
@@ -533,7 +534,7 @@ export function ProviderSection({
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="mt-14">
       <h2 id={`${id}-h`} className="text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && (
         <p className="mt-2 max-w-3xl text-muted-foreground">
@@ -633,7 +634,7 @@ export function RelatedLinks({
     if (!pictured.length && !remaining.length) return null;
     return (
       <section aria-label={title} className="mt-12" data-testid="stay-trip-planning">
-        <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{pageTitleCase(title)}</h2>
         {pictured.length > 0 && (
           <ul
             className={
@@ -652,7 +653,7 @@ export function RelatedLinks({
                   <GuideCardPhoto photo={cardPhoto ?? null} />
                   <span className="flex flex-1 flex-col p-4">
                     <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
-                      {item.label}
+                      {pageTitleCase(item.label)}
                     </span>
                     <span
                       className={`mt-2 flex-1 text-sm leading-relaxed text-muted-foreground ${descriptionLines === 2 ? "line-clamp-2" : "line-clamp-3"}`}
@@ -684,7 +685,7 @@ export function RelatedLinks({
                     className="group flex h-full flex-col justify-center rounded-xl border bg-card px-4 py-3 text-sm transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <span className="font-semibold text-foreground group-hover:text-primary">
-                      {item.label}
+                      {pageTitleCase(item.label)}
                     </span>
                     {item.note && (
                       <span className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -847,7 +848,7 @@ export function RelatedLinks({
 
   return (
     <section aria-label={title} className="mt-12">
-      <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{title}</h2>
+      <h2 className="text-2xl font-bold leading-tight sm:text-3xl">{pageTitleCase(title)}</h2>
       {guideSection ? (
         <ul
           className={
@@ -865,7 +866,7 @@ export function RelatedLinks({
                 <GuideCardPhoto photo={cardPhoto ?? null} />
                 <span className="flex flex-1 flex-col p-4">
                   <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
-                    {item.label}
+                    {pageTitleCase(item.label)}
                   </span>
                   <span className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {item.note || guide.description}
@@ -913,7 +914,7 @@ export function EndCta({
 }) {
   return (
     <section className="mt-14 rounded-2xl bg-primary p-8 text-primary-foreground">
-      <h2 className="text-3xl">{title}</h2>
+      <h2 className="text-3xl">{pageTitleCase(title)}</h2>
       <p className="mt-2 opacity-85">
         Confirm the final price and arrangements with the provider before paying.
       </p>
@@ -949,9 +950,9 @@ export function HubCard({
       to={to}
       className="group flex h-full flex-col rounded-2xl border bg-card p-6 transition-colors hover:border-primary"
     >
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow">{pageTitleCase(eyebrow)}</p>}
       <h3 className="mt-2 text-2xl">
-        <EditorialDataText value={title} />
+        <EditorialDataText value={title} pageHeading />
       </h3>
       <p className="mt-2 flex-1 text-muted-foreground">
         <EditorialDataText value={text} />
@@ -986,7 +987,7 @@ export function HubHeader({
   const guideImage = Boolean(image) && imageLayout === "guide";
   const content = (
     <>
-      {eyebrow && <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{eyebrow}</p>}
+      {eyebrow && <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{pageTitleCase(eyebrow)}</p>}
       <h1 className="guide-page-title mt-3 max-w-4xl">
         <EditorialDataText value={title} pageHeading />
       </h1>

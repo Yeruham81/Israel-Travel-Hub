@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { useRouterState } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -119,7 +120,9 @@ function SidebarBranch({
   if ("headingOnly" in item) {
     return (
       <>
-        <div className="px-3 py-1.5 text-sm font-semibold text-foreground">{item.label}</div>
+        <div className="px-3 py-1.5 text-sm font-semibold text-foreground">
+          {pageTitleCase(item.label)}
+        </div>
         <ul
           aria-label={item.childrenLabel ?? `${item.label} guides`}
           className="ml-3 mt-1 space-y-0.5 border-l pl-2"
@@ -220,7 +223,7 @@ export function GlobalNav({ onNavigate }: { onNavigate?: () => void }) {
       {allNavGroups.map((g) => (
         <section key={g.title} aria-label={g.title} className="mb-6 border-b pb-5">
           <h2 className="mb-3 border-l-2 border-primary/50 pl-3 font-sans text-base font-bold uppercase leading-5 tracking-wide text-primary">
-            {g.title}
+            {pageTitleCase(g.title)}
           </h2>
           <ul className="space-y-0.5">
             {g.items.map((i) => (

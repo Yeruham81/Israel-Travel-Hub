@@ -1,11 +1,34 @@
-// Visible page headings only. Do not use for prose, URLs, metadata, or card labels.
+// Visible editorial headings, card titles, group headings and eyebrows only.
 const minorWords = new Set([
-  "a", "an", "the", "and", "but", "or", "nor", "for", "as", "at", "by",
-  "from", "in", "into", "of", "on", "onto", "per", "to", "via", "vs", "with",
+  "a",
+  "an",
+  "the",
+  "and",
+  "but",
+  "or",
+  "nor",
+  "for",
+  "as",
+  "at",
+  "by",
+  "from",
+  "in",
+  "into",
+  "of",
+  "on",
+  "onto",
+  "per",
+  "to",
+  "via",
+  "vs",
+  "with",
 ]);
 
 /** Capitalize significant words, preserving spelling, punctuation and intentional mixed case. */
-export function pageTitleCase(title: string): string {
+export function pageTitleCase(title: string): string;
+export function pageTitleCase<T>(title: T): T | string;
+export function pageTitleCase<T>(title: T): T | string {
+  if (typeof title !== "string") return title;
   const words = [...title.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu)];
   return title.replace(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu, (word: string, offset: number) => {
     const index = words.findIndex((match) => match.index === offset);
