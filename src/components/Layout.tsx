@@ -150,7 +150,7 @@ function SidebarBranch({
           onClick={() => setExpanded((open) => !open)}
           className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold text-foreground transition-colors hover:bg-secondary/75 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <span>{item.label}</span>
+          <span>{pageTitleCase(item.label)}</span>
           <ChevronDown
             aria-hidden="true"
             className={`h-4 w-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}

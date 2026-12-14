@@ -24,9 +24,20 @@ describe("visible English page titles", () => {
       "Israel's calendar of events: a practical guide for visitors",
       "Israel's Calendar of Events: A Practical Guide for Visitors",
     ],
+    ["getting around Israel", "Getting Around Israel"],
+    ["public transportation options", "Public Transportation Options"],
+    ["estimated taxi fares", "Estimated Taxi Fares"],
+    ["tours & day trips", "Tours & Day Trips"],
+    ["plan your visit", "Plan Your Visit"],
     ["404", "404"],
   ])("formats %s", (original, expected) => {
     expect(pageTitleCase(original)).toBe(expected);
     expect(pageTitleCase(expected)).toBe(expected);
+  });
+  it("does not alter non-text React children or empty values", () => {
+    const child = { type: "strong", props: { children: "Mixed case" } };
+    expect(pageTitleCase(child)).toBe(child);
+    expect(pageTitleCase(null)).toBeNull();
+    expect(pageTitleCase(undefined)).toBeUndefined();
   });
 });
