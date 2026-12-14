@@ -79,7 +79,7 @@ describe("private driver page and inquiry", () => {
     expect(within(partyFields).getByLabelText("Passengers *")).toHaveAttribute("type", "number");
     expect(within(partyFields).getByLabelText("Luggage")).toHaveAttribute("name", "luggage");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Private driver in Israel");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Private Driver in Israel");
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent(
       "Home /Private driver",
     );

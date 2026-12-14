@@ -35,7 +35,7 @@ describe("airport transfers and private driver separation", () => {
       TransfersRoute.options.component!,
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /^Private airport transfers from Ben Gurion Airport$/,
+      /^Private Airport Transfers from Ben Gurion Airport$/,
     );
     const bookingSections = [
       "#popular-destinations",
@@ -139,7 +139,7 @@ describe("airport transfers and private driver separation", () => {
     expect(router.matchRoutes("/private-driver-in-israel/").at(-1)?.routeId).toBe(
       "/private-driver-in-israel",
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Private driver in Israel");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Private Driver in Israel");
     expect(
       screen.getByRole("heading", { name: "Choose the journey that suits you" }),
     ).toBeInTheDocument();

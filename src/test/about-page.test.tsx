@@ -33,7 +33,7 @@ describe("one personal About Moshe Barak page", () => {
   it("focuses on personal experience, traveler photographs, reviews and a direct contact form", async () => {
     const { container } = renderAbout(await aboutRouter());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /^Let me help you discover Israel$/,
+      /^Let Me Help You Discover Israel$/,
     );
     expect(container.querySelector("#moshe-barak p strong")).toHaveTextContent("Moshe Barak");
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull();

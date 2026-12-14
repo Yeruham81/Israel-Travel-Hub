@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { getContentDates } from "@/lib/content-dates";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
@@ -166,7 +167,7 @@ describe("ten search-intent landing pages", () => {
       expect(description.content.length, path).toBeLessThanOrEqual(165);
       expect(document.querySelectorAll("h1"), path).toHaveLength(1);
       expect(document.querySelector("h1")?.textContent).toBe(
-        path === landingPaths[4] ? travelGuides.shabbat.title : title,
+        primaryHeadingText(path === landingPaths[4] ? travelGuides.shabbat.title : title),
       );
       const schemas = (head?.scripts || []).flatMap((script) =>
         typeof script?.children === "string" ? [JSON.parse(script.children)] : [],

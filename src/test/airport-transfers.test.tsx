@@ -267,7 +267,7 @@ describe("private Ben Gurion transfers", () => {
     expect(rateTerms).toHaveTextContent("trips to the airport are quoted individually");
     expect(screen.getByTestId("airport-fx-note")).toHaveTextContent("in advance in ILS");
     expect(
-      screen.getByRole("heading", { name: "Private airport transfers from Ben Gurion Airport" }),
+      screen.getByRole("heading", { name: "Private Airport Transfers from Ben Gurion Airport" }),
     ).toBeInTheDocument();
     expect(screen.getByTestId("hub-header").parentElement?.tagName).toBe("MAIN");
     const hubHeader = screen.getByTestId("hub-header");
