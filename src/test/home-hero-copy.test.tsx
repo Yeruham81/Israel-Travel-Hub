@@ -2,6 +2,8 @@ import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanst
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { HomeHero } from "@/components/HomeHero";
+import { eilatSite } from "@/data/eilatSite";
+import { caesareaSite } from "@/data/caesareaSite";
 import { Route as HomeRoute, services, homeGuideCards } from "@/routes/index";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { routeTree } from "@/routeTree.gen";
@@ -270,7 +272,7 @@ describe("homepage marketing copy and service sections", () => {
       "/attractions/capernaum/",
       "/attractions/mount-tabor/",
       "/attractions/mount-of-olives/",
-      "/attractions/eilat/",
+      "/attractions/caesarea/",
     ]);
     expect(attractionTiles.map((tile) => tile.textContent?.trim())).toEqual([
       "Rosh Hanikra",
@@ -278,8 +280,11 @@ describe("homepage marketing copy and service sections", () => {
       "Capernaum",
       "Mount Tabor",
       "Mount of Olives",
-      "Eilat",
+      "Caesarea",
     ]);
+    const caesareaImage = within(attractionTiles[5]!).getByRole("img");
+    expect(caesareaImage).toHaveAttribute("src", caesareaSite.hero.src);
+    expect(caesareaImage).toHaveAttribute("alt", caesareaSite.hero.alt);
     for (const tile of attractionTiles) {
       expect(tile).toHaveClass("group", "relative");
       expect(within(tile).getByRole("img")).toHaveAttribute("loading", "lazy");
@@ -381,17 +386,14 @@ describe("homepage marketing copy and service sections", () => {
       "/images/home/accommodation-tiberias-galilee-ai.webp",
       "/images/home/accommodation-dead-sea-ai.webp",
       "/images/home/accommodation-haifa-ai.webp",
-      "/images/attractions/eilat-at-dusk.webp",
+      eilatSite.hero.src,
     ]);
     for (const image of stayImages) {
-      expect(image).toHaveClass("aspect-[3/2]", "xl:aspect-[6/5]", "object-cover");
+      expect(image).toHaveClass("aspect-[8/5]", "xl:aspect-[4/3]", "object-cover");
     }
     const eilatHotelImage = stayImages[5]!;
-    expect(eilatHotelImage).toHaveAttribute(
-      "alt",
-      "Eilat marina and surrounding resort hotels at dusk",
-    );
-    expect(eilatHotelImage.getAttribute("srcset")).toMatch(/448w.*755w/);
+    expect(eilatHotelImage).toHaveAttribute("alt", eilatSite.hero.alt);
+    expect(eilatHotelImage.getAttribute("srcset")).toMatch(/240w.*755w/);
     // Photo cards remain bright; destination titles are white with a text-only shadow, not a background.
     for (const photoLink of [
       ...transferCards,
