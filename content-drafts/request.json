@@ -1,0 +1,12 @@
+{
+    "version": 1,
+    "baseCommit": "977bfd644fbe0ebb08292f2bfcaf1d1e92a6da58",
+    "changes": [
+        {
+            "page": "/accommodation/eilat/",
+            "id": 257,
+            "original": "Explore other properties for your dates. Check the map, country and exact accommodation type before choosing a room.",
+            "replacement": "Explore other properties for your dates. Check the map, country and exact accommodation type before booking a room."
+        }
+    ]
+}
