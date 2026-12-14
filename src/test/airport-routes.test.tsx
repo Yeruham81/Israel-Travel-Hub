@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { getContentDates } from "@/lib/content-dates";
 import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
@@ -42,7 +43,9 @@ describe("four dedicated airport transfer routes", () => {
       expect(router.matchRoutes(route.path).at(-1)?.routeId).toBe(route.path.replace(/\/$/, ""));
       expect(route.path).toMatch(/^\/airport-transfers\/(?:jerusalem|tel-aviv|haifa|ein-bokek)\/$/);
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        primaryHeadingText(guide.title),
+      );
       const visibleBreadcrumbs = screen.getByRole("navigation", { name: "Breadcrumb" });
       expect(
         within(visibleBreadcrumbs)

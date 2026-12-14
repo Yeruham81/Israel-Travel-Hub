@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -121,7 +122,9 @@ describe("Dead Sea destination → travel intent → booking", () => {
       const { container } = render(
         <HotelCategoryPage guide={guide} destination={deadSeaStayGuide} />,
       );
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        primaryHeadingText(guide.title),
+      );
       expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(
         guide.id === "spa" ? 5 : 4,
       );

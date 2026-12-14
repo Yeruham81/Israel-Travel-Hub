@@ -278,7 +278,7 @@ describe("tours hub and SEO category pages", () => {
     const router = await renderPage("/tours/");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { name: "Tours & day trips in Israel" }),
+      screen.getByRole("heading", { name: "Tours & Day Trips in Israel" }),
     ).toBeInTheDocument();
     expect(document.querySelector("main > header")).toBe(screen.getByTestId("hub-header"));
     expect(document.querySelector('[data-section="moshe-private-tours"]')).toBeNull();

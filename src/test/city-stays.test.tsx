@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -125,7 +126,9 @@ describe.each([
   for (const area of areas) {
     it(`${area.name}: presents hotels prominently with working booking links and useful location guidance`, () => {
       const { container, unmount } = render(<NeighborhoodStayPage area={area} />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(area.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        primaryHeadingText(area.title),
+      );
       expect(container.querySelectorAll("main")).toHaveLength(1);
       expect(container.querySelector("main main")).toBeNull();
       expect(
