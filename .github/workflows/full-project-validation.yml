@@ -18,7 +18,7 @@ jobs:
   validate:
     name: Validate project
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
 
     env:
       CI: "true"
@@ -270,7 +270,7 @@ jobs:
           fi
 
       - name: Prove isolated content edit against all prerendered pages
-        if: github.event_name != 'push' && (github.head_ref == 'feature/content-editor-shared-data' || github.ref_name == 'feature/content-editor-shared-data')
+        if: github.event_name != 'push' && (startsWith(github.head_ref, 'feature/content-editor-') || startsWith(github.ref_name, 'feature/content-editor-'))
         env:
           HOSTINGER_STATIC_BUILD: "true"
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
@@ -303,6 +303,17 @@ jobs:
             rm -rf -- "$probe"
           }
           trap restore_probe EXIT
+          # Exercise the real failed draft with the same candidate checks as the admin workflow.
+          node scripts/admin/content-text-build-probe.mjs --request-eilat "$probe/eilat.json" "$GITHUB_SHA"
+          node scripts/admin/content-text-draft.mjs --prepare "$probe/eilat.json" "$probe/eilat-capture.json" "$GITHUB_SHA"
+          bun run lint
+          npx tsc --noEmit --pretty false --noUnusedLocals --noUnusedParameters
+          CI_FUNCTIONAL_ONLY=true bun run test
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+          node scripts/admin/content-text-draft.mjs --verify "$probe/eilat.json" "$probe/eilat-capture.json" "$GITHUB_SHA" "$probe/eilat-history.json" "$GITHUB_SHA"
+          cp "$probe/override-original" "$override_source"
+          bash scripts/build-validated-static.sh
           node scripts/admin/content-text-build-probe.mjs --request "$probe/request.json" "$GITHUB_SHA"
           node scripts/admin/content-text-draft.mjs --prepare "$probe/request.json" "$probe/capture.json" "$GITHUB_SHA"
           mv dist "$probe/dist"
