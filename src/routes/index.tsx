@@ -49,6 +49,7 @@ type Img = {
   tile?: string;
   mobile?: string;
   pos?: string;
+  preferExplicit?: boolean;
 };
 type Card = { label: string; text?: string; cta?: string; to: LinkProps["to"]; img: Img };
 type Service = {
@@ -327,6 +328,7 @@ export const services: Service[] = [
         img: {
           src: caesareaTheaterPhoto,
           alt: "Tiered stone seating and stage area of the Roman theater at Caesarea",
+          preferExplicit: true,
         },
       },
     ],
@@ -467,7 +469,8 @@ function AirportTransferCard({ c }: { c: Card }) {
 
 /** Compact destination tile shared by the homepage tours and attractions sections. */
 function DestinationImageCard({ c }: { c: Card }) {
-  const src = guideHeroPhotoForPath(String(c.to))?.src ?? c.img.thumb ?? c.img.src;
+  const guideHero = c.img.preferExplicit ? undefined : guideHeroPhotoForPath(String(c.to));
+  const src = guideHero?.src ?? c.img.thumb ?? c.img.src;
   const srcSet = homeCardSrcSet(src) ?? attractionSrcSet(src);
   return (
     <Link
@@ -475,14 +478,14 @@ function DestinationImageCard({ c }: { c: Card }) {
       className="group relative block min-w-0 overflow-hidden rounded-lg bg-primary shadow-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
     >
       <picture className="block">
-        {!srcSet && !guideHeroPhotoForPath(String(c.to)) && c.img.mobile && (
+        {!srcSet && !guideHero && c.img.mobile && (
           <HeavyPictureSource media="(max-width: 767px)" srcSet={c.img.mobile} type="image/webp" />
         )}
         <HeavyResponsiveImage
           src={src}
           srcSet={srcSet}
           sizes={srcSet ? destinationCardSizes : undefined}
-          alt={guideHeroPhotoForPath(String(c.to))?.alt ?? c.img.alt}
+          alt={guideHero?.alt ?? c.img.alt}
           loading="lazy"
           decoding="async"
           width={400}

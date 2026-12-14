@@ -348,7 +348,7 @@ describe("home mobile performance optimizations", () => {
     const sources = [
       ...services.flatMap((service) =>
         service.cards.map((card) =>
-          service.id === "shore-excursions"
+          service.id === "shore-excursions" || card.img.preferExplicit
             ? card.img.src
             : (guideHeroPhotoForPath(String(card.to))?.src ?? card.img.src),
         ),
@@ -440,7 +440,11 @@ describe("home mobile performance optimizations", () => {
     ]) {
       expect(home).toContain(`sizes={srcSet ? ${sizes} : undefined}`);
     }
-    expect(home.match(/!srcSet && !guideHeroPhotoForPath/g)).toHaveLength(2);
+    expect(home.match(/!srcSet && !guideHeroPhotoForPath/g)).toHaveLength(1);
+    expect(home).toContain("!srcSet && !guideHero && c.img.mobile");
+    expect(home).toContain(
+      "c.img.preferExplicit ? undefined : guideHeroPhotoForPath(String(c.to))",
+    );
     expect(home).toContain("responsiveSizes={guideCardSizes}");
     expect(home).toContain(
       "responsiveSrcSet={guide.photo ? homeCardSrcSet(guide.photo.src) : undefined}",
