@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
+import { primaryHeadingText } from "../src/lib/primary-heading-case.ts";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const excluded =
@@ -116,6 +117,11 @@ function audit(before, after) {
   for (const page of pages) {
     const file = join(page.slice(1), "index.html");
     const result = compareHeadingHtml(read(before, file), read(after, file), page);
+    const primary = result.inventory.filter((entry) => entry.tag === "h1");
+    assert.equal(primary.length, 1, page + ": expected exactly one public H1");
+    const beforeTitle = primary[0].text;
+    const afterTitle = result.changes.find((entry) => entry.tag === "h1")?.after ?? beforeTitle;
+    assert.equal(afterTitle, primaryHeadingText(beforeTitle), page + ": unreviewed H1 casing");
     changes.push(...result.changes);
     for (const entry of result.inventory) {
       const key = JSON.stringify(entry);

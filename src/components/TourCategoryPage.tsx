@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { useState } from "react";
 import { PageUpdated } from "@/components/PageUpdated";
@@ -267,7 +268,7 @@ export function TourCategoryPage({
                                 ? "Red Sea cruises, snorkeling & desert adventures"
                                 : `Tours & day trips · ${category.shortTitle}`}
           </p>
-          <h1 className="guide-page-title mt-3 font-semibold">{title}</h1>
+          <h1 className="guide-page-title mt-3 font-semibold">{primaryHeadingText(title)}</h1>
           <p
             data-guide-intro
             className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground"

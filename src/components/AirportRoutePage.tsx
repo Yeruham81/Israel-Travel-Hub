@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import { BadgeCheck, CalendarCheck, CheckCircle2, PlaneLanding } from "lucide-react";
@@ -282,7 +283,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
           }
         >
           <p className="eyebrow">Private airport transfer · TLV</p>
-          <h1 className="guide-page-title mt-3">{guide.title}</h1>
+          <h1 className="guide-page-title mt-3">{primaryHeadingText(guide.title)}</h1>
           <p data-guide-intro className="mt-4 text-lg leading-relaxed text-muted-foreground">
             {guide.intro}
           </p>

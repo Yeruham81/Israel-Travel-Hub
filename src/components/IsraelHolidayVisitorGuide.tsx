@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -324,7 +325,7 @@ export function IsraelHolidayVisitorGuidePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               Practical Israel travel guide
             </p>
-            <h1 className="guide-page-title mt-2">{HOLIDAY_GUIDE_TITLE}</h1>
+            <h1 className="guide-page-title mt-2">{primaryHeadingText(HOLIDAY_GUIDE_TITLE)}</h1>
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed">
               From Shabbat and Yom Kippur to Passover, Ramadan, Christmas and national memorial
               days, special dates shape daily life in Israel. My guide explains how Israel's
