@@ -1,0 +1,173 @@
+{
+  "src/data/israelItineraries.test.ts": [
+    143,
+    218,
+    250,
+    454,
+    548,
+    659,
+    717,
+    854,
+    957,
+    989,
+    1025
+  ],
+  "src/data/jerusalemShopping.test.ts": [
+    71
+  ],
+  "src/test/about-page.test.tsx": [
+    35
+  ],
+  "src/test/airport-journeys.test.tsx": [
+    729
+  ],
+  "src/test/airport-routes.test.tsx": [
+    45
+  ],
+  "src/test/airport-transfers.test.tsx": [
+    140,
+    316,
+    417,
+    620
+  ],
+  "src/test/akko-feature.test.tsx": [
+    52
+  ],
+  "src/test/attractions-hub.test.ts": [
+    71,
+    94,
+    136
+  ],
+  "src/test/author-card.test.tsx": [
+    183
+  ],
+  "src/test/capernaum-feature.test.tsx": [
+    124
+  ],
+  "src/test/city-neighborhood-editorial.test.tsx": [
+    206
+  ],
+  "src/test/city-stays.test.tsx": [
+    103,
+    128,
+    256,
+    392,
+    467,
+    573,
+    725,
+    869
+  ],
+  "src/test/currency-prices.test.tsx": [
+    133
+  ],
+  "src/test/dead-sea-stays.test.tsx": [
+    102,
+    124,
+    192
+  ],
+  "src/test/guide-migration-2026.test.tsx": [
+    68,
+    232
+  ],
+  "src/test/haifa-hotel-editorial-guide.test.tsx": [
+    144
+  ],
+  "src/test/haifa-stays.test.tsx": [
+    136
+  ],
+  "src/test/home-hero-copy.test.tsx": [
+    267
+  ],
+  "src/test/homepage-structure.test.tsx": [
+    104
+  ],
+  "src/test/hotel-hub.test.tsx": [
+    60,
+    157,
+    177,
+    272
+  ],
+  "src/test/hotel-subpages-mobile-consistency.test.tsx": [
+    66,
+    73,
+    137
+  ],
+  "src/test/jaffa-feature.test.tsx": [
+    45
+  ],
+  "src/test/jerusalem-journey-guides.test.tsx": [
+    42,
+    290
+  ],
+  "src/test/masada-feature.test.tsx": [
+    121
+  ],
+  "src/test/mount-zion-feature.test.tsx": [
+    67
+  ],
+  "src/test/old-city-jerusalem-feature.test.tsx": [
+    113
+  ],
+  "src/test/private-driver.test.tsx": [
+    82,
+    249
+  ],
+  "src/test/qasr-el-yahud-feature.test.tsx": [
+    58
+  ],
+  "src/test/senior-tours-guide.test.tsx": [
+    96
+  ],
+  "src/test/seo-landing-pages.test.tsx": [
+    168
+  ],
+  "src/test/shore-excursions.test.tsx": [
+    155,
+    417
+  ],
+  "src/test/shore-hub-layout.test.ts": [
+    19,
+    51
+  ],
+  "src/test/shore-hub.test.tsx": [
+    35,
+    74,
+    137
+  ],
+  "src/test/sidebar.test.tsx": [
+    215,
+    582
+  ],
+  "src/test/stay-trip-planning.test.tsx": [
+    68
+  ],
+  "src/test/tabgha-feature.test.tsx": [
+    92
+  ],
+  "src/test/tiberias-stays.test.tsx": [
+    136
+  ],
+  "src/test/tours.test.tsx": [
+    281
+  ],
+  "src/test/transportation.test.tsx": [
+    37,
+    142
+  ],
+  "src/test/travel-guides.test.tsx": [
+    89,
+    268,
+    393,
+    549,
+    1099,
+    1310,
+    1509,
+    1657,
+    1843,
+    1996,
+    2127
+  ],
+  "src/test/tripadvisor-reviews.test.tsx": [
+    60
+  ]
+}

@@ -1,0 +1,63 @@
+name: Repair editorial heading regression expectations
+on:
+  push:
+    branches: [homepage-eilat-caesarea-cards]
+    paths:
+      - ".github/workflows/one-time-heading-tests.yml"
+      - "scripts/one-time-heading-tests.mjs"
+      - "scripts/one-time-heading-failures.json"
+permissions:
+  contents: write
+concurrency:
+  group: one-time-heading-tests
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/homepage-eilat-caesarea-cards'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      VITE_INDEXABLE: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install locked dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Generate required test data
+        run: |
+          node scripts/generate-guide-directory.mjs
+          node scripts/generate-sitemap.mjs --mode production
+      - name: Reconcile exact changed heading expectations and run focused tests
+        run: node scripts/one-time-heading-tests.mjs
+      - name: Verify scoped test changes and formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun x prettier --write src/components/Guide.tsx src/components/PortPage.tsx src/components/AirportRoutePage.tsx src/hooks/useQuoteSubmission.ts src/components/TripadvisorReviewCarousel.tsx
+          git diff --check
+          git diff --stat
+          git diff -- src/test src/data | head -n 2500 || true
+      - name: Commit only test expectation and approved formatting changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == "refs/heads/homepage-eilat-caesarea-cards" ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$(git ls-remote origin "$GITHUB_REF" | cut -f 1)" == "$GITHUB_SHA" ]]
+          git add -- 'src/test/*.test.ts' 'src/test/*.test.tsx' 'src/data/*.test.ts' src/components/Guide.tsx src/components/PortPage.tsx src/components/AirportRoutePage.tsx src/hooks/useQuoteSubmission.ts src/components/TripadvisorReviewCarousel.tsx
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reconcile exact title-case regression expectations"
+          git push origin "HEAD:$GITHUB_REF"
