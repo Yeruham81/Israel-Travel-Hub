@@ -27,15 +27,27 @@ const consentKey = "ith:cookie-consent:v1";
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   const settle = () => page.waitForTimeout(700);
-  async function assertCenteredDialog() {
+  async function assertBottomCenteredDialog() {
     const dialog = page.getByRole("dialog", { name: "Cookie settings" });
     await dialog.waitFor();
     const box = await dialog.boundingBox();
     const viewport = page.viewportSize();
     assert(box && viewport, "Cookie dialog and viewport are measurable");
-    assert(Math.abs(box.x + box.width / 2 - viewport.width / 2) <= 2, "Dialog centered horizontally");
-    assert(Math.abs(box.y + box.height / 2 - viewport.height / 2) <= 2, "Dialog centered vertically");
-    assert(box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height, "Dialog fits viewport");
+    assert(
+      Math.abs(box.x + box.width / 2 - viewport.width / 2) <= 2,
+      "Dialog centered horizontally",
+    );
+    assert(
+      Math.abs(viewport.height - box.y - box.height - 12) <= 2,
+      "Dialog anchored 12px above the viewport bottom",
+    );
+    assert(
+      box.x >= 0 &&
+        box.y >= 0 &&
+        box.x + box.width <= viewport.width &&
+        box.y + box.height <= viewport.height,
+      "Dialog fits viewport",
+    );
   }
   async function settings() {
     await page
@@ -53,7 +65,7 @@ const consentKey = "ith:cookie-consent:v1";
     await page.goto(base + path, { waitUntil: "domcontentloaded" });
     await page.getByRole("dialog", { name: "Cookie settings" }).waitFor();
     await page.locator("#main").waitFor();
-    await assertCenteredDialog();
+    await assertBottomCenteredDialog();
     await settle();
     assert.equal(
       requests.length,
@@ -190,7 +202,7 @@ const consentKey = "ith:cookie-consent:v1";
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + "/car-rental/#cookie-settings", { waitUntil: "domcontentloaded" });
   await page.getByRole("dialog", { name: "Cookie settings" }).waitFor();
-  await assertCenteredDialog();
+  await assertBottomCenteredDialog();
   for (const label of ["Accept all", "Accept essential", "Manage preferences"]) {
     const box = await page.getByRole("button", { name: label, exact: true }).boundingBox();
     assert(
