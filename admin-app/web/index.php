@@ -50,6 +50,10 @@ try {
             require_once $privateSrc.'ContentViews.php';
             \ITH\Admin\content_review_action($user,$_POST);
         }
+        if ($action==='publish_content_review') {
+            require_once $privateSrc.'ContentViews.php';
+            \ITH\Admin\content_publication_action($user,$_POST,true);
+        }
         if ($action==='refresh_reports') {
             require_once $privateSrc.'AnalyticsRefresh.php';
             \ITH\Admin\analytics_refresh_action($user);
@@ -99,6 +103,10 @@ try {
     if (($_GET['page']??null)==='content'&&array_key_exists('draft_status',$_GET)) {
         require_once $privateSrc.'ContentViews.php';
         \ITH\Admin\content_draft_validation_action($user,$_GET,false);
+    }
+    if (($_GET['page']??null)==='content'&&array_key_exists('publication_status',$_GET)) {
+        require_once $privateSrc.'ContentViews.php';
+        \ITH\Admin\content_publication_action($user,$_GET,false);
     }
     $export = $_GET['export'] ?? null;
     if ($export==='affiliate-csv') {
