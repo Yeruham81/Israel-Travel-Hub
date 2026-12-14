@@ -90,7 +90,8 @@ describe("home mobile performance optimizations", () => {
       "Some images on this website were generated using artificial intelligence.",
     );
     expect(home).not.toMatch(/media="\(min-width: 1280px\)"\s+srcSet=\{c\.img\.thumb\}/);
-    expect(home).toContain("xl:aspect-[6/5]");
+    expect(home).toContain("xl:aspect-[4/3]");
+    expect(home).toContain("aspect-[8/5]");
     expect(home).not.toContain("xl:aspect-[4/5]");
   });
 
@@ -231,7 +232,8 @@ describe("home mobile performance optimizations", () => {
     expect(home).toContain("<PhotoCard c={card} />");
     expect(home).toContain("guideHeroPhotoForPath(String(c.to))?.src ?? c.img.src");
     expect(home).not.toContain("c.img.tile ?? c.img.src");
-    expect(home).toContain("xl:aspect-[6/5]");
+    expect(home).toContain("xl:aspect-[4/3]");
+    expect(home).toContain("aspect-[8/5]");
     expect(home).toContain("min-[480px]:grid-cols-2 lg:grid-cols-3");
   });
 
