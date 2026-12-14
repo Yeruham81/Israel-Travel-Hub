@@ -210,6 +210,13 @@ function content_draft_validation_action(array $user,array $input,bool $dispatch
     $lock=null;
     try {
         $private=dirname(__DIR__);
+        if (!$dispatch) {
+            $published=content_published_draft($private,$input['branch']??null,$input['draft_commit']??null);
+            if ($published!==null) {
+                echo json_encode(['published'=>true,'deployed_commit'=>$published],JSON_THROW_ON_ERROR);
+                exit;
+            }
+        }
         if ($dispatch) {
             $lockPath=$private.'/content-validation.lock';
             if (is_link($lockPath)) throw new RuntimeException('Validation lock unavailable.');
@@ -339,6 +346,7 @@ function content_publication_state(array $identity,callable $request,callable $d
     $result['publish']=$publish;
     $result['merged']=$main===$head;
     $result['published']=$live===$head;
+    $result['deployed_commit']=$live;
     $result['ready']=$result['fresh']&&content_publication_passed($final)&&content_draft_retryable($publish);
     $result['retry_final']=$result['fresh']&&$final['status']==='completed'&&$final['conclusion']!=='success'&&content_draft_retryable($publish);
     if ($result['merged']||$result['published']) {

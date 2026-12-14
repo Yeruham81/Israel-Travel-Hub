@@ -247,3 +247,9 @@ $liveNow=$newTree;
 $state=\ITH\Admin\content_publication_state($identity,$mockPublication,$deployedNow);
 check($state['published']&&!$state['ready'],'Exact deployed revision confirms publication');
 echo "Publication state checks passed\n";
+
+check(\ITH\Admin\content_history_has_draft($history,$sha,$newCommit),'Verified deployed history confirms exact published draft');
+check(!\ITH\Admin\content_history_has_draft($history,str_repeat('f',40),$newCommit),'Stale history is not publication evidence');
+check(!\ITH\Admin\content_history_has_draft($history,$sha,$newTree),'Unrelated draft cannot count as published');
+$laterHistory=array_replace($history,['commit'=>str_repeat('f',40)]);
+check(\ITH\Admin\content_history_has_draft($laterHistory,str_repeat('f',40),$newCommit),'Later verified deployment retains publication receipt');

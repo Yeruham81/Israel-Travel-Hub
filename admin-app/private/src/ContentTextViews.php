@@ -106,7 +106,8 @@ function render_content_text(array $user,string $page,string $private,string $ro
         <button type="button" data-text-clear>Discard all changes</button>
         <?php if ($canSave): ?><button type="button" class="primary" data-text-save>Save &amp; validate</button><?php endif; ?>
       </section>
-      <p role="status" data-text-save-status></p>
+      <p role="status" aria-live="polite" data-text-save-status></p>
+      <button type="button" data-text-reload hidden>Reload updated content</button>
       <a data-text-draft-link hidden target="_blank" rel="noopener noreferrer">View saved GitHub draft</a>
       <?php if ($canSave): ?>
         <section data-text-validation hidden>

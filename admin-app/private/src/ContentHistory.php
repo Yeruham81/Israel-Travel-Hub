@@ -32,6 +32,34 @@ function content_history_rows(array $snapshot,string $commit,string $page,array 
     return $rows;
 }
 
+/** A receipt in the verified deployment snapshot proves this draft was published,
+ * including when a later site revision contains the same historical receipt. */
+function content_history_has_draft(array $snapshot,string $commit,string $draft): bool {
+    if (($snapshot['version']??null)!==1||($snapshot['commit']??null)!==$commit||
+        !preg_match('/^[a-f0-9]{40}$/D',$commit)||!preg_match('/^[a-f0-9]{40}$/D',$draft)||
+        !is_array($snapshot['records']??null)||!array_is_list($snapshot['records'])) return false;
+    foreach ($snapshot['records'] as $record) {
+        if (is_array($record)&&($record['draftCommit']??null)===$draft&&
+            is_array($record['changes']??null)&&count($record['changes'])>0) return true;
+    }
+    return false;
+}
+
+function content_published_draft(string $private,mixed $branch,mixed $draft): ?string {
+    if (!is_string($branch)||!preg_match('~^content-draft/[a-f0-9]{32}$~D',$branch)||
+        !is_string($draft)||!preg_match('/^[a-f0-9]{40}$/D',$draft)) return null;
+    $commit=seo_published_commit($private);
+    if ($commit===null) return null;
+    try {
+        $snapshot=json_decode(seo_read_file($private,'content-history-snapshot.json',8_000_000),true,32,JSON_THROW_ON_ERROR);
+        if (is_array($snapshot)&&content_history_has_draft($snapshot,$commit,$draft)&&
+            seo_published_commit($private)===$commit) return $commit;
+    } catch (RuntimeException|\JsonException $e) {
+        // Missing or stale history is not publication evidence.
+    }
+    return null;
+}
+
 function render_content_history(string $private,string $commit,string $page,array $entries,bool $canSave): void {
     ?>
     <details class="panel"><summary>Published content history</summary>

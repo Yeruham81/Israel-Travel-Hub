@@ -11,6 +11,14 @@ function contentRetryable(result) {
     ['failure','cancelled','timed_out','startup_failure'].includes(result.conclusion));
 }
 
+function contentSaveBlocked({saving,busy,draft,pending,reloadRequired}) {
+  if (reloadRequired) return 'The website has been updated. Reload updated content before saving another change.';
+  if (saving || busy) return 'Another content operation is running. Try again after it finishes.';
+  if (draft) return 'A saved draft is still open. Finish publishing it or close the draft before saving new changes.';
+  if (!pending) return 'Confirm a local change before saving.';
+  return '';
+}
+
 function initContentEditor(root) {
   const get = name => root.querySelector('[data-text-' + name + ']');
   const edit = get('edit'), fragment = get('fragment'), replacement = get('replacement');
@@ -20,7 +28,40 @@ function initContentEditor(root) {
   const pending = [];
   let draft = null, checking = false, approving = false, approvedRun = null;
   let publishing = false, publication = null, poll = null, prepareRequested = 0, validateRequested = 0, publishRequested = 0;
+  let reloadRequired = false;
+  const flashKey = 'ith-content-published:'+current;
   const busy = () => checking || approving || saving || publishing;
+  function closeDraft(message) {
+    clearTimeout(poll); draft = null; approvedRun = null; publication = null;
+    prepareRequested = 0; validateRequested = 0; publishRequested = 0;
+    get('validation').hidden = true; get('draft-link').hidden = true;
+    get('save-status').textContent = message; updatePending();
+    const url = new URL(window.location.href);
+    url.searchParams.delete('draft_branch'); url.searchParams.delete('draft_commit');
+    window.history.replaceState(null,'',url);
+  }
+  function finishPublication(deployedCommit) {
+    reloadRequired = deployedCommit !== commit;
+    closeDraft('Changes published successfully. Draft closed.' +
+      (reloadRequired ? ' Reload updated content before editing again.' : ''));
+    get('reload').hidden = !reloadRequired;
+    if (reloadRequired && !pending.length && edit.hidden && /^[a-f0-9]{40}$/.test(deployedCommit || '')) {
+      try {
+        window.sessionStorage.setItem(flashKey,deployedCommit);
+        window.location.reload();
+      } catch { /* The visible reload action remains available. */ }
+    }
+  }
+  get('reload')?.addEventListener('click',()=>{
+    if ((pending.length || !edit.hidden) && !window.confirm('Reload the updated page and discard unsaved local changes?')) return;
+    window.removeEventListener('beforeunload',leave);
+    window.location.reload();
+  });
+  try {
+    const flashed = window.sessionStorage.getItem(flashKey);
+    if (flashed === commit) get('save-status').textContent = 'Changes published successfully. Draft closed.';
+    if (flashed) window.sessionStorage.removeItem(flashKey);
+  } catch { /* Session storage is optional. */ }
   const passed = run => run?.status === 'completed' && run.conclusion === 'success';
   const active = run => run && ['requested','queued','in_progress','waiting','pending'].includes(run.status);
   const recent = at => Date.now() - at < 120000;
@@ -50,7 +91,7 @@ function initContentEditor(root) {
     if (!data) { output.textContent = ''; return; }
     const describe = run => !run || run.status === 'not_found' ? 'waiting' : run.status === 'completed' ? run.conclusion : run.status;
     const lines = ['Final checks: '+describe(data.final)];
-    if (data.published) lines.push('Published successfully. Reload to view updated content and history.');
+    if (data.published) lines.push('Published successfully.');
     else if (data.merged) lines.push('Changes merged into MAIN.', 'Production validation: '+describe(data.production), 'Deployment: '+describe(data.deploy));
     else if (data.requested || recent(publishRequested) || active(data.publish)) lines.push('Request submitted. No live change confirmed yet.');
     else if (data.ready) lines.push('Ready to publish.');
@@ -59,7 +100,8 @@ function initContentEditor(root) {
     if (data.retry) lines.push('Production publication can be retried.');
     if (data.retry_final) lines.push('Final checks did not pass. Retry checks before publication.');
     output.textContent = lines.join(' ');
-    if (data.merged || data.published) get('validation-status').textContent = 'Draft validated and merged.';
+    if (data.published) { finishPublication(data.deployed_commit); return; }
+    if (data.merged) get('validation-status').textContent = 'Draft validated and merged.';
   }
   async function publicationStatus() {
     const params = new URLSearchParams({...draft,page:'content',publication_status:'1'});
@@ -135,6 +177,7 @@ function initContentEditor(root) {
       }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Validation status unavailable.');
+      if (data.published === true) { finishPublication(data.deployed_commit); return; }
       if (data.status === 'requested') validateRequested = Date.now();
       const messages = {not_found:recent(validateRequested)?'Validation requested…':'No validation run found yet.',requested:'Validation requested…',queued:'Validation queued.',in_progress:'Validation running.',waiting:'Validation waiting.',pending:'Validation pending.',completed:'Validation result: '+data.conclusion};
       output.textContent = (messages[data.status] || 'Validation status: '+data.status) + (data.fresh ? '' : ' Draft base is no longer current.');
@@ -163,17 +206,8 @@ function initContentEditor(root) {
       get('publication-status').textContent = 'Publication is in progress; keep this draft open.'; return;
     }
     if (!window.confirm('Close this draft? No unpublished changes will be published. The saved draft remains in GitHub for audit.')) return;
-    clearTimeout(poll); draft = null; approvedRun = null; publication = null;
-    get('validation').hidden = true; get('draft-link').hidden = true; get('save-status').textContent = ''; updatePending();
-    const url = new URL(window.location.href);
-    url.searchParams.delete('draft_branch'); url.searchParams.delete('draft_commit');
-    window.history.replaceState(null,'',url);
+    closeDraft('Draft closed. No further publication requested.');
   });
-  if (get('validation')) {
-    const query = new URLSearchParams(window.location.search);
-    const branch = query.get('draft_branch'), draftCommit = query.get('draft_commit');
-    if (branch && draftCommit) { setDraft(branch,draftCommit); checkValidation(false); }
-  }
   const leave = event => { event.preventDefault(); event.returnValue = ''; };
   const radios = [...root.querySelectorAll('input[name="content-text-scope"]')];
   function invalidate() { generation++; found = null; scope.hidden = true; }
@@ -198,13 +232,14 @@ function initContentEditor(root) {
     });
     get('pending').hidden = pending.length === 0;
     get('clear').disabled = saving;
-    if (get('save')) get('save').disabled = saving || Boolean(draft);
+    if (get('save')) get('save').disabled = saving;
     if (pending.length) window.addEventListener('beforeunload',leave);
     else window.removeEventListener('beforeunload',leave);
   }
   for (const button of root.querySelectorAll('[data-text-id]')) {
     button.addEventListener('click', () => {
       if (saving) return;
+      if (reloadRequired) { get('save-status').textContent = 'Reload updated content before editing again.'; return; }
       selected = button; invalidate();
       fragment.value = button.querySelector('[data-text-original]').textContent;
       replacement.value = fragment.value; edit.hidden = false;
@@ -214,7 +249,8 @@ function initContentEditor(root) {
   }
   for (const button of root.querySelectorAll('[data-text-restore-id]')) {
     button.addEventListener('click', () => {
-      if (saving || checking || approving) return;
+      if (saving || checking || approving) { get('save-status').textContent = 'Another content operation is running.'; return; }
+      if (reloadRequired) { get('save-status').textContent = 'Reload updated content before restoring text.'; return; }
       const node = [...root.querySelectorAll('[data-text-id]')].find(item => item.dataset.textId === button.dataset.textRestoreId);
       if (!node || node.querySelector('[data-text-original]').textContent !== button.dataset.textRestoreAfter) {
         status.textContent = 'Current text changed. Reload before restoring.'; return;
@@ -277,13 +313,15 @@ function initContentEditor(root) {
   });
   get('stage').addEventListener('click', () => {
     if (!found || saving) return;
+    if (reloadRequired) { status.textContent = 'Reload updated content before confirming changes.'; return; }
     const pages = contentScope(found.matches,current,scopeValue(),
       [...results.querySelectorAll('input:checked')].map(input=>input.value));
     pending.push({id:found.id,original:found.original,replacement:found.replacement,pages,scope:scopeValue()});
     updatePending(); invalidate(); edit.hidden = true;
   });
   get('save')?.addEventListener('click', async () => {
-    if (busy() || draft || !pending.length) return;
+    const blocked = contentSaveBlocked({saving,busy:busy(),draft,pending:pending.length,reloadRequired});
+    if (blocked) { get('save-status').textContent = blocked; return; }
     if (!window.confirm('Save and validate these text changes? This will not publish the website.')) return;
     saving = true; updatePending();
     let saved = false;
@@ -313,5 +351,10 @@ function initContentEditor(root) {
     if (saving || !window.confirm('Discard all local content changes?')) return;
     pending.length=0; updatePending();
   });
+  if (get('validation')) {
+    const query = new URLSearchParams(window.location.search);
+    const branch = query.get('draft_branch'), draftCommit = query.get('draft_commit');
+    if (branch && draftCommit) { setDraft(branch,draftCommit); checkValidation(false); }
+  }
 }
 for (const editor of document.querySelectorAll('[data-content-editor]')) initContentEditor(editor);
