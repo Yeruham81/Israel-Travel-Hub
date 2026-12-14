@@ -5,7 +5,8 @@ import { pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 
 const headings = "h1,h2,h3,h4,h5,h6";
-const excluded = "nav,aside,footer,dialog,[role=dialog],[hidden],[aria-hidden=true],[inert],.sr-only";
+const excluded =
+  "nav,aside,footer,dialog,[role=dialog],[hidden],[aria-hidden=true],[inert],.sr-only";
 const caseKey = (text) => text.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
 
 function eligibleHeading(element) {
@@ -38,7 +39,8 @@ function snapshot(html) {
         const attrs = Array.from(node.attributes, (attr) => [attr.name, attr.value]);
         attrs.sort(([a], [b]) => a.localeCompare(b));
         tokens.push(["open", node.localName, attrs]);
-        for (const child of node.childNodes) visit(child);
+        const children = node.localName === "template" ? node.content.childNodes : node.childNodes;
+        for (const child of children) visit(child);
         tokens.push(["close", node.localName]);
       } else if (node.nodeType === 3) {
         const parent = node.parentElement;
@@ -72,8 +74,7 @@ export function compareHeadingHtml(before, after, page = "fixture") {
     const actual = JSON.stringify(b.tokens[i]);
     assert(
       actual === expected,
-      page + ": non-heading or non-case change at token " + i +
-        "\nBEFORE " + expected.slice(0, 500) + "\nAFTER " + actual.slice(0, 500),
+      `${page}: non-heading or non-case change at token ${i}\nBEFORE ${expected.slice(0, 500)}\nAFTER ${actual.slice(0, 500)}`,
     );
   }
   assert.equal(b.inventory.length, a.inventory.length, page + ": heading count changed");
@@ -83,7 +84,9 @@ export function compareHeadingHtml(before, after, page = "fixture") {
     const next = b.inventory[i];
     assert.equal(next.tag, old.tag, page + ": heading level changed");
     assert.equal(caseKey(next.text), caseKey(old.text), page + ": heading content changed");
-    if (old.text !== next.text) changes.push({ page, tag: old.tag, before: old.text, after: next.text });
+    if (old.text !== next.text) {
+      changes.push({ page, tag: old.tag, before: old.text, after: next.text });
+    }
   }
   return { inventory: a.inventory, changes };
 }
@@ -122,7 +125,9 @@ function audit(before, after) {
     if (global.gc) global.gc();
   }
   for (const [key, locations] of unique) {
-    console.log("HEADING_INVENTORY " + JSON.stringify({ ...JSON.parse(key), pages: [...locations] }));
+    console.log(
+      "HEADING_INVENTORY " + JSON.stringify({ ...JSON.parse(key), pages: [...locations] }),
+    );
   }
   for (const change of changes) console.log("HEADING_CHANGE " + JSON.stringify(change));
   assert(changes.length > 0, "No heading changes detected");

@@ -4,7 +4,8 @@ import { compareHeadingHtml } from "./verify-heading-only.mjs";
 
 const wrap = (content) =>
   '<!doctype html><html lang="en"><head><title>travel tips</title>' +
-  '<meta name="description" content="travel tips"><script type="application/ld+json">{"name":"travel tips"}</script>' +
+  '<meta name="description" content="travel tips">' +
+  '<script type="application/ld+json">{"name":"travel tips"}</script>' +
   '</head><body><div id="main">' +
   content +
   "</div></body></html>";
@@ -14,7 +15,7 @@ const original = wrap(
     '<p>travel tips</p><nav><h2>travel tips</h2></nav><button>travel tips</button>',
 );
 
-test("accepts only case changes inside eligible heading text, including a nested title link", () => {
+test("accepts case-only heading text changes, including a nested title link", () => {
   const result = compareHeadingHtml(original, original.replace(">tips</a>", ">Tips</a>"));
   assert.deepEqual(result.changes, [
     { page: "fixture", tag: "h1", before: "Travel tips", after: "Travel Tips" },
