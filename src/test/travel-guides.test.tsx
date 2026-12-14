@@ -544,10 +544,11 @@ describe("migrated practical guides", () => {
     expect([...cards].map((card) => card.querySelector("a")?.getAttribute("href"))).toEqual(
       orderTravelBlogCards(guideDirectory).map((guide) => guide.to),
     );
+    expect(doc.querySelector("h1")?.textContent).toBe("Travel Guides & Practical Tips");
     const explore = doc.querySelector("section#explore-israel")!;
     const planning = doc.querySelector("section#plan-israel-trip")!;
-    expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel further");
-    expect(planning.querySelector("h2")?.textContent).toBe("Plan your trip to Israel");
+    expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel Further");
+    expect(planning.querySelector("h2")?.textContent).toBe("Plan Your Trip to Israel");
     const exploreLinks = [...explore.querySelectorAll("li > a")];
     const planningLinks = [...planning.querySelectorAll("li > a")];
     expect(exploreLinks).toHaveLength(6);

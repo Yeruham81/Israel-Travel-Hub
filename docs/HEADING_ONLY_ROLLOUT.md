@@ -1,0 +1,7 @@
+# Heading-only Title Case rollout
+
+Scope: actual public H1–H6 text within the content root, not navigation, dialogs, hidden accessibility text, ordinary labels, descriptions, shared data, URLs, attributes or metadata. Preserve heading levels, markup and exact words, punctuation and spaces. Use case-only, reviewed edits at the rendering site. Do not use a global search/replace, CSS capitalization or bulk changes to raw data/test strings.
+
+Phase 1 changes four headings on the Travel Guides hub (three on the default page and one empty state). Other pages remain unchanged while the independent inventory and comparison are established. Use the inventory to review remaining headings in small batches, retaining proper names, acronyms, brand spellings and exceptions. Tests must assert the actual rendered heading, not change raw data or unrelated copy.
+
+The PR-only validation compares the exact base and candidate static builds for every sitemap URL. It preserves all parsed DOM elements and attributes, text outside eligible headings, heading text modulo ASCII case, structured data, sitemap and robots. Generated JavaScript module hints and executable runtime/hydration scripts are excluded because bundle names and serialized build plumbing may change; ordinary asset attributes and JSON-LD remain checked. Normal full validation and browser audits still apply. The comparison logs the unique baseline headings and each actual changed heading. Client-only states outside the sitemap need targeted rendering tests.

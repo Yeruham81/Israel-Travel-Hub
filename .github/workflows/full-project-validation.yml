@@ -35,6 +35,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.head_ref == 'fix/heading-only-title-case' && 2 || 1 }}
 
       - name: Guard explicit publication revision
         if: inputs.publication_sha != ''
@@ -284,6 +285,29 @@ jobs:
           if [[ "$VITE_CANONICAL_ORIGIN" == "https://www.israel-taxi.com" && "$VITE_INDEXABLE" == "true" ]]; then
             python3 scripts/indexnow_manifest.py --output "$RUNNER_TEMP/indexnow-current.json"
           fi
+
+      - name: Prove heading-only changes against the exact base across the sitemap
+        if: github.event_name == 'pull_request' && github.head_ref == 'fix/heading-only-title-case'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HOSTINGER_STATIC_BUILD: "true"
+          VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+          VITE_INDEXABLE: "true"
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/verify-heading-only.test.mjs
+          [[ "$BASE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$(git rev-parse HEAD^1)" == "$BASE_SHA" ]]
+          baseline="$(mktemp -d)"
+          trap 'git worktree remove --force "$baseline"' EXIT
+          git worktree add --detach "$baseline" "$BASE_SHA"
+          (
+            cd "$baseline"
+            bash scripts/install-ci-dependencies.sh
+            bash scripts/build-validated-static.sh
+          )
+          node --expose-gc scripts/verify-heading-only.mjs "$baseline/.output/public" .output/public
 
       - name: Prove isolated content edit against all prerendered pages
         if: github.event_name != 'push' && (startsWith(github.head_ref, 'feature/content-editor-') || startsWith(github.ref_name, 'feature/content-editor-'))
