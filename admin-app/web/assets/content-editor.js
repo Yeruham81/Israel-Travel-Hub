@@ -19,34 +19,89 @@ function initContentEditor(root) {
   let selected = null, found = null, generation = 0, saving = false;
   const pending = [];
   let draft = null, checking = false, approving = false, approvedRun = null;
+  let publishing = false, publication = null, poll = null, prepareRequested = 0, validateRequested = 0, publishRequested = 0;
+  const busy = () => checking || approving || saving || publishing;
+  const passed = run => run?.status === 'completed' && run.conclusion === 'success';
+  const active = run => run && ['requested','queued','in_progress','waiting','pending'].includes(run.status);
+  const recent = at => Date.now() - at < 120000;
+  function schedule() {
+    clearTimeout(poll);
+    if (draft && !publication?.published) poll = setTimeout(()=>checkValidation(false),25000);
+  }
   function showReview(review, fresh) {
     const button = get('approve'), output = get('review-status'), run = get('review-link'), pr = get('pr-link');
     if (!button) return;
-    button.hidden = !fresh || !approvedRun || (review && !contentRetryable(review));
+    button.hidden = !fresh || !approvedRun || (review && !contentRetryable(review)) || recent(prepareRequested);
     run.hidden = !Number.isSafeInteger(review?.run_id) || review.run_id < 1;
     if (!run.hidden) run.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+review.run_id;
-    pr.hidden = !(review?.status === 'completed' && review.conclusion === 'success');
+    pr.hidden = !passed(review);
     if (!pr.hidden) pr.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/pulls?q='+encodeURIComponent('is:pr head:content-review/'+draft.branch.split('/')[1]);
-    output.textContent = !review || review.status === 'not_found' ? '' : 'Review preparation: '+(review.status === 'completed' ? review.conclusion : review.status)+'. No automatic merge.';
+    output.textContent = !review || review.status === 'not_found' ? (recent(prepareRequested) ? 'Preparing review…' : '') : 'Review preparation: '+(review.status === 'completed' ? review.conclusion : review.status)+'.';
   }
-  get('approve')?.addEventListener('click',async()=>{
-    if (!draft || !approvedRun || checking || approving) return;
-    if (!window.confirm('Prepare a pull request from the verified draft? This does not merge or publish.')) return;
+  function showPublication(data) {
+    publication = data;
+    const panel = get('publication'), output = get('publication-status');
+    if (!panel) return;
+    panel.hidden = !data;
+    get('publish').hidden = !data?.ready || recent(publishRequested);
+    get('publish-retry').hidden = !data?.retry || recent(publishRequested);
+    get('live-link').hidden = !data?.published;
+    if (!data) { output.textContent = ''; return; }
+    const describe = run => !run || run.status === 'not_found' ? 'waiting' : run.status === 'completed' ? run.conclusion : run.status;
+    const lines = ['Final checks: '+describe(data.final)];
+    if (data.published) lines.push('Published successfully. Reload to view updated content and history.');
+    else if (data.merged) lines.push('Changes merged into MAIN.', 'Production validation: '+describe(data.production), 'Deployment: '+describe(data.deploy));
+    else if (data.requested || recent(publishRequested) || active(data.publish)) lines.push('Publication requested. No live change confirmed yet.');
+    else if (data.ready) lines.push('Ready to publish.');
+    else if (!data.fresh) lines.push('Draft is stale. Reload after deployment and create a new draft.');
+    else if (data.publish?.status === 'completed') lines.push('Publication result: '+data.publish.conclusion);
+    if (data.retry) lines.push('Production publication can be retried.');
+    output.textContent = lines.join(' ');
+    if (data.merged || data.published) get('validation-status').textContent = 'Draft validated and merged.';
+  }
+  async function publicationStatus() {
+    const params = new URLSearchParams({...draft,page:'content',publication_status:'1'});
+    const response = await fetch('/admin/?'+params,{credentials:'same-origin',cache:'no-store',redirect:'error'});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Publication status unavailable.');
+    showPublication(data);
+  }
+  async function requestReview() {
+    if (!draft || !approvedRun || busy() || recent(prepareRequested)) return;
     approving = true; get('approve').disabled = true;
     try {
       const body = new URLSearchParams({...draft,action:'approve_content_review',csrf:root.dataset.csrf,validation_run_id:String(approvedRun)});
       const response = await fetch('/admin/?page=content',{method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error'});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Review request not confirmed.');
+      prepareRequested = Date.now();
       showReview(data,true);
     } catch (error) { get('review-status').textContent = error.message; }
-    finally { approving = false; get('approve').disabled = false; }
-  });
+    finally { approving = false; get('approve').disabled = false; schedule(); }
+  }
+  get('approve')?.addEventListener('click',requestReview);
+  async function publishChanges(retry) {
+    if (!draft || busy() || !publication?.head || recent(publishRequested) || !(retry ? publication.retry : publication.ready)) return;
+    if (!window.confirm(retry ? 'Retry validation and deployment of the merged changes?' : 'Publish the verified text changes to the live website?')) return;
+    publishing = true;
+    get('publish').disabled = true; get('publish-retry').disabled = true;
+    try {
+      const body = new URLSearchParams({...draft,action:'publish_content_review',csrf:root.dataset.csrf,
+        review_sha:publication.head,confirm:'publish',retry:retry?'1':'0'});
+      const response = await fetch('/admin/?page=content',{method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Publication request not confirmed.');
+      publishRequested = Date.now(); showPublication(data);
+    } catch (error) { get('publication-status').textContent = error.message; }
+    finally { publishing = false; get('publish').disabled = false; get('publish-retry').disabled = false; schedule(); }
+  }
+  get('publish')?.addEventListener('click',()=>publishChanges(false));
+  get('publish-retry')?.addEventListener('click',()=>publishChanges(true));
   function setDraft(branch, draftCommit) {
     if (!/^content-draft\/[a-f0-9]{32}$/.test(branch) || !/^[a-f0-9]{40}$/.test(draftCommit)) return;
     draft = {branch,draft_commit:draftCommit};
-    approvedRun = null;
-    showReview(null,false);
+    approvedRun = null; prepareRequested = 0; validateRequested = 0; publishRequested = 0;
+    showReview(null,false); showPublication(null);
     const link = get('draft-link');
     link.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/tree/' + branch;
     link.hidden = false;
@@ -57,14 +112,13 @@ function initContentEditor(root) {
     window.history.replaceState(null,'',url);
   }
   async function checkValidation(dispatch) {
-    if (!draft || checking || approving || saving) return;
+    if (!draft || busy()) { schedule(); return; }
     checking = true;
-    approvedRun = null;
-    showReview(null,false);
+    let autoReview = false;
     const output = get('validation-status'), runLink = get('run-link');
     const start = get('validate'), refresh = get('refresh');
     start.disabled = true; refresh.disabled = true;
-    output.textContent = dispatch ? 'Requesting validation…' : 'Checking validation…';
+    if (dispatch) output.textContent = 'Requesting validation…';
     try {
       const params = new URLSearchParams(draft);
       let response;
@@ -78,23 +132,40 @@ function initContentEditor(root) {
       }
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Validation status unavailable.');
-      const messages = {not_found:'No validation run found yet.',requested:'Validation requested. Refresh status to check progress.',queued:'Validation queued.',in_progress:'Validation running.',waiting:'Validation waiting.',pending:'Validation pending.',completed:'Validation result: '+data.conclusion};
-      output.textContent = (messages[data.status] || 'Validation status: '+data.status) + (data.fresh ? '' : ' Draft is stale; create a new draft.');
+      if (data.status === 'requested') validateRequested = Date.now();
+      const messages = {not_found:recent(validateRequested)?'Validation requested…':'No validation run found yet.',requested:'Validation requested…',queued:'Validation queued.',in_progress:'Validation running.',waiting:'Validation waiting.',pending:'Validation pending.',completed:'Validation result: '+data.conclusion};
+      output.textContent = (messages[data.status] || 'Validation status: '+data.status) + (data.fresh ? '' : ' Draft base is no longer current.');
       runLink.hidden = !Number.isSafeInteger(data.run_id) || data.run_id < 1;
       if (!runLink.hidden) runLink.href = 'https://github.com/Yeruham81/Israel-Travel-Hub/actions/runs/'+data.run_id;
-      start.disabled = !data.fresh || !contentRetryable(data);
+      start.disabled = !data.fresh || !contentRetryable(data) || recent(validateRequested);
       start.textContent = data.status === 'completed' && contentRetryable(data) ? 'Retry validation' : 'Validate draft';
-      approvedRun = data.status === 'completed' && data.conclusion === 'success' && data.fresh && Number.isSafeInteger(data.run_id) ? data.run_id : null;
+      approvedRun = passed(data) && data.fresh && Number.isSafeInteger(data.run_id) ? data.run_id : null;
       showReview(data.review || null,data.fresh);
+      if (passed(data.review)) await publicationStatus();
+      autoReview = Boolean(approvedRun && data.review?.status === 'not_found' && !recent(prepareRequested));
     } catch (error) {
       output.textContent = error.message;
       start.disabled = false;
     } finally {
       checking = false; refresh.disabled = false;
     }
+    if (autoReview) await requestReview();
+    schedule();
   }
   get('validate')?.addEventListener('click',()=>checkValidation(true));
   get('refresh')?.addEventListener('click',()=>checkValidation(false));
+  get('close-draft')?.addEventListener('click',()=>{
+    if (!draft || busy()) return;
+    if (publication?.merged && !publication.published || active(publication?.publish) || recent(publishRequested)) {
+      get('publication-status').textContent = 'Publication is in progress; keep this draft open.'; return;
+    }
+    if (!window.confirm('Close this draft? No unpublished changes will be published. The saved draft remains in GitHub for audit.')) return;
+    clearTimeout(poll); draft = null; approvedRun = null; publication = null;
+    get('validation').hidden = true; get('draft-link').hidden = true; get('save-status').textContent = ''; updatePending();
+    const url = new URL(window.location.href);
+    url.searchParams.delete('draft_branch'); url.searchParams.delete('draft_commit');
+    window.history.replaceState(null,'',url);
+  });
   if (get('validation')) {
     const query = new URLSearchParams(window.location.search);
     const branch = query.get('draft_branch'), draftCommit = query.get('draft_commit');
@@ -124,7 +195,7 @@ function initContentEditor(root) {
     });
     get('pending').hidden = pending.length === 0;
     get('clear').disabled = saving;
-    if (get('save')) get('save').disabled = saving;
+    if (get('save')) get('save').disabled = saving || Boolean(draft);
     if (pending.length) window.addEventListener('beforeunload',leave);
     else window.removeEventListener('beforeunload',leave);
   }
@@ -159,10 +230,11 @@ function initContentEditor(root) {
   get('search').addEventListener('click', async () => {
     invalidate();
     const original = fragment.value, next = replacement.value;
-    if (!selected || !original.trim() || original === next ||
-      !selected.querySelector('[data-text-original]').textContent.includes(original)) {
-      status.textContent = 'Enter an exact original fragment and a different replacement.'; return;
+    if (!selected || !original.trim()) { status.textContent = 'Select an original text or fragment first.'; return; }
+    if (!selected.querySelector('[data-text-original]').textContent.includes(original)) {
+      status.textContent = 'Original text must match the selected text exactly. Edit Replacement instead.'; return;
     }
+    if (!next.trim() || original === next) { status.textContent = 'Enter a different, non-empty replacement.'; return; }
     const attempt = generation;
     status.textContent = 'Finding matching pages…';
     try {
@@ -208,9 +280,10 @@ function initContentEditor(root) {
     updatePending(); invalidate(); edit.hidden = true;
   });
   get('save')?.addEventListener('click', async () => {
-    if (saving || checking || approving || !pending.length) return;
-    if (!window.confirm('Save these text changes as a GitHub draft? This will not publish the website.')) return;
+    if (busy() || draft || !pending.length) return;
+    if (!window.confirm('Save and validate these text changes? This will not publish the website.')) return;
     saving = true; updatePending();
+    let saved = false;
     const output = get('save-status'), link = get('draft-link');
     link.hidden = true;
     output.textContent = 'Saving GitHub draft…';
@@ -224,12 +297,14 @@ function initContentEditor(root) {
       pending.length = 0;
       setDraft(data.branch,data.commit);
       if (get('validate')) get('validate').disabled = false;
+      saved = true;
       output.textContent = 'Draft saved. No content published.' + (data.audited ? '' : ' Audit record unavailable.');
     } catch (error) {
       output.textContent = 'Save not confirmed: ' + error.message + ' Check GitHub before retrying.';
     } finally {
       saving = false; updatePending();
     }
+    if (saved) await checkValidation(true);
   });
   get('clear').addEventListener('click', () => {
     if (saving || !window.confirm('Discard all local content changes?')) return;

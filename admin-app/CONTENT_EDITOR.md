@@ -220,3 +220,28 @@ the exact full-site rebuild remains mandatory. Data text rendered outside suppor
 boundaries, ambiguous source values, or unintended duplicate changes fail closed.
 The real Eilat Expedia summary is included in the isolated draft build probe,
 including restoring its original value on the next build.
+
+
+## Phase 7 — owner-approved publication from CONTENT
+
+Save & validate automatically starts the draft workflow and prepares review after
+successful validation. The UI polls status while the draft is open, with manual retry
+for failed runs. The owner explicitly confirms Publish changes. PHP can dispatch only
+the trusted MAIN publication workflow after verifying the exact fresh draft, review
+branch and final validation. The workflow reconstructs the original verified patch
+and history from its validation artifact, compares the complete Git tree with the
+review candidate, checks the open PR and successful final run, and fast-forwards
+MAIN without force. A changed MAIN cannot be overwritten. No arbitrary PR merge
+or MAIN ref API write is exposed to PHP.
+
+The Actions token does not trigger ordinary push workflows, so publication explicitly
+dispatches Full Project Validation on MAIN with the exact publication SHA. Only its
+successful, matching run can activate the existing automatic Hostinger deployment
+gate. The UI checks the deployed commit marker before reporting published. A failed
+post-merge validation/deployment can be retried on the same MAIN revision; a stale
+draft must be recreated. No content dates are changed. Existing repository rules
+remain in force; if they prohibit the fast-forward, publication fails closed.
+The existing repository-scoped content token needs no additional PR write permission.
+Close draft removes the local URL reference, not the audit branches. History restoration
+continues to create a new reviewed text draft. End-to-end live publication remains
+to be tested after deployment of this feature.

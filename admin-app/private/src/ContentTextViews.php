@@ -80,7 +80,7 @@ function render_content_text(array $user,string $page,string $private,string $ro
     ?>
     <?php $canSave=content_draft_allowed($user)&&content_draft_token()!==''; ?>
     <div data-content-editor data-page="<?=escape($page)?>" data-commit="<?=escape($index['commit'])?>" data-csrf="<?=escape(csrf_token())?>">
-      <p class="small-muted">Select text in page order. <?= $canSave?'Save a text-only draft to GitHub for later validation. No live publication.':'GitHub draft saving is not enabled for this account.' ?></p>
+      <p class="small-muted">Select text in page order. <?= $canSave?'Save and validate text changes. Publication requires separate approval.':'GitHub draft saving is not enabled for this account.' ?></p>
       <div class="content-text-list">
         <?php foreach ($entries as $i=>[$text,$tag,$region]): ?>
           <button type="button" class="content-text-item" data-text-id="<?=$i?>"><small><?=escape($tag.($region==='shared'?' · shared area':''))?></small><span data-text-original><?=escape($text)?></span></button>
@@ -104,13 +104,14 @@ function render_content_text(array $user,string $page,string $private,string $ro
       </section>
       <section data-text-pending hidden><h3>Pending changes</h3><div data-text-proposals></div>
         <button type="button" data-text-clear>Discard all changes</button>
-        <?php if ($canSave): ?><button type="button" class="primary" data-text-save>Save draft to GitHub</button><?php endif; ?>
+        <?php if ($canSave): ?><button type="button" class="primary" data-text-save>Save &amp; validate</button><?php endif; ?>
       </section>
       <p role="status" data-text-save-status></p>
       <a data-text-draft-link hidden target="_blank" rel="noopener noreferrer">View saved GitHub draft</a>
       <?php if ($canSave): ?>
         <section data-text-validation hidden>
           <h3>Draft validation</h3>
+          <button type="button" data-text-close-draft>Close draft</button>
           <button type="button" data-text-validate>Validate draft</button>
           <button type="button" data-text-refresh>Refresh status</button>
           <p role="status" data-text-validation-status></p>
