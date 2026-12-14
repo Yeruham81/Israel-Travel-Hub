@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { getContentDates } from "@/lib/content-dates";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -46,7 +47,7 @@ export function LegalPage({
       />
       <header className="pt-8">
         <p className="eyebrow">Website &amp; services</p>
-        <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{title}</h1>
+        <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{pageTitleCase(title)}</h1>
         {updatedAt && (
           <p className="mt-4 text-sm text-muted-foreground" data-content-updated>
             Last updated:{" "}

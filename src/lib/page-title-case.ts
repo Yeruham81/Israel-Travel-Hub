@@ -1,13 +1,13 @@
 // Visible page headings only. Do not use for prose, URLs, metadata, or card labels.
 const minorWords = new Set([
   "a", "an", "the", "and", "but", "or", "nor", "for", "as", "at", "by",
-  "from", "in", "into", "of", "on", "onto", "per", "to", "up", "via", "vs", "with",
+  "from", "in", "into", "of", "on", "onto", "per", "to", "via", "vs", "with",
 ]);
 
 /** Capitalize significant words, preserving spelling, punctuation and intentional mixed case. */
 export function pageTitleCase(title: string): string {
   const words = [...title.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu)];
-  return title.replace(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu, (word, offset: number) => {
+  return title.replace(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu, (word: string, offset: number) => {
     const index = words.findIndex((match) => match.index === offset);
     const lower = word.toLocaleLowerCase("en");
     const previous = words[index - 1];

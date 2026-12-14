@@ -67,7 +67,7 @@ function MosheAbout() {
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1fr)_220px] md:py-14">
           <div>
             <p className="eyebrow">Your local driver in Israel</p>
-            <h1 className="guide-page-title mt-3">Let me help you discover Israel</h1>
+            <h1 className="guide-page-title mt-3">Let Me Help You Discover Israel</h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed sm:text-xl">
               I'm <strong className="font-semibold">Moshe Barak</strong>, and I've spent more than
               20 years helping visitors get around Israel and explore the country.

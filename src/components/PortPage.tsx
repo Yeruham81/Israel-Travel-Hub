@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { IconTripPlanningLinks } from "@/components/IconTripPlanningLinks";
 import { ShorePortPlanning } from "@/components/ShorePlanning";
@@ -142,7 +143,7 @@ export function PortPage({
           }
         >
           <p className="eyebrow">Private excursions, guided tours & cruise-port pickup</p>
-          <h1 className="guide-page-title mt-3 font-semibold">{port.title}</h1>
+          <h1 className="guide-page-title mt-3 font-semibold">{pageTitleCase(port.title)}</h1>
           <p
             data-guide-intro
             className="mt-4 max-w-3xl text-lg leading-relaxed text-muted-foreground"

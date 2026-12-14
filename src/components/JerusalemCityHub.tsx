@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { Link } from "@tanstack/react-router";
@@ -220,7 +221,7 @@ export function JerusalemCityHubPage() {
             <p className="text-xs font-bold uppercase tracking-wide text-primary">
               My guide to planning Jerusalem
             </p>
-            <h1 className="guide-page-title mt-2">{JERUSALEM_HUB_TITLE}</h1>
+            <h1 className="guide-page-title mt-2">{pageTitleCase(JERUSALEM_HUB_TITLE)}</h1>
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed">
               I recommend exploring Jerusalem one area at a time. My guide will help you decide what
               to see, how long to stay, where to book a hotel and how to get around.

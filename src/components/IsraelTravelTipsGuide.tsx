@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import type { ReactNode } from "react";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -284,7 +285,7 @@ export function IsraelTravelTipsGuide() {
             <p className="text-xs font-bold uppercase tracking-wider text-primary">
               My practical guide for first-time visitors
             </p>
-            <h1 className="guide-page-title mt-2">{TRAVEL_TIPS_TITLE}</h1>
+            <h1 className="guide-page-title mt-2">{pageTitleCase(TRAVEL_TIPS_TITLE)}</h1>
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed">
               Planning a trip to Israel involves choosing the right season, understanding local
               transport and taking religious holidays into account. Here are my practical tips for

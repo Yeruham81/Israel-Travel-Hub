@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
@@ -279,7 +280,7 @@ export function JordanRiverBaptismGuidePage() {
             <p className="text-xs font-bold uppercase tracking-wider text-primary">
               My Holy Land pilgrimage guide
             </p>
-            <h1 className="guide-page-title mt-2">{BAPTISM_TITLE}</h1>
+            <h1 className="guide-page-title mt-2">{pageTitleCase(BAPTISM_TITLE)}</h1>
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed">
               Planning a baptism or a visit to the Jordan River? I'll explain the differences
               between Yardenit and Qasr el-Yahud and help you plan your visit.
