@@ -7,11 +7,6 @@
 import { readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
-import { verifyEditorialCardHeroes } from "./verify-editorial-card-heroes.mjs";
-import { auditSiteMeta } from "./audit-site-meta.mjs";
-import { verifyPhotoCredits } from "./verify-photo-credits.mjs";
-import { verifyImageAlts } from "./verify-image-alts.mjs";
-import { verifySemanticCardLinks } from "./verify-semantic-card-links.mjs";
 import { verifyStructuredData } from "./verify-structured-data.mjs";
 import { verifyTravelBlogPreloads } from "./travel-blog-desktop-preload.mjs";
 import { verifyHomepageModulepreloads } from "./homepage-late-modulepreload.mjs";
@@ -1013,15 +1008,23 @@ assert.deepEqual(
 console.log("Homepage and AboutPage structured data verified.");
 
 verifyStructuredData({ root, origin, paths, structuredNodes });
-if (editorial) verifyEditorialCardHeroes({ root, paths });
-auditSiteMeta({
-  root,
-  paths,
-  overrides: JSON.parse(readFileSync("src/data/seo-overrides.json", "utf8")),
-});
-verifyPhotoCredits({ root, paths });
-verifyImageAlts({ root, paths });
-verifySemanticCardLinks({ root, paths, origin });
+// Run each full-site DOM audit in its own process. JSDOM and TypeScript allocations
+// from one audit must not accumulate in the heap of the next audit.
+const audits = [
+  ...(editorial ? ["editorial-heroes"] : []),
+  "site-meta",
+  "photo-credits",
+  "image-alts",
+  "semantic-card-links",
+];
+for (const audit of audits) {
+  console.log("Running isolated static audit: " + audit);
+  execFileSync(
+    process.execPath,
+    ["scripts/verify-static-dom-audit.mjs", audit, root, origin, JSON.stringify([...paths])],
+    { stdio: "inherit" },
+  );
+}
 console.log(`Hostinger prerender verified: ${paths.size}/${paths.size} sitemap pages.`);
 console.log(`Target canonical origin: ${origin}; indexable: ${indexable}`);
 console.log(`PHP API source/credentials are not part of this static deployment.`);
