@@ -61,7 +61,7 @@ export function Analytics() {
       role="dialog"
       aria-labelledby="cookie-preferences-title"
       aria-describedby="cookie-preferences-description"
-      className="fixed left-1/2 top-1/2 z-[80] max-h-[85dvh] w-[calc(100vw-1.5rem)] max-w-[32rem] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border-2 border-primary bg-card p-5 text-card-foreground shadow-xl"
+      className="fixed bottom-3 left-1/2 z-[80] max-h-[85dvh] w-[calc(100vw-1.5rem)] max-w-[32rem] -translate-x-1/2 overflow-y-auto rounded-2xl border-2 border-primary bg-card p-5 text-card-foreground shadow-xl"
     >
       <h2 id="cookie-preferences-title" className="text-lg font-semibold">
         Cookie settings
