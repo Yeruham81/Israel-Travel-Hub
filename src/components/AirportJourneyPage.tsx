@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Fragment } from "react";
@@ -1044,7 +1045,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
           ]}
         />
         <GuideHeroLayout image={<GuideHeroMedia src={g.photo.src} alt={g.photo.alt} />}>
-          <h1 className="guide-page-title mt-3">{g.title}</h1>
+          <h1 className="guide-page-title mt-3">{pageTitleCase(g.title)}</h1>
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {g.intro}
           </p>

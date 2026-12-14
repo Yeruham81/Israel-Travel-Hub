@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { type LinkProps } from "@tanstack/react-router";
@@ -224,7 +225,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
         />
         <GuideHeroLayout image={<GuideHeroMedia src={photo.src} alt={photo.alt} />}>
           <p className="eyebrow">Israel itineraries · Independent trip planning</p>
-          <h1 className="guide-page-title mt-3">{g.title}</h1>
+          <h1 className="guide-page-title mt-3">{pageTitleCase(g.title)}</h1>
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {g.intro}
           </p>

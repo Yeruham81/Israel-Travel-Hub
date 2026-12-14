@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import {
   ESIM_UPDATED,
@@ -859,7 +860,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             </div>
           )}
           <GuideHeroLayout image={<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt} />}>
-            <h1 className="guide-page-title">{guide.title}</h1>
+            <h1 className="guide-page-title">{pageTitleCase(guide.title)}</h1>
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
               {guide.intro}
             </p>

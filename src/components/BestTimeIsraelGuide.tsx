@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { useState, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -659,7 +660,7 @@ export function BestTimeIsraelGuide() {
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               Israel trip planning · Weather & seasons
             </p>
-            <h1 className="guide-page-title mt-2">{guide.title}</h1>
+            <h1 className="guide-page-title mt-2">{pageTitleCase(guide.title)}</h1>
             <p className="mt-4 max-w-3xl text-lg leading-relaxed" data-guide-intro>
               {guide.intro}
             </p>

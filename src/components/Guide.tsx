@@ -285,7 +285,7 @@ export function GuideHeader({
           <EditorialDataText value={eyebrow} />
         </p>
         <h1 className="guide-page-title mt-3">
-          <EditorialDataText value={title} />
+          <EditorialDataText value={title} pageHeading />
         </h1>
         <div data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
           <EditorialDataText value={intro} />
@@ -988,7 +988,7 @@ export function HubHeader({
     <>
       {eyebrow && <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{eyebrow}</p>}
       <h1 className="guide-page-title mt-3 max-w-4xl">
-        <EditorialDataText value={title} />
+        <EditorialDataText value={title} pageHeading />
       </h1>
       <div
         data-guide-intro

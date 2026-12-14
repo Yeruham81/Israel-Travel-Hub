@@ -167,7 +167,7 @@ function Guides() {
           { name: "Travel guides", to: "/travel-blog/" },
         ]}
         eyebrow="Local travel advice & destination guides"
-        title="Travel guides & practical tips"
+        title="Travel Guides & Practical Tips"
         intro="My travel guides cover airport arrivals, transport, accommodation, sightseeing, religious heritage and local markets across Israel."
       />
       <nav
