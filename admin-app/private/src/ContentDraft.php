@@ -416,7 +416,7 @@ function content_publication_action(array $user,array $input,bool $dispatch): ne
             $state['ready']=false;$state['retry']=false;$state['retry_final']=false;
         }
         echo json_encode($state,JSON_THROW_ON_ERROR);
-    } catch (RuntimeException|\\JsonException $e) {
+    } catch (RuntimeException|\JsonException $e) {
         http_response_code(409);echo json_encode(['error'=>$e->getMessage()],JSON_THROW_ON_ERROR);
     } finally {
         if (is_resource($lock)) {flock($lock,LOCK_UN);fclose($lock);}
