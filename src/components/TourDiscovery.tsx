@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Anchor } from "lucide-react";
@@ -57,7 +58,7 @@ export function TourCategoryExplorer() {
       className="mt-8 scroll-mt-24 sm:mt-10"
     >
       <h2 id="tour-categories-h" className="text-2xl font-semibold">
-        Explore tours by destination & interest
+        Explore Tours by Destination & Interest
       </h2>
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
         {tourCategories.map((category) => {
@@ -88,7 +89,7 @@ export function TourCategoryExplorer() {
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-start">
                   <h3 className="text-base font-semibold leading-snug text-foreground sm:text-lg">
-                    {copy.title}
+                    {pageTitleCase(copy.title)}
                   </h3>
                   <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                     {copy.description}
@@ -127,14 +128,14 @@ export function MoreTourCategories({ currentId }: { currentId: TourCategoryId })
   return (
     <section aria-labelledby="more-tour-categories-h" className="mt-14">
       <h2 id="more-tour-categories-h" className="text-3xl font-semibold">
-        Explore more tour categories
+        Explore More Tour Categories
       </h2>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2">
         {cards.map((card) => (
           <li key={card.id} className="min-w-0">
             <article className="flex h-full gap-4 rounded-2xl border bg-card p-4 transition-shadow hover:border-primary/40 hover:shadow-md">
               <div className="flex min-w-0 flex-1 flex-col items-start">
-                <h3 className="text-xl font-semibold leading-tight">{card.title}</h3>
+                <h3 className="text-xl font-semibold leading-tight">{pageTitleCase(card.title)}</h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                   {card.description}
                 </p>
@@ -175,7 +176,7 @@ export function TourCruiseCallout() {
         <Anchor aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
           <h2 id="cruise-h" className="text-lg font-semibold sm:text-xl">
-            Shore excursions from Haifa and Ashdod
+            Shore Excursions from Haifa and Ashdod
           </h2>
           <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Explore dedicated shore excursions from Haifa and Ashdod. Confirm port pickup and return

@@ -140,11 +140,11 @@ export function TelAvivHotelBrowser() {
       data-testid="telaviv-hotel-browser"
     >
       <div className="rounded-2xl border bg-secondary/25 p-4 sm:p-6">
-        <p className="eyebrow">My selected stays</p>
+        <p className="eyebrow">My Selected Stays</p>
         <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
           <div className="max-w-2xl">
             <h2 id="hotel-catalog-h" className="text-2xl font-semibold sm:text-3xl">
-              Choose a Tel Aviv hotel
+              Choose a Tel Aviv Hotel
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Browse my hotel picks, choose a neighborhood and check rooms and booking terms on

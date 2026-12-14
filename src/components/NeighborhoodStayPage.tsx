@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -250,7 +251,7 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
       ))}
       {localInsight && (
         <aside className="mt-6 rounded-2xl border bg-secondary/30 p-4 sm:p-5">
-          <h3 className="text-lg font-semibold">{localInsight.heading}</h3>
+          <h3 className="text-lg font-semibold">{pageTitleCase(localInsight.heading)}</h3>
           <p className="mt-2 text-sm leading-relaxed">{localInsight.choose}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {localInsight.compare}
@@ -406,7 +407,7 @@ export function NeighborhoodStayPage({ area }: { area: NeighborhoodStayGuide }) 
         {checklistSection}
         <section id="other-areas" aria-labelledby="other-areas-h" className="mt-12 scroll-mt-32">
           <h2 id="other-areas-h" className="text-2xl font-semibold sm:text-3xl">
-            Explore other {city.city} neighborhoods
+            Explore Other {city.city} Neighborhoods
           </h2>
           <ul
             className={`mt-5 grid grid-cols-2 gap-3 sm:gap-4 ${isJerusalem ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}

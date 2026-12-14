@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { shoreCardSrcSet, shorePrivateSrcSet } from "@/lib/shore-variants";
 import type { MouseEvent } from "react";
@@ -41,7 +42,7 @@ export function ShoreServiceCatalog({
   // Match the compact category-page sequence: filters, external experiences, then Moshe's private days.
   return (
     <div id="itineraries" className="mt-7 scroll-mt-24">
-      <h2 className="sr-only">Shore excursions from {port.name} Port</h2>
+      <h2 className="sr-only">Shore Excursions from {port.name} Port</h2>
       <nav
         aria-label="Filter port services by destination"
         className="rounded-xl border bg-secondary/25 px-3 py-3 sm:px-4"
@@ -113,7 +114,7 @@ export function ShoreServiceCatalog({
               className="mt-5 scroll-mt-24"
             >
               <h2 id="partner-tours-h" className="text-2xl font-semibold">
-                Explore {port.name} shore excursions
+                Explore {port.name} Shore Excursions
               </h2>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                 Compare guided day trips and small-group experiences departing from {port.name}{" "}
@@ -198,7 +199,7 @@ export function ShoreServiceCatalog({
                 Personally arranged by me
               </p>
               <h2 id="owner-tours-h" className="mt-2 text-3xl font-semibold">
-                My private day trips from {port.name} Port
+                My Private Day Trips from {port.name} Port
               </h2>
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                 I'll customize your private shore excursion around your ship's schedule and
@@ -242,7 +243,7 @@ export function ShoreServiceCatalog({
                         <div className="flex min-w-0 flex-1 flex-col gap-3 p-3.5 lg:flex-row lg:items-center lg:gap-5 lg:px-5">
                           <div className="min-w-0 flex-1">
                             <h3 className="text-base font-semibold leading-snug">
-                              {service.title}
+                              {pageTitleCase(service.title)}
                             </h3>
                             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                               {service.description}

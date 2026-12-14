@@ -93,8 +93,8 @@ export function MountOlivesRouteMap() {
     >
       <div className="border-b bg-secondary/20 px-4 py-4 sm:px-5">
         <h3 className="flex items-center gap-2 text-lg font-semibold">
-          <MapPin className="size-5 text-primary" aria-hidden="true" /> The Mount of Olives on the
-          map
+          <MapPin className="size-5 text-primary" aria-hidden="true" /> the Mount of Olives on the
+          Map
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           Map key: Blue pins mark sites along the upper ridge, green pins indicate the hillside and

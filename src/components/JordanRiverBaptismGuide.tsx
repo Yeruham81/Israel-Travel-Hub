@@ -295,7 +295,7 @@ export function JordanRiverBaptismGuidePage() {
           aria-labelledby="quick-answer-h"
         >
           <h2 id="quick-answer-h" className="text-xl font-bold">
-            My quick recommendation
+            My Quick Recommendation
           </h2>
           <p className="mt-2 leading-relaxed">
             Choose{" "}
@@ -332,7 +332,7 @@ export function JordanRiverBaptismGuidePage() {
             data-testid="baptism-site-comparison"
           >
             <table className="w-full min-w-[640px] text-left text-sm leading-relaxed">
-              <caption className="sr-only">Comparison of Yardenit and Qasr el-Yahud</caption>
+              <caption className="sr-only">Comparison of Yardenit and Qasr El-Yahud</caption>
               <thead className="bg-secondary/60">
                 <tr>
                   <th scope="col" className="p-3">
@@ -428,7 +428,7 @@ export function JordanRiverBaptismGuidePage() {
               className="aspect-[16/10] w-full rounded-xl object-cover"
             />
             <div className="rounded-xl border bg-card p-4">
-              <h3 className="font-bold">Before you go</h3>
+              <h3 className="font-bold">Before You Go</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 The landscaped riverbank has designated baptism areas, changing facilities and space
                 for quiet reflection.
@@ -512,7 +512,7 @@ export function JordanRiverBaptismGuidePage() {
               className="aspect-[16/10] w-full rounded-xl object-cover"
             />
             <div className="rounded-xl border bg-card p-4">
-              <h3 className="font-bold">Before you go</h3>
+              <h3 className="font-bold">Before You Go</h3>
               <ul className="mt-3 space-y-2 text-sm leading-relaxed">
                 <li>• Make the free advance visitor reservation</li>
                 <li>• Check any restricted access or group arrangements</li>
@@ -624,7 +624,7 @@ export function JordanRiverBaptismGuidePage() {
             </article>
             <article className="rounded-xl border bg-card p-4">
               <MapPinned className="mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="text-lg font-bold">Qasr el-Yahud - lower Jordan</h3>
+              <h3 className="text-lg font-bold">Qasr El-Yahud - Lower Jordan</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Near Jericho, north of the Dead Sea. Follow the signed access road. I would favour a
                 confirmed driver or guided tour over an unverified bus connection to the entrance.
@@ -645,7 +645,7 @@ export function JordanRiverBaptismGuidePage() {
             className="mt-5 overflow-hidden rounded-xl border bg-card"
           >
             <div className="px-4 pt-4">
-              <h3 className="font-bold">Compare both sites on one map</h3>
+              <h3 className="font-bold">Compare Both Sites on One Map</h3>
             </div>
             <ConsentIframe
               title="Map showing Yardenit and Qasr el-Yahud as two locations"
@@ -732,7 +732,7 @@ export function JordanRiverBaptismGuidePage() {
             ].map((item) => (
               <article key={item.title} className="rounded-xl border bg-card p-4">
                 {item.icon}
-                <h3 className="mt-2 font-bold">{item.title}</h3>
+                <h3 className="mt-2 font-bold">{pageTitleCase(item.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </article>
             ))}

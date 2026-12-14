@@ -383,7 +383,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Ticket className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Combined heritage ticket</h3>
+            <h3 className="font-serif text-xl font-semibold">Combined Heritage Ticket</h3>
           </div>
           <p className="mt-3 text-2xl font-bold text-primary">
             {info.comboAdult}{" "}
@@ -413,7 +413,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Published opening hours</h3>
+            <h3 className="font-serif text-xl font-semibold">Published Opening Hours</h3>
           </div>
           <dl className="mt-3 space-y-2 text-sm sm:text-base">
             <div className="flex justify-between gap-3">
@@ -456,7 +456,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
       >
         <table className="w-full min-w-[830px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Old Akko attractions: published opening times, admission and visit planning
+            Old Akko Attractions: Published Opening Times, Admission and Visit Planning
           </caption>
           <thead className="bg-secondary/60">
             <tr>
@@ -640,7 +640,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         before your visit.
       </p>
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="akko-booking">
-        <h3 className="font-serif text-xl font-semibold">Where to buy tickets</h3>
+        <h3 className="font-serif text-xl font-semibold">Where to Buy Tickets</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           You can buy the combined ticket online in advance or at the Visitors Center ticket office
           and machines. Each heritage site has its own entrance; show your ticket when visiting the
@@ -663,7 +663,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="akko-accessibility"
       >
-        <h3 className="font-serif text-xl font-semibold">Accessibility and visitor facilities</h3>
+        <h3 className="font-serif text-xl font-semibold">Accessibility and Visitor Facilities</h3>
         <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed sm:columns-2 sm:gap-x-6 sm:text-base [&>li]:mb-2 [&>li]:break-inside-avoid">
           <li>
             <strong>Walking:</strong> Much of the old city is pedestrian-friendly, but historic
@@ -727,7 +727,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By train or bus</h3>
+              <h3 className="font-semibold">By Train or Bus</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Akko railway station is outside the old town. Continue by local bus, taxi or a longer
@@ -756,7 +756,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Use car parks near the Visitors Center and enjoy the historic lanes on foot. Nearby
@@ -780,7 +780,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Walking between sites</h3>
+              <h3 className="font-semibold">Walking Between Sites</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The main highlights are close enough to combine in a half-day walking visit. Pick up
@@ -793,7 +793,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <aside className="rounded-xl border bg-card p-4" data-testid="akko-arrival-map">
-          <h3 className="font-serif text-lg font-semibold">Arrival points on Google Maps</h3>
+          <h3 className="font-serif text-lg font-semibold">Arrival Points on Google Maps</h3>
           <p className="mt-2 text-sm leading-relaxed">
             The Visitors Center on Weizmann Street is the easiest starting point for a heritage
             visit. Compare nearby parking and rail access using the map.
@@ -870,7 +870,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           <div className="flex items-center gap-2">
             <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
             <h3 className="font-serif text-xl font-semibold">
-              Historic highlights - around 3 hours
+              Historic Highlights - Around 3 Hours
             </h3>
           </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
@@ -905,7 +905,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" aria-hidden="true" />
             <h3 className="font-serif text-xl font-semibold">
-              A fuller historic visit - 5–6 hours
+              A Fuller Historic Visit - 5–6 Hours
             </h3>
           </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
@@ -945,7 +945,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         data-testid="akko-gentler-walk"
       >
         <h3 className="font-serif text-xl font-semibold">
-          A gentler option - market and waterfront
+          A Gentler Option - Market and Waterfront
         </h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin near the Visitors Center, browse the Old Market and continue towards the harbour.
@@ -1009,14 +1009,14 @@ export const akkoDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 md:grid-cols-2">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Market snacks and local flavours</h3>
+          <h3 className="font-serif text-lg font-semibold">Market Snacks and Local Flavours</h3>
           <p className="mt-2 text-sm leading-relaxed">
             Follow the market towards the port, stopping for hummus, falafel, fresh breads or
             baklava. Visit during daytime trading hours for the widest selection.
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Waterfront lunch or coffee</h3>
+          <h3 className="font-serif text-lg font-semibold">Waterfront Lunch or Coffee</h3>
           <p className="mt-2 text-sm leading-relaxed">
             After visiting the historic sites, relax near the fishing harbour. Fish, seafood and
             Mediterranean dishes are popular, and each restaurant sets its own opening times.

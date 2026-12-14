@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
@@ -48,7 +49,7 @@ export function StayComparison({
       tabIndex={0}
     >
       <table className="w-full min-w-[760px] text-left text-sm">
-        <caption className="sr-only">{caption}</caption>
+        <caption className="sr-only">{pageTitleCase(caption)}</caption>
         <thead className="bg-secondary">
           <tr>
             <th scope="col" className="px-4 py-3 font-semibold">
@@ -133,9 +134,9 @@ export function StayCategoryCard({ guide }: { guide: HotelCategoryGuide }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <p className="eyebrow">Hotel comparison</p>
+        <p className="eyebrow">Hotel Comparison</p>
         <h3 className="mt-2 text-xl font-semibold group-hover:text-primary sm:text-2xl">
-          {guide.shortTitle}
+          {pageTitleCase(guide.shortTitle)}
         </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{guide.summary}</p>
       </div>

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -59,7 +60,7 @@ function SectionHeading({ id, title, intro }: { id: string; title: string; intro
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -112,7 +113,7 @@ function QuickStart({ onPickFood }: { onPickFood: PickFood }) {
                 {index + 1}
               </span>
               <div>
-                <h3 className="font-bold leading-snug">{idea.title}</h3>
+                <h3 className="font-bold leading-snug">{pageTitleCase(idea.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {idea.description}
                 </p>
@@ -213,7 +214,7 @@ function TenDishes({
         aria-label="Jump to a food dish"
         className="mb-6 rounded-xl border bg-secondary/20 p-3 sm:p-4"
       >
-        <h3 className="text-sm font-bold">Jump straight to a dish</h3>
+        <h3 className="text-sm font-bold">Jump Straight to a Dish</h3>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
           {foodDishes.map((dish, index) => (
             <a
@@ -329,7 +330,7 @@ function FoodDay({ onPickFood }: { onPickFood: PickFood }) {
             <p className="text-xs font-bold uppercase tracking-wide text-primary">
               {String(i + 1).padStart(2, "0")} · {step.when}
             </p>
-            <h3 className="mt-2 font-bold">{step.title}</h3>
+            <h3 className="mt-2 font-bold">{pageTitleCase(step.title)}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
             <a
               className={"mt-auto pt-3 " + shortLink}
@@ -375,7 +376,7 @@ function Markets() {
                 <MapPin className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
                 {market.place}
               </p>
-              <h3 className="mt-1 text-lg font-bold">{market.title}</h3>
+              <h3 className="mt-1 text-lg font-bold">{pageTitleCase(market.title)}</h3>
               <p className="mt-1 text-sm font-medium">{market.mood}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{market.why}</p>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{market.tip}</p>
@@ -671,7 +672,7 @@ export function IsraelFoodGuide() {
           aria-label="My quick food recommendation"
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
-          <h2 className="text-xl font-bold">My first food recommendation</h2>
+          <h2 className="text-xl font-bold">My First Food Recommendation</h2>
           <p className="mt-2 leading-relaxed">{guide.answer}</p>
         </section>
         <OnThisPage sections={nav} />

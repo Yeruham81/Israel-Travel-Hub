@@ -136,7 +136,7 @@ export function JaffaAttractionsMap() {
       <div className="border-b bg-secondary/20 p-4 sm:p-5">
         <div className="flex items-center gap-2">
           <MapPin className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-          <h3 className="font-serif text-xl font-semibold">Old Jaffa attractions map</h3>
+          <h3 className="font-serif text-xl font-semibold">Old Jaffa Attractions Map</h3>
         </div>
         <p className="mt-2 text-sm leading-relaxed">
           All twelve numbered places are shown together. Select a place to highlight its location.

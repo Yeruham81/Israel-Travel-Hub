@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { shoreDestinationRows, shoreHubComparison, shoreMapPoints } from "@/data/shorePlanning";
 import type { ShorePortId } from "@/data/registry";
@@ -18,7 +19,7 @@ export function ShoreComparisonTable({
       className="mt-4 max-w-full overflow-x-auto rounded-xl border focus-visible:outline-2 focus-visible:outline-primary"
     >
       <table className="w-full min-w-[540px] text-left text-sm leading-relaxed">
-        <caption className="sr-only">{caption}</caption>
+        <caption className="sr-only">{pageTitleCase(caption)}</caption>
         <thead className="bg-secondary">
           <tr>
             {headers.map((h, i) => (
@@ -74,7 +75,7 @@ export function ShorePortPlanning({ id, name }: { id: ShorePortId; name: string 
         className="mt-12 scroll-mt-24"
       >
         <h2 id="shore-planning-h" className="text-3xl">
-          Choosing the right shore excursion from {name}
+          Choosing the Right Shore Excursion from {name}
         </h2>
         <ShoreComparisonTable
           caption={"Compare destinations from " + name}

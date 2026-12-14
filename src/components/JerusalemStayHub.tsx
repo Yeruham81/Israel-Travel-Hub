@@ -73,7 +73,7 @@ export function JerusalemStayHub({
 
         <section id="areas" aria-labelledby="areas-h" className="mt-12 scroll-mt-28">
           <h2 id="areas-h" className="text-2xl font-semibold sm:text-3xl">
-            Choose your Jerusalem neighborhood
+            Choose Your Jerusalem Neighborhood
           </h2>
           <p className="mt-3 w-full text-pretty leading-relaxed text-muted-foreground">
             Explore hotels in six Jerusalem neighborhoods and filter by your preferred travel style.
@@ -179,7 +179,7 @@ export function JerusalemStayHub({
 
         <section id="compare" aria-labelledby="compare-h" className="mt-12 scroll-mt-28">
           <h2 id="compare-h" className="text-2xl font-semibold sm:text-3xl">
-            Compare areas in Jerusalem
+            Compare Areas in Jerusalem
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Compare accommodation styles and luggage access across Jerusalem's neighborhoods. My
@@ -194,7 +194,7 @@ export function JerusalemStayHub({
             >
               <table className="w-full min-w-[680px] text-left text-sm">
                 <caption className="sr-only">
-                  Jerusalem neighborhoods, ideal guests, arrival considerations and tradeoffs
+                  Jerusalem Neighborhoods, Ideal Guests, Arrival Considerations and Tradeoffs
                 </caption>
                 <thead className="bg-secondary">
                   <tr>
@@ -235,7 +235,7 @@ export function JerusalemStayHub({
 
         <section id="checklist" aria-labelledby="checklist-h" className="mt-12 scroll-mt-28">
           <h2 id="checklist-h" className="text-2xl font-semibold sm:text-3xl">
-            Before you book
+            Before You Book
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
             Check the exact hotel entrance and walking route, especially near the Old City, and

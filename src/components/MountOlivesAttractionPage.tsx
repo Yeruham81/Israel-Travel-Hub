@@ -217,7 +217,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       >
         <table className="w-full min-w-[790px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Mount of Olives visitor sites, opening hours, admissions and important notes
+            Mount of Olives Visitor Sites, Opening Hours, Admissions and Important Notes
           </caption>
           <thead className="bg-secondary/60">
             <tr>
@@ -276,7 +276,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         data-testid="mount-olives-access"
       >
         <h3 className="font-serif text-xl font-semibold">
-          Accessibility, visiting etiquette and practical details
+          Accessibility, Visiting Etiquette and Practical Details
         </h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
@@ -333,7 +333,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-3" data-testid="mount-olives-access-points">
         <article className="rounded-xl border bg-card p-3">
-          <h3 className="font-serif text-lg font-semibold">Seven Arches viewpoint</h3>
+          <h3 className="font-serif text-lg font-semibold">Seven Arches Viewpoint</h3>
           <p className="mt-2 text-sm">Best starting point for the panorama and a downhill walk.</p>
           <a
             href={viewpointDirections}
@@ -372,7 +372,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">By public bus</h3>
+            <h3 className="font-semibold">By Public Bus</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             For the <strong>Seven Arches viewpoint</strong>, City of David lists bus 84 from
@@ -399,7 +399,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">By taxi or private driver</h3>
+            <h3 className="font-semibold">By Taxi or Private Driver</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             A taxi to Seven Arches avoids climbing up from the Kidron Valley. If you plan to walk
@@ -414,7 +414,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">On foot from the Old City</h3>
+            <h3 className="font-semibold">On Foot from the Old City</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             From Lion's Gate, cross toward Gethsemane near the foot of the Mount of Olives. You can
@@ -431,7 +431,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       <div className="grid gap-3 md:grid-cols-3" data-testid="mount-olives-visit-choices">
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">30–45 minutes</p>
-          <h3 className="mt-2 text-lg font-semibold">Just the panoramic viewpoint</h3>
+          <h3 className="mt-2 text-lg font-semibold">Just the Panoramic Viewpoint</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Arrive directly at Seven Arches for the classic Jerusalem panorama. Suitable when you
             have limited time or prefer to avoid the steep walk.
@@ -439,7 +439,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         </article>
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">Around 2–3 hours</p>
-          <h3 className="mt-2 text-lg font-semibold">The classic downhill walk</h3>
+          <h3 className="mt-2 text-lg font-semibold">The Classic Downhill Walk</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Start at the lookout, walk past Dominus Flevit and finish at Gethsemane; continue to
             Lion's Gate if time allows.
@@ -447,7 +447,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         </article>
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">Half a day</p>
-          <h3 className="mt-2 text-lg font-semibold">A longer pilgrimage route</h3>
+          <h3 className="mt-2 text-lg font-semibold">A Longer Pilgrimage Route</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Include Pater Noster, the Ascension chapel and other church interiors, choosing your day
             around restricted opening hours.
@@ -455,7 +455,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         </article>
       </div>
       <MountOlivesRouteMap />
-      <h3 className="pt-3 text-xl font-semibold">Two suggested itineraries</h3>
+      <h3 className="pt-3 text-xl font-semibold">Two Suggested Itineraries</h3>
       <div className="grid gap-3 md:grid-cols-2" data-testid="mount-olives-walking-routes">
         {mountOlivesEditorialUpdate.routes.map((route) => (
           <article key={route.name} className="rounded-xl border bg-card p-4 sm:p-5">
@@ -475,7 +475,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border bg-card p-4 sm:p-5"
         data-testid="mount-olives-walking-connections"
       >
-        <h3 className="font-serif text-xl font-semibold">Walking connections</h3>
+        <h3 className="font-serif text-xl font-semibold">Walking Connections</h3>
         <ul className="mt-3 grid list-none gap-3 p-0 sm:grid-cols-3">
           {walkingLinks.map((leg) => (
             <li key={leg.url} className="list-none rounded-lg border bg-secondary/20 p-3">

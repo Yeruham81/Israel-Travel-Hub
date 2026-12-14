@@ -40,7 +40,7 @@ export function OwnerTourSection({
         Personally arranged by me
       </p>
       <h2 id="my-private-days-h" className="mt-2 text-3xl font-semibold">
-        My private day trips
+        My Private Day Trips
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         I'll customize your private day trip according to your preferred destinations, pickup

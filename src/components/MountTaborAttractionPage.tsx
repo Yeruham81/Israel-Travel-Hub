@@ -160,7 +160,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="mount-tabor-visitor-hours">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Franciscan basilica hours</h3>
+          <h3 className="font-serif text-xl font-semibold">Franciscan Basilica Hours</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             <strong>Monday–Friday:</strong> {mountTaborSite.visit.weekdayHours}.
           </p>
@@ -182,7 +182,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Admission and contact</h3>
+          <h3 className="font-serif text-xl font-semibold">Admission and Contact</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Admission to Mount Tabor is free. If you take a local taxi to the summit, agree on the
             fare and arrange your return journey in advance.
@@ -226,7 +226,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="mount-tabor-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Dress:</strong> Cover shoulders and knees in the basilica, which remains an
@@ -261,7 +261,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or with a driver</h3>
+              <h3 className="font-semibold">By Car or with a Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Route 65, turn towards Daburiyya via Route 7266 or approach through Shibli.{" "}
@@ -291,7 +291,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Bus routes <strong>350 and 352</strong> serve{" "}
@@ -324,7 +324,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">On foot around the summit</h3>
+              <h3 className="font-semibold">On Foot Around the Summit</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The <strong>black-marked summit circuit</strong> is about 2 km and takes approximately
@@ -342,7 +342,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="mount-tabor-location-map">
-          <h3 className="text-sm font-semibold">Where is Mount Tabor?</h3>
+          <h3 className="text-sm font-semibold">Where Is Mount Tabor?</h3>
           <ConsentIframe
             title="Google Maps location of the Basilica of the Transfiguration on Mount Tabor"
             src={mapEmbed}
@@ -365,7 +365,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A relaxed summit visit: 60–90 minutes</h3>
+        <h3 className="font-serif text-xl font-semibold">A Relaxed Summit Visit: 60–90 Minutes</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             Explore the <strong>Church of the Transfiguration</strong>, especially the mosaic and
@@ -385,7 +385,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          A full-day Galilee and Nazareth itinerary
+          A Full-Day Galilee and Nazareth Itinerary
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           I recommend choosing three to five stops, including Mount Tabor, depending on your
@@ -476,7 +476,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Compare guided Galilee tours
+              Compare Guided Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Explore tour options and check whether the Mount Tabor summit is included.
@@ -504,7 +504,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore with a private driver
+              Explore with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Tell me where you will start and which Galilee stops matter most to you.

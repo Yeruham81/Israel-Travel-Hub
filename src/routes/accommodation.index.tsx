@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import {
@@ -160,7 +161,7 @@ function AccommodationHub() {
       <div className="mx-auto max-w-5xl px-4">
         <section id="destinations" aria-labelledby="destinations-h" className="mt-9 scroll-mt-24">
           <h2 id="destinations-h" className="text-2xl font-semibold">
-            Choose where to stay
+            Choose Where to Stay
           </h2>
           <ul
             className="mt-4 grid grid-cols-2 auto-rows-fr gap-2.5 sm:gap-4"
@@ -176,7 +177,7 @@ function AccommodationHub() {
 
         <section id="styles" aria-labelledby="hotel-styles-h" className="mt-10 scroll-mt-24">
           <h2 id="hotel-styles-h" className="text-2xl font-semibold">
-            Explore by hotel style
+            Explore by Hotel Style
           </h2>
           <ul className="mt-4 grid gap-3 md:grid-cols-2" aria-label="Hotel styles">
             {hotelStyles
@@ -199,7 +200,7 @@ function AccommodationHub() {
                     />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <h3 className="text-base font-semibold leading-snug sm:text-lg">
-                        {style.title}
+                        {pageTitleCase(style.title)}
                       </h3>
                       <span className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                         {style.advantage}
@@ -220,7 +221,7 @@ function AccommodationHub() {
           data-testid="accommodation-area-guides"
         >
           <h2 id="where-to-stay-guides-h" className="text-2xl font-semibold">
-            Not sure where to base yourself?
+            Not Sure Where to Base Yourself?
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Explore my destination guides, with practical advice on neighborhoods and recommended
@@ -236,7 +237,9 @@ function AccommodationHub() {
                   <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary">
                     <BookOpen className="h-4 w-4 shrink-0" aria-hidden /> {guide.eyebrow}
                   </span>
-                  <h3 className="mt-3 text-lg font-semibold leading-snug">{guide.title}</h3>
+                  <h3 className="mt-3 text-lg font-semibold leading-snug">
+                    {pageTitleCase(guide.title)}
+                  </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {guide.description}
                   </p>
@@ -260,7 +263,7 @@ function AccommodationHub() {
 
         <section id="booking-tips" aria-labelledby="booking-tips-h" className="mt-10 scroll-mt-24">
           <h2 id="booking-tips-h" className="text-2xl font-semibold">
-            Before you book
+            Before You Book
           </h2>
           <ul
             className="mt-4 grid gap-x-6 rounded-2xl border bg-secondary/20 px-4 sm:grid-cols-2 sm:px-6"
@@ -275,7 +278,7 @@ function AccommodationHub() {
                   <Check className="h-4 w-4" aria-hidden />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-base font-semibold">{tip.title}</h3>
+                  <h3 className="text-base font-semibold">{pageTitleCase(tip.title)}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{tip.text}</p>
                 </div>
               </li>
@@ -285,7 +288,7 @@ function AccommodationHub() {
 
         <section id="planning" aria-labelledby="planning-h" className="mt-10 scroll-mt-24">
           <h2 id="planning-h" className="text-2xl font-semibold">
-            Plan the rest of your trip
+            Plan the Rest of Your Trip
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Plan your airport arrival, local transport and overnight stops across Israel.

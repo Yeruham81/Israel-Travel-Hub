@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -70,7 +71,7 @@ function AttractionCard({ card }: { card: AttractionHubCard }) {
         </div>
         <div className="flex flex-1 flex-col p-4 sm:p-5">
           <h3 className="text-lg font-semibold leading-tight text-foreground sm:text-2xl">
-            {card.title}
+            {pageTitleCase(card.title)}
           </h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
             {card.description}
@@ -104,7 +105,7 @@ function Attractions() {
         className="mt-8 scroll-mt-24 border-y py-4 sm:mt-10 sm:py-5"
       >
         <h2 id="browse-regions-heading" className="text-lg font-semibold sm:text-xl">
-          Explore by region
+          Explore by Region
         </h2>
         <nav aria-label="Jump to an attraction region" className="mt-3">
           <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2 lg:grid-cols-4">
@@ -143,7 +144,7 @@ function Attractions() {
                 id={region.id + "-heading"}
                 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl"
               >
-                {region.title}
+                {pageTitleCase(region.title)}
               </h2>
               <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {region.summary}
@@ -162,7 +163,7 @@ function Attractions() {
               data-testid="attraction-region-guides"
             >
               <h3 className="text-sm font-semibold text-muted-foreground">
-                More {region.navLabel ?? region.title} travel guides
+                More {region.navLabel ?? region.title} Travel Guides
               </h3>
               <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
                 {region.relatedGuides.map((guide) => (
@@ -197,7 +198,7 @@ function Attractions() {
           className="mt-12 border-t pt-9"
         >
           <h2 id="attractions-related-h" className="text-2xl font-semibold">
-            Related travel guides
+            Related Travel Guides
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {attractionRelatedGuides.map((guide) => (
@@ -265,7 +266,7 @@ function Attractions() {
           className="mt-9"
         >
           <h2 id="attractions-trip-planning-h" className="text-2xl font-semibold">
-            Plan your trip to Israel
+            Plan Your Trip to Israel
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {attractionPlanningPaths.map((item) => {

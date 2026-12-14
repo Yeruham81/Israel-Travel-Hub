@@ -70,9 +70,9 @@ export function StayEditorialGuidePage({
           ))}
         </Section>
         <section id="areas" aria-labelledby="areas-h" className="mt-12 scroll-mt-32">
-          <p className="eyebrow">Location first</p>
+          <p className="eyebrow">Location First</p>
           <h2 id="areas-h" className="mt-2 text-3xl">
-            Compare the main areas
+            Compare the Main Areas
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
             Choose the setting that suits your travel plans. When you have an area in mind, compare
@@ -106,9 +106,9 @@ export function StayEditorialGuidePage({
         </Section>
         <section id="hotels" aria-labelledby="hotels-h" className="mt-12 scroll-mt-32">
           <div className="rounded-2xl border bg-secondary/40 p-5 sm:p-7">
-            <p className="eyebrow">Ready to compare properties?</p>
+            <p className="eyebrow">Ready to Compare Properties?</p>
             <h2 id="hotels-h" className="mt-2 text-2xl sm:text-3xl">
-              Explore hotels in {name}
+              Explore Hotels in {name}
             </h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               My accommodation pages compare selected hotels by neighborhood or stay style. Follow a

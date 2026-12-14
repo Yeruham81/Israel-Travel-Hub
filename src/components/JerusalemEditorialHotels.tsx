@@ -192,7 +192,7 @@ export function CityEditorialHotels({ area }: { area: NeighborhoodStayGuide }) {
       aria-label={`Popular hotels in ${area.shortName}`}
       data-testid={`${prefix}-editorial-hotel-picks`}
     >
-      <h4 className="text-lg font-semibold sm:text-xl">Popular hotels in {area.shortName}</h4>
+      <h4 className="text-lg font-semibold sm:text-xl">Popular Hotels in {area.shortName}</h4>
       <ul className="mt-3 grid grid-cols-2 gap-3" data-testid={`${prefix}-editorial-hotel-grid`}>
         {hotels.map((hotel) => {
           const booking = bookings.find((offer) => offer.id === `hotel-${hotel.id}-expedia`);

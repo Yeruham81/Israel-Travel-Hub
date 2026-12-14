@@ -11,10 +11,10 @@ export function JerusalemNeighborhoodGuideCallout({ id = "area-guide" }: { id?: 
       <div className="grid overflow-hidden rounded-2xl border bg-secondary/30 sm:grid-cols-[minmax(0,1fr)_230px]">
         <div className="min-w-0 p-5 sm:p-6">
           <p className="eyebrow inline-flex items-center gap-2">
-            <BookOpen className="h-4 w-4" aria-hidden /> Neighborhood guide
+            <BookOpen className="h-4 w-4" aria-hidden /> Neighborhood Guide
           </p>
           <h2 id={`${id}-h`} className="mt-2 text-xl font-semibold sm:text-2xl">
-            Not sure where to base yourself in Jerusalem?
+            Not Sure Where to Base Yourself in Jerusalem?
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
             In my guide, I compare six Jerusalem neighborhoods, including their atmosphere, walking

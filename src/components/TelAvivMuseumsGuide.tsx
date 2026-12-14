@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -118,7 +119,7 @@ function SectionHeading({ id, title, intro }: { id: string; title: string; intro
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -339,7 +340,7 @@ function MuseumMap() {
       className="mt-7 overflow-hidden rounded-xl border bg-card"
     >
       <div className="p-4">
-        <h3 className="text-lg font-semibold">Museums on the map</h3>
+        <h3 className="text-lg font-semibold">Museums on the Map</h3>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label htmlFor="museum-map-select" className="min-w-0 flex-1 text-sm font-semibold">
             Focus on a museum
@@ -501,7 +502,7 @@ export function TelAvivMuseumsGuide() {
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
           aria-label="My quick recommendation"
         >
-          <h2 className="text-xl font-bold">Where I'd start</h2>
+          <h2 className="text-xl font-bold">Where I'd Start</h2>
           <p className="mt-2 leading-relaxed">
             For a first museum day, choose the{" "}
             <a className="font-semibold text-primary hover:underline" href="#museum-art">
@@ -568,7 +569,7 @@ export function TelAvivMuseumsGuide() {
           >
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
               <caption className="sr-only">
-                Fifteen museums compared by area, adult admission, regular opening days and booking
+                Fifteen Museums Compared by Area, Adult Admission, Regular Opening Days and Booking
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -685,7 +686,7 @@ export function TelAvivMuseumsGuide() {
             </section>
           ))}
           <div className="mt-8 rounded-xl border bg-card p-4">
-            <h3 className="text-lg font-semibold">Other interesting museum visits</h3>
+            <h3 className="text-lg font-semibold">Other Interesting Museum Visits</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               These are more specialised venues or visits that need advance coordination, but they
               are worth knowing about.
@@ -749,7 +750,7 @@ export function TelAvivMuseumsGuide() {
                 href={item.href}
                 className="rounded-xl border bg-card p-4 hover:border-primary/40 hover:bg-secondary/25"
               >
-                <h3 className="font-bold text-primary">{item.label}</h3>
+                <h3 className="font-bold text-primary">{pageTitleCase(item.label)}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{item.text}</p>
               </a>
             ))}
@@ -803,7 +804,7 @@ export function TelAvivMuseumsGuide() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                   {route.time}
                 </p>
-                <h3 className="mt-1 text-lg font-bold">{route.title}</h3>
+                <h3 className="mt-1 text-lg font-bold">{pageTitleCase(route.title)}</h3>
                 <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
                   {route.steps.map((step) => (
                     <li key={step}>{step}</li>
@@ -819,7 +820,7 @@ export function TelAvivMuseumsGuide() {
           <SectionHeading id="practical" title="My practical museum-planning tips" />
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Tickets and language</h3>
+              <h3 className="font-bold">Tickets and Language</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Check admission prices, last entry, English-language options and age guidance on
                 each museum's website. Book a time for the Palmach Museum; the City Museum and
@@ -827,7 +828,7 @@ export function TelAvivMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Transport between museums</h3>
+              <h3 className="font-bold">Transport Between Museums</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Walk between the Bialik Square venues, but allow transit time for Ramat Aviv. Check
                 buses, Israel Railways and the Red Line light rail on my{" "}
@@ -841,7 +842,7 @@ export function TelAvivMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Weekends and holidays</h3>
+              <h3 className="font-bold">Weekends and Holidays</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Museums have different Friday and Saturday hours.{" "}
                 <Link
@@ -854,7 +855,7 @@ export function TelAvivMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Accessibility and family visits</h3>
+              <h3 className="font-bold">Accessibility and Family Visits</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Some historic buildings have steps or narrow interiors. Check wheelchair routes,
                 lifts, stroller arrangements and family programmes directly with the museum before

@@ -199,7 +199,7 @@ function Heading({ id, children, intro }: { id: string; children: ReactNode; int
 function Topic({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="mt-7 scroll-mt-24">
-      <h3 className="text-xl font-bold">{title}</h3>
+      <h3 className="text-xl font-bold">{pageTitleCase(title)}</h3>
       <div className="mt-3 space-y-3 leading-relaxed">{children}</div>
     </section>
   );
@@ -309,7 +309,7 @@ export function IsraelTravelTipsGuide() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-bold">{tip.title}</h3>
+                  <h3 className="font-bold">{pageTitleCase(tip.title)}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{tip.detail}</p>
                 </div>
                 <ArrowUpRight
@@ -570,7 +570,7 @@ export function IsraelTravelTipsGuide() {
           </Topic>
           <div id="where-to-stay" className="mt-9 scroll-mt-24" aria-labelledby="stays-title">
             <h3 id="stays-title" className="text-xl font-bold">
-              Where to stay in Israel
+              Where to Stay in Israel
             </h3>
             <p className="mt-2 leading-relaxed">
               Jerusalem and Tel Aviv are convenient bases for a first visit. Overnight stays in the
@@ -652,7 +652,7 @@ export function IsraelTravelTipsGuide() {
           <Heading id="everyday-title">Everyday travel tips</Heading>
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-lg font-bold">Stay connected</h3>
+              <h3 className="text-lg font-bold">Stay Connected</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Check roaming prices or arrange a local SIM/eSIM for navigation, booking messages
                 and transport updates. Confirm that your phone is unlocked and compatible. Download
@@ -666,7 +666,7 @@ export function IsraelTravelTipsGuide() {
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-lg font-bold">Money and payment</h3>
+              <h3 className="text-lg font-bold">Money and Payment</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 The currency is the Israeli new shekel (ILS/NIS, ₪). Cards are widely accepted, but
                 a little cash is useful in markets and small businesses. Check ATM fees and avoid
@@ -687,7 +687,7 @@ export function IsraelTravelTipsGuide() {
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-lg font-bold">Weekdays and traffic</h3>
+              <h3 className="text-lg font-bold">Weekdays and Traffic</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 The regular Israeli working week is Sunday to Thursday. Friday is shorter for many
                 businesses, and weekend opening varies. Allow extra time around commuting periods
@@ -696,7 +696,7 @@ export function IsraelTravelTipsGuide() {
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-lg font-bold">Religion and respectful visits</h3>
+              <h3 className="text-lg font-bold">Religion and Respectful Visits</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Jewish, Muslim, Christian, Druze and Baháʼí communities have different customs and
                 observances. Cover shoulders and knees where requested, follow local instructions,
@@ -705,7 +705,7 @@ export function IsraelTravelTipsGuide() {
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-lg font-bold">Food and drinking water</h3>
+              <h3 className="text-lg font-bold">Food and Drinking Water</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Try hummus, falafel, sabich, shakshuka and local market dishes. Kosher restaurants
                 may close for Shabbat, while others remain open. Vegetarian and vegan options are
@@ -719,7 +719,7 @@ export function IsraelTravelTipsGuide() {
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-lg font-bold">Accessibility and special routes</h3>
+              <h3 className="text-lg font-bold">Accessibility and Special Routes</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Old City lanes, archaeological sites and nature reserves can include steep paths,
                 steps and uneven surfaces. Verify accessible entrances and suitable vehicles ahead
@@ -767,7 +767,9 @@ export function IsraelTravelTipsGuide() {
                     className="aspect-[16/9] w-full object-cover"
                   />
                   <div className="flex flex-1 flex-col p-4">
-                    <h3 className="font-bold group-hover:text-primary">{card.title}</h3>
+                    <h3 className="font-bold group-hover:text-primary">
+                      {pageTitleCase(card.title)}
+                    </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {card.description}
                     </p>

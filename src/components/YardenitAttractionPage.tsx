@@ -119,7 +119,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="yardenit-hours-baptism">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Opening hours and contact</h3>
+          <h3 className="font-serif text-xl font-semibold">Opening Hours and Contact</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Before travelling, confirm the current opening hours and latest time for baptism
             directly with Yardenit. Its published pages show different timetables, and baptism
@@ -147,7 +147,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Arranging a baptism</h3>
+          <h3 className="font-serif text-xl font-semibold">Arranging a Baptism</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Bring your own pastor or priest, or ask Yardenit for local clergy contacts. Agree the
             ceremony time, language and any requirements with your minister.
@@ -176,7 +176,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="yardenit-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           <strong>If you’re being baptized:</strong> Bring a towel, dry clothes for afterwards, a
           bag for wet items and drinking water. Changing rooms and showers are available at the
@@ -214,7 +214,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or with a driver</h3>
+              <h3 className="font-semibold">By Car or with a Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Tiberias, follow Route 90 south towards Kibbutz Kinneret and the Jordan River
@@ -232,7 +232,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Tiberias, look for buses serving{" "}
@@ -264,7 +264,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="yardenit-location-map">
-          <h3 className="text-sm font-semibold">Where is Yardenit?</h3>
+          <h3 className="text-sm font-semibold">Where Is Yardenit?</h3>
           <ConsentIframe
             title="Google Maps location of Yardenit Baptismal Site by Kibbutz Kinneret"
             src={mapEmbed}
@@ -287,7 +287,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A short riverside visit</h3>
+        <h3 className="font-serif text-xl font-semibold">A Short Riverside Visit</h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           Allow about 30–60 minutes to walk down to the river, see the baptism areas and Wall of New
           Life, and spend a little time in the gardens. A ceremony will take longer, depending on
@@ -394,7 +394,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore guided Galilee tours
+              Explore Guided Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare itineraries and look for an included Yardenit stop.
@@ -421,7 +421,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Travel with a private driver
+              Travel with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Arrange transport around your group's baptism time and other Galilee stops.

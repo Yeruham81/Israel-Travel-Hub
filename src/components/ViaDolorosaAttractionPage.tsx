@@ -301,7 +301,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           <p className="text-xs font-bold uppercase tracking-wide text-primary">
             About 45–60 minutes
           </p>
-          <h3 className="mt-2 text-lg font-semibold">Walk the street stations</h3>
+          <h3 className="mt-2 text-lg font-semibold">Walk the Street Stations</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Start near Al-Umariyya School, follow Stations I–IX through the market streets, and
             reach the Holy Sepulchre entrance.
@@ -311,7 +311,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           <p className="text-xs font-bold uppercase tracking-wide text-primary">
             About 1.5–2 hours
           </p>
-          <h3 className="mt-2 text-lg font-semibold">All fourteen stations</h3>
+          <h3 className="mt-2 text-lg font-semibold">All Fourteen Stations</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Follow the outside stations and continue into Calvary and the Holy Sepulchre, allowing
             time for brief pauses and the tomb shrine.
@@ -321,7 +321,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           <p className="text-xs font-bold uppercase tracking-wide text-primary">
             2.5–3 hours or more
           </p>
-          <h3 className="mt-2 text-lg font-semibold">A longer pilgrimage visit</h3>
+          <h3 className="mt-2 text-lg font-semibold">A Longer Pilgrimage Visit</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Include the Flagellation chapels, Ecce Homo, archaeological remains and a longer visit
             to the Holy Sepulchre.
@@ -346,7 +346,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         >
           <table className="w-full min-w-[680px] border-collapse text-left text-sm">
             <caption className="sr-only">
-              All fourteen Stations of the Cross and their traditional locations
+              All Fourteen Stations of the Cross and Their Traditional Locations
             </caption>
             <thead className="bg-secondary/60">
               <tr>
@@ -378,7 +378,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           </table>
         </div>
       </div>
-      <h3 className="font-serif text-xl font-semibold">Follow the route in three walking legs</h3>
+      <h3 className="font-serif text-xl font-semibold">Follow the Route in Three Walking Legs</h3>
       <p className="text-sm leading-relaxed text-muted-foreground">
         Open each Google Maps leg in order. The final leg visits Station VIII, returns to the
         Station VII market junction, then follows the steps toward Station IX by the Coptic
@@ -441,7 +441,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
       >
         <table className="w-full min-w-[790px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Via Dolorosa visiting hours and admission arrangements
+            Via Dolorosa Visiting Hours and Admission Arrangements
           </caption>
           <thead className="bg-secondary/60">
             <tr>
@@ -563,7 +563,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border bg-card p-4 sm:p-5"
         data-testid="via-dolorosa-accessibility"
       >
-        <h3 className="font-serif text-xl font-semibold">Accessibility and families</h3>
+        <h3 className="font-serif text-xl font-semibold">Accessibility and Families</h3>
         <div className="mt-3 grid gap-3 text-sm leading-relaxed sm:grid-cols-2">
           <p>
             <strong>Underfoot:</strong> Expect uneven or polished stone paving, steps, sloping lanes
@@ -605,7 +605,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Footprints className="size-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">On foot</h3>
+            <h3 className="font-semibold">On Foot</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             From Lion's Gate, walk west toward the Flagellation church and Station I. From Damascus
@@ -615,7 +615,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <BusFront className="size-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">Public transport</h3>
+            <h3 className="font-semibold">Public Transport</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Jerusalem's light rail serves the northern approaches near Damascus Gate. Use the{" "}
@@ -633,7 +633,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <CarFront className="size-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">Taxi or private driver</h3>
+            <h3 className="font-semibold">Taxi or Private Driver</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Arrange a drop-off near Lion's Gate or another suitable road approach. For a visit

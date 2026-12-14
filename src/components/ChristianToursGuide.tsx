@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { Link } from "@tanstack/react-router";
@@ -94,7 +95,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: Reac
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -133,7 +134,7 @@ function AreaCard({ area }: { area: ChristianArea }) {
       <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-6">
         <div className="min-w-0">
           <h3 id={area.id + "-heading"} className="font-serif text-xl font-semibold sm:text-2xl">
-            {area.title}
+            {pageTitleCase(area.title)}
           </h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">{area.intro}</p>
           <ul className="mt-4 space-y-3">
@@ -365,7 +366,7 @@ export function ChristianToursGuide() {
           aria-labelledby="quick-answer"
         >
           <h2 id="quick-answer" className="text-xl font-bold">
-            Where I recommend starting
+            Where I Recommend Starting
           </h2>
           <p className="mt-2 leading-relaxed">
             For a first Christian heritage trip, begin with{" "}
@@ -415,7 +416,7 @@ export function ChristianToursGuide() {
             ].map((item) => (
               <div key={item.number} className="rounded-xl border bg-card p-4">
                 <p className="text-xs font-bold text-primary">{item.number}</p>
-                <h3 className="mt-2 font-semibold">{item.title}</h3>
+                <h3 className="mt-2 font-semibold">{pageTitleCase(item.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </div>
             ))}
@@ -489,7 +490,7 @@ export function ChristianToursGuide() {
                     <CalendarDays className="h-4 w-4" aria-hidden="true" />
                     {item.time} · {item.subtitle}
                   </p>
-                  <h3 className="mt-2 text-xl font-bold">{item.title}</h3>
+                  <h3 className="mt-2 text-xl font-bold">{pageTitleCase(item.title)}</h3>
                   <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
                     {item.steps.map((step) => (
                       <li key={step}>{step}</li>
@@ -603,7 +604,7 @@ export function ChristianToursGuide() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {practical.map((item) => (
               <div key={item.title} className="rounded-xl border bg-card p-4">
-                <h3 className="font-bold">{item.title}</h3>
+                <h3 className="font-bold">{pageTitleCase(item.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </div>
             ))}
@@ -644,7 +645,7 @@ export function ChristianToursGuide() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {extras.map((site) => (
               <article key={site.title} className="flex flex-col rounded-xl border bg-card p-4">
-                <h3 className="font-semibold">{site.title}</h3>
+                <h3 className="font-semibold">{pageTitleCase(site.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{site.text}</p>
                 <Link
                   to={site.to}
@@ -688,7 +689,7 @@ export function ChristianToursGuide() {
         </section>
         <section id="contact" aria-labelledby="contact-heading" className="mt-12 scroll-mt-24">
           <h2 id="contact-heading" className="sr-only">
-            Ask me about private transport for your Christian heritage trip
+            Ask Me About Private Transport for Your Christian Heritage Trip
           </h2>
           <HomeContactForm
             showTripadvisorBesidePortraitMobile

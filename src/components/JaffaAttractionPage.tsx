@@ -274,7 +274,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         either the flea market or a museum according to your interests. Allow time to enjoy a coffee
         or meal along the way.
       </AttractionPracticalTip>
-      <h3 className="pt-3 font-serif text-xl font-semibold">More cultural experiences in Jaffa</h3>
+      <h3 className="pt-3 font-serif text-xl font-semibold">More Cultural Experiences in Jaffa</h3>
       <AttractionHighlight
         mobileImageFirst
         title="Ilana Goor Museum and local art"
@@ -350,7 +350,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4 sm:p-5">
           <div className="flex items-center gap-2">
             <Footprints className="h-5 w-5 text-primary" />
-            <h3 className="font-serif text-xl font-semibold">A short walk — around 2–3 hours</h3>
+            <h3 className="font-serif text-xl font-semibold">A Short Walk — Around 2–3 Hours</h3>
           </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
             <li>Start at Clock Tower Square and Mahmoudiya Mosque.</li>
@@ -376,7 +376,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" />
             <h3 className="font-serif text-xl font-semibold">
-              A relaxed half-day — around 4–5 hours
+              A Relaxed Half-Day — Around 4–5 Hours
             </h3>
           </div>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
@@ -416,7 +416,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         data-testid="jaffa-gentler-walk"
       >
         <h3 className="font-serif text-xl font-semibold">
-          A gentler option — waterfront and flea market
+          A Gentler Option — Waterfront and Flea Market
         </h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Walk from Jaffa Port towards Clock Tower Square and the flea-market streets. This
@@ -485,7 +485,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
       >
         <table className="w-full min-w-[810px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Typical opening hours, prices and admission arrangements for Jaffa attractions
+            Typical Opening Hours, Prices and Admission Arrangements for Jaffa Attractions
           </caption>
           <thead className="bg-secondary/60">
             <tr>
@@ -668,7 +668,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         , check the venue's published schedule before visiting.
       </p>
       <article className="rounded-xl border bg-secondary/20 p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">Accessibility and family visits</h3>
+        <h3 className="font-serif text-xl font-semibold">Accessibility and Family Visits</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           The port promenade and parts of the surrounding streets offer relatively level approaches,
           while the historic hill has slopes, stone paving, steps and narrow passages. If you're
@@ -701,7 +701,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <TrainFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Red Line light rail and buses</h3>
+              <h3 className="font-semibold">Red Line Light Rail and Buses</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The Red Line (DAN KAL) runs along Jerusalem Boulevard in Jaffa. Bloomfield Stadium
@@ -730,7 +730,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Walk from Tel Aviv's seafront</h3>
+              <h3 className="font-semibold">Walk from Tel Aviv's Seafront</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               If you are staying near the southern beaches, the promenade through Charles Clore Park
@@ -745,7 +745,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Free weekend shuttle buses</h3>
+              <h3 className="font-semibold">Free Weekend Shuttle Buses</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               On Shabbat and some holidays, when regular public transport is limited, the municipal{" "}
@@ -765,7 +765,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Taxi, private driver and parking</h3>
+              <h3 className="font-semibold">Taxi, Private Driver and Parking</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Ask your driver to drop you off at Clock Tower Square or an accessible point near the
@@ -796,7 +796,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <aside className="rounded-xl border bg-card p-4" data-testid="jaffa-parking-directions">
-          <h3 className="font-serif text-lg font-semibold">Arrival points on Google Maps</h3>
+          <h3 className="font-serif text-lg font-semibold">Arrival Points on Google Maps</h3>
           <p className="mt-2 text-sm leading-relaxed">
             See the arrival area below and choose a central drop-off or car park near your route.
           </p>

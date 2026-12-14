@@ -146,7 +146,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="mount-precipice-visitor-cards">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Entry, parking and a short visit</h3>
+          <h3 className="font-serif text-xl font-semibold">Entry, Parking and a Short Visit</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Admission to the lookout is free. Follow the brown road signs for Mount Precipice and
             park near the hilltop trailhead. The paved path leads to the Three Faiths Lookout.
@@ -167,7 +167,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Paths and accessibility</h3>
+          <h3 className="font-serif text-xl font-semibold">Paths and Accessibility</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             The paved path from the car park to the Three Faiths Lookout is wheelchair accessible. A
             short accessible path also connects the Forester's House lookout to the car park.
@@ -196,7 +196,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="mount-precipice-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Weather:</strong> Visibility over the valley is clearer on some days than
@@ -229,7 +229,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Approach Nazareth via Route 60 and Route 75, then follow the brown signs marked Mount
@@ -249,7 +249,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Look for the nearby bus stop{" "}
@@ -282,7 +282,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">On foot</h3>
+              <h3 className="font-semibold">On Foot</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The easy option is the paved lookout path from the hilltop car park. The longer{" "}
@@ -292,7 +292,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="mount-precipice-location-map">
-          <h3 className="text-sm font-semibold">Where is Mount Precipice?</h3>
+          <h3 className="text-sm font-semibold">Where Is Mount Precipice?</h3>
           <ConsentIframe
             title="Google Maps location of Mount Precipice lookout near Nazareth"
             src={mapEmbed}
@@ -315,7 +315,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">Choose the visit that suits your day</h3>
+        <h3 className="font-serif text-xl font-semibold">Choose the Visit That Suits Your Day</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             <strong>Main lookout (30–45 minutes):</strong> Park near the summit, follow the paved
@@ -427,7 +427,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore Nazareth and Galilee tours
+              Explore Nazareth and Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare tours and check whether Mount Precipice is included.
@@ -454,7 +454,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Visit with a private driver
+              Visit with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Put together a route that suits your group's pace and interests.

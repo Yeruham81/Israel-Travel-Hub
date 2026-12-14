@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
@@ -114,7 +115,7 @@ function SectionHeading({ id, title, intro }: { id: string; title: string; intro
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -321,7 +322,7 @@ function MuseumMap() {
       className="mt-7 overflow-hidden rounded-xl border bg-card"
     >
       <div className="p-4">
-        <h3 className="text-lg font-semibold">Museums on the map</h3>
+        <h3 className="text-lg font-semibold">Museums on the Map</h3>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label htmlFor="jerusalem-museum-select" className="min-w-0 flex-1 text-sm font-semibold">
             Focus on a museum
@@ -475,7 +476,7 @@ export function JerusalemMuseumsGuide() {
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
           aria-label="My quick recommendation"
         >
-          <h2 className="text-xl font-bold">Where I'd start</h2>
+          <h2 className="text-xl font-bold">Where I'd Start</h2>
           <p className="mt-2 leading-relaxed">
             For a first museum day in Jerusalem, I would choose the{" "}
             <a href="#museum-israel" className="font-semibold text-primary hover:underline">
@@ -542,8 +543,8 @@ export function JerusalemMuseumsGuide() {
           >
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
               <caption className="sr-only">
-                Fifteen Jerusalem museums and experiences compared by area, adult admission, opening
-                days and booking
+                Fifteen Jerusalem Museums and Experiences Compared by Area, Adult Admission, Opening
+                Days and Booking
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -653,7 +654,7 @@ export function JerusalemMuseumsGuide() {
             </section>
           ))}
           <div className="mt-8 rounded-xl border bg-card p-4">
-            <h3 className="text-lg font-semibold">Other interesting museum visits</h3>
+            <h3 className="text-lg font-semibold">Other Interesting Museum Visits</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Two smaller cultural venues to consider when their current programmes suit your dates.
             </p>
@@ -715,7 +716,7 @@ export function JerusalemMuseumsGuide() {
                 href={item.href}
                 className="rounded-xl border bg-card p-4 hover:border-primary/40 hover:bg-secondary/25"
               >
-                <h3 className="font-bold text-primary">{item.label}</h3>
+                <h3 className="font-bold text-primary">{pageTitleCase(item.label)}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{item.text}</p>
               </a>
             ))}
@@ -768,7 +769,7 @@ export function JerusalemMuseumsGuide() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                   {route.time}
                 </p>
-                <h3 className="mt-1 text-lg font-bold">{route.title}</h3>
+                <h3 className="mt-1 text-lg font-bold">{pageTitleCase(route.title)}</h3>
                 <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
                   {route.steps.map((step) => (
                     <li key={step}>{step}</li>
@@ -783,7 +784,7 @@ export function JerusalemMuseumsGuide() {
           <SectionHeading id="practical" title="My practical museum-planning tips" />
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Tickets and languages</h3>
+              <h3 className="font-bold">Tickets and Languages</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Book timed visits at Yad Vashem, Bloomfield, Begin Center and multimedia venues
                 ahead. For the Time Elevator, arrange English audio by phone; other guided tours may
@@ -791,7 +792,7 @@ export function JerusalemMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Distances and transport</h3>
+              <h3 className="font-bold">Distances and Transport</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Museum Row is west of the city center, Yad Vashem is farther west, and Tower of
                 David is by Jaffa Gate. Walk between nearby museums and use public transport or
@@ -806,7 +807,7 @@ export function JerusalemMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Shabbat and holidays</h3>
+              <h3 className="font-bold">Shabbat and Holidays</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Many museums close early on Fridays, and Saturday opening hours vary.{" "}
                 <Link
@@ -819,7 +820,7 @@ export function JerusalemMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Age guidance and accessibility</h3>
+              <h3 className="font-bold">Age Guidance and Accessibility</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 The Holocaust History Museum at Yad Vashem is for ages 10+. Certain Museum of
                 Tolerance exhibitions are for ages 16+. Contact the museum for details about

@@ -440,9 +440,9 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
       <OnThisPage sections={neighborhoodSections} />
       <article className="mx-auto max-w-5xl px-4">
         <section id="choose" aria-labelledby="choose-h" className="mt-10 scroll-mt-32">
-          <p className="eyebrow">Choose your base</p>
+          <p className="eyebrow">Choose Your Base</p>
           <h2 id="choose-h" className="mt-2 text-3xl">
-            Where should you stay in {cityName}?
+            Where Should You Stay in {cityName}?
           </h2>
           <p className="mt-4 max-w-4xl leading-relaxed">{choices.introduction}</p>
           {cityId === "jerusalem" && (
@@ -643,7 +643,7 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
 
         <section id="tips" aria-labelledby="tips-h" className="mt-12 scroll-mt-32">
           <h2 id="tips-h" className="text-3xl">
-            What to check before booking
+            What to Check Before Booking
           </h2>
 
           <StayBookingChecklist

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { StayBookingChecklist } from "@/components/StayBookingChecklist";
@@ -107,7 +108,7 @@ export function HotelCategoryPage({
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {g.decisions.map((decision) => (
               <div key={decision.title} className="rounded-2xl border bg-card p-5">
-                <h3 className="text-xl">{decision.title}</h3>
+                <h3 className="text-xl">{pageTitleCase(decision.title)}</h3>
                 <p className="mt-2 text-sm! leading-relaxed text-muted-foreground">
                   {decision.text}
                 </p>
@@ -116,7 +117,7 @@ export function HotelCategoryPage({
           </div>
           {practicalExample && (
             <aside className="mt-6 rounded-xl border-l-4 border-primary bg-secondary/40 p-5">
-              <h3 className="text-lg font-semibold">{practicalExample.heading}</h3>
+              <h3 className="text-lg font-semibold">{pageTitleCase(practicalExample.heading)}</h3>
               <p className="mt-2 text-sm leading-relaxed">{practicalExample.situation}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {practicalExample.decision}
@@ -136,9 +137,9 @@ export function HotelCategoryPage({
           />
         </Section>
         <section id="book" aria-labelledby="book-h" className="mt-14 scroll-mt-32">
-          <p className="eyebrow">A shortlist for your trip</p>
+          <p className="eyebrow">A Shortlist for Your Trip</p>
           <h2 id="book-h" className="mt-2 text-3xl">
-            {g.shortTitle}: which stay suits you?
+            {g.shortTitle}: Which Stay Suits You?
           </h2>
           <StayBookingDisclosure />
           {destination.id === "eilat" && (
@@ -170,7 +171,7 @@ export function HotelCategoryPage({
         <Section id="details" title={g.detailTitle} className="scroll-mt-32">
           {g.details.map((detail) => (
             <div key={detail.title} className="mt-6">
-              <h3 className="text-2xl">{detail.title}</h3>
+              <h3 className="text-2xl">{pageTitleCase(detail.title)}</h3>
               <p>{detail.text}</p>
             </div>
           ))}

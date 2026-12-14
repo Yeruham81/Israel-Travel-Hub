@@ -146,9 +146,9 @@ export function ResortHotelBrowser({ guide: g }: { guide: HotelStayDestination }
       data-controls-ready={controlsReady}
     >
       <div className="rounded-2xl border bg-secondary/25 p-4 sm:p-6">
-        <p className="eyebrow">My selected hotels</p>
+        <p className="eyebrow">My Selected Hotels</p>
         <h2 id="regional-hotels-h" className="mt-1 text-2xl font-semibold sm:text-3xl">
-          Choose a {g.name} hotel
+          Choose a {g.name} Hotel
         </h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
           Filter my hotel shortlist by travel style and location. Open each hotel's booking link to

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
@@ -109,7 +110,7 @@ export function AirportDestinationCard({
         />
         <div className="min-w-0">
           <h3 className="text-base font-semibold leading-tight sm:text-lg sm:leading-snug">
-            {id === "other" ? "Another destination?" : destination}
+            {pageTitleCase(id === "other" ? "Another destination?" : destination)}
           </h3>
           {price && (
             <p className="mt-0.5 text-[13px] font-bold tabular-nums text-foreground sm:mt-1 sm:text-base">

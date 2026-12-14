@@ -224,7 +224,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
           ]}
         />
         <GuideHeroLayout image={<GuideHeroMedia src={photo.src} alt={photo.alt} />}>
-          <p className="eyebrow">Israel itineraries · Independent trip planning</p>
+          <p className="eyebrow">Israel Itineraries · Independent Trip Planning</p>
           <h1 className="guide-page-title mt-3">{pageTitleCase(g.title)}</h1>
           <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
             {g.intro}
@@ -262,7 +262,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
       <OnThisPage sections={guideSections(g)} />
       <section id="overview" aria-labelledby="overview-h" className="mt-10 scroll-mt-28">
         <h2 id="overview-h" className="text-3xl">
-          The route at a glance
+          The Route at a Glance
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed">{g.reality}</p>
         {compactOverview ? (
@@ -291,9 +291,11 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
           </dl>
         )}
         <h3 className="mt-7 text-xl font-semibold">
-          {compactOverview
-            ? "Daily route, transport and overnight stays"
-            : "Daily route and hotel bases"}
+          {pageTitleCase(
+            compactOverview
+              ? "Daily route, transport and overnight stays"
+              : "Daily route and hotel bases",
+          )}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {id === "3"
@@ -380,7 +382,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                 key={option.heading}
                 className="rounded-xl border bg-card p-4 text-sm leading-relaxed"
               >
-                <h3 className="font-semibold">{option.heading}</h3>
+                <h3 className="font-semibold">{pageTitleCase(option.heading)}</h3>
                 <p className="mt-1 text-muted-foreground">{option.text}</p>
               </div>
             ))}
@@ -389,7 +391,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
       </section>
       <section id="days" aria-labelledby="days-h" className="mt-14 scroll-mt-28">
         <h2 id="days-h" className="text-3xl">
-          Your {g.days}-day itinerary, day by day
+          Your {g.days}-Day Itinerary, Day by Day
         </h2>
         {!!g.daySequences?.length && (
           <p
@@ -431,7 +433,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                         className="mb-4 border-b pb-4"
                         data-testid={`day-${index + 1}-highlights`}
                       >
-                        <h4 className="text-sm font-semibold">Suggested highlights</h4>
+                        <h4 className="text-sm font-semibold">Suggested Highlights</h4>
                         <ul className="mt-3 space-y-2">
                           {g.daySequences
                             .find((sequence) => sequence.day === index + 1)!
@@ -495,13 +497,13 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                         className="mt-5 rounded-xl border border-primary/25 bg-secondary/30 p-4"
                         data-testid={`day-${index + 1}-route-choices`}
                       >
-                        <h4 className="text-sm font-semibold">Choose a route for this day</h4>
+                        <h4 className="text-sm font-semibold">Choose a Route for This Day</h4>
                         <div className="mt-3 grid gap-4 sm:grid-cols-2">
                           {g.dayChoices
                             .find((choice) => choice.day === index + 1)!
                             .options.map((option) => (
                               <div key={option.heading} className="min-w-0 text-sm leading-relaxed">
-                                <h5 className="font-semibold">{option.heading}</h5>
+                                <h5 className="font-semibold">{pageTitleCase(option.heading)}</h5>
                                 <p className="mt-1 text-muted-foreground">{option.text}</p>
                               </div>
                             ))}
@@ -510,7 +512,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                     )}
                     <div className="mt-6 border-l-4 border-primary bg-secondary/50 px-4 py-3">
                       <h4 className="font-semibold">
-                        {g.dayTipHeadings?.[index] ?? "Worth knowing"}
+                        {pageTitleCase(g.dayTipHeadings?.[index] ?? "Worth knowing")}
                       </h4>
                       <p className="mt-1 text-sm leading-relaxed">
                         <LinkedCopy
@@ -589,7 +591,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
               className="mt-8 rounded-2xl border bg-card p-5 sm:p-6"
               aria-label="Optional Tel Aviv activities beyond the main itinerary"
             >
-              <h2 className="text-xl font-semibold">Extra time in Tel Aviv?</h2>
+              <h2 className="text-xl font-semibold">Extra Time in Tel Aviv?</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Explore additional activities when your flight and transport plans leave enough
                 time.
@@ -604,13 +606,15 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
           ))}
       <section id="transport" aria-labelledby="transport-h" className="mt-14 scroll-mt-28">
         <h2 id="transport-h" className="text-3xl">
-          {g.beforeYouGo?.length
-            ? "My practical planning tips"
-            : "Tips for transport and hotel planning"}
+          {pageTitleCase(
+            g.beforeYouGo?.length
+              ? "My practical planning tips"
+              : "Tips for transport and hotel planning",
+          )}
         </h2>
         <p className="mt-3 leading-relaxed">{g.noCarAdvice}</p>
         {g.beforeYouGo?.length && id !== "5" && id !== "7" && id !== "10" ? (
-          <h3 className="mt-6 text-xl font-semibold">Transport and hotel planning</h3>
+          <h3 className="mt-6 text-xl font-semibold">Transport and Hotel Planning</h3>
         ) : null}
         <ul className="mt-4 list-disc space-y-4 pl-6 marker:text-primary">
           {g.logistics.map((tip, index) => (
@@ -638,7 +642,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
         </ul>
         {g.beforeYouGo?.length ? (
           <div className="mt-7 border-t pt-6">
-            <h3 className="text-xl font-semibold">Before you book</h3>
+            <h3 className="text-xl font-semibold">Before You Book</h3>
             <ul className="mt-4 list-disc space-y-3 pl-6 marker:text-primary">
               {g.beforeYouGo.map((tip, index) => (
                 <li key={tip.heading} className="pl-1 leading-relaxed">
@@ -664,12 +668,12 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
       {g.alternatives.length > 0 && (
         <section id="alternatives" aria-labelledby="alternatives-h" className="mt-14 scroll-mt-28">
           <h2 id="alternatives-h" className="text-3xl">
-            Adjust this itinerary to your trip
+            Adjust This Itinerary to Your Trip
           </h2>
           <div className="mt-5 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
             {g.alternatives.map((item) => (
               <article key={item.title} className="min-w-0 rounded-xl border bg-card p-5">
-                <h3 className="text-lg font-semibold">{item.title}</h3>
+                <h3 className="text-lg font-semibold">{pageTitleCase(item.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                 {item.title.includes("Eilat and Timna") && g.southernRouteOverview?.length ? (
                   <div
@@ -680,7 +684,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
                   >
                     <table className="min-w-[550px] w-full text-left text-xs sm:text-sm">
                       <caption className="sr-only">
-                        Southern ten-day route replacing the Galilee and northern coast
+                        Southern Ten-Day Route Replacing the Galilee and Northern Coast
                       </caption>
                       <thead className="bg-secondary">
                         <tr>
@@ -736,7 +740,7 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
           className="mt-14 scroll-mt-28"
         >
           <h2 id="related-guides-h" className="text-3xl">
-            Related practical guides
+            Related Practical Guides
           </h2>
           <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {g.relatedGuides.map((item) => {
@@ -782,13 +786,15 @@ export function IsraelItineraryPage({ id }: { id: ItineraryId }) {
         className="mt-14 scroll-mt-28"
       >
         <h2 id="other-duration-h" className="text-3xl">
-          {id === "3"
-            ? "Have more than 3 days in Israel?"
-            : id === "5"
-              ? "Have more or fewer than 5 days in Israel?"
-              : id === "7"
-                ? "Have more or fewer than 7 days in Israel?"
-                : "Have fewer than 10 days in Israel?"}
+          {pageTitleCase(
+            id === "3"
+              ? "Have more than 3 days in Israel?"
+              : id === "5"
+                ? "Have more or fewer than 5 days in Israel?"
+                : id === "7"
+                  ? "Have more or fewer than 7 days in Israel?"
+                  : "Have fewer than 10 days in Israel?",
+          )}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {id === "3"

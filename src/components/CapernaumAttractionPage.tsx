@@ -214,7 +214,7 @@ const page: AttractionDestinationContent = {
       </p>
       <div className="grid gap-4 rounded-xl border bg-secondary/20 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,220px)] sm:items-start sm:p-5 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0">
-          <h3 className="font-serif text-xl font-semibold">How the site changed over time</h3>
+          <h3 className="font-serif text-xl font-semibold">How the Site Changed Over Time</h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
             <li>
               <strong>Roman period:</strong> A village of basalt houses stood beside the lake.
@@ -315,7 +315,7 @@ const page: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="capernaum-visitor-facilities"
       >
-        <h3 className="font-serif text-xl font-semibold">Facilities and visitor essentials</h3>
+        <h3 className="font-serif text-xl font-semibold">Facilities and Visitor Essentials</h3>
         <p className="mt-2 text-sm leading-relaxed">
           The following facilities are available within the <strong>national park</strong>.
         </p>
@@ -399,7 +399,7 @@ const page: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or with a driver</h3>
+              <h3 className="font-semibold">By Car or with a Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Route 90, turn east onto <strong>Route 87</strong> and follow signs to Capernaum
@@ -411,7 +411,7 @@ const page: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Bus services are infrequent, and the entrance requires a walk from the bus stop.{" "}
@@ -421,7 +421,7 @@ const page: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="capernaum-location-map">
-          <h3 className="text-sm font-semibold">Where is Capernaum?</h3>
+          <h3 className="text-sm font-semibold">Where Is Capernaum?</h3>
           <ConsentIframe
             title="Map of Capernaum on the northern shore of the Sea of Galilee"
             src={locationMapEmbed}
@@ -444,7 +444,7 @@ const page: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A short visit: 60–90 minutes</h3>
+        <h3 className="font-serif text-xl font-semibold">A Short Visit: 60–90 Minutes</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             Start with the <strong>white limestone synagogue</strong> and its carved details.
@@ -461,7 +461,7 @@ const page: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          A full-day Galilee and Sea of Galilee trip
+          A Full-Day Galilee and Sea of Galilee Trip
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           A day trip can start in <strong>Tel Aviv</strong> or <strong>Jerusalem</strong>, or be
@@ -587,7 +587,7 @@ const page: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Compare guided Galilee tours
+              Compare Guided Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Browse local and full-day options. Check which stops are included and compare prices
@@ -616,7 +616,7 @@ const page: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore with a private driver
+              Explore with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Message me to arrange a private day trip from Jerusalem or Tel Aviv, or a shore

@@ -46,7 +46,7 @@ export function LegalPage({
         ]}
       />
       <header className="pt-8">
-        <p className="eyebrow">Website &amp; services</p>
+        <p className="eyebrow">Website &amp; Services</p>
         <h1 className="mt-3 text-4xl leading-tight md:text-5xl">{pageTitleCase(title)}</h1>
         {updatedAt && (
           <p className="mt-4 text-sm text-muted-foreground" data-content-updated>
@@ -86,7 +86,7 @@ export function LegalPage({
         className="mt-12 rounded-2xl border bg-secondary/50 p-6"
         aria-label="Legal documents and contact"
       >
-        <h2 className="text-xl font-semibold">Questions about this document?</h2>
+        <h2 className="text-xl font-semibold">Questions About This Document?</h2>
         <p className="mt-3 leading-relaxed">
           Contact Moshe Barak at{" "}
           <a

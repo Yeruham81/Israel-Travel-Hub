@@ -64,7 +64,7 @@ export function MountOlivesRelatedGuides() {
       data-testid="mount-olives-related-guides"
     >
       <h2 id="olives-related-heading" className="text-2xl font-semibold sm:text-3xl">
-        Explore more around Jerusalem
+        Explore More Around Jerusalem
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Continue into the Old City, choose another sacred site or plan the rest of your stay.

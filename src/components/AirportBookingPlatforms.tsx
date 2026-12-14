@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { linksForPage, partners } from "@/data/registry";
 import { recordOutboundClick, relFor } from "@/lib/outbound";
@@ -60,9 +61,11 @@ export function AirportBookingPlatforms({
       aria-labelledby="platforms-h"
       className={compact ? "mt-9" : "mt-16 rounded-2xl border p-5 sm:p-8"}
     >
-      {!compact && <p className="eyebrow">More ways to arrange your ride</p>}
+      {!compact && <p className="eyebrow">More Ways to Arrange Your Ride</p>}
       <h2 id="platforms-h" className={compact ? "text-2xl font-semibold" : "mt-2 text-3xl"}>
-        {title ?? (compact ? "Prefer to book online?" : "Prefer to book through a platform?")}
+        {pageTitleCase(
+          title ?? (compact ? "Prefer to book online?" : "Prefer to book through a platform?"),
+        )}
       </h2>
       <p
         className={

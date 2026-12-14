@@ -108,7 +108,7 @@ export function MountZionMap() {
     >
       <div className="border-b bg-secondary/20 px-4 py-4 sm:px-5">
         <h3 className="flex items-center gap-2 text-lg font-semibold">
-          <MapPin className="size-5 text-primary" aria-hidden="true" /> Mount Zion sites on the map
+          <MapPin className="size-5 text-primary" aria-hidden="true" /> Mount Zion Sites on the Map
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           Gold marks Zion Gate, blue marks the central landmarks, and green marks the lower hillside

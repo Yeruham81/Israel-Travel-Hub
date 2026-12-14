@@ -141,7 +141,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="qasr-hours-booking">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Opening hours</h3>
+          <h3 className="font-serif text-xl font-semibold">Opening Hours</h3>
           <p className="mt-3 text-sm font-semibold">Summer / daylight saving time</p>
           <p className="mt-1 text-sm leading-relaxed sm:text-base">
             Sunday–Thursday and Saturday: <strong>{visit.summerRegular}</strong>
@@ -177,7 +177,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4" data-testid="qasr-free-reservation">
           <div className="flex items-center gap-2">
             <Ticket className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Free entry — reserve first</h3>
+            <h3 className="font-serif text-xl font-semibold">Free Entry — Reserve First</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Admission is <strong>free for all ages</strong>. Advance registration has been required
@@ -202,7 +202,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="qasr-baptism-guidance">
         <div className="flex items-center gap-2">
           <Shirt className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h3 className="font-serif text-xl font-semibold">Baptism and entering the water</h3>
+          <h3 className="font-serif text-xl font-semibold">Baptism and Entering the Water</h3>
         </div>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Entering the river is permitted in the designated baptism area when staff allow it.
@@ -233,7 +233,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="qasr-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Facilities and practical details</h3>
+        <h3 className="font-serif text-xl font-semibold">Facilities and Practical Details</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Facilities:</strong> Parking, toilets, changing rooms and hot showers are
@@ -285,7 +285,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Jerusalem, take Route 1 east toward the Dead Sea, then Route 90 north and follow
@@ -313,7 +313,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">Public transport and the final approach</h3>
+              <h3 className="font-semibold">Public Transport and the Final Approach</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               There is no convenient public-bus stop at the riverbank entrance. If you travel by bus
@@ -338,7 +338,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           </AttractionPracticalTip>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="qasr-location-map">
-          <h3 className="text-sm font-semibold">Where is Qasr el-Yahud?</h3>
+          <h3 className="text-sm font-semibold">Where Is Qasr El-Yahud?</h3>
           <ConsentIframe
             title="Map showing Qasr el-Yahud baptism site near Jericho and the Jordan River"
             src={mapEmbed}
@@ -363,7 +363,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <div className="flex items-center gap-2">
           <Clock3 className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h3 className="font-serif text-xl font-semibold">A relaxed visit: 45–90 minutes</h3>
+          <h3 className="font-serif text-xl font-semibold">A Relaxed Visit: 45–90 Minutes</h3>
         </div>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
@@ -387,7 +387,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          Choose the right Jordan River destination
+          Choose the Right Jordan River Destination
         </h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           For a baptism pilgrimage, these three Jordan River locations serve different routes and
@@ -479,7 +479,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore Bethlehem, Jericho & Jordan River tours
+              Explore Bethlehem, Jericho & Jordan River Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare regional excursions and their included stops.
@@ -507,7 +507,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Plan a private Jordan Valley visit
+              Plan a Private Jordan Valley Visit
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Choose a pickup point and suitable nearby stops.

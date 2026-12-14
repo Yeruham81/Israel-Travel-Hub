@@ -345,9 +345,9 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
       <OnThisPage sections={sections} />
       <article className="mx-auto max-w-5xl px-4">
         <section id="choose" className="mt-10 scroll-mt-32" aria-labelledby="choose-h">
-          <p className="eyebrow">Choose your Tiberias stay</p>
+          <p className="eyebrow">Choose Your Tiberias Stay</p>
           <h2 id="choose-h" className="mt-2 text-3xl">
-            Which Tiberias hotel suits you?
+            Which Tiberias Hotel Suits You?
           </h2>
           <p className="mt-4 max-w-4xl leading-relaxed">
             I recommend a lakeside hotel for relaxation, a resort with children's facilities for a
@@ -418,7 +418,7 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
 
         <section id="compare" className="mt-14 scroll-mt-32" aria-labelledby="compare-h">
           <h2 id="compare-h" className="text-3xl">
-            Tiberias hotels at a glance
+            Tiberias Hotels at a Glance
           </h2>
           <div
             className="mt-5 overflow-x-auto rounded-2xl border bg-card"
@@ -431,7 +431,7 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
               data-testid="tiberias-hotel-comparison"
             >
               <caption className="sr-only">
-                Recommended Tiberias hotels, main appeal, location and lake access
+                Recommended Tiberias Hotels, Main Appeal, Location and Lake Access
               </caption>
               <thead className="bg-secondary">
                 <tr>
@@ -481,9 +481,9 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
         </section>
 
         <section id="hotels" className="mt-14 scroll-mt-32" aria-labelledby="hotels-h">
-          <p className="eyebrow">My selected places to stay</p>
+          <p className="eyebrow">My Selected Places to Stay</p>
           <h2 id="hotels-h" className="mt-2 text-3xl">
-            Recommended hotels by travel style
+            Recommended Hotels by Travel Style
           </h2>
           <div className="mt-6 divide-y border-t">
             {guide.groups.map((group) => {
@@ -573,7 +573,7 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
           {browseLink && (
             <div className="mt-3 flex flex-col items-start gap-3 rounded-2xl border bg-secondary/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div>
-                <h3 className="text-lg font-semibold">Looking for more Tiberias hotels?</h3>
+                <h3 className="text-lg font-semibold">Looking for More Tiberias Hotels?</h3>
               </div>
               <a
                 href={hotelBrowseAffiliateUrl(browseLink, pageId)}
@@ -593,7 +593,7 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
 
         <section id="location" className="mt-14 scroll-mt-32" aria-labelledby="location-h">
           <h2 id="location-h" className="text-3xl">
-            Tiberias hotel areas & getting around
+            Tiberias Hotel Areas & Getting Around
           </h2>
           <p className="mt-3 leading-relaxed">
             Hotels range from the lower town and promenade to hillside streets and lakeside
@@ -664,7 +664,7 @@ export function TiberiasHotelEditorialGuide({ guide }: { guide: HotelStayDestina
 
         <section id="tips" className="mt-14 scroll-mt-32" aria-labelledby="tips-h">
           <h2 id="tips-h" className="text-3xl">
-            What to check before booking
+            What to Check Before Booking
           </h2>
           <StayBookingChecklist
             testId="tiberias-booking-checklist"

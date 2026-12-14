@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
@@ -19,8 +20,8 @@ export function RelatedGuideCards({
 }) {
   return (
     <section id={id} aria-label={title} className="mt-14">
-      {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-      <h2 className="text-3xl font-semibold">{title}</h2>
+      {eyebrow && <p className="eyebrow mb-2">{pageTitleCase(eyebrow)}</p>}
+      <h2 className="text-3xl font-semibold">{pageTitleCase(title)}</h2>
       {intro && <p className="mt-3 text-muted-foreground">{intro}</p>}
       <ul
         className={
@@ -34,7 +35,7 @@ export function RelatedGuideCards({
             <article className="group flex h-full min-w-0 flex-col gap-4 rounded-2xl border bg-card p-3 sm:flex-row sm:p-4 transition-shadow hover:border-primary/40 hover:shadow-md">
               <div className="flex min-w-0 flex-1 flex-col items-start">
                 <h3 className="text-xl font-semibold leading-tight text-foreground">
-                  {guide.title}
+                  {pageTitleCase(guide.title)}
                 </h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                   {guide.description}

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { Check } from "lucide-react";
 
 /** Consistent, lightly highlighted booking checklists across accommodation guides. */
@@ -18,7 +19,7 @@ export function StayBookingChecklist({
           key={group.title}
           className="min-w-0 rounded-2xl border border-border/80 bg-secondary/35 p-4 sm:p-5"
         >
-          <h3 className="text-base font-semibold text-foreground">{group.title}</h3>
+          <h3 className="text-base font-semibold text-foreground">{pageTitleCase(group.title)}</h3>
           <ul className="mt-3 space-y-3">
             {group.items.map((tip, index) => (
               <li

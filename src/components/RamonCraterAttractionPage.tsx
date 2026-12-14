@@ -271,7 +271,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Visitor center hours</h3>
+            <h3 className="font-serif text-xl font-semibold">Visitor Center Hours</h3>
           </div>
           <p className="mt-3 text-sm font-semibold">Summer / daylight saving time</p>
           <p className="mt-1 text-sm sm:text-base">
@@ -307,7 +307,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Ticket className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Visitor center admission</h3>
+            <h3 className="font-serif text-xl font-semibold">Visitor Center Admission</h3>
           </div>
           <dl className="mt-3 space-y-2 text-sm sm:text-base">
             <div className="flex justify-between gap-3">
@@ -363,7 +363,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         </article>
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="ramon-booking">
-        <h3 className="font-serif text-xl font-semibold">Reserve the visitor center</h3>
+        <h3 className="font-serif text-xl font-semibold">Reserve the Visitor Center</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Advance reservations are required for indoor exhibitions. Book your entry time using the
           link below.
@@ -382,7 +382,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="ramon-safety"
       >
-        <h3 className="font-serif text-xl font-semibold">Safety, accessibility and facilities</h3>
+        <h3 className="font-serif text-xl font-semibold">Safety, Accessibility and Facilities</h3>
         <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed sm:columns-2 sm:gap-x-6 sm:text-base [&>li]:mb-2 [&>li]:break-inside-avoid">
           <li>
             <strong>Heat and water:</strong> Pack water, sun protection and suitable walking shoes.
@@ -445,7 +445,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-3" data-testid="ramon-three-stops">
         <article className="rounded-xl border bg-card p-3">
-          <h3 className="font-serif text-lg font-semibold">Visitor center</h3>
+          <h3 className="font-serif text-lg font-semibold">Visitor Center</h3>
           <p className="mt-2 text-sm">Start here for the museum and rim views.</p>
           <a
             href={centerDirections}
@@ -486,7 +486,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Route 40 connects Be'er Sheva, Mitzpe Ramon and the desert farther south. A{" "}
@@ -505,7 +505,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By bus</h3>
+              <h3 className="font-semibold">By Bus</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Intercity buses serve Mitzpe Ramon, including connections via Be'er Sheva. Use the{" "}
@@ -524,7 +524,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">On foot</h3>
+              <h3 className="font-semibold">On Foot</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The town-side rim is easy to explore on a short visit. For crater-floor trails, plan
@@ -533,7 +533,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="ramon-map">
-          <h3 className="text-sm font-semibold">Where is Ramon Crater?</h3>
+          <h3 className="text-sm font-semibold">Where Is Ramon Crater?</h3>
           <ConsentIframe
             title="Map showing Ramon Crater and Mitzpe Ramon in the Negev"
             src={mapEmbed}
@@ -558,7 +558,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="ramon-visit-options">
         <div className="flex items-center gap-2">
           <Clock3 className="h-5 w-5 text-primary" />
-          <h3 className="font-serif text-xl font-semibold">Choose your visit</h3>
+          <h3 className="font-serif text-xl font-semibold">Choose Your Visit</h3>
         </div>
         <div className="mt-3 space-y-3 text-sm leading-relaxed sm:text-base">
           <p>
@@ -641,7 +641,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           />
           <div className="min-w-0 flex-1">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Negev desert & Ramon Crater tours
+              Negev Desert & Ramon Crater Tours
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
               Explore guided trips, desert experiences and available excursions.
@@ -668,7 +668,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           />
           <div className="min-w-0 flex-1">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Plan a private desert day
+              Plan a Private Desert Day
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
               Choose your viewpoints, time on the trails and departure location.

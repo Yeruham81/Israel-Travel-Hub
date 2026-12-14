@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Clock3, ExternalLink, Star } from "lucide-react";
@@ -90,7 +91,9 @@ export function ExternalProviderTourCard({
           <span className="sr-only">Booking platform: </span>
           {platform}
         </p>
-        <h3 className="mt-1.5 text-base font-semibold leading-snug text-foreground">{title}</h3>
+        <h3 className="mt-1.5 text-base font-semibold leading-snug text-foreground">
+          {pageTitleCase(title)}
+        </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>

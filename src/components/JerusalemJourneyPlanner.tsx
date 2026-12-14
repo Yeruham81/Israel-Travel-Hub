@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -236,7 +237,7 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
         className="mt-9 scroll-mt-28"
       >
         <h2 id="journey-destinations-h" className="text-2xl font-semibold">
-          Add a stop to your Dead Sea day
+          Add a Stop to Your Dead Sea Day
         </h2>
         <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
           If you have extra time, consider adding Masada, Ein Gedi, Qumran or Qasr al-Yahud. These
@@ -268,7 +269,7 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
                     {item.tag}
                   </span>
                   <h3 className="text-lg font-semibold text-foreground group-hover:text-primary">
-                    {item.title}
+                    {pageTitleCase(item.title)}
                   </h3>
                   <p className="text-sm leading-snug text-muted-foreground">{item.description}</p>
                 </div>
@@ -308,7 +309,7 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
         className="mt-10 scroll-mt-28"
       >
         <h2 id="journey-options-h" className="text-3xl">
-          {route.heading}
+          {pageTitleCase(route.heading)}
         </h2>
         <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{route.hint}</p>
         <div
@@ -346,7 +347,7 @@ export function JerusalemJourneyOptions({ id }: { id: string }) {
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                 <MapPinned className="h-4 w-4" aria-hidden /> {item.tag}
               </span>
-              <h3 className="mt-2 text-xl font-semibold">{item.title}</h3>
+              <h3 className="mt-2 text-xl font-semibold">{pageTitleCase(item.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {item.description}
               </p>
@@ -422,9 +423,11 @@ export function JerusalemJourneyBooking({ id }: { id: string }) {
       className="mt-12 scroll-mt-28"
     >
       <h2 id="journey-booking-h" className="text-3xl">
-        {isBethlehem
-          ? "Bethlehem tours that start in Jerusalem"
-          : "Book a Dead Sea tour or private ride"}
+        {pageTitleCase(
+          isBethlehem
+            ? "Bethlehem tours that start in Jerusalem"
+            : "Book a Dead Sea tour or private ride",
+        )}
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         {isBethlehem
@@ -461,7 +464,7 @@ export function JerusalemJourneyBooking({ id }: { id: string }) {
             <p className="text-xs font-semibold text-primary">
               {offer.partnerId === "viator" ? "Viator" : "GetYourGuide"} · {product.formatLabel}
             </p>
-            <h3 className="mt-2 text-xl font-semibold">{product.title}</h3>
+            <h3 className="mt-2 text-xl font-semibold">{pageTitleCase(product.title)}</h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
               {product.summary} Check the itinerary, guide handovers and booking terms for your
               chosen date.
@@ -498,7 +501,7 @@ export function JerusalemJourneyBooking({ id }: { id: string }) {
                 <p className="text-xs font-semibold text-primary">
                   {option.label} · independent operator listings
                 </p>
-                <h3 className="mt-2 text-xl font-semibold">{option.title}</h3>
+                <h3 className="mt-2 text-xl font-semibold">{pageTitleCase(option.title)}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {option.description} Check current departure city, dates, what's included and
                   cancellation terms.
@@ -526,9 +529,11 @@ export function JerusalemJourneyBooking({ id }: { id: string }) {
           <article className="flex flex-col rounded-2xl border bg-secondary/30 p-5">
             <p className="text-xs font-semibold text-primary">Other options</p>
             <h3 className="mt-2 text-xl font-semibold">
-              {isBethlehem
-                ? "More Bethlehem, Jericho & Jordan River tours"
-                : "More Masada & Dead Sea tours"}
+              {pageTitleCase(
+                isBethlehem
+                  ? "More Bethlehem, Jericho & Jordan River tours"
+                  : "More Masada & Dead Sea tours",
+              )}
             </h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
               Browse the tour catalogue and choose the departure city, actual stops and tour format

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { tripadvisorProfileUrl, tripadvisorReviews } from "@/data/homeReviews";
@@ -36,7 +37,9 @@ function ReviewCard({ review }: { review: TripadvisorReview }) {
           </span>
         )}
       </div>
-      <h3 className="mt-3 font-sans text-base font-semibold leading-snug">{review.title}</h3>
+      <h3 className="mt-3 font-sans text-base font-semibold leading-snug">
+        {pageTitleCase(review.title)}
+      </h3>
       <blockquote
         cite={tripadvisorProfileUrl}
         className="mt-2 flex-1 text-[0.9375rem] leading-relaxed"

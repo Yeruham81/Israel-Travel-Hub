@@ -142,7 +142,7 @@ export function PortPage({
             />
           }
         >
-          <p className="eyebrow">Private excursions, guided tours & cruise-port pickup</p>
+          <p className="eyebrow">Private Excursions, Guided Tours & Cruise-Port Pickup</p>
           <h1 className="guide-page-title mt-3 font-semibold">{pageTitleCase(port.title)}</h1>
           <p
             data-guide-intro
@@ -176,7 +176,7 @@ export function PortPage({
       <ShorePortPlanning id={id} name={port.name} />
       <section id="port-pickup" aria-labelledby="port-pickup-h" className="mt-12 scroll-mt-24">
         <h2 id="port-pickup-h" className="text-3xl">
-          {port.portAccess.heading}
+          {pageTitleCase(port.portAccess.heading)}
         </h2>
         <div className="mt-4 space-y-3 leading-relaxed">
           {port.portAccess.paragraphs.map((paragraph) => (
@@ -214,7 +214,7 @@ export function PortPage({
         className="mt-12 scroll-mt-24"
       >
         <h2 id="return-to-ship-h" className="text-3xl">
-          Planning your return to the cruise ship
+          Planning Your Return to the Cruise Ship
         </h2>
         <p className="mt-4 leading-relaxed">
           I plan your day from the time you expect to disembark until the all-aboard deadline.
@@ -228,7 +228,7 @@ export function PortPage({
             ["Sailing", "Scheduled departure from port."],
           ].map(([title, text]) => (
             <div key={title} className="rounded-xl border bg-card p-3">
-              <h3 className="font-semibold">{title}</h3>
+              <h3 className="font-semibold">{pageTitleCase(title)}</h3>
               <p className="mt-2 text-sm">{text}</p>
             </div>
           ))}
@@ -255,7 +255,7 @@ export function PortPage({
       <FaqList faqs={port.faqs} />
       <section id="shore-local" aria-labelledby="shore-local-h" className="mt-12">
         <h2 id="shore-local-h" className="text-2xl font-semibold">
-          Explore destinations from {port.name} further
+          Explore Destinations from {port.name} Further
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Discover the places you can include in your day ashore.

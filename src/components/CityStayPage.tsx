@@ -71,7 +71,7 @@ function SimpleCityStayPage({ g }: { g: CityStayGuide }) {
 
         <section id="areas" aria-labelledby="areas-h" className="mt-14">
           <h2 id="areas-h" className="text-3xl">
-            Areas at a glance
+            Areas at a Glance
           </h2>
           <p className="mt-2 text-muted-foreground">
             Pick what matters to you to highlight matching areas. This only highlights my guidance
@@ -123,7 +123,7 @@ function SimpleCityStayPage({ g }: { g: CityStayGuide }) {
 
         <section id="checklist" aria-labelledby="cl-h" className="mt-14">
           <h2 id="cl-h" className="text-3xl">
-            Practical booking checklist
+            Practical Booking Checklist
           </h2>
           <StayBookingChecklist
             groups={[

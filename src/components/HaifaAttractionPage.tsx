@@ -486,10 +486,10 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         Nisnas. Add one Carmel lookout or the Bat Galim coast depending on the time and transport
         available.
       </AttractionPracticalTip>
-      <h3 className="pt-3 font-serif text-xl font-semibold">More culture and nature in Haifa</h3>
+      <h3 className="pt-3 font-serif text-xl font-semibold">More Culture and Nature in Haifa</h3>
       <div className="grid gap-3 sm:grid-cols-2">
         <article className="rounded-xl border bg-card p-4">
-          <h4 className="font-serif text-lg font-semibold">Museums and family activities</h4>
+          <h4 className="font-serif text-lg font-semibold">Museums and Family Activities</h4>
           <p className="mt-2 text-sm leading-relaxed">
             Choose between MadaTech's hands-on science exhibitions, the Haifa Museum of Art, the
             National Maritime Museum and the Haifa City Museum. Opening days, ticket prices and
@@ -510,7 +510,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h4 className="font-serif text-lg font-semibold">Carmel nature and city trails</h4>
+          <h4 className="font-serif text-lg font-semibold">Carmel Nature and City Trails</h4>
           <p className="mt-2 text-sm leading-relaxed">
             Haifa also has urban nature paths down the Carmel wadis. Choose a marked section suited
             to your ability and daylight, and check current trail conditions. The municipality
@@ -550,7 +550,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <div className="flex items-center gap-2">
             <Footprints className="h-5 w-5 text-primary" />
             <h3 className="font-serif text-xl font-semibold">
-              A Lower City walk — around 2–3 hours
+              A Lower City Walk — Around 2–3 Hours
             </h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
@@ -575,7 +575,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" />
             <h3 className="font-serif text-xl font-semibold">
-              A Haifa highlights day — around 5–7 hours
+              A Haifa Highlights Day — Around 5–7 Hours
             </h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
@@ -632,7 +632,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Ticket className="h-5 w-5 text-primary" />
-            <h3 className="font-serif text-xl font-semibold">Bahá’í Gardens access</h3>
+            <h3 className="font-serif text-xl font-semibold">Bahá’í Gardens Access</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             See the main Bahá’í Gardens card above for entrances, admission and booking details.
@@ -651,7 +651,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" />
-            <h3 className="font-serif text-xl font-semibold">Opening times vary by site</h3>
+            <h3 className="font-serif text-xl font-semibold">Opening Times Vary by Site</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             You can explore the German Colony and public promenades throughout the day. Stalls,
@@ -664,7 +664,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         </article>
       </div>
       <article className="rounded-xl border bg-secondary/20 p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">Accessibility and families</h3>
+        <h3 className="font-serif text-xl font-semibold">Accessibility and Families</h3>
         <p className="mt-2 text-sm leading-relaxed">
           Even short walks between Haifa's neighborhoods can involve steep hills. The Lower City and
           parts of the beachfront are generally easier for shorter walks; the Carmel slopes, older
@@ -684,7 +684,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         </p>
       </article>
       <article className="rounded-xl border bg-secondary/20 p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">Safe beach visits</h3>
+        <h3 className="font-serif text-xl font-semibold">Safe Beach Visits</h3>
         <p className="mt-2 text-sm leading-relaxed">
           Visit designated bathing beaches, and swim only while lifeguards are on duty. The
           municipal{" "}
@@ -713,7 +713,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <TrainFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Israel Railways and arrival stations</h3>
+              <h3 className="font-semibold">Israel Railways and Arrival Stations</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               <strong>Haifa Center HaShmona</strong> is practical for the Lower City and German
@@ -737,7 +737,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <TrainFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">The Carmelit funicular</h3>
+              <h3 className="font-semibold">The Carmelit Funicular</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Haifa's underground Carmelit connects Downtown (Paris Square) with Carmel Center via
@@ -757,7 +757,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">City buses and Metronit</h3>
+              <h3 className="font-semibold">City Buses and Metronit</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The bus network and Metronit rapid-bus routes connect coastal districts and other
@@ -777,7 +777,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <TramFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Two different cable-car systems</h3>
+              <h3 className="font-semibold">Two Different Cable-Car Systems</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The short{" "}
@@ -808,7 +808,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">Taxi, private driver and parking</h3>
+              <h3 className="font-semibold">Taxi, Private Driver and Parking</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               If you want to cover the upper Carmel, German Colony and western coast in the same
@@ -824,7 +824,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         <div className="h-fit rounded-xl border bg-card p-3">
           <div className="flex items-center gap-2">
             <MapPinned className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold">Haifa: the Carmel, Lower City and coast</h3>
+            <h3 className="text-sm font-semibold">Haifa: The Carmel, Lower City and Coast</h3>
           </div>
           <ConsentIframe
             src={mapEmbed}
@@ -944,7 +944,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           className="group rounded-xl border bg-card p-4 transition-colors hover:border-primary/60"
         >
           <h3 className="font-serif text-lg font-semibold group-hover:text-primary">
-            Explore more Haifa, Caesarea & Akko tours
+            Explore More Haifa, Caesarea & Akko Tours
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Compare additional guided day tours and departure options in my northern coast tours

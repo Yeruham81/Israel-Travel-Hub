@@ -396,7 +396,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
       >
         <table className="w-full min-w-[830px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Opening hours, prices and entry information for Old City landmarks
+            Opening Hours, Prices and Entry Information for Old City Landmarks
           </caption>
           <thead className="bg-secondary/60">
             <tr>
@@ -594,7 +594,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         className="rounded-xl border bg-secondary/20 p-4 sm:p-5"
         data-testid="jerusalem-old-city-published-hours"
       >
-        <h3 className="font-serif text-xl font-semibold">Two worthwhile paid experiences</h3>
+        <h3 className="font-serif text-xl font-semibold">Two Worthwhile Paid Experiences</h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
             <h4 className="font-semibold">Ramparts Walk</h4>
@@ -647,7 +647,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         exact meeting-point instructions.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="jerusalem-old-city-entry">
-        <h3 className="font-serif text-xl font-semibold">Choose the right entrance gate</h3>
+        <h3 className="font-serif text-xl font-semibold">Choose the Right Entrance Gate</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin at <strong>Jaffa Gate</strong> for the Tower of David and the Christian and Armenian
           Quarters; use <strong>Dung Gate</strong> for the Western Wall; choose{" "}
@@ -666,7 +666,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="jerusalem-old-city-access">
         <h3 className="font-serif text-xl font-semibold">
-          Accessibility, families and practical facilities
+          Accessibility, Families and Practical Facilities
         </h3>
         <div className="mt-3 grid gap-3 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <p>
@@ -834,7 +834,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <BusFront className="size-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">By train, light rail or bus</h3>
+            <h3 className="font-semibold">By Train, Light Rail or Bus</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             From Jerusalem–Yitzhak Navon railway station, continue by light rail, bus or taxi. The
@@ -858,7 +858,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <CarFront className="size-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">By taxi or private driver</h3>
+            <h3 className="font-semibold">By Taxi or Private Driver</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Choose a road-accessible drop-off near Jaffa Gate, Dung Gate, Zion Gate or another
@@ -872,7 +872,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Footprints className="size-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">On foot</h3>
+            <h3 className="font-semibold">On Foot</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Walking is the easiest way to reach most landmarks. Expect stairs, slopes and smooth
@@ -895,7 +895,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
       <div className="grid gap-3 md:grid-cols-3" data-testid="jerusalem-old-city-visit-choices">
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">2–3 hours</p>
-          <h3 className="mt-2 text-lg font-semibold">An introduction to the Old City</h3>
+          <h3 className="mt-2 text-lg font-semibold">An Introduction to the Old City</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Start at Jaffa Gate, visit the Church of the Holy Sepulchre and explore the nearby
             Christian Quarter and market streets. Finish at New Gate or return to Jaffa Gate.
@@ -903,7 +903,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         </article>
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">4–5 hours</p>
-          <h3 className="mt-2 text-lg font-semibold">The classic cross-quarter walk</h3>
+          <h3 className="mt-2 text-lg font-semibold">The Classic Cross-Quarter Walk</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Start at Jaffa Gate, continue to the Holy Sepulchre, cross the Cardo and Jewish Quarter,
             and finish at the Western Wall. Arrange pickup near Dung Gate.
@@ -911,7 +911,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         </article>
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">A full day</p>
-          <h3 className="mt-2 text-lg font-semibold">A deeper heritage visit</h3>
+          <h3 className="mt-2 text-lg font-semibold">A Deeper Heritage Visit</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Follow the classic route and add the Tower of David, a booked Western Wall Tunnels tour
             or the Ramparts Walk. For a Temple Mount visit, plan your morning around the permitted
@@ -920,13 +920,13 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         </article>
       </div>
       <OldCityJerusalemRouteMap />
-      <h3 className="pt-2 font-serif text-xl font-semibold">Two suggested walking routes</h3>
+      <h3 className="pt-2 font-serif text-xl font-semibold">Two Suggested Walking Routes</h3>
       <div className="grid gap-3 md:grid-cols-2" data-testid="jerusalem-old-city-walking-plans">
         <article className="rounded-xl border bg-card p-4 sm:p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">
             About 4–5 hours
           </p>
-          <h4 className="mt-2 font-serif text-xl font-semibold">The Old City's major landmarks</h4>
+          <h4 className="mt-2 font-serif text-xl font-semibold">The Old City's Major Landmarks</h4>
           <p className="mt-2 text-sm text-muted-foreground">
             A balanced first visit across the Christian and Jewish Quarters.
           </p>
@@ -982,7 +982,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         className="rounded-xl border bg-card p-4 sm:p-5"
         data-testid="jerusalem-old-city-walking-connections"
       >
-        <h3 className="font-serif text-xl font-semibold">Continue exploring on foot</h3>
+        <h3 className="font-serif text-xl font-semibold">Continue Exploring on Foot</h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           <a
             href="https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Gate%20Jerusalem&destination=Zion%20Gate%20Jerusalem&travelmode=walking"
@@ -1054,7 +1054,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           </p>
         </article>
       </div>
-      <h3 className="font-serif text-xl font-semibold">How the Old City took shape</h3>
+      <h3 className="font-serif text-xl font-semibold">How the Old City Took Shape</h3>
       <p>
         Ancient Jerusalem developed over many centuries, with especially significant periods under
         the kingdoms of Judah, the Hasmoneans and Herod. Roman and Byzantine rule shaped successive

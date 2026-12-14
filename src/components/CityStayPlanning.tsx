@@ -105,9 +105,9 @@ export function CityStayPlanning({ city }: { city: CityStayGuide["id"] }) {
   );
   return (
     <section aria-labelledby="city-planning-h" className="mt-14">
-      <p className="eyebrow">After choosing your hotel</p>
+      <p className="eyebrow">After Choosing Your Hotel</p>
       <h2 id="city-planning-h" className="mt-2 text-3xl md:text-4xl">
-        Plan the rest of your trip
+        Plan the Rest of Your Trip
       </h2>
       <ul className="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-3">
         {selected.map((item) => (

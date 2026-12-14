@@ -684,7 +684,7 @@ export function StayTripLinks({
       {local.length > 0 && (
         <section id="explore" aria-labelledby="stay-explore-h" className="mt-14 scroll-mt-32">
           <h2 id="stay-explore-h" className="text-2xl font-bold sm:text-3xl">
-            Explore more around {set.name}
+            Explore More Around {set.name}
           </h2>
           {region === "eilat" && (
             <p className="mt-3 text-sm">
@@ -710,7 +710,7 @@ export function StayTripLinks({
       {onward.length > 0 && (
         <section id="trip-planning" aria-labelledby="stay-planning-h" className="scroll-mt-32">
           <h2 id="stay-planning-h" className="text-2xl font-bold sm:text-3xl">
-            Plan the rest of your trip
+            Plan the Rest of Your Trip
           </h2>
           {renderCards(
             onward,

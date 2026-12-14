@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
@@ -157,7 +158,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: stri
   return (
     <div className="mb-5">
       <h2 id={id + "-h"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -301,7 +302,7 @@ export function JerusalemShoppingGuide() {
           aria-label="My shopping recommendation"
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
-          <h2 className="text-xl font-bold">Where I'd start</h2>
+          <h2 className="text-xl font-bold">Where I'd Start</h2>
           <p className="mt-2 leading-relaxed">
             For food and market atmosphere, I'd choose{" "}
             <a href="#shop-mahane" className={linkStyle}>
@@ -376,7 +377,7 @@ export function JerusalemShoppingGuide() {
           >
             <table className="w-full min-w-[760px] table-fixed border-collapse text-left text-sm">
               <caption className="sr-only">
-                Comparison of ten Jerusalem shopping destinations
+                Comparison of Ten Jerusalem Shopping Destinations
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -495,7 +496,7 @@ export function JerusalemShoppingGuide() {
           />
           {shoppingDistricts.map((district, index) => (
             <section key={district.id} className="mt-9" aria-label={district.title}>
-              <h3 className="text-xl font-bold sm:text-2xl">{district.title}</h3>
+              <h3 className="text-xl font-bold sm:text-2xl">{pageTitleCase(district.title)}</h3>
               <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
                 {district.intro}
               </p>
@@ -548,7 +549,7 @@ export function JerusalemShoppingGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <UtensilsCrossed aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-3 font-bold">Mahane Yehuda & downtown</h3>
+              <h3 className="mt-3 font-bold">Mahane Yehuda & Downtown</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Start with the market, then walk towards Ben Yehuda and the central pedestrian
                 streets. On a Friday when the arts fair is running, consider adding the
@@ -585,7 +586,7 @@ export function JerusalemShoppingGuide() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border bg-card p-5">
               <CalendarDays aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Fridays, Shabbat & holidays</h3>
+              <h3 className="mt-2 font-bold">Fridays, Shabbat & Holidays</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Many shops and market stalls close early on Friday and remain closed on Saturday.
                 The First Station runs some food and cultural activities on Saturday, but its
@@ -602,7 +603,7 @@ export function JerusalemShoppingGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CreditCard aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Payment & bargaining</h3>
+              <h3 className="mt-2 font-bold">Payment & Bargaining</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Cards are widely accepted in established shops, while some small market stalls may
                 prefer cash. Confirm the total price in shekels before paying. Bargain politely at
@@ -611,7 +612,7 @@ export function JerusalemShoppingGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Receipt aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Tourist VAT refunds</h3>
+              <h3 className="mt-2 font-bold">Tourist VAT Refunds</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Eligible tourists may qualify for a VAT refund on certain goods bought from approved
                 participating retailers. Ask for the required documentation at purchase and follow
@@ -624,7 +625,7 @@ export function JerusalemShoppingGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Package aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Authenticity, returns & packing</h3>
+              <h3 className="mt-2 font-bold">Authenticity, Returns & Packing</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Ask about materials, the maker and return or exchange policies, especially for
                 jewellery and artwork. Keep your receipt and check whether delicate or large
@@ -634,7 +635,7 @@ export function JerusalemShoppingGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Accessibility aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Accessibility & walking</h3>
+              <h3 className="mt-2 font-bold">Accessibility & Walking</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Expect steps, narrow lanes and uneven paving in parts of the Old City. Mamilla and
                 modern malls are other options. If you need step-free access, check the route and
@@ -643,7 +644,7 @@ export function JerusalemShoppingGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <TrainFront aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Getting around with purchases</h3>
+              <h3 className="mt-2 font-bold">Getting Around with Purchases</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 The light rail serves central Jerusalem near Mahane Yehuda and Ben Yehuda Street. A
                 taxi can be easier with bulky shopping or for Malha, Emek Refaim and the First

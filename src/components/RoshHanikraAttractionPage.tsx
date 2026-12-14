@@ -157,7 +157,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="rosh-hanikra-visitor-hours">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Seasonal visiting hours</h3>
+          <h3 className="font-serif text-xl font-semibold">Seasonal Visiting Hours</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             The site is open <strong>every day of the week</strong>. Last cable-car entry is at{" "}
             <strong>{roshHanikraSite.visit.lastCableAutumnWinter} in autumn and winter</strong> and{" "}
@@ -187,7 +187,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Tickets and contact</h3>
+          <h3 className="font-serif text-xl font-semibold">Tickets and Contact</h3>
           <ul
             className="mt-3 space-y-2 text-sm leading-relaxed sm:text-base"
             aria-label="Admission prices"
@@ -254,7 +254,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="rosh-hanikra-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Shoes:</strong> Wear comfortable shoes with grip for damp cave paths, steps and
@@ -301,7 +301,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow Route 4 north of Nahariya to the signed Rosh Hanikra grottoes entrance. Parking
@@ -329,7 +329,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Take a train to <strong>Nahariya</strong>, then plan your bus journey using the{" "}
@@ -347,7 +347,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">Walking through the site</h3>
+              <h3 className="font-semibold">Walking Through the Site</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Use the cable car to reach the lower visitor area, then follow the signed cave path
@@ -357,7 +357,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="rosh-hanikra-location-map">
-          <h3 className="text-sm font-semibold">Where is Rosh Hanikra?</h3>
+          <h3 className="text-sm font-semibold">Where Is Rosh Hanikra?</h3>
           <ConsentIframe
             title="Google Maps location of the Rosh Hanikra grottoes and cable car"
             src={mapEmbed}
@@ -380,7 +380,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A relaxed visit to Rosh Hanikra</h3>
+        <h3 className="font-serif text-xl font-semibold">A Relaxed Visit to Rosh Hanikra</h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           Allow approximately <strong>60–90 minutes</strong> at the site, or longer if there is a
           cable-car queue or you prefer to take your time with the film and viewpoints.
@@ -474,7 +474,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore northern coastal tours
+              Explore Northern Coastal Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare Akko and Haifa itineraries; check which ones also visit Rosh Hanikra.
@@ -502,7 +502,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Plan a private coastal trip
+              Plan a Private Coastal Trip
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Tell me where you'll start and which stops you'd most like to see.

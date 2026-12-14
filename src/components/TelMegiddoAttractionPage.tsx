@@ -175,7 +175,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="tel-megiddo-visitor-hours">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Opening hours</h3>
+          <h3 className="font-serif text-xl font-semibold">Opening Hours</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             <strong>Summer, Sunday–Thursday and Saturday:</strong>{" "}
             {telMegiddoSite.hours.summerRegular}.
@@ -198,7 +198,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Admission and contact</h3>
+          <h3 className="font-serif text-xl font-semibold">Admission and Contact</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Published standard admission is <strong>{telMegiddoSite.prices.adult} per adult</strong>{" "}
             and <strong>{telMegiddoSite.prices.child} per child</strong>. Other reductions or group
@@ -242,7 +242,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="tel-megiddo-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Footwear:</strong> Wear comfortable shoes with grip for uneven archaeological
@@ -276,7 +276,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or with a driver</h3>
+              <h3 className="font-semibold">By Car or with a Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow Route 66 towards the signed entrance of Tel Megiddo National Park. There is
@@ -296,7 +296,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Look for services to{" "}
@@ -329,7 +329,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">Walking inside the park</h3>
+              <h3 className="font-semibold">Walking Inside the Park</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow the numbered, signposted visitor route around the mound. If you prefer to skip
@@ -339,7 +339,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="tel-megiddo-location-map">
-          <h3 className="text-sm font-semibold">Where is Tel Megiddo?</h3>
+          <h3 className="text-sm font-semibold">Where Is Tel Megiddo?</h3>
           <ConsentIframe
             title="Google Maps location of Tel Megiddo National Park near Megiddo Junction"
             src={mapEmbed}
@@ -362,7 +362,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A rewarding visit to Tel Megiddo</h3>
+        <h3 className="font-serif text-xl font-semibold">A Rewarding Visit to Tel Megiddo</h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           Plan approximately <strong>1.5–2 hours</strong> for the museum introduction, ancient
           gates, excavations and viewpoints. Leave extra time if you watch the film, explore the
@@ -391,7 +391,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          Combine Tel Megiddo with a northern Israel day trip
+          Combine Tel Megiddo with a Northern Israel Day Trip
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           I recommend choosing three to five stops based on where you start and how long you'd like
@@ -499,7 +499,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore northern Israel tours
+              Explore Northern Israel Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare routes and check which tours include Tel Megiddo.
@@ -526,7 +526,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Visit with a private driver
+              Visit with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Plan the archaeological visit and other northern stops at your own pace.

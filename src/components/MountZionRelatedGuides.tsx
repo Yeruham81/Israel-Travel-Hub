@@ -60,7 +60,7 @@ export function MountZionRelatedGuides() {
       data-testid="mount-zion-related-guides"
     >
       <h2 id="zion-related-heading" className="text-2xl font-semibold sm:text-3xl">
-        Explore more around Jerusalem
+        Explore More Around Jerusalem
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Keep exploring after Mount Zion, or plan the rest of your time in Jerusalem.

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HOTEL_BOOKING_BUTTON_CLASS, HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -354,9 +355,9 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
       <OnThisPage sections={sections} />
       <article className="mx-auto max-w-5xl px-4">
         <section id="choose" className="mt-10 scroll-mt-32" aria-labelledby="choose-h">
-          <p className="eyebrow">Choose the location, then the hotel</p>
+          <p className="eyebrow">Choose the Location, Then the Hotel</p>
           <h2 id="choose-h" className="mt-2 text-3xl">
-            Which Haifa stay suits you?
+            Which Haifa Stay Suits You?
           </h2>
           <p className="mt-4 max-w-4xl leading-relaxed">
             I recommend choosing your Haifa neighborhood before comparing rooms. The German Colony
@@ -442,7 +443,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
 
         <section id="compare" className="mt-14 scroll-mt-32" aria-labelledby="compare-h">
           <h2 id="compare-h" className="text-3xl">
-            Haifa hotels at a glance
+            Haifa Hotels at a Glance
           </h2>
           <div
             className="mt-5 overflow-x-auto rounded-2xl border bg-card"
@@ -455,7 +456,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
               data-testid="haifa-hotel-comparison"
             >
               <caption className="sr-only">
-                Recommended Haifa stays by main appeal, neighborhood and beach access
+                Recommended Haifa Stays by Main Appeal, Neighborhood and Beach Access
               </caption>
               <thead className="bg-secondary">
                 <tr>
@@ -505,9 +506,9 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
         </section>
 
         <section id="hotels" className="mt-14 scroll-mt-32" aria-labelledby="hotels-h">
-          <p className="eyebrow">My selected places to stay</p>
+          <p className="eyebrow">My Selected Places to Stay</p>
           <h2 id="hotels-h" className="mt-2 text-3xl">
-            Recommended hotels by travel style
+            Recommended Hotels by Travel Style
           </h2>
           <div className="mt-6 divide-y border-t">
             {groups.map((group) => {
@@ -559,7 +560,9 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
                           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
                             <Lightbulb className="h-5 w-5" aria-hidden />
                           </span>
-                          <h4 className="mt-4 text-lg font-semibold leading-snug">{tip.title}</h4>
+                          <h4 className="mt-4 text-lg font-semibold leading-snug">
+                            {pageTitleCase(tip.title)}
+                          </h4>
                           <ul className="mt-4 space-y-4 text-sm leading-relaxed">
                             {tip.points.map((point) => (
                               <li key={point} className="flex items-start gap-2.5">
@@ -612,7 +615,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
           </p>
           {allHotelsAffiliate && (
             <div className="mt-3 flex flex-col items-start gap-3 rounded-2xl border bg-secondary/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <h3 className="text-lg font-semibold">Looking for more hotels in Haifa?</h3>
+              <h3 className="text-lg font-semibold">Looking for More Hotels in Haifa?</h3>
               <a
                 href={hotelBrowseAffiliateUrl(allHotelsAffiliate, pageId)}
                 target="_blank"
@@ -636,7 +639,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
 
         <section id="location" className="mt-14 scroll-mt-32" aria-labelledby="location-h">
           <h2 id="location-h" className="text-3xl">
-            Haifa hotel areas & getting around
+            Haifa Hotel Areas & Getting Around
           </h2>
           <p className="mt-3 leading-relaxed">
             Haifa stretches from the port and German Colony up to the Carmel and along the southern
@@ -661,7 +664,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
             ))}
           </div>
           <h3 className="mt-8 text-xl font-semibold">
-            Arriving by train, cruise ship or airport transfer
+            Arriving by Train, Cruise Ship or Airport Transfer
           </h3>
           <p className="mt-3 leading-relaxed">
             Haifa Center–HaShmona station is a useful arrival point for the lower city and German
@@ -708,7 +711,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
 
         <section id="tips" className="mt-14 scroll-mt-32" aria-labelledby="tips-h">
           <h2 id="tips-h" className="text-3xl">
-            What to check before booking
+            What to Check Before Booking
           </h2>
           <StayBookingChecklist
             testId="haifa-booking-checklist"

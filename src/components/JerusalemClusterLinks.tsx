@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { Link, type LinkProps } from "@tanstack/react-router";
 
 /** Direct, contextual, reciprocal Jerusalem links. No sponsored URLs are invented. */
@@ -377,7 +378,7 @@ export function JerusalemClusterLinks({ pageKey }: { pageKey: JerusalemClusterKe
       data-testid="jerusalem-cluster-links"
     >
       <h2 id="jerusalem-connections-h" className="text-2xl font-semibold sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Find the practical guide, related place or booking options relevant to the next part of your

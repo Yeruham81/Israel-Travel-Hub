@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -199,7 +200,7 @@ function Airport() {
           className="mt-8 scroll-mt-24"
         >
           <h2 id="popular-h" className="text-2xl font-semibold">
-            Popular private transfers
+            Popular Private Transfers
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Choose your destination to see pickup prices and request a direct transfer to your hotel
@@ -223,7 +224,7 @@ function Airport() {
         </section>
         <section id="benefits" aria-labelledby="benefits-h" className="mt-8 scroll-mt-24">
           <h2 id="benefits-h" className="sr-only">
-            Private transfer benefits
+            Private Transfer Benefits
           </h2>
           <div className="grid grid-cols-3 gap-4 rounded-2xl border bg-secondary/25 p-3 sm:gap-6 sm:p-4 lg:gap-8">
             {airportTransferBenefits.map((benefit, index) => {
@@ -232,7 +233,7 @@ function Airport() {
                 <div key={benefit.title} className="min-w-0 px-0.5 text-center sm:px-2 lg:px-3">
                   <Icon className="mx-auto size-5 text-primary sm:size-6" aria-hidden />
                   <h3 className="mt-2 text-xs font-semibold leading-snug sm:text-sm">
-                    {benefit.title}
+                    {pageTitleCase(benefit.title)}
                   </h3>
                   <p className="mt-1 hidden text-xs leading-relaxed text-muted-foreground sm:block">
                     {benefit.text}
@@ -244,7 +245,7 @@ function Airport() {
         </section>
         <section id="more-destinations" aria-labelledby="more-h" className="mt-9 scroll-mt-24">
           <h2 id="more-h" className="text-2xl font-semibold">
-            More destinations from Ben Gurion Airport
+            More Destinations from Ben Gurion Airport
           </h2>
           <div className="mt-4 grid auto-rows-fr gap-2 lg:grid-cols-2">
             {airportDestinationCards
@@ -284,7 +285,7 @@ function Airport() {
         </div>
         <section id="booking-steps" aria-labelledby="booking-steps-h" className="mt-8">
           <h2 id="booking-steps-h" className="text-xl font-semibold">
-            How your transfer is arranged
+            How Your Transfer Is Arranged
           </h2>
           <ol className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
             {bookingSteps.map((step, index) => {
@@ -318,7 +319,7 @@ function Airport() {
           className="mx-auto mt-7 max-w-4xl"
         >
           <h2 id="tips-h" className="text-xl font-semibold">
-            Before booking your airport transfer
+            Before Booking Your Airport Transfer
           </h2>
           <ul
             className="mt-3 grid gap-x-5 gap-y-2 rounded-xl border bg-card p-4 text-sm sm:grid-cols-2"
@@ -340,7 +341,7 @@ function Airport() {
           className="mt-9"
         >
           <h2 id="compare-airport-transport-h" className="text-2xl font-semibold">
-            Compare all transport options from Ben Gurion Airport
+            Compare All Transport Options from Ben Gurion Airport
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Explore trains, buses, taxis and private transfers to each destination.
@@ -361,7 +362,7 @@ function Airport() {
 
         <section id="keep-planning" aria-labelledby="keep-planning-h" className="mt-9">
           <h2 id="keep-planning-h" className="text-2xl font-semibold">
-            Airport arrival and transport guides
+            Airport Arrival and Transport Guides
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {planningLinks.map((guide) => (

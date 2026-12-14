@@ -166,8 +166,8 @@ export function OldCityJerusalemRouteMap() {
     >
       <div className="border-b bg-secondary/20 p-4 sm:px-5">
         <h3 className="flex items-center gap-2 text-lg font-semibold">
-          <MapPin className="size-5 text-primary" aria-hidden="true" /> Old City sights and entrance
-          gates
+          <MapPin className="size-5 text-primary" aria-hidden="true" /> Old City Sights and Entrance
+          Gates
         </h3>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Select a landmark or an entrance gate to locate it on the map. Blue numbers mark

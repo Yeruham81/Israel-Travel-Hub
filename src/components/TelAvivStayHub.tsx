@@ -59,7 +59,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
 
         <section id="areas" aria-labelledby="areas-h" className="mt-12 scroll-mt-28">
           <h2 id="areas-h" className="text-2xl font-semibold sm:text-3xl">
-            Choose your Tel Aviv neighborhood
+            Choose Your Tel Aviv Neighborhood
           </h2>
           <p className="mt-3 w-full text-pretty leading-relaxed text-muted-foreground">
             Filter the neighborhoods by your travel preferences or browse my hotel recommendations
@@ -164,7 +164,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
 
         <section id="compare" aria-labelledby="compare-h" className="mt-12 scroll-mt-28">
           <h2 id="compare-h" className="text-2xl font-semibold sm:text-3xl">
-            Compare areas in Tel Aviv
+            Compare Areas in Tel Aviv
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Compare the beachfront, city center, Jaffa and other neighborhoods by location and
@@ -179,7 +179,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
             >
               <table className="w-full min-w-[680px] text-left text-sm">
                 <caption className="sr-only">
-                  Tel Aviv neighborhoods, ideal guests, arrival considerations and tradeoffs
+                  Tel Aviv Neighborhoods, Ideal Guests, Arrival Considerations and Tradeoffs
                 </caption>
                 <thead className="bg-secondary">
                   <tr>
@@ -218,10 +218,10 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
           <div className="grid overflow-hidden rounded-2xl border bg-secondary/30 sm:grid-cols-[minmax(0,1fr)_230px]">
             <div className="min-w-0 p-5 sm:p-6">
               <p className="eyebrow inline-flex items-center gap-2">
-                <BookOpen className="h-4 w-4" aria-hidden /> Neighborhood guide
+                <BookOpen className="h-4 w-4" aria-hidden /> Neighborhood Guide
               </p>
               <h2 id="area-guide-h" className="mt-2 text-xl font-semibold sm:text-2xl">
-                Not sure where to base yourself in Tel Aviv?
+                Not Sure Where to Base Yourself in Tel Aviv?
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
                 My neighborhood guide compares local atmosphere, walking routes, public transport
@@ -250,7 +250,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
 
         <section id="checklist" aria-labelledby="checklist-h" className="mt-12 scroll-mt-28">
           <h2 id="checklist-h" className="text-2xl font-semibold sm:text-3xl">
-            Before you book
+            Before You Book
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
             Compare the exact street, distance to the beach, arrival arrangements, final price and

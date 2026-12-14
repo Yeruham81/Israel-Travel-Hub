@@ -375,9 +375,9 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
       <OnThisPage sections={sections} />
       <article className="mx-auto max-w-5xl px-4">
         <section id="choose" className="mt-10 scroll-mt-32" aria-labelledby="choose-h">
-          <p className="eyebrow">Choose the holiday, then the hotel</p>
+          <p className="eyebrow">Choose the Holiday, Then the Hotel</p>
           <h2 id="choose-h" className="mt-2 text-3xl">
-            Which Dead Sea stay suits you?
+            Which Dead Sea Stay Suits You?
           </h2>
           <p className="mt-4 max-w-4xl leading-relaxed">
             I recommend choosing your Dead Sea hotel according to your priorities: beach access, spa
@@ -481,7 +481,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
 
         <section id="compare" className="mt-14 scroll-mt-32" aria-labelledby="compare-h">
           <h2 id="compare-h" className="text-3xl">
-            Dead Sea hotels at a glance
+            Dead Sea Hotels at a Glance
           </h2>
           <div
             className="mt-5 overflow-x-auto rounded-2xl border bg-card"
@@ -494,7 +494,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
               data-testid="deadsea-hotel-comparison"
             >
               <caption className="sr-only">
-                Recommended Dead Sea stays, main appeal, location and beach arrangement
+                Recommended Dead Sea Stays, Main Appeal, Location and Beach Arrangement
               </caption>
               <thead className="bg-secondary">
                 <tr>
@@ -544,9 +544,9 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
         </section>
 
         <section id="hotels" className="mt-14 scroll-mt-32" aria-labelledby="hotels-h">
-          <p className="eyebrow">My selected places to stay</p>
+          <p className="eyebrow">My Selected Places to Stay</p>
           <h2 id="hotels-h" className="mt-2 text-3xl">
-            Recommended hotels by travel style
+            Recommended Hotels by Travel Style
           </h2>
           <div className="mt-6 divide-y border-t">
             {guide.groups.map((group) => {
@@ -636,7 +636,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
           {browseLink && (
             <div className="mt-3 flex flex-col items-start gap-3 rounded-2xl border bg-secondary/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div>
-                <h3 className="text-lg font-semibold">Looking for more Dead Sea hotels?</h3>
+                <h3 className="text-lg font-semibold">Looking for More Dead Sea Hotels?</h3>
               </div>
               <a
                 href={hotelBrowseAffiliateUrl(browseLink, pageId)}
@@ -656,7 +656,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
 
         <section id="location" className="mt-14 scroll-mt-32" aria-labelledby="location-h">
           <h2 id="location-h" className="text-3xl">
-            Dead Sea hotel areas & access
+            Dead Sea Hotel Areas & Access
           </h2>
           <p className="mt-3 leading-relaxed">
             Most resort hotels are concentrated around Ein Bokek and the southern district near Neve
@@ -722,7 +722,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
 
         <section id="tips" className="mt-14 scroll-mt-32" aria-labelledby="tips-h">
           <h2 id="tips-h" className="text-3xl">
-            What to check before booking
+            What to Check Before Booking
           </h2>
           <StayBookingChecklist
             testId="deadsea-booking-checklist"

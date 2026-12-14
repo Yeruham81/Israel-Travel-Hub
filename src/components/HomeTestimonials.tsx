@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { useState } from "react";
 import { ExternalLink, Star } from "lucide-react";
@@ -16,10 +17,12 @@ export function TripadvisorReviewsSection({ personal = false }: { personal?: boo
         <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-5 sm:px-6 sm:pt-6">
           <div className="min-w-0">
             <p className="eyebrow">
-              {personal ? "From Travelers I've Helped" : "Real Traveler Experiences"}
+              {pageTitleCase(personal ? "From Travelers I've Helped" : "Real Traveler Experiences")}
             </p>
             <h2 id="reviews-h" className="mt-1 text-2xl leading-tight sm:text-[1.625rem]">
-              {personal ? "What Travelers Say About Their Journeys" : "What Travelers Say"}
+              {pageTitleCase(
+                personal ? "What Travelers Say About Their Journeys" : "What Travelers Say",
+              )}
             </h2>
           </div>
           <a

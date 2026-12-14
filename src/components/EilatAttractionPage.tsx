@@ -324,7 +324,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         {placeLink("Eilat North Beach, Israel")}
       </AttractionHighlight>
       <h3 className="pt-3 font-serif text-xl font-semibold">
-        Which Eilat beach should you choose?
+        Which Eilat Beach Should You Choose?
       </h3>
       <p>
         Choose from lively central beaches, quieter beaches along the southern coast and protected
@@ -507,7 +507,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Clock3 className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">One day: the Red Sea</h3>
+            <h3 className="font-serif text-xl font-semibold">One Day: The Red Sea</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed">
             Start with Coral Beach Nature Reserve <strong>or</strong> Dolphin Reef. If you choose
@@ -524,7 +524,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Waves className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Two days: coast + desert</h3>
+            <h3 className="font-serif text-xl font-semibold">Two Days: Coast + Desert</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed">
             <strong>Day 1:</strong> Coral Beach or a guided snorkeling experience, followed by the
@@ -541,7 +541,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Mountain className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Three days: a relaxed stay</h3>
+            <h3 className="font-serif text-xl font-semibold">Three Days: A Relaxed Stay</h3>
           </div>
           <p className="mt-3 text-sm leading-relaxed">
             Keep the first two days unhurried. On the third day, choose either a suitable Red Canyon
@@ -571,7 +571,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <Ticket className="size-5 text-primary" />
-            Tickets and reservations
+            Tickets and Reservations
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Coral Beach Reserve, Dolphin Reef, the Underwater Observatory and Timna Park all have
@@ -582,7 +582,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <Sun className="size-5 text-primary" />
-            Seasonal conditions
+            Seasonal Conditions
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Summer afternoons can be extremely hot in the mountains. Winter is often better for
@@ -593,7 +593,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <Waves className="size-5 text-primary" />
-            Swimming and reef safety
+            Swimming and Reef Safety
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Use designated water-entry points, follow lifeguard signs where present and never step
@@ -604,7 +604,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <Footprints className="size-5 text-primary" />
-            Accessibility and families
+            Accessibility and Families
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             The promenade is a good option for an easy walk. Rocky reefs and desert trails may
@@ -631,7 +631,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-xl font-semibold">
             <BusFront className="size-5 text-primary" />
-            Local buses and airport arrival
+            Local Buses and Airport Arrival
           </h3>
           <p className="mt-3 text-sm leading-relaxed">
             Ramon Airport is north of Eilat. Egged routes 30 and 50 connect the airport with
@@ -650,7 +650,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-xl font-semibold">
             <CarFront className="size-5 text-primary" />
-            Car, taxi and day trips
+            Car, Taxi and Day Trips
           </h3>
           <p className="mt-3 text-sm leading-relaxed">
             Taxis are useful between beaches, hotels and activity locations. A car is particularly
@@ -708,7 +708,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <div className="grid gap-4 md:grid-cols-2">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Prepare for the sun and sea</h3>
+          <h3 className="font-serif text-lg font-semibold">Prepare for the Sun and Sea</h3>
           <p className="mt-2 text-sm leading-relaxed">
             Carry drinking water, sun protection and secure footwear. On the reef, prioritize marine
             protection over touching or photographing wildlife at close range. Check swim conditions
@@ -716,7 +716,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Do not underestimate the desert</h3>
+          <h3 className="font-serif text-lg font-semibold">Do Not Underestimate the Desert</h3>
           <p className="mt-2 text-sm leading-relaxed">
             Use official marked trails, start early and check weather warnings. Some routes have
             ladders or exposed areas; a suitable guide is sensible if you are unfamiliar with the
@@ -724,7 +724,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Match the activity to your group</h3>
+          <h3 className="font-serif text-lg font-semibold">Match the Activity to Your Group</h3>
           <p className="mt-2 text-sm leading-relaxed">
             A reef snorkel, introductory dive, desert hike and aquarium visit have very different
             physical requirements. Check minimum ages, accessibility, insurance and cancellation
@@ -732,7 +732,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Check special dates</h3>
+          <h3 className="font-serif text-lg font-semibold">Check Special Dates</h3>
           <p className="mt-2 text-sm leading-relaxed">
             <Link to={travelGuidePaths.calendar} className={inlineLink}>
               Israel's holiday and special-date guide

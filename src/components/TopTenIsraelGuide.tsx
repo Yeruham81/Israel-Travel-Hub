@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { Link } from "@tanstack/react-router";
@@ -170,7 +171,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: Reac
   return (
     <div className="mb-5">
       <h2 id={id + "-h"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -380,7 +381,7 @@ export function TopTenIsraelGuide() {
           aria-label="My first-trip recommendations"
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
-          <h2 className="text-xl font-bold">What I'd choose for a first visit</h2>
+          <h2 className="text-xl font-bold">What I'd Choose for a First Visit</h2>
           <p className="mt-2 leading-relaxed">
             I'd combine{" "}
             <a className={linkClass} href="#jerusalem">
@@ -449,7 +450,7 @@ export function TopTenIsraelGuide() {
           >
             <table className="w-full min-w-[760px] table-fixed border-collapse text-left text-sm">
               <caption className="sr-only">
-                Compare ten experiences in Israel by location, interest and visit duration
+                Compare Ten Experiences in Israel by Location, Interest and Visit Duration
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -593,7 +594,7 @@ export function TopTenIsraelGuide() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                   Route idea {index + 1}
                 </p>
-                <h3 className="mt-2 text-lg font-bold">{route.title}</h3>
+                <h3 className="mt-2 text-lg font-bold">{pageTitleCase(route.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{route.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {route.locations.map((id) => {
@@ -632,7 +633,7 @@ export function TopTenIsraelGuide() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border bg-card p-5">
               <Clock3 aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Give every region enough time</h3>
+              <h3 className="mt-2 font-bold">Give Every Region Enough Time</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Travel between Jerusalem, the Galilee, Mitzpe Ramon and Eilat takes time. I suggest
                 choosing a few overnight bases and avoiding repeated long return drives.
@@ -640,7 +641,7 @@ export function TopTenIsraelGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CalendarDays aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Plan around holidays and opening days</h3>
+              <h3 className="mt-2 font-bold">Plan Around Holidays and Opening Days</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Shabbat and religious holidays affect transport, markets and some attractions. Use
                 my{" "}
@@ -655,7 +656,7 @@ export function TopTenIsraelGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <ShieldCheck aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Choose safe bathing and trails</h3>
+              <h3 className="mt-2 font-bold">Choose Safe Bathing and Trails</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Swim only where lifeguard service is operating, use managed Dead Sea beaches,
                 protect coral habitats, and check park trail notices before exposed hikes.
@@ -663,7 +664,7 @@ export function TopTenIsraelGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CarFront aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Transport between attractions</h3>
+              <h3 className="mt-2 font-bold">Transport Between Attractions</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Public transport is convenient in major cities, while organized tours, rental cars
                 and private drivers offer options for reaching more remote attractions. Plan the
@@ -679,7 +680,7 @@ export function TopTenIsraelGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Footprints aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Match activity to your pace</h3>
+              <h3 className="mt-2 font-bold">Match Activity to Your Pace</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 The Old City has stone paving and steps; desert viewpoints, water activities and
                 park trails involve different demands. Choose access and activity levels that fit
@@ -688,7 +689,7 @@ export function TopTenIsraelGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Moon aria-hidden="true" className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">If you're going stargazing</h3>
+              <h3 className="mt-2 font-bold">If You're Going Stargazing</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 For the best stargazing conditions, choose a clear night close to the new moon and
                 an authorized viewing area. Pack layers for cool desert nights and consider staying

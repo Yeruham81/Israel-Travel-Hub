@@ -233,7 +233,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="tabgha-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base list-disc">
           <li>
             <strong>Entry:</strong> Neither church currently publishes an admission fee. Check with
@@ -288,7 +288,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or with a driver</h3>
+              <h3 className="font-semibold">By Car or with a Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Tiberias, follow the lake's western side towards Route 87 and Tabgha. The two
@@ -317,7 +317,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Buses from Tiberias serve Tabgha, but a car or organised tour offers more flexibility
@@ -357,7 +357,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="tabgha-location-map">
-          <h3 className="text-sm font-semibold">Where is Tabgha?</h3>
+          <h3 className="text-sm font-semibold">Where Is Tabgha?</h3>
           <ConsentIframe
             title="Google Maps location of Tabgha on the Sea of Galilee"
             src={tabghaMapEmbed}
@@ -380,7 +380,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A short visit: about one hour</h3>
+        <h3 className="font-serif text-xl font-semibold">A Short Visit: About One Hour</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             Start at the <strong>Church of the Multiplication</strong> to see the mosaic and
@@ -395,7 +395,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          A full-day Galilee and Sea of Galilee trip
+          A Full-Day Galilee and Sea of Galilee Trip
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           You can plan a day trip from <strong>Tel Aviv</strong> or <strong>Jerusalem</strong>, or a
@@ -478,7 +478,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-4 rounded-xl border bg-secondary/20 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,220px)] sm:items-start sm:p-5 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="min-w-0">
-          <h3 className="font-serif text-xl font-semibold">Ancient mosaics and today's churches</h3>
+          <h3 className="font-serif text-xl font-semibold">Ancient Mosaics and Today's Churches</h3>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
             <li>
               <strong>Fifth century:</strong> A large Byzantine church was built here, leaving the
@@ -529,7 +529,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Compare guided Galilee tours
+              Compare Guided Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Explore guided visits around the Sea of Galilee and see which other stops are
@@ -558,7 +558,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore with a private driver
+              Explore with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Message me to arrange a private day trip from Jerusalem or Tel Aviv, or a shore

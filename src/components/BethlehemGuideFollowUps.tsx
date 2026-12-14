@@ -115,7 +115,7 @@ export function BethlehemGuideFollowUps() {
         data-testid="bethlehem-related-guides"
       >
         <h2 id="bethlehem-related-h" className="text-2xl font-bold leading-tight sm:text-3xl">
-          Related practical guides
+          Related Practical Guides
         </h2>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
@@ -152,7 +152,7 @@ export function BethlehemGuideFollowUps() {
         data-testid="bethlehem-next-steps"
       >
         <h2 id="bethlehem-next-h" className="text-2xl font-bold leading-tight sm:text-3xl">
-          Plan the next part of your trip
+          Plan the Next Part of Your Trip
         </h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {next.map(({ title, description, to, icon: Icon }) => (

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { PageUpdated } from "@/components/PageUpdated";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link, createFileRoute } from "@tanstack/react-router";
@@ -66,7 +67,7 @@ function MosheAbout() {
       <section id="moshe-barak" className="scroll-mt-24 border-b bg-secondary/30">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1fr)_220px] md:py-14">
           <div>
-            <p className="eyebrow">Your local driver in Israel</p>
+            <p className="eyebrow">Your Local Driver in Israel</p>
             <h1 className="guide-page-title mt-3">Let Me Help You Discover Israel</h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed sm:text-xl">
               I'm <strong className="font-semibold">Moshe Barak</strong>, and I've spent more than
@@ -120,9 +121,9 @@ function MosheAbout() {
       >
         <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:gap-10">
           <div>
-            <p className="eyebrow">Years of journeys across Israel</p>
+            <p className="eyebrow">Years of Journeys Across Israel</p>
             <h2 id="experience-heading" className="mt-2 text-2xl leading-tight sm:text-3xl">
-              Experience that makes the journey easier
+              Experience That Makes the Journey Easier
             </h2>
             <p className="mt-4 leading-relaxed">
               Over the years, I've driven solo travelers, couples, families and small groups from
@@ -156,7 +157,7 @@ function MosheAbout() {
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:py-12" aria-labelledby="approach-heading">
         <h2 id="approach-heading" className="text-2xl sm:text-3xl">
-          The care I bring to your journey
+          The Care I Bring to Your Journey
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
           From your first message to your final drop-off, here's what you can expect from me.
@@ -165,7 +166,7 @@ function MosheAbout() {
           {personalApproach.map(({ icon: Icon, title, detail }) => (
             <article key={title} className="rounded-2xl border bg-card p-5 sm:p-6">
               <Icon size={25} className="text-primary" aria-hidden />
-              <h3 className="mt-4 text-xl font-semibold">{title}</h3>
+              <h3 className="mt-4 text-xl font-semibold">{pageTitleCase(title)}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{detail}</p>
             </article>
           ))}
@@ -178,7 +179,7 @@ function MosheAbout() {
       >
         <div className="mx-auto max-w-6xl px-4">
           <h2 id="services-heading" className="text-2xl sm:text-3xl">
-            How I can help you explore Israel
+            How I Can Help You Explore Israel
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {services.map(({ photo, title, detail, to }) => (
@@ -200,7 +201,7 @@ function MosheAbout() {
                 </div>
                 <div className="flex-1 p-5 sm:p-6">
                   <h3 className="text-xl font-semibold transition-colors group-hover:text-primary">
-                    {title}
+                    {pageTitleCase(title)}
                   </h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{detail}</p>
                 </div>
@@ -216,7 +217,7 @@ function MosheAbout() {
         aria-labelledby="methodology-heading"
       >
         <h2 id="methodology-heading" className="text-2xl">
-          Experience behind my travel guides
+          Experience Behind My Travel Guides
         </h2>
         <p className="mt-3 max-w-4xl leading-relaxed text-muted-foreground">
           My website draws on years of experience traveling around Israel and first-hand feedback
@@ -238,7 +239,7 @@ function MosheAbout() {
         <div className="mx-auto max-w-6xl px-4">
           <div className="mb-6">
             <h2 id="direct-contact-heading" className="text-2xl sm:text-3xl">
-              Plan your time in Israel with me
+              Plan Your Time in Israel with Me
             </h2>
             <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">
               Tell me when you're visiting and where you'd like to go. I'll reply personally.

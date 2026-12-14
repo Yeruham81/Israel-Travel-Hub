@@ -129,7 +129,7 @@ export function ViaDolorosaRouteMap() {
       <div className="border-b bg-secondary/20 px-4 py-4 sm:px-5">
         <h3 className="flex items-center gap-2 text-lg font-semibold">
           <MapPin className="size-5 text-primary" aria-hidden="true" /> Stations of the Cross on the
-          map
+          Map
         </h3>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Blue pins mark the nine outdoor stations. The gold pin marks the Church of the Holy

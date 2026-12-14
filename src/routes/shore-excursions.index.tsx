@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { shoreCardSrcSet } from "@/lib/shore-variants";
 import { ShoreHubComparison } from "@/components/ShorePlanning";
@@ -129,7 +130,7 @@ function Shore() {
       <div className="mx-auto max-w-5xl px-4">
         <section id="ports" aria-labelledby="shore-ports-h" className="mt-8 scroll-mt-24">
           <h2 id="shore-ports-h" className="text-2xl font-semibold">
-            Choose your cruise port
+            Choose Your Cruise Port
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3" aria-label="Cruise port excursion guides">
             {portIds.map((id) => {
@@ -177,7 +178,7 @@ function Shore() {
           className="mt-9 scroll-mt-24"
         >
           <h2 id="shore-destinations-h" className="text-2xl font-semibold">
-            Popular shore excursion routes
+            Popular Shore Excursion Routes
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Choose a destination to explore shore excursions from Ashdod or Haifa.
@@ -201,7 +202,7 @@ function Shore() {
                     />
                     <div className="flex min-w-0 flex-1 flex-col items-start p-3">
                       <h3 className="text-base font-semibold leading-snug sm:text-lg">
-                        {experience.title}
+                        {pageTitleCase(experience.title)}
                       </h3>
                       <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                         {experience.description}
@@ -231,13 +232,13 @@ function Shore() {
 
         <section id="compare-ports" aria-labelledby="compare-ports-h" className="mt-9">
           <h2 id="compare-ports-h" className="text-2xl font-semibold">
-            Compare destinations by cruise port
+            Compare Destinations by Cruise Port
           </h2>
           <ShoreHubComparison />
         </section>
         <section id="tour-formats" aria-labelledby="shore-formats-h" className="mt-9 scroll-mt-24">
           <h2 id="shore-formats-h" className="text-2xl font-semibold">
-            Private driver or guided excursion?
+            Private Driver or Guided Excursion?
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Choose between a private car and driver with a customized itinerary or an organized
@@ -246,7 +247,7 @@ function Shore() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {shoreTourFormats.map((format) => (
               <li key={format.title} className="rounded-xl border bg-card p-4">
-                <h3 className="text-base font-semibold">{format.title}</h3>
+                <h3 className="text-base font-semibold">{pageTitleCase(format.title)}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {format.bestFor}
                 </p>
@@ -260,14 +261,14 @@ function Shore() {
 
         <section id="planning" aria-labelledby="shore-planning-h" className="mt-9 scroll-mt-24">
           <h2 id="shore-planning-h" className="text-2xl font-semibold">
-            Before booking your shore excursion
+            Before Booking Your Shore Excursion
           </h2>
           <ul className="mt-4 grid gap-x-5 gap-y-3 rounded-xl border bg-card p-4 sm:grid-cols-2">
             {shorePlanningSteps.map((step) => (
               <li key={step.title} className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                 <div>
-                  <h3 className="text-sm font-semibold">{step.title}</h3>
+                  <h3 className="text-sm font-semibold">{pageTitleCase(step.title)}</h3>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                     {step.description}
                   </p>
@@ -285,7 +286,7 @@ function Shore() {
               className="h-20 w-16 shrink-0 rounded-lg object-cover"
             />
             <div className="min-w-0">
-              <h3 className="text-lg font-semibold">Private shore excursions with Moshe Barak</h3>
+              <h3 className="text-lg font-semibold">Private Shore Excursions with Moshe Barak</h3>
               <TripadvisorReviewsButton className="mt-2" />
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 I arrange private car-and-driver day trips from Haifa and Ashdod, tailored to your
@@ -318,7 +319,7 @@ function Shore() {
 
         <section id="shore-related-guides" aria-labelledby="shore-related-h" className="mt-9">
           <h2 id="shore-related-h" className="text-2xl font-semibold">
-            Discover Israel's main attractions
+            Discover Israel's Main Attractions
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {shoreHubGuides.map((guide) => (

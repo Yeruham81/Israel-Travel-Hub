@@ -197,7 +197,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       <p>Park admission and cable-car travel are priced separately.</p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="masada-hours-tickets">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">National park hours</h3>
+          <h3 className="font-serif text-xl font-semibold">National Park Hours</h3>
           <p className="mt-3 text-sm font-semibold">Summer / daylight saving time</p>
           <p className="mt-1 text-sm leading-relaxed sm:text-base">
             Sunday–Thursday & Saturday: <strong>{fees.summerRegular}</strong>
@@ -231,7 +231,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Park entrance (without cable car)</h3>
+          <h3 className="font-serif text-xl font-semibold">Park Entrance (Without Cable Car)</h3>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed sm:text-base">
             <div className="flex items-start justify-between gap-3">
               <dt>Adult</dt>
@@ -300,7 +300,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="masada-cable-prices">
         <div className="flex items-center gap-2">
           <CableCar className="h-5 w-5 text-primary" aria-hidden="true" />
-          <h3 className="font-serif text-xl font-semibold">Cable-car tickets - Masada East</h3>
+          <h3 className="font-serif text-xl font-semibold">Cable-Car Tickets - Masada East</h3>
         </div>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Cable-car tickets are <strong>additional to the entrance fee</strong>. The cable car does
@@ -308,7 +308,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         </p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <div>
-            <h4 className="text-sm font-semibold">One-way</h4>
+            <h4 className="text-sm font-semibold">One-Way</h4>
             <dl className="mt-1 space-y-1 text-sm leading-relaxed sm:text-base">
               <div className="flex justify-between gap-3">
                 <dt>Adult</dt>
@@ -374,7 +374,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         data-testid="masada-visitor-essentials"
       >
         <h3 className="font-serif text-xl font-semibold">
-          Museum, reservations and practical essentials
+          Museum, Reservations and Practical Essentials
         </h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
@@ -413,7 +413,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         </p>
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">The Masada night show</h3>
+        <h3 className="font-serif text-xl font-semibold">The Masada Night Show</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           The approximately 45-minute sound-and-light show takes place at{" "}
           <strong>Masada West</strong>, on Tuesdays and Thursdays. Standard tickets cost{" "}
@@ -522,7 +522,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The east-side cable-car complex is around 18 km south of Ein Gedi and 12 km north of
@@ -540,7 +540,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Jerusalem Central Bus Station, <strong>Egged line 486</strong> serves the Masada
@@ -570,7 +570,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" />
-              <h3 className="font-semibold">By hiking</h3>
+              <h3 className="font-semibold">By Hiking</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From the east, the Snake Path takes around one hour uphill and requires good fitness.
@@ -580,7 +580,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="masada-location-map">
-          <h3 className="text-sm font-semibold">Where is Masada?</h3>
+          <h3 className="text-sm font-semibold">Where Is Masada?</h3>
           <ConsentIframe
             title="Location of Masada above the Dead Sea in Israel"
             src={mapEmbed}
@@ -604,7 +604,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          A comfortable visit: 2–3 hours on the mountain
+          A Comfortable Visit: 2–3 Hours on the Mountain
         </h3>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
@@ -650,7 +650,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <div className="flex items-center gap-2">
           <Sun className="h-5 w-5 text-primary" />
-          <h3 className="font-serif text-xl font-semibold">Sunrise and hiking plans</h3>
+          <h3 className="font-serif text-xl font-semibold">Sunrise and Hiking Plans</h3>
         </div>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           The Snake Path can open about an hour before sunrise, and the western Roman Ramp about
@@ -710,7 +710,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore Masada & Dead Sea tours
+              Explore Masada & Dead Sea Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare available excursions and departure cities.
@@ -737,7 +737,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Plan a private desert day
+              Plan a Private Desert Day
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Choose stops around Masada and the Dead Sea.

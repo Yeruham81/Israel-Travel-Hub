@@ -987,7 +987,9 @@ export function HubHeader({
   const guideImage = Boolean(image) && imageLayout === "guide";
   const content = (
     <>
-      {eyebrow && <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{pageTitleCase(eyebrow)}</p>}
+      {eyebrow && (
+        <p className={guideImage ? "eyebrow" : "eyebrow mt-6"}>{pageTitleCase(eyebrow)}</p>
+      )}
       <h1 className="guide-page-title mt-3 max-w-4xl">
         <EditorialDataText value={title} pageHeading />
       </h1>

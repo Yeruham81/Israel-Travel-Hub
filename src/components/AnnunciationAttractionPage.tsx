@@ -174,7 +174,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="annunciation-visitor-hours">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Opening hours and entry</h3>
+          <h3 className="font-serif text-xl font-semibold">Opening Hours and Entry</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             <strong>Daily visitor hours:</strong> {annunciationSite.hours.generalVisitors} for the
             upper basilica and grotto, with{" "}
@@ -201,7 +201,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Admission and contact</h3>
+          <h3 className="font-serif text-xl font-semibold">Admission and Contact</h3>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Admission to the basilica is <strong>free</strong>. Groups planning a Mass, ceremony or
             guided religious activity should contact the sanctuary in advance.
@@ -255,7 +255,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="annunciation-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Dress:</strong> Wear modest clothing that covers your shoulders and knees.
@@ -301,7 +301,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The old-city streets can be narrow and busy. If travelling with a driver, use{" "}
@@ -322,7 +322,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Many buses serve the <strong>Nazareth Central Station / Paul VI Street</strong> area,
@@ -354,7 +354,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">On foot in Nazareth</h3>
+              <h3 className="font-semibold">On Foot in Nazareth</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               The basilica is a good starting point for exploring Nazareth's old city and market on
@@ -364,7 +364,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="annunciation-location-map">
-          <h3 className="text-sm font-semibold">Where is the basilica?</h3>
+          <h3 className="text-sm font-semibold">Where Is the Basilica?</h3>
           <ConsentIframe
             title="Google Maps location of the Catholic Basilica of the Annunciation in Nazareth"
             src={mapEmbed}
@@ -387,7 +387,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A relaxed visit to the basilica</h3>
+        <h3 className="font-serif text-xl font-semibold">A Relaxed Visit to the Basilica</h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           Allow about <strong>60–90 minutes</strong> for the basilica, with extra time if you plan
           to attend a service.
@@ -409,7 +409,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          Combine Nazareth with a day in Lower Galilee
+          Combine Nazareth with a Day in Lower Galilee
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           For a full day, I recommend choosing three to five stops based on where you start and how
@@ -509,7 +509,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore Nazareth and Galilee tours
+              Explore Nazareth and Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare guided itineraries, durations and included stops.
@@ -536,7 +536,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Visit with a private driver
+              Visit with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Plan a flexible route around your favourite Nazareth and Galilee stops.

@@ -80,7 +80,7 @@ export function JerusalemItineraryTourOptions({ days = 3 }: { days?: 3 | 5 | 7 |
       aria-label="Alternative day tours from Jerusalem"
       data-testid="itinerary-jerusalem-tours"
     >
-      <h4 className="font-semibold text-primary">Alternative day tours from Jerusalem</h4>
+      <h4 className="font-semibold text-primary">Alternative Day Tours from Jerusalem</h4>
       <div className="mt-3 min-w-0">
         <p className="text-sm leading-relaxed text-muted-foreground">
           {days === 7

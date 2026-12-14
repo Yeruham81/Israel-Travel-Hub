@@ -105,7 +105,7 @@ function PrivateRideCta({ id }: { id: AirportJourneyId }) {
             A comfortable arrival, arranged for you
           </p>
           <h2 className="mt-1.5 text-xl font-semibold sm:text-2xl">
-            Prefer a private ride to {guide.city}?
+            Prefer a Private Ride to {guide.city}?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
             I'll help arrange a door-to-door airport pickup that suits your flight, luggage and
@@ -173,7 +173,7 @@ function ArrivalAreaTable({ guide }: { guide: AirportJourneyGuide }) {
     >
       <table className="w-full min-w-[610px] text-left text-sm" data-testid="airport-arrival-areas">
         <caption className="sr-only">
-          Suggested arrival stations or stops for destinations in {guide.city}
+          Suggested Arrival Stations or Stops for Destinations in {guide.city}
         </caption>
         <thead className="bg-secondary">
           <tr>
@@ -211,7 +211,7 @@ function JourneyRelatedCards({ guide }: { guide: AirportJourneyGuide }) {
       data-testid="airport-related-guides"
       className="mt-12"
     >
-      <h2 className="text-2xl font-semibold">Continue exploring {guide.city}</h2>
+      <h2 className="text-2xl font-semibold">Continue Exploring {guide.city}</h2>
       <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
         {guide.featuredRelated.map((item) => {
           const photo = guideHeroPhotoForPath(String(item.to));
@@ -277,7 +277,7 @@ function JerusalemRailDetails({ guide }: { guide: AirportJourneyGuide }) {
             aria-hidden="true"
             className="mt-0.5 h-5 w-5 shrink-0 fill-amber-200/70 text-amber-600 dark:fill-amber-500/25 dark:text-amber-400"
           />
-          <h4 className="text-xl font-semibold">Jerusalem train: free personal voucher</h4>
+          <h4 className="text-xl font-semibold">Jerusalem Train: Free Personal Voucher</h4>
         </div>
         <p className="mt-2">
           Israel Railways requires a{" "}
@@ -311,7 +311,7 @@ function JerusalemRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         </p>
       </aside>
       <h4 className="mt-8 text-xl font-semibold">
-        From Jerusalem–Yitzhak Navon station to your hotel
+        From Jerusalem–Yitzhak Navon Station to Your Hotel
       </h4>
       <p className="mt-3 leading-relaxed">
         <GuideParagraph paragraph={guide.trainIntro} inlineLinks={guide.stationLinks} />
@@ -334,7 +334,7 @@ function JerusalemRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         className="mt-7 rounded-2xl border bg-secondary/40 p-5 sm:p-6"
         aria-label={guide.exampleJourney.title}
       >
-        <h4 className="text-xl font-semibold">{guide.exampleJourney.title}</h4>
+        <h4 className="text-xl font-semibold">{pageTitleCase(guide.exampleJourney.title)}</h4>
         <ol className="mt-4 space-y-3">
           {guide.exampleJourney.steps.map((step, index) => (
             <li key={step.label} className="flex gap-3">
@@ -372,7 +372,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         </figure>
       )}
       <h4 className="mt-8 text-xl font-semibold">
-        Which Tel Aviv train station is best for your hotel?
+        Which Tel Aviv Train Station Is Best for Your Hotel?
       </h4>
       <p className="mt-3 leading-relaxed">
         <GuideParagraph paragraph={guide.trainIntro} inlineLinks={guide.stationLinks} />
@@ -385,7 +385,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
       >
         <table className="w-full min-w-[540px] text-left text-sm">
           <caption className="sr-only">
-            Travel time from Ben Gurion Airport and useful Tel Aviv neighborhoods by station
+            Travel Time from Ben Gurion Airport and Useful Tel Aviv Neighborhoods by Station
           </caption>
           <thead className="bg-secondary">
             <tr>
@@ -414,7 +414,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         </table>
       </div>
       <h4 className="mt-8 text-xl font-semibold">
-        From the station to the beach, your hotel or Old Jaffa
+        From the Station to the Beach, Your Hotel or Old Jaffa
       </h4>
       <p className="mt-3 leading-relaxed">
         All four railway stations are inland. Plan a bus, taxi or walk to your hotel, especially if
@@ -449,7 +449,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         className="mt-7 rounded-2xl border bg-secondary/40 p-5 sm:p-6"
         aria-label={guide.exampleJourney.title}
       >
-        <h4 className="text-xl font-semibold">{guide.exampleJourney.title}</h4>
+        <h4 className="text-xl font-semibold">{pageTitleCase(guide.exampleJourney.title)}</h4>
         <ol className="mt-4 space-y-3">
           {guide.exampleJourney.steps.map((step, index) => (
             <li key={step.label} className="flex gap-3">
@@ -473,7 +473,7 @@ function TelAvivRailDetails({ guide }: { guide: AirportJourneyGuide }) {
 function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
   return (
     <>
-      <h4 className="mt-8 text-xl font-semibold">Airport train: tickets, terminal and route</h4>
+      <h4 className="mt-8 text-xl font-semibold">Airport Train: Tickets, Terminal and Route</h4>
       <p className="mt-3 leading-relaxed">
         <GuideParagraph paragraph={guide.trainIntro} inlineLinks={guide.stationLinks} />
       </p>
@@ -490,7 +490,7 @@ function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
           />
         </figure>
       )}
-      <h4 className="mt-8 text-xl font-semibold">Which Haifa railway station should you use?</h4>
+      <h4 className="mt-8 text-xl font-semibold">Which Haifa Railway Station Should You Use?</h4>
       <p className="mt-3 leading-relaxed">
         Haifa's main railway stations serve very different neighborhoods. Choose the station with
         the easiest onward bus, taxi or walk to your accommodation.
@@ -503,7 +503,7 @@ function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
       >
         <table className="w-full min-w-[580px] text-left text-sm">
           <caption className="sr-only">
-            Ben Gurion Airport to Haifa train stations and onward destinations
+            Ben Gurion Airport to Haifa Train Stations and Onward Destinations
           </caption>
           <thead className="bg-secondary">
             <tr>
@@ -532,7 +532,7 @@ function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         </table>
       </div>
       <h4 className="mt-8 text-xl font-semibold">
-        From the station to your hotel, Mount Carmel or Haifa Port
+        From the Station to Your Hotel, Mount Carmel or Haifa Port
       </h4>
       <p className="mt-3 leading-relaxed">
         The railway follows the coastline, while much of Haifa rises steeply up Mount Carmel. The
@@ -574,7 +574,7 @@ function HaifaRailDetails({ guide }: { guide: AirportJourneyGuide }) {
         className="mt-7 rounded-2xl border bg-secondary/40 p-5 sm:p-6"
         aria-label={guide.exampleJourney.title}
       >
-        <h4 className="text-xl font-semibold">{guide.exampleJourney.title}</h4>
+        <h4 className="text-xl font-semibold">{pageTitleCase(guide.exampleJourney.title)}</h4>
         <ol className="mt-4 space-y-3">
           {guide.exampleJourney.steps.map((step, index) => (
             <li key={step.label} className="flex gap-3">
@@ -599,7 +599,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
   return (
     <>
       <h4 className="mt-8 text-xl font-semibold">
-        Step 1: Take the airport train to Jerusalem–Yitzhak Navon
+        Step 1: Take the Airport Train to Jerusalem–Yitzhak Navon
       </h4>
       <p className="mt-3 leading-relaxed">
         <GuideParagraph paragraph={guide.trainIntro} inlineLinks={guide.stationLinks} />
@@ -623,7 +623,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
         context="Each passenger needs a free personal voucher for the selected Jerusalem train, in addition to a valid ticket."
       />
       <h4 className="mt-8 text-xl font-semibold">
-        Step 2: Change to an Egged bus at Jerusalem Central Bus Station
+        Step 2: Change to an Egged Bus at Jerusalem Central Bus Station
       </h4>
       <p className="mt-3 leading-relaxed">
         Jerusalem–Yitzhak Navon railway station is deep underground. Allow time for lifts, the walk
@@ -640,7 +640,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
       >
         <table className="w-full min-w-[590px] text-left text-sm">
           <caption className="sr-only">
-            Ben Gurion Airport to Ein Bokek: train, transfer and bus journey stages
+            Ben Gurion Airport to Ein Bokek: Train, Transfer and Bus Journey Stages
           </caption>
           <thead className="bg-secondary">
             <tr>
@@ -679,7 +679,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
         context="The operator lists these as reserved-seat services. Check seat availability and the correct departure stop before depending on either route."
       />
       <h4 className="mt-8 text-xl font-semibold">
-        Step 3: Get off at the correct Dead Sea hotel stop
+        Step 3: Get Off at the Correct Dead Sea Hotel Stop
       </h4>
       <p className="mt-3 leading-relaxed">
         Ein Bokek, Hamei Zohar and Neve Zohar have different bus stops. Ein Gedi and Masada are
@@ -718,7 +718,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
         .
       </p>
       <h4 className="mt-8 text-xl font-semibold">
-        A limited alternative: bus 421 via Tel Aviv–Savidor
+        A Limited Alternative: Bus 421 via Tel Aviv–Savidor
       </h4>
       <p className="mt-3 leading-relaxed">
         Bus 421 is another limited option from Tel Aviv–Savidor to the Dead Sea. Take the train to
@@ -736,7 +736,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
         className="mt-7 rounded-2xl border bg-secondary/40 p-5 sm:p-6"
         aria-label={guide.exampleJourney.title}
       >
-        <h4 className="text-xl font-semibold">{guide.exampleJourney.title}</h4>
+        <h4 className="text-xl font-semibold">{pageTitleCase(guide.exampleJourney.title)}</h4>
 
         <ol className="mt-4 space-y-3">
           {guide.exampleJourney.steps.map((step, index) => (
@@ -771,7 +771,7 @@ function OptionSection({ option, guideId }: { option: JourneyOption; guideId: Ai
       className="mt-12 scroll-mt-28"
     >
       <h3 id={sectionId(option.id) + "-h"} className="text-2xl font-semibold">
-        {option.heading}
+        {pageTitleCase(option.heading)}
       </h3>
       <div className="mt-3 space-y-3 leading-relaxed text-foreground">
         {option.paragraphs.map((paragraph) => (
@@ -883,7 +883,7 @@ function OptionSection({ option, guideId }: { option: JourneyOption; guideId: Ai
       )}
       {!conciseGuide && (
         <div className="mt-4 rounded-xl bg-secondary/50 p-5">
-          <h4 className="font-semibold">Before choosing this option</h4>
+          <h4 className="font-semibold">Before Choosing This Option</h4>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
             {option.checklist.map((item) => (
               <li key={item}>{item}</li>
@@ -958,7 +958,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
       )}
       <div className="mt-4 max-w-full overflow-x-auto rounded-xl border">
         <table className="w-full min-w-[540px] text-left text-sm">
-          <caption className="sr-only">Useful stations and connections</caption>
+          <caption className="sr-only">Useful Stations and Connections</caption>
           <thead className="bg-secondary">
             <tr>
               <th className="p-3">Station / service</th>
@@ -979,7 +979,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
           </tbody>
         </table>
       </div>
-      <h3 className="mt-6 text-xl font-semibold">Reaching the exact hotel</h3>
+      <h3 className="mt-6 text-xl font-semibold">Reaching the Exact Hotel</h3>
       <ul className="mt-3 list-disc space-y-2 pl-5">
         {g.connections.map((p) => (
           <li key={p}>{p}</li>
@@ -989,7 +989,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
         className="mt-7 rounded-2xl border bg-secondary/40 p-5 sm:p-6"
         aria-label={g.exampleJourney.title}
       >
-        <h3 className="text-xl font-semibold">{g.exampleJourney.title}</h3>
+        <h3 className="text-xl font-semibold">{pageTitleCase(g.exampleJourney.title)}</h3>
         <ol className="mt-4 space-y-3">
           {g.exampleJourney.steps.map((step, index) => (
             <li key={step.label} className="flex gap-3">
@@ -1064,7 +1064,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
         className="mt-8 rounded-2xl border border-primary/20 bg-secondary/60 p-6"
       >
         <h2 id="quick-answer-h" className="text-2xl font-semibold">
-          Best way to reach {g.city}
+          Best Way to Reach {g.city}
         </h2>
         <p className="mt-3 leading-relaxed">{g.answer}</p>
         {!focusedLayout && (
@@ -1094,7 +1094,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
               data-testid="airport-journey-comparison"
             >
               <caption className="sr-only">
-                Airport to {g.city}: travel time, fare, suitability and service availability
+                Airport to {g.city}: Travel Time, Fare, Suitability and Service Availability
               </caption>
               <thead className="bg-secondary">
                 <tr>
@@ -1136,7 +1136,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
           ) : (
             <table className="min-w-[760px] w-full text-left text-sm">
               <caption className="sr-only">
-                Compare duration, fare, suitability and service availability
+                Compare Duration, Fare, Suitability and Service Availability
               </caption>
               <thead className="bg-secondary">
                 <tr>

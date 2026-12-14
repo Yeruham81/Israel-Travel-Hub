@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { eilatHotelTileSizes, eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { HOTEL_BOOKING_BUTTON_CLASS } from "@/lib/hotel-booking-cta";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
@@ -177,7 +178,7 @@ export function StayHotelCard({
             <Building2 className="h-6 w-6" aria-hidden />
           </span>
           <div>
-            <p className="eyebrow">{hotel.style}</p>
+            <p className="eyebrow">{pageTitleCase(hotel.style)}</p>
             <h3 className="mt-1 text-2xl sm:text-3xl">{hotel.name}</h3>
           </div>
         </div>

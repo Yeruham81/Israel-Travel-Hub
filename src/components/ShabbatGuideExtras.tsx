@@ -31,7 +31,7 @@ export function ShabbatTerminalSteps() {
       className="mt-5 rounded-xl border bg-card p-4 sm:p-5"
       aria-label="How to reach bus 711 from Terminal 3"
     >
-      <h3 className="text-lg font-semibold">From your flight to bus 711</h3>
+      <h3 className="text-lg font-semibold">From Your Flight to Bus 711</h3>
       <ol className="mt-4 grid gap-3 sm:grid-cols-3">
         <li className="rounded-lg bg-secondary/50 p-3">
           <span className="text-xs font-bold uppercase tracking-wider text-primary">

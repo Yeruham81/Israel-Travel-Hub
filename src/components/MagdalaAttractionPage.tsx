@@ -152,7 +152,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="magdala-hours-tickets">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Opening hours</h3>
+          <h3 className="font-serif text-xl font-semibold">Opening Hours</h3>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed sm:text-base">
             <div>
               <dt className="inline font-semibold">Archaeological park & visitor centre: </dt>
@@ -178,7 +178,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Tickets and guided visits</h3>
+          <h3 className="font-serif text-xl font-semibold">Tickets and Guided Visits</h3>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed sm:text-base">
             <div className="flex items-start justify-between gap-3">
               <dt>Visitors over age 12</dt>
@@ -226,7 +226,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="magdala-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Dress:</strong> Comfortable shoes for the archaeological paths and respectful
@@ -279,7 +279,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or with a driver</h3>
+              <h3 className="font-semibold">By Car or with a Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Tiberias, drive north on Route 90 towards Migdal and follow the signs for
@@ -297,7 +297,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By public transport</h3>
+              <h3 className="font-semibold">By Public Transport</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Local buses run through the Migdal area from Tiberias, making Magdala more accessible
@@ -328,7 +328,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="magdala-location-map">
-          <h3 className="text-sm font-semibold">Where is Magdala?</h3>
+          <h3 className="text-sm font-semibold">Where Is Magdala?</h3>
           <ConsentIframe
             title="Google Maps location of Magdala Archaeological Park by the Sea of Galilee"
             src={mapEmbed}
@@ -351,7 +351,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A relaxed Magdala visit: 60–90 minutes</h3>
+        <h3 className="font-serif text-xl font-semibold">A Relaxed Magdala Visit: 60–90 Minutes</h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             Explore the <strong>synagogue</strong> and learn the story of the{" "}
@@ -368,7 +368,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          Combine Magdala with the northern Sea of Galilee
+          Combine Magdala with the Northern Sea of Galilee
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           I recommend choosing three to five sites for your day, depending on where you're starting
@@ -458,7 +458,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Compare guided Galilee tours
+              Compare Guided Galilee Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Explore tours and check which Galilee sites are included.
@@ -486,7 +486,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore with a private driver
+              Explore with a Private Driver
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Tell me your starting point and preferred Galilee stops for a flexible day trip.

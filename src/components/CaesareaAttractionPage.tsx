@@ -187,7 +187,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="caesarea-hours-tickets">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">National park opening hours</h3>
+          <h3 className="font-serif text-xl font-semibold">National Park Opening Hours</h3>
           <p className="mt-3 text-sm font-semibold">April–October</p>
           <dl className="mt-1 space-y-1 text-sm leading-relaxed sm:text-base">
             <div>
@@ -220,7 +220,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           </p>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Admission prices</h3>
+          <h3 className="font-serif text-xl font-semibold">Admission Prices</h3>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed sm:text-base">
             <div className="flex items-start justify-between gap-3">
               <dt>Adult</dt>
@@ -321,7 +321,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="caesarea-visitor-essentials"
       >
-        <h3 className="font-serif text-xl font-semibold">Useful things to know before visiting</h3>
+        <h3 className="font-serif text-xl font-semibold">Useful Things to Know Before Visiting</h3>
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Sun and walking:</strong> The ruins are exposed. Bring water, a hat and
@@ -368,7 +368,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow signs for Caesarea National Park from the coastal road. For the theater start
@@ -394,7 +394,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By train and bus</h3>
+              <h3 className="font-semibold">By Train and Bus</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Take a train to Caesarea–Pardes Hanna or Binyamina, then continue to the park by bus
@@ -413,7 +413,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">Walking inside the park</h3>
+              <h3 className="font-semibold">Walking Inside the Park</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Walk along the coast between the theater, hippodrome and harbor. If you finish at the
@@ -422,7 +422,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="caesarea-location-map">
-          <h3 className="text-sm font-semibold">Where is Caesarea?</h3>
+          <h3 className="text-sm font-semibold">Where Is Caesarea?</h3>
           <ConsentIframe
             title="Google Maps location of Caesarea National Park and its archaeological ruins"
             src={mapEmbed}
@@ -445,7 +445,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
   itineraryContent: (
     <div className="mt-4 space-y-4">
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-xl font-semibold">A relaxed visit: 2–3 hours</h3>
+        <h3 className="font-serif text-xl font-semibold">A Relaxed Visit: 2–3 Hours</h3>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             Start at the <strong>Roman theater</strong> and enjoy the coastal view from the seats.
@@ -474,7 +474,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <h3 className="font-serif text-xl font-semibold">
-          Combine Caesarea with a coastal day trip
+          Combine Caesarea with a Coastal Day Trip
         </h3>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           I recommend choosing two or three main stops for a full day, depending on your departure
@@ -570,7 +570,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Explore northern coastal tours
+              Explore Northern Coastal Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare excursions visiting Caesarea, Haifa and Akko.
@@ -598,7 +598,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Plan a private coastal trip
+              Plan a Private Coastal Trip
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Tell me your departure city and the places you'd like to see.

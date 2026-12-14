@@ -57,7 +57,7 @@ export function BethlehemTourOptions() {
       data-testid="bethlehem-tour-options"
     >
       <h3 id="bethlehem-tour-options-h" className="text-2xl font-semibold">
-        Compare tours starting in Jerusalem
+        Compare Tours Starting in Jerusalem
       </h3>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Compare half-day, private and combined excursions. Some listings on different platforms are

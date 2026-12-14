@@ -387,7 +387,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <CarFront className="size-5 text-primary" aria-hidden="true" />
-            By car or private driver
+            by Car or Private Driver
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             A car gives the most flexibility for the northern heritage sites, beaches and eastern
@@ -408,7 +408,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <BusFront className="size-5 text-primary" aria-hidden="true" />
-            By public bus
+            by Public Bus
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Tiberias is the area's principal bus hub. Intercity buses connect it with other parts of
@@ -435,7 +435,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">A relaxed lakeside day</h3>
+          <h3 className="font-serif text-lg font-semibold">A Relaxed Lakeside Day</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
             <li>Start with a walk and a coffee along the Tiberias waterfront.</li>
             <li>
@@ -449,7 +449,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
           </ol>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Northwestern heritage circuit</h3>
+          <h3 className="font-serif text-lg font-semibold">Northwestern Heritage Circuit</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
             <li>Visit Capernaum and its lakeside remains in the morning.</li>
             <li>
@@ -468,7 +468,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
         stop will usually be too much for one comfortable day.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-lg font-semibold">Sea of Galilee area map</h3>
+        <h3 className="font-serif text-lg font-semibold">Sea of Galilee Area Map</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           The map covers the wider lake. Use the individual directions above for a specific beach or
           Tiberias.
@@ -490,7 +490,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">At the beach</h3>
+          <h3 className="font-serif text-lg font-semibold">At the Beach</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>Swim only at designated beaches while lifeguards are on duty.</li>
             <li>
@@ -508,7 +508,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
           </ul>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">At historic and religious sites</h3>
+          <h3 className="font-serif text-lg font-semibold">At Historic and Religious Sites</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>Wear clothing suitable for visiting churches and active worship sites.</li>
             <li>Check the opening hours and separate access rules of each compound.</li>

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -210,7 +211,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: Reac
   return (
     <div className="mb-5">
       <h2 id={id + "-h"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -436,7 +437,7 @@ export function DeadSeaAttractionsGuide() {
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
           <h2 id="first-visit-h" className="text-xl font-bold">
-            What I'd choose for a first visit
+            What I'd Choose for a First Visit
           </h2>
           <p className="mt-2 leading-relaxed">
             I'd start with{" "}
@@ -509,8 +510,8 @@ export function DeadSeaAttractionsGuide() {
           >
             <table className="w-full min-w-[800px] table-fixed border-collapse text-left text-sm">
               <caption className="sr-only">
-                Compare ten attractions by area, admission or booking requirements, and suggested
-                visiting duration
+                Compare Ten Attractions by Area, Admission or Booking Requirements, and Suggested
+                Visiting Duration
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -654,7 +655,7 @@ export function DeadSeaAttractionsGuide() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                   Route idea {index + 1} · {route.kind}
                 </p>
-                <h3 className="mt-2 text-lg font-bold">{route.title}</h3>
+                <h3 className="mt-2 text-lg font-bold">{pageTitleCase(route.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{route.intro}</p>
                 <p className="mt-3 text-sm leading-relaxed">
                   <strong>Time to allow: </strong>
@@ -727,7 +728,7 @@ export function DeadSeaAttractionsGuide() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border bg-card p-5">
               <ShieldCheck aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Choose safe places to bathe</h3>
+              <h3 className="mt-2 font-bold">Choose Safe Places to Bathe</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Use a supervised designated Dead Sea beach, not a roadside shoreline. Keep the water
                 out of your eyes and avoid swimming where unstable ground or sinkholes are a risk.
@@ -735,7 +736,7 @@ export function DeadSeaAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Clock3 aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Build in travel time</h3>
+              <h3 className="mt-2 font-bold">Build in Travel Time</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Qumran, Ein Gedi, Masada and Ein Bokek lie in different sections of the region.
                 Verify the exact park entrance and allow time for parking, showers and transfers.
@@ -743,7 +744,7 @@ export function DeadSeaAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CalendarDays aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Check seasonal access</h3>
+              <h3 className="mt-2 font-bold">Check Seasonal Access</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Park closing times, guided visits, lifeguard services and public transport vary. My{" "}
                 <Link
@@ -757,7 +758,7 @@ export function DeadSeaAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Footprints aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Respect desert trail warnings</h3>
+              <h3 className="mt-2 font-bold">Respect Desert Trail Warnings</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Avoid exposed hikes in extreme heat and never enter a wadi when flash floods are
                 forecast upstream. Follow signed routes and the park authorities' latest notices.
@@ -765,7 +766,7 @@ export function DeadSeaAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CarFront aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Choose transport for your plan</h3>
+              <h3 className="mt-2 font-bold">Choose Transport for Your Plan</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 A focused beach day may work by bus; combining sites usually takes more effort.
                 Compare{" "}
@@ -780,7 +781,7 @@ export function DeadSeaAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <BedDouble aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Consider an overnight stay</h3>
+              <h3 className="mt-2 font-bold">Consider an Overnight Stay</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Staying near Ein Bokek gives you a more relaxed beach visit and time for southern
                 attractions. See my{" "}

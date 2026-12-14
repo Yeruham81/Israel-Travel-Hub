@@ -225,7 +225,7 @@ function Guides() {
         </div>
       ) : (
         <div className="mt-5 rounded-xl border p-8">
-          <h2 className="text-2xl">No guides match this topic</h2>
+          <h2 className="text-2xl">No Guides Match This Topic</h2>
           <p className="mt-2 text-muted-foreground">
             Choose another topic or select All guides to see the full collection.
           </p>
@@ -238,7 +238,7 @@ function Guides() {
           className="mt-12 border-t pt-9"
         >
           <h2 id="explore-israel-h" className="text-2xl font-semibold">
-            Explore Israel further
+            Explore Israel Further
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {exploreLinks.map((item) => (
@@ -278,7 +278,7 @@ function Guides() {
 
         <section id="plan-israel-trip" aria-labelledby="plan-israel-trip-h" className="mt-9">
           <h2 id="plan-israel-trip-h" className="text-2xl font-semibold">
-            Plan your trip to Israel
+            Plan Your Trip to Israel
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {tripPlanningLinks.map((item) => {

@@ -313,7 +313,7 @@ function GuideDataTable({
             "w-full text-left text-sm " + (mobileGuidance ? "min-w-[720px]" : "min-w-[560px]")
           }
         >
-          <caption className="sr-only">{table.caption}</caption>
+          <caption className="sr-only">{pageTitleCase(table.caption)}</caption>
           <thead className="bg-secondary">
             <tr>
               {table.headers.map((h, i) => (
@@ -541,7 +541,7 @@ function EsimPickCards({ providers }: { providers: ReturnType<typeof linksForPag
             className="flex min-w-0 flex-col rounded-xl border bg-card p-3 sm:p-5"
           >
             <Icon className="size-5 text-primary" aria-hidden />
-            <h3 className="mt-2 text-sm font-semibold">{label}</h3>
+            <h3 className="mt-2 text-sm font-semibold">{pageTitleCase(label)}</h3>
             <p className="mt-2 text-xl font-bold">
               {plan.gb === "Unlimited" ? "Unlimited" : plan.gb + " GB"}
             </p>
@@ -580,7 +580,7 @@ function EsimComparisonTable({
           "w-full text-left text-sm " + (headers.length > 2 ? "min-w-[640px]" : "min-w-[280px]")
         }
       >
-        <caption className="sr-only">{caption}</caption>
+        <caption className="sr-only">{pageTitleCase(caption)}</caption>
         <thead className="bg-secondary">
           <tr>
             {headers.map((head, i) => (
@@ -717,7 +717,7 @@ function EsimUsage() {
       {items.map(({ icon: Icon, title, amount, text }) => (
         <article key={title} className="rounded-xl border bg-card p-4">
           <Icon className="size-5 text-primary" aria-hidden />
-          <h3 className="mt-2 font-semibold">{title}</h3>
+          <h3 className="mt-2 font-semibold">{pageTitleCase(title)}</h3>
           <p className="mt-1 text-xl font-bold">{amount}</p>
           <p className="mt-2 text-sm text-muted-foreground">{text}</p>
         </article>
@@ -772,7 +772,7 @@ function EsimSetup() {
           <span className="grid size-8 place-items-center rounded-full bg-secondary font-semibold text-primary">
             {i + 1}
           </span>
-          <h3 className="mt-2 font-semibold">{step.title}</h3>
+          <h3 className="mt-2 font-semibold">{pageTitleCase(step.title)}</h3>
           <p className="mt-2 text-sm leading-relaxed">{step.text}</p>
         </li>
       ))}
@@ -874,7 +874,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           className="mt-8 scroll-mt-24 rounded-2xl border border-primary/20 bg-secondary/60 p-5 sm:p-7"
         >
           <h2 id="answer-h" className="text-2xl">
-            Quick answer
+            Quick Answer
           </h2>
           <p className="mt-3 text-lg leading-relaxed">
             {id === "esim" ? emphasizeEsimNames(guide.answer) : guide.answer}
@@ -1102,7 +1102,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             className="mt-10 scroll-mt-24"
           >
             <h2 id="entry-rules-h" className="text-3xl">
-              {bethlehemEntryRules.title}
+              {pageTitleCase(bethlehemEntryRules.title)}
             </h2>
             <div className="mt-4 max-w-4xl space-y-4 leading-relaxed text-foreground">
               {bethlehemEntryRules.paragraphs.map((paragraph, index) => (
@@ -1123,7 +1123,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         {id !== "esim" && (
           <section id="at-a-glance" aria-labelledby="comparison-h" className="mt-10 scroll-mt-24">
             <h2 id="comparison-h" className="text-3xl">
-              {guide.comparison.caption}
+              {pageTitleCase(guide.comparison.caption)}
             </h2>
             {isTransportOverview && (
               <p className="mt-3 max-w-3xl leading-relaxed">
@@ -1151,7 +1151,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                           : "w-full min-w-[560px] text-left text-sm"
                 }
               >
-                <caption className="sr-only">{guide.comparison.caption}</caption>
+                <caption className="sr-only">{pageTitleCase(guide.comparison.caption)}</caption>
                 <thead className="bg-secondary">
                   <tr>
                     {guide.comparison.headers.map((heading) => (
@@ -1237,7 +1237,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                 className="mt-12 scroll-mt-24"
               >
                 <h2 id={`${section.id}-h`} className="text-3xl">
-                  {section.title}
+                  {pageTitleCase(section.title)}
                 </h2>
                 <div className="mt-4 max-w-4xl space-y-4 leading-relaxed text-foreground">
                   {id === "airportTaxis" && section.id === "steps" ? (
@@ -1322,7 +1322,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                     className="mt-9 scroll-mt-24"
                   >
                     <h3 id={sub.id + "-h"} className="text-2xl font-semibold">
-                      {sub.title}
+                      {pageTitleCase(sub.title)}
                     </h3>
                     <div className="mt-3 max-w-4xl space-y-4 leading-relaxed text-foreground">
                       {sub.paragraphs.map((paragraph, paragraphIndex) => (
@@ -1345,9 +1345,11 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                         aria-label="Step-by-step instructions"
                       >
                         <h4 className="text-lg font-semibold">
-                          {sub.id === "israel-trains"
-                            ? "How to request the free Jerusalem train voucher"
-                            : "Step by step"}
+                          {pageTitleCase(
+                            sub.id === "israel-trains"
+                              ? "How to request the free Jerusalem train voucher"
+                              : "Step by step",
+                          )}
                         </h4>
                         <ol className="mt-3 list-decimal space-y-3 pl-5 leading-relaxed">
                           {sub.steps.map((step) => (
@@ -1706,7 +1708,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         {guide.reading && (
           <section aria-labelledby="reading-h" className="mt-12">
             <h2 id="reading-h" className="text-2xl">
-              More on this topic
+              More on This Topic
             </h2>
             <ul className="mt-4 space-y-3">
               {guide.reading.map((reading) => (

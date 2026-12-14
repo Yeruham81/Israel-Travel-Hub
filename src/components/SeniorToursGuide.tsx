@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -86,7 +87,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: Reac
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -191,7 +192,9 @@ function TripCard({ item }: { item: SeniorDay }) {
             <Clock3 className="h-4 w-4" aria-hidden="true" />
             {item.duration}
           </p>
-          <h3 className="mt-2 font-serif text-xl font-semibold sm:text-2xl">{item.title}</h3>
+          <h3 className="mt-2 font-serif text-xl font-semibold sm:text-2xl">
+            {pageTitleCase(item.title)}
+          </h3>
           <p className="mt-3 text-sm leading-relaxed">{item.intro}</p>
         </div>
       </div>
@@ -205,7 +208,7 @@ function TripCard({ item }: { item: SeniorDay }) {
           </p>
         </div>
         <div className="mt-4 rounded-lg bg-secondary/25 p-4" data-senior-sample-route>
-          <h4 className="text-sm font-semibold">A suggested, unhurried visit</h4>
+          <h4 className="text-sm font-semibold">A Suggested, Unhurried Visit</h4>
           <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
             {item.sampleOrder.map((step, i) => (
               <li key={i}>{step}</li>
@@ -352,7 +355,7 @@ export function SeniorToursGuide() {
                   ) : (
                     <HeartHandshake className="h-5 w-5" aria-hidden="true" />
                   )}
-                  <h3 className="font-semibold text-foreground">{item.title}</h3>
+                  <h3 className="font-semibold text-foreground">{pageTitleCase(item.title)}</h3>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </div>
@@ -376,7 +379,7 @@ export function SeniorToursGuide() {
             className="mt-6 flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5"
           >
             <div>
-              <h3 className="font-semibold">Would you prefer a different pace or route?</h3>
+              <h3 className="font-semibold">Would You Prefer a Different Pace or Route?</h3>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Tell me which places matter most and how much walking feels comfortable. I can
                 discuss an individual private transport plan.

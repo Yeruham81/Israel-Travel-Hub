@@ -114,7 +114,7 @@ export function DeadSeaGuideFollowUps() {
     <>
       <section aria-labelledby="deadsea-related-h" className="mt-12">
         <h2 id="deadsea-related-h" className="text-2xl font-bold leading-tight sm:text-3xl">
-          Related practical guides
+          Related Practical Guides
         </h2>
         <ul
           className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
@@ -150,7 +150,7 @@ export function DeadSeaGuideFollowUps() {
       </section>
       <section aria-labelledby="deadsea-next-h" className="mt-12" data-testid="deadsea-next-steps">
         <h2 id="deadsea-next-h" className="text-2xl font-bold leading-tight sm:text-3xl">
-          Plan the next part of your trip
+          Plan the Next Part of Your Trip
         </h2>
 
         <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">

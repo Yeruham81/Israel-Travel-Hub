@@ -256,7 +256,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
           <External href={links.hameiZohar}>Official beach information</External>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">Hotel-operated beach areas</h3>
+          <h3 className="font-serif text-lg font-semibold">Hotel-Operated Beach Areas</h3>
           <p className="mt-2 text-sm">
             <strong>Beach access:</strong> Public
           </p>
@@ -275,7 +275,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
         arrival.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-secondary/20 p-4">
-        <h3 className="font-serif text-lg font-semibold">Where to go and what to budget for</h3>
+        <h3 className="font-serif text-lg font-semibold">Where to Go and What to Budget For</h3>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
             <strong>Public beach:</strong> Entry is free at the central Ein Bokek and Hamei Zohar
@@ -311,7 +311,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <CarFront className="size-5 text-primary" aria-hidden="true" />
-            By car or private driver
+            by Car or Private Driver
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Jerusalem is generally about 1½–2 hours from Ein Bokek, while Tel Aviv is commonly 2½–3
@@ -332,7 +332,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <BusFront className="size-5 text-primary" aria-hidden="true" />
-            By public transport
+            by Public Transport
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Egged operates intercity buses along the Dead Sea corridor, including services from
@@ -363,7 +363,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">A relaxed beach visit</h3>
+          <h3 className="font-serif text-lg font-semibold">A Relaxed Beach Visit</h3>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
             <li>
               Arrive at Ein Bokek, confirm lifeguard hours and find a safe public bathing area.
@@ -375,7 +375,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
           </ol>
         </article>
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-lg font-semibold">A full day with Masada</h3>
+          <h3 className="font-serif text-lg font-semibold">A Full Day with Masada</h3>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
             <li>
               Visit{" "}
@@ -404,7 +404,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
         the reserve may limit entry after floods.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
-        <h3 className="font-serif text-lg font-semibold">Dead Sea area map</h3>
+        <h3 className="font-serif text-lg font-semibold">Dead Sea Area Map</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           The map is centred on the Ein Bokek resort area. Use the individual location links above
           for each beach.
@@ -428,7 +428,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <Waves className="size-5 text-primary" aria-hidden="true" />
-            Floating safely
+            Floating Safely
           </h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>Keep your head and face above the water; never dive or try to swim underwater.</li>
@@ -440,7 +440,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
             <Sun className="size-5 text-primary" aria-hidden="true" />
-            Desert weather and essentials
+            Desert Weather and Essentials
           </h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>

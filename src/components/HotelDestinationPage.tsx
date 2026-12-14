@@ -69,9 +69,9 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
 
         {categories.length > 0 && (
           <section id="categories" aria-labelledby="categories-h" className="mt-12 scroll-mt-28">
-            <p className="eyebrow">Compare specific hotel styles</p>
+            <p className="eyebrow">Compare Specific Hotel Styles</p>
             <h2 id="categories-h" className="mt-1 text-2xl font-semibold sm:text-3xl">
-              Explore {g.name} hotel guides
+              Explore {g.name} Hotel Guides
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
               These focused guides compare hotel facilities, guest policies and practical booking
@@ -90,7 +90,7 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
 
         <section id="location" aria-labelledby="location-h" className="mt-12 scroll-mt-28">
           <h2 id="location-h" className="text-2xl font-semibold sm:text-3xl">
-            Hotel locations in {g.name}
+            Hotel Locations in {g.name}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Compare the main areas before opening a booking link. The location filters above also
@@ -129,10 +129,10 @@ export function HotelDestinationPage({ guide: g }: { guide: HotelStayDestination
             >
               <div className="min-w-0 p-5 sm:p-6">
                 <p className="eyebrow inline-flex items-center gap-2">
-                  <BookOpen className="h-4 w-4" aria-hidden /> Travel guide
+                  <BookOpen className="h-4 w-4" aria-hidden /> Travel Guide
                 </p>
                 <h2 id="guide-h" className="mt-2 text-xl font-semibold sm:text-2xl">
-                  Need help choosing a {g.name} hotel?
+                  Need Help Choosing a {g.name} Hotel?
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
                   In my detailed guide, I compare all {hotelIds.length} hotels by location, travel

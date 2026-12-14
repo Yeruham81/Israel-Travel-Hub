@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
@@ -31,7 +32,7 @@ export function AccommodationCard({
         />
       </span>
       <div className="flex min-w-0 flex-1 flex-col p-2.5 sm:p-4">
-        <h3 className="text-sm font-semibold leading-snug sm:text-lg">{d.title}</h3>
+        <h3 className="text-sm font-semibold leading-snug sm:text-lg">{pageTitleCase(d.title)}</h3>
         <p className="mt-1.5 flex-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
           <span className="sm:hidden">{d.mobileText ?? d.text}</span>
           <span className="hidden sm:inline">

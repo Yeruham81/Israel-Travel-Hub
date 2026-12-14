@@ -194,7 +194,7 @@ function SectionHeading({ id, title, intro }: { id: string; title: string; intro
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -323,8 +323,8 @@ function MonthMatrix() {
       >
         <table className="w-full min-w-[850px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Twelve-month indicative suitability for sightseeing, Mediterranean beach time, northern
-            scenery, the Dead Sea and desert walks
+            Twelve-Month Indicative Suitability for Sightseeing, Mediterranean Beach Time, Northern
+            Scenery, the Dead Sea and Desert Walks
           </caption>
           <thead className="bg-secondary/70 text-xs">
             <tr>
@@ -391,7 +391,7 @@ function MonthMatrix() {
       >
         {activeMonth ? (
           <>
-            <h3 className="text-base font-bold">My planning note for {activeMonth.month}</h3>
+            <h3 className="text-base font-bold">My Planning Note for {activeMonth.month}</h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
               {activeMonth.insight}
             </p>
@@ -476,7 +476,7 @@ function SeasonSections() {
                     {season.months}
                   </p>
                   <h3 id={season.id + "-heading"} className="mt-1 text-xl font-bold sm:text-2xl">
-                    {season.title}
+                    {pageTitleCase(season.title)}
                   </h3>
                 </div>
               </div>
@@ -528,7 +528,7 @@ function HolidayAndWeather() {
       />
       <div className="grid gap-5 lg:grid-cols-2">
         <article className="rounded-xl border bg-card p-4 sm:p-5">
-          <h3 className="text-lg font-bold">Holidays can change the entire day</h3>
+          <h3 className="text-lg font-bold">Holidays Can Change the Entire Day</h3>
           <p className="mt-2 text-sm leading-relaxed">
             Passover and the autumn Jewish holidays change dates on the Gregorian calendar every
             year. Shabbat begins on Friday evening. During some holidays and on Shabbat, public
@@ -551,7 +551,7 @@ function HolidayAndWeather() {
           </div>
         </article>
         <article className="rounded-xl border bg-card p-4 sm:p-5">
-          <h3 className="text-lg font-bold">Plan for regional weather and daylight</h3>
+          <h3 className="text-lg font-bold">Plan for Regional Weather and Daylight</h3>
           <p className="mt-2 text-sm leading-relaxed">
             A Jerusalem morning may call for a jacket while a stop near the Dead Sea needs sun
             protection. Rain, sea conditions and wind can matter as much as temperature. In winter,
@@ -582,7 +582,7 @@ function HolidayAndWeather() {
         </Tip>
       </div>
       <div className="mt-6 rounded-xl border bg-secondary/30 p-4 sm:p-5">
-        <h3 className="font-bold">My simple booking checklist</h3>
+        <h3 className="font-bold">My Simple Booking Checklist</h3>
         <ul className="mt-3 grid gap-x-7 gap-y-2 sm:grid-cols-2">
           {guide.checklist.map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm leading-relaxed">
@@ -672,7 +672,7 @@ export function BestTimeIsraelGuide() {
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
           aria-label="My quick recommendation"
         >
-          <h2 className="text-xl font-bold">When I would visit</h2>
+          <h2 className="text-xl font-bold">When I Would Visit</h2>
           <p className="mt-2 leading-relaxed">{guide.answer}</p>
         </section>
         <OnThisPage sections={nav} />

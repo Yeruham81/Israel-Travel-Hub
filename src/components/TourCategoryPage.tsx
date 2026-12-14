@@ -246,27 +246,29 @@ export function TourCategoryPage({
           }
         >
           <p className="eyebrow">
-            {id === "jerusalem"
-              ? "Guided walks, small groups & private experiences"
-              : id === "tel-aviv-jaffa"
-                ? "Guided walks, food, art & private experiences"
-                : id === "masada-dead-sea"
-                  ? "Guided desert days, sunrise hikes & private transport"
-                  : id === "bethlehem-jericho"
-                    ? "Bethlehem, Jericho & Qasr al-Yahud guided experiences"
-                    : id === "nazareth-galilee"
-                      ? "Galilee churches, guided day trips & private journeys"
-                      : id === "northern-coast"
-                        ? "Coastal heritage days, small groups & private journeys"
-                        : id === "negev-ramon"
-                          ? "Crater jeep safaris, geology & desert adventure"
-                          : id === "golan-heights"
-                            ? "Golan heritage, nature & private guiding"
-                            : id === "food-markets"
-                              ? "Market tastings, culinary walks & cooking experiences"
-                              : id === "eilat-red-sea"
-                                ? "Red Sea cruises, snorkeling & desert adventures"
-                                : `Tours & day trips · ${category.shortTitle}`}
+            {pageTitleCase(
+              id === "jerusalem"
+                ? "Guided walks, small groups & private experiences"
+                : id === "tel-aviv-jaffa"
+                  ? "Guided walks, food, art & private experiences"
+                  : id === "masada-dead-sea"
+                    ? "Guided desert days, sunrise hikes & private transport"
+                    : id === "bethlehem-jericho"
+                      ? "Bethlehem, Jericho & Qasr al-Yahud guided experiences"
+                      : id === "nazareth-galilee"
+                        ? "Galilee churches, guided day trips & private journeys"
+                        : id === "northern-coast"
+                          ? "Coastal heritage days, small groups & private journeys"
+                          : id === "negev-ramon"
+                            ? "Crater jeep safaris, geology & desert adventure"
+                            : id === "golan-heights"
+                              ? "Golan heritage, nature & private guiding"
+                              : id === "food-markets"
+                                ? "Market tastings, culinary walks & cooking experiences"
+                                : id === "eilat-red-sea"
+                                  ? "Red Sea cruises, snorkeling & desert adventures"
+                                  : `Tours & day trips · ${category.shortTitle}`,
+            )}
           </p>
           <h1 className="guide-page-title mt-3 font-semibold">{pageTitleCase(title)}</h1>
           <p
@@ -293,12 +295,12 @@ export function TourCategoryPage({
       {!isCityTemplate && (
         <section aria-labelledby="choose-day-h" className="mt-10">
           <h2 id="choose-day-h" className="text-3xl font-semibold">
-            Find the right day for your trip
+            Find the Right Day for Your Trip
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {category.choices.map((choice) => (
               <article key={choice.title} className="rounded-2xl border bg-card p-5">
-                <h3 className="text-xl font-semibold">{choice.title}</h3>
+                <h3 className="text-xl font-semibold">{pageTitleCase(choice.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{choice.text}</p>
               </article>
             ))}
@@ -324,32 +326,34 @@ export function TourCategoryPage({
       />
       <section id="choosing-tour" aria-labelledby="planning-day-h" className="mt-12">
         <h2 id="planning-day-h" className="text-2xl font-semibold">
-          {id === "jerusalem"
-            ? "Choosing the right Jerusalem tour"
-            : id === "tel-aviv-jaffa"
-              ? "Choosing the right Tel Aviv & Jaffa tour"
-              : id === "masada-dead-sea"
-                ? "Choosing the right Masada & Dead Sea tour"
-                : id === "bethlehem-jericho"
-                  ? "Choosing the right Bethlehem & Jericho tour"
-                  : id === "nazareth-galilee"
-                    ? "Choosing the right Nazareth & Galilee tour"
-                    : id === "northern-coast"
-                      ? "Choosing the right northern coast tour"
-                      : id === "negev-ramon"
-                        ? "Choosing the right Ramon Crater tour"
-                        : id === "golan-heights"
-                          ? "Choosing the right Golan Heights tour"
-                          : id === "food-markets"
-                            ? "Choosing the right food & market experience"
-                            : id === "eilat-red-sea"
-                              ? "Choosing the right Eilat activity"
-                              : `Planning your ${category.shortTitle} experience`}
+          {pageTitleCase(
+            id === "jerusalem"
+              ? "Choosing the right Jerusalem tour"
+              : id === "tel-aviv-jaffa"
+                ? "Choosing the right Tel Aviv & Jaffa tour"
+                : id === "masada-dead-sea"
+                  ? "Choosing the right Masada & Dead Sea tour"
+                  : id === "bethlehem-jericho"
+                    ? "Choosing the right Bethlehem & Jericho tour"
+                    : id === "nazareth-galilee"
+                      ? "Choosing the right Nazareth & Galilee tour"
+                      : id === "northern-coast"
+                        ? "Choosing the right northern coast tour"
+                        : id === "negev-ramon"
+                          ? "Choosing the right Ramon Crater tour"
+                          : id === "golan-heights"
+                            ? "Choosing the right Golan Heights tour"
+                            : id === "food-markets"
+                              ? "Choosing the right food & market experience"
+                              : id === "eilat-red-sea"
+                                ? "Choosing the right Eilat activity"
+                                : `Planning your ${category.shortTitle} experience`,
+          )}
         </h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3" aria-label="Compare tour options">
           {category.choices.map((choice) => (
             <article key={choice.title} className="rounded-xl border bg-secondary/25 p-4">
-              <h3 className="text-base font-semibold">{choice.title}</h3>
+              <h3 className="text-base font-semibold">{pageTitleCase(choice.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{choice.text}</p>
             </article>
           ))}
@@ -505,7 +509,7 @@ export function TourCategoryPage({
         <>
           <section id="tour-local" aria-labelledby={localHeadingId} className="mt-12 scroll-mt-24">
             <h2 id={localHeadingId} className="text-2xl font-semibold">
-              Explore {cityName} further
+              Explore {cityName} Further
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               {id === "masada-dead-sea"
@@ -584,7 +588,7 @@ export function TourCategoryPage({
             className="mt-12 scroll-mt-24"
           >
             <h2 id={planningHeadingId} className="text-2xl font-semibold">
-              Practical guides for your trip to Israel
+              Practical Guides for Your Trip to Israel
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Helpful information for planning your visit beyond {cityName}.

@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { Link, type LinkProps } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
 
@@ -29,7 +30,7 @@ export function IconTripPlanningLinks({
       data-testid="icon-trip-planning-links"
     >
       <h2 id={headingId} className="text-2xl font-semibold">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
         {items.map((item) => {

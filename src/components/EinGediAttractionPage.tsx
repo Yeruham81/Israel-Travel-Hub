@@ -225,7 +225,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="ein-gedi-hours-tickets">
         <article className="rounded-xl border bg-card p-4">
-          <h3 className="font-serif text-xl font-semibold">Opening hours</h3>
+          <h3 className="font-serif text-xl font-semibold">Opening Hours</h3>
           <p className="mt-3 text-sm font-semibold">Summer / daylight saving time</p>
           <p className="mt-1 text-sm leading-relaxed sm:text-base">
             Sunday–Thursday & Saturday: <strong>{info.summerRegular}</strong>
@@ -261,7 +261,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <Ticket className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-serif text-xl font-semibold">Nature reserve admission</h3>
+            <h3 className="font-serif text-xl font-semibold">Nature Reserve Admission</h3>
           </div>
           <dl className="mt-3 space-y-2 text-sm leading-relaxed sm:text-base">
             <div className="flex justify-between gap-3">
@@ -324,7 +324,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
       </div>
       <div className="rounded-xl border bg-card p-4 sm:p-5" data-testid="ein-gedi-trail-booking">
         <h3 className="font-serif text-xl font-semibold">
-          Check your route and reserve the correct entrance
+          Check Your Route and Reserve the Correct Entrance
         </h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Nahal David and Nahal Arugot require <strong>separate visit reservations</strong>. The
@@ -371,7 +371,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border border-border/80 bg-secondary/20 p-4 sm:p-5"
         data-testid="ein-gedi-safety"
       >
-        <h3 className="font-serif text-xl font-semibold">Safety, accessibility and facilities</h3>
+        <h3 className="font-serif text-xl font-semibold">Safety, Accessibility and Facilities</h3>
         <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed sm:columns-2 sm:gap-x-6 sm:text-base [&>li]:mb-2 [&>li]:break-inside-avoid">
           <li>
             <strong>Flash floods:</strong> Never enter a canyon when storms or flood warnings affect
@@ -455,7 +455,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           </a>
         </article>
         <article className="rounded-xl border bg-card p-3">
-          <h3 className="font-serif text-lg font-semibold">Ancient synagogue</h3>
+          <h3 className="font-serif text-lg font-semibold">Ancient Synagogue</h3>
           <p className="mt-2 text-sm leading-relaxed">
             Mosaics and ancient ruins beside a separate entrance.
           </p>
@@ -474,7 +474,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By car or private driver</h3>
+              <h3 className="font-semibold">By Car or Private Driver</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               From Jerusalem, follow Route 1 east to the Dead Sea and Route 90 south. A{" "}
@@ -492,7 +492,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">By bus</h3>
+              <h3 className="font-semibold">By Bus</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Some intercity buses between Jerusalem and the Dead Sea serve Ein Gedi-area stops on
@@ -512,7 +512,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           <article className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-semibold">Moving between the entrances</h3>
+              <h3 className="font-semibold">Moving Between the Entrances</h3>
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               An accessible promenade links parts of the Nahal David area, the antiquities site and
@@ -522,7 +522,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           </article>
         </div>
         <div className="rounded-xl border bg-card p-3" data-testid="ein-gedi-map">
-          <h3 className="text-sm font-semibold">Where is Ein Gedi?</h3>
+          <h3 className="text-sm font-semibold">Where Is Ein Gedi?</h3>
           <ConsentIframe
             title="Google Maps showing Ein Gedi Nature Reserve near the Dead Sea"
             src={mapEmbed}
@@ -548,7 +548,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         <div className="flex items-center gap-2">
           <Clock3 className="h-5 w-5 text-primary" aria-hidden="true" />
           <h3 className="font-serif text-xl font-semibold">
-            Choose a visit that suits the open trails
+            Choose a Visit That Suits the Open Trails
           </h3>
         </div>
         <div className="mt-3 space-y-3 text-sm leading-relaxed sm:text-base">
@@ -638,7 +638,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Masada & Dead Sea tours
+              Masada & Dead Sea Tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Compare regional day trips and included stops.
@@ -666,7 +666,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           />
           <div className="flex min-w-0 flex-1 flex-col">
             <h3 className="font-serif text-lg font-semibold leading-snug group-hover:text-primary">
-              Plan a private Dead Sea day
+              Plan a Private Dead Sea Day
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Choose your preferred nature and sightseeing stops.

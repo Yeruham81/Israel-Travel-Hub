@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -146,14 +147,14 @@ function PrivateDriverContent({
           data-testid="driver-service-overview"
         >
           <h2 id="service-overview-h" className="text-2xl font-semibold sm:text-3xl">
-            Private driver service in Israel: travel on your own terms
+            Private Driver Service in Israel: Travel on Your Own Terms
           </h2>
           <div className="mt-3 max-w-4xl space-y-4 text-[15px] leading-7 sm:text-base">
             <p>
               Choose your pickup location, sightseeing stops and final destination. I'll help plan
               the timing so you can travel at your own pace.
             </p>
-            <h3 className="pt-1 text-lg font-semibold">Who is a private driver suitable for?</h3>
+            <h3 className="pt-1 text-lg font-semibold">Who Is a Private Driver Suitable For?</h3>
             <p>
               I arrange transport for solo travelers, couples, families, groups of friends and
               business travelers. If you have mobility needs or extra luggage, let me know so I can
@@ -170,7 +171,7 @@ function PrivateDriverContent({
 
         <section id="journeys" aria-labelledby="journeys-h" className="mt-8 scroll-mt-24">
           <h2 id="journeys-h" className="text-2xl font-semibold">
-            Choose the journey that suits you
+            Choose the Journey That Suits You
           </h2>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Compare three ways to travel with a private driver.
@@ -193,7 +194,7 @@ function PrivateDriverContent({
                 />
                 <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
                   <h3 className="text-base font-semibold leading-snug sm:text-lg">
-                    {journey.title}
+                    {pageTitleCase(journey.title)}
                   </h3>
                   <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-muted-foreground sm:mt-2 sm:text-sm">
                     {journey.text}
@@ -216,7 +217,7 @@ function PrivateDriverContent({
 
         <section id="benefits" aria-labelledby="benefits-h" className="mt-8 scroll-mt-24">
           <h2 id="benefits-h" className="text-2xl font-semibold">
-            A journey planned around you
+            A Journey Planned Around You
           </h2>
           <div className="mt-4 grid gap-3 rounded-2xl border bg-secondary/25 p-3 sm:grid-cols-3 sm:p-4">
             {privateDriverBenefits.map((benefit, index) => {
@@ -227,7 +228,9 @@ function PrivateDriverContent({
                   className="min-w-0 rounded-xl bg-card/70 p-3 sm:bg-transparent sm:p-2"
                 >
                   <Icon className="size-5 text-primary" aria-hidden />
-                  <h3 className="mt-2 text-base font-semibold leading-snug">{benefit.title}</h3>
+                  <h3 className="mt-2 text-base font-semibold leading-snug">
+                    {pageTitleCase(benefit.title)}
+                  </h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {benefit.text}
                   </p>
@@ -273,7 +276,7 @@ function PrivateDriverContent({
 
         <section id="travel-guides" aria-labelledby="guides-h" className="mt-9 scroll-mt-24">
           <h2 id="guides-h" className="text-2xl font-semibold">
-            Related travel guides
+            Related Travel Guides
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {privateDriverGuides.map((guide) => (
@@ -308,7 +311,7 @@ function PrivateDriverContent({
 
         <section id="next-steps" aria-labelledby="next-steps-h" className="mt-9 scroll-mt-24">
           <h2 id="next-steps-h" className="text-2xl font-semibold">
-            Plan the next part of your trip
+            Plan the Next Part of Your Trip
           </h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {planningLinks.map((item) => {

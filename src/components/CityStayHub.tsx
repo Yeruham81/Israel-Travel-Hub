@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { StayBookingChecklist } from "@/components/StayBookingChecklist";
@@ -136,7 +137,7 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
                       />
                     )}
                     <span className="flex flex-1 flex-col p-4">
-                      <span className="eyebrow">{label}</span>
+                      <span className="eyebrow">{pageTitleCase(label)}</span>
                       <span className="mt-2 text-lg font-semibold text-foreground">
                         {area.shortName}
                       </span>
@@ -156,9 +157,9 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
         <section id="areas" aria-labelledby="areas-h" className="mt-14 scroll-mt-32">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow">Get to know the city</p>
+              <p className="eyebrow">Get to Know the City</p>
               <h2 id="areas-h" className="mt-2 text-3xl md:text-4xl">
-                Explore {g.city}, area by area
+                Explore {g.city}, Area by Area
               </h2>
             </div>
             <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-2 text-xs font-semibold">
@@ -229,7 +230,7 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
                     </Link>
                   </div>
                   <div className="flex min-w-0 flex-col px-5 pb-5 sm:px-6 sm:pb-6 lg:py-6 lg:pl-0">
-                    <p className="eyebrow">{area.bestFor}</p>
+                    <p className="eyebrow">{pageTitleCase(area.bestFor)}</p>
                     <h3 id={`${area.id}-title`} className="mt-2 text-2xl sm:text-3xl">
                       <Link
                         to={area.path as LinkProps["to"]}
@@ -273,7 +274,7 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
 
         <section id="compare" aria-labelledby="compare-h" className="mt-14 scroll-mt-32">
           <h2 id="compare-h" className="text-3xl">
-            Compare areas in {g.city}
+            Compare Areas in {g.city}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
             When choosing a hotel, consider its street and the surrounding neighborhood.
@@ -286,8 +287,8 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
           >
             <table className="w-full min-w-[850px] text-left text-sm">
               <caption className="sr-only">
-                {g.city} neighborhoods, travel styles, accommodation levels, arrival practicalities
-                and main tradeoffs
+                {g.city} Neighborhoods, Travel Styles, Accommodation Levels, Arrival Practicalities
+                and Main Tradeoffs
               </caption>
               <thead className="bg-secondary">
                 <tr>
@@ -356,7 +357,7 @@ export function CityStayHub({ g, areas }: { g: CityStayGuide; areas: Neighborhoo
               className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-2xl border bg-secondary/50 p-5 sm:p-6"
             >
               <div className="max-w-xl">
-                <h3 className="text-xl">Looking for even more {g.city} hotels?</h3>
+                <h3 className="text-xl">Looking for Even More {g.city} Hotels?</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   My shortlist is a starting point. Compare more properties on the booking site,
                   where you can select exact dates, guests, room types and cancellation conditions.

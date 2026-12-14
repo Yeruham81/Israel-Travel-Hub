@@ -57,7 +57,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: Reac
   return (
     <div className="mb-5">
       <h2 id={id + "-h"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -263,7 +263,7 @@ export function JerusalemCityHubPage() {
               <article key={x.label} className="rounded-xl border bg-card p-3 sm:p-4">
                 <span className="text-primary">{x.icon}</span>
                 <h3 className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  {x.label}
+                  {pageTitleCase(x.label)}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed font-semibold">{x.value}</p>
               </article>
@@ -274,7 +274,7 @@ export function JerusalemCityHubPage() {
             id="quick-answer"
             aria-label="Quick answer"
           >
-            <h2 className="text-lg font-bold">Where I'd start</h2>
+            <h2 className="text-lg font-bold">Where I'd Start</h2>
             <p className="mt-2 leading-relaxed">
               For a first visit, I'd spend one day getting to know the{" "}
               <Link className={linkClass} to="/attractions/old-city-jerusalem/">
@@ -329,7 +329,7 @@ export function JerusalemCityHubPage() {
                 <p className="text-xs font-bold uppercase tracking-wide text-primary">
                   {plan.label}
                 </p>
-                <h3 className="mt-2 text-lg font-bold">{plan.title}</h3>
+                <h3 className="mt-2 text-lg font-bold">{pageTitleCase(plan.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {plan.description}
                 </p>
@@ -577,7 +577,7 @@ export function JerusalemCityHubPage() {
               },
             ].map((item) => (
               <article key={item.title} className="rounded-xl border bg-card p-4">
-                <h3 className="font-bold">{item.title}</h3>
+                <h3 className="font-bold">{pageTitleCase(item.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>

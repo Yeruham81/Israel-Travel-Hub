@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
@@ -172,7 +173,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: stri
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -426,7 +427,7 @@ export function JerusalemChurchesGuide() {
           aria-labelledby="quick-answer"
         >
           <h2 id="quick-answer" className="text-xl font-bold">
-            Where I would start
+            Where I Would Start
           </h2>
           <p className="mt-2 leading-relaxed">
             For a first visit, start at the{" "}
@@ -470,7 +471,7 @@ export function JerusalemChurchesGuide() {
                   style={{ backgroundColor: a.color }}
                   aria-hidden="true"
                 />
-                <h3 className="text-lg font-semibold">{a.title}</h3>
+                <h3 className="text-lg font-semibold">{pageTitleCase(a.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.cardIntro}</p>
               </a>
             ))}
@@ -483,8 +484,8 @@ export function JerusalemChurchesGuide() {
           >
             <table className="w-full min-w-[650px] text-left text-sm">
               <caption className="sr-only">
-                Four areas to visit Jerusalem churches compared by main sites, typical time and
-                walking conditions
+                Four Areas to Visit Jerusalem Churches Compared by Main Sites, Typical Time and
+                Walking Conditions
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -634,7 +635,7 @@ export function JerusalemChurchesGuide() {
             ].map((r) => (
               <div key={r.title} className="rounded-xl border bg-card p-5">
                 <p className="text-xs font-bold uppercase tracking-wide text-primary">{r.time}</p>
-                <h3 className="mt-2 text-lg font-bold">{r.title}</h3>
+                <h3 className="mt-2 text-lg font-bold">{pageTitleCase(r.title)}</h3>
                 <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
                   {r.steps.map((s) => (
                     <li key={s}>{s}</li>
@@ -667,7 +668,7 @@ export function JerusalemChurchesGuide() {
               },
             ].map((t) => (
               <div key={t.title} className="rounded-xl border bg-card p-5">
-                <h3 className="font-bold">{t.title}</h3>
+                <h3 className="font-bold">{pageTitleCase(t.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.text}</p>
               </div>
             ))}

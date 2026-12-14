@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -272,7 +273,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: Reac
   return (
     <div className="mb-5">
       <h2 id={id + "-h"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -588,7 +589,7 @@ export function TelAvivAttractionsGuide() {
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
           <h2 id="first-visit-h" className="text-xl font-bold">
-            What I'd choose for a first visit
+            What I'd Choose for a First Visit
           </h2>
           <p className="mt-2 leading-relaxed">
             I'd start with{" "}
@@ -659,7 +660,7 @@ export function TelAvivAttractionsGuide() {
           >
             <table className="w-full min-w-[760px] table-fixed border-collapse text-left text-sm">
               <caption className="sr-only">
-                Compare ten attractions by neighborhood, suggested duration and admission
+                Compare Ten Attractions by Neighborhood, Suggested Duration and Admission
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -795,7 +796,7 @@ export function TelAvivAttractionsGuide() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                   Route idea {i + 1} · {route.kind}
                 </p>
-                <h3 className="mt-2 text-lg font-bold">{route.title}</h3>
+                <h3 className="mt-2 text-lg font-bold">{pageTitleCase(route.title)}</h3>
                 <p className="mt-2 text-sm leading-relaxed">
                   <strong>Allow: </strong>
                   {route.allow}
@@ -843,7 +844,7 @@ export function TelAvivAttractionsGuide() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border bg-card p-5">
               <Footprints aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Plan by neighborhood</h3>
+              <h3 className="mt-2 font-bold">Plan by Neighborhood</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Jaffa, Neve Tzedek and Carmel Market fit naturally together. The port and northern
                 park are farther away. Group nearby sights into the same outing.
@@ -851,7 +852,7 @@ export function TelAvivAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Waves aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Check beach safety</h3>
+              <h3 className="mt-2 font-bold">Check Beach Safety</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Use designated swimming areas with active lifeguard services and follow flags and
                 sea conditions.{" "}
@@ -866,7 +867,7 @@ export function TelAvivAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CalendarDays aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Look at the calendar</h3>
+              <h3 className="mt-2 font-bold">Look at the Calendar</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Carmel Market and many shops change their hours before Shabbat; museums and
                 performances have separate schedules. My{" "}
@@ -881,7 +882,7 @@ export function TelAvivAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Train aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Choose transport for the actual route</h3>
+              <h3 className="mt-2 font-bold">Choose Transport for the Actual Route</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Buses, the Red Line light rail, taxis and walking can work better than a car in
                 central Tel Aviv. On Fridays and Saturdays the free{" "}
@@ -901,7 +902,7 @@ export function TelAvivAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <ShieldCheck aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Plan for sun and access</h3>
+              <h3 className="mt-2 font-bold">Plan for Sun and Access</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Carry drinking water, dress for heat and use sun protection. Old Jaffa has steep and
                 uneven sections, while beach-access arrangements differ. Check accessibility for
@@ -910,7 +911,7 @@ export function TelAvivAttractionsGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <BedDouble aria-hidden className="h-5 w-5 text-primary" />
-              <h3 className="mt-2 font-bold">Stay in a convenient area</h3>
+              <h3 className="mt-2 font-bold">Stay in a Convenient Area</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 A hotel near the central beach or one of the walkable districts can simplify
                 sightseeing. Compare neighborhoods with my{" "}

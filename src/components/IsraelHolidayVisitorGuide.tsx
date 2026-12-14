@@ -341,7 +341,7 @@ export function IsraelHolidayVisitorGuidePage() {
           className="mt-8 scroll-mt-24 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
           <h2 id="overview-heading" className="text-xl font-bold">
-            What matters most when planning your visit?
+            What Matters Most When Planning Your Visit?
           </h2>
           <p className="mt-2 leading-relaxed">
             Check whether your dates include <strong>Shabbat or a major Jewish festival day</strong>
@@ -385,7 +385,7 @@ export function IsraelHolidayVisitorGuidePage() {
           >
             <table className="w-full min-w-[650px] text-left text-sm leading-relaxed">
               <caption className="sr-only">
-                Comparison of common Israeli holiday and observance travel effects
+                Comparison of Common Israeli Holiday and Observance Travel Effects
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -418,7 +418,7 @@ export function IsraelHolidayVisitorGuidePage() {
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             <div className="rounded-xl border bg-card p-4">
               <Clock3 className="mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-bold">Dates begin at sunset</h3>
+              <h3 className="font-bold">Dates Begin at Sunset</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Jewish festivals start the evening before the main civil date. Last buses and trains
                 may leave well before sunset.
@@ -426,7 +426,7 @@ export function IsraelHolidayVisitorGuidePage() {
             </div>
             <div className="rounded-xl border bg-card p-4">
               <Train className="mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-bold">Main festival days vs. intermediate days</h3>
+              <h3 className="font-bold">Main Festival Days vs. Intermediate Days</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 On Passover and Sukkot, the first and final festival days differ from Chol HaMoed
                 for work and transport.
@@ -434,7 +434,7 @@ export function IsraelHolidayVisitorGuidePage() {
             </div>
             <div className="rounded-xl border bg-card p-4">
               <MapPinned className="mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-              <h3 className="font-bold">Holiday customs across Israel</h3>
+              <h3 className="font-bold">Holiday Customs Across Israel</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Business hours and holiday customs vary among Jerusalem, Tel Aviv, Haifa, Nazareth
                 and other communities.
@@ -442,7 +442,7 @@ export function IsraelHolidayVisitorGuidePage() {
             </div>
           </div>
           <div className="mt-5 rounded-xl border bg-card p-4 sm:p-5">
-            <h3 className="font-bold">{schoolCalendarPlanning.title}</h3>
+            <h3 className="font-bold">{pageTitleCase(schoolCalendarPlanning.title)}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {schoolCalendarPlanning.body}
             </p>
@@ -529,7 +529,7 @@ export function IsraelHolidayVisitorGuidePage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border bg-secondary/40 p-5">
               <CalendarDays className="mb-2 h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="text-lg font-bold">Find the exact holiday dates</h3>
+              <h3 className="text-lg font-bold">Find the Exact Holiday Dates</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Jewish holidays move on the civil calendar, and holiday dates observed in Israel can
                 differ from those followed abroad. Muslim dates may be confirmed closer to the
@@ -557,7 +557,7 @@ export function IsraelHolidayVisitorGuidePage() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Wallet className="mb-2 h-6 w-6 text-primary" aria-hidden="true" />
-              <h3 className="text-lg font-bold">Confirm services and prices</h3>
+              <h3 className="text-lg font-bold">Confirm Services and Prices</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Holiday travel can involve early departures, different taxi tariff periods and busy
                 hotels. Check the provider's holiday timetable and total price for your date.

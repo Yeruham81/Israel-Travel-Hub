@@ -32,7 +32,7 @@ export function JerusalemPartnerOffers({ id }: { id: JerusalemOfferTarget }) {
   return (
     <section className="mt-12" aria-labelledby="jerusalem-partner-offers-h">
       <h2 id="jerusalem-partner-offers-h" className="text-2xl font-semibold sm:text-3xl">
-        Tours, tickets and experiences
+        Tours, Tickets and Experiences
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Check the operator, dates, inclusions, departure point, cancellation conditions and final

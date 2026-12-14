@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { CarFront, Check, CreditCard, Luggage, MapPin } from "lucide-react";
@@ -37,7 +38,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="mt-12 scroll-mt-24">
       <h2 id={`${id}-h`} className="text-2xl font-bold leading-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       <div className="mt-4 space-y-4 leading-relaxed">{children}</div>
     </section>
@@ -61,7 +62,7 @@ function RentalTable({
       tabIndex={0}
     >
       <table className="min-w-[640px] w-full text-left text-base leading-relaxed">
-        <caption className="sr-only">{caption}</caption>
+        <caption className="sr-only">{pageTitleCase(caption)}</caption>
         <thead className="bg-secondary/70">
           <tr>
             {headers.map((h) => (
@@ -186,8 +187,8 @@ export function CarRentalGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <h3 className="flex items-center gap-2 text-xl font-semibold">
-                <CarFront className="h-5 w-5 shrink-0 text-primary" aria-hidden />A branch in the
-                city
+                <CarFront className="h-5 w-5 shrink-0 text-primary" aria-hidden />A Branch in the
+                City
               </h3>
               <p className="mt-3">
                 If you're spending a few days in Tel Aviv, Jerusalem or another city first, consider
@@ -320,7 +321,7 @@ export function CarRentalGuide() {
           <div className="rounded-xl border bg-secondary/30 p-5">
             <h3 className="flex items-center gap-2 text-xl font-semibold">
               <Luggage className="h-5 w-5 shrink-0 text-primary" aria-hidden />
-              Leave room for people and luggage
+              Leave Room for People and Luggage
             </h3>
             <p className="mt-3">
               Choose a car with enough seats and luggage space. Check whether it has a manual or
@@ -376,7 +377,7 @@ export function CarRentalGuide() {
           </p>
           <div className="grid gap-4 lg:grid-cols-3">
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-xl font-semibold">Galilee and the lake</h3>
+              <h3 className="text-xl font-semibold">Galilee and the Lake</h3>
               <p className="mt-3">
                 Use the{" "}
                 <Link to="/attractions/sea-of-galilee/" className={inline}>
@@ -412,7 +413,7 @@ export function CarRentalGuide() {
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
-              <h3 className="text-xl font-semibold">The Mediterranean coast</h3>
+              <h3 className="text-xl font-semibold">The Mediterranean Coast</h3>
               <p className="mt-3">
                 Consider{" "}
                 <Link to="/attractions/caesarea/" className={inline}>
@@ -439,7 +440,7 @@ export function CarRentalGuide() {
               { title: "At return", items: rentalChecklists.return },
             ].map(({ title, items }) => (
               <div key={title} className="rounded-xl border bg-card p-5">
-                <h3 className="text-xl font-semibold">{title}</h3>
+                <h3 className="text-xl font-semibold">{pageTitleCase(title)}</h3>
                 <ul className="mt-4 space-y-3">
                   {items.map((item) => (
                     <li key={item} className="flex gap-3">
@@ -457,7 +458,7 @@ export function CarRentalGuide() {
           className="mt-10 rounded-xl border border-primary/20 bg-secondary/40 p-5 leading-relaxed"
           aria-label="A private driver alternative"
         >
-          <h2 className="text-xl font-semibold">Prefer to leave the driving to me?</h2>
+          <h2 className="text-xl font-semibold">Prefer to Leave the Driving to Me?</h2>
           <p className="mt-3">
             I can help you plan a private journey with a route and pace that suit your group. Tell
             me about your plans using the form below.

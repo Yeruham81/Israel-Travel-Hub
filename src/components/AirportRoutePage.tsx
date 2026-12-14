@@ -282,7 +282,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
             />
           }
         >
-          <p className="eyebrow">Private airport transfer · TLV</p>
+          <p className="eyebrow">Private Airport Transfer · TLV</p>
           <h1 className="guide-page-title mt-3">{pageTitleCase(guide.title)}</h1>
           <p data-guide-intro className="mt-4 text-lg leading-relaxed text-muted-foreground">
             {guide.intro}
@@ -336,7 +336,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
 
       <section id="journey-details" aria-labelledby="journey-h" className="mt-9 scroll-mt-24">
         <h2 id="journey-h" className="text-2xl font-semibold">
-          Private transfer to {guide.city}
+          Private Transfer to {guide.city}
         </h2>
         <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted-foreground">
           I'll arrange a vehicle for your group and luggage, and agree on where to meet you at the
@@ -349,7 +349,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
               <div key={benefit.title} className="min-w-0 px-0.5 text-center sm:px-2 lg:px-3">
                 <Icon className="mx-auto size-5 text-primary sm:size-6" aria-hidden />
                 <h3 className="mt-2 text-xs font-semibold leading-snug sm:text-sm">
-                  {benefit.title}
+                  {pageTitleCase(benefit.title)}
                 </h3>
                 <p className="mt-1 hidden text-xs leading-relaxed text-muted-foreground sm:block">
                   {benefit.text}
@@ -370,19 +370,19 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
           before your flight.
         </p>
         <div className="mt-5 max-w-4xl">
-          <h3 className="text-lg font-semibold">{guide.journeyTitle}</h3>
+          <h3 className="text-lg font-semibold">{pageTitleCase(guide.journeyTitle)}</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{guide.journeyText}</p>
         </div>
       </section>
 
       <section id="drop-off" aria-labelledby="dropoff-h" className="mt-9 scroll-mt-24">
         <h2 id="dropoff-h" className="text-2xl font-semibold">
-          {guide.areasTitle}
+          {pageTitleCase(guide.areasTitle)}
         </h2>
         <div className="mt-4 grid gap-3 md:grid-cols-3">
           {guide.areas.map((area) => (
             <article key={area.title} className="rounded-xl border bg-card p-4">
-              <h3 className="text-base font-semibold leading-snug">{area.title}</h3>
+              <h3 className="text-base font-semibold leading-snug">{pageTitleCase(area.title)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{area.text}</p>
             </article>
           ))}
@@ -391,7 +391,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
           className="mt-3 rounded-xl border-l-4 border-primary bg-secondary/30 px-4 py-3"
           aria-label="Practical example"
         >
-          <h3 className="text-base font-semibold">{guide.example.title}</h3>
+          <h3 className="text-base font-semibold">{pageTitleCase(guide.example.title)}</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             {guide.example.situation} {guide.example.response}
           </p>
@@ -402,7 +402,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
 
       <section id="before-booking" aria-labelledby="checklist-h" className="mx-auto mt-7 max-w-4xl">
         <h2 id="checklist-h" className="text-xl font-semibold">
-          Before booking your transfer
+          Before Booking Your Transfer
         </h2>
         <ul
           className="mt-3 grid gap-x-5 gap-y-2 rounded-xl border bg-card p-4 text-sm sm:grid-cols-2"
@@ -437,7 +437,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
 
       <section id="related-travel-guides" aria-labelledby="related-guides-h" className="mt-9">
         <h2 id="related-guides-h" className="text-2xl font-semibold">
-          Plan your arrival and stay
+          Plan Your Arrival and Stay
         </h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {relatedCards.map((card) => (
@@ -472,7 +472,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
       </section>
       <section id="other-routes" aria-labelledby="other-routes-h" className="mt-9">
         <h2 id="other-routes-h" className="text-xl font-semibold">
-          Other airport transfer destinations
+          Other Airport Transfer Destinations
         </h2>
         <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {airportTransferRoutes

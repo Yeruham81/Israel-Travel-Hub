@@ -23,7 +23,7 @@ export function GetYourGuideCityWidget({
       aria-label={`More things to do in ${config.name}`}
       data-testid={`gyg-city-widget-${city}`}
     >
-      <h4 className="font-semibold text-primary">More things to do in {config.name}</h4>
+      <h4 className="font-semibold text-primary">More Things to Do in {config.name}</h4>
       <div
         className="mt-3 min-w-0 max-w-full overflow-hidden"
         role="group"

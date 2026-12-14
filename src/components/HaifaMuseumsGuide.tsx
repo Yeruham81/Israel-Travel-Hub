@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { ConsentIframe } from "@/components/ConsentIframe";
@@ -100,7 +101,7 @@ function SectionHeading({ id, title, intro }: { id: string; title: string; intro
   return (
     <div className="mb-5">
       <h2 id={id + "-heading"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -314,7 +315,7 @@ function MuseumMap() {
       className="mt-7 overflow-hidden rounded-xl border bg-card"
     >
       <div className="p-4">
-        <h3 className="text-lg font-semibold">Museums on the map</h3>
+        <h3 className="text-lg font-semibold">Museums on the Map</h3>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label htmlFor="haifa-museum-map-select" className="min-w-0 flex-1 text-sm font-semibold">
             Focus on a museum
@@ -471,7 +472,7 @@ export function HaifaMuseumsGuide() {
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
           aria-label="My quick recommendation"
         >
-          <h2 className="text-xl font-bold">Where I'd start</h2>
+          <h2 className="text-xl font-bold">Where I'd Start</h2>
           <p className="mt-2 leading-relaxed">
             For an engaging family visit, choose{" "}
             <a href="#museum-madatech" className="font-semibold text-primary hover:underline">
@@ -543,7 +544,7 @@ export function HaifaMuseumsGuide() {
           >
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
               <caption className="sr-only">
-                Ten Haifa museums compared by location, subject, price, opening days and booking
+                Ten Haifa Museums Compared by Location, Subject, Price, Opening Days and Booking
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -652,7 +653,7 @@ export function HaifaMuseumsGuide() {
             </section>
           ))}
           <div className="mt-8 rounded-xl border bg-card p-4">
-            <h3 className="text-lg font-semibold">Other cultural places worth knowing about</h3>
+            <h3 className="text-lg font-semibold">Other Cultural Places Worth Knowing About</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               These are not regular museum stops I would plan without extra checking, but they may
               interest visitors with more time.
@@ -715,7 +716,7 @@ export function HaifaMuseumsGuide() {
                 href={item.href}
                 className="rounded-xl border bg-card p-4 hover:border-primary/40 hover:bg-secondary/25"
               >
-                <h3 className="font-bold text-primary">{item.label}</h3>
+                <h3 className="font-bold text-primary">{pageTitleCase(item.label)}</h3>
                 <p className="mt-2 text-sm leading-relaxed">{item.text}</p>
               </a>
             ))}
@@ -768,7 +769,7 @@ export function HaifaMuseumsGuide() {
                 <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                   {route.time}
                 </p>
-                <h3 className="mt-1 text-lg font-bold">{route.title}</h3>
+                <h3 className="mt-1 text-lg font-bold">{pageTitleCase(route.title)}</h3>
                 <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed">
                   {route.steps.map((step) => (
                     <li key={step}>{step}</li>
@@ -783,7 +784,7 @@ export function HaifaMuseumsGuide() {
           <SectionHeading id="practical" title="My practical museum-planning tips" />
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Tickets & combinations</h3>
+              <h3 className="font-bold">Tickets & Combinations</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 The municipal{" "}
                 <OfficialLink href="https://www.hms.org.il/eng/Bundle_ticket">
@@ -794,14 +795,14 @@ export function HaifaMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Haifa's hills & transport</h3>
+              <h3 className="font-bold">Haifa's Hills & Transport</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Haifa is a hilly city. Buses, taxis and the Carmelit make travelling between
                 neighborhoods easier.
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Weekends & Jewish holidays</h3>
+              <h3 className="font-bold">Weekends & Jewish Holidays</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Some municipal museums open on Saturdays, while the Railway Museum and naval museum
                 typically do not.{" "}
@@ -815,7 +816,7 @@ export function HaifaMuseumsGuide() {
               </p>
             </div>
             <div className="rounded-xl border p-5">
-              <h3 className="font-bold">Accessibility & cruise visitors</h3>
+              <h3 className="font-bold">Accessibility & Cruise Visitors</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Historic homes and vessels may involve stairs or restricted access. Cruise
                 passengers should allow plenty of time to return to their ship. Check the actual

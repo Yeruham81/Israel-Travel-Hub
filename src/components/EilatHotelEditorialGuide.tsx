@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { eilatStaySrcSet } from "@/lib/eilat-stay-variants";
 import { Link, type LinkProps } from "@tanstack/react-router";
@@ -209,7 +210,7 @@ export function EilatHotelEditorialGuide() {
                   />
                   <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
                     <h3 className="text-sm font-bold leading-snug text-foreground sm:text-lg">
-                      {group.title}
+                      {pageTitleCase(group.title)}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {group.teaser}
@@ -236,9 +237,9 @@ export function EilatHotelEditorialGuide() {
           />
         </Section>
         <section id="hotels" className="mt-14 scroll-mt-32" aria-labelledby="hotels-h">
-          <p className="eyebrow">My selected places to stay</p>
+          <p className="eyebrow">My Selected Places to Stay</p>
           <h2 id="hotels-h" className="mt-2 text-3xl">
-            Recommended hotels by travel style
+            Recommended Hotels by Travel Style
           </h2>
           {eilatEditorialGroups.map((group) => {
             const category = eilatCategoryGuides.find((item) => item.id === group.id);
@@ -253,7 +254,7 @@ export function EilatHotelEditorialGuide() {
                 aria-labelledby={"group-" + group.id + "-h"}
               >
                 <h3 id={"group-" + group.id + "-h"} className="text-2xl font-semibold sm:text-3xl">
-                  {group.title}
+                  {pageTitleCase(group.title)}
                 </h3>
                 <p className="mt-3 max-w-4xl leading-relaxed">{group.advice}</p>
                 {category && (
@@ -306,7 +307,7 @@ export function EilatHotelEditorialGuide() {
             );
           })}
           <aside className="mt-3 flex flex-col items-start gap-3 rounded-2xl border bg-secondary/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <h3 className="text-lg font-semibold">Looking for more hotels in Eilat?</h3>
+            <h3 className="text-lg font-semibold">Looking for More Hotels in Eilat?</h3>
             <StayBrowseLink
               link={linksForPage("stay-eilat-browse")[0]}
               pageId={pageId}
@@ -333,7 +334,7 @@ export function EilatHotelEditorialGuide() {
             ))}
           </div>
 
-          <h3 className="mt-8 text-xl font-semibold">Arriving in Eilat and exploring the region</h3>
+          <h3 className="mt-8 text-xl font-semibold">Arriving in Eilat and Exploring the Region</h3>
           <p>
             Ramon Airport is north of the city. Buses and taxis connect the airport with Eilat;
             allow a little longer if your hotel is on the southern coast.

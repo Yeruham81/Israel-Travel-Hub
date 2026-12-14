@@ -1,3 +1,4 @@
+import { pageTitleCase } from "@/lib/page-title-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { ConsentIframe } from "@/components/ConsentIframe";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
@@ -201,7 +202,7 @@ function Heading({ id, title, intro }: { id: string; title: string; intro?: stri
   return (
     <div className="mb-5">
       <h2 id={id + "-h"} className="text-2xl font-bold tracking-tight sm:text-3xl">
-        {title}
+        {pageTitleCase(title)}
       </h2>
       {intro && <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">{intro}</p>}
     </div>
@@ -340,7 +341,7 @@ export function TelAvivBeachesGuide() {
           aria-label="My quick beach recommendation"
           className="mt-8 rounded-xl border border-primary/20 bg-secondary/40 p-5 sm:p-6"
         >
-          <h2 className="text-xl font-bold">Where I'd start</h2>
+          <h2 className="text-xl font-bold">Where I'd Start</h2>
           <p className="mt-2 leading-relaxed">
             For a first visit, I'd choose{" "}
             <a className={detailLink} href="#beach-gordon">
@@ -414,7 +415,7 @@ export function TelAvivBeachesGuide() {
           >
             <table className="w-full min-w-[540px] table-fixed border-collapse text-left text-sm">
               <caption className="sr-only">
-                Tel Aviv municipal beaches: location, reason to visit and facilities
+                Tel Aviv Municipal Beaches: Location, Reason to Visit and Facilities
               </caption>
               <thead className="bg-secondary/60">
                 <tr>
@@ -580,7 +581,7 @@ export function TelAvivBeachesGuide() {
               ],
             ].map(([title, desc]) => (
               <div key={title} className="rounded-xl border bg-card p-4">
-                <h3 className="font-bold">{title}</h3>
+                <h3 className="font-bold">{pageTitleCase(title)}</h3>
                 <p className="mt-1 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -604,7 +605,7 @@ export function TelAvivBeachesGuide() {
           <div className="grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border bg-card p-5">
               <ShieldCheck aria-hidden="true" className="mb-2 h-5 w-5 text-primary" />
-              <h3 className="font-bold">Swimming and lifeguards</h3>
+              <h3 className="font-bold">Swimming and Lifeguards</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Swim only in a declared bathing zone when lifeguards are on duty. White flag:
                 bathing permitted; red: dangerous conditions, follow lifeguard instructions; black:
@@ -614,7 +615,7 @@ export function TelAvivBeachesGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Umbrella aria-hidden="true" className="mb-2 h-5 w-5 text-primary" />
-              <h3 className="font-bold">Facilities and costs</h3>
+              <h3 className="font-bold">Facilities and Costs</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Public beach entry is free. Reported standard 2026 visitor rental prices:{" "}
                 <OfficialLink href={officialBeachPrices}>municipal rental information</OfficialLink>
@@ -627,7 +628,7 @@ export function TelAvivBeachesGuide() {
                 tabIndex={0}
               >
                 <table className="w-full text-sm">
-                  <caption className="sr-only">Reported 2026 beach equipment prices</caption>
+                  <caption className="sr-only">Reported 2026 Beach Equipment Prices</caption>
                   <tbody>
                     {[
                       ["Beach chair", "₪12"],
@@ -654,7 +655,7 @@ export function TelAvivBeachesGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Accessibility aria-hidden="true" className="mb-2 h-5 w-5 text-primary" />
-              <h3 className="font-bold">Accessible visits</h3>
+              <h3 className="font-bold">Accessible Visits</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 South Tzuk, Metzitzim and Charles Clore list accessible paths, shade, toilets and
                 water-access chairs. Check the{" "}
@@ -666,7 +667,7 @@ export function TelAvivBeachesGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Dog aria-hidden="true" className="mb-2 h-5 w-5 text-primary" />
-              <h3 className="font-bold">Bringing a dog</h3>
+              <h3 className="font-bold">Bringing a Dog</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Signed off-leash areas: north of Hilton bathing beach, south of Tel Baruch’s
                 kite-surfing zone, and south of the declared bathing areas at Charles Clore and
@@ -675,7 +676,7 @@ export function TelAvivBeachesGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <Waves aria-hidden="true" className="mb-2 h-5 w-5 text-primary" />
-              <h3 className="font-bold">Surfing and other water sports</h3>
+              <h3 className="font-bold">Surfing and Other Water Sports</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Hilton, Charles Clore and some northern areas have water-sport zones. Use the
                 designated area for your activity and check the posted rules before surfing near a
@@ -686,7 +687,7 @@ export function TelAvivBeachesGuide() {
             </div>
             <div className="rounded-xl border bg-card p-5">
               <CalendarDays aria-hidden="true" className="mb-2 h-5 w-5 text-primary" />
-              <h3 className="font-bold">Religious beach and special dates</h3>
+              <h3 className="font-bold">Religious Beach and Special Dates</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Nordau has separate men's and women's bathing days during the season.{" "}
                 <Link

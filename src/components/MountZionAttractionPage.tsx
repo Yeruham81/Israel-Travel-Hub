@@ -223,7 +223,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
       >
         <table className="w-full min-w-[790px] border-collapse text-left text-sm">
           <caption className="sr-only">
-            Opening hours, admission and visitor notes for seven Mount Zion sites
+            Opening Hours, Admission and Visitor Notes for Seven Mount Zion Sites
           </caption>
           <thead className="bg-secondary/60">
             <tr>
@@ -276,7 +276,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
         data-testid="mount-zion-accessibility"
       >
         <h3 className="font-serif text-xl font-semibold">
-          Accessibility and practical considerations
+          Accessibility and Practical Considerations
         </h3>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed sm:text-base">
           <li>
@@ -388,7 +388,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <BusFront className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">Public buses</h3>
+            <h3 className="font-semibold">Public Buses</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Bus 38 serves Mount Zion/Ma’ale HaShalom and Zion Gate/Habad; bus 2 also serves the Zion
@@ -407,7 +407,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <div className="flex items-center gap-2">
             <CarFront className="h-5 w-5 text-primary" aria-hidden="true" />
-            <h3 className="font-semibold">Taxi or private driver</h3>
+            <h3 className="font-semibold">Taxi or Private Driver</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Arrange a drop-off on a road near Zion Gate for the central circuit. For St Peter in
@@ -436,7 +436,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
       <div className="grid gap-3 md:grid-cols-3" data-testid="mount-zion-visit-choices">
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">45–60 minutes</p>
-          <h3 className="mt-2 text-lg font-semibold">The main landmarks</h3>
+          <h3 className="mt-2 text-lg font-semibold">The Main Landmarks</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Start at Zion Gate, visit the Upper Room and continue downstairs to David’s Tomb. A good
             choice for a short visit.
@@ -444,7 +444,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
         </article>
         <article className="rounded-xl border bg-card p-4">
           <p className="text-xs font-bold uppercase tracking-wide text-primary">1.5–2 hours</p>
-          <h3 className="mt-2 text-lg font-semibold">The central Mount Zion circuit</h3>
+          <h3 className="mt-2 text-lg font-semibold">The Central Mount Zion Circuit</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Add Dormition Abbey, its mosaics and crypt, and the Chamber of the Holocaust when open.
           </p>
@@ -453,7 +453,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
           <p className="text-xs font-bold uppercase tracking-wide text-primary">
             2.5–3 hours or longer
           </p>
-          <h3 className="mt-2 text-lg font-semibold">A longer history or pilgrimage visit</h3>
+          <h3 className="mt-2 text-lg font-semibold">A Longer History or Pilgrimage Visit</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Explore the central sites, then continue to St Peter in Gallicantu or Oskar Schindler’s
             grave on the lower hillside.
@@ -461,7 +461,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
         </article>
       </div>
       <MountZionMap />
-      <h3 className="pt-3 text-xl font-semibold">Two suggested walking routes</h3>
+      <h3 className="pt-3 text-xl font-semibold">Two Suggested Walking Routes</h3>
       <div className="grid gap-3 md:grid-cols-2" data-testid="mount-zion-walking-routes">
         {mountZionEditorialUpdate.routes.map((route) => (
           <article key={route.name} className="rounded-xl border bg-card p-4 sm:p-5">
@@ -481,7 +481,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
         className="rounded-xl border bg-card p-4 sm:p-5"
         data-testid="mount-zion-walking-connections"
       >
-        <h3 className="font-serif text-xl font-semibold">Walking connections</h3>
+        <h3 className="font-serif text-xl font-semibold">Walking Connections</h3>
         <ul className="mt-3 grid list-none gap-3 p-0 sm:grid-cols-3">
           {walkingLegs.map((leg) => (
             <li key={leg.href} className="list-none rounded-lg border bg-secondary/20 p-3">
