@@ -366,7 +366,7 @@ function PhotoCard({ c }: { c: Card }) {
         decoding="async"
         width={720}
         height={480}
-        className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105 xl:aspect-[6/5]"
+        className="aspect-[8/5] w-full object-cover transition-transform duration-500 group-hover:scale-105 xl:aspect-[4/3]"
       />
       <span
         className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] font-serif text-base font-semibold leading-tight text-white sm:bottom-3 sm:left-3 sm:text-lg"
