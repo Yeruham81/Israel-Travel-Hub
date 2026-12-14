@@ -11,3 +11,13 @@ test('scope defaults to current and deduplicates pages',()=>{
   assert.deepEqual(scope('all'),['/','/a/','/b/']);
   assert.deepEqual(scope('selected',['/b/']),['/','/b/']);
 });
+
+test('blocked saves explain why, without blocking a fresh valid change',()=>{
+  const state={saving:false,busy:false,draft:null,pending:1,reloadRequired:false};
+  const blocked=(patch)=>context.contentSaveBlocked({...state,...patch});
+  assert.equal(blocked({}),'');
+  assert.match(blocked({draft:{branch:'saved'}}),/Finish publishing it or close/);
+  assert.match(blocked({busy:true}),/operation is running/);
+  assert.match(blocked({pending:0}),/Confirm a local change/);
+  assert.match(blocked({reloadRequired:true}),/Reload updated content/);
+});
