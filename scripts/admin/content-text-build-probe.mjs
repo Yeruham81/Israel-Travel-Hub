@@ -38,7 +38,24 @@ async function structures(pages) {
 }
 
 const index = await buildTextIndex(root, commit);
-if (mode === "--request") {
+if (mode === "--request-eilat") {
+  const matches = index.pages[overridePage]
+    .map((item, id) => ({ item, id }))
+    .filter(({ item }) => item[0] === overrideOriginal && item[2] === "main");
+  if (matches.length !== 1) throw new Error("Expected the actual Eilat draft occurrence");
+  const changes = [
+    {
+      page: overridePage,
+      id: matches[0].id,
+      original: overrideOriginal,
+      replacement: overrideReplacement,
+    },
+  ];
+  await writeFile(capture, JSON.stringify({ version: 1, baseCommit: commit, changes }), {
+    mode: 0o600,
+  });
+  console.log("Prepared exact Eilat draft request");
+} else if (mode === "--request") {
   const inventory = await buildContentSourceInventory();
   const entry = inventory.pages.find((item) => item.path === page);
   if (!entry) throw new Error("Probe page missing");
