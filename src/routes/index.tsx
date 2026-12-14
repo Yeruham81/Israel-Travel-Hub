@@ -2,6 +2,7 @@ import { PageUpdated } from "@/components/PageUpdated";
 import { HeavyPictureSource, HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { eilatSite } from "@/data/eilatSite";
+import { caesareaSite } from "@/data/caesareaSite";
 import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import benGurionApronPhoto from "@/assets/airport-transfers/airport.webp";
 import benGurionApronPhotoMobile from "@/assets/airport-transfers/airport-mobile.webp";
@@ -116,10 +117,7 @@ export const accommodationDestinationCards: Card[] = [
     label: "Eilat",
     text: "Red Sea resorts & all-inclusive hotels",
     to: "/accommodation/eilat/",
-    img: {
-      src: "/images/attractions/eilat-at-dusk.webp",
-      alt: "Eilat marina and surrounding resort hotels at dusk",
-    },
+    img: eilatSite.hero,
   },
 ];
 
@@ -323,7 +321,7 @@ export const services: Service[] = [
           alt: "Churches and historic sites on the Mount of Olives in Jerusalem",
         },
       },
-      { label: "Eilat", to: "/attractions/eilat/", img: eilatSite.hero },
+      { label: "Caesarea", to: "/attractions/caesarea/", img: caesareaSite.hero },
     ],
     hub: { label: "Explore all attractions & experiences", to: "/attractions/" },
   },
