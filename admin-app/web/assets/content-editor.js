@@ -45,17 +45,19 @@ function initContentEditor(root) {
     panel.hidden = !data;
     get('publish').hidden = !data?.ready || recent(publishRequested);
     get('publish-retry').hidden = !data?.retry || recent(publishRequested);
+    get('final-retry').hidden = !data?.retry_final || recent(publishRequested);
     get('live-link').hidden = !data?.published;
     if (!data) { output.textContent = ''; return; }
     const describe = run => !run || run.status === 'not_found' ? 'waiting' : run.status === 'completed' ? run.conclusion : run.status;
     const lines = ['Final checks: '+describe(data.final)];
     if (data.published) lines.push('Published successfully. Reload to view updated content and history.');
     else if (data.merged) lines.push('Changes merged into MAIN.', 'Production validation: '+describe(data.production), 'Deployment: '+describe(data.deploy));
-    else if (data.requested || recent(publishRequested) || active(data.publish)) lines.push('Publication requested. No live change confirmed yet.');
+    else if (data.requested || recent(publishRequested) || active(data.publish)) lines.push('Request submitted. No live change confirmed yet.');
     else if (data.ready) lines.push('Ready to publish.');
     else if (!data.fresh) lines.push('Draft is stale. Reload after deployment and create a new draft.');
     else if (data.publish?.status === 'completed') lines.push('Publication result: '+data.publish.conclusion);
     if (data.retry) lines.push('Production publication can be retried.');
+    if (data.retry_final) lines.push('Final checks did not pass. Retry checks before publication.');
     output.textContent = lines.join(' ');
     if (data.merged || data.published) get('validation-status').textContent = 'Draft validated and merged.';
   }
@@ -81,22 +83,23 @@ function initContentEditor(root) {
   }
   get('approve')?.addEventListener('click',requestReview);
   async function publishChanges(retry) {
-    if (!draft || busy() || !publication?.head || recent(publishRequested) || !(retry ? publication.retry : publication.ready)) return;
-    if (!window.confirm(retry ? 'Retry validation and deployment of the merged changes?' : 'Publish the verified text changes to the live website?')) return;
+    if (!draft || busy() || !publication?.head || recent(publishRequested) || !(retry === 'final' ? publication.retry_final : retry ? publication.retry : publication.ready)) return;
+    if (!window.confirm(retry === 'final' ? 'Retry the final content checks? No publication will occur.' : retry ? 'Retry validation and deployment of the merged changes?' : 'Publish the verified text changes to the live website?')) return;
     publishing = true;
-    get('publish').disabled = true; get('publish-retry').disabled = true;
+    get('publish').disabled = true; get('publish-retry').disabled = true; get('final-retry').disabled = true;
     try {
       const body = new URLSearchParams({...draft,action:'publish_content_review',csrf:root.dataset.csrf,
-        review_sha:publication.head,confirm:'publish',retry:retry?'1':'0'});
+        review_sha:publication.head,confirm:'publish',retry:retry==='final'?'final':retry?'1':'0'});
       const response = await fetch('/admin/?page=content',{method:'POST',body,credentials:'same-origin',cache:'no-store',redirect:'error'});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Publication request not confirmed.');
       publishRequested = Date.now(); showPublication(data);
     } catch (error) { get('publication-status').textContent = error.message; }
-    finally { publishing = false; get('publish').disabled = false; get('publish-retry').disabled = false; schedule(); }
+    finally { publishing = false; get('publish').disabled = false; get('publish-retry').disabled = false; get('final-retry').disabled = false; schedule(); }
   }
   get('publish')?.addEventListener('click',()=>publishChanges(false));
   get('publish-retry')?.addEventListener('click',()=>publishChanges(true));
+  get('final-retry')?.addEventListener('click',()=>publishChanges('final'));
   function setDraft(branch, draftCommit) {
     if (!/^content-draft\/[a-f0-9]{32}$/.test(branch) || !/^[a-f0-9]{40}$/.test(draftCommit)) return;
     draft = {branch,draft_commit:draftCommit};

@@ -160,9 +160,10 @@ jobs:
           [[ "$(git rev-parse FETCH_HEAD)" == "$REVIEW_SHA" ]]
           [[ "$(git rev-list --parents -n 1 "$REVIEW_SHA")" == "$REVIEW_SHA $GITHUB_SHA" ]]
           [[ "$(git rev-parse "$REVIEW_SHA^{tree}")" == "$(git write-tree)" ]]
-          gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json headRefOid,baseRefOid,isDraft |
-            jq -e --arg sha "$REVIEW_SHA" --arg base "$GITHUB_SHA" '
-              length == 1 and .[0].headRefOid == $sha and .[0].baseRefOid == $base and .[0].isDraft == false'
+          gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=${GITHUB_REPOSITORY_OWNER}:$branch" -f base=main |
+            jq -e --arg sha "$REVIEW_SHA" --arg base "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" '
+              length == 1 and .[0].head.sha == $sha and .[0].base.sha == $base and
+              .[0].head.repo.full_name == $repo and .[0].draft == false'
           [[ "$(git ls-remote origin refs/heads/main | cut -f 1)" == "$GITHUB_SHA" ]]
           [[ "$(git ls-remote origin "refs/heads/$DRAFT_BRANCH" | cut -f 1)" == "$DRAFT_SHA" ]]
           [[ "$(git ls-remote origin "refs/heads/$branch" | cut -f 1)" == "$REVIEW_SHA" ]]

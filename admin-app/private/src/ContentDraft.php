@@ -308,7 +308,8 @@ function content_publication_run(array $response,string $sha,string $branch,stri
     usort($runs,static fn($a,$b)=>$b['id']<=>$a['id']);
     if (!$runs) return ['status'=>'not_found','conclusion'=>null,'run_id'=>null];
     $run=$runs[0];
-    return ['status'=>$run['status']??'unknown','conclusion'=>$run['conclusion']??null,'run_id'=>$run['id']];
+    return ['status'=>$run['status']??'unknown','conclusion'=>$run['conclusion']??null,'run_id'=>$run['id'],
+        'updated_at'=>is_string($run['updated_at']??null)?$run['updated_at']:null];
 }
 
 function content_publication_passed(array $run): bool {
@@ -321,7 +322,7 @@ function content_publication_state(array $identity,callable $request,callable $d
     $live=$deployed();
     $review=content_review_status($identity,$request);
     $result=['fresh'=>$main===$identity['base']&&$live===$identity['base'],'ready'=>false,'merged'=>false,
-        'published'=>false,'retry'=>false,'review'=>$review,'head'=>null,'final'=>null,'publish'=>null,'production'=>null,'deploy'=>null];
+        'published'=>false,'retry'=>false,'retry_final'=>false,'review'=>$review,'head'=>null,'final'=>null,'publish'=>null,'production'=>null,'deploy'=>null];
     if (!content_publication_passed($review)) return $result;
     $branch='content-review/'.substr($identity['branch'],strlen('content-draft/'));
     $ref=$request('GET','/git/ref/heads/'.$branch);
@@ -339,6 +340,7 @@ function content_publication_state(array $identity,callable $request,callable $d
     $result['merged']=$main===$head;
     $result['published']=$live===$head;
     $result['ready']=$result['fresh']&&content_publication_passed($final)&&content_draft_retryable($publish);
+    $result['retry_final']=$result['fresh']&&$final['status']==='completed'&&$final['conclusion']!=='success'&&content_draft_retryable($publish);
     if ($result['merged']||$result['published']) {
         $production=content_publication_run($request('GET','/actions/workflows/full-project-validation.yml/runs?branch=main&event=workflow_dispatch&per_page=100'),
             $head,'main','workflow_dispatch','Content publication '.$head);
@@ -348,7 +350,11 @@ function content_publication_state(array $identity,callable $request,callable $d
         // Recover a failed post-merge dispatch or deployment by repeating the exact MAIN validation.
         $result['retry']=$result['merged']&&!$result['published']&&$publish['status']==='completed'&&
             content_publication_passed($final)&&(content_draft_retryable($production)||
-            (content_publication_passed($production)&&$deployment['status']==='completed'&&$deployment['conclusion']!=='success'));
+            (content_publication_passed($production)&&(
+                ($deployment['status']==='completed'&&$deployment['conclusion']!=='success')||
+                ($deployment['status']==='not_found'&&strtotime($production['updated_at']??'')!==false&&
+                    strtotime($production['updated_at'])<time()-180)
+            )));
     }
     return $result;
 }
@@ -390,7 +396,12 @@ function content_publication_action(array $user,array $input,bool $dispatch): ne
             if (($input['confirm']??null)!=='publish') throw new RuntimeException('Explicit publication confirmation required.');
             if ((int)($_SESSION['content_publication_requested'][$key]??0)>time()-120)
                 throw new RuntimeException('Publication already requested. Refresh status.');
-            if (($input['retry']??null)==='1') {
+            if (($input['retry']??null)==='final') {
+                if (!$state['retry_final']||$head!==$state['head']) throw new RuntimeException('No safe final-check retry available.');
+                $validation=content_draft_validation($identity,false,$request,$deployed);
+                if (!$validation['fresh']||!content_publication_passed($validation)) throw new RuntimeException('Fresh successful draft validation required.');
+                $request('POST','/actions/workflows/full-project-validation.yml/dispatches',['ref'=>'content-review/'.substr($identity['branch'],strlen('content-draft/'))]);
+            } elseif (($input['retry']??null)==='1') {
                 if (!$state['retry']||$head!==$state['head']) throw new RuntimeException('No safe publication retry available.');
                 $request('POST','/actions/workflows/full-project-validation.yml/dispatches',['ref'=>'main','inputs'=>['publication_sha'=>$head]]);
             } else {
@@ -400,9 +411,9 @@ function content_publication_action(array $user,array $input,bool $dispatch): ne
             }
             $_SESSION['content_publication_requested']=array_filter($_SESSION['content_publication_requested']??[],static fn($at)=>is_int($at)&&$at>time()-600);
             $_SESSION['content_publication_requested'][$key]=time();
-            audit_best_effort((int)$user['id'],'content_publication_requested','content',$key,['review_sha'=>$head,'retry'=>($input['retry']??null)==='1']);
+            audit_best_effort((int)$user['id'],'content_publication_requested','content',$key,['review_sha'=>$head,'retry'=>in_array($input['retry']??null,['1','final'],true)]);
             $state['requested']=true;
-            $state['ready']=false;$state['retry']=false;
+            $state['ready']=false;$state['retry']=false;$state['retry_final']=false;
         }
         echo json_encode($state,JSON_THROW_ON_ERROR);
     } catch (RuntimeException|\\JsonException $e) {

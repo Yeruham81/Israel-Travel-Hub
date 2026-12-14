@@ -125,6 +125,7 @@ function render_content_text(array $user,string $page,string $private,string $ro
             <p role="status" data-text-publication-status></p>
             <button type="button" class="primary" data-text-publish hidden>Publish changes</button>
             <button type="button" data-text-publish-retry hidden>Retry publication</button>
+            <button type="button" data-text-final-retry hidden>Retry final checks</button>
             <a data-text-live-link hidden href="<?=escape($page)?>" target="_blank" rel="noopener noreferrer">View published page</a>
           </section>
         </section>

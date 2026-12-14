@@ -215,3 +215,35 @@ foreach ([
     check($rejected,'Stale or unverified publication rejected');
 }
 echo "Publication plan checks passed\n";
+
+$mainNow=$sha;$liveNow=$sha;$finalConclusion='success';$publishedRun=[];
+$mockPublication=static function(string $method,string $endpoint,?array $body=null) use (&$mainNow,&$finalConclusion,&$publishedRun,$identity,$id,$newTree,$reviewRun,$finalRun,$sha):array {
+    if ($method!=='GET') throw new RuntimeException('Status must never write');
+    return match($endpoint) {
+        '/git/ref/heads/main'=>['object'=>['sha'=>$mainNow]],
+        '/actions/workflows/prepare-content-review.yml/runs?branch=main&event=workflow_dispatch&per_page=100'=>['workflow_runs'=>[$reviewRun]],
+        '/git/ref/heads/content-review/'.$id=>['ref'=>'refs/heads/content-review/'.$id,'object'=>['sha'=>$newTree]],
+        '/git/commits/'.$newTree=>['parents'=>[['sha'=>$sha]]],
+        '/actions/workflows/full-project-validation.yml/runs?branch=content-review%2F'.$id.'&event=workflow_dispatch&per_page=20'=>['workflow_runs'=>[array_replace($finalRun,['conclusion'=>$finalConclusion])]],
+        '/actions/workflows/publish-content-review.yml/runs?branch=main&event=workflow_dispatch&per_page=100'=>['workflow_runs'=>$publishedRun],
+        '/actions/workflows/full-project-validation.yml/runs?branch=main&event=workflow_dispatch&per_page=100'=>['workflow_runs'=>[]],
+        '/actions/workflows/deploy-hostinger-premium.yml/runs?branch=main&event=workflow_run&per_page=100'=>['workflow_runs'=>[]],
+        default=>throw new RuntimeException('Unexpected status endpoint '.$endpoint),
+    };
+};
+$deployedNow=static function() use (&$liveNow):string {return $liveNow;};
+$state=\ITH\Admin\content_publication_state($identity,$mockPublication,$deployedNow);
+check($state['ready']&&!$state['published'],'Exact fresh review is ready, not published');
+$finalConclusion='failure';
+$state=\ITH\Admin\content_publication_state($identity,$mockPublication,$deployedNow);
+check(!$state['ready']&&$state['retry_final'],'Failed final validation blocks publishing and permits retry');
+$finalConclusion='success';$mainNow=str_repeat('f',40);
+$state=\ITH\Admin\content_publication_state($identity,$mockPublication,$deployedNow);
+check(!$state['ready']&&!$state['fresh'],'Changed MAIN blocks stale publication');
+$mainNow=$newTree;
+$state=\ITH\Admin\content_publication_state($identity,$mockPublication,$deployedNow);
+check($state['merged']&&!$state['published'],'Merge is not equivalent to publication');
+$liveNow=$newTree;
+$state=\ITH\Admin\content_publication_state($identity,$mockPublication,$deployedNow);
+check($state['published']&&!$state['ready'],'Exact deployed revision confirms publication');
+echo "Publication state checks passed\n";
