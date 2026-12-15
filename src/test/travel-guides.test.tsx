@@ -455,7 +455,9 @@ describe("migrated practical guides", () => {
       );
       expect(container.querySelector('a[href*="israel-taxi.com"]')).toBeNull();
       expect(container.querySelector("a a")).toBeNull();
-      const related = screen.getByRole("region", { name: "Related practical guides" });
+      const related = screen.getByRole("region", {
+        name: id === "jerusalemDeadSea" ? "Related Practical Guides" : "Related practical guides",
+      });
       const relatedPhotos = [...related.querySelectorAll("li img")].map(
         (photo) => photo.getAttribute("src") || "",
       );

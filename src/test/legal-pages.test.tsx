@@ -40,11 +40,15 @@ describe("current legal documents", () => {
     expect(doc.querySelector(`a[href="mailto:${airportTransferContact.email}"]`)).not.toBeNull();
     const contents = doc.querySelectorAll('nav[aria-label="On this page"] a');
     expect(contents.length).toBeGreaterThan(0);
-    for (const [index, link] of Array.from(contents).entries()) {
+    const sections = Array.from(doc.querySelectorAll("main > article > section"));
+    expect(new Set(Array.from(contents, (link) => link.getAttribute("href")!.slice(1)))).toEqual(
+      new Set(sections.map((section) => section.id)),
+    );
+    for (const link of contents) {
       const id = link.getAttribute("href")!.slice(1);
-      const section = doc.getElementById(id);
-      expect(section, id).not.toBeNull();
-      const heading = section?.querySelector("h2")?.textContent;
+      const index = sections.findIndex((section) => section.id === id);
+      expect(index, id).toBeGreaterThanOrEqual(0);
+      const heading = sections[index]?.querySelector("h2")?.textContent;
       expect(heading).toBe(sectionHeadingText(`${index + 1}. ${link.textContent}`));
     }
     const head = await route.options.head?.({} as never);

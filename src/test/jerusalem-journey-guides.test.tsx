@@ -92,7 +92,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(rentalLink).not.toHaveAttribute("target");
     expect(rentalLink).not.toHaveAttribute("rel");
     expect(
-      screen.getByRole("heading", { name: /visit Bethlehem on Saturday or Sunday/ }),
+      screen.getByRole("heading", { name: "Can You Visit Bethlehem on Saturday or Sunday?" }),
     ).toBeInTheDocument();
     const localTaxi = container.querySelector("#private-taxi") as HTMLElement;
     expect(localTaxi.querySelector("p")).toHaveTextContent(
@@ -228,7 +228,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(cards.filter((card) => card.textContent?.includes("per person"))).toHaveLength(4);
     expect(
       screen.queryByRole("heading", {
-        name: /Bethlehem tickets, local visits and the correct return route/,
+        name: /Bethlehem tickets, local visits and the correct return route/i,
       }),
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId("journey-tour-card")).not.toBeInTheDocument();
