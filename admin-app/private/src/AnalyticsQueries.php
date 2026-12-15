@@ -9,14 +9,16 @@ use RuntimeException;
 function analytics_query_kinds(): array {
     return ['gsc-query-period'=>'Google queries','gsc-query-pages-period'=>'Google query pages','gsc-brand-period'=>'Google brand classification','bing-query-period'=>'Bing queries'];
 }
+function analytics_page_search_kind(): string { return 'gsc-page-period'; }
 function analytics_period_supported(string $kind): bool {
-    return isset(analytics_query_kinds()[$kind])||in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period'],true);
+    return $kind===analytics_page_search_kind()||isset(analytics_query_kinds()[$kind])||in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period'],true);
 }
 function analytics_period_provider(string $kind): string {
-    return $kind==='bing-query-period'?'bing':(($kind==='gsc-ai-detail-period'||isset(analytics_query_kinds()[$kind]))?'gsc':'ga4');
+    return $kind==='bing-query-period'?'bing':(($kind==='gsc-ai-detail-period'||$kind===analytics_page_search_kind()||isset(analytics_query_kinds()[$kind]))?'gsc':'ga4');
 }
 function analytics_query_spec(string $kind): array {
     return match($kind) {
+        'gsc-page-period'=>['searchPages',['page'],1000],
         'gsc-query-period'=>['queries',['query'],500],
         'gsc-query-pages-period'=>['queryPages',['query','page'],1000],
         'gsc-brand-period'=>['brand',['brandedClassification'],2],
@@ -44,7 +46,7 @@ function analytics_query_metrics(string $kind,array $payload): array {
     $rows=[];$seen=[];
     foreach ($r['rows'] as $row) {
         $d=$row['dimension']??null;$page=$row['page']??null;
-        if (!analytics_query_valid_label($d)||($kind==='gsc-brand-period'&&!in_array($d,['BRANDED','NON_BRANDED'],true))
+        if (!analytics_query_valid_label($d)||($kind==='gsc-page-period'&&!seo_page_path($d)&&!preg_match('/^\(withheld [1-9][0-9]{0,3}\)$/D',$d))||($kind==='gsc-brand-period'&&!in_array($d,['BRANDED','NON_BRANDED'],true))
             ||($kind==='gsc-query-pages-period'?(!is_string($page)||strlen($page)>160||!seo_page_path($page)):$page!==null)) throw new RuntimeException('invalid_metrics');
         $key=hash('sha256',json_encode([$d,$page],JSON_THROW_ON_ERROR));
         if (isset($seen[$key])) throw new RuntimeException('invalid_metrics');
@@ -67,7 +69,8 @@ function analytics_google_query_report(string $kind,string $property,string $fro
     [$name,$dimensions,$limit]=analytics_query_spec($kind);
     $zone='America/Los_Angeles';
     if ($kind==='gsc-brand-period'&&$from<'2026-02-21') return ['timezone'=>$zone,'metrics'=>null];
-    $pages=$kind==='gsc-query-pages-period';
+    $pageOnly=$kind==='gsc-page-period';
+    $pages=$kind==='gsc-query-pages-period'||$pageOnly;
     $body=['startDate'=>$from,'endDate'=>$to,'dimensions'=>$dimensions,'type'=>'web','scope'=>'overall',
         'aggregationType'=>$pages?'auto':'byProperty','dataState'=>'final','rowLimit'=>$limit];
     $response=$http('https://www.googleapis.com/webmasters/v3/sites/'.rawurlencode($property).'/searchAnalytics/query',
@@ -77,12 +80,18 @@ function analytics_google_query_report(string $kind,string $property,string $fro
         if (($response['responseAggregationType']??null)!==($pages?'byPage':'byProperty')||!is_array($raw)||!array_is_list($raw)||count($raw)>$limit||isset($response['error'])) throw new RuntimeException('invalid_metrics');
         if ($pages) $paths??=analytics_content_paths();
         $rows=[];
-        foreach ($raw as $row) {
+        $seenPages=[];
+        foreach ($raw as $i=>$row) {
             $keys=$row['keys']??null;
             if (!is_array($keys)||!array_is_list($keys)||count($keys)!==count($dimensions)||!analytics_query_valid_label($keys[0])) throw new RuntimeException('invalid_metrics');
             $m=analytics_metrics('gsc',array_intersect_key($row,array_flip(analytics_source('gsc'))));
             $item=['dimension'=>$keys[0],'metrics'=>$m];
-            if ($pages) {
+            if ($pageOnly) {
+                $path=analytics_gsc_ai_detail_label('pages',$keys[0],$paths);
+                if ($path!==null&&isset($seenPages[$path])) throw new RuntimeException('invalid_metrics');
+                if ($path!==null) $seenPages[$path]=true;
+                $item['dimension']=$path??'(withheld '.($i+1).')';
+            } elseif ($pages) {
                 if (!is_string($keys[1])) throw new RuntimeException('invalid_metrics');
                 $path=analytics_gsc_ai_detail_label('pages',$keys[1],$paths);
                 if ($path===null) continue;

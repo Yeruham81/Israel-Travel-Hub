@@ -4,6 +4,7 @@ namespace ITH\Admin;
 use PDO;
 use DateTimeImmutable;
 require_once __DIR__.'/SeoInventory.php';
+require_once __DIR__.'/AnalyticsContentGroups.php';
 
 function analytics_content_specs(): array {
     return ['pages'=>['pagePath',['screenPageViews','activeUsers','userEngagementDuration'],500],
@@ -135,15 +136,13 @@ function render_analytics_content(PDO $pdo,array $sources,string $from,string $t
     $r=$report['metrics']['reports']??[];
     ?><p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?> · GA4 report updated: <?=escape($report?israel_time($report['collected_at']):'not collected')?></p>
     <?php if (!$property): ?><p class="small-muted">Expanded GA4 collection is disabled. Stored enquiries remain available.</p><?php endif;
-    if ($section==='content'): ?>
+    if ($section==='content'):
+    render_analytics_content_groups($pdo,$sources,$from,$to,$compare,$now,$paths,$report,$previous,$inbox); ?>
     <div class="analytics-breakdown-grid"><?php
     render_analytics_content_table('Page performance',$r['pages']??null,['screenPageViews'=>'Views','activeUsers'=>'Active users','userEngagementDuration'=>'Engagement (seconds)'],$paths,$inbox['pages']);
     render_analytics_content_table('Landing pages',$r['landing']??null,['sessions'=>'Sessions','engagedSessions'=>'Engaged sessions'],$paths);
     render_analytics_content_table('GA4 lead events by page',$r['leadPages']??null,['eventCount'=>'Measured lead events'],$paths);
-    ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>Content groups · views</h2><a href="/admin/?page=seo">SEO</a></div>
-    <?php if (isset($r['pages'])): $groups=analytics_content_groups($r['pages'],$paths); ?><dl class="analytics-metrics"><?php foreach ($groups as $group=>$value): ?><div><dt><?=escape($group==='other'?'Other / withheld':seo_category_label($group))?></dt><dd><?=escape(number_format($value))?></dd></div><?php endforeach; ?></dl>
-    <p class="small-muted">Totals cover returned page rows only. Active users are not summed across pages.</p><?php else: ?><p class="report-no-data">No saved page report.</p><?php endif; ?></section>
-    <section class="panel analytics-breakdown"><h2>Stored enquiries by source page</h2><div class="table-scroll"><table><thead><tr><th>Page</th><th>Enquiries</th></tr></thead><tbody><?php foreach ($inbox['pages'] as $path=>$n): ?><tr><td><a href="<?=escape(SEO_PUBLIC_ORIGIN.$path)?>" target="_blank" rel="noopener"><?=escape($path)?></a></td><td><?=escape((string)$n)?></td></tr><?php endforeach; ?><tr><td>Unknown / outside current sitemap</td><td><?=escape((string)$inbox['unattributed'])?></td></tr></tbody></table></div></section></div>
+    ?><section class="panel analytics-breakdown"><h2>Stored enquiries by source page</h2><div class="table-scroll"><table><thead><tr><th>Page</th><th>Enquiries</th></tr></thead><tbody><?php foreach ($inbox['pages'] as $path=>$n): ?><tr><td><a href="<?=escape(SEO_PUBLIC_ORIGIN.$path)?>" target="_blank" rel="noopener"><?=escape($path)?></a></td><td><?=escape((string)$n)?></td></tr><?php endforeach; ?><tr><td>Unknown / outside current sitemap</td><td><?=escape((string)$inbox['unattributed'])?></td></tr></tbody></table></div></section></div>
     <?php else:
         $events=analytics_overview_period_metrics($base);
         $row=$r['conversion']['rows'][0]??null;$rate=analytics_content_rate($row);

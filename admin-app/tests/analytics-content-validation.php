@@ -43,3 +43,25 @@ $live=analytics_content_report('ga4-conv-period','123','2025-01-01','2025-01-31'
 ct_check($live['metrics']['reports']['sourceConversion']['rows'][0]['dimension']==='(withheld 1)'&&!str_contains(json_encode($live),'sensitive'),'Long private source labels safely withheld before validation');
 ct_check($live['metrics']['reports']['conversion']['rows'][0]['metrics']['sessionKeyEventRate:generate_lead']==='1.2345678901234567e-2','Scientific rate survives storage');
 echo "PASS: conversion live-response tolerance and private source normalization\n";
+
+$groupPaths=['/'=>true,'/travel-blog/a/'=>true,'/travel-blog/b/'=>true,'/airport-transfers/'=>true];
+$report=static fn($rows)=>['rows'=>$rows,'rowCount'=>count($rows),'thresholded'=>false,'sampled'=>false,'otherRow'=>false];
+$row=static fn($path,$m)=>['dimension'=>$path,'metrics'=>$m];
+$views=$report([$row('/travel-blog/a/',['screenPageViews'=>'10']),$row('/travel-blog/b/',['screenPageViews'=>'20']),$row('(withheld 1)',['screenPageViews'=>'10'])]);
+$land=$report([$row('/travel-blog/a/',['sessions'=>'10','engagedSessions'=>'5']),$row('/travel-blog/b/',['sessions'=>'30','engagedSessions'=>'24'])]);
+$search=$report([$row('/travel-blog/a/',['impressions'=>'100','clicks'=>'5','position'=>'2']),$row('/travel-blog/b/',['impressions'=>'300','clicks'=>'15','position'=>'10'])]);
+$ai=$report([$row('chatgpt.com|/travel-blog/a/',['sessions'=>'2']),$row('perplexity.ai|/travel-blog/a/',['sessions'=>'3'])]);
+$snap=analytics_group_snapshot($groupPaths,['views'=>[$views,'screenPageViews'],'sessions'=>[$land,'sessions'],'engaged'=>[$land,'engagedSessions'],'impressions'=>[$search,'impressions'],'clicks'=>[$search,'clicks'],'aiSessions'=>[$ai,'sessions']],['pages'=>['/travel-blog/a/'=>2],'unattributed'=>1]);
+$g=$snap['groups']['travel-blog'];
+ct_check($g['pages']===2&&$g['views']===30.0&&$g['share']===75.0&&$g['engagement']===72.5&&$g['position']===8.0&&$g['ctr']===5.0&&$g['aiSessions']===5.0,'Group weighted metrics and share');
+ct_check($g['enquiries']===2.0&&$snap['groups']['other']['views']===10.0&&!isset($snap['groups']['home']['views'])&&!$snap['quality']['views'],'Unattributed and missing stay distinct');
+ct_check(analytics_group_delta('views',30,10,false)===null&&analytics_group_delta('ctr',5,2,true)==='+3.0 pp','Comparison quality gate');
+ct_check(array_key_first(analytics_group_sorted($snap['groups'],'views','desc'))==='travel-blog','Sort known values before missing');
+$gscFixture=['responseAggregationType'=>'byPage','rows'=>[['keys'=>[SEO_PUBLIC_ORIGIN.'/travel-blog/a/'],'clicks'=>5,'impressions'=>100,'ctr'=>0.05,'position'=>2],['keys'=>[SEO_PUBLIC_ORIGIN.'/unknown-private/'],'clicks'=>1,'impressions'=>10,'ctr'=>0.1,'position'=>3]]];
+$pageSearch=analytics_google_query_report('gsc-page-period','sc-domain:israel-taxi.com','2026-10-01','2026-10-31','fixture',static function($url,$headers,$body) use($gscFixture) {
+    $q=json_decode($body,true);ct_check($q['dimensions']===['page']&&$q['dataState']==='final'&&$q['scope']==='overall','Independent GSC page-only report');return $gscFixture;
+},$groupPaths);
+ct_check(!str_contains(json_encode($pageSearch),'unknown-private')&&$pageSearch['metrics']['reports']['searchPages']['rows'][1]['dimension']==='(withheld 2)','Page privacy and retained aggregate');
+ct_check(analytics_metrics('gsc-page-period',$pageSearch['metrics'])===$pageSearch['metrics'],'Page search storage round trip');
+analytics_identity('gsc-page-period','sc-domain:israel-taxi.com:2026-10-01','2026-10-31');
+echo "PASS: content group weighted metrics, missing values, quality, sorting and GSC page privacy\n";
