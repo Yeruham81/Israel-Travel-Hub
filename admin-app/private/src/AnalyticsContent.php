@@ -117,7 +117,7 @@ function render_analytics_content(PDO $pdo,array $sources,string $from,string $t
     $report=$property?analytics_period_read($pdo,$property,$from,$to,$kind):null;
     $previous=$property&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],$kind):null;
     $r=$report['metrics']['reports']??[];
-    ?><p class="small-muted">Selected period: <?=escape($from.' – '.$to)?> · GA4 report updated: <?=escape($report?israel_time($report['collected_at']):'not collected')?></p>
+    ?><p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?> · GA4 report updated: <?=escape($report?israel_time($report['collected_at']):'not collected')?></p>
     <?php if (!$property): ?><p class="small-muted">Expanded GA4 collection is disabled. Stored enquiries remain available.</p><?php endif;
     if ($section==='content'): ?>
     <div class="analytics-breakdown-grid"><?php

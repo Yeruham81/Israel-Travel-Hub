@@ -109,7 +109,7 @@ function render_affiliate_overview(array $entries,array $previous,string $from,s
     $stable=$to<$today->modify('-1 day')->format('Y-m-d');
     ?><section class="affiliate-overview"><div class="panel-heading"><h2>Affiliate overview</h2></div>
     <p class="small-muted">Website project and publisher/account scopes are separate. No cross-network commission or click total.</p>
-    <?php if ($compare): ?><p class="small-muted">Previous period: <?=escape($compare[0].' – '.$compare[1])?>. Changes require full data coverage for both periods and exclude the two newest dates.</p>
+    <?php if ($compare): ?><p class="small-muted">Previous period: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?>. Changes require full data coverage for both periods and exclude the two newest dates.</p>
     <?php elseif ($options['compare']!=='none'): ?><p class="small-muted">Previous period unavailable before the 1 December 2026 attribution start.</p><?php endif; ?>
     <?php if (!$stable): ?><p class="small-muted">Recent reports may be provisional; period changes are withheld.</p><?php endif;
     foreach ($entries as $entry) {

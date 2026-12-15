@@ -84,7 +84,7 @@ function render_overview_performance(array $overview): void {
       <nav class="consent-presets" aria-label="Overview reporting period"><?php foreach(['today'=>'Today','7'=>'7 days','30'=>'30 days','90'=>'90 days'] as $key=>$label): ?>
         <a href="/admin/?page=dashboard&amp;period=<?=escape((string)$key)?>"<?=$range['preset']===(string)$key?' aria-current="page"':''?>><?=escape($label)?></a>
       <?php endforeach; ?></nav>
-      <span class="small-muted"><?=escape($range['from'])?> – <?=escape($range['to'])?></span>
+      <span class="small-muted"><?=escape(admin_date($range['from']))?> – <?=escape(admin_date($range['to']))?></span>
     </div>
     <section class="overview-performance" aria-label="Website performance">
       <div class="panel-heading"><h2>Performance</h2></div>

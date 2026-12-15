@@ -214,7 +214,7 @@ function render_analytics_overview(PDO $pdo,array $entries,array $previous,array
     $provisional=$to>=(new DateTimeImmutable($today))->modify('-2 days')->format('Y-m-d');
     $periodComparable=$compare&&!$provisional&&analytics_overview_quality($period)&&analytics_overview_quality($prior);
     ?><section class="analytics-overview"><div class="panel-heading"><h2>Performance overview</h2></div>
-    <?php if ($compare): ?><p class="small-muted">Comparison: <?=escape($compare[0].' – '.$compare[1])?> · <?=escape((string)$n)?> calendar days</p><?php endif; ?>
+    <?php if ($compare): ?><p class="small-muted">Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?> · <?=escape((string)$n)?> calendar days</p><?php endif; ?>
     <?php if ($provisional): ?><p class="small-muted">Recent reports may change; comparison percentages are withheld until the period is settled.</p><?php endif; ?>
     <div class="report-kpis"><?php
     $labels=['activeUsers'=>'Active users','newUsers'=>'New users','sessions'=>'Sessions','screenPageViews'=>'Page views',

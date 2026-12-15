@@ -56,10 +56,10 @@ function render_reporting_chart(string $title,array $dates,array $series): void 
         if (count($segment)>1): $points=implode(' ',array_map(static fn($p)=>round($x($p[0]),2).','.round($y($p[1]),2),$segment)); ?>
         <polyline points="<?=escape($points)?>" fill="none" stroke="<?=escape($line['color'])?>" stroke-width="2.3" <?php if (!empty($line['dash'])): ?>stroke-dasharray="5 4"<?php endif; ?> stroke-linejoin="round" stroke-linecap="round"/>
         <?php endif; foreach ($segment as [$i,$v]): ?>
-        <circle cx="<?=round($x($i),2)?>" cy="<?=round($y($v),2)?>" r="<?=count($dates)>60 && count($segment)>1?'1.2':'3'?>" fill="<?=escape($line['color'])?>"><title><?=escape($line['label'].' · '.$dates[$i].': '.(string)$v)?></title></circle>
+        <circle cx="<?=round($x($i),2)?>" cy="<?=round($y($v),2)?>" r="<?=count($dates)>60 && count($segment)>1?'1.2':'3'?>" fill="<?=escape($line['color'])?>"><title><?=escape($line['label'].' · '.admin_date($dates[$i]).': '.(string)$v)?></title></circle>
         <?php endforeach; endforeach; endforeach;
     $ticks=count($dates)===1?[0]:array_unique([0,(int)floor((count($dates)-1)/2),count($dates)-1]);
-    foreach ($ticks as $i): ?><text x="<?=round($x($i),2)?>" y="183" text-anchor="<?=$i===0 && count($dates)>1?'start':($i===count($dates)-1 && count($dates)>1?'end':'middle')?>"><?=escape(substr($dates[$i],5))?></text><?php endforeach; ?>
+    foreach ($ticks as $i): ?><text x="<?=round($x($i),2)?>" y="183" text-anchor="<?=$i===0 && count($dates)>1?'start':($i===count($dates)-1 && count($dates)>1?'end':'middle')?>"><?=escape(admin_date($dates[$i]))?></text><?php endforeach; ?>
     </svg></section><?php
 }
 
@@ -77,7 +77,7 @@ function render_reporting_overview(array $entries,string $module,string $from,st
         <div class="report-kpi"><div class="kpi-source"><?=escape($entry['label'])?></div>
         <div class="kpi-label"><?=escape($labels[$metric])?></div>
         <strong class="kpi-number"><?=escape(analytics_dashboard_number(isset($s['totals'][$metric])?(string)$s['totals'][$metric]:null))?></strong>
-        <span class="kpi-coverage"><?php if ($source==='tp-finance' && $s['latest_date']!==null): ?><?=escape($s['latest_date'])?><?php else: ?><?=escape((string)$s['data'])?>/<?=escape((string)$s['days'])?> days with data<?php endif; ?></span></div><?php
+        <span class="kpi-coverage"><?php if ($source==='tp-finance' && $s['latest_date']!==null): ?><?=escape(admin_date($s['latest_date']))?><?php else: ?><?=escape((string)$s['data'])?>/<?=escape((string)$s['days'])?> days with data<?php endif; ?></span></div><?php
         endforeach; endforeach; ?></div><?php
     $dates=analytics_chart_dates($from,$to); $traffic=[];$search=[];$impressions=[];$money=[];$orders=[];
     foreach ($entries as $entry) {

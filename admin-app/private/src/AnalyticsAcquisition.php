@@ -118,7 +118,7 @@ function render_analytics_acquisition(PDO $pdo,array $sources,string $from,strin
     $oldExtra=$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],'ga4-acq-period'):null;
     $settled=$to<$now->setTimezone(new \DateTimeZone('Asia/Jerusalem'))->modify('-2 days')->format('Y-m-d');
     $compareRows=$compare!==null&&$settled;
-    ?><p class="small-muted">Selected period: <?=escape($from.' – '.$to)?><?php if ($compare): ?> · Comparison: <?=escape($compare[0].' – '.$compare[1])?><?php endif; ?></p>
+    ?><p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?><?php if ($compare): ?> · Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?><?php endif; ?></p>
     <p class="small-muted">Core breakdowns updated: <?=escape($base?israel_time($base['collected_at']):'not collected')?> · Additional breakdowns updated: <?=escape($extra?israel_time($extra['collected_at']):'not collected')?>.<?php if ($compare&&!$settled): ?> Recent period comparisons withheld.<?php endif; ?></p>
     <div class="analytics-breakdown-grid"><?php
     $reports=$section==='acquisition'?['channels'=>['Traffic channels',$base,$oldBase],'sources'=>['Source / medium',$extra,$oldExtra],'campaigns'=>['Campaigns',$extra,$oldExtra]]:
