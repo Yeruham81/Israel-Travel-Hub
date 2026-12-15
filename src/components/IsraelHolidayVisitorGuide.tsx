@@ -265,7 +265,7 @@ function RelatedGuides() {
         id="explore-more"
         intro="More of my guides for choosing dates, planning journeys and visiting important places."
       >
-        Plan the rest of your trip
+        Plan the Rest of Your Trip
       </Heading>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
         {related.map((item) => {
