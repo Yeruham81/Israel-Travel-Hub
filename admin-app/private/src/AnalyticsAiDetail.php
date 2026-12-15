@@ -6,7 +6,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 function analytics_ai_period_property(array $sources,string $kind): ?string {
-    $target=$kind==='gsc-ai-detail-period'?'gsc-ai':'ga4-detail';
+    $target=$kind==='gsc-ai-detail-period'?'gsc-ai':(isset(analytics_query_kinds()[$kind])?analytics_period_provider($kind):'ga4-detail');
     foreach ($sources as [$source,$property]) if ($source===$target) return $property;
     return null;
 }
