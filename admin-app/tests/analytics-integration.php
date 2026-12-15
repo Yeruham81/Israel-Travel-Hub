@@ -809,3 +809,13 @@ $newMetrics=$snapshot['metrics'];$newMetrics['reports']['bingQueries']['provider
 analytics_publish($pdo,$newRun,'UTC',$newMetrics);
 check(analytics_period_read($pdo,$legacyProp,'2026-11-01','2026-11-30','bing-query-period')['metrics']['reports']['bingQueries']['providerDate']==='2026-11-08','Legacy data selected by actual provider date');
 fwrite(STDOUT,"PASS: portable Bing legacy lookup and full status rendering without saved data\n");
+
+// Verify latest saved exact-period fallback with actual MySQL keys.
+require_once dirname(__DIR__).'/private/src/OverviewInsights.php';
+$insightSources=[['ga4-detail','987654321']];
+$insightSaved=overview_insight_saved($pdo,$insightSources,'ga4-conv-period','2025-01-01','2025-01-02');
+check($insightSaved!==null&&!$insightSaved['fallback'],'Overview exact saved report');
+$insightFallback=overview_insight_saved($pdo,$insightSources,'ga4-conv-period','2025-01-03','2025-01-04');
+check($insightFallback!==null&&$insightFallback['fallback']&&$insightFallback['from']==='2025-01-01'&&$insightFallback['to']==='2025-01-02','Overview latest saved report retains dates');
+check(overview_insight_saved($pdo,$insightSources,'ga4-conv-period','2024-01-01','2024-01-02')===null,'Overview never selects a future snapshot');
+fwrite(STDOUT,"PASS: Overview exact and fallback report keys with real MySQL\n");
