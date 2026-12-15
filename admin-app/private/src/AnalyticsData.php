@@ -105,12 +105,12 @@ function analytics_export_rows(PDO $pdo,array $sources,string $from,string $to,?
             if (!$period||$period['status']!=='data') {$rows[]=[$scope,$a,$b,$kind,'','','','','',$period['status']??'not collected','',$period['collected_at']??''];continue;}
             foreach ($period['metrics']['reports'] as $name=>$report) {
                 if ($reports!==null&&!in_array($name,$reports,true)) continue;
-                $quality=analytics_content_limited($report)?'limited':'no flagged limitation';
+                $quality=isset(analytics_query_kinds()[$kind])?($kind==='bing-query-period'?'provider snapshot; not selected range':'top reported rows; not exhaustive'):(analytics_content_limited($report)?'limited':'no flagged limitation');
                 if (!$report['rows']) $rows[]=[$scope,$a,$b,$kind,$name,'','','','','empty rows',$quality,$period['collected_at']];
                 foreach ($report['rows'] as $row) {
                     $dimension=$row['dimension']??'';
                     if (isset($row['page'])) $dimension.=' · '.$row['page'];
-                    if (str_starts_with($dimension,'(withheld ')) continue;
+                    if (!isset(analytics_query_kinds()[$kind])&&str_starts_with($dimension,'(withheld ')) continue;
                     foreach ($row['metrics'] as $key=>$value) $rows[]=[$scope,$a,$b,$kind,$name,$report['providerDate']??'',$dimension,$key,(string)$value,'data',$quality,$period['collected_at']];
                 }
             }

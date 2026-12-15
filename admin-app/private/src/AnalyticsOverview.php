@@ -45,7 +45,7 @@ function analytics_period_key(string $property,string $from,string $to,string $k
     return $property.':'.$from;
 }
 function analytics_period_read(PDO $pdo,string $property,string $from,string $to,string $kind='ga4-period'): ?array {
-    if (!array_key_exists($kind,analytics_period_kinds())) throw new RuntimeException('unsupported_source');
+    if (!analytics_period_supported($kind)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to,$kind);
     $q=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
     $q->execute([$kind,$key,$to]);$row=$q->fetch(PDO::FETCH_ASSOC);
@@ -55,7 +55,7 @@ function analytics_period_read(PDO $pdo,string $property,string $from,string $to
     return $row;
 }
 function analytics_period_collect(PDO $pdo,string $property,string $from,string $to,string $token,callable $http,string $kind='ga4-period'): string {
-    if (!array_key_exists($kind,analytics_period_kinds())) throw new RuntimeException('unsupported_source');
+    if (!analytics_period_supported($kind)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to,$kind);
     $run=analytics_begin($pdo,$kind,$key,$to);
     try {
@@ -68,7 +68,7 @@ function analytics_period_collect(PDO $pdo,string $property,string $from,string 
     }
 }
 function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTimeImmutable $now,string $lockPath,?callable $transport=null,string $kind='ga4-period',?callable $tokenProvider=null): array {
-    if (!array_key_exists($kind,analytics_period_kinds())) throw new RuntimeException('unsupported_source');
+    if (!analytics_period_supported($kind)) throw new RuntimeException('unsupported_source');
     $property=analytics_ai_period_property($sources,$kind);
     if ($property===null) return ['disabled',0,0];
     $provider=analytics_period_provider($kind);
@@ -87,7 +87,7 @@ function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTime
         $last=$pdo->prepare("SELECT status,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1");
         foreach ($ranges as [$from,$to]) {
             $key=analytics_period_key($property,$from,$to,$kind);
-            if ($to>$now->setTimezone(analytics_zone($provider))->format('Y-m-d') && $to>$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
+            if ($to>$now->setTimezone(analytics_zone('ga4'))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
             $last->execute([$kind,$key,$to]);$row=$last->fetch(PDO::FETCH_ASSOC);
             if ($row) {
                 $stamp=(new DateTimeImmutable($row['finished_at']??$row['started_at'],new DateTimeZone('UTC')))->getTimestamp();

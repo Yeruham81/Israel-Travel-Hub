@@ -9,6 +9,9 @@ use RuntimeException;
 function analytics_query_kinds(): array {
     return ['gsc-query-period'=>'Google queries','gsc-query-pages-period'=>'Google query pages','gsc-brand-period'=>'Google brand classification','bing-query-period'=>'Bing queries'];
 }
+function analytics_period_supported(string $kind): bool {
+    return isset(analytics_query_kinds()[$kind])||in_array($kind,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period'],true);
+}
 function analytics_period_provider(string $kind): string {
     return $kind==='bing-query-period'?'bing':(($kind==='gsc-ai-detail-period'||isset(analytics_query_kinds()[$kind]))?'gsc':'ga4');
 }
@@ -84,7 +87,7 @@ function analytics_google_query_report(string $kind,string $property,string $fro
             }
             $rows[]=$item;
         }
-        return ['timezone'=>$zone,'metrics'=>$raw?analytics_query_payload($kind,$rows,count($raw),count($raw)===$limit||count($rows)!==count($raw)):null];
+        return ['timezone'=>$zone,'metrics'=>$raw?analytics_query_payload($kind,$rows,count($raw),($kind!=='gsc-brand-period'&&count($raw)===$limit)||count($rows)!==count($raw)):null];
     } catch (\Throwable $e) { throw new AnalyticsRemoteError('invalid_response'); }
 }
 // Bing exposes dated rows without a range parameter. Keep only the latest
@@ -123,7 +126,7 @@ function analytics_query_rows(?array $period,string $kind): array {
     return $period['metrics']['reports'][$name]['rows']??[];
 }
 function analytics_query_filter(array $rows,array $options,array $old=[]): array {
-    $q=is_string($options['query_filter']??null)?substr($options['query_filter'],0,200):'';
+    $q=is_string($options['query_filter']??null)?mb_substr($options['query_filter'],0,200):'';
     $sort=in_array($options['query_sort']??null,['clicks','impressions','ctr','position','change','query'],true)?$options['query_sort']:'clicks';
     $dir=($options['query_dir']??null)==='asc'?1:-1;
     $rows=array_values(array_filter($rows,static fn($r)=>$q===''||mb_stripos($r['dimension'],$q)!==false));
@@ -146,7 +149,7 @@ function analytics_query_value(array $m,string $key): string {
 function render_analytics_query_table(array $rows,array $old,array $pages,bool $compare): void {
     ?><div class="table-scroll analytics-breakdown-table"><table><thead><tr><th>Query</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th><?php if ($compare): ?><th>Previous clicks</th><th>Click change</th><?php endif; ?></tr></thead><tbody>
     <?php foreach ($rows as $r): $q=$r['dimension'];$m=$r['metrics'];$p=$old[$q]??null; ?>
-    <tr><td><?php if (isset($pages[$q])): ?><details><summary><?=escape($q)?></summary><small>Reported page matches (not exhaustive)</small><?php foreach ($pages[$q] as $page): ?><div><?=escape($page['page'])?> · <?=escape(analytics_query_value($page['metrics'],'clicks'))?> clicks</div><?php endforeach; ?></details><?php else: ?><?=escape($q)?><?php endif; ?></td>
+    <tr><td><?php if (isset($pages[$q])): ?><details><summary><?=escape($q)?></summary><small>Reported page matches (not exhaustive)</small><?php foreach ($pages[$q] as $page): ?><div><a href="<?=escape(SEO_PUBLIC_ORIGIN.$page['page'])?>" target="_blank" rel="noopener noreferrer"><?=escape($page['page'])?></a> · <?=escape(analytics_query_value($page['metrics'],'clicks'))?> clicks · <?=escape(analytics_query_value($page['metrics'],'impressions'))?> impressions</div><?php endforeach; ?></details><?php else: ?><?=escape($q)?><?php endif; ?></td>
     <?php foreach (['clicks','impressions','ctr','position'] as $key): ?><td><?=escape(analytics_query_value($m,$key))?></td><?php endforeach; ?>
     <?php if ($compare): ?><td><?=escape($p?analytics_query_value($p,'clicks'):'—')?></td><td><?=escape($p?sprintf('%+d',(int)$m['clicks']-(int)$p['clicks']):'—')?></td><?php endif; ?></tr>
     <?php endforeach; ?></tbody></table></div><?php
@@ -158,7 +161,8 @@ function render_analytics_queries(PDO $pdo,array $sources,string $from,string $t
     $brand=analytics_query_period($pdo,$sources,'gsc-brand-period',$from,$to);
     $bing=analytics_query_period($pdo,$sources,'bing-query-period',$from,$to);
     $old=[];$pages=[];
-    $settled=$to<$now->setTimezone(new DateTimeZone('America/Los_Angeles'))->modify('-2 days')->format('Y-m-d');
+    $lastSettled=$now->setTimezone(new DateTimeZone('America/Los_Angeles'))->modify('-2 days')->format('Y-m-d');
+    $settled=$to<$lastSettled&&(!$compare||$compare[1]<$lastSettled);
     if ($compare&&$settled) foreach (analytics_query_rows($prior,'gsc-query-period') as $r) $old[$r['dimension']]=$r['metrics'];
     foreach (analytics_query_rows($pageReport,'gsc-query-pages-period') as $r) $pages[$r['dimension']][]=$r;
     $all=analytics_query_rows($google,'gsc-query-period');
@@ -166,13 +170,13 @@ function render_analytics_queries(PDO $pdo,array $sources,string $from,string $t
     $page=max(1,min((int)ceil(count($filtered)/50),is_string($_GET['query_page']??null)?(int)$_GET['query_page']:1));
     $options=analytics_overview_options($_GET);
     $filter=is_string($_GET['query_filter']??null)?mb_substr($_GET['query_filter'],0,200):'';
-    $sort=is_string($_GET['query_sort']??null)?$_GET['query_sort']:'clicks';
+    $sort=in_array($_GET['query_sort']??null,['clicks','impressions','ctr','position','change','query'],true)?$_GET['query_sort']:'clicks';
     $dir=($_GET['query_dir']??null)==='asc'?'asc':'desc';
     $url=static fn($n)=>'/admin/?'.http_build_query(['page'=>'analytics','section'=>'queries','from'=>$from,'to'=>$to,'compare'=>$options['compare'],'query_filter'=>$filter,'query_sort'=>$sort,'query_dir'=>$dir,'query_page'=>$n]);
     ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>Google Search Queries</h2><a href="/admin/?page=seo">Page SEO</a></div>
-    <p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?><?php if ($compare): ?> · Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?><?php endif; ?>. Finalized Google web search, including AI features. Top 500 reported queries only; withheld or missing rows are not zero. Comparison uses matching reported queries only.</p>
-    <?php if (!$google||!$all): ?><p class="report-no-data">No saved query rows for this period. Use Refresh Google queries.</p><?php else: ?>
-    <p class="small-muted">Updated <?=escape(israel_time($google['collected_at']))?>. Page details use separate page-level aggregation; refresh Google query pages to load the top 1,000 reported query/page pairs. Recent-period comparisons are withheld.</p>
+    <p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?><?php if ($compare): ?> · Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?><?php endif; ?>. Finalized Google web search, including AI features. Top 500 reported queries only; withheld or missing rows are not zero. Google can omit rows even below the cap. Comparison uses matching reported queries only.</p>
+    <?php if (!analytics_ai_period_property($sources,'gsc-query-period')): ?><p class="report-no-data">Google Search Console is disabled.</p><?php elseif (!$google): ?><p class="report-no-data">No saved query report for this period. Use Refresh Google queries.</p><?php elseif (!$all): ?><p class="report-no-data">Google returned no query rows for this period; not a measured zero.</p><?php else: ?>
+    <p class="small-muted">Updated <?=escape(israel_time($google['collected_at']))?>. <?=$google['metrics']['reports']['queries']['otherRow']?'Row cap reached. ':''?> Page details use separate page-level aggregation; refresh Google query pages to load the top 1,000 reported query/page pairs. Recent-period comparisons are withheld.</p>
     <form method="get" action="/admin/" class="analytics-filters"><input type="hidden" name="page" value="analytics"><input type="hidden" name="section" value="queries"><input type="hidden" name="from" value="<?=escape($from)?>"><input type="hidden" name="to" value="<?=escape($to)?>"><input type="hidden" name="compare" value="<?=escape($options['compare'])?>">
     <label>Search<input name="query_filter" maxlength="200" value="<?=escape($filter)?>"></label>
     <label>Sort<select name="query_sort"><?php foreach (['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Position','change'=>'Click change','query'=>'Query'] as $key=>$label): ?><option value="<?=escape($key)?>" <?=$sort===$key?'selected':''?>><?=escape($label)?></option><?php endforeach; ?></select></label>
@@ -181,9 +185,9 @@ function render_analytics_queries(PDO $pdo,array $sources,string $from,string $t
     <p class="small-muted"><?=count($filtered)?> matching / <?=count($all)?> reported queries · Page <?=$page?> of <?=max(1,(int)ceil(count($filtered)/50))?> <?php if ($page>1): ?><a href="<?=escape($url($page-1))?>">Previous</a><?php endif; ?> <?php if ($page*50<count($filtered)): ?><a href="<?=escape($url($page+1))?>">Next</a><?php endif; ?></p>
     <?php endif; ?></section>
     <section class="panel analytics-breakdown"><h2>Branded vs. non-branded</h2><p class="small-muted">Google classification, available from 21/02/2026 for eligible properties only. Not inferred from keywords; missing data is not zero.</p>
-    <?php $b=analytics_query_rows($brand,'gsc-brand-period'); if (!$b): ?><p class="report-no-data">No classification rows available for this period. Use Refresh Google brand classification.</p><?php else: ?>
+    <?php $b=analytics_query_rows($brand,'gsc-brand-period'); if ($from<'2026-02-21'): ?><p class="report-no-data">Select a period starting on or after 21/02/2026.</p><?php elseif (!$b): ?><p class="report-no-data">No classification rows available for this period. Use Refresh Google brand classification.</p><?php else: ?>
     <div class="table-scroll"><table><thead><tr><th>Classification</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th></tr></thead><tbody><?php foreach ($b as $r): ?><tr><td><?=escape($r['dimension']==='BRANDED'?'Branded':'Non-branded')?></td><?php foreach (['clicks','impressions','ctr','position'] as $key): ?><td><?=escape(analytics_query_value($r['metrics'],$key))?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
     <section class="panel analytics-breakdown"><h2>Bing Search Queries</h2><p class="small-muted">Latest provider reporting date, independent of the selected Google dates. Bing does not accept a date range for GetQueryStats. Average impression position; not directly comparable to Google.</p>
-    <?php $rows=analytics_query_rows($bing,'bing-query-period');if (!$rows): ?><p class="report-no-data">No saved Bing query rows. Use Refresh Bing queries.</p><?php else: ?>
+    <?php $rows=analytics_query_rows($bing,'bing-query-period');if (!analytics_ai_period_property($sources,'bing-query-period')): ?><p class="report-no-data">Bing Webmaster Tools is disabled.</p><?php elseif (!$rows): ?><p class="report-no-data">No saved Bing query rows. Use Refresh Bing queries.</p><?php else: ?>
     <p class="small-muted">Provider date: <?=escape(admin_date($bing['metrics']['reports']['bingQueries']['providerDate']))?> · Updated <?=escape(israel_time($bing['collected_at']))?> · <?=count($rows)?> reported queries (top 500 maximum).</p><?php render_analytics_query_table($rows,[],[],false); endif; ?></section><?php
 }
