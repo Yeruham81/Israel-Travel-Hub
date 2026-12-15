@@ -115,7 +115,7 @@ function render_consent_dashboard(array $query,?DateTimeImmutable $now=null): ar
     <nav class="consent-presets" aria-label="Consent reporting period"><?php foreach (['today'=>'Today','yesterday'=>'Yesterday','7'=>'Last 7 days','30'=>'Last 30 days','90'=>'Last 90 days','365'=>'Last 365 days'] as $key=>$label): ?>
         <a href="/admin/?page=consents&amp;range=<?=escape((string)$key)?>"<?php if ($range['preset']===(string)$key): ?> aria-current="page"<?php endif; ?>><?=escape($label)?></a>
     <?php endforeach; ?></nav></div>
-    <p class="small-muted">Israel time · <?=escape($range['from'])?> to <?=escape($range['to'])?> · Comparison: <?=escape($range['prior_from'])?> to <?=escape($range['prior_to'])?></p>
+    <p class="small-muted">Israel time · <?=escape(admin_date($range['from']))?> to <?=escape(admin_date($range['to']))?> · Comparison: <?=escape(admin_date($range['prior_from']))?> to <?=escape(admin_date($range['prior_to']))?></p>
     <p class="notice-strip">Recorded consent choices, not unique visitors.<?php if($range['to']===$range['today']): ?> Today's data is incomplete.<?php endif; ?></p><?php
     try { $data=consent_dashboard_load(db(),$range); }
     catch (\Throwable $e) {
@@ -162,7 +162,7 @@ function render_consent_statistics(array $data,array $range): void {
         ?><div class="consent-trends"><?php render_reporting_chart('Consent choices by day',array_keys($data['daily']),$series); ?></div>
         <p class="small-muted">Gaps indicate days without classified choices.</p>
         <details class="panel analytics-daily"><summary>Daily consent totals</summary><div class="table-scroll"><table><thead><tr><th>Date</th><th>Recorded</th><th>Accept all</th><th>Essential only</th><th>Custom</th><th>Unknown action</th><th>Withdrawals</th></tr></thead><tbody>
-        <?php foreach (array_reverse($data['daily'],true) as $day=>$row): ?><tr><td><?=escape($day)?></td><?php foreach (['total','accept_all','essential_only','custom','unknown','withdrawal'] as $key): ?><td><?=number_format($row[$key])?></td><?php endforeach; ?></tr><?php endforeach; ?>
+        <?php foreach (array_reverse($data['daily'],true) as $day=>$row): ?><tr><td><?=escape(admin_date($day))?></td><?php foreach (['total','accept_all','essential_only','custom','unknown','withdrawal'] as $key): ?><td><?=number_format($row[$key])?></td><?php endforeach; ?></tr><?php endforeach; ?>
         </tbody></table></div></details><?php
     endif;
 }

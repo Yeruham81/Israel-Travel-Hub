@@ -105,7 +105,7 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
     $dates=analytics_chart_dates($from,$to);
     $settled=$to<$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->modify('-2 days')->format('Y-m-d');
     ?><section class="panel"><div class="panel-heading"><h2>Organic search performance</h2><a href="/admin/?page=seo">Open SEO</a></div>
-    <p class="small-muted">Selected period: <?=escape($from.' – '.$to)?><?php if ($compare): ?> · Comparison: <?=escape($compare[0].' – '.$compare[1])?><?php endif; ?>. Provider-local dates; empty reports are not measured zeros.</p>
+    <p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?><?php if ($compare): ?> · Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?><?php endif; ?>. Provider-local dates; empty reports are not measured zeros.</p>
     <?php if (!$entries): ?><p class="report-no-data">No enabled search providers.</p><?php endif; ?>
     <div class="report-kpis"><?php foreach ($entries as $entry):
         $m=analytics_search_metrics($entry);$old=analytics_overview_entry($previous,$entry['source']);$p=analytics_search_metrics($old);

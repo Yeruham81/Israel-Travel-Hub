@@ -200,7 +200,7 @@ function render_content(array $user): void {
           <?php foreach (['published','updated','reviewed'] as $key): ?>
             <td<?php if ($key!=='published'): ?> data-date-band="<?=escape(content_age_band($row[$key.'_age']))?>"<?php endif; ?>>
               <?php if ($row[$key]===null): ?><span class="content-date-value">Not recorded</span>
-              <?php else: ?><time class="content-date-value" datetime="<?=escape($row[$key])?>"><?=escape($row[$key])?></time>
+              <?php else: ?><time class="content-date-value" datetime="<?=escape($row[$key])?>"><?=escape(admin_date($row[$key]))?></time>
                 <?php if ($key!=='published'): ?><small class="content-date-age"><?=escape(content_age_label($row[$key.'_age']))?></small><?php endif; ?>
               <?php endif; ?>
             </td>

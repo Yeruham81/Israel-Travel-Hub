@@ -234,8 +234,8 @@ document.addEventListener('submit', async event => {
     results.hidden = report.rows.length === 0;
     empty.hidden = report.rows.length !== 0;
     panel.querySelector('summary').textContent = 'Search queries (' + report.rows.length + ')';
-    panel.querySelector('[data-seo-query-period]').textContent = 'Reporting period: ' + report.from + ' – ' + report.to;
-    status.textContent = 'Updated ' + report.updated + (report.limited ? ' · Top 50 returned' : '');
+    panel.querySelector('[data-seo-query-period]').textContent = 'Reporting period: ' + adminDateDisplay(report.from) + ' – ' + adminDateDisplay(report.to);
+    status.textContent = 'Updated ' + adminDateDisplay(report.updated) + (report.limited ? ' · Top 50 returned' : '');
     button.textContent = 'Refresh queries';
   } catch (error) {
     status.textContent = 'Search queries unavailable. Existing displayed results retained. Retry shortly.';

@@ -172,7 +172,7 @@ function render_analytics_source(array $entry): void {
         <div><dt><?=escape($label)?></dt><dd><?=escape(analytics_dashboard_number(isset($s['totals'][$key])?(string)$s['totals'][$key]:null))?></dd></div>
       <?php endforeach; ?></dl>
       <?php if ($source==='ga4' && $s['days']!==1): ?><p class="small-muted">Active users are not summed across days.</p><?php endif; ?>
-      <?php if ($source==='tp-finance'): ?><p class="small-muted">Latest available balance snapshot in this range: <?=escape($s['latest_date'])?>.</p><?php endif; ?>
+      <?php if ($source==='tp-finance'): ?><p class="small-muted">Latest available balance snapshot in this range: <?=escape(admin_date($s['latest_date']))?>.</p><?php endif; ?>
       <?php if ($source==='awin-transactions'): ?>
         <div class="table-scroll"><table><thead><tr><th>Currency</th><th>Pending</th><th>Approved</th><th>Declined</th><th>Deleted</th></tr></thead><tbody>
         <?php foreach ($s['currencies'] as $currency=>$states): ?><tr><td><?=escape($currency)?></td>
@@ -193,7 +193,7 @@ function render_analytics_daily(array $entries,string $module): void {
     <details class="analytics-daily"><summary><?=escape($entry['label'])?> · <?=escape((string)$s['data'])?> days with data</summary>
       <?php if (!$s['daily']): ?><p class="small-muted">No reported daily rows.</p><?php else: ?>
       <div class="table-scroll"><table><thead><tr><th>Date</th><?php foreach ($metrics as $label): ?><th><?=escape($label)?></th><?php endforeach; ?></tr></thead><tbody>
-      <?php foreach (array_reverse($s['daily'],true) as $date=>$row): ?><tr><td><?=escape($date)?></td>
+      <?php foreach (array_reverse($s['daily'],true) as $date=>$row): ?><tr><td><?=escape(admin_date($date))?></td>
       <?php foreach ($metrics as $key=>$label): $value=$key==='ctr'?number_format((float)$row[$key]*100,2,'.','').'%':(string)$row[$key]; ?><td><?=escape(analytics_dashboard_number($value))?></td><?php endforeach; ?></tr><?php endforeach; ?>
       </tbody></table></div><?php endif; ?>
     </details><?php endforeach; ?></div></details><?php
@@ -294,7 +294,7 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     <p class="small-muted">04:00 / 16:00 UTC · Latest attempts across all dates</p>
     <div class="table-scroll"><table><thead><tr><th>Source</th><th>Latest attempt</th><th>Result</th><th>Last completed collection</th></tr></thead><tbody>
     <?php foreach ($entries as $entry): $last=$entry['last']; ?><tr><td><?=escape($entry['label'])?></td>
-      <td><?=escape($last?israel_time($last['started_at']):'Not recorded')?><?php if ($last): ?><br><small>Report: <?=escape($last['report_date'])?></small><?php endif; ?></td>
+      <td><?=escape($last?israel_time($last['started_at']):'Not recorded')?><?php if ($last): ?><br><small>Report: <?=escape(admin_date($last['report_date']))?></small><?php endif; ?></td>
       <td><span class="status <?=$last && in_array($last['status'],['failed','running'],true)?'warn':''?>"><?=escape($last?ucfirst($last['status']):'Not collected')?></span><?php if ($last && $last['status']==='failed'): ?><br><small><?=escape($last['error_code'] ?? 'internal')?></small><?php endif; ?></td>
       <td><?=escape(israel_time($entry['last_success']))?></td></tr><?php endforeach; ?>
     </tbody></table></div>
