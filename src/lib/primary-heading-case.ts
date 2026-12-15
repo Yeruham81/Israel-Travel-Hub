@@ -1,6 +1,7 @@
 // Reviewed exact matches from the 125-page heading inventory. Never transform arbitrary copy.
 // Only call this at an H1 rendering site, after any page-specific editorial override.
 const reviewedPrimaryHeadings = new Map<string, string>([
+  ["Hotels near Mahane Yehuda & Nachlaot", "Hotels Near Mahane Yehuda & Nachlaot"],
   ["Let me help you discover Israel", "Let Me Help You Discover Israel"],
   [
     "Dead Sea family hotels: pools, all-inclusive and beaches",

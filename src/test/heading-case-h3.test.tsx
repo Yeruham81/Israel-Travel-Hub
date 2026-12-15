@@ -32,6 +32,14 @@ describe("public H3 case boundary", () => {
     ).toBe("<h3>Travel Checklist</h3>");
   });
 
+  it("capitalizes hyphenated compounds and phrasal verb particles", () => {
+    expect(subsectionHeadingText("Private guiding & off-road")).toBe("Private Guiding & Off-Road");
+    expect(subsectionHeadingText("Realistic drop-off points")).toBe("Realistic Drop-Off Points");
+    expect(subsectionHeadingText("Where to get off Line 711 in Tel Aviv")).toBe(
+      "Where to Get Off Line 711 in Tel Aviv",
+    );
+  });
+
   it("rewrites only eligible intrinsic H3 JSX tags", () => {
     const code =
       'const label = "<h3>Airport transfers</h3>";\n' +

@@ -741,7 +741,7 @@ describe("four independent airport transportation comparisons", () => {
       if (id === "ein-bokek") {
         expect(doc.querySelector("#station-choice")).toBeNull();
         const hotelHeading = [...doc.querySelectorAll("#option-rail h4")].find((el) =>
-          el.textContent?.includes("Get off at the Correct Dead Sea Hotel Stop"),
+          el.textContent?.includes("Get Off at the Correct Dead Sea Hotel Stop"),
         )!;
         expect(hotelHeading.nextElementSibling?.tagName).toBe("P");
         expect(hotelHeading.nextElementSibling?.nextElementSibling?.tagName).toBe("FIGURE");

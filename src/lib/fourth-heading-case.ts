@@ -15,7 +15,7 @@ const reviewedHeadings = new Map<string, string>([
   ],
   [
     "Step 3: Get off at the correct Dead Sea hotel stop",
-    "Step 3: Get off at the Correct Dead Sea Hotel Stop",
+    "Step 3: Get Off at the Correct Dead Sea Hotel Stop",
   ],
   [
     "A limited alternative: bus 421 via Tel Aviv–Savidor",
