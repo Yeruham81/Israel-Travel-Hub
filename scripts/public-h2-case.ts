@@ -71,10 +71,10 @@ export function publicH2CasePlugin(): Plugin {
         /\/(?:HeadingCaseH2|Layout|__root)\.tsx$/.test(filename) ||
         /\.(?:test|spec)\.tsx$/.test(filename)
       ) {
-        return;
+        return null;
       }
       const transformed = transformPublicH2(code, filename);
-      if (transformed !== undefined) return { code: transformed, map: null };
+      return transformed === undefined ? null : { code: transformed, map: null };
     },
   };
 }
