@@ -1,0 +1,189 @@
+<?php
+declare(strict_types=1);
+namespace ITH\Admin;
+use PDO;
+use DateTimeImmutable;
+use DateTimeZone;
+use RuntimeException;
+
+function analytics_query_kinds(): array {
+    return ['gsc-query-period'=>'Google queries','gsc-query-pages-period'=>'Google query pages','gsc-brand-period'=>'Google brand classification','bing-query-period'=>'Bing queries'];
+}
+function analytics_period_provider(string $kind): string {
+    return $kind==='bing-query-period'?'bing':(($kind==='gsc-ai-detail-period'||isset(analytics_query_kinds()[$kind]))?'gsc':'ga4');
+}
+function analytics_query_spec(string $kind): array {
+    return match($kind) {
+        'gsc-query-period'=>['queries',['query'],500],
+        'gsc-query-pages-period'=>['queryPages',['query','page'],1000],
+        'gsc-brand-period'=>['brand',['brandedClassification'],2],
+        'bing-query-period'=>['bingQueries',['query'],500],
+        default=>throw new RuntimeException('unsupported_source'),
+    };
+}
+function analytics_query_valid_label(mixed $value): bool {
+    return is_string($value)&&trim($value)!==''&&strlen($value)<=2048&&!preg_match('/[\x00-\x1f\x7f]/',$value)&&preg_match('//u',$value)===1;
+}
+function analytics_query_metrics(string $kind,array $payload): array {
+    [$name,,$limit]=analytics_query_spec($kind);
+    $r=$payload['reports'][$name]??null;
+    if (($payload['version']??null)!==1||!is_array($payload['reports']??null)||count($payload['reports'])!==1||!is_array($r)
+        ||!is_array($r['rows']??null)||!array_is_list($r['rows'])||count($r['rows'])>$limit
+        ||!is_int($r['rowCount']??null)||$r['rowCount']<count($r['rows'])||$r['rowCount']>100000
+        ||!is_bool($r['otherRow']??null)||($r['thresholded']??null)!==false||($r['sampled']??null)!==false) throw new RuntimeException('invalid_metrics');
+    if ($kind==='bing-query-period') {
+        $day=$r['providerDate']??null;
+        if (!is_string($day)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$day)||!checkdate((int)substr($day,5,2),(int)substr($day,8,2),(int)substr($day,0,4))) throw new RuntimeException('invalid_metrics');
+    } elseif (isset($r['providerDate'])) throw new RuntimeException('invalid_metrics');
+    $rows=[];$seen=[];
+    foreach ($r['rows'] as $row) {
+        $d=$row['dimension']??null;$page=$row['page']??null;
+        if (!analytics_query_valid_label($d)||($kind==='gsc-brand-period'&&!in_array($d,['BRANDED','NON_BRANDED'],true))
+            ||($kind==='gsc-query-pages-period'?(!is_string($page)||strlen($page)>160||!seo_page_path($page)):$page!==null)) throw new RuntimeException('invalid_metrics');
+        $key=hash('sha256',json_encode([$d,$page],JSON_THROW_ON_ERROR));
+        if (isset($seen[$key])) throw new RuntimeException('invalid_metrics');
+        $seen[$key]=true;
+        $m=analytics_metrics('gsc',$row['metrics']??[]);
+        if ((float)$m['clicks']>(float)$m['impressions']) throw new RuntimeException('invalid_metrics');
+        $rows[]=['dimension'=>$d,'metrics'=>$m]+($page!==null?['page'=>$page]:[]);
+    }
+    $r['rows']=$rows;
+    return ['version'=>1,'reports'=>[$name=>$r]];
+}
+function analytics_query_payload(string $kind,array $rows,int $count,bool $limited,?string $day=null): array {
+    [$name]=analytics_query_spec($kind);
+    $r=['rowCount'=>$count,'otherRow'=>$limited,'thresholded'=>false,'sampled'=>false,'rows'=>$rows];
+    if ($day!==null) $r['providerDate']=$day;
+    return analytics_query_metrics($kind,['version'=>1,'reports'=>[$name=>$r]]);
+}
+function analytics_google_query_report(string $kind,string $property,string $from,string $to,string $token,callable $http,?array $paths=null): array {
+    analytics_period_key($property,$from,$to,$kind);
+    [$name,$dimensions,$limit]=analytics_query_spec($kind);
+    $zone='America/Los_Angeles';
+    if ($kind==='gsc-brand-period'&&$from<'2026-02-21') return ['timezone'=>$zone,'metrics'=>null];
+    $pages=$kind==='gsc-query-pages-period';
+    $body=['startDate'=>$from,'endDate'=>$to,'dimensions'=>$dimensions,'type'=>'web','scope'=>'overall',
+        'aggregationType'=>$pages?'auto':'byProperty','dataState'=>'final','rowLimit'=>$limit];
+    $response=$http('https://www.googleapis.com/webmasters/v3/sites/'.rawurlencode($property).'/searchAnalytics/query',
+        ['Content-Type: application/json','Authorization: Bearer '.$token],json_encode($body,JSON_THROW_ON_ERROR));
+    try {
+        $raw=$response['rows']??[];
+        if (($response['responseAggregationType']??null)!==($pages?'byPage':'byProperty')||!is_array($raw)||!array_is_list($raw)||count($raw)>$limit||isset($response['error'])) throw new RuntimeException('invalid_metrics');
+        if ($pages) $paths??=analytics_content_paths();
+        $rows=[];
+        foreach ($raw as $row) {
+            $keys=$row['keys']??null;
+            if (!is_array($keys)||!array_is_list($keys)||count($keys)!==count($dimensions)||!analytics_query_valid_label($keys[0])) throw new RuntimeException('invalid_metrics');
+            $m=analytics_metrics('gsc',array_intersect_key($row,array_flip(analytics_source('gsc'))));
+            $item=['dimension'=>$keys[0],'metrics'=>$m];
+            if ($pages) {
+                if (!is_string($keys[1])) throw new RuntimeException('invalid_metrics');
+                $path=analytics_gsc_ai_detail_label('pages',$keys[1],$paths);
+                if ($path===null) continue;
+                $item['page']=$path;
+            }
+            $rows[]=$item;
+        }
+        return ['timezone'=>$zone,'metrics'=>$raw?analytics_query_payload($kind,$rows,count($raw),count($raw)===$limit||count($rows)!==count($raw)):null];
+    } catch (\Throwable $e) { throw new AnalyticsRemoteError('invalid_response'); }
+}
+// Bing exposes dated rows without a range parameter. Keep only the latest
+// supplied reporting date, never label it as the selected Google period.
+function analytics_bing_query_report(string $property,string $from,string $to,string $key,callable $http): array {
+    analytics_period_key($property,$from,$to,'bing-query-period');
+    if (!preg_match('/^[\x21-\x7e]{1,4096}$/D',$key)) throw new AnalyticsRemoteError('configuration');
+    $url='https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats?'.http_build_query(['siteUrl'=>$property,'apikey'=>$key],'','&',PHP_QUERY_RFC3986);
+    $response=$http($url,['Accept: application/json'],null);
+    $raw=$response['d']??null;
+    if (!is_array($raw)||!array_is_list($raw)||count($raw)>20000) throw new AnalyticsRemoteError('invalid_response');
+    try {
+        $latest=null;$zone='provider-defined';$rows=[];
+        foreach ($raw as $r) {
+            if (!is_array($r)||!analytics_query_valid_label($r['Query']??null)||!is_string($r['Date']??null)) throw new RuntimeException('invalid_metrics');
+            $date=analytics_bing_date($r['Date']);
+            if ($latest!==null&&$date['day']<$latest) continue;
+            if ($latest===null||$date['day']>$latest) { $latest=$date['day'];$zone=$date['timezone'];$rows=[]; }
+            if ($date['timezone']!==$zone) throw new RuntimeException('invalid_metrics');
+            $m=analytics_metrics('bing',['clicks'=>$r['Clicks']??null,'impressions'=>$r['Impressions']??null]);
+            $impressions=(float)$m['impressions'];
+            $m['ctr']=$impressions>0?(float)$m['clicks']/$impressions:0.0;
+            $m['position']=$r['AvgImpressionPosition']??null;
+            $rows[]=['dimension'=>$r['Query'],'metrics'=>$m];
+        }
+        usort($rows,static fn($a,$b)=>((float)$b['metrics']['clicks']<=>(float)$a['metrics']['clicks'])?:strcmp($a['dimension'],$b['dimension']));
+        return ['timezone'=>$zone,'metrics'=>$rows?analytics_query_payload('bing-query-period',array_slice($rows,0,500),count($rows),count($rows)>500,$latest):null];
+    } catch (\Throwable $e) { throw new AnalyticsRemoteError('invalid_response'); }
+}
+function analytics_query_period(PDO $pdo,array $sources,string $kind,string $from,string $to): ?array {
+    $property=analytics_ai_period_property($sources,$kind);
+    return $property===null?null:analytics_period_read($pdo,$property,$from,$to,$kind);
+}
+function analytics_query_rows(?array $period,string $kind): array {
+    [$name]=analytics_query_spec($kind);
+    return $period['metrics']['reports'][$name]['rows']??[];
+}
+function analytics_query_filter(array $rows,array $options,array $old=[]): array {
+    $q=is_string($options['query_filter']??null)?substr($options['query_filter'],0,200):'';
+    $sort=in_array($options['query_sort']??null,['clicks','impressions','ctr','position','change','query'],true)?$options['query_sort']:'clicks';
+    $dir=($options['query_dir']??null)==='asc'?1:-1;
+    $rows=array_values(array_filter($rows,static fn($r)=>$q===''||mb_stripos($r['dimension'],$q)!==false));
+    usort($rows,static function($a,$b) use ($sort,$dir,$old) {
+        if ($sort==='query') return $dir*strcasecmp($a['dimension'],$b['dimension']);
+        if ($sort==='change') {
+            $x=isset($old[$a['dimension']])?(float)$a['metrics']['clicks']-(float)$old[$a['dimension']]['clicks']:null;
+            $y=isset($old[$b['dimension']])?(float)$b['metrics']['clicks']-(float)$old[$b['dimension']]['clicks']:null;
+            if ($x===null||$y===null) return ($x===null)<=>($y===null);
+        } else { $x=(float)$a['metrics'][$sort];$y=(float)$b['metrics'][$sort]; }
+        return ($dir*($x<=>$y))?:strcmp($a['dimension'],$b['dimension']);
+    });
+    return $rows;
+}
+function analytics_query_value(array $m,string $key): string {
+    return match($key){'ctr'=>(float)$m['impressions']>0?number_format((float)$m['clicks']/(float)$m['impressions']*100,2).'%':'—',
+        'position'=>(float)$m['impressions']>0?number_format((float)$m['position'],1):'—',
+        default=>analytics_dashboard_number((string)$m[$key])};
+}
+function render_analytics_query_table(array $rows,array $old,array $pages,bool $compare): void {
+    ?><div class="table-scroll analytics-breakdown-table"><table><thead><tr><th>Query</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th><?php if ($compare): ?><th>Previous clicks</th><th>Click change</th><?php endif; ?></tr></thead><tbody>
+    <?php foreach ($rows as $r): $q=$r['dimension'];$m=$r['metrics'];$p=$old[$q]??null; ?>
+    <tr><td><?php if (isset($pages[$q])): ?><details><summary><?=escape($q)?></summary><small>Reported page matches (not exhaustive)</small><?php foreach ($pages[$q] as $page): ?><div><?=escape($page['page'])?> · <?=escape(analytics_query_value($page['metrics'],'clicks'))?> clicks</div><?php endforeach; ?></details><?php else: ?><?=escape($q)?><?php endif; ?></td>
+    <?php foreach (['clicks','impressions','ctr','position'] as $key): ?><td><?=escape(analytics_query_value($m,$key))?></td><?php endforeach; ?>
+    <?php if ($compare): ?><td><?=escape($p?analytics_query_value($p,'clicks'):'—')?></td><td><?=escape($p?sprintf('%+d',(int)$m['clicks']-(int)$p['clicks']):'—')?></td><?php endif; ?></tr>
+    <?php endforeach; ?></tbody></table></div><?php
+}
+function render_analytics_queries(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): void {
+    $google=analytics_query_period($pdo,$sources,'gsc-query-period',$from,$to);
+    $prior=$compare?analytics_query_period($pdo,$sources,'gsc-query-period',$compare[0],$compare[1]):null;
+    $pageReport=analytics_query_period($pdo,$sources,'gsc-query-pages-period',$from,$to);
+    $brand=analytics_query_period($pdo,$sources,'gsc-brand-period',$from,$to);
+    $bing=analytics_query_period($pdo,$sources,'bing-query-period',$from,$to);
+    $old=[];$pages=[];
+    $settled=$to<$now->setTimezone(new DateTimeZone('America/Los_Angeles'))->modify('-2 days')->format('Y-m-d');
+    if ($compare&&$settled) foreach (analytics_query_rows($prior,'gsc-query-period') as $r) $old[$r['dimension']]=$r['metrics'];
+    foreach (analytics_query_rows($pageReport,'gsc-query-pages-period') as $r) $pages[$r['dimension']][]=$r;
+    $all=analytics_query_rows($google,'gsc-query-period');
+    $filtered=analytics_query_filter($all,$_GET,$old);
+    $page=max(1,min((int)ceil(count($filtered)/50),is_string($_GET['query_page']??null)?(int)$_GET['query_page']:1));
+    $options=analytics_overview_options($_GET);
+    $filter=is_string($_GET['query_filter']??null)?mb_substr($_GET['query_filter'],0,200):'';
+    $sort=is_string($_GET['query_sort']??null)?$_GET['query_sort']:'clicks';
+    $dir=($_GET['query_dir']??null)==='asc'?'asc':'desc';
+    $url=static fn($n)=>'/admin/?'.http_build_query(['page'=>'analytics','section'=>'queries','from'=>$from,'to'=>$to,'compare'=>$options['compare'],'query_filter'=>$filter,'query_sort'=>$sort,'query_dir'=>$dir,'query_page'=>$n]);
+    ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>Google Search Queries</h2><a href="/admin/?page=seo">Page SEO</a></div>
+    <p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?><?php if ($compare): ?> · Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?><?php endif; ?>. Finalized Google web search, including AI features. Top 500 reported queries only; withheld or missing rows are not zero. Comparison uses matching reported queries only.</p>
+    <?php if (!$google||!$all): ?><p class="report-no-data">No saved query rows for this period. Use Refresh Google queries.</p><?php else: ?>
+    <p class="small-muted">Updated <?=escape(israel_time($google['collected_at']))?>. Page details use separate page-level aggregation; refresh Google query pages to load the top 1,000 reported query/page pairs. Recent-period comparisons are withheld.</p>
+    <form method="get" action="/admin/" class="analytics-filters"><input type="hidden" name="page" value="analytics"><input type="hidden" name="section" value="queries"><input type="hidden" name="from" value="<?=escape($from)?>"><input type="hidden" name="to" value="<?=escape($to)?>"><input type="hidden" name="compare" value="<?=escape($options['compare'])?>">
+    <label>Search<input name="query_filter" maxlength="200" value="<?=escape($filter)?>"></label>
+    <label>Sort<select name="query_sort"><?php foreach (['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Position','change'=>'Click change','query'=>'Query'] as $key=>$label): ?><option value="<?=escape($key)?>" <?=$sort===$key?'selected':''?>><?=escape($label)?></option><?php endforeach; ?></select></label>
+    <label>Direction<select name="query_dir"><option value="desc" <?=$dir==='desc'?'selected':''?>>Descending</option><option value="asc" <?=$dir==='asc'?'selected':''?>>Ascending</option></select></label><button class="secondary" type="submit">Apply</button></form>
+    <?php render_analytics_query_table(array_slice($filtered,($page-1)*50,50),$old,$pages,$compare!==null); ?>
+    <p class="small-muted"><?=count($filtered)?> matching / <?=count($all)?> reported queries · Page <?=$page?> of <?=max(1,(int)ceil(count($filtered)/50))?> <?php if ($page>1): ?><a href="<?=escape($url($page-1))?>">Previous</a><?php endif; ?> <?php if ($page*50<count($filtered)): ?><a href="<?=escape($url($page+1))?>">Next</a><?php endif; ?></p>
+    <?php endif; ?></section>
+    <section class="panel analytics-breakdown"><h2>Branded vs. non-branded</h2><p class="small-muted">Google classification, available from 21/02/2026 for eligible properties only. Not inferred from keywords; missing data is not zero.</p>
+    <?php $b=analytics_query_rows($brand,'gsc-brand-period'); if (!$b): ?><p class="report-no-data">No classification rows available for this period. Use Refresh Google brand classification.</p><?php else: ?>
+    <div class="table-scroll"><table><thead><tr><th>Classification</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th></tr></thead><tbody><?php foreach ($b as $r): ?><tr><td><?=escape($r['dimension']==='BRANDED'?'Branded':'Non-branded')?></td><?php foreach (['clicks','impressions','ctr','position'] as $key): ?><td><?=escape(analytics_query_value($r['metrics'],$key))?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
+    <section class="panel analytics-breakdown"><h2>Bing Search Queries</h2><p class="small-muted">Latest provider reporting date, independent of the selected Google dates. Bing does not accept a date range for GetQueryStats. Average impression position; not directly comparable to Google.</p>
+    <?php $rows=analytics_query_rows($bing,'bing-query-period');if (!$rows): ?><p class="report-no-data">No saved Bing query rows. Use Refresh Bing queries.</p><?php else: ?>
+    <p class="small-muted">Provider date: <?=escape(admin_date($bing['metrics']['reports']['bingQueries']['providerDate']))?> · Updated <?=escape(israel_time($bing['collected_at']))?> · <?=count($rows)?> reported queries (top 500 maximum).</p><?php render_analytics_query_table($rows,[],[],false); endif; ?></section><?php
+}

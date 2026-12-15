@@ -107,6 +107,7 @@ function analytics_refresh_action(array $user): never {
             if (isset($_POST['period_kind'])) {
                 if (!is_string($_POST['period_kind'])||!array_key_exists($_POST['period_kind'],analytics_period_kinds())) throw new RuntimeException('Invalid report kind.');
                 $kind=$_POST['period_kind'];
+                if ($kind==='bing-query-period') $ranges=[[$from,$to]];
             }
             [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock',null,$kind);
             audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
