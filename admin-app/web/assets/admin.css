@@ -523,3 +523,9 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .admin-date-control .admin-date-display{min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
 .admin-date-control .admin-date-picker{flex:none;padding:.2rem .35rem;min-width:1.65rem;border:1px solid var(--line);border-radius:5px;background:transparent;color:inherit;font-size:1rem;line-height:1.5}
 .admin-date-control .admin-date-picker:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Keep full paths readable in the content-group page drilldowns only. */
+.analytics-daily[id^="content-group-"]>.table-scroll{max-width:100%;overflow-x:auto}
+.analytics-daily[id^="content-group-"]>.table-scroll table th:first-child,
+.analytics-daily[id^="content-group-"]>.table-scroll table td:first-child{width:24rem;min-width:24rem;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width:560px){.analytics-daily[id^="content-group-"]>.table-scroll table th:first-child,.analytics-daily[id^="content-group-"]>.table-scroll table td:first-child{width:18rem;min-width:18rem}}
