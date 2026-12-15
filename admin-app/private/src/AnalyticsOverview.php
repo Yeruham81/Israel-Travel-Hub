@@ -87,7 +87,7 @@ function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTime
         $last=$pdo->prepare("SELECT status,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1");
         foreach ($ranges as [$from,$to]) {
             $key=analytics_period_key($property,$from,$to,$kind);
-            if ($to>$now->setTimezone(analytics_zone($provider))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
+            if ($to>$now->setTimezone(analytics_zone('ga4'))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
             $last->execute([$kind,$key,$to]);$row=$last->fetch(PDO::FETCH_ASSOC);
             if ($row) {
                 $stamp=(new DateTimeImmutable($row['finished_at']??$row['started_at'],new DateTimeZone('UTC')))->getTimestamp();
