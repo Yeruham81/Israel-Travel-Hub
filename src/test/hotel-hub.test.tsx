@@ -144,7 +144,7 @@ describe("Accommodation booking hub", () => {
         'a[href^="/travel-blog/where-to-stay"], a[href^="/travel-blog/best-hotels"], a[href^="/travel-blog/best-dead-sea"]',
       ),
     ).toHaveLength(6);
-    expect(areaGuides).toHaveTextContent("Not sure where to base yourself?");
+    expect(areaGuides).toHaveTextContent("Not Sure Where to Base Yourself?");
     expect(areaGuides).toHaveTextContent("Explore my destination guides");
     expect(areaGuides).toHaveTextContent("practical advice on neighborhoods");
     expect(areaGuides).toHaveTextContent("recommended hotels");

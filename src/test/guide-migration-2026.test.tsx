@@ -239,15 +239,15 @@ describe("October planning, city and heritage guide migration", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      within(container).getByRole("heading", { name: "Which dates affect travel most?" }),
+      within(container).getByRole("heading", { name: "Which Dates Affect Travel Most?" }),
     ).toBeInTheDocument();
     expect(
       within(container).getByRole("heading", {
-        name: "Major Jewish holidays that can change your itinerary",
+        name: "Major Jewish Holidays That Can Change Your Itinerary",
       }),
     ).toBeInTheDocument();
     expect(
-      within(container).getByRole("heading", { name: "Muslim, Christian & Druze holidays" }),
+      within(container).getByRole("heading", { name: "Muslim, Christian & Druze Holidays" }),
     ).toBeInTheDocument();
     expect(container.querySelectorAll("[data-holiday-card]")).toHaveLength(
       holidayGuideGroups.flatMap((g) => g.items).length,

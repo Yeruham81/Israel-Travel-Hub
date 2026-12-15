@@ -137,7 +137,7 @@ describe("private Ben Gurion transfers", () => {
           (input) => input.className.includes("h-11") && input.className.includes("text-base"),
         ),
     ).toBe(true);
-    const popular = screen.getByRole("region", { name: "Popular private transfers" });
+    const popular = screen.getByRole("region", { name: "Popular Private Transfers" });
     expect(
       within(popular)
         .getAllByTestId("airport-destination-card")
@@ -200,7 +200,7 @@ describe("private Ben Gurion transfers", () => {
       expect(card).toHaveTextContent(rate.price.amount.toLocaleString("en-US"));
       expect(card.querySelector('[data-testid="currency-price"]')).toBeNull();
     }
-    const more = screen.getByRole("region", { name: "More destinations from Ben Gurion Airport" });
+    const more = screen.getByRole("region", { name: "More Destinations from Ben Gurion Airport" });
     expect(
       within(more)
         .getAllByTestId("airport-destination-card")
@@ -321,7 +321,7 @@ describe("private Ben Gurion transfers", () => {
     const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(faq.querySelectorAll("details")).toHaveLength(8);
     expect(faq).toHaveTextContent("When can I cancel for free?");
-    const related = screen.getByRole("region", { name: "Airport arrival and transport guides" });
+    const related = screen.getByRole("region", { name: "Airport Arrival and Transport Guides" });
     const relatedGrid = related.querySelector("ul");
     expect(relatedGrid).toHaveClass("grid", "grid-cols-2", "lg:grid-cols-3");
     expect(relatedGrid).not.toHaveClass("lg:grid-cols-2");
@@ -335,7 +335,7 @@ describe("private Ben Gurion transfers", () => {
           .map((image) => image.getAttribute("src")),
       ).size,
     ).toBe(6);
-    const planning = screen.getByRole("region", { name: "Plan the rest of your stay" });
+    const planning = screen.getByRole("region", { name: "Plan the Rest of Your Stay" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(within(planning).queryAllByRole("img")).toHaveLength(0);
     expect(
@@ -617,7 +617,7 @@ describe("private Ben Gurion transfers", () => {
       expect(button).toHaveClass("border", "shadow-sm");
       expect(banner.querySelector(".bg-navy")).toBeNull();
     }
-    const providerSection = screen.getByRole("region", { name: "Prefer to book online?" });
+    const providerSection = screen.getByRole("region", { name: "Prefer to Book Online?" });
     expect(providerSection).toHaveTextContent(
       "You can also search for an airport transfer on one of the booking websites below.",
     );

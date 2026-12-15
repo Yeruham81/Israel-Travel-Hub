@@ -141,7 +141,7 @@ describe("Haifa hotel travel guide parity", () => {
     expect(comparison.closest(".overflow-x-auto")).toBeInTheDocument();
     expect(comparison).not.toHaveClass("hidden");
     expect(
-      screen.getByRole("heading", { name: "Haifa hotel areas & getting around" }),
+      screen.getByRole("heading", { name: "Haifa Hotel Areas & Getting Around" }),
     ).toBeInTheDocument();
     expect(container.querySelector("#location iframe")).toHaveAttribute(
       "src",

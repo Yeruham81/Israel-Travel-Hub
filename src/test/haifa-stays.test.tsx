@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
@@ -141,8 +142,12 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
       expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(3);
       for (const column of guide.comparison)
         expect(screen.getByRole("columnheader", { name: column.label })).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.overviewTitle })).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.detailTitle })).toBeInTheDocument();
+      expect(screen.getByRole("heading", {
+        name: sectionHeadingText(guide.overviewTitle),
+      })).toBeInTheDocument();
+      expect(screen.getByRole("heading", {
+        name: sectionHeadingText(guide.detailTitle),
+      })).toBeInTheDocument();
       expect(
         container
           .querySelector("#book")!

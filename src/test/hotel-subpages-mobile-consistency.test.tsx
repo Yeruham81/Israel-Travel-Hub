@@ -73,7 +73,7 @@ describe.each(allAreas)("Neighborhood subpage: $name", (area) => {
     expect(container.querySelector("#location")).toBeInTheDocument();
     const overview = container.querySelector("#overview") as HTMLElement;
     expect(
-      within(overview).getByRole("heading", { name: `Choosing a hotel in ${area.shortName}` }),
+      within(overview).getByRole("heading", { name: `Choosing a Hotel in ${area.shortName}` }),
     ).toBeInTheDocument();
     expect(within(overview).getByText(area.overview[2]!)).toBeInTheDocument();
     expect(within(overview).queryByText(area.overview[0]!)).toBeNull();
