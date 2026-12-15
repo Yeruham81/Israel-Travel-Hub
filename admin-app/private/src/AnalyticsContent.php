@@ -79,6 +79,9 @@ function analytics_content_report(string $kind,string $property,string $from,str
         throw $e;
     } catch (\Throwable $e) { throw new AnalyticsRemoteError($kind==='ga4-conv-period'?'invalid_response_conversion':'invalid_response'); }
 }
+function analytics_report_withheld_count(array $r): int {
+    return count(array_filter($r['rows']??[],static fn($row)=>is_string($row['dimension']??null)&&preg_match('/^\(withheld [1-9][0-9]{0,3}\)$/D',$row['dimension'])));
+}
 function analytics_content_limited(array $report): bool {
     return $report['thresholded']||$report['otherRow']||$report['sampled']||$report['rowCount']!==count($report['rows'])||analytics_report_withheld_count($report)>0;
 }

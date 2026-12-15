@@ -70,6 +70,12 @@ function analytics_period_collect(PDO $pdo,string $property,string $from,string 
     $run=analytics_begin($pdo,$kind,$key,analytics_period_storage_day($kind,$to));
     try {
         $report=match($kind){'gsc-query-period','gsc-query-pages-period','gsc-brand-period'=>analytics_google_query_report($kind,$property,$from,$to,$token,$http),'bing-query-period'=>analytics_bing_query_report($property,$from,$to,$token,$http),'ga4-ai-period'=>analytics_ai_report($property,$from,$to,$token,$http),'ga4-ai-detail-period'=>analytics_ai_detail_report($property,$from,$to,$token,$http),'gsc-ai-detail-period'=>analytics_gsc_ai_detail_report($property,$from,$to,$token,$http),'ga4-acq-period'=>analytics_acquisition_report($property,$from,$to,$token,$http), 'ga4-content-period','ga4-conv-period'=>analytics_content_report($kind,$property,$from,$to,$token,$http),default=>analytics_ga4_detail_report($property,$from,$to,$token,$http)};
+        if ($kind==='bing-query-period'&&$report['metrics']!==null) {
+            $prior=analytics_period_read($pdo,$property,$from,$to,$kind);
+            $oldDate=$prior['metrics']['reports']['bingQueries']['providerDate']??null;
+            $newDate=$report['metrics']['reports']['bingQueries']['providerDate'];
+            if ($oldDate!==null&&$newDate<$oldDate) throw new AnalyticsRemoteError('invalid_response');
+        }
         analytics_publish($pdo,$run,$report['timezone'],$report['metrics']);
         return $report['metrics']===null?'empty':'data';
     } catch (\Throwable $e) {

@@ -30,8 +30,8 @@ function analytics_http(string $url, array $headers, ?string $body, int $timeout
         $ok = curl_exec($handle);
         $status = (int)curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         if ($ok === false) {
-            if ($oversized) throw new AnalyticsRemoteError('transport_size');
-            if (curl_errno($handle)===CURLE_OPERATION_TIMEDOUT) throw new AnalyticsRemoteError('transport_timeout');
+            if ($bingQueries&&$oversized) throw new AnalyticsRemoteError('transport_size');
+            if ($bingQueries&&curl_errno($handle)===CURLE_OPERATION_TIMEDOUT) throw new AnalyticsRemoteError('transport_timeout');
             throw new AnalyticsRemoteError('transport');
         }
         if ($status < 200 || $status >= 300) {

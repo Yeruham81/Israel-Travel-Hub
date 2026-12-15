@@ -19,9 +19,6 @@ function analytics_data_filter(array $sources,mixed $selected): array {
     if (!is_string($selected)||!in_array($selected,['ga4','ga4-detail','gsc','gsc-ai','bing'],true)) throw new \RuntimeException('Invalid report source.');
     return array_values(array_filter($sources,static fn($s)=>$s[0]===$selected));
 }
-function analytics_report_withheld_count(array $r): int {
-    return count(array_filter($r['rows']??[],static fn($row)=>is_string($row['dimension']??null)&&preg_match('/^\(withheld [1-9][0-9]{0,3}\)$/D',$row['dimension'])));
-}
 function analytics_data_quality(?array $period,?string $kind=null): string {
     if (!$period) return 'Not collected';
     if ($period['status']==='empty') return 'Provider empty';

@@ -88,7 +88,8 @@ function analytics_ai_detail_date(string $value): ?string {
 }
 function analytics_ai_detail_metrics(array $payload): array {
     // Preserve the actual GA4 provider flag separately from local withheld labels.
-    $flags=[];foreach ($payload['reports']??[] as $name=>&$r) if (array_key_exists('providerOtherRow',$r)) {
+    $flags=[];
+    if (is_array($payload['reports']??null)) foreach ($payload['reports'] as $name=>&$r) if (is_array($r)&&array_key_exists('providerOtherRow',$r)) {
         if (!is_bool($r['providerOtherRow'])) throw new \RuntimeException('invalid_metrics');
         $flags[$name]=$r['providerOtherRow'];unset($r['providerOtherRow']);
     }

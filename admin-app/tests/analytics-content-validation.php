@@ -29,3 +29,17 @@ foreach (['ga4-content-period','ga4-conv-period'] as $kind) {
 $bad=false;try {analytics_ga4_detail_value('sessionKeyEventRate:generate_lead','1.1');}catch(\RuntimeException $e){$bad=true;}
 ct_check($bad,'Reject impossible rate');
 echo "PASS: content paths, private labels, page and landing reports, conversion rates and event scope\n";
+
+foreach (['0.123456789012345678','1.2e-6','1E0','0.0000000000000000001'] as $validRate) {
+    ct_check(analytics_ga4_detail_value('sessionKeyEventRate:generate_lead',$validRate)===$validRate,'Accept real floating point notation without rounding');
+}
+foreach (['NaN','-0.1','1.2e0','2','INF','0.2junk'] as $invalidRate) {
+    $rejected=false;try {analytics_ga4_detail_value('sessionKeyEventRate:generate_lead',$invalidRate);}catch(\RuntimeException $e){$rejected=true;}
+    ct_check($rejected,'Reject invalid rate');
+}
+$fixture['reports'][2]['rows'][0]['dimensionValues'][0]['value']=str_repeat('sensitive',30).' / organic';
+$fixture['reports'][0]['rows'][0]['metricValues'][1]['value']='1.2345678901234567e-2';
+$live=analytics_content_report('ga4-conv-period','123','2025-01-01','2025-01-31','fixture',static fn()=> $fixture,$paths);
+ct_check($live['metrics']['reports']['sourceConversion']['rows'][0]['dimension']==='(withheld 1)'&&!str_contains(json_encode($live),'sensitive'),'Long private source labels safely withheld before validation');
+ct_check($live['metrics']['reports']['conversion']['rows'][0]['metrics']['sessionKeyEventRate:generate_lead']==='1.2345678901234567e-2','Scientific rate survives storage');
+echo "PASS: conversion live-response tolerance and private source normalization\n";

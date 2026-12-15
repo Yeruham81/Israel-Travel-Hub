@@ -76,6 +76,9 @@ ai_check($group['ChatGPT']['2026-06-02']['sessions']===20.0,'Provider date group
 $fixture['reports'][0]['rows'][0]['dimensionValues'][1]['value']='/private/?email=person@example.com';
 $detail=analytics_ai_detail_report('123','2026-06-01','2026-06-30','fixture',static fn($u,$h,$b)=>$fixture,['/'=>true]);
 ai_check($detail['metrics']['reports']['landing']['rows'][0]['dimension']==='(withheld 1)'&&$detail['metrics']['reports']['landing']['otherRow'],'Private landing labels withheld');
+ai_check($detail['metrics']['reports']['landing']['providerOtherRow']===false,'Provider flag distinct from filtering');
+ai_check(analytics_ai_detail_metrics($detail['metrics'])===$detail['metrics'],'Provider flag storage round trip');
+ai_check(analytics_data_quality(['status'=>'data','metrics'=>$detail['metrics']],'ga4-ai-detail-period')==='Local label filtering','Quality separates filtering');
 echo "PASS: Google AI breakdowns, referral landing pages and platform trends\n";
 
 require __DIR__.'/analytics-queries-validation.php';

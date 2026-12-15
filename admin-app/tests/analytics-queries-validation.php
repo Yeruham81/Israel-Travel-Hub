@@ -54,3 +54,15 @@ $br=$bing['metrics']['reports']['bingQueries'];
 query_check($br['providerDate']==='2026-11-08'&&count($br['rows'])===1&&$br['rows'][0]['dimension']==='latest','Provider actual latest date shown independently');
 query_check(analytics_query_filter($rows,['query_sort'=>'change'],['airport taxi'=>['clicks'=>'5']])[0]['dimension']==='airport taxi','Missing previous rows never interpreted as zero');
 echo "PASS: query reports, exact dates, aggregation, query filter, page allowlist, brand availability and Bing snapshot\n";
+
+query_check(analytics_period_key('https://www.israel-taxi.com/',$a,$b,'bing-query-period')===analytics_period_key('https://www.israel-taxi.com/','2026-11-01','2026-11-30','bing-query-period'),'Bing cache identity independent of dates');
+query_check(analytics_period_storage_day('bing-query-period',$b)==='2000-01-01'&&analytics_period_storage_day('gsc-query-period',$b)===$b,'Stable internal snapshot date only for Bing');
+$high=$rows[1];$high['metrics']['impressions']='500';
+query_check(analytics_query_filter([$rows[0],$high],['query_sort'=>'clicks','query_dir'=>'desc'])[0]['dimension']===$high['dimension'],'Clicks ties prioritize impressions');
+query_check(analytics_query_change(['clicks'=>'5'],['clicks'=>'5'])==='0'&&analytics_query_change(['clicks'=>'7'],['clicks'=>'5'])==='+2'&&analytics_query_change(['clicks'=>'5'],null)==='—','Neutral change and missing comparison');
+query_check(str_contains(analytics_query_comparison_status(['status'=>'data','metrics'=>$r['metrics']],null,[$a,$b],true),'not collected'),'Comparison missing reason');
+query_check(str_contains(analytics_query_comparison_status(['status'=>'data','metrics'=>$r['metrics']],['status'=>'data','metrics'=>$r['metrics']],[$a,$b],true),'2 / 2'),'Comparison match count');
+query_check(str_contains(analytics_query_comparison_status(null,null,[$a,$b],false),'not settled'),'Recent dates withheld');
+query_check(analytics_data_quality(['status'=>'data','metrics'=>$pages['metrics']],'gsc-query-pages-period')==='Local page filtering','Local filtering not falsely a cap or provider loss');
+query_check(analytics_data_attempt_text(['status'=>'failed','error_code'=>'transport_size'])==='Failed · transport_size','Bounded transport diagnosis');
+echo "PASS: stage C live corrections, independent snapshot identity, tie-breaks, comparisons and quality\n";
