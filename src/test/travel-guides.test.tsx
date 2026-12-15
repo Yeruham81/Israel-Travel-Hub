@@ -408,9 +408,11 @@ describe("migrated practical guides", () => {
         "Before you go",
       );
       for (const section of guide.sections)
-        expect(screen.getByRole("heading", {
-          name: sectionHeadingText(section.title),
-        })).toBeInTheDocument();
+        expect(
+          screen.getByRole("heading", {
+            name: sectionHeadingText(section.title),
+          }),
+        ).toBeInTheDocument();
       for (const section of guide.sections)
         if ("photo" in section && section.photo) {
           const sectionElement = container.querySelector(`#${section.id}`)! as HTMLElement;

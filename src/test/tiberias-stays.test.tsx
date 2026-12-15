@@ -142,12 +142,16 @@ describe("Tiberias destination and distinct hotel intents", () => {
       expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(3);
       for (const column of guide.comparison)
         expect(screen.getByRole("columnheader", { name: column.label })).toBeInTheDocument();
-      expect(screen.getByRole("heading", {
-        name: sectionHeadingText(guide.overviewTitle),
-      })).toBeInTheDocument();
-      expect(screen.getByRole("heading", {
-        name: sectionHeadingText(guide.detailTitle),
-      })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.overviewTitle),
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.detailTitle),
+        }),
+      ).toBeInTheDocument();
       expect(
         container
           .querySelector("#book")!
