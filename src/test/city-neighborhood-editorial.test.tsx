@@ -204,7 +204,7 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
           ).toBe(true);
           expect(within(section).getAllByTestId("jerusalem-editorial-hotel-card")).toHaveLength(2);
           const popularHotelsHeading = within(section).getByRole("heading", {
-            name: /^Popular hotels in /,
+            name: /^Popular Hotels in /,
           });
           expect(popularHotelsHeading).toBeInTheDocument();
           expect(popularHotelsHeading.querySelector("svg")).toBeNull();
