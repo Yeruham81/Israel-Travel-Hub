@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { getContentDates } from "@/lib/content-dates";
 import "@/test/consent-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
@@ -265,7 +266,7 @@ describe("migrated practical guides", () => {
         ).not.toBeNull();
         expect(container.querySelector('[data-shopping-photo-slot="bezalel"]')).toBeNull();
         expect(container.querySelectorAll("#explore-more a")).toHaveLength(6);
-        expect(screen.getByRole("heading", { name: "Where I'd start" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Where I'd Start" })).toBeInTheDocument();
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
@@ -390,7 +391,7 @@ describe("migrated practical guides", () => {
         });
         return;
       }
-      expect(screen.getByRole("region", { name: "Quick answer" })).toHaveTextContent(guide.answer);
+      expect(screen.getByRole("region", { name: "Quick Answer" })).toHaveTextContent(guide.answer);
       if (id === "esim") {
         expect(
           screen.getByRole("region", { name: "Unlimited eSIM plans by duration" }),
@@ -404,10 +405,14 @@ describe("migrated practical guides", () => {
         expect(screen.getByRole("table", { name: guide.comparison.caption })).toBeInTheDocument();
       }
       expect(screen.getByRole("region", { name: "Travel checklist" })).toHaveTextContent(
-        "Before you go",
+        "Before You Go",
       );
       for (const section of guide.sections)
-        expect(screen.getByRole("heading", { name: section.title })).toBeInTheDocument();
+        expect(
+          screen.getByRole("heading", {
+            name: sectionHeadingText(section.title),
+          }),
+        ).toBeInTheDocument();
       for (const section of guide.sections)
         if ("photo" in section && section.photo) {
           const sectionElement = container.querySelector(`#${section.id}`)! as HTMLElement;
@@ -443,14 +448,16 @@ describe("migrated practical guides", () => {
         within(authorCard).getByRole("link", { name: /reviews on tripadvisor/i }),
       ).toHaveAttribute("href", mosheBarakAuthor.reviewsUrl);
       expect(
-        authorCard.compareDocumentPosition(screen.getByRole("region", { name: "Quick answer" })),
+        authorCard.compareDocumentPosition(screen.getByRole("region", { name: "Quick Answer" })),
       ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
       expect(container.textContent).not.toMatch(
         /editorial team|Adapted from|Source checks and limitations below|Image from the original publisher/,
       );
       expect(container.querySelector('a[href*="israel-taxi.com"]')).toBeNull();
       expect(container.querySelector("a a")).toBeNull();
-      const related = screen.getByRole("region", { name: "Related practical guides" });
+      const related = screen.getByRole("region", {
+        name: id === "jerusalemDeadSea" ? "Related Practical Guides" : "Related practical guides",
+      });
       const relatedPhotos = [...related.querySelectorAll("li img")].map(
         (photo) => photo.getAttribute("src") || "",
       );
@@ -544,10 +551,11 @@ describe("migrated practical guides", () => {
     expect([...cards].map((card) => card.querySelector("a")?.getAttribute("href"))).toEqual(
       orderTravelBlogCards(guideDirectory).map((guide) => guide.to),
     );
+    expect(doc.querySelector("h1")?.textContent).toBe("Travel Guides & Practical Tips");
     const explore = doc.querySelector("section#explore-israel")!;
     const planning = doc.querySelector("section#plan-israel-trip")!;
-    expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel further");
-    expect(planning.querySelector("h2")?.textContent).toBe("Plan your trip to Israel");
+    expect(explore.querySelector("h2")?.textContent).toBe("Explore Israel Further");
+    expect(planning.querySelector("h2")?.textContent).toBe("Plan Your Trip to Israel");
     const exploreLinks = [...explore.querySelectorAll("li > a")];
     const planningLinks = [...planning.querySelectorAll("li > a")];
     expect(exploreLinks).toHaveLength(6);
@@ -812,7 +820,7 @@ describe("migrated practical guides", () => {
     expect(
       container.querySelector('[data-testid="stay-trip-photo-grid"]')?.querySelectorAll("li"),
     ).toHaveLength(6);
-    expect(container.querySelector("#contact")).toHaveTextContent("Need a private airport pickup?");
+    expect(container.querySelector("#contact")).toHaveTextContent("Need a Private Airport Pickup?");
     const sourceSection = container.querySelector("#sources");
     expect(sourceSection).not.toBeNull();
     expect(
@@ -862,7 +870,7 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#booking > div")).toHaveClass("text-foreground");
     expect(
       within(container).getByRole("heading", {
-        name: "Need a private transfer or driver in Israel?",
+        name: "Need a Private Transfer or Driver in Israel?",
       }),
     ).toBeInTheDocument();
     expect(
@@ -1104,6 +1112,13 @@ describe("migrated practical guides", () => {
     const stations = container.querySelector(
       '[aria-label="Useful Red Line stations for visitors"]',
     )!;
+    expect(stations.previousElementSibling?.tagName).toBe("H3");
+    expect(stations.previousElementSibling?.textContent).toBe(
+      "Useful Red Line Stations for Visitors",
+    );
+    expect(stations.querySelector("caption")?.textContent).toBe(
+      "Useful Red Line stations for visitors",
+    );
     expect(stations.querySelectorAll("tbody tr")).toHaveLength(8);
     const rail = container.querySelector(
       '[aria-label="Tel Aviv railway stations, south to north"]',
@@ -1123,7 +1138,7 @@ describe("migrated practical guides", () => {
         [...related.querySelectorAll("li img")].map((image) => image.getAttribute("src") || ""),
       ),
     ).toEqual([]);
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll(":scope > ul > li")).toHaveLength(6);
     expect(next.querySelectorAll("li svg")).toHaveLength(6);
     const form = container.querySelector('form[aria-label="Guide contact message"]')!;
@@ -1312,6 +1327,11 @@ describe("migrated practical guides", () => {
     expect(within(main).getAllByRole("row")).toHaveLength(8);
     expect(main.querySelectorAll("tbody th.sticky")).toHaveLength(7);
     const destinations = container.querySelector('[aria-label="Four common journeys in Israel"]')!;
+    expect(destinations.previousElementSibling?.tagName).toBe("H4");
+    expect(destinations.previousElementSibling?.textContent).toBe("Four Common Journeys in Israel");
+    expect(destinations.querySelector("caption")?.textContent).toBe(
+      "Four common journeys in Israel",
+    );
     expect(destinations.querySelectorAll("tbody th a")).toHaveLength(4);
     const payment = container.querySelector(
       '[aria-label="Rav-Kav, ticketing apps and contactless cards"]',
@@ -1335,7 +1355,7 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#faq")?.querySelectorAll("details")).toHaveLength(8);
     const related = within(container).getByRole("region", { name: "Related practical guides" });
     expect(related.querySelectorAll(":scope > ul > li")).toHaveLength(6);
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll(":scope > ul > li")).toHaveLength(6);
     expect(next.querySelectorAll("li svg")).toHaveLength(6);
     const form = container.querySelector('form[aria-label="Guide contact message"]')!;
@@ -1506,7 +1526,7 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#uber-status")?.textContent).toContain(
       "Uber and Lyft currently have no passenger ride-booking service",
     );
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll("li")).toHaveLength(6);
     expect(
       Array.from(next.querySelectorAll("a")).map((link) => link.getAttribute("href")),
@@ -1674,7 +1694,7 @@ describe("migrated practical guides", () => {
       ),
     ).not.toBeNull();
     const related = within(container).getByRole("region", { name: "Related practical guides" });
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     const contact = within(container).getByRole("form", { name: "Guide contact message" });
     expect(related.querySelectorAll("li")).toHaveLength(6);
     expect(next.querySelectorAll("li")).toHaveLength(6);
@@ -1840,7 +1860,7 @@ describe("migrated practical guides", () => {
       </RouterContextProvider>,
     );
     const related = within(container).getByRole("region", { name: "Related practical guides" });
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     const contact = within(container).getByRole("form", { name: "Guide contact message" });
     expect(
       related.querySelector('[data-testid="stay-trip-photo-grid"]')?.querySelectorAll("li"),
@@ -1885,7 +1905,7 @@ describe("migrated practical guides", () => {
     ).not.toBeNull();
     expect(
       within(container).getByRole("heading", {
-        name: "Need a private airport transfer on Shabbat?",
+        name: "Need a Private Airport Transfer on Shabbat?",
       }),
     ).toBeInTheDocument();
     expect(

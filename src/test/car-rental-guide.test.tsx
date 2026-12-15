@@ -80,7 +80,7 @@ describe("car rental guide and Travelpayouts search", () => {
     expect(within(alternative).queryByRole("link")).not.toBeInTheDocument();
     expect(
       within(contactSection).getByRole("heading", {
-        name: "Need a private driver for your Israel journey?",
+        name: "Need a Private Driver for Your Israel Journey?",
       }),
     ).toBeInTheDocument();
     expect(within(form).getByRole("textbox", { name: "Full name *" })).toBeRequired();

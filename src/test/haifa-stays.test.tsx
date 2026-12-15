@@ -1,3 +1,5 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -133,13 +135,23 @@ describe("Haifa accommodation: location and travel intent before booking", () =>
     "$shortTitle has a distinct comparison with correct parent, sibling and sources",
     (guide) => {
       const { container } = render(<HotelCategoryPage guide={guide} destination={destination} />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        primaryHeadingText(guide.title),
+      );
       expect(screen.getAllByTestId("hotel-recommendation")).toHaveLength(3);
       expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(3);
       for (const column of guide.comparison)
         expect(screen.getByRole("columnheader", { name: column.label })).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.overviewTitle })).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.detailTitle })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.overviewTitle),
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.detailTitle),
+        }),
+      ).toBeInTheDocument();
       expect(
         container
           .querySelector("#book")!

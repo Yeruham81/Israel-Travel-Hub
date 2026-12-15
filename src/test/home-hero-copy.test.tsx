@@ -110,7 +110,7 @@ describe("homepage marketing copy and service sections", () => {
       "What Travelers Say",
       "Practical Israel Travel Guides",
       "Personal Messages from Past Clients",
-      "Need a private transfer or day trip in Israel?",
+      "Need a Private Transfer or Day Trip in Israel?",
     ];
     const actualHeadings = screen
       .getAllByRole("heading", { level: 2 })

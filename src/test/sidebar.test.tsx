@@ -584,7 +584,7 @@ describe("accommodation destination hub", () => {
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
-      "Dead Sea hotels",
+      "Dead Sea Hotels",
       "Hotels in Eilat",
     ]);
     for (const card of cards) {

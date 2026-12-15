@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { getContentDates } from "@/lib/content-dates";
 import {
   createMemoryHistory,
@@ -65,7 +66,10 @@ describe("October planning, city and heritage guide migration", () => {
     );
     const article = container.querySelector("main > article")!;
     expect(
-      within(article as HTMLElement).getByRole("heading", { level: 1, name: guide.title }),
+      within(article as HTMLElement).getByRole("heading", {
+        level: 1,
+        name: primaryHeadingText(guide.title),
+      }),
     ).toBeInTheDocument();
     expect(article.textContent!.split(/\s+/).length).toBeGreaterThan(380);
     expect(guide.sections.length).toBeGreaterThanOrEqual(4);
@@ -231,19 +235,19 @@ describe("October planning, city and heritage guide migration", () => {
     expect(
       within(container).getByRole("heading", {
         level: 1,
-        name: "Israel's Calendar of events: A practical guide for visitors",
+        name: "Israel's Calendar of Events: A Practical Guide for Visitors",
       }),
     ).toBeInTheDocument();
     expect(
-      within(container).getByRole("heading", { name: "Which dates affect travel most?" }),
+      within(container).getByRole("heading", { name: "Which Dates Affect Travel Most?" }),
     ).toBeInTheDocument();
     expect(
       within(container).getByRole("heading", {
-        name: "Major Jewish holidays that can change your itinerary",
+        name: "Major Jewish Holidays That Can Change Your Itinerary",
       }),
     ).toBeInTheDocument();
     expect(
-      within(container).getByRole("heading", { name: "Muslim, Christian & Druze holidays" }),
+      within(container).getByRole("heading", { name: "Muslim, Christian & Druze Holidays" }),
     ).toBeInTheDocument();
     expect(container.querySelectorAll("[data-holiday-card]")).toHaveLength(
       holidayGuideGroups.flatMap((g) => g.items).length,

@@ -33,7 +33,7 @@ describe("one personal About Moshe Barak page", () => {
   it("focuses on personal experience, traveler photographs, reviews and a direct contact form", async () => {
     const { container } = renderAbout(await aboutRouter());
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /^Let me help you discover Israel$/,
+      /^Let Me Help You Discover Israel$/,
     );
     expect(container.querySelector("#moshe-barak p strong")).toHaveTextContent("Moshe Barak");
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
@@ -44,7 +44,7 @@ describe("one personal About Moshe Barak page", () => {
       tripadvisorProfileUrl,
     );
     expect(
-      screen.getByRole("heading", { name: "Need a private transfer or day trip in Israel?" }),
+      screen.getByRole("heading", { name: "Need a Private Transfer or Day Trip in Israel?" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("form", { name: "Contact me" })).toBeInTheDocument();
     expect(
@@ -53,10 +53,10 @@ describe("one personal About Moshe Barak page", () => {
       ),
     ).toBeInTheDocument();
 
-    expect(screen.getByRole("heading", { name: "Personal attention" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Professional service" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Local knowledge" })).toBeInTheDocument();
-    const services = screen.getByRole("region", { name: "How I can help you explore Israel" });
+    expect(screen.getByRole("heading", { name: "Personal Attention" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Professional Service" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Local Knowledge" })).toBeInTheDocument();
+    const services = screen.getByRole("region", { name: "How I Can Help You Explore Israel" });
     expect(within(services).getAllByRole("img")).toHaveLength(3);
     expect(
       new Set(
@@ -75,7 +75,7 @@ describe("one personal About Moshe Barak page", () => {
     expect(
       collage.compareDocumentPosition(reviews) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    const methodology = screen.getByRole("region", { name: "Experience behind my travel guides" });
+    const methodology = screen.getByRole("region", { name: "Experience Behind My Travel Guides" });
     expect(methodology.querySelectorAll("p")).toHaveLength(1);
     expect(methodology).toHaveTextContent("first-hand feedback from thousands of clients");
     expect(screen.queryByText("How I put this website together")).not.toBeInTheDocument();

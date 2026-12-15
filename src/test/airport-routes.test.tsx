@@ -1,3 +1,6 @@
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
+import { sectionHeadingText } from "@/lib/section-heading-case";
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { getContentDates } from "@/lib/content-dates";
 import { mockQuoteSuccess, quotePostCalls } from "@/test/quote-fetch-fixture";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
@@ -42,7 +45,9 @@ describe("four dedicated airport transfer routes", () => {
       expect(router.matchRoutes(route.path).at(-1)?.routeId).toBe(route.path.replace(/\/$/, ""));
       expect(route.path).toMatch(/^\/airport-transfers\/(?:jerusalem|tel-aviv|haifa|ein-bokek)\/$/);
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        primaryHeadingText(guide.title),
+      );
       const visibleBreadcrumbs = screen.getByRole("navigation", { name: "Breadcrumb" });
       expect(
         within(visibleBreadcrumbs)
@@ -153,24 +158,24 @@ describe("four dedicated airport transfer routes", () => {
       expect(
         within(screen.getByTestId("author-card")).getByRole("img", { name: "Moshe Barak" }),
       ).toBeInTheDocument();
-      const pickup = screen.getByRole("region", { name: `Private transfer to ${guide.city}` });
-      expect(pickup).toHaveTextContent("Agreed price, no extra charges");
-      expect(pickup).toHaveTextContent("Flight tracking");
-      expect(pickup).toHaveTextContent("Free cancellation up to 24 hours");
+      const pickup = screen.getByRole("region", { name: `Private Transfer to ${guide.city}` });
+      expect(pickup).toHaveTextContent("Agreed Price, No Extra Charges");
+      expect(pickup).toHaveTextContent("Flight Tracking");
+      expect(pickup).toHaveTextContent("Free Cancellation up to 24 Hours");
       expect(pickup.querySelector(".lg\\:gap-8")).not.toBeNull();
       expect(pickup.querySelectorAll(".sm\\:px-2")).toHaveLength(3);
       expect(screen.getByRole("list", { name: "Airport transfer checklist" })).toHaveTextContent(
         "if you need them.",
       );
       expect(pickup).toHaveTextContent(guide.journeyText);
-      const dropOff = screen.getByRole("region", { name: guide.areasTitle });
+      const dropOff = screen.getByRole("region", { name: sectionHeadingText(guide.areasTitle) });
       expect(within(dropOff).getAllByRole("heading", { level: 3 })).toHaveLength(4);
       expect(dropOff).toHaveTextContent(guide.example.situation);
       expect(dropOff).toHaveTextContent(guide.example.response);
       const checklist = screen.getByRole("list", { name: "Airport transfer checklist" });
       expect(within(checklist).getAllByRole("listitem")).toHaveLength(5);
       expect(checklist).toHaveTextContent(guide.checklistTip);
-      const related = screen.getByRole("region", { name: "Plan your arrival and stay" });
+      const related = screen.getByRole("region", { name: "Plan Your Arrival and Stay" });
       expect(within(related).getAllByRole("link")).toHaveLength(6);
       expect(within(related).getAllByRole("img")).toHaveLength(6);
       expect(related.querySelector("ul")).toHaveClass("grid-cols-2", "lg:grid-cols-3");
@@ -190,7 +195,7 @@ describe("four dedicated airport transfer routes", () => {
       expect(
         screen.getByRole("link", { name: /Ben Gurion Airport to .* transport guide/ }),
       ).toHaveAttribute("href", expect.stringMatching(/\/travel-blog\/ben-gurion-airport-to-/));
-      const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+      const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
       expect(faq.querySelectorAll("details")).toHaveLength(6);
       expect(faq).toHaveTextContent("Where will I meet my driver at Ben Gurion Airport?");
       expect(faq).toHaveTextContent("How can I pay for my transfer?");
@@ -205,12 +210,20 @@ describe("four dedicated airport transfer routes", () => {
       expect(screen.getByLabelText("Destination *")).toHaveValue(guide.rate.destination);
       expect(screen.getByLabelText("Destination *")).toHaveAttribute("readonly");
       expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.areasTitle })).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.example.title })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.areasTitle),
+        }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: subsectionHeadingText(guide.example.title) }),
+      ).toBeInTheDocument();
       for (const area of guide.areas)
-        expect(screen.getByRole("heading", { name: area.title })).toBeInTheDocument();
+        expect(
+          screen.getByRole("heading", { name: subsectionHeadingText(area.title) }),
+        ).toBeInTheDocument();
       const otherRoutes = screen.getByRole("region", {
-        name: "Other airport transfer destinations",
+        name: "Other Airport Transfer Destinations",
       });
       const destinationLinks = within(otherRoutes).getAllByRole("link");
       expect(destinationLinks).toHaveLength(4);
@@ -226,7 +239,7 @@ describe("four dedicated airport transfer routes", () => {
       expect(getSource(route.sourceId).url).toBe(""); // First-party source notes are retained internally, not linked as external references.
       expect(guide.rate).toBe(airportTransferRates.find((rate) => rate.id === route.id));
       const platformSection = screen.getByRole("region", {
-        name: "Compare other transfer providers",
+        name: "Compare Other Transfer Providers",
       });
       const platformLinks = linksForPage(`airport-route-${route.id}`);
       const banners = within(platformSection).getAllByTestId("airport-platform-banner");

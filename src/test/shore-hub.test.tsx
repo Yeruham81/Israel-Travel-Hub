@@ -32,11 +32,11 @@ describe("Israel shore excursion hub", () => {
   it("connects useful destination choices to the matching return-tour catalog", async () => {
     const router = await renderHub();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { name: "Choose your cruise port" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Choose Your Cruise Port" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Private driver or guided excursion?" }),
+      screen.getByRole("heading", { name: "Private Driver or Guided Excursion?" }),
     ).toBeInTheDocument();
-    const destinations = screen.getByRole("region", { name: "Popular shore excursion routes" });
+    const destinations = screen.getByRole("region", { name: "Popular Shore Excursion Routes" });
     for (const experience of shoreHubExperiences) {
       const card = destinations.querySelector(
         `[data-experience="${experience.id}"]`,
@@ -71,7 +71,7 @@ describe("Israel shore excursion hub", () => {
 
   it("uses compact illustrated port choices, matching primary CTAs and on-demand credits", async () => {
     await renderHub();
-    const destinations = screen.getByRole("region", { name: "Popular shore excursion routes" });
+    const destinations = screen.getByRole("region", { name: "Popular Shore Excursion Routes" });
     const homepageShorePhoto = services.find((service) => service.id === "shore-excursions")
       ?.feature?.src;
     expect(homepageShorePhoto).toBeTruthy();
@@ -134,7 +134,7 @@ describe("Israel shore excursion hub", () => {
 
   it("provides six illustrated destination guides, working internal links and port-specific inquiry anchors", async () => {
     const router = await renderHub();
-    const guides = screen.getByRole("region", { name: "Discover Israel's main attractions" });
+    const guides = screen.getByRole("region", { name: "Discover Israel's Main Attractions" });
     const related = within(guides).getAllByRole("link");
     expect(related).toHaveLength(6);
     expect(within(guides).getAllByRole("img")).toHaveLength(6);
@@ -154,7 +154,7 @@ describe("Israel shore excursion hub", () => {
           return Boolean(preview && preview.textContent && preview.textContent.length < 80);
         }),
     ).toBe(true);
-    const practical = screen.getByRole("region", { name: "Plan your trip to Israel" });
+    const practical = screen.getByRole("region", { name: "Plan Your Trip to Israel" });
     expect(within(practical).getAllByRole("link")).toHaveLength(6);
     expect(within(practical).queryAllByRole("img")).toHaveLength(0);
     expect(

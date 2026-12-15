@@ -108,7 +108,7 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
           container.querySelectorAll('[data-testid="jerusalem-practical-notes"]'),
         ).toHaveLength(6);
         expect(container).toHaveTextContent("Walking to Jaffa Gate");
-        expect(container).toHaveTextContent("Choose the right gate");
+        expect(container).toHaveTextContent("Choose the Right Gate");
         expect(container).toHaveTextContent("Market streets after dark");
         expect(container).not.toHaveTextContent("Worth considering");
         const navigation = screen.getByTestId("jerusalem-area-image-grid");
@@ -204,7 +204,7 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
           ).toBe(true);
           expect(within(section).getAllByTestId("jerusalem-editorial-hotel-card")).toHaveLength(2);
           const popularHotelsHeading = within(section).getByRole("heading", {
-            name: /^Popular hotels in /,
+            name: /^Popular Hotels in /,
           });
           expect(popularHotelsHeading).toBeInTheDocument();
           expect(popularHotelsHeading.querySelector("svg")).toBeNull();
@@ -375,7 +375,7 @@ describe("Jerusalem and Tel Aviv neighbourhood editorial guides", () => {
           expect(card).toHaveClass("rounded-2xl", "border", "bg-secondary/35");
         expect(bookingChecklist.querySelectorAll("li")).toHaveLength(8);
         expect(within(bookingChecklist).getByText("Book the right view.")).toBeInTheDocument();
-        expect(container).toHaveTextContent("Hills, steps & luggage");
+        expect(container).toHaveTextContent("Hills, Steps & Luggage");
         expect(container).toHaveTextContent("Nightlife & room noise");
         expect(container).toHaveTextContent(
           "Hotels and booking websites are independent providers.",

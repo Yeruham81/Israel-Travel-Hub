@@ -130,7 +130,7 @@ describe("international price estimates", () => {
       }
       if (path === "/airport-transfers/") {
         const other = container.querySelector('[data-destination="other"]')!;
-        expect(other).toHaveTextContent("Another destination?");
+        expect(other).toHaveTextContent("Another Destination?");
         expect(container.querySelectorAll('[data-testid="airport-destination-card"]')).toHaveLength(
           12,
         );

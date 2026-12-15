@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -39,11 +40,16 @@ describe("current legal documents", () => {
     expect(doc.querySelector(`a[href="mailto:${airportTransferContact.email}"]`)).not.toBeNull();
     const contents = doc.querySelectorAll('nav[aria-label="On this page"] a');
     expect(contents.length).toBeGreaterThan(0);
+    const sections = Array.from(doc.querySelectorAll("main > article > section"));
+    expect(new Set(Array.from(contents, (link) => link.getAttribute("href")!.slice(1)))).toEqual(
+      new Set(sections.map((section) => section.id)),
+    );
     for (const link of contents) {
       const id = link.getAttribute("href")!.slice(1);
-      const section = doc.getElementById(id);
-      expect(section, id).not.toBeNull();
-      expect(section?.querySelector("h2")?.textContent).toContain(link.textContent);
+      const index = sections.findIndex((section) => section.id === id);
+      expect(index, id).toBeGreaterThanOrEqual(0);
+      const heading = sections[index]?.querySelector("h2")?.textContent;
+      expect(heading).toBe(sectionHeadingText(`${index + 1}. ${link.textContent}`));
     }
     const head = await route.options.head?.({} as never);
     expect(head!.links).toContainEqual({ rel: "canonical", href: CANONICAL_ORIGIN + path });

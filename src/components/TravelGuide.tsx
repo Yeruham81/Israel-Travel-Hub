@@ -1,4 +1,6 @@
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
+import { fourthHeadingText } from "@/lib/fourth-heading-case";
 import {
   ESIM_UPDATED,
   esimProviders,
@@ -300,7 +302,9 @@ function GuideDataTable({
   const Heading = nested ? "h4" : "h3";
   return (
     <div className="mt-6">
-      <Heading className="text-xl font-semibold">{table.caption}</Heading>
+      <Heading className="text-xl font-semibold">
+        {nested ? fourthHeadingText(table.caption) : subsectionHeadingText(table.caption)}
+      </Heading>
       <div
         role="region"
         aria-label={table.caption}
@@ -873,7 +877,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           className="mt-8 scroll-mt-24 rounded-2xl border border-primary/20 bg-secondary/60 p-5 sm:p-7"
         >
           <h2 id="answer-h" className="text-2xl">
-            Quick answer
+            Quick Answer
           </h2>
           <p className="mt-3 text-lg leading-relaxed">
             {id === "esim" ? emphasizeEsimNames(guide.answer) : guide.answer}

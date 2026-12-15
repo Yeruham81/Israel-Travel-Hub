@@ -1,3 +1,4 @@
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
@@ -62,7 +63,7 @@ describe("Accommodation booking hub", () => {
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
-      "Dead Sea hotels",
+      "Dead Sea Hotels",
       "Hotels in Eilat",
     ]);
     expect(allCards.every((card) => !card.closest("li")?.classList.contains("md:col-span-2"))).toBe(
@@ -144,7 +145,7 @@ describe("Accommodation booking hub", () => {
         'a[href^="/travel-blog/where-to-stay"], a[href^="/travel-blog/best-hotels"], a[href^="/travel-blog/best-dead-sea"]',
       ),
     ).toHaveLength(6);
-    expect(areaGuides).toHaveTextContent("Not sure where to base yourself?");
+    expect(areaGuides).toHaveTextContent("Not Sure Where to Base Yourself?");
     expect(areaGuides).toHaveTextContent("Explore my destination guides");
     expect(areaGuides).toHaveTextContent("practical advice on neighborhoods");
     expect(areaGuides).toHaveTextContent("recommended hotels");
@@ -154,15 +155,17 @@ describe("Accommodation booking hub", () => {
     page();
     expect(hotelStyles).toHaveLength(6);
     for (const style of hotelStyles) {
-      expect(screen.getByRole("heading", { name: style.title })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: subsectionHeadingText(style.title) }),
+      ).toBeInTheDocument();
       expect(style.link?.to).toMatch(/^\/accommodation\//);
     }
     expect(screen.getAllByTestId("hotel-style-card")).toHaveLength(6);
     expect(
       screen.getAllByTestId("hotel-style-card").every((card) => card.querySelector("img")),
     ).toBe(true);
-    expect(screen.getByRole("heading", { name: "Plan the rest of your trip" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Frequently asked questions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Plan the Rest of Your Trip" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Frequently Asked Questions" })).toBeInTheDocument();
     expect(neighborhoodGuidesForCity("jerusalem")).toHaveLength(6);
     expect(neighborhoodGuidesForCity("telaviv")).toHaveLength(8);
     expect(hotelCategoryGuides).toHaveLength(9);
@@ -174,7 +177,7 @@ describe("Accommodation booking hub", () => {
     const stylesSection = container.querySelector("#styles")!;
     const bookingTipsSection = container.querySelector("#booking-tips")!;
     const areaGuidesSection = screen.getByTestId("accommodation-area-guides");
-    const faqs = screen.getByRole("heading", { name: "Frequently asked questions" });
+    const faqs = screen.getByRole("heading", { name: "Frequently Asked Questions" });
 
     expect(bookingSection).toHaveAttribute("aria-label", "Search hotels with Booking.com");
     expect(agodaSection).toHaveAttribute("aria-label", "Search hotels with Agoda");
@@ -269,8 +272,8 @@ describe("Accommodation booking hub", () => {
     const checklist = screen.getByRole("list", { name: "Hotel booking checklist" });
     expect(checklist.querySelectorAll("li")).toHaveLength(4);
     expect(checklist.querySelectorAll("svg")).toHaveLength(4);
-    expect(checklist).toHaveTextContent("Compare the full price");
-    expect(checklist).toHaveTextContent("Plan your arrival");
+    expect(checklist).toHaveTextContent("Compare the Full Price");
+    expect(checklist).toHaveTextContent("Plan Your Arrival");
     expect(screen.queryByText(/unverified live room rates/i)).toBeNull();
     const meta = await HubRoute.options.head?.({} as never);
     expect(meta).toMatchObject({

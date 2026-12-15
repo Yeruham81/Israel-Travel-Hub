@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
 import {
   createMemoryHistory,
@@ -278,7 +279,7 @@ describe("tours hub and SEO category pages", () => {
     const router = await renderPage("/tours/");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
-      screen.getByRole("heading", { name: "Tours & day trips in Israel" }),
+      screen.getByRole("heading", { name: "Tours & Day Trips in Israel" }),
     ).toBeInTheDocument();
     expect(document.querySelector("main > header")).toBe(screen.getByTestId("hub-header"));
     expect(document.querySelector('[data-section="moshe-private-tours"]')).toBeNull();
@@ -324,7 +325,7 @@ describe("tours hub and SEO category pages", () => {
     }
     expect(document.querySelector("a a")).toBeNull();
 
-    const planning = screen.getByRole("region", { name: "Plan your trip to Israel" });
+    const planning = screen.getByRole("region", { name: "Plan Your Trip to Israel" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(
       within(planning).getByRole("link", { name: /Israel holidays & events/ }),
@@ -341,7 +342,7 @@ describe("tours hub and SEO category pages", () => {
         href.replace(/\/$/, ""),
       );
     }
-    const cruise = screen.getByRole("region", { name: "Shore excursions from Haifa and Ashdod" });
+    const cruise = screen.getByRole("region", { name: "Shore Excursions from Haifa and Ashdod" });
     expect(within(cruise).queryAllByRole("img")).toHaveLength(0);
     expect(
       within(cruise)
@@ -351,7 +352,7 @@ describe("tours hub and SEO category pages", () => {
     expect(
       within(cruise).getByRole("navigation", { name: "Shore excursions by port" }),
     ).toBeInTheDocument();
-    const faq = screen.getByRole("region", { name: "Frequently asked questions" });
+    const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(
       within(faq).getAllByText("What's the difference between a guided tour and a private driver?"),
     ).toHaveLength(1);
@@ -610,18 +611,20 @@ describe("tours hub and SEO category pages", () => {
       }
       const owner = doc.querySelector('[data-section="moshe-private-tours"]');
       expect(doc.querySelector("#external-tours-h")?.textContent).toBe(
-        category.id === "jerusalem" ||
-          category.id === "tel-aviv-jaffa" ||
-          category.id === "masada-dead-sea" ||
-          category.id === "bethlehem-jericho" ||
-          category.id === "nazareth-galilee" ||
-          category.id === "northern-coast" ||
-          category.id === "negev-ramon" ||
-          category.id === "golan-heights" ||
-          category.id === "food-markets" ||
-          category.id === "eilat-red-sea"
-          ? `Explore ${category.shortTitle} tours`
-          : `${owner ? "More " : ""}${category.title}`,
+        sectionHeadingText(
+          category.id === "jerusalem" ||
+            category.id === "tel-aviv-jaffa" ||
+            category.id === "masada-dead-sea" ||
+            category.id === "bethlehem-jericho" ||
+            category.id === "nazareth-galilee" ||
+            category.id === "northern-coast" ||
+            category.id === "negev-ramon" ||
+            category.id === "golan-heights" ||
+            category.id === "food-markets" ||
+            category.id === "eilat-red-sea"
+            ? `Explore ${category.shortTitle} tours`
+            : `${owner ? "More " : ""}${category.title}`,
+        ),
       );
       expect(doc.body.textContent).not.toMatch(
         /Other operators' tours & experiences|Independent tour providers/,
@@ -1085,7 +1088,7 @@ describe("tours hub and SEO category pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Explore Bethlehem, Jericho & Qasr al-Yahud tours",
+        name: "Explore Bethlehem, Jericho & Qasr al-Yahud Tours",
       }),
     ).toBeInTheDocument();
     expect(
@@ -1156,9 +1159,11 @@ describe("tours hub and SEO category pages", () => {
     expect(subject).toHaveValue("");
     fireEvent.change(message, { target: { value: "Two travelers in January" } });
     const owner = screen.getAllByTestId("owner-tour-card")[0]!;
-    const title = owner.querySelector("h3")!.textContent!;
+    expect(owner.querySelector("h3")).toHaveTextContent(
+      "Masada & Dead Sea Private Day from Tel Aviv",
+    );
     fireEvent.click(within(owner).getByRole("link", { name: /^Get a quote/ }));
-    await waitFor(() => expect(subject).toHaveValue(title));
+    await waitFor(() => expect(subject).toHaveValue("Masada & Dead Sea private day from Tel Aviv"));
     expect(message).toHaveValue("Two travelers in January");
   });
 

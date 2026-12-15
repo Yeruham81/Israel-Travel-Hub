@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { createRouter } from "@tanstack/react-router";
@@ -100,7 +101,7 @@ describe.each([
       expect(within(card).queryByText("Explore Area & Hotels")).toBeNull();
       expect(card.textContent).not.toMatch(/Area guide & [0-9]+ hotel picks/);
     }
-    expect(screen.getByRole("heading", { name: `Compare areas in ${g.city}` })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: `Compare Areas in ${g.city}` })).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: /Compare (the six|all [0-9]+) areas/ }),
     ).not.toBeInTheDocument();
@@ -125,7 +126,9 @@ describe.each([
   for (const area of areas) {
     it(`${area.name}: presents hotels prominently with working booking links and useful location guidance`, () => {
       const { container, unmount } = render(<NeighborhoodStayPage area={area} />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(area.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        primaryHeadingText(area.title),
+      );
       expect(container.querySelectorAll("main")).toHaveLength(1);
       expect(container.querySelector("main main")).toBeNull();
       expect(
@@ -254,7 +257,7 @@ describe.each([
           ).toBeNull();
           expect(
             within(container.querySelector("#checklist") as HTMLElement).getByText(
-              "Location & arrival",
+              "Location & Arrival",
             ),
           ).toBeInTheDocument();
         }
@@ -389,10 +392,10 @@ describe.each([
       }),
     );
     expect(
-      screen.getByRole("heading", { name: "Getting around Downtown Jerusalem" }),
+      screen.getByRole("heading", { name: "Getting Around Downtown Jerusalem" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Not sure where to base yourself in Jerusalem?" }),
+      screen.getByRole("heading", { name: "Not Sure Where to Base Yourself in Jerusalem?" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/In my guide, I compare six Jerusalem neighborhoods/),
@@ -464,10 +467,10 @@ describe.each([
     const contact = container.querySelector("#contact")!;
     const sources = container.querySelector("#sources");
     expect(
-      within(local as HTMLElement).getByRole("heading", { name: `Explore more around ${g.city}` }),
+      within(local as HTMLElement).getByRole("heading", { name: `Explore More Around ${g.city}` }),
     ).toBeInTheDocument();
     expect(
-      within(planning as HTMLElement).getByRole("heading", { name: "Plan the rest of your trip" }),
+      within(planning as HTMLElement).getByRole("heading", { name: "Plan the Rest of Your Trip" }),
     ).toBeInTheDocument();
     expect(local.querySelectorAll("a img")).toHaveLength(6);
     expect(planning.querySelectorAll("a img")).toHaveLength(6);
@@ -570,7 +573,7 @@ describe("Tel Aviv direct hotel catalog", () => {
     const { container } = render(<CityStayPage g={cityStayGuides.telaviv} />);
     const catalog = container.querySelector("#book") as HTMLElement;
     expect(
-      within(catalog).getByRole("heading", { name: "Choose a Tel Aviv hotel" }),
+      within(catalog).getByRole("heading", { name: "Choose a Tel Aviv Hotel" }),
     ).toBeInTheDocument();
     expect(within(catalog).getAllByTestId("tel-aviv-hotel-card")).toHaveLength(16);
     fireEvent.click(within(catalog).getByRole("button", { name: "Show more hotels" }));
@@ -722,7 +725,7 @@ describe("Jerusalem direct hotel catalog", () => {
     const { container } = render(<CityStayPage g={cityStayGuides.jerusalem} />);
     const catalog = container.querySelector("#book") as HTMLElement;
     expect(
-      within(catalog).getByRole("heading", { name: "Choose a Jerusalem hotel" }),
+      within(catalog).getByRole("heading", { name: "Choose a Jerusalem Hotel" }),
     ).toBeInTheDocument();
     expect(
       catalog.compareDocumentPosition(container.querySelector("#areas")!) &
@@ -867,7 +870,7 @@ describe("Jerusalem direct hotel catalog", () => {
     ).toBeTruthy();
     expect(
       within(areaGuide).getByRole("heading", {
-        name: "Not sure where to base yourself in Jerusalem?",
+        name: "Not Sure Where to Base Yourself in Jerusalem?",
       }),
     ).toBeInTheDocument();
     expect(areaGuide.querySelector("img")).toHaveAttribute("src", jerusalemEditorialHero);

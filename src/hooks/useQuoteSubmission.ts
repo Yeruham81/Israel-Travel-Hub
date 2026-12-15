@@ -1,3 +1,4 @@
+import { originalPrimaryHeadingText } from "@/lib/primary-heading-case";
 import { useCallback, useRef, useState } from "react";
 import {
   knownDeliveryErrorCode,
@@ -33,8 +34,9 @@ export function useQuoteSubmission() {
 
   async function submit(request: QuoteRequest) {
     if (sending.current) return;
+    const heading = document.querySelector("main h1")?.textContent;
     const sourceTitle =
-      (document.querySelector("main h1")?.textContent || document.title)
+      (heading ? originalPrimaryHeadingText(heading) : document.title)
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, 300) || undefined;

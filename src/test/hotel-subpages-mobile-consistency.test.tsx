@@ -1,3 +1,4 @@
+import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, render, screen, within } from "@testing-library/react";
@@ -63,14 +64,16 @@ describe.each(allAreas)("Neighborhood subpage: $name", (area) => {
     const { container } = render(<NeighborhoodStayPage area={area} />);
     assertMobileReviewsPanel(container);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(area.title);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      primaryHeadingText(area.title),
+    );
     expect(container.querySelector("#book")).toBeInTheDocument();
     expect(container.querySelector("#overview")).toBeInTheDocument();
     expect(container.querySelector("#area-guide")).toBeInTheDocument();
     expect(container.querySelector("#location")).toBeInTheDocument();
     const overview = container.querySelector("#overview") as HTMLElement;
     expect(
-      within(overview).getByRole("heading", { name: `Choosing a hotel in ${area.shortName}` }),
+      within(overview).getByRole("heading", { name: `Choosing a Hotel in ${area.shortName}` }),
     ).toBeInTheDocument();
     expect(within(overview).getByText(area.overview[2]!)).toBeInTheDocument();
     expect(within(overview).queryByText(area.overview[0]!)).toBeNull();
@@ -134,7 +137,9 @@ describe.each(hotelCategoryGuides)("Hotel category subpage: $title", (category) 
   it("leads from search-intent comparison to ordered hotel picks and focused details, with the same mobile reviews panel", () => {
     const { container } = render(<HotelCategoryPage guide={category} destination={destination} />);
     assertMobileReviewsPanel(container);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(category.title);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      primaryHeadingText(category.title),
+    );
     expect(category.title).not.toBe(destination.title);
     expect(category.metaDescription).not.toBe(destination.metaDescription);
     const table = container.querySelector("#compare table") as HTMLElement;

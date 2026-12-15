@@ -63,7 +63,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     const entry = container.querySelector("#entry-rules") as HTMLElement;
     const rental = container.querySelector("#rental-car") as HTMLElement;
     expect(
-      screen.getByRole("heading", { name: "Before you go: Area A, entry rules and checkpoints" }),
+      screen.getByRole("heading", { name: "Before You Go: Area A, Entry Rules and Checkpoints" }),
     ).toBeInTheDocument();
     expect(entry).toHaveTextContent("Bethlehem is in Area A of the West Bank");
     expect(entry).toHaveTextContent("including dual citizens");
@@ -85,14 +85,14 @@ describe("Jerusalem independent day-trip planning guides", () => {
       entryNavLink.compareDocumentPosition(comparisonNavLink) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      screen.getByRole("heading", { name: "Can you drive a rental car to Bethlehem?" }),
+      screen.getByRole("heading", { name: "Can You Drive a Rental Car to Bethlehem?" }),
     ).toBeInTheDocument();
     const rentalLink = within(rental).getByRole("link", { name: /^rental car/i });
     expect(rentalLink).toHaveAttribute("href", "/car-rental/");
     expect(rentalLink).not.toHaveAttribute("target");
     expect(rentalLink).not.toHaveAttribute("rel");
     expect(
-      screen.getByRole("heading", { name: /visit Bethlehem on Saturday or Sunday/ }),
+      screen.getByRole("heading", { name: "Can You Visit Bethlehem on Saturday or Sunday?" }),
     ).toBeInTheDocument();
     const localTaxi = container.querySelector("#private-taxi") as HTMLElement;
     expect(localTaxi.querySelector("p")).toHaveTextContent(
@@ -194,7 +194,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(container.querySelector("#checklist")?.querySelectorAll("li")).toHaveLength(4);
     expect(
       within(container.querySelector("#checklist") as HTMLElement).getByRole("heading", {
-        name: "Travel checklist",
+        name: "Travel Checklist",
       }),
     ).toBeInTheDocument();
     expect(
@@ -228,7 +228,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(cards.filter((card) => card.textContent?.includes("per person"))).toHaveLength(4);
     expect(
       screen.queryByRole("heading", {
-        name: /Bethlehem tickets, local visits and the correct return route/,
+        name: /Bethlehem tickets, local visits and the correct return route/i,
       }),
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId("journey-tour-card")).not.toBeInTheDocument();
@@ -261,7 +261,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
       within(related).queryByRole("link", { name: /Masada National Park/i }),
     ).not.toBeInTheDocument();
     expect(container.querySelector("#contact")).toHaveTextContent(
-      "Need a Private Transfer To or From Jerusalem?",
+      "Need a Private Transfer to or from Jerusalem?",
     );
     expect(container.querySelector("#contact")).toHaveTextContent(
       "private transport to or from Jerusalem",
@@ -287,7 +287,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(screen.queryByTestId("journey-option-cards")).not.toBeInTheDocument();
     expect(screen.getByTestId("journey-stop-cards").children).toHaveLength(4);
     expect(
-      screen.getByRole("heading", { name: /Jerusalem to the Dead Sea: ways to travel/ }),
+      screen.getByRole("heading", { name: /Jerusalem to the Dead Sea: Ways to Travel/ }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("table", { name: /Jerusalem to the Dead Sea: ways to travel/ }),
@@ -297,10 +297,10 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(screen.getByRole("heading", { name: "Qumran" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Qasr al-Yahud" })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Where to go for a Dead Sea beach day" }),
+      screen.getByRole("heading", { name: "Where to Go for a Dead Sea Beach Day" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Add a stop to your Dead Sea day" }),
+      screen.getByRole("heading", { name: "Add a Stop to Your Dead Sea Day" }),
     ).toBeInTheDocument();
     expect(container.querySelector("#day-plan")).toBeNull();
     expect(
@@ -319,11 +319,11 @@ describe("Jerusalem independent day-trip planning guides", () => {
       }),
     ).toHaveAttribute("href", "https://www.deadsea.co.il/attractions/the-hotel-beaches/?lang=en/");
     expect(
-      screen.getByRole("heading", { name: "By public bus: Egged 486 and 444" }),
+      screen.getByRole("heading", { name: "By Public Bus: Egged 486 and 444" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: "By taxi or private driver: direct travel from your hotel",
+        name: "By Taxi or Private Driver: Direct Travel from Your Hotel",
       }),
     ).toBeInTheDocument();
     expect(screen.getAllByText(/Egged 486/).length).toBeGreaterThanOrEqual(1);
