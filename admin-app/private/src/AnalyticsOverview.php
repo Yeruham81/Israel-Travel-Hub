@@ -42,13 +42,23 @@ function analytics_period_key(string $property,string $from,string $to,string $k
     analytics_identity($source,$property,$from);
     analytics_identity($source,$property,$to);
     if ($from>$to || (new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days>365) throw new RuntimeException('invalid_reporting_date');
-    return $property.':'.$from;
+    return $property.':'.analytics_period_storage_day($kind,$from);
+}
+// A fixed identity for an unbounded provider snapshot; never displayed as a reporting date.
+function analytics_period_storage_day(string $kind,string $day): string {
+    return $kind==='bing-query-period'?'2000-01-01':$day;
 }
 function analytics_period_read(PDO $pdo,string $property,string $from,string $to,string $kind='ga4-period'): ?array {
     if (!analytics_period_supported($kind)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to,$kind);
     $q=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
-    $q->execute([$kind,$key,$to]);$row=$q->fetch(PDO::FETCH_ASSOC);
+    $q->execute([$kind,$key,analytics_period_storage_day($kind,$to)]);$row=$q->fetch(PDO::FETCH_ASSOC);
+    if ($kind==='bing-query-period') {
+        // Legacy snapshots were keyed by selected Google dates. Reuse the latest
+        // usable provider-date result across both old and new identities.
+        $legacy=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND LEFT(property_key,LENGTH(?)+1)=CONCAT(?,':') AND status='data' ORDER BY JSON_UNQUOTE(JSON_EXTRACT(metrics_json,'$.reports.bingQueries.providerDate')) DESC,collected_at DESC LIMIT 1");
+        $legacy->execute([$kind,$property,$property]);$row=$legacy->fetch(PDO::FETCH_ASSOC)?:$row;
+    }
     if (!$row) return null;
     $row['metrics']=$row['status']==='data'?analytics_metrics($kind,json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR)):null;
     unset($row['metrics_json']);
@@ -57,7 +67,7 @@ function analytics_period_read(PDO $pdo,string $property,string $from,string $to
 function analytics_period_collect(PDO $pdo,string $property,string $from,string $to,string $token,callable $http,string $kind='ga4-period'): string {
     if (!analytics_period_supported($kind)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to,$kind);
-    $run=analytics_begin($pdo,$kind,$key,$to);
+    $run=analytics_begin($pdo,$kind,$key,analytics_period_storage_day($kind,$to));
     try {
         $report=match($kind){'gsc-query-period','gsc-query-pages-period','gsc-brand-period'=>analytics_google_query_report($kind,$property,$from,$to,$token,$http),'bing-query-period'=>analytics_bing_query_report($property,$from,$to,$token,$http),'ga4-ai-period'=>analytics_ai_report($property,$from,$to,$token,$http),'ga4-ai-detail-period'=>analytics_ai_detail_report($property,$from,$to,$token,$http),'gsc-ai-detail-period'=>analytics_gsc_ai_detail_report($property,$from,$to,$token,$http),'ga4-acq-period'=>analytics_acquisition_report($property,$from,$to,$token,$http), 'ga4-content-period','ga4-conv-period'=>analytics_content_report($kind,$property,$from,$to,$token,$http),default=>analytics_ga4_detail_report($property,$from,$to,$token,$http)};
         analytics_publish($pdo,$run,$report['timezone'],$report['metrics']);
@@ -78,17 +88,18 @@ function analytics_period_refresh(PDO $pdo,array $sources,array $ranges,DateTime
     $done=0;$pending=0;
     try {
         $deadline=hrtime(true)+25000000000;
-        $http=$transport??static function(string $url,array $headers,?string $body) use ($deadline): array {
+        if ($kind==='bing-query-period') $ranges=array_slice($ranges,0,1);
+        $http=$transport??static function(string $url,array $headers,?string $body) use ($deadline,$kind): array {
             $remaining=(int)floor(($deadline-hrtime(true))/1000000000)-2;
             if ($remaining<1) throw new AnalyticsRemoteError('transport');
-            return analytics_http($url,$headers,$body,min(8,$remaining));
+            return analytics_http($url,$headers,$body,min($kind==='bing-query-period'?20:8,$remaining));
         };
         $token=null;
         $last=$pdo->prepare("SELECT status,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1");
         foreach ($ranges as [$from,$to]) {
             $key=analytics_period_key($property,$from,$to,$kind);
             if ($to>$now->setTimezone(analytics_zone('ga4'))->format('Y-m-d')) throw new RuntimeException('invalid_reporting_date');
-            $last->execute([$kind,$key,$to]);$row=$last->fetch(PDO::FETCH_ASSOC);
+            $last->execute([$kind,$key,analytics_period_storage_day($kind,$to)]);$row=$last->fetch(PDO::FETCH_ASSOC);
             if ($row) {
                 $stamp=(new DateTimeImmutable($row['finished_at']??$row['started_at'],new DateTimeZone('UTC')))->getTimestamp();
                 if ($now->getTimestamp()-$stamp<($row['status']==='running'?7200:($row['status']==='failed'?900:300))) continue;

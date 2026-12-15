@@ -191,7 +191,7 @@ function analytics_publish(PDO $pdo, int $run, string $timezone, ?array $metrics
 function analytics_fail(PDO $pdo, int $run, string $code): void {
     // Only bounded error categories; never store remote response bodies,
     // exception messages, JWTs, service-account JSON or credentials.
-    if (!preg_match('/^(http_[1-5][0-9]{2}|transport|invalid_response|configuration|internal)$/D', $code)) $code = 'internal';
+    if (!preg_match('/^(http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|configuration|internal)$/D', $code)) $code = 'internal';
     $pdo->prepare("UPDATE admin_analytics_runs SET status='failed',error_code=?,finished_at=UTC_TIMESTAMP() WHERE id=? AND status='running'")
         ->execute([$code,$run]);
 }

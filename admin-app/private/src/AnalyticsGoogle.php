@@ -12,21 +12,28 @@ function analytics_http(string $url, array $headers, ?string $body, int $timeout
     $handle = curl_init($url);
     if ($handle === false) throw new AnalyticsRemoteError('transport');
     $received = '';
+    // GetQueryStats returns a full provider snapshot, not a date-limited page.
+    $bingQueries=parse_url($url,PHP_URL_HOST)==='ssl.bing.com'&&parse_url($url,PHP_URL_PATH)==='/webmaster/api.svc/json/GetQueryStats';
+    $limit=$bingQueries?8388608:1048576;$oversized=false;
     try {
         curl_setopt_array($handle, [
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_CONNECTTIMEOUT => min(10,$timeoutSeconds), CURLOPT_TIMEOUT => $timeoutSeconds,
-            CURLOPT_WRITEFUNCTION => static function ($ch, string $chunk) use (&$received): int {
-                if (strlen($received) + strlen($chunk) > 1048576) return 0;
+            CURLOPT_WRITEFUNCTION => static function ($ch, string $chunk) use (&$received,$limit,&$oversized): int {
+                if (strlen($received) + strlen($chunk) > $limit) { $oversized=true;return 0; }
                 $received .= $chunk;
                 return strlen($chunk);
             },
         ] + ($body === null ? [CURLOPT_HTTPGET => true] : [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body]));
         $ok = curl_exec($handle);
         $status = (int)curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
-        if ($ok === false) throw new AnalyticsRemoteError('transport');
+        if ($ok === false) {
+            if ($oversized) throw new AnalyticsRemoteError('transport_size');
+            if (curl_errno($handle)===CURLE_OPERATION_TIMEDOUT) throw new AnalyticsRemoteError('transport_timeout');
+            throw new AnalyticsRemoteError('transport');
+        }
         if ($status < 200 || $status >= 300) {
             throw new AnalyticsRemoteError($status >= 100 && $status <= 599 ? 'http_' . $status : 'transport');
         }

@@ -62,12 +62,25 @@ function analytics_content_report(string $kind,string $property,string $from,str
     }
     $response=$http('https://analyticsdata.googleapis.com/v1beta/properties/'.$property.':batchRunReports',
         ['Content-Type: application/json','Authorization: Bearer '.$token],json_encode(['requests'=>$requests],JSON_THROW_ON_ERROR));
-    $r=analytics_ga4_detail_parse($response,$specs);
-    if ($r['metrics']!==null) $r['metrics']=analytics_content_metrics($r['metrics'],$kind,$paths);
-    return $r;
+    $seen=[];
+    $normalize=$kind==='ga4-conv-period'?static function($name,$dims,$i) use (&$seen) {
+        $raw=$dims[0]['value']??null;
+        if (!is_string($raw)||$raw===''||!preg_match('//u',$raw)) throw new RuntimeException('invalid_metrics');
+        $label=$name==='sourceConversion'?analytics_acquisition_label('sources',$raw):$raw;
+        if ($label===null||strlen($label)>160||preg_match('/[\x00-\x1f\x7f]/',$label)||str_starts_with($label,'(withheld ')||isset($seen[$name][$label])) return '(withheld '.($i+1).')';
+        $seen[$name][$label]=true;return $label;
+    }:null;
+    try {
+        $r=analytics_ga4_detail_parse($response,$specs,$normalize);
+        if ($r['metrics']!==null) $r['metrics']=analytics_content_metrics($r['metrics'],$kind,$paths);
+        return $r;
+    } catch (AnalyticsRemoteError $e) {
+        if ($kind==='ga4-conv-period'&&$e->getMessage()==='invalid_response') throw new AnalyticsRemoteError('invalid_response_conversion');
+        throw $e;
+    } catch (\Throwable $e) { throw new AnalyticsRemoteError($kind==='ga4-conv-period'?'invalid_response_conversion':'invalid_response'); }
 }
 function analytics_content_limited(array $report): bool {
-    return $report['thresholded']||$report['otherRow']||$report['sampled']||$report['rowCount']!==count($report['rows']);
+    return $report['thresholded']||$report['otherRow']||$report['sampled']||$report['rowCount']!==count($report['rows'])||analytics_report_withheld_count($report)>0;
 }
 function analytics_content_inbox(PDO $pdo,string $from,string $to,array $paths): array {
     $zone=new \DateTimeZone('Asia/Jerusalem');$utc=new \DateTimeZone('UTC');

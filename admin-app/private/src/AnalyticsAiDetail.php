@@ -87,7 +87,14 @@ function analytics_ai_detail_date(string $value): ?string {
     return $m[1].'-'.$m[2].'-'.$m[3];
 }
 function analytics_ai_detail_metrics(array $payload): array {
+    // Preserve the actual GA4 provider flag separately from local withheld labels.
+    $flags=[];foreach ($payload['reports']??[] as $name=>&$r) if (array_key_exists('providerOtherRow',$r)) {
+        if (!is_bool($r['providerOtherRow'])) throw new \RuntimeException('invalid_metrics');
+        $flags[$name]=$r['providerOtherRow'];unset($r['providerOtherRow']);
+    }
+    unset($r);
     $payload=analytics_ga4_detail_metrics($payload,analytics_ai_detail_specs());
+    foreach ($flags as $name=>$flag) $payload['reports'][$name]['providerOtherRow']=$flag;
     foreach ($payload['reports'] as $name=>$r) foreach ($r['rows'] as $row) {
         $d=$row['dimension'];
         if (preg_match('/^\(withheld [1-9][0-9]{0,3}\)$/D',$d)) continue;
@@ -113,8 +120,10 @@ function analytics_ai_detail_report(string $property,string $from,string $to,str
         $seen[$name][$combined]=true;return $combined;
     });
     if ($r['metrics']!==null) {
-        foreach ($r['metrics']['reports'] as &$report) foreach ($report['rows'] as $row)
-            if (str_starts_with($row['dimension'],'(withheld ')) $report['otherRow']=true;
+        foreach ($r['metrics']['reports'] as &$report) {
+            $report['providerOtherRow']=$report['otherRow'];
+            foreach ($report['rows'] as $row) if (str_starts_with($row['dimension'],'(withheld ')) $report['otherRow']=true;
+        }
         unset($report);
         $r['metrics']=analytics_ai_detail_metrics($r['metrics']);
     }
