@@ -19,7 +19,13 @@ function excludedElement(node: ts.JsxOpeningLikeElement, source: ts.SourceFile):
 
 /** AST-only transform of intrinsic H2 tags; never search and replace textual data. */
 export function transformPublicH2(code: string, filename: string): string | undefined {
-  const source = ts.createSourceFile(filename, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const source = ts.createSourceFile(
+    filename,
+    code,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
   const edits: { start: number; end: number }[] = [];
   function visit(node: ts.Node, excluded = false) {
     if (ts.isJsxElement(node)) {

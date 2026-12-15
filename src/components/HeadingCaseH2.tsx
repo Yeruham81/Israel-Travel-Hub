@@ -3,12 +3,7 @@ import { EditorialDataText } from "@/components/EditorialDataText";
 import { EditorialPageText } from "@/components/EditorialPageText";
 import { sectionHeadingText } from "@/lib/section-heading-case";
 
-type InlineProps = {
-  children?: ReactNode;
-  hidden?: boolean;
-  "aria-hidden"?: boolean | string;
-  className?: string;
-};
+type InlineProps = Pick<ComponentProps<"h2">, "children" | "hidden" | "aria-hidden" | "className">;
 
 function excluded(props: InlineProps) {
   return (
@@ -45,10 +40,14 @@ function recaseChildren(node: ReactNode, target: string, offset: { value: number
 function applyHeadingCase(children: ReactNode): ReactNode {
   // These editorial components resolve page-specific overrides before recasing.
   if (isValidElement<ComponentProps<typeof EditorialDataText>>(children)) {
-    if (children.type === EditorialDataText) return cloneElement(children, { sectionHeading: true });
+    if (children.type === EditorialDataText) {
+      return cloneElement(children, { sectionHeading: true });
+    }
   }
   if (isValidElement<ComponentProps<typeof EditorialPageText>>(children)) {
-    if (children.type === EditorialPageText) return cloneElement(children, { sectionHeading: true });
+    if (children.type === EditorialPageText) {
+      return cloneElement(children, { sectionHeading: true });
+    }
   }
   const source = plainText(children);
   const target = sectionHeadingText(source);
