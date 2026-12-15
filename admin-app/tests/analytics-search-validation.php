@@ -45,6 +45,6 @@ $summary=analytics_dashboard_summary('gsc-ai',[
     ['report_date'=>'2026-06-02','source_timezone'=>'America/Los_Angeles','status'=>'data','metrics_json'=>'{"clicks":8,"impressions":60,"ctr":0.1333333333}']
 ],3);
 ai_check($summary['totals']['ctr']==='10.00%'&&!isset($summary['totals']['position'])&&$summary['missing']===1,'Google AI aggregate and coverage');
-$jobs=analytics_history_jobs([['gsc-ai','sc-domain:example.com']],new DateTimeImmutable('2026-06-01T20:00:00Z'),'2026-05-17','2026-05-19');
+$jobs=analytics_history_jobs([['gsc-ai','sc-domain:example.com']],new \DateTimeImmutable('2026-06-01T20:00:00Z'),'2026-05-17','2026-05-19');
 ai_check(count($jobs)===2&&$jobs[0]['day']==='2026-05-18','AI history start');
 echo "PASS: Google generative AI daily request, parser, aggregate and historical boundary\n";
