@@ -48,3 +48,32 @@ ai_check($summary['totals']['ctr']==='10.00%'&&!isset($summary['totals']['positi
 $jobs=analytics_history_jobs([['gsc-ai','sc-domain:example.com']],new \DateTimeImmutable('2026-06-01T20:00:00Z'),'2026-05-17','2026-05-19');
 ai_check(count($jobs)===2&&$jobs[0]['day']==='2026-05-18','AI history start');
 echo "PASS: Google generative AI daily request, parser, aggregate and historical boundary\n";
+
+$gscCalls=[];
+$detail=analytics_gsc_ai_detail_report('sc-domain:example.com','2026-05-01','2026-06-01','fixture',static function($url,$headers,$body) use (&$gscCalls) {
+    $r=json_decode($body,true,32,JSON_THROW_ON_ERROR);$d=$r['dimensions'][0];$gscCalls[]=$r;
+    $key=match($d){'page'=>SEO_PUBLIC_ORIGIN.'/','country'=>'usa','device'=>'MOBILE'};
+    return ['responseAggregationType'=>$d==='page'?'byPage':'byProperty','rows'=>[['keys'=>[$key],'clicks'=>2,'impressions'=>40,'ctr'=>0.05]]];
+},['/'=>true]);
+ai_check(count($gscCalls)===3&&$gscCalls[0]['startDate']==='2026-05-18'&&$gscCalls[0]['aggregationType']==='auto','Google AI breakdown request');
+ai_check($detail['metrics']['reports']['pages']['rows'][0]['dimension']==='/'&&$detail['metrics']['reports']['countries']['rows'][0]['dimension']==='USA','Safe breakdown labels');
+ai_check(analytics_gsc_ai_detail_label('pages','https://example.com/private/',[])===null,'Foreign URL withheld');
+analytics_identity('gsc-ai-detail-period','sc-domain:example.com:2026-05-01','2026-06-01');
+$aiDetailReq=analytics_ai_detail_requests('123','2026-06-01','2026-06-30');
+ai_check(array_column($aiDetailReq[0]['dimensions'],'name')===['sessionSource','landingPage'],'GA4 paired dimensions');
+$fixture=['reports'=>[]];
+foreach (analytics_ai_detail_specs() as $name=>[$dims,$metrics,$limit]) {
+    $rows=[];
+    foreach (['chatgpt.com','chat.openai.com'] as $source) {
+        $values=$name==='landing'?['10','8']:['10'];
+        $rows[]=['dimensionValues'=>[['value'=>$source],['value'=>$name==='landing'?'/':'20260602']],'metricValues'=>array_map(static fn($v)=>['value'=>$v],$values)];
+    }
+    $fixture['reports'][]=['kind'=>'analyticsData#runReport','metadata'=>['timeZone'=>'Asia/Jerusalem'],'dimensionHeaders'=>array_map(static fn($d)=>['name'=>$d],$dims),'metricHeaders'=>array_map(static fn($m)=>['name'=>$m],$metrics),'rowCount'=>count($rows),'rows'=>$rows];
+}
+$detail=analytics_ai_detail_report('123','2026-06-01','2026-06-30','fixture',static fn($u,$h,$b)=>$fixture,['/'=>true]);
+$group=analytics_ai_detail_group($detail['metrics']['reports']['trend']);
+ai_check($group['ChatGPT']['2026-06-02']['sessions']===20.0,'Provider date grouping');
+$fixture['reports'][0]['rows'][0]['dimensionValues'][1]['value']='/private/?email=person@example.com';
+$detail=analytics_ai_detail_report('123','2026-06-01','2026-06-30','fixture',static fn($u,$h,$b)=>$fixture,['/'=>true]);
+ai_check($detail['metrics']['reports']['landing']['rows'][0]['dimension']==='(withheld 1)'&&$detail['metrics']['reports']['landing']['otherRow'],'Private landing labels withheld');
+echo "PASS: Google AI breakdowns, referral landing pages and platform trends\n";

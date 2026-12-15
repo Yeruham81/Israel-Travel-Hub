@@ -6,7 +6,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 function analytics_period_kinds(): array {
-    return ['ga4-period'=>'Overview / core breakdowns','ga4-acq-period'=>'Acquisition & audience','ga4-content-period'=>'Content','ga4-conv-period'=>'Conversions','ga4-ai-period'=>'AI referrals'];
+    return ['ga4-period'=>'Overview / core breakdowns','ga4-acq-period'=>'Acquisition & audience','ga4-content-period'=>'Content','ga4-conv-period'=>'Conversions','ga4-ai-period'=>'AI referrals','ga4-ai-detail-period'=>'AI referral detail','gsc-ai-detail-period'=>'Google AI search breakdowns'];
 }
 function analytics_data_sources(array $sources): array {
     return array_values(array_filter($sources,static fn($s)=>in_array($s[0],['ga4','ga4-detail','gsc','gsc-ai','bing'],true)));
@@ -51,7 +51,7 @@ function analytics_data_coverage(PDO $pdo,array $sources,string $from,string $to
     return $out;
 }
 function analytics_data_period_attempt(PDO $pdo,string $kind,string $property,string $from,string $to): ?array {
-    $key=analytics_period_key($property,$from,$to);
+    $key=analytics_period_key($property,$from,$to,$kind);
     $q=$pdo->prepare('SELECT status,error_code,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1');
     $q->execute([$kind,$key,$to]);return $q->fetch(PDO::FETCH_ASSOC)?:null;
 }
@@ -69,9 +69,9 @@ function render_analytics_data_status(PDO $pdo,array $sources,string $from,strin
     <?php foreach ($coverage as $row): $covered=$row['data']+$row['empty']; ?><tr><td><?=escape(analytics_data_label($row['source']))?></td><td><?=escape((string)$covered)?> / <?=escape((string)$row['eligible'])?><?php if ($row['eligible']!==$row['selected']): ?> eligible<?php endif; ?></td><td><?=escape((string)$row['data'])?></td><td><?=escape((string)$row['empty'])?></td><td><?=escape((string)$row['missing'])?></td><td><?=escape($row['latest']??'—')?></td><td><?=escape(israel_time($row['updated']))?></td><td><?=escape(analytics_data_attempt_text($row['last']))?><?php if ($row['last']): ?><br><small><?=escape($row['last']['report_date'].' · '.israel_time($row['last']['started_at']))?></small><?php endif; ?></td></tr><?php endforeach; ?>
     </tbody></table></div><p class="small-muted">Coverage includes provider-empty responses but does not treat them as zero activity. Dates outside the provider's current calendar are excluded.</p>
     </section><section class="panel"><div class="panel-heading"><h2>Selected-period report status</h2></div>
-    <?php if ($property===null): ?><p class="small-muted">Expanded GA4 collection is disabled. Enable ga4-expanded in the private analytics schedule configuration after deployment.</p><?php else: ?>
+    <?php if ($property===null&&analytics_ai_period_property($sources,'gsc-ai-detail-period')===null): ?><p class="small-muted">No exact-period reporting sources enabled.</p><?php else: ?>
     <div class="table-scroll"><table><thead><tr><th>Report</th><th>Range</th><th>Saved status</th><th>Last saved</th><th>Quality</th><th>Latest attempt</th><th>Refresh</th></tr></thead><tbody>
-    <?php foreach (analytics_period_kinds() as $kind=>$label): foreach ($compare?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]):
+    <?php foreach (analytics_period_kinds() as $kind=>$label): $property=analytics_ai_period_property($sources,$kind); if ($property===null) continue; foreach ($compare?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]):
         $period=analytics_period_read($pdo,$property,$a,$b,$kind);$last=analytics_data_period_attempt($pdo,$kind,$property,$a,$b); ?>
         <tr><td><?=escape($label)?></td><td><?=escape($a.' – '.$b)?><?php if ($i): ?><br><small>Comparison</small><?php endif; ?></td><td><?=escape($period?ucfirst($period['status']):'Not collected')?></td><td><?=escape(israel_time($period['collected_at']??null))?></td><td><?=escape(analytics_data_quality($period))?></td><td><?=escape(analytics_data_attempt_text($last))?></td>
         <td><?php if (!$i): ?><form method="post" action="/admin/?page=analytics"><?=csrf_field()?><input type="hidden" name="action" value="refresh_reports"><input type="hidden" name="module" value="analytics"><input type="hidden" name="section" value="data"><input type="hidden" name="from" value="<?=escape($from)?>"><input type="hidden" name="to" value="<?=escape($to)?>"><input type="hidden" name="compare" value="<?=escape(analytics_overview_options($_GET)['compare'])?>"><button class="secondary" name="period_kind" value="<?=escape($kind)?>" type="submit">Refresh</button></form><?php else: ?>—<?php endif; ?></td></tr>
@@ -84,7 +84,7 @@ function analytics_export_cell(string $value): string {
 function analytics_export_rows(PDO $pdo,array $sources,string $from,string $to,?array $compare,string $section,DateTimeImmutable $now): array {
     $rows=[];$property=null;
     foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
-    $kinds=match($section){'overview'=>['ga4-period'],'acquisition','audience'=>['ga4-period','ga4-acq-period'],'content'=>['ga4-content-period'],'conversions'=>['ga4-period','ga4-conv-period'],'search'=>['ga4-ai-period'],'data'=>array_keys(analytics_period_kinds()),default=>[]};
+    $kinds=match($section){'overview'=>['ga4-period'],'acquisition','audience'=>['ga4-period','ga4-acq-period'],'content'=>['ga4-content-period'],'conversions'=>['ga4-period','ga4-conv-period'],'search'=>['ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period'],'data'=>array_keys(analytics_period_kinds()),default=>[]};
     $reports=match($section){'overview'=>['overview','events'],'acquisition'=>['channels','sources','campaigns'],'audience'=>['countries','devices','languages','returning'],'conversions'=>['events','conversion','channelConversion','sourceConversion'],default=>null};
     $daily=match($section){'overview'=>['ga4','gsc','bing'],'search'=>['gsc','gsc-ai','bing'],'data'=>['ga4','gsc','gsc-ai','bing'],default=>[]};
     foreach ($compare?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]) {
@@ -99,6 +99,7 @@ function analytics_export_rows(PDO $pdo,array $sources,string $from,string $to,?
             foreach (analytics_data_coverage($pdo,$sources,$a,$b,$now) as $c) if ($c['source']==='ga4-detail') foreach (['data','empty','missing'] as $metric) $rows[]=[$scope,$a,$b,$c['source'],'coverage','','',$metric,(string)$c[$metric],'coverage','',$c['updated']??''];
         }
         foreach ($kinds as $kind) {
+            $property=analytics_ai_period_property($sources,$kind);
             $period=$property?analytics_period_read($pdo,$property,$a,$b,$kind):null;
             if (!$period||$period['status']!=='data') {$rows[]=[$scope,$a,$b,$kind,'','','','','',$period['status']??'not collected','',$period['collected_at']??''];continue;}
             foreach ($period['metrics']['reports'] as $name=>$report) {

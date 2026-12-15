@@ -110,7 +110,7 @@ function analytics_refresh_action(array $user): never {
             }
             [$status,$done,$pending]=analytics_period_refresh(db(),$sources,$ranges,$now,dirname(__DIR__).'/analytics-batch.lock',null,$kind);
             audit_best_effort((int)$user['id'],'refresh_result',$module,null,['status'=>$status,'periods'=>$done,'deferred'=>$pending]);
-            if ($status==='disabled') notice('Expanded GA4 collection is disabled.','error');
+            if ($status==='disabled') notice('The selected report source is disabled.','error');
             elseif ($status==='busy') notice('Another collection is running.','error');
             else notice("Period reports updated: $done; unavailable or deferred: $pending. Recent requests may be on cooldown.",$pending?'error':'success');
             redirect($module,$params);

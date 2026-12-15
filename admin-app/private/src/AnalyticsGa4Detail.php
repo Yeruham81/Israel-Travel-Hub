@@ -27,8 +27,9 @@ function analytics_ga4_detail_requests(string $property,string $from,string $to,
         $r=['dateRanges'=>[['startDate'=>$from,'endDate'=>$to]],
             'metrics'=>array_map(static fn($m)=>['name'=>$m],$metrics),'limit'=>$limit];
         if ($dimension!==null) {
-            $r['dimensions']=[['name'=>$dimension]];
-            $r['orderBys']=[['dimension'=>['dimensionName'=>$dimension]]];
+            $dimensions=is_array($dimension)?$dimension:[$dimension];
+            $r['dimensions']=array_map(static fn($d)=>['name'=>$d],$dimensions);
+            $r['orderBys']=[['dimension'=>['dimensionName'=>$dimensions[0]]]];
         }
         if ($name==='events') $r['dimensionFilter']=['filter'=>['fieldName'=>'eventName',
             'inListFilter'=>['values'=>analytics_ga4_detail_events(),'caseSensitive'=>true]]];
@@ -108,7 +109,7 @@ function analytics_ga4_detail_metrics(array $payload,?array $specs=null): array 
     if (count($zones)!==1) throw new \RuntimeException('invalid_metrics');
     return $payload;
 }
-function analytics_ga4_detail_parse(array $response,?array $specs=null): array {
+function analytics_ga4_detail_parse(array $response,?array $specs=null,?callable $normalize=null): array {
     $specs??=analytics_ga4_detail_specs();
     try {
         $reports=$response['reports']??null;
@@ -128,7 +129,7 @@ function analytics_ga4_detail_parse(array $response,?array $specs=null): array {
                     !empty($report['totals'])||!empty($report['maximums'])||!empty($report['minimums']))
                     throw new \RuntimeException('invalid_metrics');
             } elseif (!is_array($metricHeaders)||array_column($metricHeaders,'name')!==$metrics
-                || !is_array($dimHeaders)||array_column($dimHeaders,'name')!==($dimension===null?[]:[$dimension]))
+                || !is_array($dimHeaders)||array_column($dimHeaders,'name')!==($dimension===null?[]:(is_array($dimension)?$dimension:[$dimension])))
                 throw new \RuntimeException('invalid_metrics');
             $count=$report['rowCount']??0;
             if (!is_int($count)||$count<0||count($rows)!==min($limit,$count))
@@ -143,11 +144,16 @@ function analytics_ga4_detail_parse(array $response,?array $specs=null): array {
                 if (!is_array($row)||!is_array($row['metricValues']??null)||!array_is_list($row['metricValues'])
                     ||count($row['metricValues'])!==count($metrics)) throw new \RuntimeException('invalid_metrics');
                 $dims=$row['dimensionValues']??[];
-                if (!is_array($dims)||!array_is_list($dims)||count($dims)!==($dimension===null?0:1))
+                if (!is_array($dims)||!array_is_list($dims)||count($dims)!==($dimension===null?0:(is_array($dimension)?count($dimension):1)))
                     throw new \RuntimeException('invalid_metrics');
                 $values=[];
                 foreach ($metrics as $k=>$metric) $values[$metric]=analytics_ga4_detail_value($metric,$row['metricValues'][$k]['value']??null);
-                $normalized['rows'][]=['dimension'=>$dimension===null?null:($dims[0]['value']??null),'metrics'=>$values];
+                $label=$dimension===null?null:($dims[0]['value']??null);
+                if (is_array($dimension)) {
+                    if ($normalize===null) throw new \RuntimeException('invalid_metrics');
+                    $label=$normalize($name,$dims,count($normalized['rows']));
+                }
+                $normalized['rows'][]=['dimension'=>$label,'metrics'=>$values];
             }
             $payload['reports'][$name]=$normalized;
             $any=$any||$count>0||$normalized['thresholded']||$normalized['otherRow']||$normalized['sampled'];

@@ -137,6 +137,7 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
     }
     ?></div><?php
     render_analytics_gsc_ai($pdo,$sources,$from,$to,$compare,$now,$entries,$settled);
+    render_analytics_gsc_ai_details($pdo,$sources,$from,$to,$compare);
     $property=null;foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
     $period=$property?analytics_period_read($pdo,$property,$from,$to,'ga4-ai-period'):null;
     $prior=$property&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],'ga4-ai-period'):null;
@@ -159,6 +160,7 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
         <tr><td><?=escape($name)?></td><td><?=escape(number_format($g['sessions']))?></td><td><?=escape(number_format($g['views']))?></td><td><?=escape($g['sessions']>0?number_format($g['engaged']/$g['sessions']*100,1).'%':'—')?></td><td><?=escape($g['rate']!==null?number_format($g['rate'],2).'%':'—')?></td><?php if ($compare): ?><td><?=escape($delta??'—')?></td><?php endif; ?></tr>
     <?php endforeach; ?></tbody></table></div><?php endif; ?>
     <p class="small-muted">Direct / unattributed traffic, AI features inside ordinary search engines, and visits without analytics consent are not counted here. No dedicated AI citation provider is connected. GA4 key-event registration is required for conversion rates.</p></section><?php
+    render_analytics_ai_referral_details($pdo,$sources,$from,$to);
 }
 
 /** Only compute a share using complete, compatible GA4 reports for the same period. */
