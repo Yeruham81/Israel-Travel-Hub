@@ -6,7 +6,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 
 function analytics_period_kinds(): array {
-    return ['ga4-period'=>'Overview / core breakdowns','ga4-acq-period'=>'Acquisition & audience','ga4-content-period'=>'Content','ga4-conv-period'=>'Conversions','ga4-ai-period'=>'AI referrals','ga4-ai-detail-period'=>'AI referral detail','gsc-ai-detail-period'=>'Google AI search breakdowns']+analytics_query_kinds();
+    return ['ga4-period'=>'Overview / core breakdowns','ga4-acq-period'=>'Acquisition & audience','ga4-content-period'=>'Content','ga4-conv-period'=>'Conversions','ga4-ai-period'=>'AI referrals','ga4-ai-detail-period'=>'AI referral detail','gsc-ai-detail-period'=>'Google AI search breakdowns','gsc-page-period'=>'Google search pages']+analytics_query_kinds();
 }
 function analytics_data_sources(array $sources): array {
     return array_values(array_filter($sources,static fn($s)=>in_array($s[0],['ga4','ga4-detail','gsc','gsc-ai','bing'],true)));
@@ -31,6 +31,8 @@ function analytics_data_quality(?array $period,?string $kind=null): string {
         if ($kind==='gsc-ai-detail-period') {
             $limit=analytics_gsc_ai_detail_specs()[$name][2];
             if ($r['rowCount']===$limit) $flags['Row cap']=true;
+        } elseif ($kind==='gsc-page-period') {
+            if ($r['rowCount']===analytics_query_spec($kind)[2]) $flags['Row cap']=true;
         } elseif ($kind==='gsc-query-pages-period') {
             if ($r['rowCount']===analytics_query_spec($kind)[2]) $flags['Row cap']=true;
             if ($r['rowCount']>count($r['rows'])) $flags['Local page filtering']=true;
@@ -111,7 +113,7 @@ function analytics_export_cell(string $value): string {
 function analytics_export_rows(PDO $pdo,array $sources,string $from,string $to,?array $compare,string $section,DateTimeImmutable $now): array {
     $rows=[];$property=null;
     foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
-    $kinds=match($section){'overview'=>['ga4-period'],'acquisition','audience'=>['ga4-period','ga4-acq-period'],'content'=>['ga4-content-period'],'conversions'=>['ga4-period','ga4-conv-period'],'search'=>['ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period'],'queries'=>array_keys(analytics_query_kinds()),'data'=>array_keys(analytics_period_kinds()),default=>[]};
+    $kinds=match($section){'overview'=>['ga4-period'],'acquisition','audience'=>['ga4-period','ga4-acq-period'],'content'=>['ga4-content-period','gsc-page-period','ga4-ai-detail-period','gsc-ai-detail-period'],'conversions'=>['ga4-period','ga4-conv-period'],'search'=>['ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period'],'queries'=>array_keys(analytics_query_kinds()),'data'=>array_keys(analytics_period_kinds()),default=>[]};
     $reports=match($section){'overview'=>['overview','events'],'acquisition'=>['channels','sources','campaigns'],'audience'=>['countries','devices','languages','returning'],'conversions'=>['events','conversion','channelConversion','sourceConversion'],default=>null};
     $daily=match($section){'overview'=>['ga4','gsc','bing'],'search'=>['gsc','gsc-ai','bing'],'data'=>['ga4','gsc','gsc-ai','bing'],default=>[]};
     foreach ($compare?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]) {

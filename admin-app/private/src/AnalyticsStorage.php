@@ -22,7 +22,7 @@ function analytics_is_traffic(string $source): bool {
 }
 function analytics_source_start(string $source): string {
     if ($source==='gsc-ai') return ANALYTICS_GSC_AI_START;
-    if ($source==='gsc-ai-detail-period'||isset(analytics_query_kinds()[$source])) return '1000-01-01';
+    if ($source==='gsc-ai-detail-period'||$source===analytics_page_search_kind()||isset(analytics_query_kinds()[$source])) return '1000-01-01';
     // MySQL DATE's supported lower boundary, not a provider retention promise.
     return (analytics_is_traffic($source)||in_array($source,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period','ga4-ai-detail-period'],true))?'1000-01-01':ANALYTICS_START;
 }
@@ -30,7 +30,7 @@ function analytics_source_start(string $source): string {
 function analytics_source(string $source): array {
     return match ($source) {
         'ga4' => ['sessions','activeUsers','screenPageViews'],
-        'ga4-detail','ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period','gsc-query-period','gsc-query-pages-period','gsc-brand-period','bing-query-period' => ['version','reports'],
+        'ga4-detail','ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period','ga4-ai-detail-period','gsc-ai-detail-period','gsc-page-period','gsc-query-period','gsc-query-pages-period','gsc-brand-period','bing-query-period' => ['version','reports'],
         'gsc' => ['clicks','impressions','ctr','position'],
         'gsc-ai' => ['clicks','impressions','ctr'],
         'bing' => ['clicks','impressions'],
@@ -54,13 +54,13 @@ function analytics_identity(string $source, string $property, string $day): void
         'awin-performance','awin-partner-detail' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
         'awin-transactions','awin-sales-detail' => preg_match('/^[1-9][0-9]{0,18}$/D',$property),
         'cj' => preg_match('/^[1-9][0-9]{0,19}:[1-9][0-9]{0,19}$/D',$property),
-        'gsc-ai-detail-period','gsc-query-period','gsc-query-pages-period','gsc-brand-period' => preg_match('/^sc-domain:[a-z0-9.-]{1,232}:\d{4}-\d{2}-\d{2}$/D',$property),
+        'gsc-ai-detail-period','gsc-page-period','gsc-query-period','gsc-query-pages-period','gsc-brand-period' => preg_match('/^sc-domain:[a-z0-9.-]{1,232}:\d{4}-\d{2}-\d{2}$/D',$property),
         'gsc','gsc-ai' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
         'bing-query-period' => strlen($property)<=255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/:\\d{4}-\\d{2}-\\d{2}$~D',$property),
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
     };
     if (!$valid) throw new RuntimeException('invalid_property');
-    if ($source==='gsc-ai-detail-period'||isset(analytics_query_kinds()[$source])) {
+    if ($source==='gsc-ai-detail-period'||$source===analytics_page_search_kind()||isset(analytics_query_kinds()[$source])) {
         $id=substr($property,0,-11);$from=substr($property,-10);
         $provider=$source==='bing-query-period'?'bing':'gsc';
         analytics_identity($provider,$id,$from);analytics_identity($provider,$id,$day);
@@ -96,7 +96,7 @@ function analytics_metrics(string $source, array $metrics): array {
     if ($source==='ga4-ai-period') return analytics_ai_metrics($metrics);
     if ($source==='ga4-ai-detail-period') return analytics_ai_detail_metrics($metrics);
     if ($source==='gsc-ai-detail-period') return analytics_gsc_ai_detail_metrics($metrics);
-    if (isset(analytics_query_kinds()[$source])) return analytics_query_metrics($source,$metrics);
+    if ($source===analytics_page_search_kind()||isset(analytics_query_kinds()[$source])) return analytics_query_metrics($source,$metrics);
     if (in_array($source,['ga4-content-period','ga4-conv-period'],true)) return analytics_content_metrics($metrics,$source);
     if ($source==='ga4-acq-period') return analytics_acquisition_metrics($metrics);
     if (in_array($source,['ga4-detail','ga4-period'],true)) return analytics_ga4_detail_metrics($metrics);
