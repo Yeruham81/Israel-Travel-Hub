@@ -1,6 +1,8 @@
 import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { sectionHeadingText } from "@/lib/section-heading-case";
 import { subsectionHeadingText } from "@/lib/subsection-heading-case";
+import { fourthHeadingText } from "@/lib/fourth-heading-case";
+import { fifthHeadingText } from "@/lib/fifth-heading-case";
 import type { ReactNode } from "react";
 import { EditorialPageText } from "@/components/EditorialPageText";
 import { editorialDataOverrides } from "@/data/editorialDataOverrides";
@@ -11,11 +13,15 @@ export function EditorialDataText({
   primaryHeading = false,
   sectionHeading = false,
   subsectionHeading = false,
+  fourthHeading = false,
+  fifthHeading = false,
 }: {
   value: ReactNode;
   primaryHeading?: boolean;
   sectionHeading?: boolean;
   subsectionHeading?: boolean;
+  fourthHeading?: boolean;
+  fifthHeading?: boolean;
 }) {
   if (typeof value !== "string") return value;
   const entries = editorialDataOverrides
@@ -24,7 +30,9 @@ export function EditorialDataText({
   if (!entries.length) {
     if (primaryHeading) return primaryHeadingText(value);
     if (sectionHeading) return sectionHeadingText(value);
-    return subsectionHeading ? subsectionHeadingText(value) : value;
+    if (subsectionHeading) return subsectionHeadingText(value);
+    if (fourthHeading) return fourthHeadingText(value);
+    return fifthHeading ? fifthHeadingText(value) : value;
   }
   return (
     <EditorialPageText
@@ -33,6 +41,8 @@ export function EditorialDataText({
       primaryHeading={primaryHeading}
       sectionHeading={sectionHeading}
       subsectionHeading={subsectionHeading}
+      fourthHeading={fourthHeading}
+      fifthHeading={fifthHeading}
     />
   );
 }

@@ -1,5 +1,6 @@
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { subsectionHeadingText } from "@/lib/subsection-heading-case";
+import { fourthHeadingText } from "@/lib/fourth-heading-case";
 import {
   ESIM_UPDATED,
   esimProviders,
@@ -302,7 +303,7 @@ function GuideDataTable({
   return (
     <div className="mt-6">
       <Heading className="text-xl font-semibold">
-        {nested ? table.caption : subsectionHeadingText(table.caption)}
+        {nested ? fourthHeadingText(table.caption) : subsectionHeadingText(table.caption)}
       </Heading>
       <div
         role="region"

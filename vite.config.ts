@@ -8,6 +8,8 @@ import react from "@vitejs/plugin-react";
 import { staticClientRpcOptimization } from "./scripts/static-client-rpc";
 import { publicH2CasePlugin } from "./scripts/public-h2-case";
 import { publicH3CasePlugin } from "./scripts/public-h3-case";
+import { publicH4CasePlugin } from "./scripts/public-h4-case";
+import { publicH5CasePlugin } from "./scripts/public-h5-case";
 
 // Native TanStack prerender owns its client/server output during static builds.
 // Ordinary SSR builds use Nitro's Node server; the two build modes stay separate.
@@ -15,6 +17,8 @@ export default defineConfig(({ command }) => ({
   plugins: [
     publicH2CasePlugin(),
     publicH3CasePlugin(),
+    publicH4CasePlugin(),
+    publicH5CasePlugin(),
     ...(process.env["HOSTINGER_STATIC_BUILD"] === "true" ? [staticClientRpcOptimization()] : []),
     tailwindcss(),
     tsconfigPaths({ projects: ["./tsconfig.json"] }),

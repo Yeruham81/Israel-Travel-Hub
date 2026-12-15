@@ -6,6 +6,8 @@ import { JSDOM } from "jsdom";
 import { primaryHeadingText } from "../src/lib/primary-heading-case.ts";
 import { sectionHeadingText } from "../src/lib/section-heading-case.ts";
 import { subsectionHeadingText } from "../src/lib/subsection-heading-case.ts";
+import { fourthHeadingText } from "../src/lib/fourth-heading-case.ts";
+import { fifthHeadingText } from "../src/lib/fifth-heading-case.ts";
 
 const headings = "h1,h2,h3,h4,h5,h6";
 const excluded =
@@ -118,6 +120,8 @@ function audit(before, after) {
   const changes = [];
   const h2Mismatches = [];
   const h3Mismatches = [];
+  const h4Mismatches = [];
+  const h5Mismatches = [];
   for (const page of pages) {
     const file = join(page.slice(1), "index.html");
     const result = compareHeadingHtml(read(before, file), read(after, file), page);
@@ -135,8 +139,14 @@ function audit(before, after) {
       } else if (entry.tag === "h3") {
         const expected = subsectionHeadingText(entry.text);
         if (actual !== expected) h3Mismatches.push({ page, before: entry.text, expected, actual });
-      } else if (["h4", "h5", "h6"].includes(entry.tag)) {
-        assert.equal(actual, entry.text, page + ": later heading levels must remain unchanged");
+      } else if (entry.tag === "h4") {
+        const expected = fourthHeadingText(entry.text);
+        if (actual !== expected) h4Mismatches.push({ page, before: entry.text, expected, actual });
+      } else if (entry.tag === "h5") {
+        const expected = fifthHeadingText(entry.text);
+        if (actual !== expected) h5Mismatches.push({ page, before: entry.text, expected, actual });
+      } else if (entry.tag === "h6") {
+        assert.equal(actual, entry.text, page + ": H6 must remain unchanged");
       }
     }
     changes.push(...result.changes);
@@ -157,6 +167,10 @@ function audit(before, after) {
   assert.equal(h2Mismatches.length, 0, "Missing or unexpected H2 casing changes");
   for (const mismatch of h3Mismatches) console.error("H3_MISMATCH " + JSON.stringify(mismatch));
   assert.equal(h3Mismatches.length, 0, "Missing or unexpected H3 casing changes");
+  for (const mismatch of h4Mismatches) console.error("H4_MISMATCH " + JSON.stringify(mismatch));
+  for (const mismatch of h5Mismatches) console.error("H5_MISMATCH " + JSON.stringify(mismatch));
+  assert.equal(h4Mismatches.length, 0, "Missing or unexpected H4 casing changes");
+  assert.equal(h5Mismatches.length, 0, "Missing or unexpected H5 casing changes");
   assert(changes.length > 0, "No heading changes detected");
   console.log(
     "HEADING_ONLY_AUDIT_PASSED: " +
