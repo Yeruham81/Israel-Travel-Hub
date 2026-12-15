@@ -40,9 +40,9 @@ function analytics_http(string $url, array $headers, ?string $body, int $timeout
         try {
             $result = json_decode($received, true, 64, JSON_THROW_ON_ERROR);
         } catch (\JsonException $e) {
-            throw new AnalyticsRemoteError('invalid_response');
+            throw new AnalyticsRemoteError($bingQueries?'bing_query_json':'invalid_response');
         }
-        if (!is_array($result) || isset($result['error'])) throw new AnalyticsRemoteError('invalid_response');
+        if (!is_array($result) || isset($result['error'])) throw new AnalyticsRemoteError($bingQueries?'bing_query_envelope':'invalid_response');
         return $result;
     } finally {
         // PHP 8.5 deprecates curl_close; the handle is released on scope exit.

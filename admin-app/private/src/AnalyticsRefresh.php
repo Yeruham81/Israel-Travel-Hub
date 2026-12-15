@@ -47,7 +47,7 @@ function analytics_web_refresh(PDO $pdo,array $sources,string $module,DateTimeIm
         $collect ??= static fn(array $job): string=>analytics_collect($pdo,$job['source'],$job['property'],$job['day'],$http)['status'];
         $failures=[];
         $result=analytics_schedule_run($due,$collect,$canStart,static function(string $line) use (&$failures): void {
-            if (preg_match('/^([a-z-0-9]+ \d{4}-\d{2}-\d{2}): FAILED \((http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|configuration|internal)\)$/D',$line,$m) && count($failures)<6) {
+            if (preg_match('/^([a-z-0-9]+ \d{4}-\d{2}-\d{2}): FAILED \((http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|bing_query_(?:json|envelope|row_limit|date|label|metrics|duplicate|no_valid_rows|storage|older)|configuration|internal)\)$/D',$line,$m) && count($failures)<6) {
                 $failures[]=$m[1].' ('.$m[2].')';
             }
         });

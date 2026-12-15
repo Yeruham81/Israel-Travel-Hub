@@ -17,7 +17,7 @@ function analytics_zone(string $source): \DateTimeZone {
 
 function analytics_error_code(\Throwable $error): string {
     $code=$error instanceof AnalyticsRemoteError?$error->getMessage():'internal';
-    return preg_match('/^(http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|configuration|internal)$/D',$code)?$code:'internal';
+    return preg_match('/^(http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|bing_query_(?:json|envelope|row_limit|date|label|metrics|duplicate|no_valid_rows|storage|older)|configuration|internal)$/D',$code)?$code:'internal';
 }
 
 function analytics_collect(\PDO $pdo,string $source,string $property,string $day,?callable $http=null): array {

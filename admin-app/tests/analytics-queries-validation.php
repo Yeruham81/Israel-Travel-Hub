@@ -66,3 +66,29 @@ query_check(str_contains(analytics_query_comparison_status(null,null,[$a,$b],fal
 query_check(analytics_data_quality(['status'=>'data','metrics'=>$pages['metrics']],'gsc-query-pages-period')==='Local page filtering','Local filtering not falsely a cap or provider loss');
 query_check(analytics_data_attempt_text(['status'=>'failed','error_code'=>'transport_size'])==='Failed · transport_size','Bounded transport diagnosis');
 echo "PASS: stage C live corrections, independent snapshot identity, tie-breaks, comparisons and quality\n";
+
+
+// Microsoft sample shape; malformed historical values cannot invalidate a
+// newer valid reporting bucket. Current invalid rows are explicitly counted.
+$bingDate=static fn($day)=>'/Date('.(new \DateTimeImmutable($day,new \DateTimeZone('UTC')))->getTimestamp().'000)/';
+$bingRow=['__type'=>'QueryStats:#Microsoft.Bing.Webmaster.Api','Query'=>'valid','Date'=>$bingDate('2026-11-08'),'Clicks'=>2,'Impressions'=>20,'AvgImpressionPosition'=>'4.5'];
+$badOld=['Query'=>null,'Date'=>$bingDate('2026-11-01')];
+$badCurrent=array_replace($bingRow,['Query'=>'bad','Clicks'=>99]);
+$conflict1=array_replace($bingRow,['Query'=>'conflicting']);
+$conflict2=array_replace($conflict1,['Clicks'=>3]);
+$report=analytics_bing_query_report('https://www.israel-taxi.com/',$a,$b,'fixture',static fn()=>['d'=>[$badOld,$bingRow,$bingRow,$badCurrent,$conflict1,$conflict2]]);
+$rr=$report['metrics']['reports']['bingQueries'];
+query_check(count($rr['rows'])===1&&$rr['rows'][0]['dimension']==='valid'&&$rr['rows'][0]['metrics']['position']===4.5,'Valid latest rows survive malformed/duplicate rows');
+query_check($rr['excludedRows']===3&&$rr['duplicateRows']===1&&$rr['rowCount']===5&&!$rr['rowCap'],'Explicit exclusions distinct from row cap');
+query_check(str_contains(analytics_data_quality(['status'=>'data','metrics'=>$report['metrics']],'bing-query-period'),'Invalid/conflicting rows excluded'),'Partial data quality visible');
+foreach ([
+    [['d'=>[$badCurrent]],'bing_query_metrics'],
+    [['d'=>[['Query'=>'undated']]],'bing_query_date'],
+    [['d'=>[$conflict1,$conflict2]],'bing_query_duplicate'],
+    [['unexpected'=>[]],'bing_query_envelope'],
+] as [$response,$expected]) {
+    $actual=null;try {analytics_bing_query_report('https://www.israel-taxi.com/',$a,$b,'fixture',static fn()=> $response);}catch(AnalyticsRemoteError $e){$actual=analytics_error_code($e);}
+    query_check($actual===$expected,'Specific safe Bing diagnostic: '.$expected);
+}
+query_check(analytics_data_attempt_text(['status'=>'failed','error_code'=>'bing_query_date'])==='Failed · bing_query_date','Diagnostic visible without raw provider response');
+echo "PASS: Bing latest bucket, partial rows, conflicting duplicates, explicit quality and safe error codes\n";

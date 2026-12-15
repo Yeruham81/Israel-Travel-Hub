@@ -89,7 +89,7 @@ function analytics_period_collect(PDO $pdo,string $property,string $from,string 
             $prior=analytics_period_read($pdo,$property,$from,$to,$kind);
             $oldDate=$prior['metrics']['reports']['bingQueries']['providerDate']??null;
             $newDate=$report['metrics']['reports']['bingQueries']['providerDate'];
-            if ($oldDate!==null&&$newDate<$oldDate) throw new AnalyticsRemoteError('invalid_response');
+            if ($oldDate!==null&&$newDate<$oldDate) throw new AnalyticsRemoteError('bing_query_older');
         }
         analytics_publish($pdo,$run,$report['timezone'],$report['metrics']);
         return $report['metrics']===null?'empty':'data';
