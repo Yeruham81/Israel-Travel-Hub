@@ -13,11 +13,13 @@ require_once __DIR__.'/AffiliateDetail.php';
 
 // Commercial attribution starts at the change of affiliate identifiers.
 const ANALYTICS_START = '2026-12-01';
+const ANALYTICS_GSC_AI_START = '2026-05-18';
 
 function analytics_is_traffic(string $source): bool {
-    return in_array($source,['ga4','ga4-detail','gsc','bing'],true);
+    return in_array($source,['ga4','ga4-detail','gsc','gsc-ai','bing'],true);
 }
 function analytics_source_start(string $source): string {
+    if ($source==='gsc-ai') return ANALYTICS_GSC_AI_START;
     // MySQL DATE's supported lower boundary, not a provider retention promise.
     return (analytics_is_traffic($source)||in_array($source,['ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period'],true))?'1000-01-01':ANALYTICS_START;
 }
@@ -27,6 +29,7 @@ function analytics_source(string $source): array {
         'ga4' => ['sessions','activeUsers','screenPageViews'],
         'ga4-detail','ga4-period','ga4-acq-period','ga4-content-period','ga4-conv-period','ga4-ai-period' => ['version','reports'],
         'gsc' => ['clicks','impressions','ctr','position'],
+        'gsc-ai' => ['clicks','impressions','ctr'],
         'bing' => ['clicks','impressions'],
         'tp-detail','awin-partner-detail','awin-sales-detail' => ['version','rows'],
         'tp-stats' => ['redirects_count','inits_count','paid_actions_count','processing_actions_count','cancelled_actions_count','paid_profit_usd_sum','processing_profit_usd_sum','price_usd_sum'],
@@ -48,7 +51,7 @@ function analytics_identity(string $source, string $property, string $day): void
         'awin-performance','awin-partner-detail' => preg_match('/^[1-9][0-9]{0,18}:(AT|AU|BE|BR|BU|CA|CH|DE|DK|ES|FI|FR|GB|IE|IT|NL|NO|PL|SE|US)$/D',$property),
         'awin-transactions','awin-sales-detail' => preg_match('/^[1-9][0-9]{0,18}$/D',$property),
         'cj' => preg_match('/^[1-9][0-9]{0,19}:[1-9][0-9]{0,19}$/D',$property),
-        'gsc' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
+        'gsc','gsc-ai' => preg_match('/^sc-domain:[a-z0-9.-]{1,243}$/D', $property),
         'bing' => strlen($property) <= 255 && preg_match('~^https://[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?/$~D', $property),
     };
     if (!$valid) throw new RuntimeException('invalid_property');

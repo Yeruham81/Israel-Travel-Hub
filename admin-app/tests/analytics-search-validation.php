@@ -30,3 +30,21 @@ ai_check(analytics_search_series($entry,'ctr','Bing','#000')['values']===['2025-
 analytics_identity('ga4-ai-period','123:2025-01-01','2025-01-31');
 ai_check(analytics_overview_options(['section'=>'search'])['section']==='search','Search tab');
 echo "PASS: AI referral filtering, alias grouping, weighted conversion and search CTR\n";
+
+$aiDate='2026-06-01';
+$gscAi=analytics_google_report('gsc-ai','sc-domain:example.com',$aiDate,'fixture',static function($url,$headers,$body) use ($aiDate) {
+    $request=json_decode($body,true,32,JSON_THROW_ON_ERROR);
+    ai_check($request['scope']==='generativeAi'&&$request['type']==='web'&&$request['dimensions']===['date'],'Google AI request');
+    return ['responseAggregationType'=>'byProperty','rows'=>[['keys'=>[$aiDate],'clicks'=>2,'impressions'=>40,'ctr'=>0.05]]];
+});
+ai_check($gscAi['metrics']===['clicks'=>'2','impressions'=>'40','ctr'=>0.05],'Google AI response without position');
+$empty=analytics_google_parse('gsc-ai',$aiDate,['responseAggregationType'=>'byProperty']);
+ai_check($empty['metrics']===null,'Google AI empty response is not zero');
+$summary=analytics_dashboard_summary('gsc-ai',[
+    ['report_date'=>$aiDate,'source_timezone'=>'America/Los_Angeles','status'=>'data','metrics_json'=>'{"clicks":2,"impressions":40,"ctr":0.05}'],
+    ['report_date'=>'2026-06-02','source_timezone'=>'America/Los_Angeles','status'=>'data','metrics_json'=>'{"clicks":8,"impressions":60,"ctr":0.1333333333}']
+],3);
+ai_check($summary['totals']['ctr']==='10.00%'&&!isset($summary['totals']['position'])&&$summary['missing']===1,'Google AI aggregate and coverage');
+$jobs=analytics_history_jobs([['gsc-ai','sc-domain:example.com']],new DateTimeImmutable('2026-06-01T20:00:00Z'),'2026-05-17','2026-05-19');
+ai_check(count($jobs)===2&&$jobs[0]['day']==='2026-05-18','AI history start');
+echo "PASS: Google generative AI daily request, parser, aggregate and historical boundary\n";

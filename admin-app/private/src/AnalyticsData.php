@@ -9,14 +9,14 @@ function analytics_period_kinds(): array {
     return ['ga4-period'=>'Overview / core breakdowns','ga4-acq-period'=>'Acquisition & audience','ga4-content-period'=>'Content','ga4-conv-period'=>'Conversions','ga4-ai-period'=>'AI referrals'];
 }
 function analytics_data_sources(array $sources): array {
-    return array_values(array_filter($sources,static fn($s)=>in_array($s[0],['ga4','ga4-detail','gsc','bing'],true)));
+    return array_values(array_filter($sources,static fn($s)=>in_array($s[0],['ga4','ga4-detail','gsc','gsc-ai','bing'],true)));
 }
 function analytics_data_label(string $source): string {
-    return match($source){'ga4'=>'GA4 daily','ga4-detail'=>'GA4 expanded daily','gsc'=>'Google Search Console','bing'=>'Bing Webmaster Tools',default=>analytics_period_kinds()[$source]??'Unknown'};
+    return match($source){'ga4'=>'GA4 daily','ga4-detail'=>'GA4 expanded daily','gsc'=>'Google Search Console','gsc-ai'=>'Google Search · generative AI','bing'=>'Bing Webmaster Tools',default=>analytics_period_kinds()[$source]??'Unknown'};
 }
 function analytics_data_filter(array $sources,mixed $selected): array {
     if ($selected===null||$selected==='all') return $sources;
-    if (!is_string($selected)||!in_array($selected,['ga4','ga4-detail','gsc','bing'],true)) throw new \RuntimeException('Invalid report source.');
+    if (!is_string($selected)||!in_array($selected,['ga4','ga4-detail','gsc','gsc-ai','bing'],true)) throw new \RuntimeException('Invalid report source.');
     return array_values(array_filter($sources,static fn($s)=>$s[0]===$selected));
 }
 function analytics_data_quality(?array $period): string {
@@ -37,14 +37,15 @@ function analytics_data_coverage(PDO $pdo,array $sources,string $from,string $to
     $out=[];$days=count(analytics_chart_dates($from,$to));
     foreach (analytics_data_sources($sources) as [$source,$property]) {
         $end=min($to,$now->setTimezone(analytics_zone($source))->format('Y-m-d'));
-        $n=$end<$from?0:count(analytics_chart_dates($from,$end));
-        $q->execute([$source,$property,$from,$end]);$data=0;$empty=0;$first=null;$latest=null;$updated=null;
+        $eligibleFrom=max($from,analytics_source_start($source));
+        $n=$end<$eligibleFrom?0:count(analytics_chart_dates($eligibleFrom,$end));
+        $q->execute([$source,$property,$eligibleFrom,$end]);$data=0;$empty=0;$first=null;$latest=null;$updated=null;
         foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $row) {
             if ($row['status']==='data') {$data=(int)$row['n'];$first=$row['first_date'];$latest=$row['last_date'];}
             elseif ($row['status']==='empty') $empty=(int)$row['n'];
             $updated=max($updated??'',(string)$row['updated']);
         }
-        $last->execute([$source,$property,$from,$end]);
+        $last->execute([$source,$property,$eligibleFrom,$end]);
         $out[]=['source'=>$source,'eligible'=>$n,'selected'=>$days,'data'=>$data,'empty'=>$empty,'missing'=>max(0,$n-$data-$empty),'first'=>$first,'latest'=>$latest,'updated'=>$updated?:null,'last'=>$last->fetch(PDO::FETCH_ASSOC)?:null];
     }
     return $out;
@@ -85,7 +86,7 @@ function analytics_export_rows(PDO $pdo,array $sources,string $from,string $to,?
     foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
     $kinds=match($section){'overview'=>['ga4-period'],'acquisition','audience'=>['ga4-period','ga4-acq-period'],'content'=>['ga4-content-period'],'conversions'=>['ga4-period','ga4-conv-period'],'search'=>['ga4-ai-period'],'data'=>array_keys(analytics_period_kinds()),default=>[]};
     $reports=match($section){'overview'=>['overview','events'],'acquisition'=>['channels','sources','campaigns'],'audience'=>['countries','devices','languages','returning'],'conversions'=>['events','conversion','channelConversion','sourceConversion'],default=>null};
-    $daily=match($section){'overview'=>['ga4','gsc','bing'],'search'=>['gsc','bing'],'data'=>['ga4','gsc','bing'],default=>[]};
+    $daily=match($section){'overview'=>['ga4','gsc','bing'],'search'=>['gsc','gsc-ai','bing'],'data'=>['ga4','gsc','gsc-ai','bing'],default=>[]};
     foreach ($compare?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]) {
         $scope=$i?'comparison':'current';
         foreach (analytics_dashboard_load($pdo,array_values(array_filter($sources,static fn($s)=>in_array($s[0],$daily,true))),$a,$b,$now) as $entry) {

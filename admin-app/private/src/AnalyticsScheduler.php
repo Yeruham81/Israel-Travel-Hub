@@ -28,6 +28,9 @@ function analytics_schedule_sources(array $config,?callable $cjConfig=null): arr
         analytics_identity($source,$property,ANALYTICS_START);
         $sources[]=[$source,$property];
     }
+    $gscAi=$config['gsc-ai']??false;
+    if (!is_bool($gscAi)) throw new AnalyticsRemoteError('configuration');
+    if ($gscAi) $sources[]=['gsc-ai',$config['gsc']];
     $sources[]=['tp-finance','account'];
     $sources[]=['tp-payouts','account'];
     $publisher=$config['awin-publisher'] ?? null;
@@ -97,9 +100,10 @@ function analytics_schedule_jobs(array $sources,DateTimeImmutable $now): array {
             $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>$interval];
         }
         if (analytics_is_traffic($source)) {
-            $historyDays=$source==='gsc'?ANALYTICS_GSC_HISTORY_DAYS:ANALYTICS_TRAFFIC_HISTORY_DAYS;
+            $historyDays=in_array($source,['gsc','gsc-ai'],true)?ANALYTICS_GSC_HISTORY_DAYS:ANALYTICS_TRAFFIC_HISTORY_DAYS;
             for ($age=$days;$age<$historyDays;$age++) {
                 $date=$today->modify('-'.$age.' days')->format('Y-m-d');
+                if ($date<analytics_source_start($source)) break;
                 $jobs[]=['source'=>$source,'property'=>$property,'day'=>$date,'age'=>$age,'interval'=>2592000,'history'=>true];
             }
         }
@@ -180,11 +184,13 @@ function analytics_history_jobs(array $sources,DateTimeImmutable $now,string $fr
     $jobs=[];
     foreach ($sources as [$source,$property]) {
         if (!analytics_is_traffic($source)) continue;
-        analytics_identity($source,$property,$from);analytics_identity($source,$property,$to);
+        $eligibleFrom=max($from,analytics_source_start($source));
+        if ($eligibleFrom>$to) continue;
+        analytics_identity($source,$property,$eligibleFrom);analytics_identity($source,$property,$to);
         $today=$now->setTimezone(analytics_zone($source))->format('Y-m-d');
         $localToday=new DateTimeImmutable($today,new DateTimeZone('UTC'));
         $last=min($today,$to);
-        for ($day=$start;$day->format('Y-m-d')<=$last;$day=$day->modify('+1 day')) {
+        for ($day=new DateTimeImmutable($eligibleFrom,new DateTimeZone('UTC'));$day->format('Y-m-d')<=$last;$day=$day->modify('+1 day')) {
             $age=(int)$day->diff($localToday)->days;
             $jobs[]=['source'=>$source,'property'=>$property,'day'=>$day->format('Y-m-d'),'age'=>$age,'interval'=>2592000,'history'=>true];
         }

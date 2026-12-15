@@ -136,12 +136,15 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
         if ($lines) render_reporting_chart($title,$dates,$lines);
     }
     ?></div><?php
+    render_analytics_gsc_ai($pdo,$sources,$from,$to,$compare,$now,$entries,$settled);
     $property=null;foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
     $period=$property?analytics_period_read($pdo,$property,$from,$to,'ga4-ai-period'):null;
     $prior=$property&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],'ga4-ai-period'):null;
     $r=$period['metrics']['reports']??[];$p=$prior['metrics']['reports']??[];
     $ai=analytics_ai_summary($r['aiTraffic']??null,$r['aiConversions']??null);
     $old=analytics_ai_summary($p['aiTraffic']??null,$p['aiConversions']??null);
+    $core=$property?analytics_period_read($pdo,$property,$from,$to):null;
+    $share=analytics_ai_session_share($ai,$core,$period);
     ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>AI referral traffic</h2></div>
     <p class="small-muted">GA4 sessions attributed to recognized AI source hosts or explicit UTM source aliases. This measures recorded visits, not citations, mentions, rankings, or AI search impressions.</p>
     <?php if (!$property): ?><p class="report-no-data">Expanded GA4 collection is disabled.</p>
@@ -149,11 +152,56 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
     <?php elseif ($period['status']==='empty'): ?><p class="report-no-data">No AI referral rows reported for this period; not a measured zero.</p>
     <?php else: ?>
     <p class="small-muted">Updated: <?=escape(israel_time($period['collected_at']))?><?php if ($ai['limited']||$ai['conversionLimited']): ?> · Provider limitations or incomplete rows; comparisons / conversion rates may be unavailable<?php endif; ?>.</p>
-    <div class="report-kpis"><div class="report-kpi"><div class="kpi-label">Recorded AI sessions</div><strong class="kpi-number"><?=escape($ai['groups']?number_format($ai['sessions']):'—')?></strong><span class="kpi-coverage">Recognized sources only</span></div><div class="report-kpi"><div class="kpi-label">AI platforms with rows</div><strong class="kpi-number"><?=escape((string)count($ai['groups']))?></strong></div></div>
+    <div class="report-kpis"><div class="report-kpi"><div class="kpi-label">Recorded AI sessions</div><strong class="kpi-number"><?=escape($ai['groups']?number_format($ai['sessions']):'—')?></strong><span class="kpi-coverage">Recognized sources only</span></div><div class="report-kpi"><div class="kpi-label">Share of recorded sessions</div><strong class="kpi-number"><?=escape($share??'—')?></strong><span class="kpi-coverage">Same-period GA4 report</span></div><div class="report-kpi"><div class="kpi-label">AI platforms with rows</div><strong class="kpi-number"><?=escape((string)count($ai['groups']))?></strong></div></div>
     <div class="table-scroll analytics-breakdown-table"><table><thead><tr><th>AI platform</th><th>Sessions</th><th>Views</th><th>Engagement rate</th><th>Lead session rate</th><?php if ($compare): ?><th>Session change</th><?php endif; ?></tr></thead><tbody>
     <?php foreach ($ai['groups'] as $name=>$g):
         $delta=$settled&&!$ai['limited']&&!$old['limited']?analytics_overview_delta((string)$g['sessions'],isset($old['groups'][$name])?(string)$old['groups'][$name]['sessions']:null):null; ?>
         <tr><td><?=escape($name)?></td><td><?=escape(number_format($g['sessions']))?></td><td><?=escape(number_format($g['views']))?></td><td><?=escape($g['sessions']>0?number_format($g['engaged']/$g['sessions']*100,1).'%':'—')?></td><td><?=escape($g['rate']!==null?number_format($g['rate'],2).'%':'—')?></td><?php if ($compare): ?><td><?=escape($delta??'—')?></td><?php endif; ?></tr>
     <?php endforeach; ?></tbody></table></div><?php endif; ?>
     <p class="small-muted">Direct / unattributed traffic, AI features inside ordinary search engines, and visits without analytics consent are not counted here. No dedicated AI citation provider is connected. GA4 key-event registration is required for conversion rates.</p></section><?php
+}
+
+/** Only compute a share using complete, compatible GA4 reports for the same period. */
+function analytics_ai_session_share(array $ai,?array $core,?array $period): ?string {
+    $r=$core['metrics']['reports']['overview']??null;
+    if ($ai['limited']||!$r||analytics_content_limited($r)||!$period||($core['source_timezone']??null)!==($period['source_timezone']??null)) return null;
+    $total=(float)($r['rows'][0]['metrics']['sessions']??0);
+    if ($total<=0||$ai['sessions']>$total) return null;
+    return number_format($ai['sessions']/$total*100,2,'.','').'%';
+}
+
+function render_analytics_gsc_ai(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now,array $ordinary,bool $settled): void {
+    $configured=array_values(array_filter($sources,static fn($s)=>$s[0]==='gsc-ai'));
+    $entry=analytics_dashboard_load($pdo,$configured,$from,$to,$now)[0]??null;
+    $prior=$compare?(analytics_dashboard_load($pdo,$configured,$compare[0],$compare[1],$now)[0]??null):null;
+    $dates=analytics_chart_dates($from,$to);
+    $google=analytics_overview_entry($ordinary,'gsc');
+    ?><section class="panel"><div class="panel-heading"><h2>Google generative AI search performance</h2></div>
+    <p class="small-muted">Search Console web search only · AI Overviews and AI Mode combined. Included in ordinary Google Search totals; not standalone Gemini. Data available from 18 May 2026.</p>
+    <?php if (!$configured): ?><p class="report-no-data">Google AI collection is not enabled.</p>
+    <?php elseif (!$entry): ?><p class="report-no-data">Selected dates precede available AI reporting.</p>
+    <?php else:
+        $m=analytics_search_metrics($entry);$p=analytics_search_metrics($prior);
+        $complete=$settled&&$compare&&analytics_overview_complete($entry,count($dates))&&analytics_overview_complete($prior,count($dates));
+        $share=null;$all=analytics_search_metrics($google);
+        if ($settled&&analytics_overview_complete($entry,count($dates))&&analytics_overview_complete($google,count($dates))
+            &&(float)$all['impressions']>0&&(float)$m['impressions']<=(float)$all['impressions']) {
+            $share=number_format((float)$m['impressions']/(float)$all['impressions']*100,2,'.','').'%';
+        }
+        ?><div class="report-kpis"><?php foreach (['impressions'=>'AI impressions','clicks'=>'AI clicks','ctr'=>'AI CTR'] as $key=>$label):
+            $value=$m[$key];$delta=$complete?analytics_overview_delta($value,$p[$key],$key==='ctr'):null; ?>
+            <div class="report-kpi"><div class="kpi-label"><?=escape($label)?></div><strong class="kpi-number"><?=escape(analytics_dashboard_number($value).($key==='ctr'&&$value!==null?'%':''))?></strong><?php if ($delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?></div>
+        <?php endforeach; ?><div class="report-kpi"><div class="kpi-label">Share of Google impressions</div><strong class="kpi-number"><?=escape($share??'—')?></strong></div></div>
+        <p class="small-muted"><?=escape((string)$entry['summary']['data'])?> / <?=escape((string)$entry['summary']['days'])?> eligible days with data · <?=escape((string)$entry['summary']['empty'])?> empty · <?=escape((string)$entry['summary']['missing'])?> missing. Empty is not a measured zero. Shares and changes require complete settled coverage.</p>
+        <?php if ($entry['summary']['data']): ?><div class="report-charts"><?php foreach (['impressions'=>'AI impressions','clicks'=>'AI clicks','ctr'=>'AI CTR (%)'] as $metric=>$title) {
+            $lines=[analytics_search_series($entry,$metric,'Google AI','#1668c4')];
+            if ($compare&&$prior) {
+                $line=analytics_search_series($prior,$metric,'Comparison','#1668c4');$aligned=[];
+                $oldDates=analytics_chart_dates($compare[0],$compare[1]);
+                foreach ($dates as $i=>$day) if (isset($oldDates[$i],$line['values'][$oldDates[$i]])) $aligned[$day]=$line['values'][$oldDates[$i]];
+                $line['values']=$aligned;$line['dash']=true;$lines[]=$line;
+            }
+            render_reporting_chart($title,$dates,$lines);
+        } ?></div><?php endif; ?>
+    <?php endif; ?></section><?php
 }
