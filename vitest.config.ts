@@ -1,9 +1,10 @@
 import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+import { publicH2CasePlugin } from "./scripts/public-h2-case";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [publicH2CasePlugin(), react()],
   test: {
     environment: "jsdom",
     // Regression tests model the published site. Preview safety is tested explicitly.

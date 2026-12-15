@@ -4,20 +4,9 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 import { primaryHeadingText } from "../src/lib/primary-heading-case.ts";
+import { sectionHeadingText } from "../src/lib/section-heading-case.ts";
 
 const headings = "h1,h2,h3,h4,h5,h6";
-const reviewedSharedH2 = new Map([
-  ["Frequently asked questions", "Frequently Asked Questions"],
-  ["Share this page", "Share This Page"],
-  ["Plan the rest of your trip", "Plan the Rest of Your Trip"],
-  ["Guided tours and private visits", "Guided Tours and Private Visits"],
-  ["Before you book", "Before You Book"],
-  ["How to plan your visit", "How to Plan Your Visit"],
-  ["Nearby sights & local character", "Nearby Sights & Local Character"],
-  ["Confirm before paying", "Confirm Before Paying"],
-  ["Quick answer", "Quick Answer"],
-  ["Practical guides for your trip to Israel", "Practical Guides for Your Trip to Israel"],
-]);
 const excluded =
   "nav,aside,footer,dialog,[role=dialog],[hidden],[aria-hidden=true],[inert],.sr-only";
 const caseKey = (text) => text.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
@@ -101,7 +90,7 @@ export function compareHeadingHtml(before, after, page = "fixture") {
       changes.push({ page, tag: old.tag, before: old.text, after: next.text });
     }
   }
-  return { inventory: a.inventory, changes };
+  return { inventory: a.inventory, candidateInventory: b.inventory, changes };
 }
 
 function read(root, name) {
@@ -126,6 +115,7 @@ function audit(before, after) {
   const pages = sitemapPaths(sitemap);
   const unique = new Map();
   const changes = [];
+  const h2Mismatches = [];
   for (const page of pages) {
     const file = join(page.slice(1), "index.html");
     const result = compareHeadingHtml(read(before, file), read(after, file), page);
@@ -134,14 +124,14 @@ function audit(before, after) {
     const beforeTitle = primary[0].text;
     const afterTitle = result.changes.find((entry) => entry.tag === "h1")?.after ?? beforeTitle;
     assert.equal(afterTitle, primaryHeadingText(beforeTitle), page + ": unreviewed H1 casing");
-    for (const [beforeTitle, afterTitle] of reviewedSharedH2) {
-      const expected = result.inventory.filter(
-        (entry) => entry.tag === "h2" && entry.text === beforeTitle,
-      ).length;
-      const actual = result.changes.filter(
-        (entry) => entry.tag === "h2" && entry.before === beforeTitle && entry.after === afterTitle,
-      ).length;
-      assert.equal(actual, expected, page + ": missing reviewed shared H2: " + beforeTitle);
+    for (let index = 0; index < result.inventory.length; index++) {
+      const entry = result.inventory[index];
+      if (entry.tag !== "h2") continue;
+      const actual = result.candidateInventory[index].text;
+      const expected = sectionHeadingText(entry.text);
+      if (actual !== expected) {
+        h2Mismatches.push({ page, before: entry.text, expected, actual });
+      }
     }
     changes.push(...result.changes);
     for (const entry of result.inventory) {
@@ -157,6 +147,8 @@ function audit(before, after) {
     );
   }
   for (const change of changes) console.log("HEADING_CHANGE " + JSON.stringify(change));
+  for (const mismatch of h2Mismatches) console.error("H2_MISMATCH " + JSON.stringify(mismatch));
+  assert.equal(h2Mismatches.length, 0, "Missing or unexpected H2 casing changes");
   assert(changes.length > 0, "No heading changes detected");
   console.log(
     "HEADING_ONLY_AUDIT_PASSED: " +
