@@ -209,9 +209,11 @@ describe("four dedicated airport transfer routes", () => {
       expect(screen.getByLabelText("Destination *")).toHaveValue(guide.rate.destination);
       expect(screen.getByLabelText("Destination *")).toHaveAttribute("readonly");
       expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-      expect(screen.getByRole("heading", {
-        name: sectionHeadingText(guide.areasTitle),
-      })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.areasTitle),
+        }),
+      ).toBeInTheDocument();
       expect(screen.getByRole("heading", { name: guide.example.title })).toBeInTheDocument();
       for (const area of guide.areas)
         expect(screen.getByRole("heading", { name: area.title })).toBeInTheDocument();

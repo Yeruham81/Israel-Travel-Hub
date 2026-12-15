@@ -132,9 +132,11 @@ describe("Dead Sea destination → travel intent → booking", () => {
       expect(screen.getAllByTestId("stay-comparison-row")).toHaveLength(guide.picks.length);
       for (const column of guide.comparison)
         expect(screen.getByRole("columnheader", { name: column.label })).toBeInTheDocument();
-      expect(screen.getByRole("heading", {
-        name: sectionHeadingText(guide.detailTitle),
-      })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: sectionHeadingText(guide.detailTitle),
+        }),
+      ).toBeInTheDocument();
       expect(
         container
           .querySelector("#book")!
