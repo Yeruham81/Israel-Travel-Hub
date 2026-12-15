@@ -11,5 +11,5 @@ $bad=false;try {analytics_data_filter($sources,'tp-finance');} catch(\RuntimeExc
 data_check($bad,'Reject affiliate refresh in Analytics');
 data_check(analytics_data_quality(null)==='Not collected'&&analytics_data_quality(['status'=>'empty'])==='Provider empty','Different missing and empty states');
 data_check(analytics_data_quality(['status'=>'data','metrics'=>['reports'=>[['thresholded'=>true,'sampled'=>true,'otherRow'=>false,'rowCount'=>2,'rows'=>[]]]]])==='Thresholding, Sampling, Row cap','Provider limitation');
-data_check(count(analytics_period_kinds())===5,'All report types');
+data_check(count(analytics_period_kinds())===7,'All report types');
 echo "PASS: data management scope, CSV safety, missing/empty quality and period types\n";
