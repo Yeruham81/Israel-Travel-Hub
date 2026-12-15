@@ -71,8 +71,8 @@ function analytics_data_period_attempt(PDO $pdo,string $kind,string $property,st
     $q=$pdo->prepare('SELECT status,error_code,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1');
     $q->execute([$kind,$key,analytics_period_storage_day($kind,$to)]);$row=$q->fetch(PDO::FETCH_ASSOC);
     if (!$row&&$kind==='bing-query-period') {
-        $q=$pdo->prepare("SELECT status,error_code,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND LEFT(property_key,LENGTH(?)+1)=CONCAT(?,':') ORDER BY id DESC LIMIT 1");
-        $q->execute([$kind,$property,$property]);$row=$q->fetch(PDO::FETCH_ASSOC);
+        $q=$pdo->prepare("SELECT status,error_code,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key LIKE ? ORDER BY id DESC LIMIT 1");
+        $q->execute([$kind,$property.':%']);$row=$q->fetch(PDO::FETCH_ASSOC);
     }
     return $row?:null;
 }
@@ -93,8 +93,10 @@ function render_analytics_data_status(PDO $pdo,array $sources,string $from,strin
     <?php if (!array_filter(analytics_period_kinds(),static fn($label,$kind)=>analytics_ai_period_property($sources,$kind)!==null,ARRAY_FILTER_USE_BOTH)): ?><p class="small-muted">No exact-period reporting sources enabled.</p><?php else: ?>
     <div class="table-scroll"><table><thead><tr><th>Report</th><th>Range</th><th>Saved status</th><th>Last saved</th><th>Quality</th><th>Latest attempt</th><th>Refresh</th></tr></thead><tbody>
     <?php foreach (analytics_period_kinds() as $kind=>$label): $property=analytics_ai_period_property($sources,$kind); if ($property===null) continue; foreach ($compare&&$kind!=='bing-query-period'?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]):
-        $period=analytics_period_read($pdo,$property,$a,$b,$kind);$last=analytics_data_period_attempt($pdo,$kind,$property,$a,$b); ?>
-        <tr><td><?=escape($label)?></td><td><?=escape($kind==='bing-query-period'?('Latest provider snapshot'.(isset($period['metrics']['reports']['bingQueries']['providerDate'])?' · '.admin_date($period['metrics']['reports']['bingQueries']['providerDate']):'')):admin_date($a).' – '.admin_date($b))?><?php if ($i): ?><br><small>Comparison</small><?php endif; ?></td><td><?=escape($period?ucfirst($period['status']):'Not collected')?></td><td><?=escape(israel_time($period['collected_at']??null))?></td><td><?=escape(analytics_data_quality($period,$kind))?></td><td><?=escape(analytics_data_attempt_text($last))?></td>
+        $period=null;$last=null;$readFailed=false;
+        try { $period=analytics_period_read($pdo,$property,$a,$b,$kind);$last=analytics_data_period_attempt($pdo,$kind,$property,$a,$b); }
+        catch (\Throwable $e) { $readFailed=true;error_log('ITH analytics period status read failed: '.$kind); } ?>
+        <tr><td><?=escape($label)?></td><td><?=escape($kind==='bing-query-period'?('Latest provider snapshot'.(isset($period['metrics']['reports']['bingQueries']['providerDate'])?' · '.admin_date($period['metrics']['reports']['bingQueries']['providerDate']):'')):admin_date($a).' – '.admin_date($b))?><?php if ($i): ?><br><small>Comparison</small><?php endif; ?></td><td><?=escape($readFailed?'Read unavailable':($period?ucfirst($period['status']):'Not collected'))?></td><td><?=escape(israel_time($period['collected_at']??null))?></td><td><?=escape($readFailed?'Report read failed':analytics_data_quality($period,$kind))?></td><td><?=escape($readFailed?'Check report storage':analytics_data_attempt_text($last))?></td>
         <td><?php if (!$i): ?><form method="post" action="/admin/?page=analytics"><?=csrf_field()?><input type="hidden" name="action" value="refresh_reports"><input type="hidden" name="module" value="analytics"><input type="hidden" name="section" value="data"><input type="hidden" name="from" value="<?=escape($from)?>"><input type="hidden" name="to" value="<?=escape($to)?>"><input type="hidden" name="compare" value="<?=escape(analytics_overview_options($_GET)['compare'])?>"><button class="secondary" name="period_kind" value="<?=escape($kind)?>" type="submit">Refresh</button></form><?php else: ?>—<?php endif; ?></td></tr>
     <?php endforeach;endforeach; ?></tbody></table></div><p class="small-muted">Exact-period reports are collected on demand, separately from daily collection.</p><?php endif; ?></section><?php
 }

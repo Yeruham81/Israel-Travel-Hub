@@ -787,3 +787,24 @@ $exports=analytics_export_rows($pdo,[['bing',$bingProp]],'2026-10-01','2026-10-3
 $matched=array_values(array_filter($exports,static fn($r)=>$r[3]==='bing-query-period'&&$r[8]==='2'));
 check(count($matched)===1&&$matched[0][0]==='snapshot'&&$matched[0][1]===$matched[0][5]&&$matched[0][1]!=='2026-10-01','CSV uses actual provider date, not chosen range');
 fwrite(STDOUT,"PASS: Bing snapshot identity, preserved data, attempt and CSV with real MySQL\n");
+
+
+// A configured Bing site with only pre-migration failed attempts must not
+// prevent the report status screen from rendering its final row.
+$legacyProp='https://legacy-snapshot.example.com/';
+$legacyRun=analytics_begin($pdo,'bing-query-period',$legacyProp.':2026-10-01','2026-10-31');
+analytics_fail($pdo,$legacyRun,'transport');
+check(analytics_period_read($pdo,$legacyProp,'2026-11-01','2026-11-30','bing-query-period')===null,'No Bing snapshot yet');
+check(analytics_data_period_attempt($pdo,'bing-query-period',$legacyProp,'2026-11-01','2026-11-30')['error_code']==='transport','Legacy failure visible across date changes');
+$_GET=['page'=>'analytics','section'=>'data','from'=>'2026-11-01','to'=>'2026-11-30'];
+ob_start();render_analytics_data_status($pdo,[['bing',$legacyProp]],'2026-11-01','2026-11-30',null,$dashNow);$html=ob_get_clean();
+check(str_contains($html,'Bing queries')&&str_contains($html,'Failed · transport')&&str_contains($html,'Latest provider snapshot'),'Complete status rendering with failed legacy Bing attempt');
+$_GET=[];
+$oldRun=analytics_begin($pdo,'bing-query-period',$legacyProp.':2026-10-01','2026-10-31');
+$oldMetrics=$snapshot['metrics'];$oldMetrics['reports']['bingQueries']['providerDate']='2026-11-01';
+analytics_publish($pdo,$oldRun,'UTC',$oldMetrics);
+$newRun=analytics_begin($pdo,'bing-query-period',$legacyProp.':2026-09-01','2026-09-30');
+$newMetrics=$snapshot['metrics'];$newMetrics['reports']['bingQueries']['providerDate']='2026-11-08';
+analytics_publish($pdo,$newRun,'UTC',$newMetrics);
+check(analytics_period_read($pdo,$legacyProp,'2026-11-01','2026-11-30','bing-query-period')['metrics']['reports']['bingQueries']['providerDate']==='2026-11-08','Legacy data selected by actual provider date');
+fwrite(STDOUT,"PASS: portable Bing legacy lookup and full status rendering without saved data\n");
