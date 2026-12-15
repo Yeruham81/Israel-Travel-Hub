@@ -686,9 +686,10 @@ check(count(array_filter($dataExport,static fn($r)=>$r[3]==='ga4-conv-period'&&$
 check(!in_array('tp-finance',array_column($dataExport,3),true),'CSV affiliate scope excluded');
 ob_start();render_analytics_data_status($pdo,$dataSources,'2025-01-01','2025-01-02',null,$periodNow);$dataHtml=ob_get_clean();
 check(str_contains($dataHtml,'Daily collection coverage')&&str_contains($dataHtml,'Selected-period report status')&&str_contains($dataHtml,'ga4-conv-period'),'Data status real database markup');
-foreach (['acquisition','audience','content','conversions','search'] as $section) {
+foreach (['acquisition','audience','content','conversions','search','opportunities'] as $section) {
     ob_start();
-    if ($section==='search') render_analytics_search($pdo,$dataSources,'2025-01-01','2025-01-02',null,$periodNow);
+    if ($section==='opportunities') render_analytics_opportunities($pdo,$dataSources,'2025-01-01','2025-01-02',null,$periodNow);
+    elseif ($section==='search') render_analytics_search($pdo,$dataSources,'2025-01-01','2025-01-02',null,$periodNow);
     elseif (in_array($section,['content','conversions'],true)) render_analytics_content($pdo,$dataSources,'2025-01-01','2025-01-02',null,$section,$periodNow);
     else render_analytics_acquisition($pdo,$dataSources,'2025-01-01','2025-01-02',null,$section,$periodNow);
     check(strlen(ob_get_clean())>100,'Render analytics section '.$section);
