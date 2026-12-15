@@ -101,6 +101,13 @@ function session_start_securely(): void {
     $_SESSION['last_seen'] = time();
 }
 
+/** Presentation only: preserve the calendar day and any existing timezone/time suffix. */
+function admin_date(?string $value): string {
+    if ($value===null || $value==='') return '—';
+    if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})(?=$|[T ])/D',$value,$m)
+        || !checkdate((int)$m[2],(int)$m[3],(int)$m[1])) return $value;
+    return $m[3].'/'.$m[2].'/'.$m[1].substr($value,10);
+}
 function israel_time(?string $utc): string {
     if (!$utc) return 'Not recorded';
     try {

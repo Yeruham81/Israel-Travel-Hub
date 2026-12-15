@@ -35,7 +35,7 @@ function render_header(string $title, ?array $user = null, string $page = 'dashb
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title><?=escape($title)?> · <?=escape(APP_NAME)?></title>
 <link rel="stylesheet" href="/admin/assets/admin.css">
-<?php if ($user): ?><script src="/admin/assets/admin.js" defer></script><?php if ($page==='content'): ?><script src="/admin/assets/content-editor.js" defer></script><?php endif; ?><?php endif; ?>
+<?php if ($user): ?><script src="/admin/assets/admin-dates.js" defer></script><script src="/admin/assets/admin.js" defer></script><?php if ($page==='content'): ?><script src="/admin/assets/content-editor.js" defer></script><?php endif; ?><?php endif; ?>
 </head>
 <body class="<?= $user ? 'logged-in' : 'login-screen' ?>">
 <?php if ($user): ?>

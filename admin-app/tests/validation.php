@@ -17,6 +17,10 @@ function rejects(callable $callback): bool {
     try { $callback(); return false; }
     catch (\RuntimeException $error) { return true; }
 }
+verify(admin_date('2026-05-18')==='18/05/2026','Date display uses day/month/year');
+verify(admin_date('2026-12-15 04:00:00')==='15/12/2026 04:00:00','Display retains time and calendar day');
+verify(admin_date('2024-02-29')==='29/02/2024' && admin_date(null)==='—','Leap day and missing date display');
+verify(admin_date('2026-02-30')==='2026-02-30','Invalid input is not silently normalized');
 verify(role_allows('owner', 'users'), 'Only owners may manage users');
 foreach (['analytics','affiliate'] as $module) {
     verify(role_allows('owner',$module),'Owner can view reporting module');

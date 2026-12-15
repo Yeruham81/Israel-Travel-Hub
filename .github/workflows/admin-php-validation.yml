@@ -65,7 +65,7 @@ jobs:
           php admin-app/tests/security-environment-validation.php
           php admin-app/tests/security-monitor-validation.php
       - name: Test local content editor behavior
-        run: node --test admin-app/tests/content-editor.test.mjs
+        run: node --test admin-app/tests/content-editor.test.mjs admin-app/tests/admin-dates.test.mjs
       - name: Validate the canonical airport fare registry
         run: node --test scripts/admin/fare-registry.test.mjs
       - name: Inventory airport fare consumers and literal-price candidates
