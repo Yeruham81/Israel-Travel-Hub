@@ -37,6 +37,9 @@ function analytics_query_metrics(string $kind,array $payload): array {
     if ($kind==='bing-query-period') {
         $day=$r['providerDate']??null;
         if (!is_string($day)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$day)||!checkdate((int)substr($day,5,2),(int)substr($day,8,2),(int)substr($day,0,4))) throw new RuntimeException('invalid_metrics');
+        foreach (['excludedRows','duplicateRows'] as $flag) if (isset($r[$flag])&&(!is_int($r[$flag])||$r[$flag]<0||$r[$flag]>$r['rowCount'])) throw new RuntimeException('invalid_metrics');
+        if (isset($r['rowCap'])&&!is_bool($r['rowCap'])) throw new RuntimeException('invalid_metrics');
+        if (($r['excludedRows']??0)+($r['duplicateRows']??0)+count($r['rows'])>$r['rowCount']) throw new RuntimeException('invalid_metrics');
     } elseif (isset($r['providerDate'])) throw new RuntimeException('invalid_metrics');
     $rows=[];$seen=[];
     foreach ($r['rows'] as $row) {
@@ -90,32 +93,71 @@ function analytics_google_query_report(string $kind,string $property,string $fro
         return ['timezone'=>$zone,'metrics'=>$raw?analytics_query_payload($kind,$rows,count($raw),($kind!=='gsc-brand-period'&&count($raw)===$limit)||count($rows)!==count($raw)):null];
     } catch (\Throwable $e) { throw new AnalyticsRemoteError('invalid_response'); }
 }
-// Bing exposes dated rows without a range parameter. Keep only the latest
-// supplied reporting date, never label it as the selected Google period.
+// Bing returns weekly dated rows without a range parameter. Validate dates
+// first, then validate only the latest dated bucket. Never replace a failed
+// latest bucket with older data or sum conflicting duplicate query rows.
 function analytics_bing_query_report(string $property,string $from,string $to,string $key,callable $http): array {
     analytics_period_key($property,$from,$to,'bing-query-period');
     if (!preg_match('/^[\x21-\x7e]{1,4096}$/D',$key)) throw new AnalyticsRemoteError('configuration');
     $url='https://ssl.bing.com/webmaster/api.svc/json/GetQueryStats?'.http_build_query(['siteUrl'=>$property,'apikey'=>$key],'','&',PHP_QUERY_RFC3986);
     $response=$http($url,['Accept: application/json'],null);
     $raw=$response['d']??null;
-    if (!is_array($raw)||!array_is_list($raw)||count($raw)>50000) throw new AnalyticsRemoteError('invalid_response');
-    try {
-        $latest=null;$zone='provider-defined';$rows=[];
-        foreach ($raw as $r) {
-            if (!is_array($r)||!analytics_query_valid_label($r['Query']??null)||!is_string($r['Date']??null)) throw new RuntimeException('invalid_metrics');
-            $date=analytics_bing_date($r['Date']);
-            if ($latest!==null&&$date['day']<$latest) continue;
-            if ($latest===null||$date['day']>$latest) { $latest=$date['day'];$zone=$date['timezone'];$rows=[]; }
-            if ($date['timezone']!==$zone) throw new RuntimeException('invalid_metrics');
+    if (!is_array($raw)||!array_is_list($raw)) throw new AnalyticsRemoteError('bing_query_envelope');
+    if (count($raw)>50000) throw new AnalyticsRemoteError('bing_query_row_limit');
+    if (!$raw) return ['timezone'=>'provider-defined','metrics'=>null];
+    $latest=null;$dated=[];$undated=0;$zones=[];
+    foreach ($raw as $r) {
+        if (!is_array($r)||!is_string($r['Date']??null)) {$undated++;continue;}
+        try {$date=analytics_bing_date($r['Date']);}
+        catch (\Throwable $e) {$undated++;continue;}
+        if ($latest===null||$date['day']>$latest) {$latest=$date['day'];$dated=[];$zones=[];}
+        if ($date['day']===$latest) {$dated[]=$r;$zones[$date['timezone']]=true;}
+    }
+    // An undated row might belong to a newer period. Do not claim latest
+    // provider coverage when the date of any row cannot be established.
+    if ($undated||$latest===null) throw new AnalyticsRemoteError('bing_query_date');
+    $zone=count($zones)===1?array_key_first($zones):'provider-defined';
+    $rows=[];$conflicts=[];$excluded=0;$duplicate=0;$errors=[];
+    foreach ($dated as $r) {
+        $query=$r['Query']??null;
+        if (!analytics_query_valid_label($query)) {$excluded++;$errors['label']=true;continue;}
+        try {
             $m=analytics_metrics('bing',['clicks'=>$r['Clicks']??null,'impressions'=>$r['Impressions']??null]);
-            $impressions=(float)$m['impressions'];
-            $m['ctr']=$impressions>0?(float)$m['clicks']/$impressions:0.0;
-            $m['position']=$r['AvgImpressionPosition']??null;
-            $rows[]=['dimension'=>$r['Query'],'metrics'=>$m];
+            $impressions=(float)$m['impressions'];$clicks=(float)$m['clicks'];
+            if ($clicks>$impressions) throw new RuntimeException('invalid_metrics');
+            $m['ctr']=$impressions>0?$clicks/$impressions:0.0;
+            $position=$r['AvgImpressionPosition']??null;
+            // Accept numeric strings as well as JSON numeric values; a missing
+            // or negative ranking is not a measured position.
+            if (is_string($position)&&preg_match('/^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/D',$position)) $position=(float)$position;
+            if ((!is_int($position)&&!is_float($position))||!is_finite((float)$position)||$position<0) throw new RuntimeException('invalid_metrics');
+            $m['position']=$position;
+            $m=analytics_metrics('gsc',$m);
+        } catch (\Throwable $e) {$excluded++;$errors['metrics']=true;continue;}
+        $id=hash('sha256',$query);
+        $item=['dimension'=>$query,'metrics'=>$m];
+        if (isset($conflicts[$id])) {$excluded++;continue;}
+        if (isset($rows[$id])) {
+            if ($rows[$id]['metrics']===$item['metrics']) {$duplicate++;continue;}
+            // Different values for an identical query/date cannot safely be
+            // aggregated without a documented additional dimension.
+            unset($rows[$id]);$conflicts[$id]=true;$excluded+=2;$errors['duplicate']=true;continue;
         }
-        usort($rows,static fn($a,$b)=>((float)$b['metrics']['clicks']<=>(float)$a['metrics']['clicks'])?:strcmp($a['dimension'],$b['dimension']));
-        return ['timezone'=>$zone,'metrics'=>$rows?analytics_query_payload('bing-query-period',array_slice($rows,0,500),count($rows),count($rows)>500,$latest):null];
-    } catch (\Throwable $e) { throw new AnalyticsRemoteError('invalid_response'); }
+        $rows[$id]=$item;
+    }
+    if (!$rows) {
+        $code=count($errors)===1?'bing_query_'.array_key_first($errors):'bing_query_no_valid_rows';
+        throw new AnalyticsRemoteError($code);
+    }
+    $rows=array_values($rows);
+    usort($rows,static fn($a,$b)=>((float)$b['metrics']['clicks']<=>(float)$a['metrics']['clicks'])?:((float)$b['metrics']['impressions']<=>(float)$a['metrics']['impressions'])?:strcmp($a['dimension'],$b['dimension']));
+    try {
+        $payload=analytics_query_payload('bing-query-period',array_slice($rows,0,500),count($dated),count($rows)>500||$excluded>0||$duplicate>0,$latest);
+        $payload['reports']['bingQueries']['excludedRows']=$excluded;
+        $payload['reports']['bingQueries']['duplicateRows']=$duplicate;
+        $payload['reports']['bingQueries']['rowCap']=count($rows)>500;
+        return ['timezone'=>$zone,'metrics'=>analytics_query_metrics('bing-query-period',$payload)];
+    } catch (\Throwable $e) {throw new AnalyticsRemoteError('bing_query_storage');}
 }
 function analytics_query_period(PDO $pdo,array $sources,string $kind,string $from,string $to): ?array {
     $property=analytics_ai_period_property($sources,$kind);
@@ -203,5 +245,5 @@ function render_analytics_queries(PDO $pdo,array $sources,string $from,string $t
     <div class="table-scroll"><table><thead><tr><th>Classification</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. position</th></tr></thead><tbody><?php foreach ($b as $r): ?><tr><td><?=escape($r['dimension']==='BRANDED'?'Branded':'Non-branded')?></td><?php foreach (['clicks','impressions','ctr','position'] as $key): ?><td><?=escape(analytics_query_value($r['metrics'],$key))?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></div><?php endif; ?></section>
     <section class="panel analytics-breakdown"><h2>Bing Search Queries</h2><p class="small-muted">Latest provider reporting date, independent of the selected Google dates. Bing does not accept a date range for GetQueryStats. Average impression position; not directly comparable to Google.</p>
     <?php $rows=analytics_query_rows($bing,'bing-query-period');if (!analytics_ai_period_property($sources,'bing-query-period')): ?><p class="report-no-data">Bing Webmaster Tools is disabled.</p><?php elseif (!$rows): ?><p class="report-no-data"><?=escape($bing?'Bing returned no query rows; not a measured zero.':'No saved Bing query rows. Use Refresh Bing queries.')?> Latest attempt: <?=escape(analytics_data_attempt_text(analytics_data_period_attempt($pdo,'bing-query-period',analytics_ai_period_property($sources,'bing-query-period'),$from,$to)))?>.</p><?php else: ?>
-    <p class="small-muted">Provider date: <?=escape(admin_date($bing['metrics']['reports']['bingQueries']['providerDate']))?> · Updated <?=escape(israel_time($bing['collected_at']))?> · <?=count($rows)?> reported queries (top 500 maximum).</p><?php render_analytics_query_table($rows,[],[],false); endif; ?></section><?php
+    <p class="small-muted">Provider date: <?=escape(admin_date($bing['metrics']['reports']['bingQueries']['providerDate']))?> · Updated <?=escape(israel_time($bing['collected_at']))?> · <?=count($rows)?> reported queries (top 500 maximum).<?php $bingQuality=$bing['metrics']['reports']['bingQueries'];if (!empty($bingQuality['excludedRows'])): ?> <?=escape((string)$bingQuality['excludedRows'])?> invalid or conflicting rows excluded.<?php endif; ?><?php if (!empty($bingQuality['duplicateRows'])): ?> <?=escape((string)$bingQuality['duplicateRows'])?> identical duplicates removed.<?php endif; ?></p><?php render_analytics_query_table($rows,[],[],false); endif; ?></section><?php
 }

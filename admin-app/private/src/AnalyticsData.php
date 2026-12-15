@@ -34,7 +34,11 @@ function analytics_data_quality(?array $period,?string $kind=null): string {
         } elseif ($kind==='gsc-query-pages-period') {
             if ($r['rowCount']===analytics_query_spec($kind)[2]) $flags['Row cap']=true;
             if ($r['rowCount']>count($r['rows'])) $flags['Local page filtering']=true;
-        } elseif ($kind==='gsc-query-period'||$kind==='bing-query-period') {
+        } elseif ($kind==='bing-query-period') {
+            if ($r['rowCap']??($r['otherRow']||$r['rowCount']>count($r['rows']))) $flags['Row cap']=true;
+            if ($r['excludedRows']??0) $flags['Invalid/conflicting rows excluded']=true;
+            if ($r['duplicateRows']??0) $flags['Identical duplicates removed']=true;
+        } elseif ($kind==='gsc-query-period') {
             if ($r['otherRow']||$r['rowCount']>count($r['rows'])) $flags['Row cap']=true;
         } elseif ($kind==='ga4-ai-detail-period') {
             if ($r['rowCount']>count($r['rows'])) $flags['Row cap']=true;
@@ -79,7 +83,7 @@ function analytics_data_period_attempt(PDO $pdo,string $kind,string $property,st
 function analytics_data_attempt_text(?array $last): string {
     if (!$last) return 'Not attempted';
     $error=$last['error_code']??null;
-    return ucfirst($last['status']).($error&&preg_match('/^(http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|configuration|internal)$/D',$error)?' · '.$error:'');
+    return ucfirst($last['status']).($error&&preg_match('/^(http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|bing_query_(?:json|envelope|row_limit|date|label|metrics|duplicate|no_valid_rows|storage|older)|configuration|internal)$/D',$error)?' · '.$error:'');
 }
 function render_analytics_data_status(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): void {
     $coverage=analytics_data_coverage($pdo,$sources,$from,$to,$now);
