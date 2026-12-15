@@ -261,7 +261,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
       within(related).queryByRole("link", { name: /Masada National Park/i }),
     ).not.toBeInTheDocument();
     expect(container.querySelector("#contact")).toHaveTextContent(
-      "Need a Private Transfer To or From Jerusalem?",
+      "Need a Private Transfer to or from Jerusalem?",
     );
     expect(container.querySelector("#contact")).toHaveTextContent(
       "private transport to or from Jerusalem",
