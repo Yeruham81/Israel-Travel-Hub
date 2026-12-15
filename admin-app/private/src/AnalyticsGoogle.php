@@ -46,7 +46,7 @@ function analytics_b64url(string $value): string {
     return rtrim(strtr(base64_encode($value), '+/', '-_'), '=');
 }
 function analytics_google_token(string $source, callable $http): string {
-    if (!in_array($source, ['ga4','gsc'], true)) throw new RuntimeException('unsupported_source');
+    if (!in_array($source, ['ga4','gsc','gsc-ai'], true)) throw new RuntimeException('unsupported_source');
     $file = dirname(__DIR__) . '/google-analytics-service-account.json';
     if (!is_file($file) || !is_readable($file) || !function_exists('openssl_sign')) {
         throw new AnalyticsRemoteError('configuration');
@@ -81,7 +81,7 @@ function analytics_google_token(string $source, callable $http): string {
     return $token;
 }
 function analytics_google_report(string $source, string $property, string $day, string $token, callable $http): array {
-    if (!in_array($source, ['ga4','gsc'], true)) throw new RuntimeException('unsupported_source');
+    if (!in_array($source, ['ga4','gsc','gsc-ai'], true)) throw new RuntimeException('unsupported_source');
     analytics_identity($source,$property,$day);
     if ($source === 'ga4') {
         $url = 'https://analyticsdata.googleapis.com/v1beta/properties/' . $property . ':runReport';
@@ -91,13 +91,14 @@ function analytics_google_report(string $source, string $property, string $day, 
         $url = 'https://www.googleapis.com/webmasters/v3/sites/' . rawurlencode($property) . '/searchAnalytics/query';
         $body = ['startDate'=>$day,'endDate'=>$day,'dimensions'=>['date'],'type'=>'web',
             'aggregationType'=>'byProperty','dataState'=>'all','rowLimit'=>1];
+        if ($source==='gsc-ai') $body['scope']='generativeAi';
     }
     $response = $http($url, ['Content-Type: application/json','Authorization: Bearer ' . $token],
         json_encode($body, JSON_THROW_ON_ERROR));
     return analytics_google_parse($source,$day,$response);
 }
 function analytics_google_parse(string $source, string $day, array $response): array {
-    if (!in_array($source, ['ga4','gsc'], true)) throw new RuntimeException('unsupported_source');
+    if (!in_array($source, ['ga4','gsc','gsc-ai'], true)) throw new RuntimeException('unsupported_source');
     $rows = array_key_exists('rows', $response) ? $response['rows'] : [];
     if (!is_array($rows) || !array_is_list($rows) || count($rows) > 1) throw new AnalyticsRemoteError('invalid_response');
     if ($source === 'ga4') {
@@ -136,7 +137,7 @@ function analytics_google_parse(string $source, string $day, array $response): a
         if (($response['responseAggregationType'] ?? null) !== 'byProperty') throw new AnalyticsRemoteError('invalid_response');
         if (!$rows) return ['timezone'=>$timezone,'metrics'=>null];
         if (($rows[0]['keys'] ?? null) !== [$day]) throw new AnalyticsRemoteError('invalid_response');
-        $metrics = array_intersect_key($rows[0], array_flip(analytics_source('gsc')));
+        $metrics = array_intersect_key($rows[0], array_flip(analytics_source($source)));
     }
     try { $metrics = analytics_metrics($source,$metrics); }
     catch (RuntimeException $e) { throw new AnalyticsRemoteError('invalid_response'); }

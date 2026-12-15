@@ -49,6 +49,7 @@ function analytics_dashboard_label(string $source,string $property): string {
     return match ($source) {
         'ga4'=>'Google Analytics 4',
         'gsc'=>'Google Search Console',
+        'gsc-ai'=>'Google Search · generative AI',
         'bing'=>'Bing Webmaster Tools',
         'ga4-detail'=>'Google Analytics 4 · expanded',
         'tp-detail'=>'Travelpayouts · campaign and tracking details',
@@ -92,15 +93,15 @@ function analytics_dashboard_summary(string $source,array $rows,int $expected): 
                 $out['totals'][$key]=analytics_cj_decimal_add($out['totals'][$key] ?? '0',(string)$value);
             }
         }
-        if ($source==='gsc') {
+        if (in_array($source,['gsc','gsc-ai'],true)) {
             $impressions+=(float)$m['impressions'];
-            $weighted+=(float)$m['impressions']*(float)$m['position'];
+            if ($source==='gsc') $weighted+=(float)$m['impressions']*(float)$m['position'];
         }
     }
     $out['missing']=max(0,$expected-$out['data']-$out['empty']);
-    if ($source==='gsc' && $impressions>0) {
+    if (in_array($source,['gsc','gsc-ai'],true) && $impressions>0) {
         $out['totals']['ctr']=number_format((float)$out['totals']['clicks']/$impressions*100,2,'.','').'%';
-        $out['totals']['position']=number_format($weighted/$impressions,2,'.','');
+        if ($source==='gsc') $out['totals']['position']=number_format($weighted/$impressions,2,'.','');
     }
     if ($source==='ga4' && $expected===1 && $out['data']===1) {
         $out['totals']['activeUsers']=$out['latest_metrics']['activeUsers'];
@@ -118,11 +119,13 @@ function analytics_dashboard_load(PDO $pdo,array $sources,string $from,string $t
     $success=$pdo->prepare("SELECT MAX(finished_at) FROM admin_analytics_runs WHERE source=? AND property_key=? AND status IN ('data','empty')");
     $out=[];
     foreach ($sources as [$source,$property]) {
-        analytics_identity($source,$property,$from);
+        $eligibleFrom=max($from,analytics_source_start($source));
+        if ($source==='gsc-ai' && $eligibleFrom>$to) continue;
+        analytics_identity($source,$property,$eligibleFrom);
         analytics_identity($source,$property,$to);
         $end=min($to,$now->setTimezone(analytics_zone($source))->format('Y-m-d'));
-        $days=$end<$from?0:((new DateTimeImmutable($from,new DateTimeZone('UTC')))->diff(new DateTimeImmutable($end,new DateTimeZone('UTC')))->days+1);
-        $q->execute([$source,$property,$from,$end]);
+        $days=$end<$eligibleFrom?0:((new DateTimeImmutable($eligibleFrom,new DateTimeZone('UTC')))->diff(new DateTimeImmutable($end,new DateTimeZone('UTC')))->days+1);
+        $q->execute([$source,$property,$eligibleFrom,$end]);
         $summary=analytics_dashboard_summary($source,$q->fetchAll(PDO::FETCH_ASSOC),$days);
         $last->execute([$source,$property]);
         $success->execute([$source,$property]);
@@ -136,6 +139,7 @@ function analytics_dashboard_metrics(string $source): array {
     return match ($source) {
         'ga4'=>['sessions'=>'Sessions','screenPageViews'=>'Views','activeUsers'=>'Active users (single day)'],
         'gsc'=>['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Avg. position'],
+        'gsc-ai'=>['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR'],
         'bing','awin-performance'=>['clicks'=>'Clicks','impressions'=>'Impressions'],
         'tp-stats'=>['redirects_count'=>'Redirects','inits_count'=>'Initiated actions','paid_actions_count'=>'Paid actions',
             'processing_actions_count'=>'Processing actions','cancelled_actions_count'=>'Cancelled actions',
@@ -236,8 +240,8 @@ function render_reporting_module(array $user,string $module,?array $sources=null
       <input type="hidden" name="module" value="<?=escape($module)?>">
       <input type="hidden" name="from" value="<?=escape($from)?>">
       <input type="hidden" name="to" value="<?=escape($to)?>">
-      <?php if (!$affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?><button class="secondary" type="submit" name="refresh_period" value="1" title="Fetch exact GA4 reports for selected and comparison periods">Refresh selected period</button><?php if (in_array($options['section'],['acquisition','audience'],true)): ?><button class="secondary" type="submit" name="refresh_acquisition" value="1">Refresh acquisition &amp; audience</button><?php elseif (in_array($options['section'],['content','conversions'],true)): ?><button class="secondary" type="submit" name="refresh_content" value="1">Refresh <?=$options['section']==='content'?'content':'conversions'?></button><?php elseif ($options['section']==='search'): ?><button class="secondary" type="submit" name="refresh_ai" value="1">Refresh AI referrals</button><?php endif; endif; ?>
-      <?php if (!$affiliate&&$options['section']==='data'): ?><label>Source <select name="refresh_source"><option value="all">All daily sources</option><?php foreach (['ga4','ga4-detail','gsc','bing'] as $source): ?><option value="<?=escape($source)?>"><?=escape(analytics_data_label($source))?></option><?php endforeach; ?></select></label><?php endif; ?>
+      <?php if (!$affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; ?><button class="secondary" type="submit" name="refresh_period" value="1" title="Fetch exact GA4 reports for selected and comparison periods">Refresh selected period</button><?php if (in_array($options['section'],['acquisition','audience'],true)): ?><button class="secondary" type="submit" name="refresh_acquisition" value="1">Refresh acquisition &amp; audience</button><?php elseif (in_array($options['section'],['content','conversions'],true)): ?><button class="secondary" type="submit" name="refresh_content" value="1">Refresh <?=$options['section']==='content'?'content':'conversions'?></button><?php elseif ($options['section']==='search'): ?><button class="secondary" type="submit" name="refresh_ai" value="1">Refresh AI referrals</button><button class="secondary" type="submit" name="period_kind" value="gsc-ai-detail-period">Refresh Google AI breakdowns</button><button class="secondary" type="submit" name="period_kind" value="ga4-ai-detail-period">Refresh AI referral detail</button><?php endif; endif; ?>
+      <?php if (!$affiliate&&$options['section']==='data'): ?><label>Source <select name="refresh_source"><option value="all">All daily sources</option><?php foreach (['ga4','ga4-detail','gsc','gsc-ai','bing'] as $source): ?><option value="<?=escape($source)?>"><?=escape(analytics_data_label($source))?></option><?php endforeach; ?></select></label><?php endif; ?>
       <?php if ($affiliate): foreach ($options as $key=>$value): ?><input type="hidden" name="<?=escape($key)?>" value="<?=escape($value)?>"><?php endforeach; endif; ?>
       <?php if ($affiliate&&$options['section']==='data'): ?><label>Source <select name="refresh_source"><option value="all">All affiliate sources</option><?php foreach (['tp-stats'=>'Travelpayouts statistics','tp-detail'=>'Travelpayouts detail','tp-finance'=>'Travelpayouts balance','tp-payouts'=>'Travelpayouts payments','awin-performance'=>'Awin traffic','awin-partner-detail'=>'Awin advertiser traffic','awin-transactions'=>'Awin transactions','awin-sales-detail'=>'Awin advertiser commissions','cj'=>'CJ Affiliate'] as $key=>$label): ?><option value="<?=escape($key)?>"><?=escape($label)?></option><?php endforeach; ?></select></label><?php endif; ?>
       <?php if ($affiliate&&$options['section']==='pages'): ?><button class="secondary" type="submit" name="refresh_affiliate_views" value="1">Refresh GA4 views</button><?php endif; ?>
