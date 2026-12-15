@@ -532,3 +532,6 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 
 /* Opportunities: reserve space for paths and keep the table locally scrollable. */
 .analytics-opportunity-table{min-width:840px}.analytics-opportunity-table th:nth-child(2),.analytics-opportunity-table td:nth-child(2){min-width:16rem;width:28%}.analytics-opportunity-table td details summary{cursor:pointer}.analytics-opportunity-table td p{margin:.5rem 0;overflow-wrap:anywhere}
+
+/* Compact read-only Overview insights, independent of operational alerts. */
+.overview-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.overview-insight-card{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.85rem}.overview-insight-card h3{font-size:.9rem;margin:0 0 .5rem}.overview-insight-card p{margin:.5rem 0;font-size:.75rem}.overview-insight-card>a{font-size:.78rem}.overview-insight-findings{margin:.3rem 0 .8rem}.overview-insights{min-width:0}@media(max-width:700px){.overview-insight-grid{grid-template-columns:minmax(0,1fr)}}

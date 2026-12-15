@@ -53,7 +53,12 @@ function overview_collect(array $user,array $query,?DateTimeImmutable $now=null,
 
 function overview_readers(): array {
     return [
-        'analytics'=>static fn($u,$r,$n)=>overview_reporting('analytics',$r,$n),
+        'analytics'=>static function($u,$r,$n){
+            $report=overview_reporting('analytics',$r,$n);
+            require_once __DIR__.'/OverviewInsights.php';
+            $report['data']['insights']=overview_attempt(static fn()=>overview_insights_collect($u,$r,$n));
+            return $report;
+        },
         'affiliate'=>static fn($u,$r,$n)=>overview_reporting('affiliate',$r,$n),
         'inbox'=>static fn($u,$r,$n)=>overview_messages($r,$n),
         'consents'=>static fn($u,$r,$n)=>overview_consents($r,$n),
@@ -92,7 +97,7 @@ function overview_readers(): array {
 /** Date range is Israel calendar dates; individual reports retain their provider calendar and coverage. */
 function overview_report_sources(array $sources,string $module): array {
     // No account balance, payout history or unrelated detail queries for cards that do not display them.
-    $visible=$module==='analytics'?['ga4','gsc']:['tp-stats','awin-performance','awin-transactions','cj'];
+    $visible=$module==='analytics'?['ga4','gsc','gsc-ai']:['tp-stats','awin-performance','awin-transactions','cj'];
     return array_values(array_filter(analytics_dashboard_sources($sources,$module),static fn($pair)=>in_array($pair[0],$visible,true)));
 }
 function overview_reporting(string $module,array $range,DateTimeImmutable $now): array {
@@ -113,7 +118,7 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
             $summary=$entry['summary'];
             $prior=null;
             $settled=$now->setTimezone(analytics_zone($pair[0]))->setTime(0,0)->modify('-3 days')->format('Y-m-d');
-            $priorAllowed=in_array($pair[0],['ga4','gsc','tp-stats'],true)&&$range['from']<=$settled
+            $priorAllowed=in_array($pair[0],['ga4','gsc','gsc-ai','tp-stats'],true)&&$range['from']<=$settled
                 &&($module!=='affiliate'||$range['prior_from']>=ANALYTICS_START);
             if($priorAllowed) {
                 $priorResult=overview_attempt(static function()use($pair,$range,$now){
@@ -145,8 +150,17 @@ function overview_messages(array $range,DateTimeImmutable $now): array {
     };
     $r=['total'=>query_count('admin_enquiries'),'today'=>$count($today['start'],$today['end']),
         'selected'=>$range['preset']==='today'?$count($today['start'],$today['end']):$count($range['start'],$range['end'])];
+    // Compare completed Israel calendar days only, with the same number of days in the prior period.
+    $comparison=null;
+    if($range['days']>1){
+        $local=new DateTimeZone('Asia/Jerusalem');$utc=new DateTimeZone('UTC');
+        $oldEnd=(new DateTimeImmutable($range['prior_from'],$local))->modify('+'.($range['days']-1).' days')->setTimezone($utc)->format('Y-m-d H:i:s');
+        $a=$count($range['start'],$today['start']);$b=$count($range['prior_start'],$oldEnd);
+        $d=analytics_overview_delta((string)$a,(string)$b);
+        if($d!==null)$comparison=['value'=>$d,'days'=>$range['days']-1,'current'=>$a,'previous'=>$b];
+    }
     $recent=query_all('SELECT id,subject,kind,received_at FROM admin_enquiries ORDER BY received_at DESC,id DESC LIMIT 5');
-    return overview_result('available',['counts'=>array_map('intval',$r),'recent'=>$recent]);
+    return overview_result('available',['counts'=>array_map('intval',$r),'recent'=>$recent,'comparison'=>$comparison]);
 }
 
 /** Same classified-choice denominator and UTC bounds as ConsentDashboard, without daily charts or prior-period queries. */

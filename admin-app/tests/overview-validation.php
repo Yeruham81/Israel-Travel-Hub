@@ -225,3 +225,16 @@ ob_start();ITH\Admin\render_overview_attention($many);$moreHtml=ob_get_clean();
 overview_check(substr_count($moreHtml,'Finding fixture')===8&&str_contains($moreHtml,'3 more findings'),'No findings hidden by truncation');
 overview_check(str_contains($summary,'data-review-band="overdue"')&&str_contains($summary,'data-review-band="unknown"'),'Content review colors use MAIN indicator styles');
 echo "PASS: Overview limited reporting scope, accessible findings and current Content review indicators\n";
+
+$insightRange=['from'=>'2026-12-02','to'=>'2026-12-08'];
+$oldSaved=['from'=>'2026-11-25','to'=>'2026-12-01','fallback'=>true,'period'=>['collected_at'=>'2026-12-05 00:00:00']];
+$exactSaved=['from'=>$insightRange['from'],'to'=>$insightRange['to'],'fallback'=>false,'period'=>['status'=>'empty']];
+overview_check(\ITH\Admin\overview_insight_anchor([$oldSaved,$exactSaved],$insightRange)===($insightRange+['fallback'=>false]),'Exact empty range takes precedence');
+overview_check(\ITH\Admin\overview_insight_anchor([$oldSaved],$insightRange)['to']==='2026-12-01','Fallback range explicit');
+overview_check(\ITH\Admin\overview_insight_ctr_change(['current'=>10,'previous'=>20,'days'=>4],['current'=>200,'previous'=>200,'days'=>4])==='-5.0 pp','CTR uses weighted impression denominator');
+overview_check(\ITH\Admin\overview_insight_ctr_change(['current'=>10,'previous'=>20,'days'=>3],['current'=>200,'previous'=>200,'days'=>4])===null,'Do not mix periods');
+ob_start();\ITH\Admin\render_overview_insights(['range'=>$range,'sections'=>['inbox'=>$inbox]]);overview_check(ob_get_clean()==='','No insights for users without Analytics');
+$fake=\ITH\Admin\overview_result('partial',['insights'=>\ITH\Admin\overview_result('partial',['opportunity_range'=>$oldSaved,'opportunities'=>['high'=>0,'medium'=>0,'low'=>5],'content'=>$oldSaved,'groups'=>['travel-blog'=>100.0],'ai_sessions'=>null,'missing'=>['AI referral sessions']])]);
+ob_start();\ITH\Admin\render_overview_insights(['range'=>$range,'sections'=>['analytics'=>$fake]]);$insightsHtml=ob_get_clean();
+overview_check(str_contains($insightsHtml,'Performance Insights')&&str_contains($insightsHtml,'latest saved range')&&str_contains($insightsHtml,'from=2026-11-25&amp;to=2026-12-01')&&str_contains($insightsHtml,'Data coverage'),'Fallback label, matching links and quality evidence');
+echo "PASS: Overview insights permissions, exact/fallback periods, weighted CTR and data coverage\n";

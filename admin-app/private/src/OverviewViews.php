@@ -6,6 +6,7 @@ use DateTimeImmutable;
 
 require_once __DIR__.'/OverviewData.php';
 require_once __DIR__.'/AnalyticsDashboard.php';
+require_once __DIR__.'/OverviewInsights.php';
 
 /** Single configured source only. Never add unlike properties or guess from absent reports. */
 function overview_report(?array $section,string $source): ?array {
@@ -65,6 +66,7 @@ function render_overview_performance(array $overview): void {
         $specs[]=['Sessions',$analytics,'ga4','sessions','analytics',''];
         $specs[]=['Page views',$analytics,'ga4','screenPageViews','analytics',''];
         $specs[]=['Google clicks',$analytics,'gsc','clicks','analytics',''];
+        $specs[]=['Google impressions',$analytics,'gsc','impressions','analytics',''];
     }
     if($affiliate!==null) {
         $specs[]=['Affiliate redirects · TP',$affiliate,'tp-stats','redirects_count','affiliate',''];
@@ -93,15 +95,15 @@ function render_overview_performance(array $overview): void {
           overview_kpi(...$card);
           if($i===1&&$inbox!==null) {
               $n=$inbox['data']['counts']['selected']??null;
-              overview_kpi('Enquiries',$n===null?null:(string)$n,$n===null?'Unavailable':'Recorded messages',overview_period_link('inbox',$range));
+              overview_kpi('Enquiries',$n===null?null:(string)$n,$n===null?'Unavailable':'Recorded messages',overview_period_link('inbox',$range),$inbox['data']['comparison']??null);
           }
       }
       if(count($prepared)<2&&$inbox!==null) {
           $n=$inbox['data']['counts']['selected']??null;
-          overview_kpi('Enquiries',$n===null?null:(string)$n,$n===null?'Unavailable':'Recorded messages',overview_period_link('inbox',$range));
+          overview_kpi('Enquiries',$n===null?null:(string)$n,$n===null?'Unavailable':'Recorded messages',overview_period_link('inbox',$range),$inbox['data']['comparison']??null);
       } ?>
       </div>
-      <?php if($analytics!==null||$affiliate!==null): ?><p class="small-muted overview-period-note">Recent reports may change.<?php if($hasComparison): ?> Changes compare settled days with corresponding days in the previous period.<?php endif; ?></p><?php endif; ?>
+      <?php if($analytics!==null||$affiliate!==null||$inbox!==null): ?><p class="small-muted overview-period-note">Recent reports may change.<?php if($hasComparison||isset($inbox['data']['comparison'])): ?> Changes compare settled days with corresponding days in the previous period.<?php endif; ?></p><?php endif; ?>
     </section>
     <?php if($analytics!==null):
       $report=overview_report($analytics,'ga4');
@@ -117,5 +119,5 @@ function render_overview(array $user,?DateTimeImmutable $now=null): void {
     require_once __DIR__.'/OverviewHealth.php';
     $data=overview_collect($user,$_GET,$now);
     $health=overview_health_model($data);
-    ?><div class="overview-page"><?php render_overview_attention($health);render_overview_performance($data);render_overview_summaries($data);render_overview_system_status($health); ?></div><?php
+    ?><div class="overview-page"><?php render_overview_attention($health);render_overview_performance($data);render_overview_insights($data);render_overview_summaries($data);render_overview_system_status($health); ?></div><?php
 }
