@@ -1,3 +1,4 @@
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
 import "@/test/consent-fixture";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
@@ -154,7 +155,9 @@ describe("Accommodation booking hub", () => {
     page();
     expect(hotelStyles).toHaveLength(6);
     for (const style of hotelStyles) {
-      expect(screen.getByRole("heading", { name: style.title })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: subsectionHeadingText(style.title) }),
+      ).toBeInTheDocument();
       expect(style.link?.to).toMatch(/^\/accommodation\//);
     }
     expect(screen.getAllByTestId("hotel-style-card")).toHaveLength(6);
@@ -269,8 +272,8 @@ describe("Accommodation booking hub", () => {
     const checklist = screen.getByRole("list", { name: "Hotel booking checklist" });
     expect(checklist.querySelectorAll("li")).toHaveLength(4);
     expect(checklist.querySelectorAll("svg")).toHaveLength(4);
-    expect(checklist).toHaveTextContent("Compare the full price");
-    expect(checklist).toHaveTextContent("Plan your arrival");
+    expect(checklist).toHaveTextContent("Compare the Full Price");
+    expect(checklist).toHaveTextContent("Plan Your Arrival");
     expect(screen.queryByText(/unverified live room rates/i)).toBeNull();
     const meta = await HubRoute.options.head?.({} as never);
     expect(meta).toMatchObject({

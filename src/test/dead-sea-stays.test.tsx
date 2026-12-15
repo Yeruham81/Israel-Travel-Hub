@@ -1,3 +1,4 @@
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
 import { sectionHeadingText } from "@/lib/section-heading-case";
 import { primaryHeadingText } from "@/lib/primary-heading-case";
 import "@/test/consent-fixture";
@@ -101,7 +102,9 @@ describe("Dead Sea destination → travel intent → booking", () => {
     for (const guide of categories) {
       const card = categoryCards.find((card) => card.getAttribute("href") === guide.path)!;
       expect(card.querySelector("img")).toHaveAttribute("src", guide.photo.src);
-      expect(within(card).getByRole("heading", { name: guide.shortTitle })).toBeInTheDocument();
+      expect(
+        within(card).getByRole("heading", { name: subsectionHeadingText(guide.shortTitle) }),
+      ).toBeInTheDocument();
     }
     const map = container.querySelector("#location iframe")!;
     expect(new URL(map.getAttribute("src")!, "https://example.test").hostname).toBe(
@@ -197,7 +200,7 @@ describe("Dead Sea destination → travel intent → booking", () => {
     expect(container.querySelector("#hotel-ds-oasis")).toBeNull();
     expect(container.querySelector("#hotel-ds-noga")).toHaveTextContent("Spa entry is 16+");
     expect(
-      screen.getByRole("heading", { name: "What all-inclusive means here" }),
+      screen.getByRole("heading", { name: "What All-Inclusive Means Here" }),
     ).toBeInTheDocument();
   });
 });

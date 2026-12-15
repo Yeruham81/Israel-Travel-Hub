@@ -91,7 +91,7 @@ describe("private driver page and inquiry", () => {
     ).toBeInTheDocument();
     expect(
       within(serviceOverview).getByRole("heading", {
-        name: "Who is a private driver suitable for?",
+        name: "Who Is a Private Driver Suitable For?",
       }),
     ).toBeInTheDocument();
     expect(serviceOverview).toHaveTextContent("couples, families, groups of friends");

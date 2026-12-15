@@ -315,9 +315,9 @@ describe("private Ben Gurion transfers", () => {
     expect(screen.queryByText("Why arrange your airport pickup with me?")).not.toBeInTheDocument();
     const benefits = screen.getByRole("region", { name: "Private transfer benefits" });
     expect(within(benefits).getAllByRole("heading", { level: 3 })).toHaveLength(3);
-    expect(benefits).toHaveTextContent("no extra charges");
-    expect(benefits).toHaveTextContent("Flight tracking");
-    expect(benefits).toHaveTextContent("Free cancellation up to 24 hours");
+    expect(benefits).toHaveTextContent("No Extra Charges");
+    expect(benefits).toHaveTextContent("Flight Tracking");
+    expect(benefits).toHaveTextContent("Free Cancellation up to 24 Hours");
     const faq = screen.getByRole("region", { name: "Frequently Asked Questions" });
     expect(faq.querySelectorAll("details")).toHaveLength(8);
     expect(faq).toHaveTextContent("When can I cancel for free?");

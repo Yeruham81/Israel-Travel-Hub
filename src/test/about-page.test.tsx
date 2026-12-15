@@ -53,9 +53,9 @@ describe("one personal About Moshe Barak page", () => {
       ),
     ).toBeInTheDocument();
 
-    expect(screen.getByRole("heading", { name: "Personal attention" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Professional service" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Local knowledge" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Personal Attention" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Professional Service" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Local Knowledge" })).toBeInTheDocument();
     const services = screen.getByRole("region", { name: "How I Can Help You Explore Israel" });
     expect(within(services).getAllByRole("img")).toHaveLength(3);
     expect(

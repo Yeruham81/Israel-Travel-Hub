@@ -257,7 +257,7 @@ describe.each([
           ).toBeNull();
           expect(
             within(container.querySelector("#checklist") as HTMLElement).getByText(
-              "Location & arrival",
+              "Location & Arrival",
             ),
           ).toBeInTheDocument();
         }

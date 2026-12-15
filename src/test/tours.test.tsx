@@ -1159,9 +1159,11 @@ describe("tours hub and SEO category pages", () => {
     expect(subject).toHaveValue("");
     fireEvent.change(message, { target: { value: "Two travelers in January" } });
     const owner = screen.getAllByTestId("owner-tour-card")[0]!;
-    const title = owner.querySelector("h3")!.textContent!;
+    expect(owner.querySelector("h3")).toHaveTextContent(
+      "Masada & Dead Sea Private Day from Tel Aviv",
+    );
     fireEvent.click(within(owner).getByRole("link", { name: /^Get a quote/ }));
-    await waitFor(() => expect(subject).toHaveValue(title));
+    await waitFor(() => expect(subject).toHaveValue("Masada & Dead Sea private day from Tel Aviv"));
     expect(message).toHaveValue("Two travelers in January");
   });
 

@@ -405,7 +405,7 @@ describe("migrated practical guides", () => {
         expect(screen.getByRole("table", { name: guide.comparison.caption })).toBeInTheDocument();
       }
       expect(screen.getByRole("region", { name: "Travel checklist" })).toHaveTextContent(
-        "Before you go",
+        "Before You Go",
       );
       for (const section of guide.sections)
         expect(

@@ -1,3 +1,4 @@
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
 import { sectionHeadingText } from "@/lib/section-heading-case";
 import { primaryHeadingText } from "@/lib/primary-heading-case";
 import { getContentDates } from "@/lib/content-dates";
@@ -214,9 +215,13 @@ describe("four dedicated airport transfer routes", () => {
           name: sectionHeadingText(guide.areasTitle),
         }),
       ).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: guide.example.title })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: subsectionHeadingText(guide.example.title) }),
+      ).toBeInTheDocument();
       for (const area of guide.areas)
-        expect(screen.getByRole("heading", { name: area.title })).toBeInTheDocument();
+        expect(
+          screen.getByRole("heading", { name: subsectionHeadingText(area.title) }),
+        ).toBeInTheDocument();
       const otherRoutes = screen.getByRole("region", {
         name: "Other Airport Transfer Destinations",
       });
