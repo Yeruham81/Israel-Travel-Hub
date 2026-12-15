@@ -250,7 +250,7 @@ export function TelAvivStayHub({ g, areas }: { g: CityStayGuide; areas: Neighbor
 
         <section id="checklist" aria-labelledby="checklist-h" className="mt-12 scroll-mt-28">
           <h2 id="checklist-h" className="text-2xl font-semibold sm:text-3xl">
-            Before you book
+            Before You Book
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
             Compare the exact street, distance to the beach, arrival arrangements, final price and

@@ -260,7 +260,7 @@ function AccommodationHub() {
 
         <section id="booking-tips" aria-labelledby="booking-tips-h" className="mt-10 scroll-mt-24">
           <h2 id="booking-tips-h" className="text-2xl font-semibold">
-            Before you book
+            Before You Book
           </h2>
           <ul
             className="mt-4 grid gap-x-6 rounded-2xl border bg-secondary/20 px-4 sm:grid-cols-2 sm:px-6"

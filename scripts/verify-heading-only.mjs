@@ -10,6 +10,13 @@ const reviewedSharedH2 = new Map([
   ["Frequently asked questions", "Frequently Asked Questions"],
   ["Share this page", "Share This Page"],
   ["Plan the rest of your trip", "Plan the Rest of Your Trip"],
+  ["Guided tours and private visits", "Guided Tours and Private Visits"],
+  ["Before you book", "Before You Book"],
+  ["How to plan your visit", "How to Plan Your Visit"],
+  ["Nearby sights & local character", "Nearby Sights & Local Character"],
+  ["Confirm before paying", "Confirm Before Paying"],
+  ["Quick answer", "Quick Answer"],
+  ["Practical guides for your trip to Israel", "Practical Guides for Your Trip to Israel"],
 ]);
 const excluded =
   "nav,aside,footer,dialog,[role=dialog],[hidden],[aria-hidden=true],[inert],.sr-only";

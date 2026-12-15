@@ -311,7 +311,7 @@ export function Section({
   return (
     <section id={id} aria-labelledby={`${id}-h`} className={`mt-14 ${className}`}>
       <h2 id={`${id}-h`} className="text-3xl">
-        <EditorialDataText value={title} />
+        <EditorialDataText value={title} sectionHeading />
       </h2>
       <div className="prose-guide">{children}</div>
     </section>

@@ -873,7 +873,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           className="mt-8 scroll-mt-24 rounded-2xl border border-primary/20 bg-secondary/60 p-5 sm:p-7"
         >
           <h2 id="answer-h" className="text-2xl">
-            Quick answer
+            Quick Answer
           </h2>
           <p className="mt-3 text-lg leading-relaxed">
             {id === "esim" ? emphasizeEsimNames(guide.answer) : guide.answer}

@@ -390,7 +390,7 @@ describe("migrated practical guides", () => {
         });
         return;
       }
-      expect(screen.getByRole("region", { name: "Quick answer" })).toHaveTextContent(guide.answer);
+      expect(screen.getByRole("region", { name: "Quick Answer" })).toHaveTextContent(guide.answer);
       if (id === "esim") {
         expect(
           screen.getByRole("region", { name: "Unlimited eSIM plans by duration" }),
@@ -443,7 +443,7 @@ describe("migrated practical guides", () => {
         within(authorCard).getByRole("link", { name: /reviews on tripadvisor/i }),
       ).toHaveAttribute("href", mosheBarakAuthor.reviewsUrl);
       expect(
-        authorCard.compareDocumentPosition(screen.getByRole("region", { name: "Quick answer" })),
+        authorCard.compareDocumentPosition(screen.getByRole("region", { name: "Quick Answer" })),
       ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
       expect(container.textContent).not.toMatch(
         /editorial team|Adapted from|Source checks and limitations below|Image from the original publisher/,

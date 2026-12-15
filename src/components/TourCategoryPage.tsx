@@ -584,7 +584,7 @@ export function TourCategoryPage({
             className="mt-12 scroll-mt-24"
           >
             <h2 id={planningHeadingId} className="text-2xl font-semibold">
-              Practical guides for your trip to Israel
+              Practical Guides for Your Trip to Israel
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Helpful information for planning your visit beyond {cityName}.

@@ -235,7 +235,7 @@ export function JerusalemStayHub({
 
         <section id="checklist" aria-labelledby="checklist-h" className="mt-12 scroll-mt-28">
           <h2 id="checklist-h" className="text-2xl font-semibold sm:text-3xl">
-            Before you book
+            Before You Book
           </h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-muted-foreground">
             Check the exact hotel entrance and walking route, especially near the Old City, and
