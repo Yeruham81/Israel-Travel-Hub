@@ -770,3 +770,20 @@ fwrite(STDOUT,"PASS: affiliate coverage and seven export sections using real MyS
 $affiliateCss=file_get_contents(dirname(__DIR__).'/web/assets/admin.css');
 check(str_contains($affiliateCss,'.affiliate-table-panel{height:auto;max-height:none;min-width:0}')&&str_contains($affiliateCss,'.affiliate-table-panel>.table-scroll{max-width:100%;overflow-x:auto}'),'Affiliate panels do not cap height or lose horizontal scrolling');
 fwrite(STDOUT,"PASS: affiliate panel layout regression guards\n");
+
+
+// Stage C live corrections: independent snapshot identity and preserved data.
+$bingProp='https://snapshot.example.com/';
+$bingMock=static function($url,$headers,$body): array {
+    return ['d'=>[['Query'=>'snapshot fixture','Date'=>'/Date(1796169600000)/','Clicks'=>2,'Impressions'=>20,'AvgImpressionPosition'=>4]]];
+};
+check(analytics_period_collect($pdo,$bingProp,'2026-10-01','2026-10-31','fixture',$bingMock,'bing-query-period')==='data','Bing snapshot collection');
+$snapshot=analytics_period_read($pdo,$bingProp,'2026-11-01','2026-11-30','bing-query-period');
+check($snapshot['metrics']['reports']['bingQueries']['rows'][0]['dimension']==='snapshot fixture','Bing snapshot reused across ranges');
+check(analytics_period_collect($pdo,$bingProp,'2026-11-01','2026-11-30','fixture',static fn()=>['d'=>[]],'bing-query-period')==='empty','Empty attempt preserved');
+check(analytics_period_read($pdo,$bingProp,'2026-12-01','2026-12-01','bing-query-period')['status']==='data','Last valid data survives empty provider response');
+check(analytics_data_period_attempt($pdo,'bing-query-period',$bingProp,'2026-12-01','2026-12-01')['status']==='empty','Attempt independent of selected dates');
+$exports=analytics_export_rows($pdo,[['bing',$bingProp]],'2026-10-01','2026-10-31',null,'queries',$dashNow);
+$matched=array_values(array_filter($exports,static fn($r)=>$r[3]==='bing-query-period'&&$r[8]==='2'));
+check(count($matched)===1&&$matched[0][0]==='snapshot'&&$matched[0][1]===$matched[0][5]&&$matched[0][1]!=='2026-10-01','CSV uses actual provider date, not chosen range');
+fwrite(STDOUT,"PASS: Bing snapshot identity, preserved data, attempt and CSV with real MySQL\n");

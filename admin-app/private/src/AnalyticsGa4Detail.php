@@ -40,7 +40,9 @@ function analytics_ga4_detail_requests(string $property,string $from,string $to,
 function analytics_ga4_detail_value(string $name,mixed $v): string {
     if (!is_string($v) && !is_int($v)) throw new \RuntimeException('invalid_metrics');
     if ($name==='sessionKeyEventRate:generate_lead') {
-        if (!preg_match('/^(?:0(?:\.[0-9]{1,16})?|1(?:\.0{1,16})?)$/D',(string)$v)) throw new \RuntimeException('invalid_metrics');
+        // GA4 FLOAT metric values are strings; accept bounded decimal and scientific notation.
+        $s=(string)$v;
+        if (strlen($s)>64||!preg_match('/^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]{1,3})?$/D',$s)||!is_finite((float)$s)||(float)$s<0||(float)$s>1) throw new AnalyticsRemoteError('invalid_response_rate');
         return (string)$v;
     }
     $pattern=$name==='userEngagementDuration'
@@ -149,7 +151,9 @@ function analytics_ga4_detail_parse(array $response,?array $specs=null,?callable
                 $values=[];
                 foreach ($metrics as $k=>$metric) $values[$metric]=analytics_ga4_detail_value($metric,$row['metricValues'][$k]['value']??null);
                 $label=$dimension===null?null:($dims[0]['value']??null);
-                if (is_array($dimension)) {
+                if ($dimension!==null&&$normalize!==null) {
+                    $label=$normalize($name,$dims,count($normalized['rows']));
+                } elseif (is_array($dimension)) {
                     if ($normalize===null) throw new \RuntimeException('invalid_metrics');
                     $label=$normalize($name,$dims,count($normalized['rows']));
                 }
@@ -160,7 +164,8 @@ function analytics_ga4_detail_parse(array $response,?array $specs=null,?callable
         }
         $payload=analytics_ga4_detail_metrics($payload,$specs);
         return ['timezone'=>reset($payload['reports'])['timezone'],'metrics'=>$any?$payload:null];
-    } catch (\Throwable $e) {
+    } catch (AnalyticsRemoteError $e) { throw $e; }
+      catch (\Throwable $e) {
         throw new AnalyticsRemoteError('invalid_response');
     }
 }

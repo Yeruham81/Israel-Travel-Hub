@@ -19,15 +19,31 @@ function analytics_data_filter(array $sources,mixed $selected): array {
     if (!is_string($selected)||!in_array($selected,['ga4','ga4-detail','gsc','gsc-ai','bing'],true)) throw new \RuntimeException('Invalid report source.');
     return array_values(array_filter($sources,static fn($s)=>$s[0]===$selected));
 }
-function analytics_data_quality(?array $period): string {
+function analytics_data_quality(?array $period,?string $kind=null): string {
     if (!$period) return 'Not collected';
     if ($period['status']==='empty') return 'Provider empty';
     $flags=[];
-    foreach ($period['metrics']['reports']??[] as $r) {
+    foreach ($period['metrics']['reports']??[] as $name=>$r) {
         if ($r['thresholded']) $flags['Thresholding']=true;
         if ($r['sampled']) $flags['Sampling']=true;
-        if ($r['otherRow']) $flags['Other-row loss']=true;
-        if ($r['rowCount']!==count($r['rows'])) $flags['Row cap']=true;
+        $withheld=isset(analytics_query_kinds()[$kind??''])?0:analytics_report_withheld_count($r);
+        if ($withheld) $flags['Local label filtering']=true;
+        if ($kind==='gsc-ai-detail-period') {
+            $limit=analytics_gsc_ai_detail_specs()[$name][2];
+            if ($r['rowCount']===$limit) $flags['Row cap']=true;
+        } elseif ($kind==='gsc-query-pages-period') {
+            if ($r['rowCount']===analytics_query_spec($kind)[2]) $flags['Row cap']=true;
+            if ($r['rowCount']>count($r['rows'])) $flags['Local page filtering']=true;
+        } elseif ($kind==='gsc-query-period'||$kind==='bing-query-period') {
+            if ($r['otherRow']||$r['rowCount']>count($r['rows'])) $flags['Row cap']=true;
+        } elseif ($kind==='ga4-ai-detail-period') {
+            if ($r['rowCount']>count($r['rows'])) $flags['Row cap']=true;
+            if ($r['providerOtherRow']??($r['otherRow']&&!$withheld)) $flags['Other-row loss']=true;
+            elseif (!isset($r['providerOtherRow'])&&$r['otherRow']&&$withheld) $flags['Legacy flag – refresh to distinguish']=true;
+        } else {
+            if ($r['otherRow']) $flags['Other-row loss']=true;
+            if ($r['rowCount']!==count($r['rows'])) $flags['Row cap']=true;
+        }
     }
     return $flags?implode(', ',array_keys($flags)):'No flagged limitation';
 }
@@ -53,12 +69,17 @@ function analytics_data_coverage(PDO $pdo,array $sources,string $from,string $to
 function analytics_data_period_attempt(PDO $pdo,string $kind,string $property,string $from,string $to): ?array {
     $key=analytics_period_key($property,$from,$to,$kind);
     $q=$pdo->prepare('SELECT status,error_code,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND property_key=? AND report_date=? ORDER BY id DESC LIMIT 1');
-    $q->execute([$kind,$key,$to]);return $q->fetch(PDO::FETCH_ASSOC)?:null;
+    $q->execute([$kind,$key,analytics_period_storage_day($kind,$to)]);$row=$q->fetch(PDO::FETCH_ASSOC);
+    if (!$row&&$kind==='bing-query-period') {
+        $q=$pdo->prepare("SELECT status,error_code,started_at,finished_at FROM admin_analytics_runs WHERE source=? AND LEFT(property_key,LENGTH(?)+1)=CONCAT(?,':') ORDER BY id DESC LIMIT 1");
+        $q->execute([$kind,$property,$property]);$row=$q->fetch(PDO::FETCH_ASSOC);
+    }
+    return $row?:null;
 }
 function analytics_data_attempt_text(?array $last): string {
     if (!$last) return 'Not attempted';
     $error=$last['error_code']??null;
-    return ucfirst($last['status']).($error&&preg_match('/^(http_[1-5][0-9]{2}|transport|invalid_response|configuration|internal)$/D',$error)?' · '.$error:'');
+    return ucfirst($last['status']).($error&&preg_match('/^(http_[1-5][0-9]{2}|transport(?:_timeout|_size)?|invalid_response(?:_rate|_conversion)?|configuration|internal)$/D',$error)?' · '.$error:'');
 }
 function render_analytics_data_status(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): void {
     $coverage=analytics_data_coverage($pdo,$sources,$from,$to,$now);
@@ -73,7 +94,7 @@ function render_analytics_data_status(PDO $pdo,array $sources,string $from,strin
     <div class="table-scroll"><table><thead><tr><th>Report</th><th>Range</th><th>Saved status</th><th>Last saved</th><th>Quality</th><th>Latest attempt</th><th>Refresh</th></tr></thead><tbody>
     <?php foreach (analytics_period_kinds() as $kind=>$label): $property=analytics_ai_period_property($sources,$kind); if ($property===null) continue; foreach ($compare&&$kind!=='bing-query-period'?[[$from,$to],$compare]:[[$from,$to]] as $i=>[$a,$b]):
         $period=analytics_period_read($pdo,$property,$a,$b,$kind);$last=analytics_data_period_attempt($pdo,$kind,$property,$a,$b); ?>
-        <tr><td><?=escape($label)?></td><td><?=escape(admin_date($a).' – '.admin_date($b))?><?php if ($i): ?><br><small>Comparison</small><?php endif; ?></td><td><?=escape($period?ucfirst($period['status']):'Not collected')?></td><td><?=escape(israel_time($period['collected_at']??null))?></td><td><?=escape(analytics_data_quality($period))?></td><td><?=escape(analytics_data_attempt_text($last))?></td>
+        <tr><td><?=escape($label)?></td><td><?=escape($kind==='bing-query-period'?('Latest provider snapshot'.(isset($period['metrics']['reports']['bingQueries']['providerDate'])?' · '.admin_date($period['metrics']['reports']['bingQueries']['providerDate']):'')):admin_date($a).' – '.admin_date($b))?><?php if ($i): ?><br><small>Comparison</small><?php endif; ?></td><td><?=escape($period?ucfirst($period['status']):'Not collected')?></td><td><?=escape(israel_time($period['collected_at']??null))?></td><td><?=escape(analytics_data_quality($period,$kind))?></td><td><?=escape(analytics_data_attempt_text($last))?></td>
         <td><?php if (!$i): ?><form method="post" action="/admin/?page=analytics"><?=csrf_field()?><input type="hidden" name="action" value="refresh_reports"><input type="hidden" name="module" value="analytics"><input type="hidden" name="section" value="data"><input type="hidden" name="from" value="<?=escape($from)?>"><input type="hidden" name="to" value="<?=escape($to)?>"><input type="hidden" name="compare" value="<?=escape(analytics_overview_options($_GET)['compare'])?>"><button class="secondary" name="period_kind" value="<?=escape($kind)?>" type="submit">Refresh</button></form><?php else: ?>—<?php endif; ?></td></tr>
     <?php endforeach;endforeach; ?></tbody></table></div><p class="small-muted">Exact-period reports are collected on demand, separately from daily collection.</p><?php endif; ?></section><?php
 }
@@ -102,16 +123,17 @@ function analytics_export_rows(PDO $pdo,array $sources,string $from,string $to,?
             if ($i&&$kind==='bing-query-period') continue;
             $property=analytics_ai_period_property($sources,$kind);
             $period=$property?analytics_period_read($pdo,$property,$a,$b,$kind):null;
-            if (!$period||$period['status']!=='data') {$rows[]=[$scope,$a,$b,$kind,'','','','','',$period['status']??'not collected','',$period['collected_at']??''];continue;}
+            if (!$period||$period['status']!=='data') {$rows[]=[$kind==='bing-query-period'?'snapshot':$scope,$kind==='bing-query-period'?'':$a,$kind==='bing-query-period'?'':$b,$kind,'','','','','',$period['status']??'not collected','',$period['collected_at']??''];continue;}
             foreach ($period['metrics']['reports'] as $name=>$report) {
                 if ($reports!==null&&!in_array($name,$reports,true)) continue;
-                $quality=isset(analytics_query_kinds()[$kind])?($kind==='bing-query-period'?'provider snapshot; not selected range':'top reported rows; not exhaustive'):(analytics_content_limited($report)?'limited':'no flagged limitation');
+                $quality=analytics_data_quality(['status'=>'data','metrics'=>['reports'=>[$name=>$report]]],$kind);
+                if (isset(analytics_query_kinds()[$kind])) $quality.= $kind==='bing-query-period'?'; provider snapshot; not selected range':'; top reported rows; not exhaustive';
                 if (!$report['rows']) $rows[]=[$scope,$a,$b,$kind,$name,'','','','','empty rows',$quality,$period['collected_at']];
                 foreach ($report['rows'] as $row) {
                     $dimension=$row['dimension']??'';
                     if (isset($row['page'])) $dimension.=' · '.$row['page'];
                     if (!isset(analytics_query_kinds()[$kind])&&str_starts_with($dimension,'(withheld ')) continue;
-                    foreach ($row['metrics'] as $key=>$value) $rows[]=[$scope,$a,$b,$kind,$name,$report['providerDate']??'',$dimension,$key,(string)$value,'data',$quality,$period['collected_at']];
+                    foreach ($row['metrics'] as $key=>$value) $rows[]=[$kind==='bing-query-period'?'snapshot':$scope,$kind==='bing-query-period'?($report['providerDate']??''):$a,$kind==='bing-query-period'?($report['providerDate']??''):$b,$kind,$name,$report['providerDate']??'',$dimension,$key,(string)$value,'data',$quality,$period['collected_at']];
                 }
             }
         }
