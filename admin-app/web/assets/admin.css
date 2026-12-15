@@ -529,3 +529,6 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 .analytics-daily[id^="content-group-"]>.table-scroll table th:first-child,
 .analytics-daily[id^="content-group-"]>.table-scroll table td:first-child{width:24rem;min-width:24rem;white-space:normal;overflow-wrap:anywhere;word-break:normal}
 @media(max-width:560px){.analytics-daily[id^="content-group-"]>.table-scroll table th:first-child,.analytics-daily[id^="content-group-"]>.table-scroll table td:first-child{width:18rem;min-width:18rem}}
+
+/* Opportunities: reserve space for paths and keep the table locally scrollable. */
+.analytics-opportunity-table{min-width:840px}.analytics-opportunity-table th:nth-child(2),.analytics-opportunity-table td:nth-child(2){min-width:16rem;width:28%}.analytics-opportunity-table td details summary{cursor:pointer}.analytics-opportunity-table td p{margin:.5rem 0;overflow-wrap:anywhere}

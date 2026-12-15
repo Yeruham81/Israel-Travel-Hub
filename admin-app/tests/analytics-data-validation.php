@@ -15,3 +15,25 @@ data_check(array_keys(analytics_period_kinds())===['ga4-period','ga4-acq-period'
 data_check(analytics_period_supported('gsc-page-period')&&analytics_period_provider('gsc-page-period')==='gsc'&&analytics_ai_period_property($sources,'gsc-page-period')==='sc-domain:example.com','Page-only report uses existing GSC source');
 data_check(!isset(analytics_query_kinds()['gsc-page-period']),'Page-only report remains separate from Search Queries');
 echo "PASS: data management scope, CSV safety, missing/empty quality and period types\n";
+
+data_check(analytics_overview_options(['section'=>'opportunities'])['section']==='opportunities','Opportunities tab');
+$oppPaths=['/travel-blog/a/'=>true,'/travel-blog/b/'=>true,'/travel-blog/c/'=>true,'/tours/'=>true];
+$report=static fn($rows)=>['rows'=>$rows,'rowCount'=>count($rows),'otherRow'=>false,'sampled'=>false,'thresholded'=>false];
+$row=static fn($p,$m)=>['dimension'=>$p,'metrics'=>$m];
+$search=$report([$row('/travel-blog/a/',['impressions'=>'1200','clicks'=>'5','position'=>'6']),$row('/travel-blog/b/',['impressions'=>'500','clicks'=>'30','position'=>'8']),$row('/unknown/',['impressions'=>'5000','clicks'=>'0','position'=>'1'])]);
+$prior=$report([$row('/travel-blog/a/',['impressions'=>'1200','clicks'=>'50','position'=>'6'])]);
+$q=$report([['dimension'=>'test query','page'=>'/travel-blog/a/','metrics'=>['impressions'=>'150','clicks'=>'1','position'=>'12']],['dimension'=>'test query','page'=>'/travel-blog/b/','metrics'=>['impressions'=>'100','clicks'=>'2','position'=>'10']]]);
+$land=$report([$row('/travel-blog/a/',['sessions'=>'200','engagedSessions'=>'50']),$row('/travel-blog/b/',['sessions'=>'100','engagedSessions'=>'80']),$row('/travel-blog/c/',['sessions'=>'100','engagedSessions'=>'70'])]);
+$now=new \DateTimeImmutable('2026-12-15T12:00:00Z');
+$index=['/tours/'=>['verdict'=>'FAIL','checked_at'=>$now->getTimestamp()-100],'/travel-blog/b/'=>['verdict'=>'FAIL','checked_at'=>$now->getTimestamp()-8*86400]];
+$reviews=[['path'=>'/travel-blog/a/','reviewed_age'=>null],['path'=>'/travel-blog/b/','reviewed_age'=>80]];
+$find=analytics_opportunity_find($oppPaths,$search,$prior,$q,$land,$index,$reviews,$now,true);
+foreach (array_keys(analytics_opportunity_types()) as $type) data_check(in_array($type,array_column($find,'type'),true),'Opportunity detected: '.$type);
+data_check(!in_array('/unknown/',array_column($find,'path'),true),'Unknown path not exposed');
+data_check(count(analytics_opportunity_filter($find,['type'=>'index']))===1,'Stale index excluded');
+data_check(count(analytics_opportunity_filter($find,['type'=>'review']))===1,'Review date and missing review distinct');
+data_check(!in_array('decline',array_column(analytics_opportunity_find($oppPaths,$search,$prior,$q,$land,$index,$reviews,$now,false),'type'),true),'No provisional comparison');
+$prior['otherRow']=true;
+data_check(!in_array('decline',array_column(analytics_opportunity_find($oppPaths,$search,$prior,null,null,null,null,$now,true),'type'),true),'No flagged comparison');
+data_check(analytics_opportunity_find($oppPaths,null,null,null,null,null,null,$now,true)===[],'Missing inputs not zero or fault');
+echo "PASS: all eight opportunity rules, sample thresholds, stale index, missing evidence and filters\n";
