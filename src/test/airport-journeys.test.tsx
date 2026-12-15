@@ -724,7 +724,7 @@ describe("four independent airport transportation comparisons", () => {
       ).toHaveLength(1);
       if (id === "tel-aviv") {
         const hotelTitle = [...doc.querySelectorAll("#option-rail h4")].find((el) =>
-          el.textContent?.includes("From the station to the beach"),
+          el.textContent?.includes("From the Station to the Beach"),
         )!;
         expect(hotelTitle.nextElementSibling?.tagName).toBe("P");
         expect(hotelTitle.nextElementSibling?.nextElementSibling?.tagName).toBe("FIGURE");
@@ -732,7 +732,7 @@ describe("four independent airport transportation comparisons", () => {
       }
       if (id === "haifa") {
         const heading = [...doc.querySelectorAll("#option-rail h4")].find((el) =>
-          el.textContent?.includes("From the station to your hotel"),
+          el.textContent?.includes("From the Station to Your Hotel"),
         )!;
         expect(heading.nextElementSibling?.tagName).toBe("P");
         expect(heading.nextElementSibling?.nextElementSibling?.tagName).toBe("FIGURE");
@@ -741,7 +741,7 @@ describe("four independent airport transportation comparisons", () => {
       if (id === "ein-bokek") {
         expect(doc.querySelector("#station-choice")).toBeNull();
         const hotelHeading = [...doc.querySelectorAll("#option-rail h4")].find((el) =>
-          el.textContent?.includes("Get off at the correct Dead Sea hotel stop"),
+          el.textContent?.includes("Get off at the Correct Dead Sea Hotel Stop"),
         )!;
         expect(hotelHeading.nextElementSibling?.tagName).toBe("P");
         expect(hotelHeading.nextElementSibling?.nextElementSibling?.tagName).toBe("FIGURE");
