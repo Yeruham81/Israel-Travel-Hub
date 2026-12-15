@@ -86,7 +86,7 @@ describe("private driver page and inquiry", () => {
     const serviceOverview = screen.getByTestId("driver-service-overview");
     expect(
       within(serviceOverview).getByRole("heading", {
-        name: "Private driver service in Israel: travel on your own terms",
+        name: "Private Driver Service in Israel: Travel on Your Own Terms",
       }),
     ).toBeInTheDocument();
     expect(
@@ -126,7 +126,7 @@ describe("private driver page and inquiry", () => {
     ).not.toBeInTheDocument();
     expect(container.querySelector(".fixed.inset-x-0.bottom-0")).toBeNull();
     expect(
-      screen.getByRole("region", { name: "A journey planned around you" }).querySelectorAll("h3"),
+      screen.getByRole("region", { name: "A Journey Planned Around You" }).querySelectorAll("h3"),
     ).toHaveLength(3);
     for (const card of screen.getAllByTestId("driver-journey-card")) {
       expect(within(card).getByRole("link", { name: "Request this journey" })).toHaveAttribute(
@@ -154,7 +154,7 @@ describe("private driver page and inquiry", () => {
       expect(image).toHaveAttribute("src");
       expect(image.getAttribute("alt")).toBeTruthy();
     }
-    const guideSection = screen.getByRole("region", { name: "Related travel guides" });
+    const guideSection = screen.getByRole("region", { name: "Related Travel Guides" });
     expect(guideSection.querySelector("ul")).toHaveClass("grid-cols-2", "lg:grid-cols-3");
     expect(privateDriverFaqs).toHaveLength(6);
     expect(screen.getByRole("region", { name: "Frequently Asked Questions" })).toHaveTextContent(
@@ -177,7 +177,7 @@ describe("private driver page and inquiry", () => {
       within(header).getByTestId("guide-hero-media").querySelector("img")?.getAttribute("src"),
     ];
     expect(new Set(relevantPhotos).size).toBe(10);
-    const nextSteps = screen.getByRole("region", { name: "Plan the next part of your trip" });
+    const nextSteps = screen.getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(nextSteps.querySelector("ul")).toHaveClass("grid-cols-2", "lg:grid-cols-3");
     expect(nextSteps.querySelector("ul")).not.toHaveClass("sm:grid-cols-2");
     expect(within(nextSteps).getAllByRole("link")).toHaveLength(6);

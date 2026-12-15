@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -43,7 +44,9 @@ describe("current legal documents", () => {
       const id = link.getAttribute("href")!.slice(1);
       const section = doc.getElementById(id);
       expect(section, id).not.toBeNull();
-      expect(section?.querySelector("h2")?.textContent).toContain(link.textContent);
+      const heading = section?.querySelector("h2")?.textContent;
+      const number = heading?.match(/^\d+\. /)?.[0] ?? "";
+      expect(heading).toBe(sectionHeadingText(number + link.textContent));
     }
     const head = await route.options.head?.({} as never);
     expect(head!.links).toContainEqual({ rel: "canonical", href: CANONICAL_ORIGIN + path });

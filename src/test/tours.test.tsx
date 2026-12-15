@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { ALL_CATEGORIES, saveCookieConsent } from "@/lib/cookie-consent";
 import {
   createMemoryHistory,
@@ -324,7 +325,7 @@ describe("tours hub and SEO category pages", () => {
     }
     expect(document.querySelector("a a")).toBeNull();
 
-    const planning = screen.getByRole("region", { name: "Plan your trip to Israel" });
+    const planning = screen.getByRole("region", { name: "Plan Your Trip to Israel" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
     expect(
       within(planning).getByRole("link", { name: /Israel holidays & events/ }),
@@ -341,7 +342,7 @@ describe("tours hub and SEO category pages", () => {
         href.replace(/\/$/, ""),
       );
     }
-    const cruise = screen.getByRole("region", { name: "Shore excursions from Haifa and Ashdod" });
+    const cruise = screen.getByRole("region", { name: "Shore Excursions from Haifa and Ashdod" });
     expect(within(cruise).queryAllByRole("img")).toHaveLength(0);
     expect(
       within(cruise)
@@ -610,18 +611,20 @@ describe("tours hub and SEO category pages", () => {
       }
       const owner = doc.querySelector('[data-section="moshe-private-tours"]');
       expect(doc.querySelector("#external-tours-h")?.textContent).toBe(
-        category.id === "jerusalem" ||
-          category.id === "tel-aviv-jaffa" ||
-          category.id === "masada-dead-sea" ||
-          category.id === "bethlehem-jericho" ||
-          category.id === "nazareth-galilee" ||
-          category.id === "northern-coast" ||
-          category.id === "negev-ramon" ||
-          category.id === "golan-heights" ||
-          category.id === "food-markets" ||
-          category.id === "eilat-red-sea"
-          ? `Explore ${category.shortTitle} tours`
-          : `${owner ? "More " : ""}${category.title}`,
+        sectionHeadingText(
+          category.id === "jerusalem" ||
+            category.id === "tel-aviv-jaffa" ||
+            category.id === "masada-dead-sea" ||
+            category.id === "bethlehem-jericho" ||
+            category.id === "nazareth-galilee" ||
+            category.id === "northern-coast" ||
+            category.id === "negev-ramon" ||
+            category.id === "golan-heights" ||
+            category.id === "food-markets" ||
+            category.id === "eilat-red-sea"
+            ? `Explore ${category.shortTitle} tours`
+            : `${owner ? "More " : ""}${category.title}`,
+        ),
       );
       expect(doc.body.textContent).not.toMatch(
         /Other operators' tours & experiences|Independent tour providers/,
@@ -1085,7 +1088,7 @@ describe("tours hub and SEO category pages", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "Explore Bethlehem, Jericho & Qasr al-Yahud tours",
+        name: "Explore Bethlehem, Jericho & Qasr al-Yahud Tours",
       }),
     ).toBeInTheDocument();
     expect(

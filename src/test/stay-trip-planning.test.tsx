@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -66,7 +67,7 @@ describe("hotel and neighborhood guide navigation", () => {
     }
 
     const localTitle = within(wrapper).getByRole("heading", {
-      name: `Explore more around ${stayGuideGroups[region].name}`,
+      name: sectionHeadingText(`Explore more around ${stayGuideGroups[region].name}`),
     });
     const onwardTitle = within(wrapper).getByRole("heading", {
       name: "Plan the Rest of Your Trip",

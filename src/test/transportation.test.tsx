@@ -51,7 +51,7 @@ describe("airport transfers and private driver separation", () => {
       /intercity|day hire|private driver|\btrain\b|metered|taxi rank/i,
     );
     expect(container.querySelector("#compare-airport-transport")).toHaveTextContent(
-      "Compare all transport options",
+      "Compare All Transport Options",
     );
     expect(screen.queryByTestId("provider-card")).not.toBeInTheDocument();
     expect(screen.getAllByTestId("airport-destination-card")).toHaveLength(12);
@@ -141,9 +141,9 @@ describe("airport transfers and private driver separation", () => {
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Private Driver in Israel");
     expect(
-      screen.getByRole("heading", { name: "Choose the journey that suits you" }),
+      screen.getByRole("heading", { name: "Choose the Journey That Suits You" }),
     ).toBeInTheDocument();
-    const benefits = screen.getByRole("region", { name: "A journey planned around you" });
+    const benefits = screen.getByRole("region", { name: "A Journey Planned Around You" });
     const form = screen.getByRole("form", { name: "Private driver quote request" });
     expect(benefits.compareDocumentPosition(form)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(

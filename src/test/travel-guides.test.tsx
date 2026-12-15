@@ -1,3 +1,4 @@
+import { sectionHeadingText } from "@/lib/section-heading-case";
 import { getContentDates } from "@/lib/content-dates";
 import "@/test/consent-fixture";
 import { createMemoryHistory, createRouter, RouterContextProvider } from "@tanstack/react-router";
@@ -265,7 +266,7 @@ describe("migrated practical guides", () => {
         ).not.toBeNull();
         expect(container.querySelector('[data-shopping-photo-slot="bezalel"]')).toBeNull();
         expect(container.querySelectorAll("#explore-more a")).toHaveLength(6);
-        expect(screen.getByRole("heading", { name: "Where I'd start" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Where I'd Start" })).toBeInTheDocument();
         expect(screen.getByRole("complementary", { name: "About the author" })).toHaveTextContent(
           "Written by Moshe Barak",
         );
@@ -407,7 +408,9 @@ describe("migrated practical guides", () => {
         "Before you go",
       );
       for (const section of guide.sections)
-        expect(screen.getByRole("heading", { name: section.title })).toBeInTheDocument();
+        expect(screen.getByRole("heading", {
+          name: sectionHeadingText(section.title),
+        })).toBeInTheDocument();
       for (const section of guide.sections)
         if ("photo" in section && section.photo) {
           const sectionElement = container.querySelector(`#${section.id}`)! as HTMLElement;
@@ -813,7 +816,7 @@ describe("migrated practical guides", () => {
     expect(
       container.querySelector('[data-testid="stay-trip-photo-grid"]')?.querySelectorAll("li"),
     ).toHaveLength(6);
-    expect(container.querySelector("#contact")).toHaveTextContent("Need a private airport pickup?");
+    expect(container.querySelector("#contact")).toHaveTextContent("Need a Private Airport Pickup?");
     const sourceSection = container.querySelector("#sources");
     expect(sourceSection).not.toBeNull();
     expect(
@@ -863,7 +866,7 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#booking > div")).toHaveClass("text-foreground");
     expect(
       within(container).getByRole("heading", {
-        name: "Need a private transfer or driver in Israel?",
+        name: "Need a Private Transfer or Driver in Israel?",
       }),
     ).toBeInTheDocument();
     expect(
@@ -1124,7 +1127,7 @@ describe("migrated practical guides", () => {
         [...related.querySelectorAll("li img")].map((image) => image.getAttribute("src") || ""),
       ),
     ).toEqual([]);
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll(":scope > ul > li")).toHaveLength(6);
     expect(next.querySelectorAll("li svg")).toHaveLength(6);
     const form = container.querySelector('form[aria-label="Guide contact message"]')!;
@@ -1336,7 +1339,7 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#faq")?.querySelectorAll("details")).toHaveLength(8);
     const related = within(container).getByRole("region", { name: "Related practical guides" });
     expect(related.querySelectorAll(":scope > ul > li")).toHaveLength(6);
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll(":scope > ul > li")).toHaveLength(6);
     expect(next.querySelectorAll("li svg")).toHaveLength(6);
     const form = container.querySelector('form[aria-label="Guide contact message"]')!;
@@ -1507,7 +1510,7 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#uber-status")?.textContent).toContain(
       "Uber and Lyft currently have no passenger ride-booking service",
     );
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll("li")).toHaveLength(6);
     expect(
       Array.from(next.querySelectorAll("a")).map((link) => link.getAttribute("href")),
@@ -1675,7 +1678,7 @@ describe("migrated practical guides", () => {
       ),
     ).not.toBeNull();
     const related = within(container).getByRole("region", { name: "Related practical guides" });
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     const contact = within(container).getByRole("form", { name: "Guide contact message" });
     expect(related.querySelectorAll("li")).toHaveLength(6);
     expect(next.querySelectorAll("li")).toHaveLength(6);
@@ -1841,7 +1844,7 @@ describe("migrated practical guides", () => {
       </RouterContextProvider>,
     );
     const related = within(container).getByRole("region", { name: "Related practical guides" });
-    const next = within(container).getByRole("region", { name: "Plan the next part of your trip" });
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     const contact = within(container).getByRole("form", { name: "Guide contact message" });
     expect(
       related.querySelector('[data-testid="stay-trip-photo-grid"]')?.querySelectorAll("li"),
@@ -1886,7 +1889,7 @@ describe("migrated practical guides", () => {
     ).not.toBeNull();
     expect(
       within(container).getByRole("heading", {
-        name: "Need a private airport transfer on Shabbat?",
+        name: "Need a Private Airport Transfer on Shabbat?",
       }),
     ).toBeInTheDocument();
     expect(
