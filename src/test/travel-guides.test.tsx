@@ -1329,7 +1329,9 @@ describe("migrated practical guides", () => {
     const destinations = container.querySelector('[aria-label="Four common journeys in Israel"]')!;
     expect(destinations.previousElementSibling?.tagName).toBe("H4");
     expect(destinations.previousElementSibling?.textContent).toBe("Four Common Journeys in Israel");
-    expect(destinations.querySelector("caption")?.textContent).toBe("Four common journeys in Israel");
+    expect(destinations.querySelector("caption")?.textContent).toBe(
+      "Four common journeys in Israel",
+    );
     expect(destinations.querySelectorAll("tbody th a")).toHaveLength(4);
     const payment = container.querySelector(
       '[aria-label="Rav-Kav, ticketing apps and contactless cards"]',

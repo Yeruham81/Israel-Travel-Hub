@@ -36,7 +36,7 @@ describe("public H4 and H5 case boundaries", () => {
   it("limits the AST transforms to the selected intrinsic headings", () => {
     const code =
       'const label = "<h4>Suggested highlights</h4>";\n' +
-      'const view = <main><h3>{label}</h3><h4>{label}</h4><h5>{label}</h5>' +
+      "const view = <main><h3>{label}</h3><h4>{label}</h4><h5>{label}</h5>" +
       "<aside><h4>{label}</h4><h5>{label}</h5></aside><h6>{label}</h6></main>;";
     const h4 = transformPublicH4(code, "fixture.tsx");
     expect(h4).toBe(
