@@ -53,11 +53,26 @@ function analytics_period_read(PDO $pdo,string $property,string $from,string $to
     $key=analytics_period_key($property,$from,$to,$kind);
     $q=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND property_key=? AND report_date=?");
     $q->execute([$kind,$key,analytics_period_storage_day($kind,$to)]);$row=$q->fetch(PDO::FETCH_ASSOC);
-    if ($kind==='bing-query-period') {
-        // Legacy snapshots were keyed by selected Google dates. Reuse the latest
-        // usable provider-date result across both old and new identities.
-        $legacy=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND LEFT(property_key,LENGTH(?)+1)=CONCAT(?,':') AND status='data' ORDER BY JSON_UNQUOTE(JSON_EXTRACT(metrics_json,'$.reports.bingQueries.providerDate')) DESC,collected_at DESC LIMIT 1");
-        $legacy->execute([$kind,$property,$property]);$row=$legacy->fetch(PDO::FETCH_ASSOC)?:$row;
+    if ($kind==='bing-query-period'&&(!$row||$row['status']!=='data')) {
+        // Legacy keys contain a validated ASCII property followed by ':' and
+        // an ISO date. Avoid CONCAT/JSON SQL functions and mixed collations:
+        // production MariaDB and CI MySQL may differ in coercion rules.
+        // Once the fixed-key data exists it is authoritative; collection
+        // guards against a provider date older than the best legacy snapshot.
+        $legacy=$pdo->prepare("SELECT status,metrics_json,collected_at,source_timezone FROM admin_analytics_daily WHERE source=? AND property_key LIKE ? AND status='data' ORDER BY collected_at DESC");
+        $legacy->execute([$kind,$property.':%']);
+        $bestDate=null;
+        while ($candidate=$legacy->fetch(PDO::FETCH_ASSOC)) {
+            try {
+                $metrics=analytics_metrics($kind,json_decode($candidate['metrics_json'],true,32,JSON_THROW_ON_ERROR));
+                $date=$metrics['reports']['bingQueries']['providerDate'];
+                if ($bestDate===null||$date>$bestDate) { $bestDate=$date;$row=$candidate; }
+            } catch (\Throwable $e) {
+                // A malformed legacy snapshot cannot block access to newer data.
+                error_log('ITH analytics: invalid legacy Bing query snapshot');
+            }
+        }
+        $legacy->closeCursor();
     }
     if (!$row) return null;
     $row['metrics']=$row['status']==='data'?analytics_metrics($kind,json_decode($row['metrics_json'],true,32,JSON_THROW_ON_ERROR)):null;
