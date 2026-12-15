@@ -1112,6 +1112,13 @@ describe("migrated practical guides", () => {
     const stations = container.querySelector(
       '[aria-label="Useful Red Line stations for visitors"]',
     )!;
+    expect(stations.previousElementSibling?.tagName).toBe("H3");
+    expect(stations.previousElementSibling?.textContent).toBe(
+      "Useful Red Line Stations for Visitors",
+    );
+    expect(stations.querySelector("caption")?.textContent).toBe(
+      "Useful Red Line stations for visitors",
+    );
     expect(stations.querySelectorAll("tbody tr")).toHaveLength(8);
     const rail = container.querySelector(
       '[aria-label="Tel Aviv railway stations, south to north"]',
