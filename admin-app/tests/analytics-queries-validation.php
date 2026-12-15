@@ -12,7 +12,7 @@ query_check(analytics_overview_options(['section'=>'queries'])['section']==='que
 foreach (analytics_query_kinds() as $kind=>$label) {
     $prop=analytics_ai_period_property($querySources,$kind);
     query_check($prop!==null&&strlen($kind)<=24&&analytics_period_supported($kind),'Configured report kind');
-    analytics_identity($kind,analytics_period_key($prop,$a,$b,$kind),$b);
+    analytics_identity($kind,analytics_period_key($prop,$a,$b,$kind),analytics_period_storage_day($kind,$b));
 }
 $m=['clicks'=>12,'impressions'=>100,'ctr'=>0.12,'position'=>4.2];
 $fixture=static function($url,$headers,$body) use($a,$b,$m) {
