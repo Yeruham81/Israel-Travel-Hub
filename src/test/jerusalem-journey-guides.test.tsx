@@ -194,7 +194,7 @@ describe("Jerusalem independent day-trip planning guides", () => {
     expect(container.querySelector("#checklist")?.querySelectorAll("li")).toHaveLength(4);
     expect(
       within(container.querySelector("#checklist") as HTMLElement).getByRole("heading", {
-        name: "Travel checklist",
+        name: "Travel Checklist",
       }),
     ).toBeInTheDocument();
     expect(

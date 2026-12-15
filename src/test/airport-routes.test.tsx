@@ -158,9 +158,9 @@ describe("four dedicated airport transfer routes", () => {
         within(screen.getByTestId("author-card")).getByRole("img", { name: "Moshe Barak" }),
       ).toBeInTheDocument();
       const pickup = screen.getByRole("region", { name: `Private Transfer to ${guide.city}` });
-      expect(pickup).toHaveTextContent("Agreed price, no extra charges");
-      expect(pickup).toHaveTextContent("Flight tracking");
-      expect(pickup).toHaveTextContent("Free cancellation up to 24 hours");
+      expect(pickup).toHaveTextContent("Agreed Price, No Extra Charges");
+      expect(pickup).toHaveTextContent("Flight Tracking");
+      expect(pickup).toHaveTextContent("Free Cancellation up to 24 Hours");
       expect(pickup.querySelector(".lg\\:gap-8")).not.toBeNull();
       expect(pickup.querySelectorAll(".sm\\:px-2")).toHaveLength(3);
       expect(screen.getByRole("list", { name: "Airport transfer checklist" })).toHaveTextContent(

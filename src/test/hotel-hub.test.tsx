@@ -62,7 +62,7 @@ describe("Accommodation booking hub", () => {
       "Hotels in Tel Aviv",
       "Hotels in Haifa",
       "Hotels in Tiberias",
-      "Dead Sea hotels",
+      "Dead Sea Hotels",
       "Hotels in Eilat",
     ]);
     expect(allCards.every((card) => !card.closest("li")?.classList.contains("md:col-span-2"))).toBe(

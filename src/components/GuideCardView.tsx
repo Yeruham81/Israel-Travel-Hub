@@ -1,4 +1,5 @@
 import { sectionHeadingText } from "@/lib/section-heading-case";
+import { subsectionHeadingText } from "@/lib/subsection-heading-case";
 import { GuideResponsiveImage } from "@/components/GuideResponsiveImage";
 import { Link as RouterLink } from "@tanstack/react-router";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -133,7 +134,9 @@ export function GuideCardView({
         <div className="flex flex-1 flex-col p-5">
           <Heading className="text-2xl font-semibold leading-tight group-hover:text-primary">
             <Link to={guide.to} className="stretched-card-link" data-card-title-link="">
-              {headingLevel === 2 ? sectionHeadingText(guide.title) : guide.title}
+              {headingLevel === 2
+                ? sectionHeadingText(guide.title)
+                : subsectionHeadingText(guide.title)}
             </Link>
           </Heading>
           <p
