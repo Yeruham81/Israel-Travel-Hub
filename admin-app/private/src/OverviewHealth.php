@@ -93,9 +93,10 @@ function overview_health_model(array $overview): array {
     if(isset($sections['consents'])){
         $c=$sections['consents']['data']['health']['data']??[];$status=$c['configuration']['status']??'unknown';
         $detail=$c['configuration']['note']??'';
-        if(!empty($c['storage']['expired'])||!empty($c['storage']['expired_rate'])){
-            $status='warning';$detail='Expired consent records or rate-limit entries remain';
-        }elseif($status==='healthy'){
+        // Expired rows alone are normal between scheduled retention runs.
+        // Keep collection/configuration faults independent of routine cleanup;
+        // the scheduled-task health model still flags overdue/failed retention.
+        if($status==='healthy'){
             // Configuration and readable storage are not proof of end-to-end delivery.
             $detail='Configuration and storage checked';
             if(empty($c['storage']['last']))$status='unknown';
@@ -121,7 +122,7 @@ function overview_health_model(array $overview): array {
     if(isset($sections['content'])){
         $b=$sections['content']['data']['review_bands']??null;
         $status=$b===null?'unknown':(($b['overdue']||$b['unknown'])?'warning':'healthy');
-        $add('Content review',$status,'/admin/?page=content',$b===null?'':$b['overdue'].' overdue · '.$b['unknown'].' not recorded','Content review backlog');
+        $add('Content review',$status,'/admin/?page=content',$b===null?'':$b['overdue'].' overdue · '.$b['unknown'].' not recorded');
     }
     // Sort definite failures first, then warnings; unknowns never count as proven faults.
     usort($issues,static fn($a,$b)=>($a['status']==='failed'?0:1)<=>($b['status']==='failed'?0:1));
@@ -131,8 +132,8 @@ function overview_health_model(array $overview): array {
 }
 function render_overview_attention(array $health): void {
     $issues=$health['issues'];$count=count($issues);
+    if(!$count)return;
     ?><section class="panel overview-attention" id="overview-attention">
-    <?php if($count): ?>
       <div class="panel-heading"><h2>Attention required</h2><span class="job-state job-state-<?=in_array('failed',array_column($issues,'status'),true)?'failed':'warning'?>"><?=$count?> <?=$count===1?'finding':'findings'?></span></div>
       <ul class="overview-attention-list"><?php foreach(array_slice($issues,0,5) as $item): ?>
         <li><a href="<?=escape($item['href'])?>"><span class="job-state job-state-<?=escape($item['status'])?>"><?=escape($item['label'])?></span><?php if($item['detail']!==''): ?><small><?=escape($item['detail'])?></small><?php endif; ?></a></li>
@@ -141,16 +142,14 @@ function render_overview_attention(array $health): void {
       <ul class="overview-attention-list"><?php foreach(array_slice($issues,5) as $item): ?>
         <li><a href="<?=escape($item['href'])?>"><span class="job-state job-state-<?=escape($item['status'])?>"><?=escape($item['label'])?></span><?php if($item['detail']!==''): ?><small><?=escape($item['detail'])?></small><?php endif; ?></a></li>
       <?php endforeach; ?></ul></details><?php endif; ?>
-    <?php elseif(!$health['rows']): ?><p class="small-muted">No system observations available.</p>
-    <?php elseif($health['unverified']||$health['running']): ?><div class="job-state job-state-unknown">No confirmed faults · Some checks unverified or in progress</div>
-    <?php else: ?><div class="job-state job-state-healthy">All displayed checks healthy</div><?php endif; ?>
-    <?php if($count&&$health['unverified']): ?><p class="small-muted overview-summary-note"><?=$health['unverified']?> status <?=$health['unverified']===1?'group':'groups'?> unverified or not configured.</p><?php endif; ?>
-    </section><?php
+     </section><?php
 }
 function render_overview_system_status(array $health): void {
     if(!$health['rows'])return;
     ?><section class="panel overview-summary" id="overview-system-status">
-      <div class="panel-heading"><h2>System status</h2><a href="#overview-attention">Back to top ↑</a></div>
+      <div class="panel-heading"><h2>System status</h2><a href="#overview-top">Back to top ↑</a></div>
+      <?php if($health['unverified']): ?><p class="small-muted overview-summary-note"><?=$health['unverified']?> status <?=$health['unverified']===1?'group':'groups'?> unverified or not configured.</p><?php endif; ?>
+      <?php if($health['running']): ?><p class="small-muted overview-summary-note"><?=$health['running']?> status <?=$health['running']===1?'group':'groups'?> in progress.</p><?php endif; ?>
       <dl class="overview-status-list"><?php foreach($health['rows'] as $r): ?>
         <div class="overview-status-row"><dt><a href="<?=escape($r['href'])?>"><?=escape($r['label'])?></a><?php if($r['detail']!==''): ?><small><?=escape($r['detail'])?></small><?php endif; ?>
           <?php foreach($r['metrics']??[] as [$label,$value]): ?><small><?=escape($label)?>: <?=escape($value)?></small><?php endforeach; ?>

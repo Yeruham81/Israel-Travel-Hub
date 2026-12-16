@@ -165,17 +165,19 @@ $backups=overview_result('available',['count'=>2,'scheduled'=>$at-100000,'checks
 $pricing=overview_result('available',['status'=>'healthy','counts'=>['published'=>5]]);
 $model=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>compact('jobs','backups','pricing','seo','content','consents')]);
 $labels=array_column($model['issues'],'label');
-overview_check($labels[0]==='Internal link scan'&&in_array('Awin · publisher',$labels,true)&&in_array('Database backup requires review',$labels,true)&&in_array('Content review backlog',$labels,true),'Current failures first and maintenance warnings included');
+overview_check($labels[0]==='Internal link scan'&&in_array('Awin · publisher',$labels,true)&&in_array('Database backup requires review',$labels,true)&&!in_array('Content review backlog',$labels,true),'Operational failures and warnings first; content review stays in its own module');
 overview_check(!in_array('Website deployment requires review',$labels,true)&&!in_array('Security audit findings require review',$labels,true),'Stale deployment failure and unknown security do not count as confirmed faults');
 overview_check($model['unverified']>=2,'Unverified evidence remains distinct');
 ob_start();ITH\Admin\render_overview_attention($model);ITH\Admin\render_overview_system_status($model);$healthHtml=ob_get_clean();
 overview_check(str_contains($healthHtml,'Attention required')&&str_contains($healthHtml,'System status')&&str_contains($healthHtml,'page=jobs#scheduled-tasks')&&str_contains($healthHtml,'job-state-failed'),'Attention and status navigation');
 $good=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['pricing'=>$pricing]]);
 ob_start();ITH\Admin\render_overview_attention($good);$goodHtml=ob_get_clean();
-overview_check(str_contains($goodHtml,'All displayed checks healthy'),'Healthy result limited to observed authorized scope');
+overview_check($goodHtml==='','No attention panel when operational checks are healthy');
 $unknown=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['pricing'=>overview_result('unknown')]]);
 ob_start();ITH\Admin\render_overview_attention($unknown);$unknownHtml=ob_get_clean();
-overview_check(!str_contains($unknownHtml,'All displayed checks healthy')&&str_contains($unknownHtml,'Some checks unverified'),'Unavailable evidence never green');
+overview_check($unknownHtml==='','Unverified evidence alone never opens attention panel');
+ob_start();ITH\Admin\render_overview_system_status($unknown);$unknownSystem=ob_get_clean();
+overview_check(str_contains($unknownSystem,'1 status group unverified or not configured')&&str_contains($unknownSystem,'href="#overview-top"'),'Unverified status remains visible in System status with stable navigation');
 $restricted=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['content'=>$content]]);
 overview_check(array_column($restricted['rows'],'label')===['Content review'],'No unauthorized system rows');
 $zero=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>[]]);
@@ -189,7 +191,23 @@ $fixtureJobs['data']['deployments']=overview_result('available',['fresh'=>true,'
 $fresh=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['jobs'=>$fixtureJobs]]);
 $states=array_column($fresh['rows'],'status','label');
 overview_check($states['Website deployment']==='failed'&&$states['Admin deployment']==='healthy','Only fresh and confirmed deployment evidence establishes current status');
-echo "PASS: Overview current attention, confirmed deployment, maintenance and unverified states\n";
+$routineConsent=$consents;
+$routineConsent['data']['health']=overview_result('available',['configuration'=>['status'=>'healthy'],'storage'=>['last'=>'2026-12-08 00:00:00','expired'=>true,'expired_rate'=>true]]);
+$routine=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['consents'=>$routineConsent,'content'=>$content]]);
+overview_check($routine['issues']===[],'Routine retention and content-review backlog do not trigger operational attention');
+ob_start();ITH\Admin\render_overview_attention($routine);$routineTop=ob_get_clean();
+overview_check($routineTop==='','Maintenance-only dashboard starts without attention panel');
+ob_start();ITH\Admin\render_overview_consent($routineConsent,$range);$routineCookie=ob_get_clean();
+overview_check(str_contains($routineCookie,'await retention cleanup')&&str_contains($routineCookie,'page=consents#consent-health'),'Routine cleanup is visible in Cookie consent');
+$badConsent=$routineConsent;$badConsent['data']['health']['data']['configuration']=['status'=>'warning','note'=>'Browser and server policy versions differ'];
+$badPolicy=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['consents'=>$badConsent]]);
+overview_check(count($badPolicy['issues'])===1&&$badPolicy['issues'][0]['detail']==='Browser and server policy versions differ','Policy mismatch remains actionable even when expired rows exist');
+$failedRetention=$jobs;$failedRetention['data']['tasks']=overview_result('available',[['key'=>'retention','label'=>'Retention','status'=>'failed','note'=>'Latest run failed']]);
+$retentionFault=ITH\Admin\overview_health_model(['as_of'=>$at,'sections'=>['consents'=>$routineConsent,'jobs'=>$failedRetention]]);
+overview_check(in_array('Retention',array_column($retentionFault['issues'],'label'),true),'Failed retention task remains actionable');
+ob_start();ITH\Admin\render_overview_attention($model);$onlyAttention=ob_get_clean();
+overview_check(!str_contains($onlyAttention,'unverified or not configured'),'Unverified status is not repeated inside attention');
+echo "PASS: Overview actionable-only attention, consent maintenance, failed retention and unverified status\n";
 
 
 // Stage 5: operational inventory and administration use only authorized scope.

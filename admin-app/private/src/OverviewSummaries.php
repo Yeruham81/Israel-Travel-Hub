@@ -155,6 +155,8 @@ function render_overview_consent(array $section,array $range): void {
         <?php if($classified===0) overview_summary_note('No classified choices recorded.');
         elseif($t['unknown']>0) overview_summary_note('Rates use classified choices only.');
         endif; ?>
+      <?php $storage=$section['data']['health']['data']['storage']??[];
+      if(!empty($storage['expired'])||!empty($storage['expired_rate'])): ?><p class="small-muted overview-summary-note">Expired consent receipts or rate-limit hashes await retention cleanup. <a href="/admin/?page=consents#consent-health">Consent health</a></p><?php endif; ?>
     </section><?php
 }
 
