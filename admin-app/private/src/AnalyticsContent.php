@@ -129,10 +129,10 @@ function render_analytics_content_table(string $title,?array $report,array $labe
 function render_analytics_content(PDO $pdo,array $sources,string $from,string $to,?array $compare,string $section,DateTimeImmutable $now): void {
     $property=null;foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
     $paths=analytics_content_paths();$inbox=analytics_content_inbox($pdo,$from,$to,$paths);
-    $base=$property?analytics_period_read($pdo,$property,$from,$to):null;
+    $base=$property?analytics_period_ui_read($pdo,$property,$from,$to):null;
     $kind=$section==='content'?'ga4-content-period':'ga4-conv-period';
-    $report=$property?analytics_period_read($pdo,$property,$from,$to,$kind):null;
-    $previous=$property&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],$kind):null;
+    $report=$property?analytics_period_ui_read($pdo,$property,$from,$to,$kind):null;
+    $previous=$property&&$compare?analytics_period_ui_read($pdo,$property,$compare[0],$compare[1],$kind):null;
     $r=$report['metrics']['reports']??[];
     ?><p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?> · GA4 report updated: <?=escape($report?israel_time($report['collected_at']):'not collected')?></p>
     <?php if (!$property): ?><p class="small-muted">Expanded GA4 collection is disabled. Stored enquiries remain available.</p><?php endif;
@@ -148,7 +148,7 @@ function render_analytics_content(PDO $pdo,array $sources,string $from,string $t
         $row=$r['conversion']['rows'][0]??null;$rate=analytics_content_rate($row);
         $old=$previous['metrics']['reports']['conversion']??null;
         $settled=$to<$now->setTimezone(new \DateTimeZone('Asia/Jerusalem'))->modify('-2 days')->format('Y-m-d');
-        $delta=$settled&&isset($r['conversion'])&&$old&&!analytics_content_limited($r['conversion'])&&!analytics_content_limited($old)?analytics_overview_delta($rate,analytics_content_rate($old['rows'][0]??null),true):null;
+        $delta=analytics_period_pair_settled($report,$previous,$to,$compare,$now,$kind)&&isset($r['conversion'])&&$old&&!analytics_content_limited($r['conversion'])&&!analytics_content_limited($old)?analytics_overview_delta($rate,analytics_content_rate($old['rows'][0]??null),true):null;
         ?><div class="report-kpis"><?php foreach (['Stored enquiries'=>(string)$inbox['total'],'GA4 measured leads'=>$events['generate_lead']??null,'Floating contact clicks'=>$events['floating_contact_click']??null,'GA4 lead session rate'=>$rate===null?null:$rate.'%'] as $label=>$value): ?>
         <div class="report-kpi"><div class="kpi-label"><?=escape($label)?></div><strong class="kpi-number"><?=escape(analytics_dashboard_number($value))?></strong><?php if ($label==='GA4 lead session rate'&&$delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?></div><?php endforeach; ?></div>
         <p class="small-muted">GA4 lead session rate is the provider's percentage of sessions with generate_lead registered as a key event. It is not inbox enquiries divided by GA4 sessions. Consent, registration date and delivery can cause differences. Stored inbox counts include only retained records.</p>

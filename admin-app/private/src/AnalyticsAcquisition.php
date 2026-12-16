@@ -112,10 +112,10 @@ function render_analytics_breakdown(string $title,?array $report,?array $previou
 function render_analytics_acquisition(PDO $pdo,array $sources,string $from,string $to,?array $compare,string $section,DateTimeImmutable $now): void {
     $property=null;foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
     if ($property===null) { echo '<p class="empty-state">Expanded GA4 collection is disabled.</p>';return; }
-    $base=analytics_period_read($pdo,$property,$from,$to);
-    $extra=analytics_period_read($pdo,$property,$from,$to,'ga4-acq-period');
-    $oldBase=$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1]):null;
-    $oldExtra=$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],'ga4-acq-period'):null;
+    $base=analytics_period_ui_read($pdo,$property,$from,$to);
+    $extra=analytics_period_ui_read($pdo,$property,$from,$to,'ga4-acq-period');
+    $oldBase=$compare?analytics_period_ui_read($pdo,$property,$compare[0],$compare[1]):null;
+    $oldExtra=$compare?analytics_period_ui_read($pdo,$property,$compare[0],$compare[1],'ga4-acq-period'):null;
     $settled=$to<$now->setTimezone(new \DateTimeZone('Asia/Jerusalem'))->modify('-2 days')->format('Y-m-d');
     $compareRows=$compare!==null&&$settled;
     ?><p class="small-muted">Selected period: <?=escape(admin_date($from).' – '.admin_date($to))?><?php if ($compare): ?> · Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?><?php endif; ?></p>
@@ -124,7 +124,7 @@ function render_analytics_acquisition(PDO $pdo,array $sources,string $from,strin
     $reports=$section==='acquisition'?['channels'=>['Traffic channels',$base,$oldBase],'sources'=>['Source / medium',$extra,$oldExtra],'campaigns'=>['Campaigns',$extra,$oldExtra]]:
         ['countries'=>['Countries',$base,$oldBase],'devices'=>['Device category',$base,$oldBase],'languages'=>['Languages',$extra,$oldExtra],'returning'=>['New / returning sessions',$extra,$oldExtra]];
     foreach ($reports as $key=>[$title,$current,$previous]) render_analytics_breakdown($title,
-        $current['metrics']['reports'][$key]??null,$previous['metrics']['reports'][$key]??null,$compareRows);
+        $current['metrics']['reports'][$key]??null,analytics_period_pair_settled($current,$previous,$to,$compare,$now,$current===$base?'ga4-period':'ga4-acq-period')?($previous['metrics']['reports'][$key]??null):null,$compareRows);
     ?></div><?php
     if (!$base||!$extra): ?><p class="small-muted">Use Refresh selected period for core breakdowns and Refresh acquisition &amp; audience for additional reports.</p><?php endif;
 }

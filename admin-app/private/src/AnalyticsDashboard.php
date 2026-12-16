@@ -69,7 +69,7 @@ function analytics_dashboard_label(string $source,string $property): string {
 // Only impression-weighted search position uses floating point (provider metric).
 function analytics_dashboard_summary(string $source,array $rows,int $expected): array {
     $out=['days'=>$expected,'data'=>0,'empty'=>0,'missing'=>$expected,'totals'=>[],'currencies'=>[],
-        'daily'=>[],'latest_date'=>null,'latest_metrics'=>null,'timezones'=>[]];
+        'daily'=>[],'collected'=>[],'latest_date'=>null,'latest_metrics'=>null,'timezones'=>[]];
     $weighted=0.0; $impressions=0.0;
     foreach ($rows as $row) {
         $day=$row['report_date'];
@@ -79,6 +79,7 @@ function analytics_dashboard_summary(string $source,array $rows,int $expected): 
         $m=analytics_metrics($source,json_decode((string)$row['metrics_json'],true,32,JSON_THROW_ON_ERROR));
         $out['data']++;
         $out['daily'][$day]=$m;
+        if(isset($row['collected_at']))$out['collected'][$day]=$row['collected_at'];
         if ($out['latest_date']===null || $day>$out['latest_date']) {
             $out['latest_date']=$day; $out['latest_metrics']=$m;
         }
@@ -113,7 +114,7 @@ function analytics_dashboard_summary(string $source,array $rows,int $expected): 
 }
 
 function analytics_dashboard_load(PDO $pdo,array $sources,string $from,string $to,DateTimeImmutable $now): array {
-    $q=$pdo->prepare('SELECT report_date,source_timezone,status,metrics_json FROM admin_analytics_daily
+    $q=$pdo->prepare('SELECT report_date,source_timezone,status,metrics_json,collected_at FROM admin_analytics_daily
         WHERE source=? AND property_key=? AND report_date BETWEEN ? AND ? ORDER BY report_date');
     $last=$pdo->prepare('SELECT report_date,status,error_code,started_at,finished_at FROM admin_analytics_runs
         WHERE source=? AND property_key=? ORDER BY id DESC LIMIT 1');

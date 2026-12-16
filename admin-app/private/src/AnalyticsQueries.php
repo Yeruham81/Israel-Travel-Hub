@@ -170,7 +170,7 @@ function analytics_bing_query_report(string $property,string $from,string $to,st
 }
 function analytics_query_period(PDO $pdo,array $sources,string $kind,string $from,string $to): ?array {
     $property=analytics_ai_period_property($sources,$kind);
-    return $property===null?null:analytics_period_read($pdo,$property,$from,$to,$kind);
+    return $property===null?null:analytics_period_ui_read($pdo,$property,$from,$to,$kind);
 }
 function analytics_query_rows(?array $period,string $kind): array {
     [$name]=analytics_query_spec($kind);
@@ -204,7 +204,7 @@ function analytics_query_change(array $current,?array $previous): string {
 }
 function analytics_query_comparison_status(?array $current,?array $prior,?array $compare,bool $settled): string {
     if (!$compare) return 'Comparison disabled.';
-    if (!$settled) return 'Comparison withheld: recent Google dates are not settled.';
+    if (!$settled) return 'Comparison withheld: dates or saved collection timestamps are not settled, or timezones differ. Refresh Google queries after settlement.';
     if (!$prior) return 'Comparison not collected. Refresh Google queries.';
     if ($prior['status']==='empty') return 'Comparison returned no rows; missing values are not zero.';
     $old=[];foreach (analytics_query_rows($prior,'gsc-query-period') as $r) $old[$r['dimension']]=true;
@@ -227,7 +227,7 @@ function render_analytics_queries(PDO $pdo,array $sources,string $from,string $t
     $bing=analytics_query_period($pdo,$sources,'bing-query-period',$from,$to);
     $old=[];$pages=[];
     $lastSettled=$now->setTimezone(new DateTimeZone('America/Los_Angeles'))->modify('-2 days')->format('Y-m-d');
-    $settled=$to<$lastSettled&&(!$compare||$compare[1]<$lastSettled);
+    $settled=$to<$lastSettled&&(!$compare||$compare[1]<$lastSettled)&&(!$compare||!$prior||!$google||$prior['status']!=='data'||$google['status']!=='data'||analytics_period_pair_settled($google,$prior,$to,$compare,$now,'gsc-query-period'));
     if ($compare&&$settled) foreach (analytics_query_rows($prior,'gsc-query-period') as $r) $old[$r['dimension']]=$r['metrics'];
     foreach (analytics_query_rows($pageReport,'gsc-query-pages-period') as $r) $pages[$r['dimension']][]=$r;
     $all=analytics_query_rows($google,'gsc-query-period');

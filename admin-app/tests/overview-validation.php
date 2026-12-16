@@ -236,5 +236,5 @@ overview_check(\ITH\Admin\overview_insight_ctr_change(['current'=>10,'previous'=
 ob_start();\ITH\Admin\render_overview_insights(['range'=>$range,'sections'=>['inbox'=>$inbox]]);overview_check(ob_get_clean()==='','No insights for users without Analytics');
 $fake=\ITH\Admin\overview_result('partial',['insights'=>\ITH\Admin\overview_result('partial',['opportunity_range'=>$oldSaved,'opportunities'=>['high'=>0,'medium'=>0,'low'=>5],'content'=>$oldSaved,'groups'=>['travel-blog'=>100.0],'ai_sessions'=>null,'missing'=>['AI referral sessions']])]);
 ob_start();\ITH\Admin\render_overview_insights(['range'=>$range,'sections'=>['analytics'=>$fake]]);$insightsHtml=ob_get_clean();
-overview_check(str_contains($insightsHtml,'Performance Insights')&&str_contains($insightsHtml,'latest saved range')&&str_contains($insightsHtml,'from=2026-11-25&amp;to=2026-12-01')&&str_contains($insightsHtml,'Data coverage'),'Fallback label, matching links and quality evidence');
+overview_check(str_contains($insightsHtml,'Performance Insights')&&str_contains($insightsHtml,'saved fallback range')&&str_contains($insightsHtml,'from=2026-11-25&amp;to=2026-12-01')&&str_contains($insightsHtml,'Data coverage'),'Fallback label, matching links and quality evidence');
 echo "PASS: Overview insights permissions, exact/fallback periods, weighted CTR and data coverage\n";

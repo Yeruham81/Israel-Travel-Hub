@@ -109,7 +109,7 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
     <?php if (!$entries): ?><p class="report-no-data">No enabled search providers.</p><?php endif; ?>
     <div class="report-kpis"><?php foreach ($entries as $entry):
         $m=analytics_search_metrics($entry);$old=analytics_overview_entry($previous,$entry['source']);$p=analytics_search_metrics($old);
-        $complete=$settled&&$compare&&analytics_overview_complete($entry,count($dates))&&analytics_overview_complete($old,count($dates));
+        $complete=analytics_daily_entries_comparable($entry,$old,$dates,$compare,$now);
         foreach (['clicks'=>'Clicks','impressions'=>'Impressions','ctr'=>'CTR','position'=>'Avg. position'] as $key=>$label):
             if ($key==='position'&&$entry['source']==='bing') continue;
             $value=$m[$key];$delta=$complete?analytics_overview_delta($value,$p[$key],$key==='ctr'||$key==='position'):null;
@@ -137,14 +137,14 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
     }
     ?></div><?php
     render_analytics_gsc_ai($pdo,$sources,$from,$to,$compare,$now,$entries,$settled);
-    render_analytics_gsc_ai_details($pdo,$sources,$from,$to,$compare);
+    render_analytics_gsc_ai_details($pdo,$sources,$from,$to,$compare,$now);
     $property=null;foreach ($sources as [$source,$key]) if ($source==='ga4-detail') $property=$key;
-    $period=$property?analytics_period_read($pdo,$property,$from,$to,'ga4-ai-period'):null;
-    $prior=$property&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],'ga4-ai-period'):null;
+    $period=$property?analytics_period_ui_read($pdo,$property,$from,$to,'ga4-ai-period'):null;
+    $prior=$property&&$compare?analytics_period_ui_read($pdo,$property,$compare[0],$compare[1],'ga4-ai-period'):null;
     $r=$period['metrics']['reports']??[];$p=$prior['metrics']['reports']??[];
     $ai=analytics_ai_summary($r['aiTraffic']??null,$r['aiConversions']??null);
     $old=analytics_ai_summary($p['aiTraffic']??null,$p['aiConversions']??null);
-    $core=$property?analytics_period_read($pdo,$property,$from,$to):null;
+    $core=$property?analytics_period_ui_read($pdo,$property,$from,$to):null;
     $share=analytics_ai_session_share($ai,$core,$period);
     ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>AI referral traffic</h2></div>
     <p class="small-muted">GA4 sessions attributed to recognized AI source hosts or explicit UTM source aliases. This measures recorded visits, not citations, mentions, rankings, or AI search impressions.</p>
@@ -156,7 +156,7 @@ function render_analytics_search(PDO $pdo,array $sources,string $from,string $to
     <div class="report-kpis"><div class="report-kpi"><div class="kpi-label">Recorded AI sessions</div><strong class="kpi-number"><?=escape($ai['groups']?number_format($ai['sessions']):'—')?></strong><span class="kpi-coverage">Recognized sources only</span></div><div class="report-kpi"><div class="kpi-label">Share of recorded sessions</div><strong class="kpi-number"><?=escape($share??'—')?></strong><span class="kpi-coverage">Same-period GA4 report</span></div><div class="report-kpi"><div class="kpi-label">AI platforms with rows</div><strong class="kpi-number"><?=escape((string)count($ai['groups']))?></strong></div></div>
     <div class="table-scroll analytics-breakdown-table"><table><thead><tr><th>AI platform</th><th>Sessions</th><th>Views</th><th>Engagement rate</th><th>Lead session rate</th><?php if ($compare): ?><th>Session change</th><?php endif; ?></tr></thead><tbody>
     <?php foreach ($ai['groups'] as $name=>$g):
-        $delta=$settled&&!$ai['limited']&&!$old['limited']?analytics_overview_delta((string)$g['sessions'],isset($old['groups'][$name])?(string)$old['groups'][$name]['sessions']:null):null; ?>
+        $delta=analytics_period_pair_settled($period,$prior,$to,$compare,$now,'ga4-ai-period')&&!$ai['limited']&&!$old['limited']?analytics_overview_delta((string)$g['sessions'],isset($old['groups'][$name])?(string)$old['groups'][$name]['sessions']:null):null; ?>
         <tr><td><?=escape($name)?></td><td><?=escape(number_format($g['sessions']))?></td><td><?=escape(number_format($g['views']))?></td><td><?=escape($g['sessions']>0?number_format($g['engaged']/$g['sessions']*100,1).'%':'—')?></td><td><?=escape($g['rate']!==null?number_format($g['rate'],2).'%':'—')?></td><?php if ($compare): ?><td><?=escape($delta??'—')?></td><?php endif; ?></tr>
     <?php endforeach; ?></tbody></table></div><?php endif; ?>
     <p class="small-muted">Direct / unattributed traffic, AI features inside ordinary search engines, and visits without analytics consent are not counted here. No dedicated AI citation provider is connected. GA4 key-event registration is required for conversion rates.</p></section><?php
@@ -184,7 +184,7 @@ function render_analytics_gsc_ai(PDO $pdo,array $sources,string $from,string $to
     <?php elseif (!$entry): ?><p class="report-no-data">Selected dates precede available AI reporting.</p>
     <?php else:
         $m=analytics_search_metrics($entry);$p=analytics_search_metrics($prior);
-        $complete=$settled&&$compare&&analytics_overview_complete($entry,count($dates))&&analytics_overview_complete($prior,count($dates));
+        $complete=analytics_daily_entries_comparable($entry,$prior,$dates,$compare,$now);
         $share=null;$all=analytics_search_metrics($google);
         if ($settled&&analytics_overview_complete($entry,count($dates))&&analytics_overview_complete($google,count($dates))
             &&(float)$all['impressions']>0&&(float)$m['impressions']<=(float)$all['impressions']) {
