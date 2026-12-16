@@ -139,10 +139,10 @@ function render_analytics_content(PDO $pdo,array $sources,string $from,string $t
     if ($section==='content'):
     render_analytics_content_groups($pdo,$sources,$from,$to,$compare,$now,$paths,$report,$previous,$inbox); ?>
     <div class="analytics-breakdown-grid"><?php
-    render_analytics_content_table('Page performance',$r['pages']??null,['screenPageViews'=>'Views','activeUsers'=>'Active users','userEngagementDuration'=>'Engagement (seconds)'],$paths,$inbox['pages']);
-    render_analytics_content_table('Landing pages',$r['landing']??null,['sessions'=>'Sessions','engagedSessions'=>'Engaged sessions'],$paths);
-    render_analytics_content_table('GA4 lead events by page',$r['leadPages']??null,['eventCount'=>'Measured lead events'],$paths);
-    ?><section class="panel analytics-breakdown"><h2>Stored enquiries by source page</h2><div class="table-scroll"><table><thead><tr><th>Page</th><th>Enquiries</th></tr></thead><tbody><?php foreach ($inbox['pages'] as $path=>$n): ?><tr><td><a href="<?=escape(SEO_PUBLIC_ORIGIN.$path)?>" target="_blank" rel="noopener"><?=escape($path)?></a></td><td><?=escape((string)$n)?></td></tr><?php endforeach; ?><tr><td>Unknown / outside current sitemap</td><td><?=escape((string)$inbox['unattributed'])?></td></tr></tbody></table></div></section></div>
+    // Views, landing sessions, lead events and enquiries already appear in the
+    // group drilldowns. Keep the unique non-additive page metrics separately.
+    render_analytics_content_table('Additional page metrics',$r['pages']??null,['activeUsers'=>'Active users','userEngagementDuration'=>'Engagement (seconds)'],$paths);
+    ?></div>
     <?php else:
         $events=analytics_overview_period_metrics($base);
         $row=$r['conversion']['rows'][0]??null;$rate=analytics_content_rate($row);

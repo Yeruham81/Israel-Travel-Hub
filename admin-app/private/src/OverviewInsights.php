@@ -78,15 +78,20 @@ function overview_insights_collect(array $user,array $range,DateTimeImmutable $n
     if(!role_allows($role,'analytics')||!empty($user['must_change_password']))return overview_result('not_applicable');
     $pdo??=db();$sources??=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');$paths??=analytics_content_paths();
     $from=$range['from'];$to=$range['to'];
-    $saved=[];
-    foreach(['ga4-content-period','gsc-page-period','gsc-query-pages-period','ga4-ai-period'] as $kind)$saved[$kind]=overview_insight_saved($pdo,$sources,$kind,$from,$to);
+    $saved=[];$readCache=[];
+    $read=static function(string $kind,string $a,string $b,bool $fallback=true)use($pdo,$sources,&$readCache):?array{
+        $key=$kind.'|'.$a.'|'.$b.'|'.(int)$fallback;
+        if(!array_key_exists($key,$readCache))$readCache[$key]=overview_insight_saved($pdo,$sources,$kind,$a,$b,$fallback);
+        return $readCache[$key];
+    };
+    foreach(['ga4-content-period','gsc-page-period','gsc-query-pages-period','ga4-ai-period'] as $kind)$saved[$kind]=$read($kind,$from,$to);
     $content=$saved['ga4-content-period'];$viewReport=overview_insight_report($content,'pages');
     $groups=overview_insight_group_views($viewReport,$paths);
     $declines=[];
     if($content!==null&&$content['to']<=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->modify('-3 days')->format('Y-m-d')){
         $compare=analytics_overview_compare($content['from'],$content['to'],'previous');
         if($compare){
-            $old=overview_insight_saved($pdo,$sources,'ga4-content-period',$compare[0],$compare[1],false);
+            $old=$read('ga4-content-period',$compare[0],$compare[1],false);
             if(analytics_period_pair_settled($content['period'],$old['period']??null,$content['to'],$compare,$now,'ga4-content-period'))$declines=overview_insight_group_declines($viewReport,overview_insight_report($old,'pages'),$paths);
         }
     }
@@ -98,14 +103,14 @@ function overview_insights_collect(array $user,array $range,DateTimeImmutable $n
     $opp=[];
     foreach(['ga4-content-period','gsc-page-period','gsc-query-pages-period'] as $kind){
         $candidate=$saved[$kind];
-        $opp[$kind]=$candidate!==null&&$candidate['from']===$anchor['from']&&$candidate['to']===$anchor['to']?$candidate:overview_insight_saved($pdo,$sources,$kind,$anchor['from'],$anchor['to'],false);
+        $opp[$kind]=$candidate!==null&&$candidate['from']===$anchor['from']&&$candidate['to']===$anchor['to']?$candidate:$read($kind,$anchor['from'],$anchor['to'],false);
     }
     $search=overview_insight_report($opp['gsc-page-period'],'searchPages');
     $query=overview_insight_report($opp['gsc-query-pages-period'],'queryPages');
     $landing=overview_insight_report($opp['ga4-content-period'],'landing');
     $compare=analytics_overview_compare($anchor['from'],$anchor['to'],'previous');
     $settled=$compare!==null&&$anchor['to']<=$now->setTimezone(new DateTimeZone('America/Los_Angeles'))->modify('-4 days')->format('Y-m-d');
-    $old=$settled?overview_insight_saved($pdo,$sources,'gsc-page-period',$compare[0],$compare[1],false):null;
+    $old=$settled?$read('gsc-page-period',$compare[0],$compare[1],false):null;
     $landingUsable=$anchor['to']<=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->modify('-3 days')->format('Y-m-d');
     $index=null;$reviews=null;$private=dirname(__DIR__);
     if(role_allows($role,'seo'))$index=seo_index_cache_read($private);
@@ -190,8 +195,7 @@ function render_overview_insights(array $overview): void {
     <?php if($findings): ?><ul class="overview-attention-list overview-insight-findings"><?php foreach(array_slice($findings,0,3) as $f): ?><li><a href="<?=escape($f['href'])?>"><?=escape($f['text'])?></a></li><?php endforeach; ?></ul><?php endif; ?>
     <div class="overview-insight-grid">
       <div class="overview-insight-card"><h3>Search Performance</h3><dl class="overview-summary-list"><?php
-      overview_insight_row('Google clicks change',overview_insight_change($clicks));
-      overview_insight_row('Impressions change',overview_insight_change($imp));
+      // Click and impression changes already appear on the Performance cards.
       overview_insight_row('CTR change',overview_insight_ctr_change($clicks,$imp)); ?></dl><p class="small-muted"><?=escape($clicks&&$imp?$clicks['days'].' matched settled days':'No complete settled comparison')?></p><a href="<?=escape($searchLink)?>">Search &amp; AI ↗</a></div>
       <div class="overview-insight-card"><h3>Content Opportunities</h3><dl class="overview-summary-list"><?php foreach(['high'=>'High priority','medium'=>'Medium priority','low'=>'Low priority'] as $k=>$label)overview_insight_row($label,isset($counts[$k])?(string)$counts[$k]:null); ?></dl>
       <p class="small-muted"><?=escape(overview_insight_dates($anchor))?> · current index and review status. Counts are detected findings, not unique pages; missing evidence can hide other findings.</p><a href="<?=escape(overview_insight_link('opportunities',$range,$anchor))?>">Opportunities ↗</a></div>

@@ -135,7 +135,7 @@ function analytics_opportunity_evaluate(array $paths,?array $search,?array $prio
     return compact('rows','counts','settled','landingUsable','searchRows','oldRows','known');
 }
 
-function render_analytics_opportunities(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): void {
+function analytics_opportunity_load(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): array {
     $paths=analytics_content_paths();$private=dirname(__DIR__);
     $search=analytics_opportunity_read($pdo,$sources,'gsc-page-period',$from,$to);
     $prior=$compare?analytics_opportunity_read($pdo,$sources,'gsc-page-period',$compare[0],$compare[1]):null;
@@ -144,18 +144,37 @@ function render_analytics_opportunities(PDO $pdo,array $sources,string $from,str
     $index=seo_index_cache_read($private);$reviews=null;
     try { $reviews=content_load_rows($private,seo_webroot()); } catch (\Throwable $e) {}
     $assessment=analytics_opportunity_evaluate($paths,$search,$prior,$queries,$ga,$index,$reviews,$to,$compare,$now);
+    return compact('paths','search','prior','queries','ga','index','reviews','assessment');
+}
+function analytics_opportunity_filters(array $paths,array $query): array {
+    $filters=[];
+    foreach(['category'=>seo_categories(array_keys($paths)),'type'=>analytics_opportunity_types(),'priority'=>['high'=>true,'medium'=>true,'low'=>true]] as $k=>$allowed){
+        $v=$query['opp_'.$k]??'';$filters[$k]=is_string($v)&&isset($allowed[$v])?$v:'';
+    }
+    return $filters;
+}
+function analytics_opportunity_export_rows(array $assessment,array $filters,string $from,string $to): array {
+    $rows=[];$types=analytics_opportunity_types();
+    foreach(analytics_opportunity_filter($assessment['rows'],$filters) as $r){
+        // Do not export search terms or linked page pairs; the owner can inspect
+        // them in the protected UI. Retain the evidence and suggested action.
+        $rows[]=['current',$from,$to,'opportunities',$r['type'],'',$r['path'],'priority',$r['priority'],'finding',$r['evidence'],''];
+        $rows[]=['current',$from,$to,'opportunities',$r['type'],'',$r['path'],'next action',$types[$r['type']][1],'finding','',''];
+    }
+    if(!$rows)$rows[]=['current',$from,$to,'opportunities','','','','','',$assessment['counts']===null?'evidence unavailable':'no matching findings','',''];
+    return $rows;
+}
+function render_analytics_opportunities(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): void {
+    extract(analytics_opportunity_load($pdo,$sources,$from,$to,$compare,$now),EXTR_SKIP);
     $rows=$assessment['rows'];$settled=$assessment['settled'];$landingUsable=$assessment['landingUsable'];$searchRows=$assessment['searchRows'];$oldRows=$assessment['oldRows'];
     $types=analytics_opportunity_types();$categories=seo_categories(array_keys($paths));$priority=['high'=>'High','medium'=>'Medium','low'=>'Low'];
-    $filters=[];
-    foreach (['category'=>$categories,'type'=>$types,'priority'=>$priority] as $k=>$allowed) {
-        $v=$_GET['opp_'.$k]??'';$filters[$k]=is_string($v)&&isset($allowed[$v])?$v:'';
-    }
+    $filters=analytics_opportunity_filters($paths,$_GET);
     $matched=analytics_opportunity_filter($rows,$filters);$counts=$assessment['counts'];
     $base=['page'=>'analytics','from'=>$from,'to'=>$to]+analytics_overview_options($_GET);
     $page=is_string($_GET['opp_page']??null)&&preg_match('/^[1-9][0-9]{0,4}$/D',$_GET['opp_page'])?(int)$_GET['opp_page']:1;
     $last=max(1,(int)ceil(count($matched)/50));$page=min($page,$last);
     $nav=static fn(int $p): string=>'/admin/?'.http_build_query($base+['opp_category'=>$filters['category'],'opp_type'=>$filters['type'],'opp_priority'=>$filters['priority'],'opp_page'=>$p]);
-    ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>Content &amp; SEO opportunities</h2><a href="/admin/?page=analytics&amp;section=data">Data status</a></div>
+    ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>Content &amp; SEO opportunities</h2><a href="/admin/?<?=escape(http_build_query(['page'=>'analytics','section'=>'data','from'=>$from,'to'=>$to,'compare'=>analytics_overview_options($_GET)['compare']]))?>">Data status</a></div>
     <p class="small-muted">Rule-based review suggestions, not confirmed faults or forecasts. Counts are findings, not unique pages. Google search uses returned page rows; query coverage and overlap use returned query-page pairs only. No automatic content changes.</p>
     <div class="report-kpis"><?php foreach (['Total opportunities'=>$counts===null?null:count($rows),'High priority'=>$counts['high']??null,'Medium priority'=>$counts['medium']??null,'Low priority'=>$counts['low']??null] as $label=>$n): ?><div class="report-kpi"><span class="kpi-label"><?=escape($label)?></span><strong class="kpi-number"><?=escape($n===null?'—':(string)$n)?></strong></div><?php endforeach; ?></div>
     <details class="analytics-daily"><summary>Data coverage &amp; screening rules</summary>
@@ -167,7 +186,7 @@ function render_analytics_opportunities(PDO $pdo,array $sources,string $from,str
     <label>Category<?php form_select('opp_category',[''=>'All categories']+$categories,$filters['category']); ?></label>
     <label>Opportunity type<?php form_select('opp_type',[''=>'All types']+array_map(static fn($r)=>$r[0],$types),$filters['type']); ?></label>
     <label>Priority<?php form_select('opp_priority',[''=>'All priorities']+$priority,$filters['priority']); ?></label><button type="submit" class="secondary">Apply</button><a href="/admin/?<?=escape(http_build_query($base))?>">Clear</a></form>
-    <p class="small-muted"><?=count($matched)?> matching findings · Page <?=$page?> / <?=$last?></p>
+    <p class="small-muted"><?=count($matched)?> matching findings · Page <?=$page?> / <?=$last?> · <a href="/admin/?<?=escape(http_build_query($base+['export'=>'analytics-csv','opp_category'=>$filters['category'],'opp_type'=>$filters['type'],'opp_priority'=>$filters['priority']]))?>">Export matching findings (CSV)</a></p>
     <?php if (!$matched): ?><p class="report-no-data">No matching findings from available evidence. This does not establish that all pages are healthy.</p><?php else: ?>
     <div class="table-scroll"><table class="analytics-opportunity-table"><thead><tr><th>Priority</th><th>Page</th><th>Opportunity</th><th>Evidence &amp; next action</th></tr></thead><tbody>
     <?php foreach (array_slice($matched,($page-1)*50,50) as $r): ?><tr><td><span class="job-state job-state-<?= $r['priority']==='high'?'failed':($r['priority']==='medium'?'warning':'unknown')?>"><?=escape($priority[$r['priority']])?></span></td><td><a href="<?=escape(SEO_PUBLIC_ORIGIN.$r['path'])?>" target="_blank" rel="noopener"><?=escape($r['path'])?></a><small class="seo-category-label"><?=escape(seo_category_label($r['category']))?></small></td>
