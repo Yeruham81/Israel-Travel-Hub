@@ -31,7 +31,8 @@ export function createClarity(
     if (!eligible || revoked) return;
     let consent = null;
     try {
-      consent = win === globalThis.window ? getCookieConsent() : readStoredConsent(win.localStorage);
+      consent =
+        win === globalThis.window ? getCookieConsent() : readStoredConsent(win.localStorage);
     } catch {
       // No storage access means no permission.
     }

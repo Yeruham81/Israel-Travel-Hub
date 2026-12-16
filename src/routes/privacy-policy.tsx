@@ -30,10 +30,10 @@ const sections: LegalSection[] = [
           notices. See also my <Link to="/terms-of-use/">Terms of Use</Link>.
         </p>
         <p>
-          Contact and quote forms are active. Google Analytics, Microsoft Clarity, embedded maps and booking widgets
-          are available subject to your consent choices. Advertising and online payments are not
-          currently active; I will explain the relevant arrangements and choices before introducing
-          them.
+          Contact and quote forms are active. Google Analytics, Microsoft Clarity, embedded maps and
+          booking widgets are available subject to your consent choices. Advertising and online
+          payments are not currently active; I will explain the relevant arrangements and choices
+          before introducing them.
         </p>
       </>
     ),
@@ -179,11 +179,12 @@ const sections: LegalSection[] = [
         <p>
           Cookie settings cover all optional services embedded in this website. Essential storage
           supports page delivery, security, inquiry forms, a public currency-rate cache and your
-          saved preferences. Analytics covers Google Analytics, Microsoft Clarity and local interaction records.
-          External content covers Google Maps and interactive maps using MapLibre,
-          OpenStreetMap-derived data and external map services. The Booking widgets category covers
-          Travelpayouts widgets for Booking.com, Agoda, GetYourGuide and DiscoverCars. Advertising
-          is a separate category for future advertising services, such as Google AdSense.
+          saved preferences. Analytics covers Google Analytics, Microsoft Clarity and local
+          interaction records. External content covers Google Maps and interactive maps using
+          MapLibre, OpenStreetMap-derived data and external map services. The Booking widgets
+          category covers Travelpayouts widgets for Booking.com, Agoda, GetYourGuide and
+          DiscoverCars. Advertising is a separate category for future advertising services, such as
+          Google AdSense.
         </p>
         <p>
           Advertising is currently inactive. No AdSense tag or advertising request is loaded by this
@@ -197,8 +198,9 @@ const sections: LegalSection[] = [
         <p>
           The website loads optional maps and booking widgets only after you approve their category,
           and removes them when that permission is withdrawn. Google Analytics is active on the
-          production website and runs only after you grant Analytics permission. Microsoft Clarity also requires an Analytics choice made after its introduction. Inquiry forms, the
-          guides and ordinary links remain available with essential cookies only. You can change or
+          production website and runs only after you grant Analytics permission. Microsoft Clarity
+          also requires an Analytics choice made after its introduction. Inquiry forms, the guides
+          and ordinary links remain available with essential cookies only. You can change or
           withdraw your choices through Cookie settings in the footer.
         </p>
         <p>
@@ -213,12 +215,15 @@ const sections: LegalSection[] = [
           personalisation are not enabled by this integration.
         </p>
         <p>
-          Microsoft Clarity measures website usability through heatmaps and masked session recordings,
-          including clicks, scrolling, page navigation and browser or device information. It may
-          use cookies to recognize sessions. Contact and quote form sections are explicitly masked;
-          advertising storage is not enabled through this integration. Microsoft may process data
-          outside Israel. Read its <ExtLink href="https://privacy.microsoft.com/en-us/privacystatement">privacy statement</ExtLink>.
-          Withdrawal of Analytics permission reloads the page if Clarity has already started, to
+          Microsoft Clarity measures website usability through heatmaps and masked session
+          recordings, including clicks, scrolling, page navigation and browser or device
+          information. It may use cookies to recognize sessions. Contact and quote form sections are
+          explicitly masked; advertising storage is not enabled through this integration. Microsoft
+          may process data outside Israel. Read its{" "}
+          <ExtLink href="https://privacy.microsoft.com/en-us/privacystatement">
+            privacy statement
+          </ExtLink>
+          . Withdrawal of Analytics permission reloads the page if Clarity has already started, to
           prevent further recording; unsent form details may be lost on reload.
         </p>
         <p>

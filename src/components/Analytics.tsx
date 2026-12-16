@@ -72,7 +72,8 @@ export function Analytics() {
       </h2>
       <p id="cookie-preferences-description" className="mt-2 text-sm leading-relaxed">
         This website uses cookies and similar technologies to improve your browsing experience,
-        analyze traffic (including masked session recordings and heatmaps with Microsoft Clarity) and enable optional features.{" "}
+        analyze traffic (including masked session recordings and heatmaps with Microsoft Clarity)
+        and enable optional features.{" "}
         <Link
           to="/privacy-policy/"
           hash="analytics-advertising"
