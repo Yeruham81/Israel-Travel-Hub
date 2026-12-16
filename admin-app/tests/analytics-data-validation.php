@@ -66,3 +66,28 @@ $noMatches=analytics_opportunity_export_rows($exportAssessment,['priority'=>'low
 data_check(count($noMatches)===1&&count($noMatches[0])===12&&$noMatches[0][9]==='no matching findings','Empty filtered CSV contains one informative status row');
 data_check(analytics_opportunity_export_rows(['rows'=>[],'counts'=>null],[],'2026-11-01','2026-11-30')[0][9]==='evidence unavailable','Unknown opportunity evidence in export');
 echo "PASS: filtered opportunity CSV with shared format and unavailable evidence\n";
+
+
+$dailyNow=new \DateTimeImmutable('2026-12-15T12:00:00Z');
+$dailyA=['timezones'=>['America/Los_Angeles'=>true],'collected'=>['2026-12-08'=>'2026-12-12 12:00:00']];
+$dailyB=['timezones'=>['America/Los_Angeles'=>true],'collected'=>['2026-12-01'=>'2026-12-05 12:00:00']];
+data_check(analytics_daily_pair_quality($dailyA,$dailyB,'gsc',['2026-12-08'],['2026-12-01'],$dailyNow),'Daily pair collected after local settlement');
+$earlyDay=$dailyA;$earlyDay['collected']['2026-12-08']='2026-12-12 07:59:59';
+data_check(!analytics_daily_pair_quality($earlyDay,$dailyB,'gsc',['2026-12-08'],['2026-12-01'],$dailyNow),'UTC midnight is not California midnight');
+$missingStamp=$dailyA;unset($missingStamp['collected']['2026-12-08']);
+data_check(!analytics_daily_pair_quality($missingStamp,$dailyB,'gsc',['2026-12-08'],['2026-12-01'],$dailyNow),'Missing collection stamp suppresses daily change');
+$otherZone=$dailyB;$otherZone['timezones']=['UTC'=>true];
+data_check(!analytics_daily_pair_quality($dailyA,$otherZone,'gsc',['2026-12-08'],['2026-12-01'],$dailyNow),'Daily timezone mismatch suppresses change');
+$filteredReport=$report([$row('/travel-blog/a/',['impressions'=>'100','clicks'=>'5','position'=>'2']),$row('(withheld 2)',['impressions'=>'50','clicks'=>'1','position'=>'3'])]);
+$pair=$stamp+['metrics'=>['reports'=>['searchPages'=>$filteredReport]]];
+$groupQuality=analytics_group_comparison_quality(['impressions'=>false],[null,$pair],[null,$pair],'2026-12-02','2026-12-08',['2026-11-25','2026-12-01'],$dailyNow);
+$pageQuality=analytics_group_comparison_quality(['impressions'=>false],[null,$pair],[null,$pair],'2026-12-02','2026-12-08',['2026-11-25','2026-12-01'],$dailyNow,true);
+data_check(!$groupQuality['impressions']&&$pageQuality['impressions'],'Local withheld labels permit matched page but not limited group comparison');
+$capped=$pair;$capped['metrics']['reports']['searchPages']['rowCount']=1000;
+$capQuality=analytics_group_comparison_quality(['impressions'=>true],[null,$capped],[null,$pair],'2026-12-02','2026-12-08',['2026-11-25','2026-12-01'],$dailyNow,true);
+data_check(!$capQuality['impressions'],'Provider cap blocks page comparison');
+$privateQuery=$find[0];$privateQuery['query']='=PRIVATE_QUERY_SENTINEL';$privateQuery['related']=['/private-sentinel/'=>123];
+$privacyExport=analytics_opportunity_export_rows(['rows'=>[$privateQuery],'counts'=>['high'=>1]],[],'2026-12-02','2026-12-08');
+data_check(!str_contains(json_encode($privacyExport),'PRIVATE_QUERY_SENTINEL')&&!str_contains(json_encode($privacyExport),'private-sentinel'),'Opportunity export excludes raw queries and related page paths');
+foreach(['=1+1',' +1','-1','@SUM(1,2)',"\tunsafe"] as $cell)data_check(analytics_export_cell($cell)[0]==="'",'Common CSV escaping covers formula/control prefixes');
+echo "PASS: H-C daily timezone and freshness, page cap, opportunity CSV privacy and escaping\n";
