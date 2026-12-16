@@ -148,7 +148,8 @@ function overview_insight_pairs(?array $section,?array $report,array $range,stri
         if(!is_numeric($x)||!is_numeric($y))return null;
         $a+=(float)$x;$b+=(float)$y;$n++;
     }
-    return $n?['current'=>$a,'previous'=>$b,'days'=>$n]:null;
+    if(!$n||!isset($report['comparison_as_of'])||!analytics_daily_pair_quality($report['summary'],$report['previous'],$report['source'],array_slice($dates,0,$n),array_slice($old,0,$n),new DateTimeImmutable('@'.$report['comparison_as_of'])))return null;
+    return ['current'=>$a,'previous'=>$b,'days'=>$n];
 }
 function overview_insight_change(?array $pairs,float $minimum=0): ?string {
     if(!$pairs||$pairs['previous']<$minimum)return null;
@@ -172,7 +173,7 @@ function render_overview_insights(array $overview): void {
     $coverage=$data['missing']??['Saved insight reports unavailable'];
     if(!$gsc||($gsc['summary']['data']??0)<($gsc['summary']['days']??$range['days']))$coverage[]='Google daily coverage incomplete';
     if(!$googleAi||($googleAi['summary']['data']??0)<($googleAi['summary']['days']??$range['days']))$coverage[]='Google AI daily coverage incomplete or disabled';
-    if(!$clicks||!$imp)$coverage[]='Settled search comparison unavailable';
+    if(!$clicks||!$imp)$coverage[]='Settled search comparison unavailable (refresh dates if collected too early)';
     $findings=[];
     if(($counts['high']??0)>0)$findings[]=['text'=>$counts['high'].' high-priority opportunities · '.overview_insight_dates($anchor),'href'=>overview_insight_link('opportunities',$range,$anchor,['opp_priority'=>'high'])];
     foreach([['Sessions','ga4','sessions',100,'overview'],['Google clicks','gsc','clicks',20,'search'],['Google impressions','gsc','impressions',200,'search']] as [$label,$source,$metric,$min,$section]){

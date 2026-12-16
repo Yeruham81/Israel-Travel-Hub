@@ -100,7 +100,7 @@ function analytics_group_format(string $key,mixed $value): string {
 function analytics_group_delta(string $key,?float $a,?float $b,bool $comparable): ?string {
     if (!$comparable||$a===null||$b===null||$key==='pages') return null;
     if ($key==='position') {
-        $v=$a-$b;return ($v>0?'+':'').number_format($v,1,'.','').' pos';
+        return analytics_position_delta((string)$a,(string)$b);
     }
     return analytics_overview_delta((string)$a,(string)$b,in_array($key,['engagement','share','ctr'],true));
 }

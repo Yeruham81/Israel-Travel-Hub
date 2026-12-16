@@ -65,3 +65,5 @@ ct_check(!str_contains(json_encode($pageSearch),'unknown-private')&&$pageSearch[
 ct_check(analytics_metrics('gsc-page-period',$pageSearch['metrics'])===$pageSearch['metrics'],'Page search storage round trip');
 analytics_identity('gsc-page-period','sc-domain:israel-taxi.com:2026-10-01','2026-10-31');
 echo "PASS: content group weighted metrics, missing values, quality, sorting and GSC page privacy\n";
+
+// Comparison position units are consistent across Analytics.

@@ -38,6 +38,7 @@ function overview_settled_delta(?array $section,?array $report,array $range,stri
         $days++;
     }
     if(!$days) return null;
+    if(in_array($report['source'],['ga4','gsc','gsc-ai'],true)&&(!isset($report['comparison_as_of'])||!analytics_daily_pair_quality($report['summary'],$report['previous'],$report['source'],array_slice($current,0,$days),array_slice($prior,0,$days),new DateTimeImmutable('@'.$report['comparison_as_of']))))return null;
     $delta=analytics_overview_delta($a,$b);
     return $delta===null?null:['value'=>$delta,'days'=>$days];
 }

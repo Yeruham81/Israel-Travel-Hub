@@ -67,7 +67,7 @@ function analytics_dashboard_label(string $source,string $property): string {
 
 // Exact sums for decimal currency and counts. No floating-point monetary math.
 // Only impression-weighted search position uses floating point (provider metric).
-function analytics_dashboard_summary(string $source,array $rows,int $expected): array {
+function analytics_dashboard_summary(string $source,array $rows,int $expected,bool $isolateInvalid=false): array {
     $out=['days'=>$expected,'data'=>0,'empty'=>0,'missing'=>$expected,'totals'=>[],'currencies'=>[],
         'daily'=>[],'collected'=>[],'latest_date'=>null,'latest_metrics'=>null,'timezones'=>[]];
     $weighted=0.0; $impressions=0.0;
@@ -76,7 +76,8 @@ function analytics_dashboard_summary(string $source,array $rows,int $expected): 
         $out['timezones'][$row['source_timezone']]=true;
         if ($row['status']==='empty') { $out['empty']++; continue; }
         if ($row['status']!=='data') throw new RuntimeException('invalid_metrics');
-        $m=analytics_metrics($source,json_decode((string)$row['metrics_json'],true,32,JSON_THROW_ON_ERROR));
+        try{$m=analytics_metrics($source,json_decode((string)$row['metrics_json'],true,32,JSON_THROW_ON_ERROR));}
+        catch(\Throwable $e){if(!$isolateInvalid)throw $e;error_log('ITH analytics invalid daily snapshot: '.$source);continue;}
         $out['data']++;
         $out['daily'][$day]=$m;
         if(isset($row['collected_at']))$out['collected'][$day]=$row['collected_at'];
@@ -128,7 +129,7 @@ function analytics_dashboard_load(PDO $pdo,array $sources,string $from,string $t
         $end=min($to,$now->setTimezone(analytics_zone($source))->format('Y-m-d'));
         $days=$end<$eligibleFrom?0:((new DateTimeImmutable($eligibleFrom,new DateTimeZone('UTC')))->diff(new DateTimeImmutable($end,new DateTimeZone('UTC')))->days+1);
         $q->execute([$source,$property,$eligibleFrom,$end]);
-        $summary=analytics_dashboard_summary($source,$q->fetchAll(PDO::FETCH_ASSOC),$days);
+        $summary=analytics_dashboard_summary($source,$q->fetchAll(PDO::FETCH_ASSOC),$days,true);
         $last->execute([$source,$property]);
         $success->execute([$source,$property]);
         $out[]=['source'=>$source,'property'=>$property,'label'=>analytics_dashboard_label($source,$property),

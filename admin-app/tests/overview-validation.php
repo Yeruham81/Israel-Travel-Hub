@@ -69,7 +69,8 @@ foreach($dates as $i=>$day) {
 }
 $report=['source'=>'ga4','label'=>'Google Analytics 4',
     'summary'=>['days'=>7,'data'=>6,'totals'=>['sessions'=>'100','screenPageViews'=>'180'],'daily'=>$daily],
-    'previous'=>['daily'=>$old],'settled_through'=>$dates[3]];
+    'previous'=>['daily'=>$old,'timezones'=>['Asia/Jerusalem'=>true],'collected'=>array_fill_keys($previous,$now->format('Y-m-d H:i:s'))],'settled_through'=>$dates[3],'comparison_as_of'=>$now->getTimestamp()];
+$report['summary']['timezones']=['Asia/Jerusalem'=>true];$report['summary']['collected']=array_fill_keys($dates,$now->format('Y-m-d H:i:s'));
 // Today's date and one other recent date are missing, but settled days are complete.
 unset($report['summary']['daily'][$dates[5]],$report['summary']['daily'][$dates[6]]);
 $report['summary']['data']=5;$report['summary']['totals']=['sessions'=>'80','screenPageViews'=>'150'];
