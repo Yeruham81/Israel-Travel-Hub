@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { refreshAnalyticsChoice, trackPageView } from "@/lib/analytics";
+import { clarityEligible, refreshClarityChoice } from "@/lib/clarity";
 import { useCookieConsent } from "@/hooks/use-cookie-consent";
 import { recordConsentChoice, type ConsentAction } from "@/lib/consent-ledger";
 import {
@@ -41,17 +42,20 @@ export function Analytics() {
   useEffect(() => {
     refreshAnalyticsChoice();
     trackPageView(path, document.title);
+    refreshClarityChoice();
   }, [path, consent]);
 
   function choose(categories: CookieCategories, action: ConsentAction) {
     const previous = getCookieConsent();
     const expired = !previous && hasExpiredCookieChoice();
-    saveCookieConsent(categories);
+    saveCookieConsent(categories, true);
     recordConsentChoice(categories, action, previous, expired);
     setOpened(false);
     setCustomize(false);
   }
-  if (!ready || (consent && !opened)) return null;
+  const needsClarityNotice =
+    clarityEligible() && consent?.categories.analytics === true && !consent.clarityNotice;
+  if (!ready || (consent && !opened && !needsClarityNotice)) return null;
   const buttonClass =
     "min-h-11 rounded-lg border border-primary bg-card px-3 py-2.5 text-sm font-semibold text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2";
   const acceptAllClass =
@@ -68,7 +72,7 @@ export function Analytics() {
       </h2>
       <p id="cookie-preferences-description" className="mt-2 text-sm leading-relaxed">
         This website uses cookies and similar technologies to improve your browsing experience,
-        analyze traffic and enable optional features.{" "}
+        analyze traffic (including masked session recordings and heatmaps with Microsoft Clarity) and enable optional features.{" "}
         <Link
           to="/privacy-policy/"
           hash="analytics-advertising"
