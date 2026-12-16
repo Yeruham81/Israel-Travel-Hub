@@ -5,6 +5,7 @@ if (PHP_SAPI!=='cli') { http_response_code(404); exit; }
 require dirname(__DIR__).'/src/Core.php';
 require dirname(__DIR__).'/src/AnalyticsScheduler.php';
 require_once dirname(__DIR__).'/src/JobMonitor.php';
+require_once dirname(__DIR__).'/src/AnalyticsClarity.php';
 ini_set('display_errors','0');
 umask(0077);
 $lock=null;
@@ -42,10 +43,17 @@ try {
         return analytics_http($url,$headers,$body);
     });
     $log=static function(string $line): void { fwrite(STDOUT,gmdate('c').' '.$line."\n"); };
+    $clarity=['status'=>'disabled','data'=>0,'empty'=>0,'failed'=>0,'deferred'=>0];
+    try {
+        $clarity=clarity_collect(dirname(__DIR__),time(),
+            static fn($url,$headers,$body)=>analytics_http($url,$headers,$body,8),$canStart);
+    } catch (\Throwable $e) { $clarity=['status'=>'failed','data'=>0,'empty'=>0,'failed'=>1,'deferred'=>0]; }
+    $log('Clarity: '.json_encode($clarity,JSON_THROW_ON_ERROR));
     $result=analytics_schedule_run($due,
         static fn(array $j): string=>analytics_collect($pdo,$j['source'],$j['property'],$j['day'],$http)['status'],
         $canStart,$log);
     $log('Analytics '.($manual?'manual refresh':'scheduled batch').': '.json_encode($result,JSON_THROW_ON_ERROR));
+    foreach (['data','empty','failed','deferred'] as $key) $result[$key]+=$clarity[$key];
     job_finish($run,$result['failed']?($result['data']||$result['empty']?'partial':'failure'):'success',$result);
     if ($result['failed']) $exitCode=1;
 } catch (\Throwable $error) {

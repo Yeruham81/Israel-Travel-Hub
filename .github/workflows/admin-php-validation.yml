@@ -54,6 +54,7 @@ jobs:
           php admin-app/tests/analytics-content-validation.php
           php admin-app/tests/analytics-search-validation.php
           php admin-app/tests/analytics-data-validation.php
+          php admin-app/tests/analytics-clarity-validation.php
           php admin-app/tests/affiliate-detail-validation.php
           php admin-app/tests/affiliate-overview-validation.php
           php admin-app/tests/affiliate-partners-validation.php

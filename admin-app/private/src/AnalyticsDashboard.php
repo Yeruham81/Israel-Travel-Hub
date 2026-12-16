@@ -11,6 +11,7 @@ require_once __DIR__.'/AnalyticsScheduler.php';
 require_once __DIR__.'/AnalyticsCharts.php';
 require_once __DIR__.'/AnalyticsOverview.php';
 require_once __DIR__.'/AnalyticsData.php';
+require_once __DIR__.'/AnalyticsClarity.php';
 require_once __DIR__.'/AnalyticsOpportunities.php';
 require_once __DIR__.'/AffiliateOverview.php';
 require_once __DIR__.'/AffiliatePartners.php';
@@ -224,7 +225,8 @@ function render_reporting_module(array $user,string $module,?array $sources=null
     $options=$affiliate?affiliate_overview_options($_GET):analytics_overview_options($_GET);
     $compare=$affiliate?affiliate_overview_compare($from,$to,$options['compare']):analytics_overview_compare($from,$to,$options['compare']);
     if ($affiliate): ?><nav class="analytics-section-nav" aria-label="Affiliate sections"><?php foreach (['overview'=>'Overview','partners'=>'Partners','pages'=>'Pages & Categories','links'=>'Links & Widgets','transactions'=>'Transactions','finance'=>'Finance','data'=>'Data status'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
-    if (!$affiliate): ?><nav class="analytics-section-nav" aria-label="Analytics sections"><?php foreach (['overview'=>'Overview','acquisition'=>'Acquisition','audience'=>'Audience','content'=>'Content','conversions'=>'Conversions','search'=>'Search & AI','queries'=>'Search Queries','opportunities'=>'Opportunities','data'=>'Data status'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
+    if (!$affiliate): ?><nav class="analytics-section-nav" aria-label="Analytics sections"><?php foreach (['overview'=>'Overview','acquisition'=>'Acquisition','audience'=>'Audience','content'=>'Content','conversions'=>'Conversions','search'=>'Search & AI','queries'=>'Search Queries','opportunities'=>'Opportunities','clarity'=>'Clarity','data'=>'Data status'] as $key=>$label): ?><a class="<?=$options['section']===$key?'selected':''?>" <?=$options['section']===$key?'aria-current="page"':''?> href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$from,'to'=>$to,'section'=>$key]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
+    if (!$affiliate&&$options['section']==='clarity') { render_analytics_clarity(dirname(__DIR__));return; }
     if (!$affiliate): ?><nav class="analytics-presets" aria-label="Reporting period"><?php foreach (analytics_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'analytics','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     if ($affiliate): ?><nav class="analytics-presets" aria-label="Affiliate reporting period"><?php foreach (affiliate_overview_presets($now) as $label=>[$a,$b]): ?><a class="<?=($a===$from&&$b===$to)?'selected':''?>" href="/admin/?<?=escape(http_build_query(['page'=>'affiliate','from'=>$a,'to'=>$b]+$options))?>"><?=escape($label)?></a><?php endforeach; ?></nav><?php endif;
     ?><div class="report-toolbar">

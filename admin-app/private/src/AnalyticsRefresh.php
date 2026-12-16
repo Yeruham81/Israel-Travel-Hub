@@ -97,6 +97,22 @@ function analytics_refresh_action(array $user): never {
         redirect($module);
     }
     try {
+        if ($module==='analytics'&&$params['section']==='clarity'&&($_POST['refresh_clarity']??null)==='1') {
+            $root=dirname(__DIR__);
+            $lock=analytics_schedule_lock($root.'/analytics-batch.lock');
+            if ($lock===null) { notice('Another collection is running.','error');redirect($module,$params); }
+            try {
+                $deadline=hrtime(true)+25000000000;
+                $result=clarity_collect($root,time(),
+                    static fn($url,$headers,$body)=>analytics_http($url,$headers,$body,7),
+                    static fn()=>hrtime(true)+8000000000<$deadline);
+            } finally { flock($lock,LOCK_UN);fclose($lock); }
+            audit_best_effort((int)$user['id'],'refresh_result',$module,null,$result);
+            if ($result['status']==='disabled') notice('Clarity is not configured.','error');
+            elseif (!$result['data']&&!$result['empty']&&!$result['failed']&&!$result['deferred']) notice('Clarity was already attempted in this collection window.','success');
+            else notice(sprintf('Clarity: %d data, %d empty, %d failed, %d deferred.',$result['data'],$result['empty'],$result['failed'],$result['deferred']),$result['failed']||$result['deferred']?'error':'success');
+            redirect($module,$params);
+        }
         $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
         audit((int)$user['id'],'refresh_requested',$module);
         if ($module==='analytics'&&(($_POST['refresh_period']??null)==='1'||($_POST['refresh_acquisition']??null)==='1'||($_POST['refresh_content']??null)==='1'||($_POST['refresh_ai']??null)==='1'||isset($_POST['period_kind']))) {

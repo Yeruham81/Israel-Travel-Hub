@@ -10,7 +10,7 @@ use RuntimeException;
 // Date controls are scoped to Analytics, not the shared affiliate module.
 function analytics_overview_options(array $query): array {
     $pick=static fn(string $key,array $allowed,string $default): string=>in_array($query[$key]??null,$allowed,true)?$query[$key]:$default;
-    return ['section'=>$pick('section',['overview','acquisition','audience','content','conversions','search','queries','opportunities','data'],'overview'),'compare'=>$pick('compare',['previous','year','none'],'previous'),
+    return ['section'=>$pick('section',['overview','acquisition','audience','content','conversions','search','queries','opportunities','clarity','data'],'overview'),'compare'=>$pick('compare',['previous','year','none'],'previous'),
         'metric'=>$pick('metric',['sessions','screenPageViews','activeUsers','generate_lead','enquiries'],'sessions'),
         'grain'=>$pick('grain',['day','week','month'],'day'),
         'average'=>$pick('average',['0','1'],'0')];
