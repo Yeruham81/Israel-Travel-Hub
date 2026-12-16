@@ -79,6 +79,49 @@ function analytics_period_read(PDO $pdo,string $property,string $from,string $to
     unset($row['metrics_json']);
     return $row;
 }
+
+// A saved report does not become finalized merely because the calendar advances.
+// UTC storage timestamps are compared in the actual provider reporting timezone.
+function analytics_period_settled(?array $period,string $end,DateTimeImmutable $now,string $kind): bool {
+    if(($period['status']??null)!=='data'||!is_string($period['collected_at']??null)||!is_string($period['source_timezone']??null))return false;
+    try {
+        $zone=new DateTimeZone($period['source_timezone']);
+        $stamp=new DateTimeImmutable($period['collected_at'],new DateTimeZone('UTC'));
+        $lag=str_starts_with($kind,'gsc-')?4:3;
+        $ready=(new DateTimeImmutable($end,$zone))->modify('+'.$lag.' days')->setTime(0,0);
+        return $stamp>=$ready&&$stamp<=$now->modify('+60 seconds')&&$now>=$ready;
+    } catch(\Throwable $e){return false;}
+}
+function analytics_period_pair_settled(?array $current,?array $prior,string $end,?array $compare,DateTimeImmutable $now,string $kind): bool {
+    if(!$compare||($current['source_timezone']??null)!==($prior['source_timezone']??null))return false;
+    return analytics_period_settled($current,$end,$now,$kind)&&analytics_period_settled($prior,$compare[1],$now,$kind);
+}
+// Keep strict reads for collection and Data status; isolate corrupted cached
+// reports in read-only UI components without changing or deleting stored data.
+function analytics_period_ui_read(PDO $pdo,string $property,string $from,string $to,string $kind='ga4-period'): ?array {
+    try{return analytics_period_read($pdo,$property,$from,$to,$kind);}
+    catch(\Throwable $e){error_log('ITH analytics saved report unavailable: '.$kind);return null;}
+}
+function analytics_daily_pair_quality(?array $a,?array $b,string $source,array $dates,array $priorDates,DateTimeImmutable $now): bool {
+    if(!$a||!$b||count($dates)!==count($priorDates)||!$dates)return false;
+    $zones=array_keys($a['timezones']??[]);$oldZones=array_keys($b['timezones']??[]);
+    if(count($zones)!==1||$zones!==$oldZones)return false;
+    $kind=in_array($source,['gsc','gsc-ai'],true)?'gsc-daily':'daily';
+    foreach($dates as $i=>$d){
+        $x=['status'=>'data','source_timezone'=>$zones[0],'collected_at'=>$a['collected'][$d]??null];
+        $y=['status'=>'data','source_timezone'=>$zones[0],'collected_at'=>$b['collected'][$priorDates[$i]]??null];
+        if(!analytics_period_settled($x,$d,$now,$kind)||!analytics_period_settled($y,$priorDates[$i],$now,$kind))return false;
+    }
+    return true;
+}
+function analytics_daily_entries_comparable(?array $a,?array $b,array $dates,?array $compare,DateTimeImmutable $now): bool {
+    if(!$compare||!$a||!$b||$a['source']!==$b['source'])return false;
+    return analytics_overview_complete($a,count($dates))&&analytics_overview_complete($b,count($dates))&&analytics_daily_pair_quality($a['summary'],$b['summary'],$a['source'],$dates,analytics_chart_dates($compare[0],$compare[1]),$now);
+}
+function analytics_position_delta(?string $a,?string $b): ?string {
+    $v=analytics_overview_delta($a,$b,true);return $v===null?null:str_replace(' pp',' positions',$v);
+}
+
 function analytics_period_collect(PDO $pdo,string $property,string $from,string $to,string $token,callable $http,string $kind='ga4-period'): string {
     if (!analytics_period_supported($kind)) throw new RuntimeException('unsupported_source');
     $key=analytics_period_key($property,$from,$to,$kind);
@@ -238,16 +281,16 @@ function render_analytics_overview(PDO $pdo,array $entries,array $previous,array
     $dates=analytics_chart_dates($from,$to);$n=count($dates);
     $ga=analytics_overview_entry($entries,'ga4');$old=analytics_overview_entry($previous,'ga4');
     $property=null;foreach ($allSources as [$s,$p]) if ($s==='ga4-detail') $property=$p;
-    $period=$property!==null?analytics_period_read($pdo,$property,$from,$to):null;
-    $prior=$property!==null&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1]):null;
+    $period=$property!==null?analytics_period_ui_read($pdo,$property,$from,$to):null;
+    $prior=$property!==null&&$compare?analytics_period_ui_read($pdo,$property,$compare[0],$compare[1]):null;
     $m=analytics_overview_period_metrics($period);$p=analytics_overview_period_metrics($prior);
     $actual=analytics_overview_enquiries($pdo,$from,$to);
     $today=$now->setTimezone(new DateTimeZone('Asia/Jerusalem'))->format('Y-m-d');
     $provisional=$to>=(new DateTimeImmutable($today))->modify('-2 days')->format('Y-m-d');
-    $periodComparable=$compare&&!$provisional&&analytics_overview_quality($period)&&analytics_overview_quality($prior);
+    $periodComparable=analytics_period_pair_settled($period,$prior,$to,$compare,$now,'ga4-period')&&analytics_overview_quality($period)&&analytics_overview_quality($prior);
     ?><section class="analytics-overview"><div class="panel-heading"><h2>Performance overview</h2></div>
     <?php if ($compare): ?><p class="small-muted">Comparison: <?=escape(admin_date($compare[0]).' – '.admin_date($compare[1]))?> · <?=escape((string)$n)?> calendar days</p><?php endif; ?>
-    <?php if ($provisional): ?><p class="small-muted">Recent reports may change; comparison percentages are withheld until the period is settled.</p><?php endif; ?>
+    <?php if ($provisional): ?><p class="small-muted">Recent reports may change; comparisons require matching timezones and reports collected after settlement.</p><?php endif; ?>
     <div class="report-kpis"><?php
     $labels=['activeUsers'=>'Active users','newUsers'=>'New users','sessions'=>'Sessions','screenPageViews'=>'Page views',
         'viewsPerSession'=>'Views / session','engagementRate'=>'Engagement rate','engagementPerUser'=>'Avg. engagement / active user',
@@ -261,7 +304,7 @@ function render_analytics_overview(PDO $pdo,array $entries,array $previous,array
             $value=analytics_overview_total($ga,$key);
             if ($value!==null) {
                 $hint=($ga['summary']['data']??0).'/'.$n.' days with data';
-                if ($compare&&!$provisional&&analytics_overview_complete($ga,$n)&&analytics_overview_complete($old,$n))
+                if (analytics_daily_entries_comparable($ga,$old,$dates,$compare,$now))
                     $delta=analytics_overview_delta($value,analytics_overview_total($old,$key));
             }
         }
@@ -307,9 +350,9 @@ function render_analytics_overview(PDO $pdo,array $entries,array $previous,array
         $other=analytics_overview_entry($previous,$entry['source']);
         foreach (analytics_dashboard_metrics($entry['source']) as $key=>$label) {
             $value=analytics_overview_total($entry,$key);$delta=null;
-            if ($compare&&!$provisional&&analytics_overview_complete($entry,$n)&&analytics_overview_complete($other,$n)) {
+            if (analytics_daily_entries_comparable($entry,$other,$dates,$compare,$now)) {
                 $prev=analytics_overview_total($other,$key);
-                $delta=$key==='ctr'?analytics_overview_delta($value===null?null:rtrim($value,'%'),$prev===null?null:rtrim($prev,'%'),true):analytics_overview_delta($value,$prev);
+                $delta=$key==='ctr'?analytics_overview_delta($value===null?null:rtrim($value,'%'),$prev===null?null:rtrim($prev,'%'),true):($key==='position'?analytics_position_delta($value,$prev):analytics_overview_delta($value,$prev));
             }
             ?><div class="report-kpi"><div class="kpi-source"><?=escape($entry['label'])?></div><div class="kpi-label"><?=escape($label)?></div><strong class="kpi-number"><?=escape(analytics_dashboard_number($value))?></strong><?php if ($delta!==null): ?><span class="analytics-delta"><?=escape($delta)?></span><?php endif; ?><span class="kpi-coverage"><?=escape((string)$entry['summary']['data'])?>/<?=escape((string)$n)?> days with data</span></div><?php
         }

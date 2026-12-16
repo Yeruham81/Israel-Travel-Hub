@@ -119,6 +119,22 @@ function analytics_opportunity_read(PDO $pdo,array $sources,string $kind,string 
     try { return analytics_period_read($pdo,$property,$from,$to,$kind); }
     catch (\Throwable $e) { error_log('ITH opportunity report unavailable: '.$kind);return null; }
 }
+
+// Single evidence model used by both Analytics and the main Overview.
+function analytics_opportunity_evaluate(array $paths,?array $search,?array $prior,?array $queries,?array $ga,?array $index,?array $reviews,string $to,?array $compare,DateTimeImmutable $now): array {
+    $searchRows=$search['metrics']['reports']['searchPages']??null;$oldRows=$prior['metrics']['reports']['searchPages']??null;
+    $queryRows=$queries['metrics']['reports']['queryPages']??null;$landing=$ga['metrics']['reports']['landing']??null;
+    $settled=analytics_period_pair_settled($search,$prior,$to,$compare,$now,'gsc-page-period');
+    $landingUsable=analytics_period_settled($ga,$to,$now,'ga4-content-period');
+    $freshIndex=false;
+    foreach($index['rows']??[] as $p=>$r)if(isset($paths[$p])&&($r['checked_at']??0)>=$now->getTimestamp()-7*86400&&$r['checked_at']<=$now->getTimestamp()+60&&in_array(seo_index_status($r),['indexed','error','excluded'],true)){$freshIndex=true;break;}
+    $known=(bool)$paths&&(!empty($searchRows['rows'])||!empty($queryRows['rows'])||($landingUsable&&!empty($landing['rows']))||$freshIndex||!empty($reviews));
+    $rows=analytics_opportunity_find($paths,$searchRows,$oldRows,$queryRows,$landingUsable?$landing:null,$index['rows']??null,$reviews,$now,$settled);
+    $counts=$known?array_fill_keys(['high','medium','low'],0):null;
+    foreach($rows as $r)if($counts!==null)$counts[$r['priority']]++;
+    return compact('rows','counts','settled','landingUsable','searchRows','oldRows','known');
+}
+
 function render_analytics_opportunities(PDO $pdo,array $sources,string $from,string $to,?array $compare,DateTimeImmutable $now): void {
     $paths=analytics_content_paths();$private=dirname(__DIR__);
     $search=analytics_opportunity_read($pdo,$sources,'gsc-page-period',$from,$to);
@@ -127,30 +143,24 @@ function render_analytics_opportunities(PDO $pdo,array $sources,string $from,str
     $ga=analytics_opportunity_read($pdo,$sources,'ga4-content-period',$from,$to);
     $index=seo_index_cache_read($private);$reviews=null;
     try { $reviews=content_load_rows($private,seo_webroot()); } catch (\Throwable $e) {}
-    // Google final data can lag. Compare only sufficiently settled equal-date ranges.
-    $cutoff=$now->setTimezone(new \DateTimeZone('America/Los_Angeles'))->modify('-4 days')->format('Y-m-d');
-    $settled=$compare!==null&&$to<=$cutoff&&$compare[1]<=$cutoff;
-    $searchRows=$search['metrics']['reports']['searchPages']??null;$oldRows=$prior['metrics']['reports']['searchPages']??null;
-    $landing=$ga['metrics']['reports']['landing']??null;
-    // Do not compare partial/provisional GA4 engagement samples.
-    $landingUsable=$to<=$now->setTimezone(new \DateTimeZone('Asia/Jerusalem'))->modify('-3 days')->format('Y-m-d');
-    $rows=analytics_opportunity_find($paths,$searchRows,$oldRows,$queries['metrics']['reports']['queryPages']??null,$landingUsable?$landing:null,$index['rows']??null,$reviews,$now,$settled);
+    $assessment=analytics_opportunity_evaluate($paths,$search,$prior,$queries,$ga,$index,$reviews,$to,$compare,$now);
+    $rows=$assessment['rows'];$settled=$assessment['settled'];$landingUsable=$assessment['landingUsable'];$searchRows=$assessment['searchRows'];$oldRows=$assessment['oldRows'];
     $types=analytics_opportunity_types();$categories=seo_categories(array_keys($paths));$priority=['high'=>'High','medium'=>'Medium','low'=>'Low'];
     $filters=[];
     foreach (['category'=>$categories,'type'=>$types,'priority'=>$priority] as $k=>$allowed) {
         $v=$_GET['opp_'.$k]??'';$filters[$k]=is_string($v)&&isset($allowed[$v])?$v:'';
     }
-    $matched=analytics_opportunity_filter($rows,$filters);$counts=array_count_values(array_column($rows,'priority'));
+    $matched=analytics_opportunity_filter($rows,$filters);$counts=$assessment['counts'];
     $base=['page'=>'analytics','from'=>$from,'to'=>$to]+analytics_overview_options($_GET);
     $page=is_string($_GET['opp_page']??null)&&preg_match('/^[1-9][0-9]{0,4}$/D',$_GET['opp_page'])?(int)$_GET['opp_page']:1;
     $last=max(1,(int)ceil(count($matched)/50));$page=min($page,$last);
     $nav=static fn(int $p): string=>'/admin/?'.http_build_query($base+['opp_category'=>$filters['category'],'opp_type'=>$filters['type'],'opp_priority'=>$filters['priority'],'opp_page'=>$p]);
     ?><section class="panel analytics-breakdown"><div class="panel-heading"><h2>Content &amp; SEO opportunities</h2><a href="/admin/?page=analytics&amp;section=data">Data status</a></div>
     <p class="small-muted">Rule-based review suggestions, not confirmed faults or forecasts. Counts are findings, not unique pages. Google search uses returned page rows; query coverage and overlap use returned query-page pairs only. No automatic content changes.</p>
-    <div class="report-kpis"><?php foreach (['Total opportunities'=>count($rows),'High priority'=>$counts['high']??0,'Medium priority'=>$counts['medium']??0,'Low priority'=>$counts['low']??0] as $label=>$n): ?><div class="report-kpi"><span class="kpi-label"><?=escape($label)?></span><strong class="kpi-number"><?=escape((string)$n)?></strong></div><?php endforeach; ?></div>
+    <div class="report-kpis"><?php foreach (['Total opportunities'=>$counts===null?null:count($rows),'High priority'=>$counts['high']??null,'Medium priority'=>$counts['medium']??null,'Low priority'=>$counts['low']??null] as $label=>$n): ?><div class="report-kpi"><span class="kpi-label"><?=escape($label)?></span><strong class="kpi-number"><?=escape($n===null?'—':(string)$n)?></strong></div><?php endforeach; ?></div>
     <details class="analytics-daily"><summary>Data coverage &amp; screening rules</summary>
     <p class="small-muted">Search pages: <?=escape(analytics_data_quality($search,'gsc-page-period'))?> · Query pages: <?=escape(analytics_data_quality($queries,'gsc-query-pages-period'))?> · GA4 content: <?=escape(analytics_data_quality($ga,'ga4-content-period'))?> · Index cache: <?=$index===null?'Unavailable':'Available; checks older than 7 days excluded'?> · Content review dates: <?=$reviews===null?'Unavailable':'Available'?>.</p>
-    <p class="small-muted">Decline comparison: <?=escape(!$settled?'Unavailable: choose a settled period and comparison.':(analytics_opportunity_gsc_comparable($searchRows,1000)&&analytics_opportunity_gsc_comparable($oldRows,1000)?'Matched rows only.':'Unavailable: incomplete, capped or missing report.'))?> GA4 engagement: <?=$landingUsable?'Settled dates; adequate category peer sample required.':'Choose a settled period.'?> Search findings use available finalized rows even when the selected range includes recent dates; missing rows never mean zero.</p>
+    <p class="small-muted">Decline comparison: <?=escape(!$settled?'Unavailable: choose a settled period and refresh both reports after settlement; matching timezones required.':(analytics_opportunity_gsc_comparable($searchRows,1000)&&analytics_opportunity_gsc_comparable($oldRows,1000)?'Matched rows only.':'Unavailable: incomplete, capped or missing report.'))?> GA4 engagement: <?=$landingUsable?'Settled dates; adequate category peer sample required.':'Choose a settled period and refresh content after settlement.'?> Search findings use available finalized rows even when the selected range includes recent dates; missing rows never mean zero.</p>
     <p class="small-muted">Initial cutoffs: CTR &lt;3% at positions 1–3 or &lt;1% at positions above 3–10, at least 200 impressions; ranking positions 4–20 and 150 impressions; decline at least 25%, 20 prior clicks and 10 lost clicks; query coverage at least 100 impressions, position 8–30 and CTR &lt;2%; overlap at least 150 reported qualifying impressions, two pages with at least 50 impressions and 20% each; engagement 50 sessions and 15 percentage points below other category pages with at least 100 sessions across two peers; review over 180 days or no recorded review. These are configurable-in-code editorial screening thresholds, not industry standards.</p></details>
     <?php if (!$paths): ?><p class="report-no-data">Current sitemap unavailable. Findings cannot be attributed to pages.</p><?php endif; ?>
     <form method="get" action="/admin/" class="analytics-filters"><?php foreach ($base as $k=>$v): ?><input type="hidden" name="<?=escape($k)?>" value="<?=escape($v)?>"><?php endforeach; ?>

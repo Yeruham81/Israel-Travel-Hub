@@ -117,7 +117,7 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
             $entry=analytics_dashboard_load(db(),[$pair],$from,$to,$now)[0];
             $summary=$entry['summary'];
             $prior=null;
-            $settled=$now->setTimezone(analytics_zone($pair[0]))->setTime(0,0)->modify('-3 days')->format('Y-m-d');
+            $settled=$now->setTimezone(analytics_zone($pair[0]))->setTime(0,0)->modify(in_array($pair[0],['gsc','gsc-ai'],true)?'-4 days':'-3 days')->format('Y-m-d');
             $priorAllowed=in_array($pair[0],['ga4','gsc','gsc-ai','tp-stats'],true)&&$range['from']<=$settled
                 &&($module!=='affiliate'||$range['prior_from']>=ANALYTICS_START);
             if($priorAllowed) {
@@ -130,7 +130,7 @@ function overview_reporting(string $module,array $range,DateTimeImmutable $now):
             $state=$summary['data']===0?'unknown':(($summary['data']<$range['days'])?'partial':'available');
             return overview_result($state,['source'=>$entry['source'],'label'=>$entry['label'],
                 'summary'=>$summary,'previous'=>$prior,'last_success'=>$entry['last_success'],
-                'settled_through'=>$settled]);
+                'settled_through'=>$settled,'comparison_as_of'=>$now->getTimestamp()]);
         })+['source'=>$pair[0]];
     }
     $states=array_column($reports,'state');

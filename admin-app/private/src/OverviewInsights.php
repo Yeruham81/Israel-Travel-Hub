@@ -18,7 +18,19 @@ function overview_insight_saved(PDO $pdo,array $sources,string $kind,string $fro
         analytics_period_key($property,$from,$to,$kind);
         $q=$pdo->prepare('SELECT property_key,report_date FROM admin_analytics_daily WHERE source=? AND property_key LIKE ? AND report_date<=? ORDER BY report_date DESC,collected_at DESC,property_key DESC LIMIT 25');
         $q->execute([$kind,$property.':%',$to]);
-        foreach($q->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        $candidates=$q->fetchAll(PDO::FETCH_ASSOC);
+        $requestedDays=(new DateTimeImmutable($from))->diff(new DateTimeImmutable($to))->days;
+        $latest=$candidates[0]['report_date']??null;
+        if($latest!==null){
+            $floor=(new DateTimeImmutable($latest))->modify('-14 days')->format('Y-m-d');
+            usort($candidates,static function($a,$b)use($floor,$requestedDays){
+                $recentA=$a['report_date']>=$floor;$recentB=$b['report_date']>=$floor;
+                if($recentA!==$recentB)return $recentB<=>$recentA;
+                if($recentA){try{$da=abs((new DateTimeImmutable(substr($a['property_key'],-10)))->diff(new DateTimeImmutable($a['report_date']))->days-$requestedDays);$db=abs((new DateTimeImmutable(substr($b['property_key'],-10)))->diff(new DateTimeImmutable($b['report_date']))->days-$requestedDays);if($da!==$db)return $da<=>$db;}catch(\Throwable $e){}}
+                return strcmp($b['report_date'],$a['report_date']);
+            });
+        }
+        foreach($candidates as $r) {
             $a=substr($r['property_key'],-10);$b=$r['report_date'];
             try {
                 if(analytics_period_key($property,$a,$b,$kind)!==$r['property_key'])continue;
@@ -34,7 +46,7 @@ function overview_insight_report(?array $saved,string $name): ?array {
 }
 function overview_insight_dates(?array $saved): string {
     if($saved===null)return 'No saved report';
-    return admin_date($saved['from']).' – '.admin_date($saved['to']).($saved['fallback']?' · latest saved range':' · selected range');
+    return admin_date($saved['from']).' – '.admin_date($saved['to']).($saved['fallback']?' · saved fallback range':' · selected range');
 }
 function overview_insight_link(string $section,array $range,?array $saved=null,array $extra=[]): string {
     return '/admin/?'.http_build_query(['page'=>'analytics','section'=>$section,'from'=>$saved['from']??$range['from'],'to'=>$saved['to']??$range['to'],'compare'=>'previous']+$extra);
@@ -75,7 +87,7 @@ function overview_insights_collect(array $user,array $range,DateTimeImmutable $n
         $compare=analytics_overview_compare($content['from'],$content['to'],'previous');
         if($compare){
             $old=overview_insight_saved($pdo,$sources,'ga4-content-period',$compare[0],$compare[1],false);
-            $declines=overview_insight_group_declines($viewReport,overview_insight_report($old,'pages'),$paths);
+            if(analytics_period_pair_settled($content['period'],$old['period']??null,$content['to'],$compare,$now,'ga4-content-period'))$declines=overview_insight_group_declines($viewReport,overview_insight_report($old,'pages'),$paths);
         }
     }
     $aiSaved=$saved['ga4-ai-period'];$traffic=overview_insight_report($aiSaved,'aiTraffic');
@@ -98,9 +110,8 @@ function overview_insights_collect(array $user,array $range,DateTimeImmutable $n
     $index=null;$reviews=null;$private=dirname(__DIR__);
     if(role_allows($role,'seo'))$index=seo_index_cache_read($private);
     if(role_allows($role,'content'))try{$reviews=content_load_rows($private,seo_webroot());}catch(\Throwable $e){}
-    $findings=analytics_opportunity_find($paths,$search,overview_insight_report($old,'searchPages'),$query,$landingUsable?$landing:null,$index['rows']??null,$reviews,$now,$settled);
-    $counts=array_fill_keys(['high','medium','low'],0);
-    foreach($findings as $r)$counts[$r['priority']]++;
+    $assessment=analytics_opportunity_evaluate($paths,$opp['gsc-page-period']['period']??null,$old['period']??null,$opp['gsc-query-pages-period']['period']??null,$opp['ga4-content-period']['period']??null,$index,$reviews,$anchor['to'],$compare,$now);
+    $counts=$assessment['counts'];$settled=$assessment['settled'];$landingUsable=$assessment['landingUsable'];
     $missing=[];
     if(!$paths)$missing[]='Current sitemap';
     foreach(['ga4-content-period'=>'Content pages','gsc-page-period'=>'Google search pages','gsc-query-pages-period'=>'Google query pages'] as $kind=>$label){
@@ -108,7 +119,7 @@ function overview_insights_collect(array $user,array $range,DateTimeImmutable $n
         elseif(analytics_data_quality($opp[$kind]['period'],$kind)!=='No flagged limitation')$missing[]=$label.' (limited)';
     }
     if(!$landingUsable)$missing[]='Settled landing-page engagement';
-    if($settled&&$old===null)$missing[]='Prior Google page report';
+    if(!$settled)$missing[]='Settled Google page comparison';
     if($index===null)$missing[]='Index inspection cache';
     elseif($paths){
         foreach($paths as $p=>$_)if(($index['rows'][$p]['checked_at']??0)<$now->getTimestamp()-7*86400){$missing[]='Fresh index coverage';break;}
@@ -118,7 +129,7 @@ function overview_insights_collect(array $user,array $range,DateTimeImmutable $n
     elseif($ai['limited'])$missing[]='AI referral sessions (limited)';
     if(!$viewReport)$missing[]='Content group views';
     elseif(analytics_content_limited($viewReport))$missing[]='Content group views (limited)';
-    $known=(bool)$paths&&($search!==null||$query!==null||($landingUsable&&$landing!==null)||$index!==null||$reviews!==null);
+    $known=$assessment['known'];
     return overview_result($missing?'partial':'available',['content'=>$content===null?null:array_intersect_key($content,array_flip(['from','to','fallback'])),
         'groups'=>array_slice($groups,0,3,true),'group_declines'=>array_slice($declines,0,1,true),'group_limited'=>$viewReport===null||analytics_content_limited($viewReport),
         'ai'=>$aiSaved===null?null:array_intersect_key($aiSaved,array_flip(['from','to','fallback'])),'ai_sessions'=>$aiSessions,'ai_limited'=>$ai['limited'],
@@ -137,7 +148,8 @@ function overview_insight_pairs(?array $section,?array $report,array $range,stri
         if(!is_numeric($x)||!is_numeric($y))return null;
         $a+=(float)$x;$b+=(float)$y;$n++;
     }
-    return $n?['current'=>$a,'previous'=>$b,'days'=>$n]:null;
+    if(!$n||!isset($report['comparison_as_of'])||!analytics_daily_pair_quality($report['summary'],$report['previous'],$report['source'],array_slice($dates,0,$n),array_slice($old,0,$n),new DateTimeImmutable('@'.$report['comparison_as_of'])))return null;
+    return ['current'=>$a,'previous'=>$b,'days'=>$n];
 }
 function overview_insight_change(?array $pairs,float $minimum=0): ?string {
     if(!$pairs||$pairs['previous']<$minimum)return null;
@@ -161,7 +173,7 @@ function render_overview_insights(array $overview): void {
     $coverage=$data['missing']??['Saved insight reports unavailable'];
     if(!$gsc||($gsc['summary']['data']??0)<($gsc['summary']['days']??$range['days']))$coverage[]='Google daily coverage incomplete';
     if(!$googleAi||($googleAi['summary']['data']??0)<($googleAi['summary']['days']??$range['days']))$coverage[]='Google AI daily coverage incomplete or disabled';
-    if(!$clicks||!$imp)$coverage[]='Settled search comparison unavailable';
+    if(!$clicks||!$imp)$coverage[]='Settled search comparison unavailable (refresh dates if collected too early)';
     $findings=[];
     if(($counts['high']??0)>0)$findings[]=['text'=>$counts['high'].' high-priority opportunities · '.overview_insight_dates($anchor),'href'=>overview_insight_link('opportunities',$range,$anchor,['opp_priority'=>'high'])];
     foreach([['Sessions','ga4','sessions',100,'overview'],['Google clicks','gsc','clicks',20,'search'],['Google impressions','gsc','impressions',200,'search']] as [$label,$source,$metric,$min,$section]){

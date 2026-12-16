@@ -139,10 +139,11 @@ function analytics_ai_detail_group(?array $report): array {
     }
     return $out;
 }
-function render_analytics_gsc_ai_details(PDO $pdo,array $sources,string $from,string $to,?array $compare): void {
+function render_analytics_gsc_ai_details(PDO $pdo,array $sources,string $from,string $to,?array $compare,?DateTimeImmutable $now=null): void {
     $property=analytics_ai_period_property($sources,'gsc-ai-detail-period');
-    $period=$property?analytics_period_read($pdo,$property,$from,$to,'gsc-ai-detail-period'):null;
-    $prior=$property&&$compare?analytics_period_read($pdo,$property,$compare[0],$compare[1],'gsc-ai-detail-period'):null;
+    $period=$property?analytics_period_ui_read($pdo,$property,$from,$to,'gsc-ai-detail-period'):null;
+    $prior=$property&&$compare?analytics_period_ui_read($pdo,$property,$compare[0],$compare[1],'gsc-ai-detail-period'):null;
+    if($from<ANALYTICS_GSC_AI_START||($compare&&$compare[0]<ANALYTICS_GSC_AI_START)||!analytics_period_pair_settled($period,$prior,$to,$compare,$now??new DateTimeImmutable('now'),'gsc-ai-detail-period'))$prior=null;
     ?><details class="panel job-fold"><summary><h2>Google AI search breakdowns</h2></summary><div class="job-fold-body">
     <p class="small-muted">Finalized data for the selected dates, from 18 May 2026. Page rows use page aggregation; country and device use property aggregation. Provider returns top rows, not guaranteed exhaustive; do not sum dimensions or add these to organic totals.</p>
     <?php if (!$property): ?><p class="report-no-data">Google AI collection is disabled.</p><?php elseif (!$period): ?><p class="report-no-data">Use Refresh Google AI breakdowns to collect this period.</p><?php elseif ($period['status']==='empty'): ?><p class="report-no-data">No rows reported; not a measured zero.</p><?php else: ?>
@@ -164,7 +165,7 @@ function render_analytics_gsc_ai_details(PDO $pdo,array $sources,string $from,st
 }
 function render_analytics_ai_referral_details(PDO $pdo,array $sources,string $from,string $to): void {
     $property=analytics_ai_period_property($sources,'ga4-ai-detail-period');
-    $period=$property?analytics_period_read($pdo,$property,$from,$to,'ga4-ai-detail-period'):null;
+    $period=$property?analytics_period_ui_read($pdo,$property,$from,$to,'ga4-ai-detail-period'):null;
     ?><details class="panel job-fold"><summary><h2>AI referral detail</h2></summary><div class="job-fold-body">
     <p class="small-muted">Recognized sources only. Landing pages are limited to public sitemap paths; omitted dates or rows are not measured zeros.</p>
     <?php if (!$property): ?><p class="report-no-data">Expanded GA4 collection is disabled.</p><?php elseif (!$period): ?><p class="report-no-data">Use Refresh AI referral detail to collect this period.</p><?php elseif ($period['status']==='empty'): ?><p class="report-no-data">No rows reported; not a measured zero.</p><?php else:

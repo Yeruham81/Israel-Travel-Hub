@@ -37,3 +37,17 @@ $prior['otherRow']=true;
 data_check(!in_array('decline',array_column(analytics_opportunity_find($oppPaths,$search,$prior,null,null,null,null,$now,true),'type'),true),'No flagged comparison');
 data_check(analytics_opportunity_find($oppPaths,null,null,null,null,null,null,$now,true)===[],'Missing inputs not zero or fault');
 echo "PASS: all eight opportunity rules, sample thresholds, stale index, missing evidence and filters\n";
+
+$stamp=['status'=>'data','source_timezone'=>'America/Los_Angeles','collected_at'=>'2026-12-12 12:00:00'];
+$now=new \DateTimeImmutable('2026-12-15T12:00:00Z');
+data_check(analytics_period_settled($stamp,'2026-12-08',$now,'gsc-page-period'),'Saved report collected after Google settlement');
+$early=$stamp;$early['collected_at']='2026-12-08 23:59:00';
+data_check(!analytics_period_settled($early,'2026-12-08',$now,'gsc-page-period'),'Old provisional report does not settle by passage of time');
+$other=$stamp;$other['source_timezone']='UTC';
+data_check(!analytics_period_pair_settled($stamp,$other,'2026-12-08',['2026-11-25','2026-12-01'],$now,'gsc-page-period'),'Timezone mismatch blocks delta');
+data_check(analytics_position_delta('4','7')==='-3.0 positions','Position change in positions');
+$assessment=analytics_opportunity_evaluate($oppPaths,null,null,null,null,null,null,'2026-12-08',null,$now);
+data_check($assessment['counts']===null&&$assessment['rows']===[],'No evidence yields unavailable counts');
+$assessment=analytics_opportunity_evaluate($oppPaths,null,null,null,null,null,$reviews,'2026-12-08',null,$now);
+data_check($assessment['counts']['low']===1,'Available review evidence remains usable');
+echo "PASS: saved report settlement, timezone and missing opportunity evidence\n";
