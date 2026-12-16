@@ -398,8 +398,10 @@ only the token. Never commit it or pass it in a URL or command argument. No
 database migration or new cron is required. The existing scheduled analytics
 batch and owner-only Analytics > Clarity > Refresh Clarity action collect
 overall, URL and Device snapshots, at most one attempt per scope per fixed
-12-hour UTC window starting at 04:00/16:00. This uses at most six requests per
-UTC day (other consumers share the provider's ten-request limit). Failures
+12-hour UTC window starting at 04:00/16:00. Normal scheduled runs use six
+requests per day; manual attempts near UTC day boundaries can use up to nine
+within a UTC calendar day. Other consumers share the provider's ten-request
+limit. Failures
 consume the attempt; retry in the next window. The same private batch lock
 protects cron and manual collection. Missing token leaves the source disabled.
 The first live call must verify the actual provider field shapes and units.
