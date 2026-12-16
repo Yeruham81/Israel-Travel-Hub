@@ -819,3 +819,24 @@ $insightFallback=overview_insight_saved($pdo,$insightSources,'ga4-conv-period','
 check($insightFallback!==null&&$insightFallback['fallback']&&$insightFallback['from']==='2025-01-01'&&$insightFallback['to']==='2025-01-02','Overview latest saved report retains dates');
 check(overview_insight_saved($pdo,$insightSources,'ga4-conv-period','2024-01-01','2024-01-02')===null,'Overview never selects a future snapshot');
 fwrite(STDOUT,"PASS: Overview exact and fallback report keys with real MySQL\n");
+
+
+// Isolated MySQL regression fixtures: no live provider access or mutation.
+$qualityProperty='987654322';$qualitySources=[['ga4-detail',$qualityProperty]];
+$qualityMetrics=$insightSaved['period']['metrics'];$qualityZone=$insightSaved['period']['source_timezone'];
+foreach([['2025-02-01','2025-02-07'],['2025-02-09','2025-02-09']] as [$qualityFrom,$qualityTo]){
+    $qualityRun=analytics_begin($pdo,'ga4-conv-period',analytics_period_key($qualityProperty,$qualityFrom,$qualityTo,'ga4-conv-period'),$qualityTo);
+    analytics_publish($pdo,$qualityRun,$qualityZone,$qualityMetrics);
+}
+$similar=overview_insight_saved($pdo,$qualitySources,'ga4-conv-period','2025-02-04','2025-02-10');
+check($similar!==null&&$similar['fallback']&&$similar['from']==='2025-02-01'&&$similar['to']==='2025-02-07','Prefer comparable duration within recent saved window');
+$qualityKey=analytics_period_key($qualityProperty,'2025-02-09','2025-02-09','ga4-conv-period');
+$corrupt=$pdo->prepare("UPDATE admin_analytics_daily SET metrics_json=? WHERE source='ga4-conv-period' AND property_key=? AND report_date=?");
+$corrupt->execute(['{}',$qualityKey,'2025-02-09']);
+$strictRejected=false;
+try{analytics_period_read($pdo,$qualityProperty,'2025-02-09','2025-02-09','ga4-conv-period');}catch(\Throwable $e){$strictRejected=true;}
+check($strictRejected,'Strict reader rejects malformed stored payload');
+check(analytics_period_ui_read($pdo,$qualityProperty,'2025-02-09','2025-02-09','ga4-conv-period')===null,'UI isolates malformed exact report');
+check(analytics_period_ui_read($pdo,$qualityProperty,'2025-02-01','2025-02-07','ga4-conv-period')['status']==='data','Unrelated valid report survives');
+$corrupt->execute([json_encode($qualityMetrics,JSON_THROW_ON_ERROR),$qualityKey,'2025-02-09']);
+fwrite(STDOUT,"PASS: H-C actual MySQL similar-duration fallback and isolated malformed snapshot\n");
