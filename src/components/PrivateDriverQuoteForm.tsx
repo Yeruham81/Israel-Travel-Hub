@@ -49,6 +49,7 @@ export function PrivateDriverQuoteForm({
     "mt-2 h-11 w-full min-w-0 bg-background px-1 text-[13px] sm:px-3 sm:text-base";
   return (
     <section
+      data-clarity-mask="true"
       id="request-quote"
       tabIndex={-1}
       aria-labelledby="driver-quote-h"

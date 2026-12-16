@@ -66,6 +66,7 @@ export function HomeContactForm({
   return (
     <section
       id="contact"
+      data-clarity-mask="true"
       aria-labelledby={headingId}
       className={`${guide || context === "taxis" ? "mt-12 " : ""}scroll-mt-24 overflow-hidden rounded-2xl border bg-card shadow-sm`}
     >

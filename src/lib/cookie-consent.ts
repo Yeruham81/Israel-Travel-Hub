@@ -4,7 +4,12 @@ export const COOKIE_CONSENT_EVENT = "ith:cookie-consent-change";
 export const CONSENT_LIFETIME = 180 * 24 * 60 * 60 * 1000;
 export type OptionalCookieCategory = "analytics" | "external" | "marketing" | "advertising";
 export type CookieCategories = Record<OptionalCookieCategory, boolean>;
-export type CookieConsent = { version: 2; categories: CookieCategories; expiresAt: number };
+export type CookieConsent = {
+  version: 2;
+  categories: CookieCategories;
+  expiresAt: number;
+  clarityNotice?: true;
+};
 export const NECESSARY_ONLY: CookieCategories = {
   analytics: false,
   external: false,
@@ -21,7 +26,8 @@ export const COOKIE_CATEGORIES = [
   {
     id: "analytics",
     title: "Analytics",
-    description: "Helps me understand how visitors use my website.",
+    description:
+      "Google Analytics and Microsoft Clarity help me understand website usage, including masked session recordings and heatmaps.",
   },
   {
     id: "external",
@@ -62,6 +68,7 @@ export function readStoredConsent(
     // Preserve those choices and their original expiry, without granting ads.
     return {
       version: 2,
+      ...(value.clarityNotice === true ? { clarityNotice: true as const } : {}),
       expiresAt: value.expiresAt,
       categories: {
         analytics: value.categories.analytics,
@@ -152,9 +159,10 @@ function notify() {
   listeners.forEach((listener) => listener());
   window.dispatchEvent(new Event(COOKIE_CONSENT_EVENT));
 }
-export function saveCookieConsent(categories: CookieCategories) {
+export function saveCookieConsent(categories: CookieCategories, clarityNotice = false) {
   const next: CookieConsent = {
     version: 2,
+    ...(clarityNotice ? { clarityNotice: true as const } : {}),
     categories: {
       analytics: categories.analytics === true,
       external: categories.external === true,

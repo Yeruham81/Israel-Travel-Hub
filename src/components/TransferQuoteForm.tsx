@@ -74,6 +74,7 @@ export function TransferQuoteForm({
   const fieldClass = "mt-2 h-11 w-full min-w-0 bg-background text-base";
   return (
     <section
+      data-clarity-mask="true"
       id="request-quote"
       tabIndex={-1}
       aria-labelledby="quote-h"

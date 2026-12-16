@@ -24,7 +24,7 @@ const remoteImagePatterns = [
   /(?:images\.unsplash\.com|source\.unsplash\.com|images\.pexels\.com|cdn\.pixabay\.com)/i,
 ];
 
-/** Exempt only literal map iframe sources and specific GA4/Turnstile scripts.
+/** Exempt only literal map iframe sources and specific GA4/Turnstile/Clarity scripts.
  * All other remote image assignments and legacy image hosts remain prohibited. */
 function remoteImageViolations(file: string, source: string): number[] {
   const exempt: Array<[number, number]> = [];
@@ -61,7 +61,7 @@ function remoteImageViolations(file: string, source: string): number[] {
       ) {
         exempt.push([node.getStart(tree), node.end]);
       }
-      // GA4's URL includes an interpolated measurement ID.
+      // GA4 and Clarity use interpolated project identifiers.
       if (
         ts.isBinaryExpression(node) &&
         node.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
@@ -69,7 +69,11 @@ function remoteImageViolations(file: string, source: string): number[] {
         node.left.expression.getText(tree) === "script" &&
         node.left.name.text === "src" &&
         ts.isTemplateExpression(node.right) &&
-        /^https:\/\/www\.googletagmanager\.com\/gtag\/js\?/.test(node.right.head.text)
+        (/^https:\/\/www\.googletagmanager\.com\/gtag\/js\?/.test(node.right.head.text) ||
+          (node.right.head.text === "https://www.clarity.ms/tag/" &&
+            node.right.templateSpans.length === 1 &&
+            node.right.templateSpans[0]?.expression.getText(tree) === "CLARITY_PROJECT_ID" &&
+            node.right.templateSpans[0]?.literal.text === ""))
       ) {
         exempt.push([node.getStart(tree), node.end]);
       }
@@ -113,6 +117,14 @@ describe("local-only image asset policy", () => {
     const script = 'script.src = "https://www.googletagmanager.com/gtag/js?id=G-TEST";';
     expect(remoteImageViolations("probe.tsx", map)).toEqual([]);
     expect(remoteImageViolations("probe.ts", script)).toEqual([]);
+    const clarity = "script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;";
+    expect(remoteImageViolations("probe.ts", clarity)).toEqual([]);
+    expect(
+      remoteImageViolations("probe.tsx", '<img src="https://www.clarity.ms/tag/ztq3d2z28z" />'),
+    ).not.toEqual([]);
+    expect(
+      remoteImageViolations("probe.ts", 'script.src = "https://www.clarity.ms/photo.png";'),
+    ).not.toEqual([]);
     const turnstile = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     expect(remoteImageViolations("probe.ts", `script.src = "${turnstile}";`)).toEqual([]);
     expect(remoteImageViolations("probe.tsx", `<img src="${turnstile}" />`)).not.toEqual([]);
