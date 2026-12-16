@@ -388,3 +388,30 @@ CTR and other rates compare in percentage points; position change is in position
 - Bing AI citation/visibility is intentionally deferred; ordinary Bing search and latest query snapshot remain available. Google Business Profile is outside this implementation. No new paid service, credential, schema, scheduled job or automatic content edit is introduced.
 
 Overview alert policy: Attention required renders only when actionable operational findings exist. Routine expired consent/rate-limit records remain visible under Cookie consent; failed or overdue retention tasks remain actionable through Scheduled tasks. Content review backlog remains in Content and System status; missing or unconfigured checks and running groups are summarized in System status, not in the top alert. Other existing operational alerts remain enabled. No retention cadence or data deletion behavior changes.
+
+
+## Microsoft Clarity (optional)
+
+Generate a project Data Export API JWT for Israel Taxi & Travel (ztq3d2z28z).
+Create private-admin/clarity-token.txt outside public_html, mode 600, containing
+only the token. Never commit it or pass it in a URL or command argument. No
+database migration or new cron is required. The existing scheduled analytics
+batch and owner-only Analytics > Clarity > Refresh Clarity action collect
+overall, URL and Device snapshots, at most one attempt per scope per fixed
+12-hour UTC window starting at 04:00/16:00. This uses at most six requests per
+UTC day (other consumers share the provider's ten-request limit). Failures
+consume the attempt; retry in the next window. The same private batch lock
+protects cron and manual collection. Missing token leaves the source disabled.
+The first live call must verify the actual provider field shapes and units.
+Private snapshot files are written atomically, mode 600 in clarity-snapshots
+(mode 700), retained for approximately 90 days. Only allowlisted aggregate
+numeric fields and canonical public path/device labels are persisted. Query
+strings, fragments, other origins and private paths are excluded, not merged.
+The UI shows latest successful data separately from latest attempt; empty or
+failed reports do not overwrite prior usable data. API windows are rolling
+24 hours, overlap, and are not calendar dates or summable. No historical
+backfill or recording/heatmap download is supported. The separate section
+does not use the GA4 date filters or CSV export. Active time is shown without
+unit conversion pending live verification.
+
+Reference: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-data-export-api
