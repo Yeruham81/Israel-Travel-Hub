@@ -564,3 +564,19 @@ function openLinkedJobSection() {
 }
 openLinkedJobSection();
 window.addEventListener('hashchange', openLinkedJobSection);
+
+/* Open an existing content group before navigating to its anchor. */
+(function () {
+    function openGroup(hash) {
+        if (!/^#content-group-[a-z0-9-]+$/.test(hash)) return;
+        var target = document.getElementById(hash.slice(1));
+        if (target && target.tagName === 'DETAILS') target.open = true;
+    }
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('a[data-open-content-group]');
+        if (link) openGroup(link.hash);
+    });
+    window.addEventListener('hashchange', function () { openGroup(location.hash); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { openGroup(location.hash); });
+    else openGroup(location.hash);
+}());

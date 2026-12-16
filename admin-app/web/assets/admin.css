@@ -535,3 +535,6 @@ body:has(.seo-edit-dialog:modal){overflow:hidden}
 
 /* Compact read-only Overview insights, independent of operational alerts. */
 .overview-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.overview-insight-card{min-width:0;border:1px solid var(--line);border-radius:8px;padding:.85rem}.overview-insight-card h3{font-size:.9rem;margin:0 0 .5rem}.overview-insight-card p{margin:.5rem 0;font-size:.75rem}.overview-insight-card>a{font-size:.78rem}.overview-insight-findings{margin:.3rem 0 .8rem}.overview-insights{min-width:0}@media(max-width:700px){.overview-insight-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep page-path tables readable without widening the surrounding layout. */
+.analytics-breakdown-table table:has(a[href^="https://www.israel-taxi.com/"]) th:first-child,.analytics-breakdown-table table:has(a[href^="https://www.israel-taxi.com/"]) td:first-child{min-width:18rem;max-width:26rem;white-space:normal;overflow-wrap:anywhere}.analytics-opportunity-table td:nth-child(2){overflow-wrap:anywhere;white-space:normal}@media(max-width:700px){.analytics-breakdown-table table:has(a[href^="https://www.israel-taxi.com/"]) th:first-child,.analytics-breakdown-table table:has(a[href^="https://www.israel-taxi.com/"]) td:first-child{min-width:14rem}}

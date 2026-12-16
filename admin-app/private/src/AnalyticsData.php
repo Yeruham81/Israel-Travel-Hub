@@ -166,7 +166,10 @@ function export_analytics_csv(array $user,array $query): never {
     $options=analytics_overview_options($query);
     $compare=analytics_overview_compare($from,$to,$options['compare']);
     $sources=analytics_schedule_config(dirname(__DIR__).'/analytics-schedule.json');
-    $rows=analytics_export_rows(db(),$sources,$from,$to,$compare,$options['section'],$now);
+    if($options['section']==='opportunities'){
+        $loaded=analytics_opportunity_load(db(),$sources,$from,$to,$compare,$now);
+        $rows=analytics_opportunity_export_rows($loaded['assessment'],analytics_opportunity_filters($loaded['paths'],$query),$from,$to);
+    }else $rows=analytics_export_rows(db(),$sources,$from,$to,$compare,$options['section'],$now);
     audit_best_effort((int)$user['id'],'export','analytics',null,['section'=>$options['section'],'from'=>$from,'to'=>$to]);
     header('Content-Type: text/csv; charset=UTF-8');
     header('Content-Disposition: attachment; filename="analytics-'.$options['section'].'-'.$from.'-'.$to.'.csv"');
