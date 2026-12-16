@@ -52,9 +52,17 @@ $assessment=analytics_opportunity_evaluate($oppPaths,null,null,null,null,null,$r
 data_check($assessment['counts']['low']===1,'Available review evidence remains usable');
 echo "PASS: saved report settlement, timezone and missing opportunity evidence\n";
 
-$exportAssessment=['rows'=>$find,'counts'=>['high'=>1,'medium'=>1,'low'=>1]];
-$exported=analytics_opportunity_export_rows($exportAssessment,['priority'=>'low'],'2026-11-01','2026-11-30');
-data_check(count($exported)===2*count(analytics_opportunity_filter($find,['priority'=>'low'])),'Opportunity CSV respects priority filter and exports both evidence and next action');
+$exportAssessment=['rows'=>$find,'counts'=>array_count_values(array_column($find,'priority'))+['high'=>0,'medium'=>0,'low'=>0]];
+$matching=analytics_opportunity_filter($find,['priority'=>'medium']);
+data_check(count($matching)>0,'CSV fixture contains matching medium-priority findings');
+$exported=analytics_opportunity_export_rows($exportAssessment,['priority'=>'medium'],'2026-11-01','2026-11-30');
+data_check(count($exported)===2*count($matching),'Opportunity CSV respects priority filter and exports both evidence and next action');
+foreach($matching as $i=>$finding){
+    data_check($exported[2*$i][6]===$finding['path']&&$exported[2*$i][7]==='priority'&&$exported[2*$i][8]==='medium'&&$exported[2*$i+1][7]==='next action','CSV contains matching priority and action for each finding');
+}
 data_check(count(array_filter($exported,static fn($r)=>count($r)!==12))===0,'Opportunity CSV fits common protected export format');
+data_check(analytics_opportunity_filter($find,['priority'=>'low'])===[],'CSV fixture contains no low-priority findings');
+$noMatches=analytics_opportunity_export_rows($exportAssessment,['priority'=>'low'],'2026-11-01','2026-11-30');
+data_check(count($noMatches)===1&&count($noMatches[0])===12&&$noMatches[0][9]==='no matching findings','Empty filtered CSV contains one informative status row');
 data_check(analytics_opportunity_export_rows(['rows'=>[],'counts'=>null],[],'2026-11-01','2026-11-30')[0][9]==='evidence unavailable','Unknown opportunity evidence in export');
 echo "PASS: filtered opportunity CSV with shared format and unavailable evidence\n";
