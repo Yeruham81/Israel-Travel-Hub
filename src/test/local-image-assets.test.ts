@@ -117,7 +117,7 @@ describe("local-only image asset policy", () => {
     const script = 'script.src = "https://www.googletagmanager.com/gtag/js?id=G-TEST";';
     expect(remoteImageViolations("probe.tsx", map)).toEqual([]);
     expect(remoteImageViolations("probe.ts", script)).toEqual([]);
-    const clarity = 'script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;';
+    const clarity = "script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;";
     expect(remoteImageViolations("probe.ts", clarity)).toEqual([]);
     expect(
       remoteImageViolations("probe.tsx", '<img src="https://www.clarity.ms/tag/ztq3d2z28z" />'),
