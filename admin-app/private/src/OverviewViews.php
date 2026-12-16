@@ -120,5 +120,5 @@ function render_overview(array $user,?DateTimeImmutable $now=null): void {
     require_once __DIR__.'/OverviewHealth.php';
     $data=overview_collect($user,$_GET,$now);
     $health=overview_health_model($data);
-    ?><div class="overview-page"><?php render_overview_attention($health);render_overview_performance($data);render_overview_insights($data);render_overview_summaries($data);render_overview_system_status($health); ?></div><?php
+    ?><div class="overview-page" id="overview-top"><?php render_overview_attention($health);render_overview_performance($data);render_overview_insights($data);render_overview_summaries($data);render_overview_system_status($health); ?></div><?php
 }
