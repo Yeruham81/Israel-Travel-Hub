@@ -107,7 +107,7 @@ export const monthFits: MonthFit[] = [
     north: "variable",
     deadSea: "challenging",
     desert: "challenging",
-    insight: "Often still feels like summer; Jewish holiday dates shift by year.",
+    insight: "Often still feels like summer. Jewish holiday dates shift by year.",
   },
   {
     month: "October",
