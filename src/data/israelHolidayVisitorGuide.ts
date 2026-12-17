@@ -264,7 +264,7 @@ export const holidayGuideGroups: HolidayGuideGroup[] = [
         name: "Eid al-Fitr & Eid al-Adha",
         season: "Islamic lunar calendar · dates vary and may be confirmed near the holiday",
         impact: "local",
-        why: "Eid al-Fitr marks the end of Ramadan; Eid al-Adha is a major festival associated with the Hajj period.",
+        why: "Eid al-Fitr marks the end of Ramadan. Eid al-Adha is a major festival associated with the Hajj period.",
         transport:
           "Expect possible altered business hours and heavier local traffic in Muslim communities. Eid-related changes are primarily local. Check the train timetable for your travel date.",
         visitor:
