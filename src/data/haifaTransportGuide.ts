@@ -30,11 +30,11 @@ export const haifaTransportGuide: TravelGuide = {
     },
     {
       label: "Downtown to Carmel Center",
-      text: "Six Carmelit stations; less than 8 minutes end to end",
+      text: "Six Carmelit stations, with a ride of less than 8 minutes end to end",
     },
     {
       label: "Shabbat transport",
-      text: "Selected Metronit and city bus routes; taxis",
+      text: "Selected Metronit and city bus routes, plus taxis",
     },
   ],
   comparison: {
@@ -81,7 +81,7 @@ export const haifaTransportGuide: TravelGuide = {
         "Airport and intercity travel",
         "Distance-based",
         "Generally suspended",
-        "Coastal stations; onward travel uphill",
+        "Coastal stations. Onward travel uphill",
       ],
       [
         "Licensed taxis",
@@ -113,7 +113,7 @@ export const haifaTransportGuide: TravelGuide = {
       photo: {
         src: "/images/attractions/haifa-german-colony.webp",
         alt: "Ben Gurion Boulevard and the Bahá’í Gardens rising behind Haifa’s German Colony",
-        credit: "Lizzy Shaanan / PikiWiki Israel · CC BY 2.5; resized and converted to WebP",
+        credit: "Lizzy Shaanan / PikiWiki Israel · CC BY 2.5, resized and converted to WebP",
         sourceUrl:
           "https://commons.wikimedia.org/wiki/File:150421_haifa_-_ben_gurion_boulevard_PikiWiki_Israel.jpg",
         licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
@@ -144,7 +144,7 @@ export const haifaTransportGuide: TravelGuide = {
             ],
             [
               "Downtown & port area",
-              "Metronit 1 or 2; Carmelit",
+              "Metronit 1 or 2, or Carmelit",
               "Paris Square or Haifa Center HaShmona",
             ],
             [
@@ -152,16 +152,16 @@ export const haifaTransportGuide: TravelGuide = {
               "Walk from downtown or take a city bus",
               "Wadi Nisnas / Solel Boneh area",
             ],
-            ["Hadar & Talpiot Market", "City bus or Carmelit", "HaNevi'im; walk to the market"],
+            ["Hadar & Talpiot Market", "City bus or Carmelit", "HaNevi'im, then walk to the market"],
             [
               "Carmel Center & Louis Promenade",
               "Carmelit or city bus",
-              "Gan HaEm; continue on foot",
+              "Gan HaEm, then continue on foot",
             ],
             [
               "Upper Bahá’í Gardens viewpoint",
               "City bus or taxi",
-              "Yefe Nof Street; check the entrance",
+              "Yefe Nof Street. Check the entrance",
             ],
             ["Bat Galim & Rambam", "Train, Metronit 2 or bus", "Bat Galim railway station"],
             ["Stella Maris", "City bus, taxi or tourist cable car", "Stella Maris upper station"],
@@ -201,7 +201,7 @@ export const haifaTransportGuide: TravelGuide = {
             [
               "Contactless bank card",
               "Participating Egged buses in Haifa",
-              "Single full-fare ride; no free transfers",
+              "Single full-fare ride, with no free transfers",
             ],
           ],
         },
@@ -225,7 +225,7 @@ export const haifaTransportGuide: TravelGuide = {
           id: "bank-card",
           title: "Paying by Credit Card on Egged Buses",
           paragraphs: [
-            "Participating Egged buses in Haifa accept contactless bank cards and supported digital wallets. Tap and confirm successful validation. This pays for a single full-fare ride without free transfers or profile discounts; do not assume the same bank card works on other operators.",
+            "Participating Egged buses in Haifa accept contactless bank cards and supported digital wallets. Tap and confirm successful validation. This pays for a single full-fare ride without free transfers or profile discounts. Do not assume the same bank card works on other operators.",
           ],
           externalLinks: [
             {
@@ -264,7 +264,7 @@ export const haifaTransportGuide: TravelGuide = {
             [
               "5 / 5A",
               "Hadar – Nesher – Yagur corridor",
-              "Hadar and Nesher; check the specific variant",
+              "Hadar and Nesher. Check the specific variant",
             ],
           ],
         },
@@ -288,8 +288,8 @@ export const haifaTransportGuide: TravelGuide = {
         licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
       },
       paragraphs: [
-        "The Carmelit connects Paris Square in the Lower City with Gan HaEm in Carmel Center through Hadar. The full ride takes less than eight minutes. Validate at the station entrance; keep your card or phone ready.",
-        "Regular hours are Sunday–Thursday 06:00–midnight and Friday 06:00–15:00. The operator lists Saturday service from 20:00 to midnight; check holiday and service notices. Stations have stairs, so check access if travelling with a wheelchair or stroller.",
+        "The Carmelit connects Paris Square in the Lower City with Gan HaEm in Carmel Center through Hadar. The full ride takes less than eight minutes. Validate at the station entrance. Keep your card or phone ready.",
+        "Regular hours are Sunday–Thursday 06:00–midnight and Friday 06:00–15:00. The operator lists Saturday service from 20:00 to midnight. Check holiday and service notices. Stations have stairs, so check access if travelling with a wheelchair or stroller.",
       ],
       tables: [
         {
@@ -325,7 +325,7 @@ export const haifaTransportGuide: TravelGuide = {
         licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
       },
       paragraphs: [
-        "The Rakavlit is a public-transport cable car between HaMifratz Central, Technion Center and the University of Haifa. The 4.4 km journey takes about 19 minutes end to end. Cabins depart frequently; use a valid public transport fare and validate at the entrance. It normally closes for Shabbat and resumes on Saturday evening. Check the operator before travelling, especially in strong winds or during maintenance.",
+        "The Rakavlit is a public-transport cable car between HaMifratz Central, Technion Center and the University of Haifa. The 4.4 km journey takes about 19 minutes end to end. Cabins depart frequently. Use a valid public transport fare and validate at the entrance. It normally closes for Shabbat and resumes on Saturday evening. Check the operator before travelling, especially in strong winds or during maintenance.",
       ],
       tables: [
         {
@@ -378,7 +378,7 @@ export const haifaTransportGuide: TravelGuide = {
         licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
       },
       paragraphs: [
-        "Israel Railways serves Haifa along the coast and bay. Choose your station according to your final destination rather than simply the first stop in the city. National train fares depend on distance; validate at the entrance and exit gates.",
+        "Israel Railways serves Haifa along the coast and bay. Choose your station according to your final destination rather than simply the first stop in the city. National train fares depend on distance. Validate at the entrance and exit gates.",
         "Hof HaCarmel and HaMifratz Central are major bus and rail interchanges. Hotels on Mount Carmel usually require an uphill bus or taxi. My Ben Gurion Airport to Haifa guide compares airport trains, buses and private transfers.",
       ],
       inlineLinks: [
@@ -442,7 +442,7 @@ export const haifaTransportGuide: TravelGuide = {
       id: "shabbat",
       title: "Getting Around Haifa on Shabbat",
       paragraphs: [
-        "Unlike most Israeli cities, Haifa has selected regular city buses and Metronit services during Shabbat. Metronit line 1 is a useful weekend option; line 5A and selected city bus routes also operate on Saturdays. Timetables and frequency vary, so check the exact departure and return journey.",
+        "Unlike most Israeli cities, Haifa has selected regular city buses and Metronit services during Shabbat. Metronit line 1 is a useful weekend option. Line 5A and selected city bus routes also operate on Saturdays. Timetables and frequency vary, so check the exact departure and return journey.",
         "The Carmelit and Rakavlit do not operate during Saturday daytime. Israel Railways generally pauses from Friday afternoon until Saturday evening. For an airport journey during this period, see my Ben Gurion Airport on Shabbat guide.",
       ],
       inlineLinks: [
@@ -484,7 +484,7 @@ export const haifaTransportGuide: TravelGuide = {
       id: "accessibility",
       title: "Accessibility and Practical Navigation",
       paragraphs: [
-        "Use the national journey planner, Moovit or Google Maps to check your stop, direction and departure time. Check elevation as well as walking distance, particularly around Hadar and Mount Carmel. The Metronit and Rakavlit offer accessible facilities; verify the entire route, including station access and the final walk.",
+        "Use the national journey planner, Moovit or Google Maps to check your stop, direction and departure time. Check elevation as well as walking distance, particularly around Hadar and Mount Carmel. The Metronit and Rakavlit offer accessible facilities. Verify the entire route, including station access and the final walk.",
         "For longer journeys and payment options, see my getting around Israel guide.",
       ],
       inlineLinks: [
@@ -514,7 +514,7 @@ export const haifaTransportGuide: TravelGuide = {
     },
     {
       q: "Does Haifa have public transport on Shabbat?",
-      a: "Selected Metronit and city bus services run on Saturdays. Carmelit and Rakavlit resume on Saturday evening; national trains generally pause.",
+      a: "Selected Metronit and city bus services run on Saturdays. Carmelit and Rakavlit resume on Saturday evening. National trains generally pause.",
     },
     {
       q: "Which station is best for the German Colony?",
