@@ -114,7 +114,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
     answer:
       "The direct train reaches Jerusalem–Yitzhak Navon in about 26–30 minutes when operating. From there, take the light rail or a taxi to your hotel. For a direct ride from the airport, use an official metered taxi or arrange a private transfer.",
     trainIntro:
-      "Jerusalem–Yitzhak Navon is a deep underground station beside the central bus station and Jaffa Road light rail. Once you reach street level, continue to your hotel by light rail, taxi or on foot. The train does not stop at Mamilla or the Old City. For the steps before boarding at the airport, see my Ben Gurion Airport arrival guide.",
+      "Jerusalem–Yitzhak Navon is a deep underground station beside the central bus station and Jaffa Road light rail. Once you reach street level, continue to your hotel by light rail, taxi or on foot. The train does not stop at Mamilla or the Old City. For the steps before boarding at the airport, see my Ben Gurion Airport arrival guide. My getting around Jerusalem guide covers local routes, fares and Shabbat travel.",
     photo: {
       src: "/images/travel-blog/featured-airport-jerusalem.webp",
       alt: "Tower of David in Jerusalem near Jaffa Gate",
@@ -142,6 +142,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         text: "Ben Gurion Airport arrival guide",
         to: "/travel-blog/ben-gurion-airport-arrival-tips/",
       },
+      { text: "getting around Jerusalem guide", to: "/travel-blog/getting-around-jerusalem/" },
     ],
     weekendLinks: [
       {

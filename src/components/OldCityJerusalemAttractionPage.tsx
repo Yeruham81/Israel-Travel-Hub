@@ -731,7 +731,11 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
     <div className="mt-4 space-y-4">
       <p>
         Choose a gate close to your first stop. The Old City is best explored on foot; private
-        vehicles and taxis approach from the roads outside its historic walls.
+        vehicles and taxis approach from the roads outside its historic walls. My{" "}
+        <Link to="/travel-blog/getting-around-jerusalem/" className={inlineLink}>
+          getting around Jerusalem guide
+        </Link>{" "}
+        explains which light rail stops and bus routes to use.
       </p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" data-testid="jerusalem-old-city-gates">
         <article className="rounded-xl border bg-card p-3 sm:p-4">

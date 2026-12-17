@@ -454,7 +454,14 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
               >
                 Jerusalem travel guide
               </Link>{" "}
-              for sightseeing ideas and day trips.
+              for sightseeing ideas and day trips, and my{" "}
+              <Link
+                to="/travel-blog/getting-around-jerusalem/"
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                getting around Jerusalem guide
+              </Link>{" "}
+              for local transport and Shabbat travel.
             </p>
           )}
           <Link
