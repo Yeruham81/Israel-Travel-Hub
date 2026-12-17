@@ -1,6 +1,6 @@
 import type { TravelGuide } from "@/data/travelGuides";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
-import lightRail from "@/assets/guides/2026-11/jerusalem-light-rail.webp";
+import lightRail from "@/assets/guides/2026-11/jerusalem-jaffa-road-light-rail-2025.webp";
 import oldCityLane from "@/assets/guides/2026-11/jerusalem-jewish-quarter-stone-lane.webp";
 import navonPlatform from "@/assets/airport-journeys/jerusalem-navon-platform.webp";
 

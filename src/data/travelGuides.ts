@@ -25,7 +25,7 @@ import telAvivDizengoff from "@/assets/tel-aviv/dizengoff.webp";
 import archivedBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
 import sherutNesherCardPhoto from "@/assets/guides/sherut-nesher-airport.webp";
 import sherutLocalTaxisPhoto from "@/assets/guides/sherut-local-taxis.webp";
-import jerusalemLightRail from "@/assets/guides/2026-11/jerusalem-light-rail.webp";
+import jerusalemLightRail from "@/assets/guides/2026-11/jerusalem-jaffa-road-light-rail-2025.webp";
 import telAvivLightRail from "@/assets/guides/2026-11/tel-aviv-light-rail.webp";
 import esimPhoto from "@/assets/guides/esim-israel.jpeg";
 import { expandedTravelGuides } from "@/data/travelGuideExpansion";
