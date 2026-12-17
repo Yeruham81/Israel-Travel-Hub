@@ -142,7 +142,7 @@ const jerusalemPractical: Record<string, { consider: string; gettingAround: stri
     consider:
       "Busy pedestrian streets suit visitors who enjoy cafés and city life. For quieter evenings, compare a courtyard-facing room or the German Colony.",
     gettingAround:
-      "From the eastern end of Downtown, Jaffa Gate is roughly 10–15 minutes on foot; hotels farther west take longer. Jaffa Road has light-rail stops for the market and station area. Confirm the nearest vehicle-accessible drop-off.",
+      "From the eastern end of Downtown, Jaffa Gate is roughly 10–15 minutes on foot. Hotels farther west take longer. Jaffa Road has light-rail stops for the market and station area. Confirm the nearest vehicle-accessible drop-off.",
   },
   mamilla: {
     consider:
@@ -254,7 +254,7 @@ const telAvivBookingTips = [
   },
   {
     title: "Confirm parking",
-    text: "Parking is often limited and costly in central Tel Aviv; ask about the actual garage or space.",
+    text: "Parking is often limited and costly in central Tel Aviv. Ask about the actual garage or space.",
   },
   {
     title: "Review apartment check-in",
@@ -613,7 +613,7 @@ export function CityNeighborhoodEditorial({ guide }: { guide: CityStayGuide }) {
                       <p>
                         Blue Line light-rail construction on Emek Refaim has changed some road and
                         bus arrangements. Ask your accommodation about its current entrance and
-                        drop-off; consult the{" "}
+                        drop-off. Consult the{" "}
                         <a
                           href="https://baka.org.il/he/120/"
                           target="_blank"
