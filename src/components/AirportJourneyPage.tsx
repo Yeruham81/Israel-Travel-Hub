@@ -1020,7 +1020,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
         {(g.sources || sources).map((s) => (
           <li key={s.url}>
             <a
-              className="block rounded-lg border bg-card p-4 font-medium text-primary underline"
+              className="block rounded-lg border bg-card p-4 font-medium text-primary no-underline hover:border-primary/50"
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
