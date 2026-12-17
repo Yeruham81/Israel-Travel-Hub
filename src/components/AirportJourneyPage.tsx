@@ -627,7 +627,7 @@ function EinBokekPublicTransportDetails({ guide }: { guide: AirportJourneyGuide 
       <p className="mt-3 leading-relaxed">
         Jerusalem–Yitzhak Navon railway station is deep underground. Allow time for lifts, the walk
         to Jerusalem Central Bus Station and its intercity platforms. Bus 486 serves the Dead Sea
-        hotel area; reserved-seat bus 444 to Eilat may offer another departure. Train and bus
+        hotel area. Reserved-seat bus 444 to Eilat may offer another departure. Train and bus
         timetables are separate. Check the last bus to Ein Bokek and allow enough time to change in
         Jerusalem.
       </p>
@@ -835,7 +835,7 @@ function OptionSection({ option, guideId }: { option: JourneyOption; guideId: Ai
         <UsefulJourneyLink
           label="Check bus 445 stops and departures"
           href="https://bus.gov.il/en/home"
-          context="Find the actual route, fare and closest stop to your hotel; board at Terminal 3, Level 2, Exit 21."
+          context="Find the actual route, fare and closest stop to your hotel. Board at Terminal 3, Level 2, Exit 21."
         />
       )}
       {guideId === "tel-aviv" && option.id === "weekend" && (
@@ -870,7 +870,7 @@ function OptionSection({ option, guideId }: { option: JourneyOption; guideId: Ai
         <UsefulJourneyLink
           label="Official Gett airport taxi pickup instructions"
           href="https://www.gett.com/il/airport-en/"
-          context="Get your ride code at the airport and follow the official queue; ask the driver to confirm the exact Ein Bokek or Neve Zohar hotel."
+          context="Get your ride code at the airport and follow the official queue. Ask the driver to confirm the exact Ein Bokek or Neve Zohar hotel."
         />
       )}
       {guideId === "ein-bokek" && option.id === "rental" && (
@@ -1164,8 +1164,8 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
                     >
                       {option.id === "private" ? (
                         <span>
-                          From ₪{privateRate.amount.toLocaleString("en-US")}/vehicle on weekdays;
-                          written quote required
+                          From ₪{privateRate.amount.toLocaleString("en-US")}/vehicle on weekdays.
+                          Written quote required
                         </span>
                       ) : (
                         option.cost
@@ -1190,16 +1190,16 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
             >
               public transport fare bands
             </a>
-            . Taxis use the regulated meter; my private-transfer starting rate is per vehicle for up
+            . Taxis use the regulated meter. My private-transfer starting rate is per vehicle for up
             to four passengers, with the final price confirmed in writing.
           </p>
         ) : (
           <p className="mt-3 text-sm">
             <strong>*Price and time note:</strong>{" "}
             {g.historicalPrices === false
-              ? "The train and bus prices must be checked in the official planner for your travel date; this guide does not quote an unverified current fare. "
-              : "₪ ranges are historical editorial estimates from August 2026; they are not current verified fares. "}
-            Train and bus prices are per passenger; official taxis use the regulated meter, and
+              ? "The train and bus prices must be checked in the official planner for your travel date. This guide does not quote an unverified current fare. "
+              : "₪ ranges are historical editorial estimates from August 2026. They are not current verified fares. "}
+            Train and bus prices are per passenger. Official taxis use the regulated meter, and
             rental totals depend on dates. My displayed starting price is a one-way weekday{" "}
             <strong>per-vehicle</strong> rate for up to four passengers with possible extra charges.
             All schedules can change. Check the operator and any written quote before you travel.
