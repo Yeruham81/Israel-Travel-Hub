@@ -125,7 +125,7 @@ export const holidayGuideGroups: HolidayGuideGroup[] = [
           "Regular intercity trains and many buses do not operate during the festival, with earlier finishes on the eve.",
         visitor:
           "Many shops close on the holiday. Religious learning gatherings and family visits may affect particular areas.",
-        tip: "In Israel Shavuot is a one-day holiday; Jewish communities abroad may observe it for two days.",
+        tip: "In Israel Shavuot is a one-day holiday. Jewish communities abroad may observe it for two days.",
       },
     ],
   },
