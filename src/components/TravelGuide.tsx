@@ -423,8 +423,8 @@ export function GuideParagraph({
   for (const { text, to, href, index } of matches) {
     if (index < pos) continue;
     parts.push(paragraph.slice(pos, index));
-    parts.push(
-      href ? (
+    if (href) {
+      parts.push(
         <a
           key={`${index}-${text}`}
           href={href}
@@ -434,17 +434,21 @@ export function GuideParagraph({
         >
           {text}
           <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      ) : (
+        </a>,
+      );
+    } else if (to !== undefined) {
+      parts.push(
         <Link
           key={`${index}-${text}`}
           to={to}
           className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-primary"
         >
           {text}
-        </Link>
-      ),
-    );
+        </Link>,
+      );
+    } else {
+      parts.push(text);
+    }
     pos = index + text.length;
   }
   parts.push(paragraph.slice(pos));
