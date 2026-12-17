@@ -1407,7 +1407,9 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
               "Greater Tel Aviv's Red Line links parts of Tel Aviv–Jaffa, Ramat Gan, Bnei Brak, Petah Tikva and Bat Yam. In Haifa, the Metronit buses, Carmelit underground railway and Rakbalit cable car connect different parts of the city. The tourist cable car near Bat Galim is a different service.",
               "Validate before boarding the Tel Aviv light rail. In Jerusalem, validate a Rav-Kav on the platform or immediately on boarding; payment apps must be validated before boarding.",
             ],
-            inlineLinks: [{ text: "getting around Jerusalem guide", to: travelGuidePaths.jerusalemTransport }],
+            inlineLinks: [
+              { text: "getting around Jerusalem guide", to: travelGuidePaths.jerusalemTransport },
+            ],
             photo: { src: jerusalemLightRail, alt: "Jerusalem light rail train by a city station" },
             highlightedLinks: [
               {
