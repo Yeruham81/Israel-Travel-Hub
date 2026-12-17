@@ -27,7 +27,7 @@ export const monthFits: MonthFit[] = [
     deadSea: "favourable",
     desert: "favourable",
     insight:
-      "Short daylight and winter rain; favour flexible city days and check desert flood alerts.",
+      "Short daylight and winter rain. Favour flexible city days and check desert flood alerts.",
   },
   {
     month: "February",
@@ -47,7 +47,7 @@ export const monthFits: MonthFit[] = [
     north: "favourable",
     deadSea: "favourable",
     desert: "favourable",
-    insight: "Often a strong month for walking; bring layers and watch for rain or holiday dates.",
+    insight: "Often a strong month for walking. Bring layers and watch for rain or holiday dates.",
   },
   {
     month: "April",
@@ -67,7 +67,7 @@ export const monthFits: MonthFit[] = [
     north: "variable",
     deadSea: "challenging",
     desert: "challenging",
-    insight: "The coast warms up; exposed inland walks can already be very hot.",
+    insight: "The coast warms up. Exposed inland walks can already be very hot.",
   },
   {
     month: "June",
@@ -77,7 +77,7 @@ export const monthFits: MonthFit[] = [
     north: "variable",
     deadSea: "challenging",
     desert: "challenging",
-    insight: "Good for Mediterranean beach time; plan city walks early and use indoor breaks.",
+    insight: "Good for Mediterranean beach time. Plan city walks early and use indoor breaks.",
   },
   {
     month: "July",
@@ -97,7 +97,7 @@ export const monthFits: MonthFit[] = [
     north: "challenging",
     deadSea: "challenging",
     desert: "challenging",
-    insight: "Expect hot weather and school-holiday demand; prioritise shade and shorter outings.",
+    insight: "Expect hot weather and school-holiday demand. Prioritise shade and shorter outings.",
   },
   {
     month: "September",
@@ -140,7 +140,7 @@ export const monthFits: MonthFit[] = [
     deadSea: "favourable",
     desert: "favourable",
     insight:
-      "Explore city museums and warmer southern destinations; check rain and road conditions.",
+      "Explore city museums and warmer southern destinations. Check rain and road conditions.",
   },
 ];
 
@@ -168,7 +168,7 @@ export const suitabilityColumns = [
     label: "Dead Sea / Masada walks",
     short: "Outdoors",
     description:
-      "Outdoor sightseeing at Masada, desert viewpoints and exposed Dead Sea stops. Not a swimming suitability rating; resort stays and water conditions vary",
+      "Outdoor sightseeing at Masada, desert viewpoints and exposed Dead Sea stops. Not a swimming suitability rating. Resort stays and water conditions vary",
   },
   {
     key: "desert",
@@ -181,7 +181,7 @@ export const suitabilityColumns = [
 export const seasonalFits: Record<SeasonalFit, { label: string; hint: string }> = {
   favourable: {
     label: "Often suitable",
-    hint: "Usually promising for this kind of visit; check actual conditions",
+    hint: "Usually promising for this kind of visit. Check actual conditions",
   },
   variable: {
     label: "Plan around conditions",
@@ -189,7 +189,7 @@ export const seasonalFits: Record<SeasonalFit, { label: string; hint: string }> 
   },
   challenging: {
     label: "Less comfortable",
-    hint: "Common heat, rain or sea-temperature limitations; alternatives may work",
+    hint: "Common heat, rain or sea-temperature limitations. Alternatives may work",
   },
 };
 
@@ -208,7 +208,7 @@ export const regionalRecommendations: RegionalRecommendation[] = [
     name: "Jerusalem & the Judean Hills",
     goodMonths: "March–April · October–November",
     note: "I favour spring and mid-to-late autumn for long walks between historic neighborhoods.",
-    caution: "Winter evenings can be cold and wet; religious holidays affect access.",
+    caution: "Winter evenings can be cold and wet. Religious holidays affect access.",
     to: "/travel-blog/jerusalem-travel-guide/",
     linkLabel: "My Jerusalem guide",
   },
@@ -246,7 +246,7 @@ export const regionalRecommendations: RegionalRecommendation[] = [
     goodMonths: "October–April for desert walks",
     note: "The cooler half of the year usually suits Negev hikes, the Ramon Crater and Eilat-area outdoor trips.",
     caution:
-      "Eilat resort and Red Sea activities can suit other seasons too; summer desert hiking is a different matter.",
+      "Eilat resort and Red Sea activities can suit other seasons too. Summer desert hiking is a different matter.",
     to: "/attractions/eilat/",
     linkLabel: "Eilat attractions",
   },
@@ -263,7 +263,7 @@ export const seasonDetails = [
       "March and April are often rewarding for mixed itineraries: city walks, Galilee viewpoints and archaeological sites can fit in the same trip. The landscape may still be green after winter rain. By May, daytime heat can make exposed sites less comfortable.",
       "I would build a spring trip around two or three regions, with time to explore each one. Passover and Easter dates can change accommodation demand, religious-site visits and operating hours.",
     ],
-    tip: "On a spring sightseeing day, pack a light layer and rain option as well as sun protection; check the forecast for both your morning and afternoon stops.",
+    tip: "On a spring sightseeing day, pack a light layer and rain option as well as sun protection. Check the forecast for both your morning and afternoon stops.",
     links: [
       { label: "Jerusalem walking ideas", to: "/travel-blog/jerusalem-travel-guide/" },
       { label: "Galilee attractions", to: "/attractions/sea-of-galilee/" },
