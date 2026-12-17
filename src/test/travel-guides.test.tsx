@@ -14,6 +14,7 @@ import { Route as EsimRoute } from "@/routes/travel-blog.best-esim-for-israel";
 import { Route as ArrivalRoute } from "@/routes/travel-blog.ben-gurion-airport-arrival-tips";
 import { Route as IsraelRoute } from "@/routes/travel-blog.getting-around-israel";
 import { Route as TelAvivRoute } from "@/routes/travel-blog.getting-around-tel-aviv";
+import { Route as JerusalemTransportRoute } from "@/routes/travel-blog.getting-around-jerusalem";
 import { Route as TaxiRoute } from "@/routes/travel-blog.taxis-in-israel";
 import { Route as TaxiFaresRoute } from "@/routes/travel-blog.taxi-fares-in-israel";
 import { Route as AirportTaxisRoute } from "@/routes/travel-blog.ben-gurion-airport-taxis";
@@ -160,7 +161,12 @@ describe("migrated practical guides", () => {
           container.querySelectorAll(
             "#getting-around [data-testid='jerusalem-transport-links'] > a",
           ),
-        ).toHaveLength(4);
+        ).toHaveLength(5);
+        expect(
+          container.querySelector(
+            '#getting-around a[href="/travel-blog/getting-around-jerusalem/"]',
+          ),
+        ).not.toBeNull();
         expect(container.querySelectorAll("#day-trips .grid > a")).toHaveLength(6);
         expect(container.querySelectorAll("#explore-more .grid > a")).toHaveLength(6);
         expect(container.querySelectorAll('[data-testid="jerusalem-hub-tour-card"]')).toHaveLength(
@@ -1160,7 +1166,7 @@ describe("migrated practical guides", () => {
 
   it("keeps Getting Around Israel concise and up to date without changing its hero image", () => {
     const guide = travelGuides.israel;
-    expect(guide.updatedAt).toBe("2026-11-24");
+    expect(guide.updatedAt).toBe("2026-12-17");
     expect(guide.title).toMatch(/^Getting Around Israel: Trains, Buses, Taxis/);
     expect(guide.photo.src).toBe("/images/travel-blog/featured-getting-around-israel.webp");
     expect(guide.photo.alt).toBe("Traffic on a busy Israeli highway in the Tel Aviv area");
@@ -1192,8 +1198,19 @@ describe("migrated practical guides", () => {
       true,
     );
     const lightRail = transport.subsections!.find((sub) => sub.id === "israel-light-rail")!;
-    expect(lightRail.paragraphs.join(" ")).toMatch(/Green Line L3.*November.*Damascus Gate/s);
-    expect(lightRail.sourceIds).toContain("jerusalem-light-rail-updates");
+    expect(lightRail.paragraphs.join(" ")).toMatch(/L1.*L3.*Damascus Gate.*Malha.*L4.*Gilo/s);
+    expect(lightRail.paragraphs.join(" ")).toContain("validate a Rav-Kav on the platform");
+    expect(lightRail.sourceIds).toEqual(
+      expect.arrayContaining([
+        "jerusalem-light-rail-updates",
+        "guide-jerusalem-light-rail-operating",
+        "guide-jerusalem-light-rail-payment",
+      ]),
+    );
+    expect(lightRail.inlineLinks).toContainEqual({
+      text: "getting around Jerusalem guide",
+      to: travelGuidePaths.jerusalemTransport,
+    });
     const payment = guide.sections.find((section) => section.id === "paying")!;
     expect(payment.subsections?.map((sub) => sub.id)).toEqual([
       "israel-ravkav",
@@ -1264,6 +1281,63 @@ describe("migrated practical guides", () => {
         ).toHaveLength(2);
       }
     }
+  });
+
+  it("renders current Jerusalem transport routes, sections and metadata", async () => {
+    const guide = travelGuides.jerusalemTransport;
+    const path = travelGuidePaths.jerusalemTransport;
+    const router = await routerAt(path);
+    const Page = JerusalemTransportRoute.options.component!;
+    const { container } = render(
+      <RouterContextProvider router={router}>
+        <Page />
+      </RouterContextProvider>,
+    );
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path.replace(/\/$/, ""));
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(guide.title);
+    expect(container.querySelector("time")).toHaveAttribute(
+      "datetime",
+      getContentDates(path)!.updatedAt,
+    );
+    expect(container.querySelector("header figure img")?.getAttribute("src")).toBe(guide.photo.src);
+    for (const section of guide.sections) {
+      expect(container.querySelector("#" + section.id)).not.toBeNull();
+    }
+    const comparison = within(container).getByRole("table", { name: guide.comparison.caption });
+    expect(within(comparison).getAllByRole("columnheader")).toHaveLength(5);
+    expect(comparison.querySelectorAll("tbody tr")).toHaveLength(8);
+    const lightRail = container.querySelector("#light-rail")!;
+    expect(lightRail).toHaveTextContent("L1");
+    expect(lightRail).toHaveTextContent("L3");
+    expect(lightRail).toHaveTextContent("L4");
+    expect(lightRail).toHaveTextContent("Gilo");
+    expect(container.querySelector("#old-city-gates")).toHaveTextContent("Damascus Gate");
+    expect(container.querySelector("#paying")).toHaveTextContent("90 minutes");
+    expect(container.querySelector("#train-voucher")).toHaveTextContent("72 hours");
+    expect(container.querySelector("#shabbat")).toHaveTextContent("East Jerusalem buses");
+    expect(container.querySelector("#faq")?.querySelectorAll("details")).toHaveLength(8);
+    expect(container.querySelector("#contact form")).not.toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Need a Private Transfer or Driver in Jerusalem?" }),
+    ).toBeInTheDocument();
+    expect(container.querySelector("article")?.lastElementChild?.id).toBe("sources");
+    expect(container.querySelector('#sources a[href="https://cfir.co.il/"]')).not.toBeNull();
+    const head = await JerusalemTransportRoute.options.head?.({} as never);
+    expect(head).toMatchObject({
+      meta: expect.arrayContaining([
+        { title: guide.title },
+        { name: "description", content: guide.description },
+      ]),
+    });
+    const structured = head!.scripts!.flatMap((script) =>
+      typeof script?.children === "string" ? [JSON.parse(script.children)] : [],
+    );
+    expect(structured.find((item) => item["@type"] === "Article")).toMatchObject({
+      headline: guide.title,
+      dateModified: getContentDates(path)!.updatedAt,
+      inLanguage: "en",
+    });
   });
 
   it("keeps the national and Tel Aviv transport guides practical without duplicating specialist content", () => {
@@ -2109,12 +2183,16 @@ describe("migrated practical guides", () => {
     expect(travelGuides.arrival.related).toContain("shabbat");
     expect(travelGuides.israel.related).toEqual([
       "telAviv",
+      "jerusalemTransport",
       "taxis",
       "sherut",
       "shabbat",
       "airportTaxis",
-      "arrival",
     ]);
+    expect(travelGuides.telAviv.related).toContain("jerusalemTransport");
+    expect(travelGuides.jerusalemTransport.related).toEqual(
+      expect.arrayContaining(["israel", "telAviv"]),
+    );
   });
 
   it("renders four recommendations, real responsive comparisons and all five tracked providers", async () => {
