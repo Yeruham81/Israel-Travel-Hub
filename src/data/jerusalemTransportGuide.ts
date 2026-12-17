@@ -109,7 +109,11 @@ export const jerusalemTransportGuide: TravelGuide = {
           caption: "Getting to Jerusalem's Main Attractions",
           headers: ["Destination", "Recommended transport", "Where to get off"],
           rows: [
-            ["Old City – Jaffa Gate", "L1 or L3, then walk", "City Hall, then continue through Mamilla"],
+            [
+              "Old City – Jaffa Gate",
+              "L1 or L3, then walk",
+              "City Hall, then continue through Mamilla",
+            ],
             ["Old City – Damascus Gate", "L1 or L3", "Damascus Gate"],
             [
               "Western Wall & City of David",
