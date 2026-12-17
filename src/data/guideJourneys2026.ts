@@ -194,7 +194,7 @@ export const journeyDestinationGuides = {
     intro:
       "Bethlehem is a short journey from Jerusalem. Here's how to get there by bus, taxi or organised tour, including crossing arrangements and entry requirements.",
     answer:
-      "For independent travelers, bus 231 usually reaches Bab al-Zaqaq, closer to central Bethlehem. Bus 234 ends at Checkpoint 300, where eligible passengers can cross on foot when the checkpoint is open and continue by local taxi. Authorised tour vehicles have separate crossing arrangements; confirm access and the return before setting out.",
+      "For independent travelers, bus 231 usually reaches Bab al-Zaqaq, closer to central Bethlehem. Bus 234 ends at Checkpoint 300, where eligible passengers can cross on foot when the checkpoint is open and continue by local taxi. Authorised tour vehicles have separate crossing arrangements. Confirm access and the return before setting out.",
     topics: ["transportation", "destinations", "tips", "religion"],
     photo: P["jerusalem-to-bethlehem"],
     facts: [
