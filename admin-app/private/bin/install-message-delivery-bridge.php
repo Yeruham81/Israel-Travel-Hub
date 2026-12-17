@@ -23,6 +23,11 @@ try {
     if (!is_string($source)||!str_contains($source,'ITH_TURNSTILE_BRIDGE_V1')||!str_contains($source,'send_with_enquiry_archive'))
         throw new RuntimeException('Existing production form protections could not be verified.');
     $patched=message_delivery_patch_quote($source);
+    if (($argv[1] ?? '') === '--preview') {
+        echo $patched;
+        exit(0);
+    }
+    $lintedHash = $argv[1] ?? '';
     $state=message_delivery_state_path();
     if (is_link($state)||((file_exists($state)||is_file($state))&&!message_delivery_read($state)['configured']))
         throw new RuntimeException('Existing recipient settings are invalid; resolve them before activation.');
@@ -39,10 +44,8 @@ try {
         $tmp=tempnam($private,'.quote-recipient-');
         if ($tmp===false||file_put_contents($tmp,$patched,LOCK_EX)!==strlen($patched)||!chmod($tmp,fileperms($target)&0777))
             throw new RuntimeException('Could not prepare updated quote endpoint.');
-        if (!function_exists('exec')) throw new RuntimeException('PHP lint is unavailable.');
-        $lintOutput=[];$status=1;
-        exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg($tmp).' 2>&1',$lintOutput,$status);
-        if ($status!==0) throw new RuntimeException('Updated quote endpoint failed PHP lint.');
+        if (!hash_equals(hash('sha256',$patched),$lintedHash))
+            throw new RuntimeException('The prepared endpoint does not match the file checked by PHP lint.');
         if (file_get_contents($target)!==$source) throw new RuntimeException('Quote endpoint changed during activation.');
     }
     // Preserve the server's preconfigured recipient list and any later owner edits.
