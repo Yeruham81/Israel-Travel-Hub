@@ -277,7 +277,7 @@ export const jerusalemTransportGuide: TravelGuide = {
             [
               "Central Station / Binyanei HaUma",
               "L1, L3, L4",
-              "Central Bus Station and Yitzhak Navon. Separate L1 and L3/L4 platforms",
+              "Central Bus Station and Yitzhak Navon, with separate L1 and L3/L4 platforms",
             ],
             ["Mount Herzl", "L1", "Mount Herzl and onward access to Yad Vashem"],
             ["Government District", "L3, L4", "Government offices and museum district"],
