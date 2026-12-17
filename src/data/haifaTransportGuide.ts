@@ -1,5 +1,9 @@
 import type { TravelGuide } from "@/data/travelGuides";
 import metronit from "@/assets/guides/haifa-metronit.webp";
+import carmelit from "@/assets/guides/haifa-carmelit.webp";
+import rakavlit from "@/assets/guides/haifa-rakavlit.webp";
+import touristCableCar from "@/assets/guides/haifa-tourist-cable-car.webp";
+import hofHaCarmel from "@/assets/guides/haifa-hof-hacarmel.webp";
 
 export const haifaTransportGuide: TravelGuide = {
   id: "haifaTransport",
@@ -276,6 +280,13 @@ export const haifaTransportGuide: TravelGuide = {
     {
       id: "carmelit",
       title: "Carmelit: Underground Funicular",
+      photo: {
+        src: carmelit,
+        alt: "Carmelit funicular train at the Downtown station in Haifa",
+        credit: "Vcohen / Wikimedia Commons · CC BY-SA 4.0 · resized WebP",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Carmelit_2018_Downtown_train.jpg",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
       paragraphs: [
         "The Carmelit connects Paris Square in the Lower City with Gan HaEm in Carmel Center through Hadar. The full ride takes less than eight minutes. Validate at the station entrance; keep your card or phone ready.",
         "Regular hours are Sunday–Thursday 06:00–midnight and Friday 06:00–15:00. The operator lists Saturday service from 20:00 to midnight; check holiday and service notices. Stations have stairs, so check access if travelling with a wheelchair or stroller.",
@@ -305,9 +316,16 @@ export const haifaTransportGuide: TravelGuide = {
     {
       id: "rakavlit",
       title: "Rakavlit and the Bat Galim Cable Car",
+      photo: {
+        src: rakavlit,
+        alt: "Blue Rakavlit public transport gondolas above Haifa Bay",
+        credit: "מקף־עברי / Wikimedia Commons · CC BY-SA 4.0 · resized WebP",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Rakavlit_ride_from_the_University_of_Haifa_to_HaMifratz_Central_Bus_Station,_8_September_2025_20.jpg",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
       paragraphs: [
         "The Rakavlit is a public-transport cable car between HaMifratz Central, Technion Center and the University of Haifa. The 4.4 km journey takes about 19 minutes end to end. Cabins depart frequently; use a valid public transport fare and validate at the entrance. It normally closes for Shabbat and resumes on Saturday evening. Check the operator before travelling, especially in strong winds or during maintenance.",
-        "The separate tourist cable car runs between the end of the Bat Galim promenade and Stella Maris. It takes about five minutes, uses its own tickets rather than Rav-Kav and normally operates on Saturdays, weather permitting.",
       ],
       tables: [
         {
@@ -333,11 +351,32 @@ export const haifaTransportGuide: TravelGuide = {
           href: "https://cablecar-haifa.co.il/",
         },
       ],
+      subsections: [
+        {
+          id: "bat-galim-cable-car",
+          title: "Bat Galim Tourist Cable Car",
+          paragraphs: [
+            "The separate tourist cable car runs between the end of the Bat Galim promenade and Stella Maris. It takes about five minutes, uses its own tickets rather than Rav-Kav and normally operates on Saturdays, weather permitting.",
+          ],
+          photo: {
+            src: touristCableCar,
+            alt: "Orange tourist cable car cabins above the Bat Galim coastline in Haifa",
+          },
+        },
+      ],
       sourceIds: ["guide-haifa-rakavlit", "guide-haifa-tourist-cable-car"],
     },
     {
       id: "national-rail",
       title: "Haifa Railway Stations and Central Bus Terminals",
+      photo: {
+        src: hofHaCarmel,
+        alt: "Aerial view of Hof HaCarmel railway station and central bus terminal in Haifa",
+        credit: "Gal Ben-David / Wikimedia Commons · CC BY-SA 4.0 · resized WebP",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:Hof_HaCarmel_railway_station_and_Merkazit_2.jpg",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
       paragraphs: [
         "Israel Railways serves Haifa along the coast and bay. Choose your station according to your final destination rather than simply the first stop in the city. National train fares depend on distance; validate at the entrance and exit gates.",
         "Hof HaCarmel and HaMifratz Central are major bus and rail interchanges. Hotels on Mount Carmel usually require an uphill bus or taxi. My Ben Gurion Airport to Haifa guide compares airport trains, buses and private transfers.",
