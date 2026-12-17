@@ -200,7 +200,7 @@ export const journeyDestinationGuides = {
     facts: [
       {
         label: "Where to board",
-        text: "East Jerusalem bus station near Damascus Gate; check your departure point",
+        text: "East Jerusalem bus station near Damascus Gate. Check your departure point",
       },
       {
         label: "Bus 231",
@@ -218,7 +218,7 @@ export const journeyDestinationGuides = {
         [
           "Bus 231",
           "Budget travelers heading to central Bethlehem",
-          "About 20–30 minutes by bus in normal traffic to Bab al-Zaqaq / Beit Jala Road; continue to Manger Square on foot or by local taxi",
+          "About 20–30 minutes by bus in normal traffic to Bab al-Zaqaq / Beit Jala Road. Continue to Manger Square on foot or by local taxi",
         ],
         [
           "Bus 234",
@@ -243,7 +243,7 @@ export const journeyDestinationGuides = {
         [
           "Rental car",
           "Usually restricted by rental agreements",
-          "Most rental companies prohibit this route; written authorisation would be required",
+          "Most rental companies prohibit this route. Written authorisation would be required",
         ],
       ],
     },
@@ -254,7 +254,7 @@ export const journeyDestinationGuides = {
         paragraphs: [
           "Bethlehem is in Area A of the West Bank. Israeli citizens, including dual citizens, are generally prohibited from entering. Other visitors should check the entry rules that apply to their nationality and status. Drivers and vehicles must have the appropriate permission to enter Bethlehem.",
           "Bring your original passport and any required entry documents. If you're travelling on a US passport, check the State Department's travel advice for current entry and security information.",
-          "A 22 November 2026 announcement reported that Checkpoint 300 would reopen to authorised vehicles and tourist coaches from 23 November. Crossing eligibility, operating hours and security restrictions may still change; confirm the crossing arrangements and vehicle permits with your tour or transport operator before travelling.",
+          "A 22 November 2026 announcement reported that Checkpoint 300 would reopen to authorised vehicles and tourist coaches from 23 November. Crossing eligibility, operating hours and security restrictions may still change. Confirm the crossing arrangements and vehicle permits with your tour or transport operator before travelling.",
         ],
         richParagraphs: [
           [
@@ -283,7 +283,7 @@ export const journeyDestinationGuides = {
               href: "https://palsawa.com/en/palestinian-news/2026/11/22/bethlehem-crossing-reopens-to-vehicles-and-tour-buses-after-10-month-closure",
             },
             {
-              text: " from 23 November. Crossing eligibility, operating hours and security restrictions may still change; confirm the crossing arrangements and vehicle permits with your tour or transport operator before travelling.",
+              text: " from 23 November. Crossing eligibility, operating hours and security restrictions may still change. Confirm the crossing arrangements and vehicle permits with your tour or transport operator before travelling.",
             },
           ],
         ],
@@ -294,7 +294,7 @@ export const journeyDestinationGuides = {
         title: "By bus: choose line 231 or 234",
         paragraphs: [
           "Buses to Bethlehem depart from the East Jerusalem bus station near Damascus Gate. The Christian Information Center's East Jerusalem bus guide identifies the boarding area.",
-          "South Buses publishes an ₪8 standard cash fare and an ₪8 Rav-Kav fare for journeys up to 15 km. Rav-Kav passengers must validate on each ride; the operator also describes 90-minute transfers under the ticket rules. Check your bus fare and return departure times.",
+          "South Buses publishes an ₪8 standard cash fare and an ₪8 Rav-Kav fare for journeys up to 15 km. Rav-Kav passengers must validate on each ride. The operator also describes 90-minute transfers under the ticket rules. Check your bus fare and return departure times.",
         ],
         richParagraphs: [
           [
@@ -318,7 +318,7 @@ export const journeyDestinationGuides = {
               href: "https://south-buses.com/?lang=en",
             },
             {
-              text: ". Rav-Kav passengers must validate on each ride; the operator also describes 90-minute transfers under the ticket rules. Check your bus fare and ",
+              text: ". Rav-Kav passengers must validate on each ride. The operator also describes 90-minute transfers under the ticket rules. Check your bus fare and ",
             },
             {
               text: "return departure times",
@@ -519,7 +519,7 @@ export const journeyDestinationGuides = {
       },
       {
         q: "Can an Israeli taxi take me directly into Bethlehem?",
-        a: "Both the driver and vehicle need the appropriate permits and insurance to enter Bethlehem. Israeli taxis generally stop before Checkpoint 300; eligible visitors can use the pedestrian crossing when operating and arrange local transport.",
+        a: "Both the driver and vehicle need the appropriate permits and insurance to enter Bethlehem. Israeli taxis generally stop before Checkpoint 300. Eligible visitors can use the pedestrian crossing when operating and arrange local transport.",
       },
       {
         q: "Do I need a passport to visit Bethlehem?",
@@ -535,7 +535,7 @@ export const journeyDestinationGuides = {
       },
       {
         q: "Can I visit Bethlehem on Saturday?",
-        a: "East Jerusalem buses may operate on Saturdays; line 231 and 234 departure schedules are published by South Buses. Check church opening hours as well as Saturday bus departures.",
+        a: "East Jerusalem buses may operate on Saturdays. Line 231 and 234 departure schedules are published by South Buses. Check church opening hours as well as Saturday bus departures.",
       },
       {
         q: "Can I drive an Israeli rental car into Bethlehem?",
@@ -633,7 +633,7 @@ export const journeyDestinationGuides = {
     intro:
       "Travelling from Jerusalem to the Dead Sea? First choose your destination: a northern beach, Ein Gedi, Masada or the Ein Bokek hotel area. Then compare public buses, a private ride, an organised tour and a rental car.",
     answer:
-      "Egged bus 486 is a good budget choice for one Dead Sea destination; line 444 requires an advance seat reservation. For several stops or a flexible return, choose an organised tour, private driver or rental car. Allow roughly 90–110 minutes to drive from central Jerusalem to Ein Bokek, where Ein Bokek Central Beach is free to enter. Confirm your return journey before leaving.",
+      "Egged bus 486 is a good budget choice for one Dead Sea destination. Line 444 requires an advance seat reservation. For several stops or a flexible return, choose an organised tour, private driver or rental car. Allow roughly 90–110 minutes to drive from central Jerusalem to Ein Bokek, where Ein Bokek Central Beach is free to enter. Confirm your return journey before leaving.",
     topics: ["transportation", "destinations", "itineraries"],
     photo: P["jerusalem-to-the-dead-sea"],
     facts: [
@@ -641,7 +641,7 @@ export const journeyDestinationGuides = {
         label: "Drive to Ein Bokek",
         text: "Around 90–110 minutes from central Jerusalem in normal conditions",
       },
-      { label: "Public buses", text: "Egged 486; advance seat reservation on 444" },
+      { label: "Public buses", text: "Egged 486, with advance seat reservation on 444" },
       { label: "Beach access", text: "Ein Bokek Central Beach is free to enter" },
     ],
     comparison: {
@@ -651,19 +651,19 @@ export const journeyDestinationGuides = {
         [
           "Egged buses 486 / 444",
           "One destination on a budget",
-          "About ₪19 per adult to Ein Bokek; 1¾–2 hours",
-          "Check your stop and return; reserve a seat on line 444",
+          "About ₪19 per adult to Ein Bokek. 1¾–2 hours",
+          "Check your stop and return. Reserve a seat on line 444",
         ],
         [
           "Taxi or private driver",
           "Direct pickup and flexible sightseeing",
-          "Approx. 90–110 minutes by road to Ein Bokek; request a quote",
+          "Approx. 90–110 minutes by road to Ein Bokek. Request a quote",
           "Specify one-way or return, waiting time and group size",
         ],
         [
           "Organised day tour",
           "Combining Masada, Ein Gedi and beach time",
-          "Full-day itinerary; price depends on selected tour",
+          "Full-day itinerary. Price depends on the selected tour",
           "Confirm Jerusalem departure, beach, admissions and return",
         ],
         [
@@ -689,7 +689,7 @@ export const journeyDestinationGuides = {
             rows: [
               ["Kalia / northern shore", "35–50 minutes", "Northern beaches with paid facilities"],
               ["Qumran", "40–55 minutes", "Archaeological park and Dead Sea Scrolls history"],
-              ["Ein Gedi Nature Reserve", "60–80 minutes", "Desert trails; check current access"],
+              ["Ein Gedi Nature Reserve", "60–80 minutes", "Desert trails. Check current access"],
               [
                 "Masada - east entrance",
                 "75–95 minutes",
