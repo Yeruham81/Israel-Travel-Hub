@@ -1979,16 +1979,25 @@ describe("migrated practical guides", () => {
     ).toHaveLength(6);
     expect(next.querySelectorAll("li")).toHaveLength(6);
     expect(next).toHaveAttribute("data-testid", "icon-trip-planning-links");
-    expect(
-      within(next)
-        .getAllByRole("link")
-        .every((link) => link.querySelector("svg") !== null),
-    ).toBe(true);
-    expect(
-      within(next)
-        .getAllByRole("link")
-        .every((link) => link.querySelectorAll("span").length >= 3),
-    ).toBe(true);
+    const planningCards = within(next).getAllByRole("listitem");
+    expect(planningCards).toHaveLength(6);
+    for (const card of planningCards) {
+      const link = within(card).getByRole("link");
+      const title = card.querySelector<HTMLSpanElement>("span.font-semibold");
+      const description = card.querySelector<HTMLSpanElement>("span.leading-relaxed");
+      expect(card).toHaveClass("stretched-card");
+      expect(card).toHaveAttribute("data-stretched-card");
+      expect(link).toHaveClass("stretched-card-link");
+      expect(link).toHaveAttribute("data-card-title-link");
+      expect(title).toContainElement(link);
+      expect(link.textContent?.trim()).toBe(title?.textContent?.trim());
+      expect(link.textContent?.trim()).not.toBe("");
+      expect(link.children).toHaveLength(0);
+      expect(card.querySelectorAll("svg")).toHaveLength(1);
+      expect(link.querySelector("svg")).toBeNull();
+      expect(description?.textContent?.trim()).toBeTruthy();
+      expect(link).not.toContainElement(description);
+    }
     expect(
       within(next).getByText("Rental options and Saturday pickup arrangements."),
     ).toBeInTheDocument();

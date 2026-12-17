@@ -16,11 +16,8 @@ export function AirportTaxiDestinationCards() {
         {airportTaxiFareRoutes.map((route) => {
           const photo = airportJourneyGuides[route.id].photo;
           return (
-            <li key={route.id} className="min-w-0">
-              <Link
-                to={route.to}
-                className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
+            <li key={route.id} className="stretched-card min-w-0" data-stretched-card="">
+              <div className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary">
                 <GuideResponsiveImage
                   src={photo.src}
                   srcSet={sharedCardSrcSet(photo.src)}
@@ -34,7 +31,13 @@ export function AirportTaxiDestinationCards() {
                 />
                 <span className="flex flex-1 flex-col p-3 sm:p-4">
                   <span className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary sm:text-base">
-                    {route.label}
+                    <Link
+                      to={route.to}
+                      className="stretched-card-link after:z-auto after:rounded-xl focus-visible:after:outline-none"
+                      data-card-title-link=""
+                    >
+                      {route.label}
+                    </Link>
                   </span>
                   <span className="mt-1 text-xs font-medium text-primary">
                     {route.travelTime} by taxi
@@ -43,7 +46,7 @@ export function AirportTaxiDestinationCards() {
                     {route.destination}
                   </span>
                 </span>
-              </Link>
+              </div>
             </li>
           );
         })}

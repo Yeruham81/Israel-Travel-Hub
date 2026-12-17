@@ -1,0 +1,95 @@
+name: Card title link pilot (read only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/components/AirportTaxiDestinationCards.tsx"
+      - "src/components/IconTripPlanningLinks.tsx"
+      - "scripts/audit-icon-trip-planning-cards.py"
+      - "scripts/audit-airport-taxi-card-pilot.py"
+      - ".github/workflows/card-title-link-pilot.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: card-title-link-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    if: startsWith(github.head_ref, 'feature/card-title-links-only')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
+      VITE_INDEXABLE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build baseline
+        working-directory: baseline
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+      - name: Build candidate
+        working-directory: candidate
+        run: |
+          bash scripts/install-ci-dependencies.sh
+          bash scripts/build-validated-static.sh
+      - name: Install pinned browser comparison tools
+        run: |
+          python -m pip install playwright==1.56.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Compare card appearance and native click behavior
+        run: |
+          python candidate/scripts/audit-airport-taxi-card-pilot.py \
+            --baseline baseline/.output/public \
+            --candidate candidate/.output/public \
+            --out pilot-report
+      - name: Diagnostic comparison with LCD subpixel rendering disabled
+        if: always() && !cancelled()
+        run: |
+          python candidate/scripts/audit-airport-taxi-card-pilot.py \
+            --baseline baseline/.output/public \
+            --candidate candidate/.output/public \
+            --out pilot-report-lcd-disabled \
+            --disable-lcd-text
+      - name: Verify icon trip-planning card group
+        if: always() && !cancelled()
+        run: |
+          python candidate/scripts/audit-icon-trip-planning-cards.py \
+            --baseline baseline/.output/public \
+            --candidate candidate/.output/public \
+            --out icon-card-report
+      - name: Upload comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-title-link-pilot
+          path: |
+            pilot-report/
+            pilot-report-lcd-disabled/
+            icon-card-report/
+          if-no-files-found: warn
