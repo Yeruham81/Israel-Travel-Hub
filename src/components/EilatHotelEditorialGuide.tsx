@@ -119,7 +119,7 @@ const editorialDescriptions: Record<string, string> = {
 const groupTips: Record<string, { title: string; text: string }> = {
   luxury: {
     title: "Resort or spa retreat?",
-    text: "Families can enjoy the larger North Beach resorts; couples seeking peace and quiet may prefer the adults-only Vitalis.",
+    text: "Families can enjoy the larger North Beach resorts. Couples seeking peace and quiet may prefer the adults-only Vitalis.",
   },
   family: {
     title: "Suites or family activities?",
