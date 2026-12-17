@@ -1,6 +1,6 @@
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { affiliateConfig } from "@/data/registry";
-import { deadSeaTourCards } from "@/data/deadSeaTourOffers";
+import { deadSeaTourCards, telAvivDeadSeaTourCards } from "@/data/deadSeaTourOffers";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import beachMudPhoto from "@/assets/guides/dead-sea-excursions/dead-sea-mud-bathing.webp";
 import masadaPalacePhoto from "@/assets/guides/dead-sea-excursions/masada-palace.webp";
@@ -28,14 +28,20 @@ const tourPhotos = {
 export function DeadSeaTourOptions({
   selectedIds,
   pageId = "jslm_dead_sea",
-}: { selectedIds?: readonly string[]; pageId?: string } = {}) {
+  origin = "jerusalem",
+}: {
+  selectedIds?: readonly string[];
+  pageId?: string;
+  origin?: "jerusalem" | "tel-aviv";
+} = {}) {
+  const cards = origin === "tel-aviv" ? telAvivDeadSeaTourCards : deadSeaTourCards;
   return (
     <>
       <div
         className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         data-testid="deadsea-tour-options"
       >
-        {deadSeaTourCards
+        {cards
           .filter((tour) => !selectedIds || selectedIds.includes(tour.id))
           .map((tour) => {
             const trackingUrl = affiliateConfig[tour.id]?.trackingUrl;

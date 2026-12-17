@@ -22,6 +22,7 @@ import { Route as ShabbatRoute } from "@/routes/travel-blog.from-ben-gurion-airp
 import { Route as TipsRoute } from "@/routes/travel-blog.israel-travel-tips";
 import { Route as JerusalemRoute } from "@/routes/travel-blog.jerusalem-travel-guide";
 import { Route as DeadSeaRoute } from "@/routes/travel-blog.jerusalem-to-the-dead-sea";
+import { Route as TelAvivDeadSeaRoute } from "@/routes/travel-blog.tel-aviv-to-the-dead-sea";
 import { Route as BaptismRoute } from "@/routes/travel-blog.baptism-in-the-jordan-river";
 import { Route as ChurchesRoute } from "@/routes/travel-blog.churches-in-jerusalem";
 import { Route as ShoppingRoute } from "@/routes/travel-blog.shopping-in-jerusalem";
@@ -1163,6 +1164,75 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("article")?.lastElementChild?.id).toBe("sources");
     expect(container.querySelector("#sources details:not([open])")).not.toBeNull();
     expect(container.textContent).not.toContain("References:");
+  });
+
+  it("renders the Tel Aviv to Dead Sea guide with contextual links, local hero and tours", async () => {
+    const router = await routerAt(travelGuidePaths.telAvivDeadSea);
+    const Page = TelAvivDeadSeaRoute.options.component!;
+    const { container } = render(
+      <RouterContextProvider router={router}>
+        <Page />
+      </RouterContextProvider>,
+    );
+    const guide = travelGuides.telAvivDeadSea;
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent(guide.title);
+    expect(heading).toHaveClass("guide-page-title");
+    const hero = screen.getByTestId("guide-hero-layout");
+    expect(hero.children).toHaveLength(2);
+    expect(hero.children[0]).toContainElement(heading);
+    expect(hero.children[1]).toContainElement(screen.getByTestId("guide-hero-media"));
+    expect(heading.closest("header")).toHaveClass("[&_.guide-page-title]:[text-wrap:wrap]");
+    expect(container.querySelector("header figure img")).toHaveAttribute("src", guide.photo.src);
+    expect(guide.photo.credit).toContain("Ian and Wendy Sewell");
+    const bus = container.querySelector<HTMLElement>("#bus")!;
+    expect(within(bus).getByRole("link", { name: "Getting Around Tel Aviv guide" })).toHaveClass(
+      "underline",
+    );
+    expect(within(bus).queryByRole("link", { name: "Savidor" })).toBeNull();
+    expect(bus).toHaveTextContent("₪19");
+    const connections = container.querySelector<HTMLElement>("#connections")!;
+    expect(
+      within(connections).getByRole("link", { name: "Getting Around Jerusalem guide" }),
+    ).toHaveClass("underline");
+    expect(
+      within(connections).queryByRole("link", { name: "Jerusalem Central Bus Station" }),
+    ).toBeNull();
+    const contactLink = within(container.querySelector<HTMLElement>("#private")!).getByRole(
+      "link",
+      { name: "contact form" },
+    );
+    expect(contactLink).toHaveAttribute("href", `${travelGuidePaths.telAvivDeadSea}#contact`);
+    expect(contactLink).toHaveClass("underline");
+    expect(contactLink).not.toHaveAttribute("target", "_blank");
+    const tours = container.querySelector<HTMLElement>("#tours")!;
+    expect(within(tours).getAllByTestId("deadsea-bookable-tour")).toHaveLength(3);
+    expect(tours).toHaveTextContent("US$125");
+    expect(tours).toHaveTextContent("US$109");
+    expect(tours).toHaveTextContent("US$93");
+    const related = within(container).getByRole("region", { name: "Related practical guides" });
+    expect(related.querySelectorAll(":scope > ul > li")).toHaveLength(6);
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
+    expect(next.querySelectorAll(":scope > ul > li")).toHaveLength(6);
+    const contact = container.querySelector<HTMLElement>("#contact")!;
+    expect(
+      within(contact).getByRole("heading", {
+        name: "Need a Private Transfer or Day Trip to the Dead Sea?",
+      }),
+    ).toBeInTheDocument();
+    expect(contact).toHaveTextContent(
+      "I'm Moshe Barak. I arrange private transfers and customized day trips from Tel Aviv to the Dead Sea, Masada and Ein Gedi. Send me your travel date, group size and preferred itinerary for a personalized quote.",
+    );
+    expect(
+      within(contact).getByRole("form", { name: "Guide contact message" }),
+    ).toBeInTheDocument();
+    const sources = container.querySelector("#sources")!;
+    expect(container.querySelectorAll("#sources")).toHaveLength(1);
+    expect(next.compareDocumentPosition(sources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      container.querySelector("#contact")!.compareDocumentPosition(sources) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it("keeps Getting Around Israel concise and up to date without changing its hero image", () => {

@@ -38,6 +38,7 @@ import { journeyDestinationGuides } from "@/data/guideJourneys2026";
 import { taxiGuideCluster } from "@/data/taxiGuideCluster";
 import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
+import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
 import { christianFaqs, christianToursHero } from "@/data/christianToursGuide";
 import { seniorFaqs, seniorHero, seniorUpdatedAt } from "@/data/seniorToursGuide";
@@ -74,7 +75,8 @@ export type GuideSubsection = {
   sourceIds?: string[];
   photo?: GuidePhoto;
   links?: { label: string; to: LinkProps["to"] }[];
-  inlineLinks?: { text: string; to: LinkProps["to"] }[];
+  inlineLinks?: { text: string; to: LinkProps["to"]; hash?: string }[];
+  inlineExternalLinks?: { text: string; href: string }[];
   externalLinks?: { label: string; href: string }[];
   highlightedLinks?: { label: string; href: string; context: string }[];
   tables?: GuideTable[];
@@ -2145,6 +2147,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         paragraphs: [
           "Israel Railways connects Tel Aviv with Ben Gurion Airport and other major cities. Choose the Tel Aviv railway station with the most convenient bus or taxi connection to your destination.",
           "My Ben Gurion Airport to Tel Aviv guide explains how to reach your hotel by train, bus, taxi or private transfer.",
+          "For a day trip from the Savidor bus hub, see my Tel Aviv to the Dead Sea guide for direct buses and other transport options.",
         ],
         tables: [
           {
@@ -2179,6 +2182,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             text: "Ben Gurion Airport to Tel Aviv guide",
             to: "/travel-blog/ben-gurion-airport-to-tel-aviv/",
           },
+          { text: "Tel Aviv to the Dead Sea guide", to: travelGuidePaths.telAvivDeadSea },
         ],
         externalLinks: [
           { label: "Israel Railways - stations and timetables", href: "https://www.rail.co.il/" },
@@ -2386,11 +2390,25 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   },
   jerusalemTransport: jerusalemTransportGuide,
   haifaTransport: haifaTransportGuide,
+  telAvivDeadSea: telAvivDeadSeaGuide,
   ...taxiGuideCluster,
 };
 
 // Enrich the already-migrated Jerusalem pages while retaining their full sections.
 applyJerusalemGuideEditorial(travelGuides);
+// Link the complementary Tel Aviv journey from relevant existing guides.
+const deadSeaDestinations = travelGuides.jerusalemDeadSea.sections.find(
+  (section) => section.id === "destinations",
+);
+if (deadSeaDestinations)
+  deadSeaDestinations.links = [
+    ...(deadSeaDestinations.links ?? []),
+    { label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea },
+  ];
+travelGuides.deadSea.related = [
+  ...travelGuides.deadSea.related.filter((id) => id !== "telAvivDeadSea"),
+  "telAvivDeadSea",
+];
 
 export type GuideDirectoryEntry = {
   id: string;

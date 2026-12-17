@@ -110,3 +110,49 @@ export const deadSeaTourCards: DeadSeaTourCard[] = [
     photoId: "jordan-river",
   },
 ];
+
+/** Tel Aviv departures, verified against provider listings on 17 December 2026. */
+export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
+  {
+    id: "tour-dead-sea-relax-tel-aviv-viator@tours-masada-dead-sea",
+    provider: "Viator",
+    title: "Dead Sea Relaxation Day from Tel Aviv",
+    subtitle: "Beach time with round-trip transport and hotel pickup",
+    duration: "10 hrs",
+    fromUsd: 93,
+    rating: 3.9,
+    reviewCount: 41,
+    checkedAt: "2026-12-17",
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Dead-Sea-Spa-and-Wellness-Trip-from-Tel-Aviv/d920-5209SEAHEALTH",
+    photoId: "beach-mud",
+  },
+  {
+    id: "tour-masada-dead-sea-tel-aviv-getyourguide@tours-masada-dead-sea",
+    provider: "GetYourGuide",
+    title: "Masada & Dead Sea Full-Day Tour",
+    subtitle: "Guided fortress visit, cable car and beach",
+    duration: "10 hrs",
+    fromUsd: 125,
+    rating: 4.5,
+    reviewCount: 1549,
+    checkedAt: "2026-12-17",
+    sourceUrl:
+      "https://www.getyourguide.com/tel-aviv-l487/masada-the-dead-sea-full-day-tour-from-tel-aviv-t21580/",
+    photoId: "masada-palace",
+  },
+  {
+    id: "tour-masada-ein-gedi-dead-sea-getyourguide@tours-masada-dead-sea",
+    provider: "GetYourGuide",
+    title: "Masada, Ein Gedi & Dead Sea",
+    subtitle: "Organised transport with self-guided visits, not a fully guided tour",
+    duration: "12 hrs",
+    fromUsd: 109,
+    rating: 4.7,
+    reviewCount: 117,
+    checkedAt: "2026-12-17",
+    sourceUrl:
+      "https://www.getyourguide.com/tel-aviv-l487/masada-ein-gedi-and-dead-sea-day-trip-from-tel-aviv-t195356/",
+    photoId: "ein-gedi",
+  },
+];

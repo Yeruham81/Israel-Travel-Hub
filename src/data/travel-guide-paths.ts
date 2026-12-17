@@ -30,6 +30,7 @@ export const travelGuidePaths = {
   travelTips: "/travel-blog/israel-travel-tips/",
   jerusalem: "/travel-blog/jerusalem-travel-guide/",
   jerusalemDeadSea: "/travel-blog/jerusalem-to-the-dead-sea/",
+  telAvivDeadSea: "/travel-blog/tel-aviv-to-the-dead-sea/",
   baptism: "/travel-blog/baptism-in-the-jordan-river/",
   christianTours: "/travel-blog/christian-tours-in-israel/",
   seniorTours: "/travel-blog/israel-tours-for-seniors/",
