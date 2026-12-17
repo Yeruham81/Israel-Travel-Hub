@@ -1178,7 +1178,11 @@ describe("migrated practical guides", () => {
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent(guide.title);
     expect(heading).toHaveClass("guide-page-title");
-    expect(heading.parentElement).toHaveClass("col-span-full");
+    const hero = screen.getByTestId("guide-hero-layout");
+    expect(hero.children).toHaveLength(2);
+    expect(hero.children[0]).toContainElement(heading);
+    expect(hero.children[1]).toContainElement(screen.getByTestId("guide-hero-media"));
+    expect(heading.closest("header")).toHaveClass("[&_.guide-page-title]:[text-wrap:wrap]");
     expect(container.querySelector("header figure img")).toHaveAttribute("src", guide.photo.src);
     expect(guide.photo.credit).toContain("Ian and Wendy Sewell");
     const bus = container.querySelector<HTMLElement>("#bus")!;
