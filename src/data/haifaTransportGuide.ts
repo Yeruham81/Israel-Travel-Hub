@@ -106,6 +106,14 @@ export const haifaTransportGuide: TravelGuide = {
     {
       id: "choose",
       title: "Choosing Transport and Walking Routes",
+      photo: {
+        src: "/images/attractions/haifa-german-colony.webp",
+        alt: "Ben Gurion Boulevard and the Bahá’í Gardens rising behind Haifa’s German Colony",
+        credit: "Lizzy Shaanan / PikiWiki Israel · CC BY 2.5; resized and converted to WebP",
+        sourceUrl:
+          "https://commons.wikimedia.org/wiki/File:150421_haifa_-_ben_gurion_boulevard_PikiWiki_Israel.jpg",
+        licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+      },
       paragraphs: [
         "Haifa stretches along the coast and up Mount Carmel. Walk within each district, but use public transport or a taxi between the Lower City, Hadar and the upper Carmel. A short distance on a map can involve a steep climb or stairs.",
         "Choose a hotel near the places you plan to visit. My best hotels in Haifa guide compares the main areas, and my Haifa attractions guide covers the city's sights.",
