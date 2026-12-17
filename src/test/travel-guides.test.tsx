@@ -464,6 +464,7 @@ describe("migrated practical guides", () => {
       const related = screen.getByRole("region", {
         name: id === "jerusalemDeadSea" ? "Related Practical Guides" : "Related practical guides",
       });
+      expect(related).not.toHaveTextContent("More ways to plan your stay");
       const relatedPhotos = [...related.querySelectorAll("li img")].map(
         (photo) => photo.getAttribute("src") || "",
       );
@@ -1316,6 +1317,19 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("#paying")).toHaveTextContent("90 minutes");
     expect(container.querySelector("#train-voucher")).toHaveTextContent("72 hours");
     expect(container.querySelector("#shabbat")).toHaveTextContent("East Jerusalem buses");
+    expect(
+      within(container.querySelector("#shabbat") as HTMLElement).getByRole("link", {
+        name: "Ben Gurion Airport on Shabbat guide",
+      }),
+    ).toHaveAttribute("href", travelGuidePaths.shabbat);
+    const related = within(container).getByRole("region", { name: "Related practical guides" });
+    expect(related.querySelectorAll(":scope > ul > li")).toHaveLength(6);
+    expect(related).not.toHaveTextContent("More ways to plan your stay");
+    expect(
+      related.querySelector('a[href="/travel-blog/from-ben-gurion-airport-on-shabbat/"]'),
+    ).toBeNull();
+    const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
+    expect(related.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(container.querySelector("#faq")?.querySelectorAll("details")).toHaveLength(8);
     expect(container.querySelector("#contact form")).not.toBeNull();
     expect(
