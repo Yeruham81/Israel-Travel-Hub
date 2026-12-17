@@ -25,14 +25,62 @@ export const jerusalemTransportGuide: TravelGuide = {
     caption: "Getting Around Jerusalem at a Glance",
     headers: ["Option", "Best for", "Fare basis", "Shabbat availability", "Useful detail"],
     rows: [
-      ["Walking", "Old City, markets and central neighborhoods", "Free", "Available", "Allow for slopes and stairs"],
-      ["City buses", "Museums and neighborhoods beyond light rail", "₪8 up to 15 km", "Most routes pause", "Check the stop and direction"],
-      ["Light rail", "City center, markets and major connections", "Standard local fare", "Suspended", "Check the L1, L3 or L4 destination"],
-      ["Israel Railways", "Airport and intercity journeys", "Distance-based", "Generally suspended", "Allow time at Yitzhak Navon"],
-      ["Licensed taxis", "Luggage, steep hills and direct rides", "Metered fare", "Usually available", "Agree on an accessible pickup point"],
-      ["Private driver", "Several attractions and flexible day trips", "Agreed price", "By arrangement", "Book in advance"],
-      ["Bicycle", "Parks and suitable bike paths", "Rental-dependent", "Operator-dependent", "Check slopes and permitted paths"],
-      ["Rental car", "Day trips outside Jerusalem", "Rental, fuel and parking", "Driving possible", "Park outside the Old City"],
+      [
+        "Walking",
+        "Old City, markets and central neighborhoods",
+        "Free",
+        "Available",
+        "Allow for slopes and stairs",
+      ],
+      [
+        "City buses",
+        "Museums and neighborhoods beyond light rail",
+        "₪8 up to 15 km",
+        "Most routes pause",
+        "Check the stop and direction",
+      ],
+      [
+        "Light rail",
+        "City center, markets and major connections",
+        "Standard local fare",
+        "Suspended",
+        "Check the L1, L3 or L4 destination",
+      ],
+      [
+        "Israel Railways",
+        "Airport and intercity journeys",
+        "Distance-based",
+        "Generally suspended",
+        "Allow time at Yitzhak Navon",
+      ],
+      [
+        "Licensed taxis",
+        "Luggage, steep hills and direct rides",
+        "Metered fare",
+        "Usually available",
+        "Agree on an accessible pickup point",
+      ],
+      [
+        "Private driver",
+        "Several attractions and flexible day trips",
+        "Agreed price",
+        "By arrangement",
+        "Book in advance",
+      ],
+      [
+        "Bicycle",
+        "Parks and suitable bike paths",
+        "Rental-dependent",
+        "Operator-dependent",
+        "Check slopes and permitted paths",
+      ],
+      [
+        "Rental car",
+        "Day trips outside Jerusalem",
+        "Rental, fuel and parking",
+        "Driving possible",
+        "Park outside the Old City",
+      ],
     ],
   },
   sections: [
@@ -44,7 +92,10 @@ export const jerusalemTransportGuide: TravelGuide = {
         "Choose a hotel near the areas you expect to visit most often. My where to stay in Jerusalem guide compares the city's neighborhoods.",
       ],
       inlineLinks: [
-        { text: "where to stay in Jerusalem guide", to: "/travel-blog/where-to-stay-in-jerusalem/" },
+        {
+          text: "where to stay in Jerusalem guide",
+          to: "/travel-blog/where-to-stay-in-jerusalem/",
+        },
       ],
       photo: { src: oldCityLane, alt: "Stone pedestrian lane in Jerusalem's Jewish Quarter" },
       tables: [
@@ -52,12 +103,32 @@ export const jerusalemTransportGuide: TravelGuide = {
           caption: "Practical Walking Clusters in Jerusalem",
           headers: ["Area", "Nearby places to combine", "When to take transport"],
           rows: [
-            ["Old City", "Western Wall, Holy Sepulchre, Jewish Quarter, Via Dolorosa", "Arriving from distant neighborhoods"],
-            ["Mamilla and Jaffa Gate", "Mamilla Avenue, Tower of David and Old City entrance", "Returning with luggage"],
-            ["City center", "Ben Yehuda Street, Zion Square and Jaffa Road", "Long cross-town journeys"],
+            [
+              "Old City",
+              "Western Wall, Holy Sepulchre, Jewish Quarter, Via Dolorosa",
+              "Arriving from distant neighborhoods",
+            ],
+            [
+              "Mamilla and Jaffa Gate",
+              "Mamilla Avenue, Tower of David and Old City entrance",
+              "Returning with luggage",
+            ],
+            [
+              "City center",
+              "Ben Yehuda Street, Zion Square and Jaffa Road",
+              "Long cross-town journeys",
+            ],
             ["Mahane Yehuda", "Market and Nachlaot", "Continuing to the museums"],
-            ["German Colony", "Emek Refaim, First Station and Railway Park", "Connecting to western Jerusalem"],
-            ["Mount of Olives", "Viewpoints, hillside churches and Gethsemane", "Reaching the upper ridge"],
+            [
+              "German Colony",
+              "Emek Refaim, First Station and Railway Park",
+              "Connecting to western Jerusalem",
+            ],
+            [
+              "Mount of Olives",
+              "Viewpoints, hillside churches and Gethsemane",
+              "Reaching the upper ridge",
+            ],
           ],
         },
       ],
@@ -99,9 +170,24 @@ export const jerusalemTransportGuide: TravelGuide = {
           caption: "Paying for Buses and Light Rail",
           headers: ["Payment", "Buses", "Light rail", "Main limitation"],
           rows: [
-            ["Anonymous Rav-Kav", "Validate on boarding", "Validate at the platform or on board", "Load credit or a pass first"],
-            ["Approved payment app", "Validate on boarding", "Validate before boarding", "Compatible phone and payment account"],
-            ["Contactless bank card", "Participating Egged buses", "Not a general light rail ticket", "Single full-fare ride; no free transfers"],
+            [
+              "Anonymous Rav-Kav",
+              "Validate on boarding",
+              "Validate at the platform or on board",
+              "Load credit or a pass first",
+            ],
+            [
+              "Approved payment app",
+              "Validate on boarding",
+              "Validate before boarding",
+              "Compatible phone and payment account",
+            ],
+            [
+              "Contactless bank card",
+              "Participating Egged buses",
+              "Not a general light rail ticket",
+              "Single full-fare ride; no free transfers",
+            ],
           ],
         },
       ],
@@ -113,7 +199,12 @@ export const jerusalemTransportGuide: TravelGuide = {
             "Visitors can buy an anonymous Rav-Kav without an Israeli ID and load it at participating shops, machines or with a compatible phone. Alternatively, set up an approved payment app such as Moovit or Rav-Pass before travelling.",
             "Compare daily passes with individual fares if you plan several journeys. Ordinary city bus drivers generally do not accept cash.",
           ],
-          externalLinks: [{ label: "Rav-Kav Online – visitor information", href: "https://ravkavonline.co.il/en/public-transport-in-israel" }],
+          externalLinks: [
+            {
+              label: "Rav-Kav Online – visitor information",
+              href: "https://ravkavonline.co.il/en/public-transport-in-israel",
+            },
+          ],
         },
         {
           id: "bank-card",
@@ -122,10 +213,19 @@ export const jerusalemTransportGuide: TravelGuide = {
             "Participating Egged buses in Jerusalem accept contactless international Visa and Mastercard cards, as well as Apple Pay and Google Pay. Each passenger needs a separate supported card or payment method.",
             "This covers a single full-fare journey, without the usual 90-minute transfer benefit or profile discounts. Use Rav-Kav or an approved app if you plan to change buses or continue by light rail.",
           ],
-          externalLinks: [{ label: "Egged – payment methods", href: "https://www.egged.com/en/information-for-passengers/rav-kav-and-payment-apps" }],
+          externalLinks: [
+            {
+              label: "Egged – payment methods",
+              href: "https://www.egged.com/en/information-for-passengers/rav-kav-and-payment-apps",
+            },
+          ],
         },
       ],
-      sourceIds: ["guide-jerusalem-light-rail-payment", "guide-egged-card-payment-2026", "guide-ravkav-visitor"],
+      sourceIds: [
+        "guide-jerusalem-light-rail-payment",
+        "guide-egged-card-payment-2026",
+        "guide-ravkav-visitor",
+      ],
     },
     {
       id: "light-rail",
@@ -138,9 +238,17 @@ export const jerusalemTransportGuide: TravelGuide = {
           caption: "Operating Light Rail Services",
           headers: ["Service", "Route", "Useful for"],
           rows: [
-            ["L1 – Red", "Neve Yaakov – Hadassah Ein Kerem", "Old City, Mahane Yehuda and Mount Herzl"],
+            [
+              "L1 – Red",
+              "Neve Yaakov – Hadassah Ein Kerem",
+              "Old City, Mahane Yehuda and Mount Herzl",
+            ],
             ["L3 – Yellow", "Damascus Gate – Malha", "City center, Givat Ram and Teddy Stadium"],
-            ["L4 – Green", "HaTurim – Gilo", "Central transport hub, Givat Ram, Beit Safafa and Gilo"],
+            [
+              "L4 – Green",
+              "HaTurim – Gilo",
+              "Central transport hub, Givat Ram, Beit Safafa and Gilo",
+            ],
           ],
           note: "L4 opened in December 2026. The extension towards Mount Scopus is not yet open.",
         },
@@ -153,7 +261,11 @@ export const jerusalemTransportGuide: TravelGuide = {
             ["Jaffa Center", "L1, L3", "Ben Yehuda Street, Zion Square and central hotels"],
             ["Davidka", "L1, L3", "Jaffa Road and nearby hotels"],
             ["Mahane Yehuda", "L1, L3", "Market and Nachlaot"],
-            ["Central Station / Binyanei HaUma", "L1, L3, L4", "Central Bus Station and Yitzhak Navon"],
+            [
+              "Central Station / Binyanei HaUma",
+              "L1, L3, L4",
+              "Central Bus Station and Yitzhak Navon",
+            ],
             ["Mount Herzl", "L1", "Mount Herzl and onward access to Yad Vashem"],
             ["Government District", "L3, L4", "Government offices and museum district"],
             ["Leyada", "L3, L4", "Bloomfield Science Museum and Givat Ram"],
@@ -177,7 +289,11 @@ export const jerusalemTransportGuide: TravelGuide = {
           ],
         },
       ],
-      sourceIds: ["guide-jerusalem-light-rail-operating", "guide-jerusalem-light-rail-stations", "guide-jerusalem-light-rail-payment"],
+      sourceIds: [
+        "guide-jerusalem-light-rail-operating",
+        "guide-jerusalem-light-rail-stations",
+        "guide-jerusalem-light-rail-payment",
+      ],
     },
     {
       id: "national-rail",
@@ -186,7 +302,10 @@ export const jerusalemTransportGuide: TravelGuide = {
         "Yitzhak Navon railway station, the Central Bus Station and the light rail stops are close to one another at the western entrance to the city. Continue by light rail, bus or taxi to the Old City or your hotel.",
         "The railway platforms are deep underground. Allow additional time to reach them, especially with luggage.",
       ],
-      photo: { src: navonPlatform, alt: "Underground railway platform at Jerusalem Yitzhak Navon station" },
+      photo: {
+        src: navonPlatform,
+        alt: "Underground railway platform at Jerusalem Yitzhak Navon station",
+      },
       tables: [
         {
           caption: "Jerusalem's Main Transport Hub",
@@ -207,11 +326,17 @@ export const jerusalemTransportGuide: TravelGuide = {
             "My Ben Gurion Airport to Jerusalem guide compares trains, buses, taxis and private transfers.",
           ],
           inlineLinks: [
-            { text: "Ben Gurion Airport to Jerusalem guide", to: "/travel-blog/ben-gurion-airport-to-jerusalem/" },
+            {
+              text: "Ben Gurion Airport to Jerusalem guide",
+              to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
+            },
           ],
           externalLinks: [
             { label: "Israel Railways – journey planner", href: "https://www.rail.co.il/" },
-            { label: "Jerusalem train voucher instructions", href: "https://rail.co.il/?lan=en&page=vouchers-jerusalem" },
+            {
+              label: "Jerusalem train voucher instructions",
+              href: "https://rail.co.il/?lan=en&page=vouchers-jerusalem",
+            },
           ],
         },
       ],
@@ -254,8 +379,16 @@ export const jerusalemTransportGuide: TravelGuide = {
           caption: "Weekend Transport in Jerusalem",
           headers: ["Service", "Shabbat availability", "Planning detail"],
           rows: [
-            ["Light rail and regular buses", "Mostly suspended", "Check Friday's last and Saturday's first departures"],
-            ["East Jerusalem buses", "Selected routes operate", "Confirm route, stop and timetable"],
+            [
+              "Light rail and regular buses",
+              "Mostly suspended",
+              "Check Friday's last and Saturday's first departures",
+            ],
+            [
+              "East Jerusalem buses",
+              "Selected routes operate",
+              "Confirm route, stop and timetable",
+            ],
             ["Israel Railways", "Generally suspended", "Check Saturday evening departures"],
             ["Licensed taxis", "Usually available", "Confirm pickup and fare"],
             ["Private transfers", "By arrangement", "Book in advance"],
@@ -273,20 +406,46 @@ export const jerusalemTransportGuide: TravelGuide = {
         "Use Google Maps, Moovit or the national transport planner for stops and routes. Check service notices and construction-related changes before you leave. My getting around Israel guide covers longer journeys.",
       ],
       inlineLinks: [{ text: "getting around Israel guide", to: travelGuidePaths.israel }],
-      externalLinks: [{ label: "National public transport journey planner", href: "https://bus.gov.il/en/home" }],
+      externalLinks: [
+        { label: "National public transport journey planner", href: "https://bus.gov.il/en/home" },
+      ],
       sourceIds: ["guide-bus-planner", "guide-egged-accessibility"],
     },
   ],
   checklist: [],
   faqs: [
-    { q: "Can I visit Jerusalem without a car?", a: "Yes. Combine walking in the center and Old City with buses, the light rail and taxis for longer journeys." },
-    { q: "How much does public transport cost in Jerusalem?", a: "A standard ride up to 15 km costs ₪8, with eligible 90-minute transfers using Rav-Kav or an approved app." },
-    { q: "Can tourists use a Rav-Kav?", a: "Yes. Visitors can buy and load an anonymous Rav-Kav without an Israeli ID." },
-    { q: "Can I pay by credit card on Jerusalem buses?", a: "Yes, on participating Egged buses. A contactless tap covers one full-fare ride without free transfers." },
-    { q: "Which light rail station is best for the Old City?", a: "Damascus Gate is convenient for the northern entrance. City Hall serves New Gate and the approach to Jaffa Gate." },
-    { q: "Does public transport run during Shabbat?", a: "Most regular buses, trams and trains pause. Selected East Jerusalem buses, taxis and arranged private transfers may be available." },
-    { q: "How do I reach the Mount of Olives without a steep climb?", a: "Take a taxi to the upper viewpoint. Arrange a separate pickup if walking downhill is also difficult." },
-    { q: "Do I need a voucher for the train to Jerusalem?", a: "Currently yes: request a free personal voucher for the chosen train in addition to your fare. Check Israel Railways before travel." },
+    {
+      q: "Can I visit Jerusalem without a car?",
+      a: "Yes. Combine walking in the center and Old City with buses, the light rail and taxis for longer journeys.",
+    },
+    {
+      q: "How much does public transport cost in Jerusalem?",
+      a: "A standard ride up to 15 km costs ₪8, with eligible 90-minute transfers using Rav-Kav or an approved app.",
+    },
+    {
+      q: "Can tourists use a Rav-Kav?",
+      a: "Yes. Visitors can buy and load an anonymous Rav-Kav without an Israeli ID.",
+    },
+    {
+      q: "Can I pay by credit card on Jerusalem buses?",
+      a: "Yes, on participating Egged buses. A contactless tap covers one full-fare ride without free transfers.",
+    },
+    {
+      q: "Which light rail station is best for the Old City?",
+      a: "Damascus Gate is convenient for the northern entrance. City Hall serves New Gate and the approach to Jaffa Gate.",
+    },
+    {
+      q: "Does public transport run during Shabbat?",
+      a: "Most regular buses, trams and trains pause. Selected East Jerusalem buses, taxis and arranged private transfers may be available.",
+    },
+    {
+      q: "How do I reach the Mount of Olives without a steep climb?",
+      a: "Take a taxi to the upper viewpoint. Arrange a separate pickup if walking downhill is also difficult.",
+    },
+    {
+      q: "Do I need a voucher for the train to Jerusalem?",
+      a: "Currently yes: request a free personal voucher for the chosen train in addition to your fare. Check Israel Railways before travel.",
+    },
   ],
   sourceIds: [
     "guide-jerusalem-light-rail-operating",
@@ -304,11 +463,35 @@ export const jerusalemTransportGuide: TravelGuide = {
   ],
   related: ["israel", "telAviv", "taxis", "taxiFares", "bethlehem", "jerusalemDeadSea", "shabbat"],
   services: [
-    { label: "Airport to Jerusalem", to: "/travel-blog/ben-gurion-airport-to-jerusalem/", note: "Train, taxi and private airport pickup." },
-    { label: "Private Driver", to: "/private-driver-in-israel/", note: "Arrange a direct ride or flexible day trip." },
-    { label: "Jerusalem Travel Guide", to: travelGuidePaths.jerusalem, note: "Plan your sightseeing and stay." },
-    { label: "Explore the Old City", to: "/attractions/old-city-jerusalem/", note: "Historic landmarks and convenient gates." },
-    { label: "Mount of Olives", to: "/attractions/mount-of-olives/", note: "Viewpoints, churches and hillside routes." },
-    { label: "Where to Stay", to: "/travel-blog/where-to-stay-in-jerusalem/", note: "Choose a convenient neighborhood." },
+    {
+      label: "Airport to Jerusalem",
+      to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
+      note: "Train, taxi and private airport pickup.",
+    },
+    {
+      label: "Private Driver",
+      to: "/private-driver-in-israel/",
+      note: "Arrange a direct ride or flexible day trip.",
+    },
+    {
+      label: "Jerusalem Travel Guide",
+      to: travelGuidePaths.jerusalem,
+      note: "Plan your sightseeing and stay.",
+    },
+    {
+      label: "Explore the Old City",
+      to: "/attractions/old-city-jerusalem/",
+      note: "Historic landmarks and convenient gates.",
+    },
+    {
+      label: "Mount of Olives",
+      to: "/attractions/mount-of-olives/",
+      note: "Viewpoints, churches and hillside routes.",
+    },
+    {
+      label: "Where to Stay",
+      to: "/travel-blog/where-to-stay-in-jerusalem/",
+      note: "Choose a convenient neighborhood.",
+    },
   ],
 };
