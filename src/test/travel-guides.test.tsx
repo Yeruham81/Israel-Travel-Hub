@@ -1302,6 +1302,9 @@ describe("migrated practical guides", () => {
       getContentDates(path)!.updatedAt,
     );
     expect(container.querySelector("header figure img")?.getAttribute("src")).toBe(guide.photo.src);
+    expect(guide.photo.src).not.toBe(travelGuides.telAviv.photo.src);
+    expect(guide.photo.alt).toBe("Jerusalem light rail on Jaffa Road");
+    expect(guide.photo.licenseUrl).toBe("https://creativecommons.org/licenses/by-sa/4.0/");
     for (const section of guide.sections) {
       expect(container.querySelector("#" + section.id)).not.toBeNull();
     }
@@ -1313,6 +1316,17 @@ describe("migrated practical guides", () => {
     expect(lightRail).toHaveTextContent("L3");
     expect(lightRail).toHaveTextContent("L4");
     expect(lightRail).toHaveTextContent("Gilo");
+    expect(lightRail).toHaveTextContent("HaTurim");
+    expect(lightRail).toHaveTextContent("separate L1 and L3/L4 platforms");
+    expect(container.querySelector("#choose")).toHaveTextContent("Israel Museum/Wise");
+    expect(container.querySelector("#paying")).toHaveTextContent("₪17.50");
+    expect(container.querySelector("#paying")).toHaveTextContent("₪23");
+    expect(container.querySelector("#train-voucher")).toHaveTextContent("Order Travel Voucher");
+    expect(container.querySelector("#shabbat")).toHaveTextContent("255 and 275");
+    expect(container.querySelector("#bikes")).toHaveTextContent("Mount Zion parking");
+    expect(container.querySelector("#at-a-glance")).not.toHaveTextContent(
+      "Choose the option that suits your destination, fare and day of travel.",
+    );
     expect(container.querySelector("#old-city-gates")).toHaveTextContent("Damascus Gate");
     expect(container.querySelector("#paying")).toHaveTextContent("90 minutes");
     expect(container.querySelector("#train-voucher")).toHaveTextContent("72 hours");

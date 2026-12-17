@@ -1410,7 +1410,14 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             inlineLinks: [
               { text: "getting around Jerusalem guide", to: travelGuidePaths.jerusalemTransport },
             ],
-            photo: { src: jerusalemLightRail, alt: "Jerusalem light rail train by a city station" },
+            photo: {
+              src: jerusalemLightRail,
+              alt: "Jerusalem light rail on Jaffa Road",
+              credit: "Photo: מקף־עברי, Wikimedia Commons (cropped and converted to WebP)",
+              sourceUrl:
+                "https://commons.wikimedia.org/wiki/File:Jerusalem_Light_Rail_(Red_Line)_on_Jaffa_Road,_5_November_2025_01.jpg",
+              licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+            },
             highlightedLinks: [
               {
                 label: "Jerusalem light rail - official service updates",

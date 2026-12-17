@@ -1144,7 +1144,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             <h2 id="comparison-h" className="text-3xl">
               {guide.comparison.caption}
             </h2>
-            {isTransportOverview && (
+            {isTransportOverview && id !== "jerusalemTransport" && (
               <p className="mt-3 max-w-3xl leading-relaxed">
                 {id === "israel"
                   ? "Compare fares, the complete journey to your final address and availability for your travel date."
