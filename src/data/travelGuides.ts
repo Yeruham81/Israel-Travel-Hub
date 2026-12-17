@@ -2394,10 +2394,23 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
 // Enrich the already-migrated Jerusalem pages while retaining their full sections.
 applyJerusalemGuideEditorial(travelGuides);
 // Link the complementary Tel Aviv journey from relevant existing guides.
-const deadSeaDestinations = travelGuides.jerusalemDeadSea.sections.find((section) => section.id === "destinations");
-if (deadSeaDestinations) deadSeaDestinations.links = [...(deadSeaDestinations.links ?? []), { label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea }];
-travelGuides.telAviv.services.push({ label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea, note: "Compare buses, tours and private transport." });
-travelGuides.deadSea.related = [...travelGuides.deadSea.related.filter((id) => id !== "telAvivDeadSea"), "telAvivDeadSea"];
+const deadSeaDestinations = travelGuides.jerusalemDeadSea.sections.find(
+  (section) => section.id === "destinations",
+);
+if (deadSeaDestinations)
+  deadSeaDestinations.links = [
+    ...(deadSeaDestinations.links ?? []),
+    { label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea },
+  ];
+travelGuides.telAviv.services.push({
+  label: "Tel Aviv to the Dead Sea",
+  to: travelGuidePaths.telAvivDeadSea,
+  note: "Compare buses, tours and private transport.",
+});
+travelGuides.deadSea.related = [
+  ...travelGuides.deadSea.related.filter((id) => id !== "telAvivDeadSea"),
+  "telAvivDeadSea",
+];
 
 export type GuideDirectoryEntry = {
   id: string;
