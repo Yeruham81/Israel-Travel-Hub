@@ -823,7 +823,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       "Choose a plan that covers your trip dates",
       "Check calls, hotspot use and coverage where you'll travel",
       "Install the eSIM over Wi-Fi before departure, and check when your plan starts",
-      "On arrival select the travel eSIM for mobile data; follow its roaming instructions and prevent roaming charges on your home SIM",
+      "On arrival select the travel eSIM for mobile data. Follow its roaming instructions and prevent roaming charges on your home SIM",
     ],
     faqs: [
       {
