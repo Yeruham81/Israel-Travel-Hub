@@ -1,0 +1,189 @@
+import type { TravelGuide } from "@/data/travelGuides";
+import { migrationPhotos as P } from "@/data/guideMigrationPhotos";
+import road from "@/assets/guides/dead-sea-route-road.webp";
+import shore from "@/assets/guides/dead-sea-ein-bokek-shore.webp";
+
+export const telAvivDeadSeaGuide: TravelGuide = {
+  id: "telAvivDeadSea",
+  title: "How to Get from Tel Aviv to the Dead Sea",
+  description: "Compare bus 421, connections via Jerusalem, taxis, tours and rental cars from Tel Aviv to Ein Bokek, Ein Gedi and Masada, including Shabbat travel.",
+  intro: "Planning a Dead Sea day trip or hotel stay from Tel Aviv? Choose your destination first, then compare direct buses, connections via Jerusalem, private transport, tours and rental cars.",
+  answer: "Reserve Egged bus 421 from Tel Aviv Savidor Center for Ein Bokek or Masada. For Ein Gedi or the northern shore, connect via Jerusalem. A car, organised tour or private driver is more flexible for several stops or Shabbat. Allow around 2–2½ hours by car to Ein Bokek and confirm your return before leaving.",
+  updatedAt: "2026-12-17",
+  topics: ["transportation", "destinations", "itineraries"],
+  photo: P["EXISTING:masada"],
+  facts: [
+    { label: "Direct bus", text: "Egged 421 from Savidor Center; reserve both directions" },
+    { label: "Drive to Ein Bokek", text: "Around 2–2½ hours in normal conditions" },
+    { label: "Beach access", text: "Ein Bokek Central Beach is free to enter" },
+  ],
+  comparison: {
+    caption: "Tel Aviv to the Dead Sea: Ways to Travel",
+    headers: ["Transport", "Best for", "Journey time or fare", "Booking and planning"],
+    rows: [
+      ["Egged 421", "Ein Bokek hotels or Masada", "About 2–2¼ hours on board; check exact fare", "Reserve a seat for each direction"],
+      ["Via Jerusalem", "Ein Gedi, northern shore or alternative departures", "Allow 3–4 hours or more; separate tickets or suitable pass", "Check both legs and return connections"],
+      ["Taxi or private driver", "Direct pickup, luggage or flexible sightseeing", "Around 2–2½ hours to Ein Bokek; indicative daytime taxi ₪800–950", "Confirm price basis, waiting and return"],
+      ["Organised day tour", "Masada, Ein Gedi and beach in one day", "Full day; price and inclusions vary", "Confirm Tel Aviv departure and admissions"],
+      ["Rental car", "Independent multi-stop trip", "Around 2–2½ hours to Ein Bokek plus stops", "Budget for rental, insurance, fuel, tolls and parking"],
+    ],
+  },
+  sections: [
+    {
+      id: "destinations",
+      title: "Choose Your Dead Sea Destination",
+      paragraphs: [
+        "The northern beaches and Qumran lie closer to Jerusalem; Ein Gedi is farther south, followed by Masada and Ein Bokek. The Dead Sea is not a single bus stop. Choose the exact beach, hotel or park entrance before booking.",
+        "These are approximate planning times from central Tel Aviv in normal traffic, excluding stops. The best route depends on the destination and road conditions.",
+      ],
+      tables: [{
+        caption: "Approximate Driving Times from Tel Aviv",
+        headers: ["Destination", "One-way drive", "What to visit"],
+        rows: [
+          ["Kalia / northern shore", "1½–2 hours", "Managed beaches with paid facilities"],
+          ["Qumran", "1½–2 hours", "Archaeological park"],
+          ["Ein Gedi Nature Reserve", "1¾–2½ hours", "Desert trails; check which trails are open"],
+          ["Masada – east entrance", "2–2½ hours", "Cable car and Snake Path"],
+          ["Ein Bokek Central Beach", "2–2½ hours", "Free public beach, promenade and hotels"],
+        ],
+        rowLinks: [
+          { href: "https://kaliadeadsea.com/en/kalia-beach-en/" },
+          { href: "https://en.parks.org.il/reserve-park/qumran-park" },
+          { to: "/attractions/ein-gedi/" },
+          { to: "/attractions/masada/" },
+          { to: "/attractions/dead-sea/" },
+        ],
+      }],
+      sourceIds: ["inpa-masada", "guide-ein-gedi", "m26-ein-bokek"],
+    },
+    {
+      id: "bus",
+      title: "By Public Bus: Direct Egged Line 421",
+      paragraphs: [
+        "Egged 421 departs from the bus terminal beside Tel Aviv Savidor Center railway station (platform A). It runs via Arad and Neve Zohar to the Ein Bokek hotel district and finishes at Masada on the eastern side. It does not continue north to Ein Gedi or Qumran.",
+        "This is a reserved-seat route with few departures. Allow about two hours to Ein Bokek and 2 hours 15 minutes to Masada, plus time to reach Savidor. Arrive at least 15 minutes before departure and book the return separately before travelling. A late outbound bus may leave too little sightseeing time before the last return.",
+        "Standard adult bus fares are distance-based: the official 75–120 km and 120–225 km bands are ₪19 and ₪32.50 respectively. These are tariff bands, not a confirmed quote for every stop on 421. Check the actual fare and available seat for your selected stops in Egged's reservation system. Keep your ticket ready; ordinary Rav-Kav validation alone does not reserve a seat.",
+      ],
+      inlineLinks: [{ text: "Savidor", to: "/travel-blog/getting-around-tel-aviv/" }],
+      externalLinks: [
+        { label: "Egged – reserved-seat lines and booking information", href: "https://www.egged.co.il/en/information-for-passengers/tickets-information" },
+        { label: "Egged – reserve seats", href: "https://reserved-seats.egged.co.il/" },
+        { label: "Ministry of Transport – fare bands", href: "https://www.gov.il/he/pages/prices_update_2025" },
+        { label: "National public transport planner", href: "https://bus.gov.il/en/home" },
+      ],
+      tip: "If you are staying in Ein Bokek, select the stop nearest your hotel rather than the final stop at Masada.",
+      sourceIds: ["guide-tlv-deadsea-421", "guide-tlv-deadsea-fares", "guide-bus-planner"],
+    },
+    {
+      id: "connections",
+      title: "Public Transport via Jerusalem or Be'er Sheva",
+      paragraphs: [
+        "For Ein Gedi, Qumran or a northern beach, take an Israel Railways train from a Tel Aviv station to Jerusalem Yitzhak Navon (around 35–50 minutes on board), or bus 480 from the Savidor terminal to Jerusalem Central Bus Station. The railway station and bus station are opposite each other. Allow time to exit the deep railway station and find your bus platform.",
+        "From Jerusalem Central Bus Station, Egged 486 serves the Dead Sea corridor, including Ein Gedi, Masada and Ein Bokek. Reserved-seat line 444 toward Eilat serves selected Dead Sea stops. Check whether your particular bus stops at Qumran or the junction nearest your chosen northern beach; some stops require a further walk or taxi.",
+        "An alternative for Ein Bokek and Masada is to travel by train or bus to Be'er Sheva and continue on Egged 384 via Arad when a suitable connection is available. Check the national planner for the exact stops and return times. There is no railway station at the Dead Sea.",
+        "Allow roughly 3–4 hours or longer in each direction when changing buses or trains. Fares depend on the legs and ticket type. Compare a suitable distance-based day pass with separate fares, and reserve any required seat independently. Use Rav-Kav or an approved payment method for ordinary services; validate each leg.",
+      ],
+      inlineLinks: [{ text: "Jerusalem Central Bus Station", to: "/travel-blog/getting-around-jerusalem/" }],
+      links: [{ label: "Jerusalem to the Dead Sea: bus routes and stops", to: "/travel-blog/jerusalem-to-the-dead-sea/" }],
+      externalLinks: [
+        { label: "Israel Railways – journey planner", href: "https://www.rail.co.il/" },
+        { label: "National public transport planner", href: "https://bus.gov.il/en/home" },
+      ],
+      sourceIds: ["israel-rail", "m26-egged", "m26-egged-444-reservation", "guide-bus-planner"],
+      tip: "Search the complete return journey first, including the last train or bus from Jerusalem to Tel Aviv. Do not rely on an unconfirmed roadside connection after dark.",
+    },
+    {
+      id: "private",
+      title: "By Taxi or Private Driver",
+      paragraphs: [
+        "A licensed taxi or pre-booked private transfer takes you directly from your Tel Aviv hotel to a named beach, hotel or attraction. It is particularly convenient with luggage, children or an early departure.",
+        "For a regular taxi to Ein Bokek, budget roughly ₪800–950 for a weekday daytime one-way journey as an illustrative meter estimate, based on about 150–170 km and 120–150 minutes under the April 2026 tariff. Traffic, route, night or weekend rates, booking fees and tolls can raise the total. This is not a fixed quote. A private day trip has a different price basis, including the vehicle, stops and waiting time.",
+        "For a return ride or multi-stop trip, agree on pickup, vehicle size, luggage, stops, waiting time and the return before departure. Send me your travel date, pickup address, passenger count and preferred itinerary through the contact form for a personal quote. See my taxi fares guide and private driver service.",
+      ],
+      inlineLinks: [
+        { text: "taxi fares guide", to: "/travel-blog/taxi-fares-in-israel/" },
+        { text: "private driver service", to: "/private-driver-in-israel/" },
+      ],
+      externalLinks: [{ label: "Ministry of Transport – official 2026 taxi tariffs", href: "https://www.gov.il/he/pages/taxi-rate-2026" }],
+      sourceIds: ["guide-tlv-deadsea-taxi"],
+    },
+    {
+      id: "tours",
+      title: "By Organised Day Tour",
+      photo: P["itinerary-masada-car"],
+      paragraphs: [
+        "A full-day tour from Tel Aviv is a convenient way to visit Masada, Ein Gedi and a managed Dead Sea beach without arranging separate buses. Expect an early start and a long day; shorter beach-only excursions may suit travelers who prefer more time by the water.",
+        "Confirm the actual Tel Aviv meeting point, return location, beach, park admission, cable-car ticket, meals and whether Ein Gedi is included. Prices vary by operator and inclusions. Compare the Masada and Dead Sea tours before booking.",
+      ],
+      inlineLinks: [{ text: "Masada and Dead Sea tours", to: "/tours/masada-dead-sea/" }],
+    },
+    {
+      id: "driving",
+      title: "By Rental Car: Routes and Costs",
+      photo: { src: road, alt: "Route 90 beside the Dead Sea and Judean Desert cliffs" },
+      paragraphs: [
+        "For Kalia, Qumran and Ein Gedi, the usual northern approach is Highway 1 east past Jerusalem toward the Jordan Valley, then Route 90 south. For Ein Bokek or Masada's eastern entrance, compare the northern approach with the southern route via the Arad area (Road 31) and Route 90. The latter can be convenient for the southern hotel district. Let current navigation and road restrictions determine the route.",
+        "Masada's east entrance and cable car are on the Route 90 side. Road 3199 from Arad leads to the western Roman Ramp entrance; the two sides are not connected by a through road across the mountain. Set your navigation to the exact entrance.",
+        "Compare rental quotes including insurance, deposit and mileage. For a roughly 300–340 km return drive, a car using 7 litres per 100 km needs about 21–24 litres of fuel. Multiply by the current pump price, add any Route 6 tolls, parking and rental cost. Check the rental agreement's permitted roads and insurance coverage, especially for routes through the West Bank.",
+        "Desert flash floods can close roads even when Tel Aviv is sunny. Check weather warnings and road access before departure. See my car rental guide for pickup hours, insurance and fuel policies.",
+      ],
+      inlineLinks: [{ text: "car rental guide", to: "/car-rental/" }],
+      externalLinks: [
+        { label: "Israel Meteorological Service – weather warnings", href: "https://ims.gov.il/en" },
+        { label: "Israel Nature and Parks Authority – Masada access", href: "https://en.parks.org.il/reserve-park/masada-national-park/" },
+      ],
+      sourceIds: ["inpa-masada"],
+    },
+    {
+      id: "beach",
+      title: "Ein Bokek, Ein Gedi and Masada",
+      photo: { src: shore, alt: "Ein Bokek shoreline and the Dead Sea landscape" },
+      paragraphs: [
+        "Ein Bokek Central Beach is a practical choice for floating: entry, basic facilities and council-provided beach chairs and umbrellas are free, while nearby parking and hotel facilities may cost extra. Use designated supervised bathing areas and check lifeguard hours. For an overnight spa stay, compare Dead Sea hotels.",
+        "Ein Gedi is primarily a nature-reserve and hiking destination, not a substitute for a managed bathing beach. Flood damage has affected trails; check the Israel Nature and Parks Authority for current access. Masada is a separate national park with admission and optional cable-car charges. Allow time to explore before returning to Tel Aviv.",
+        "With public transport, choose one main destination. With a rental car, private driver or organised tour, combine Masada with Ein Bokek, or Ein Gedi with a managed beach if time and access allow. Avoid unregulated shores because of sinkholes and unstable ground.",
+      ],
+      inlineLinks: [{ text: "Dead Sea hotels", to: "/travel-blog/best-dead-sea-hotels/" }],
+      links: [
+        { label: "Dead Sea visitor guide", to: "/attractions/dead-sea/" },
+        { label: "Masada", to: "/attractions/masada/" },
+        { label: "Ein Gedi", to: "/attractions/ein-gedi/" },
+      ],
+      externalLinks: [
+        { label: "Tamar Regional Council – Ein Bokek Central Beach", href: "https://www.deadsea.co.il/attractions/ein-bokek-central-beach/?lang=en" },
+        { label: "Israel Nature and Parks Authority – Ein Gedi", href: "https://en.parks.org.il/reserve-park/en-gedi-nature-reserve/" },
+        { label: "Israel Nature and Parks Authority – Masada", href: "https://en.parks.org.il/reserve-park/masada-national-park/" },
+      ],
+      sourceIds: ["m26-deadsea-ein-bokek-council", "guide-ein-gedi", "inpa-masada"],
+    },
+    {
+      id: "shabbat",
+      title: "Travel from Tel Aviv on Shabbat",
+      paragraphs: [
+        "Regular intercity buses and trains generally stop for Shabbat, from Friday afternoon until Saturday evening. Do not plan a Saturday daytime trip using line 421 or a connection via Jerusalem unless the official planner confirms the complete journey. Friday departures and return options are limited.",
+        "Tel Aviv's local weekend buses do not reach the Dead Sea. A rental car collected before the rental office closes, a pre-booked private driver, licensed taxi or tour explicitly operating on Saturday are the practical alternatives. Confirm both directions and the applicable weekend rate in advance.",
+        "Managed beaches and national parks may operate on Saturdays, but opening and lifeguard hours, weather closures and admission arrangements still need checking.",
+      ],
+      sourceIds: ["guide-bus-planner", "israel-rail", "inpa-masada"],
+    },
+  ],
+  checklist: ["Reserve both bus directions or arrange a return pickup.", "Bring drinking water, sun protection, a towel and sturdy shoes for hiking.", "Check park access, weather, Route 90 conditions and beach supervision before leaving."],
+  faqs: [
+    { q: "Is there a direct bus from Tel Aviv to the Dead Sea?", a: "Yes. Egged 421 leaves Savidor Center for Ein Bokek and Masada via Arad. Reserve seats in both directions and check the limited timetable." },
+    { q: "How much does the bus cost?", a: "Standard adult fares in the relevant distance bands are ₪19 or ₪32.50. Confirm the exact stop-to-stop fare in the Egged reservation system." },
+    { q: "Can I get to Ein Gedi directly from Tel Aviv?", a: "Line 421 does not serve Ein Gedi. Connect via Jerusalem on a suitable 486 or reserved 444 service, or use a car, tour or private driver." },
+    { q: "Can I visit the Dead Sea and Masada in one day?", a: "Yes, but a rental car, private driver or organised tour is easier than coordinating limited public buses between attractions." },
+    { q: "Is there a train to the Dead Sea?", a: "No. Take a train to Jerusalem or Be'er Sheva and continue by bus if a suitable connection exists." },
+    { q: "Can I travel on Shabbat?", a: "Use a pre-booked taxi, private driver, rental car or confirmed Saturday tour. Ordinary intercity bus and rail services generally pause." },
+  ],
+  sourceIds: ["guide-tlv-deadsea-421", "guide-tlv-deadsea-fares", "guide-tlv-deadsea-taxi", "guide-bus-planner", "israel-rail", "m26-egged", "m26-egged-444-reservation", "m26-deadsea-ein-bokek-council", "guide-ein-gedi", "inpa-masada"],
+  related: ["jerusalemDeadSea", "telAviv", "israel", "deadSea", "taxiFares", "bestTime"],
+  services: [
+    { label: "Masada & Dead Sea Tours", to: "/tours/masada-dead-sea/", note: "Compare day trips and private excursions." },
+    { label: "Private Driver", to: "/private-driver-in-israel/", note: "Arrange direct pickup or a flexible day." },
+    { label: "Rent a Car", to: "/car-rental/", note: "Plan an independent desert drive." },
+    { label: "Dead Sea Hotels", to: "/travel-blog/best-dead-sea-hotels/", note: "Choose a beach or spa stay." },
+    { label: "Dead Sea Attractions", to: "/travel-blog/dead-sea-attractions/", note: "Explore the region's major sights." },
+    { label: "Where to Stay in Tel Aviv", to: "/travel-blog/where-to-stay-in-tel-aviv/", note: "Choose a convenient base." },
+  ],
+};
