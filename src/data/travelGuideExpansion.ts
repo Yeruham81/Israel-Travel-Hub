@@ -181,7 +181,7 @@ export const expandedTravelGuides = {
         id: "weekend-711",
         title: "Free weekend bus 711: Ben Gurion Airport to Tel Aviv",
         paragraphs: [
-          "The free Na’im Besofash Line 711 connects Shoham with central Tel Aviv via Ben Gurion Airport Terminal 1. The November 2026 winter-time route listing shows Friday 15:45–01:30 and Saturday 10:30–16:30, about every two hours. Saturday service ends earlier during Israel’s winter time. Daylight-saving-time schedules extend service later in the day. Check the timetable for the exact departure times from Terminal 1.",
+          "The free Na’im Besofash Line 711 connects Shoham with central Tel Aviv via Ben Gurion Airport Terminal 1. The November 2026 winter-time route listing shows Friday 15:45–01:30 and Saturday 10:30–16:30, about every two hours. Saturday service ends earlier during Israel’s winter time, while daylight-saving-time schedules extend service later in the day. Check the timetable for the exact departure times from Terminal 1.",
           "At the airport, use Ben Gurion Airport / Terminal 1, stop 34609, in the Tel Aviv-bound direction. The line serves HaRakevet Street, Rothschild Boulevard, Habima Square, Dizengoff Center and the Tel Aviv Museum. Use the table below to find the bus stop closest to your hotel.",
           "Allow time for passport control, baggage collection and the shuttle from Terminal 3 to Terminal 1. Select the stop closest to your hotel and plan the remaining walk or local ride. For holidays and summer travel, use the operator’s current timetable for the exact date and direction.",
         ],
