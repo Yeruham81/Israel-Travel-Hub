@@ -51,22 +51,22 @@ const tiberiasHotelNotes: Record<string, HotelEditorNote> = {
       "A contemporary lakeside hotel with a private beach area, seasonal outdoor pool and spa.",
     bestFor: "Couples and families seeking an upscale lakeside stay",
     consider: "Check seasonal beach and pool opening hours and the view from your chosen room.",
-    beach: "Private lakeside beach area; seasonal",
+    beach: "Private lakeside beach area, seasonal",
   },
   "tib-galei-kinneret": {
     kind: "Luxury lake resort",
     summary:
       "A stylish hotel on the southern waterfront with gardens, a private beach, pool and spa.",
     bestFor: "Couples, spa holidays and families with teenagers",
-    consider: "Guests must be aged 12 or older; beach facilities are seasonal.",
-    beach: "Private beach; seasonal access",
+    consider: "Guests must be aged 12 or older, beach facilities are seasonal.",
+    beach: "Private beach, seasonal access",
   },
   "tib-scots": {
     kind: "Historic retreat",
     summary: "Restored basalt-stone buildings and tranquil gardens beside the central waterfront.",
     bestFor: "Couples who enjoy history and peaceful surroundings",
     consider: "The usual age policy is 16+, with specified holiday and summer exceptions.",
-    beach: "Waterfront gardens; swimming arrangements separate",
+    beach: "Waterfront gardens, swimming arrangements separate",
   },
   "tib-gai-beach": {
     kind: "Family water park",
@@ -75,7 +75,7 @@ const tiberiasHotelNotes: Record<string, HotelEditorNote> = {
     bestFor: "Families planning full days of swimming and activities",
     consider:
       "Check when the water park is open, separate swimming hours for men and women, and any restrictions on using the slides.",
-    beach: "Swimming beach at the resort; seasonal",
+    beach: "Swimming beach at the resort, seasonal",
   },
   "tib-leonardo-club": {
     kind: "Family activity hotel",
@@ -92,7 +92,7 @@ const tiberiasHotelNotes: Record<string, HotelEditorNote> = {
       "A full-service waterfront hotel with an outdoor pool and a spa with thermal mineral water.",
     bestFor: "First-time visitors, couples and families who want to explore Tiberias on foot",
     consider: "The thermal mineral pool is restricted to guests aged 18 or over.",
-    beach: "On the promenade; swimming beach arrangements separate",
+    beach: "On the promenade, swimming beach arrangements separate",
   },
   "tib-sofia": {
     kind: "City spa hotel",
@@ -107,7 +107,7 @@ const tiberiasHotelNotes: Record<string, HotelEditorNote> = {
     summary: "A small hotel near the city center offering bed-and-breakfast accommodation.",
     bestFor: "Travelers looking for a convenient place to stay while exploring the Galilee",
     consider: "Check meal options, parking availability and access to the swimming pool.",
-    beach: "Near the waterfront; check swimming access",
+    beach: "Near the waterfront. Check swimming access",
   },
   "tib-tiberia": {
     kind: "Small central hotel",
@@ -115,7 +115,7 @@ const tiberiasHotelNotes: Record<string, HotelEditorNote> = {
       "A simple hotel offering private rooms in Tiberias' historic center, within easy reach of local attractions.",
     bestFor: "Independent travelers looking for a private hotel room",
     consider: "Confirm reception hours, stairs or lift access and room facilities.",
-    beach: "Central town base; walk to the lakefront",
+    beach: "Central town base. Walk to the lakefront",
   },
   "tib-hostel": {
     kind: "Independent hostel",
@@ -154,7 +154,7 @@ const bookingTips = [
   },
   {
     title: "Plan Galilee sightseeing",
-    text: "Sites around the lake are spread out; coordinate a car, tour or private driver in advance.",
+    text: "Sites around the lake are spread out, coordinate a car, tour or private driver in advance.",
   },
   {
     title: "Check arrival details",
@@ -185,7 +185,7 @@ const groupCaptions: Record<string, { title: string; eyebrow: string; advice: st
     title: "Budget & independent stays",
     eyebrow: "Simple accommodation in town",
     advice:
-      "Tiberia Hotel suits visitors seeking a private hotel room; Tiberias Hostel offers shared facilities and a choice of private and dormitory accommodation.",
+      "Tiberia Hotel suits visitors seeking a private hotel room. Tiberias Hostel offers shared facilities and a choice of private and dormitory accommodation.",
   },
 };
 
