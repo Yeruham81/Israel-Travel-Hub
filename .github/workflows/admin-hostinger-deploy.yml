@@ -156,7 +156,20 @@ jobs:
           set -euo pipefail
           PRIVATE="$(dirname "${HOSTINGER_REMOTE_PATH%/}")/private-admin"
           ssh -p "$HOSTINGER_SSH_PORT" -i "$HOME/.ssh/hostinger_deploy" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
-            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "php '$PRIVATE/bin/install-message-delivery-bridge.php'"
+            "$HOSTINGER_SSH_USER@$HOSTINGER_SSH_HOST" "bash -s -- '$PRIVATE'" <<'REMOTE'
+          set -euo pipefail
+          umask 077
+          installer="$1/bin/install-message-delivery-bridge.php"
+          candidate="$(mktemp "$1/.quote-lint-XXXXXXXX")"
+          trap 'rm -f -- "$candidate"' EXIT
+          php "$installer" --preview > "$candidate"
+          if ! php -l "$candidate" >/dev/null 2>&1; then
+            echo "Updated quote endpoint failed PHP lint." >&2
+            exit 1
+          fi
+          checksum="$(sha256sum -- "$candidate")"
+          php "$installer" "${checksum%% *}"
+          REMOTE
       - name: Check endpoint behaviour when deployed
         if: inputs.deploy
         shell: bash
