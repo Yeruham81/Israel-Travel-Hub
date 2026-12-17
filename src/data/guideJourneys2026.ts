@@ -633,7 +633,7 @@ export const journeyDestinationGuides = {
     intro:
       "Travelling from Jerusalem to the Dead Sea? First choose your destination: a northern beach, Ein Gedi, Masada or the Ein Bokek hotel area. Then compare public buses, a private ride, an organised tour and a rental car.",
     answer:
-      "Egged bus 486 is a good budget choice for one Dead Sea destination. Line 444 requires an advance seat reservation. For several stops or a flexible return, choose an organised tour, private driver or rental car. Allow roughly 90–110 minutes to drive from central Jerusalem to Ein Bokek, where Ein Bokek Central Beach is free to enter. Confirm your return journey before leaving.",
+      "Egged bus 486 is a good budget choice for one Dead Sea destination, while line 444 requires an advance seat reservation. For several stops or a flexible return, choose an organised tour, private driver or rental car. Allow roughly 90–110 minutes to drive from central Jerusalem to Ein Bokek, where Ein Bokek Central Beach is free to enter. Confirm your return journey before leaving.",
     topics: ["transportation", "destinations", "itineraries"],
     photo: P["jerusalem-to-the-dead-sea"],
     facts: [
