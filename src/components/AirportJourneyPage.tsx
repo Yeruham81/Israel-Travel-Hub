@@ -1020,7 +1020,7 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
         {(g.sources || sources).map((s) => (
           <li key={s.url}>
             <a
-              className="block rounded-lg border bg-card p-4 font-medium text-primary underline"
+              className="block rounded-lg border bg-card p-4 font-medium text-primary no-underline hover:border-primary/50"
               href={s.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -1220,13 +1220,13 @@ export function AirportJourneyPage({ id }: { id: AirportJourneyId }) {
             <div className="flex flex-wrap gap-3">
               <Link
                 to={g.privatePath}
-                className="inline-flex min-h-11 items-center rounded-lg border border-primary/35 px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                className="inline-flex min-h-11 items-center rounded-lg border border-primary/35 px-4 py-2 text-sm font-semibold text-primary no-underline hover:bg-secondary"
               >
                 Private transfer details
               </Link>
               <a
                 href="#request-quote"
-                className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground no-underline hover:bg-primary/90"
               >
                 Get a quote
               </a>
