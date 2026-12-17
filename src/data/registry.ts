@@ -174,7 +174,7 @@ const travelGuideSources: SourceReference[] = [
         "Terminal 1 and Terminal 3 flight operations update, June 2026",
         "Israel Airports Authority",
         "https://www.iaa.gov.il/en/airports/ben-gurion/notifications-and-updates/",
-        "IAA notice dated June 24, 2026: Terminal 1 reopened for domestic arrivals; international arriving flights continue to Terminal 3, although international departures may use either terminal. Check for later operational changes.",
+        "IAA notice dated June 24, 2026: Terminal 1 reopened for domestic arrivals. International arriving flights continue to Terminal 3, although international departures may use either terminal. Check for later operational changes.",
       ],
       [
         "guide-blue-entry-card",
@@ -202,14 +202,14 @@ const travelGuideSources: SourceReference[] = [
         "Terminal 3 services and facilities",
         "Israel Airports Authority",
         "https://www.iaa.gov.il/en/airports/ben-gurion/terminal3sevices/",
-        "Terminal services including ATMs, paid luggage porter assistance and other facilities; individual locations and opening times can change.",
+        "Terminal services including ATMs, paid luggage porter assistance and other facilities. Individual locations and opening times can change.",
       ],
       [
         "guide-iaa-accessibility",
         "Accessible services at Ben Gurion Airport",
         "Israel Airports Authority",
         "https://www.iaa.gov.il/en/airports/ben-gurion/accessibility/",
-        "Airport accessibility and accessible internal shuttle information; airlines and ground handlers organize arriving passenger assistance.",
+        "Airport accessibility and accessible internal shuttle information. Airlines and ground handlers organize arriving passenger assistance.",
       ],
       [
         "guide-accessible-airport",
@@ -272,7 +272,7 @@ const travelGuideSources: SourceReference[] = [
         "Israel fixed and unlimited plans",
         "Yesim",
         "https://yesim.app/country/israel/",
-        "Israel packages include fixed and unlimited options; the provider explains fair-use speed limitations. Unlimited does not guarantee continuous maximum speed.",
+        "Israel packages include fixed and unlimited options. The provider explains fair-use speed limitations. Unlimited does not guarantee continuous maximum speed.",
       ],
       [
         "guide-esim-gigsky",
@@ -303,7 +303,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Saily",
     url: "https://saily.com/es-419/esim-israel/",
     checkedAt: "2026-11-26",
-    note: "Published USD fixed data packages, corroborated by November price listings: 1GB/7 days $3.99; 3GB/30 days $5.99; 5GB/30 days $7.99; 10GB/30 days $11.99; 20GB/30 days $16.99.",
+    note: "Published USD fixed data packages, corroborated by November price listings: 1GB/7 days $3.99, 3GB/30 days $5.99, 5GB/30 days $7.99, 10GB/30 days $11.99, 20GB/30 days $16.99.",
   },
   {
     id: "guide-esim-airalo-fixed",
@@ -311,7 +311,7 @@ const travelGuideSources: SourceReference[] = [
     title: "Israel fixed-data packages",
     url: "https://www.airalo.com/israel-esim/annatel-3days-1gb",
     checkedAt: "2026-11-26",
-    note: "USD fixed-data packages grouped by actual validity; includes 50GB/30 days.",
+    note: "USD fixed-data packages grouped by actual validity, including 50GB/30 days.",
   },
   {
     id: "guide-esim-airalo-mena",
@@ -319,7 +319,7 @@ const travelGuideSources: SourceReference[] = [
     title: "Middle East and North Africa 5GB plan",
     url: "https://www.airalo.com/middle-east-and-north-africa-esim/mena-30days-5gb",
     checkedAt: "2026-11-26",
-    note: "5GB/30 days at USD 18; check included countries.",
+    note: "5GB/30 days at USD 18. Check included countries.",
   },
   {
     id: "guide-esim-airalo-fup",
@@ -391,7 +391,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Uber",
     url: "https://www.uber.com/il/en/",
     checkedAt: "2026-11-11",
-    note: "Uber's official Israel page shows passenger rides unavailable; an app download is not an operating service.",
+    note: "Uber's official Israel page shows passenger rides unavailable. An app download is not an operating service.",
   },
   {
     id: "guide-lyft-cities",
@@ -423,7 +423,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Population and Immigration Authority",
     url: "https://israel-entry.piba.gov.il/",
     checkedAt: null,
-    note: "Official portal for passport-specific entry eligibility and ETA-IL applications. The published ETA-IL application fee is ₪25 as checked in November 2026; approval does not guarantee admission at the border.",
+    note: "Official portal for passport-specific entry eligibility and ETA-IL applications. The published ETA-IL application fee is ₪25 as checked in November 2026. Approval does not guarantee admission at the border.",
   },
   {
     id: "guide-tourist-emergency",
@@ -687,7 +687,7 @@ const travelGuideSources: SourceReference[] = [
         "Gett Israel taxi-booking app",
         "Gett",
         "https://www.gett.com/il/",
-        "Local taxi app and dispatcher services; pricing, methods of payment and availability should be checked in the current booking screen.",
+        "Local taxi app and dispatcher services. Pricing, methods of payment and availability should be checked in the current booking screen.",
       ],
       [
         "guide-711-hours",
