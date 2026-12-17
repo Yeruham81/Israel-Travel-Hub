@@ -2146,6 +2146,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         paragraphs: [
           "Israel Railways connects Tel Aviv with Ben Gurion Airport and other major cities. Choose the Tel Aviv railway station with the most convenient bus or taxi connection to your destination.",
           "My Ben Gurion Airport to Tel Aviv guide explains how to reach your hotel by train, bus, taxi or private transfer.",
+          "For a day trip from the Savidor bus hub, see my Tel Aviv to the Dead Sea guide for direct buses and other transport options.",
         ],
         tables: [
           {
@@ -2180,6 +2181,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             text: "Ben Gurion Airport to Tel Aviv guide",
             to: "/travel-blog/ben-gurion-airport-to-tel-aviv/",
           },
+          { text: "Tel Aviv to the Dead Sea guide", to: travelGuidePaths.telAvivDeadSea },
         ],
         externalLinks: [
           { label: "Israel Railways - stations and timetables", href: "https://www.rail.co.il/" },
@@ -2402,11 +2404,6 @@ if (deadSeaDestinations)
     ...(deadSeaDestinations.links ?? []),
     { label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea },
   ];
-travelGuides.telAviv.services.push({
-  label: "Tel Aviv to the Dead Sea",
-  to: travelGuidePaths.telAvivDeadSea,
-  note: "Compare buses, tours and private transport.",
-});
 travelGuides.deadSea.related = [
   ...travelGuides.deadSea.related.filter((id) => id !== "telAvivDeadSea"),
   "telAvivDeadSea",
