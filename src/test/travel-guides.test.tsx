@@ -1198,6 +1198,13 @@ describe("migrated practical guides", () => {
     expect(
       within(connections).queryByRole("link", { name: "Jerusalem Central Bus Station" }),
     ).toBeNull();
+    const contactLink = within(container.querySelector<HTMLElement>("#private")!).getByRole(
+      "link",
+      { name: "contact form" },
+    );
+    expect(contactLink).toHaveAttribute("href", `${travelGuidePaths.telAvivDeadSea}#contact`);
+    expect(contactLink).toHaveClass("underline");
+    expect(contactLink).not.toHaveAttribute("target", "_blank");
     const tours = container.querySelector<HTMLElement>("#tours")!;
     expect(within(tours).getAllByTestId("deadsea-bookable-tour")).toHaveLength(3);
     expect(tours).toHaveTextContent("US$125");
