@@ -483,11 +483,11 @@ const travelGuideSources: SourceReference[] = [
   },
   {
     id: "guide-tlv-deadsea-frequency",
-    title: "Egged 421 timetable from Tel Aviv to Masada",
-    publisher: "Moovit",
-    url: "https://moovitapp.com/index/en/public_transit-time-421_by_advance_reservation-Israel-1-1-110173565-6606243-0",
+    title: "Egged 421 timetable and seat reservations",
+    publisher: "Egged",
+    url: "https://reserved-seats.egged.co.il/",
     checkedAt: "2026-12-17",
-    note: "Published timetable pattern; confirm current departures and return seats with Egged.",
+    note: "Typical departure pattern reported from the operator's booking system; confirm current departures and return seats for your date.",
   },
   {
     id: "guide-tlv-deadsea-fuel",
