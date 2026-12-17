@@ -499,7 +499,7 @@ const days10: ItineraryDay[] = [
     region: "Akko and Haifa",
     image: "itinerary-10day-akko-port",
     morning:
-      "Leave the Galilee for Old Akko. Visit the Knights' Halls or Templar Tunnel and explore the market streets. Choose sites based on actual opening hours. The official Old Akko visiting information lists opening hours. Ticket sales end one hour before closing, so plan to arrive earlier.",
+      "Leave the Galilee for Old Akko. Visit the Knights' Halls or Templar Tunnel and explore the market streets. Choose sites based on actual opening hours. The official Old Akko visiting information lists opening hours, and ticket sales end one hour before closing, so plan to arrive earlier.",
     afternoon:
       "Walk by Akko's historic harbour, then continue south to Haifa. Rosh Hanikra lies north of Akko, so include it only as a planned detour with confirmed visitor access and enough time for the onward journey.",
     evening:
