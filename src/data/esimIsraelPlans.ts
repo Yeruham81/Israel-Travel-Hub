@@ -204,7 +204,7 @@ export const esimFeatureRows: string[][] = [
   ],
   [
     "GigSky",
-    "Local partners; 4G/5G where supported",
+    "Local partners, with 4G/5G where supported",
     "Supported",
     "Add a plan to existing eSIM",
     "Data only",
