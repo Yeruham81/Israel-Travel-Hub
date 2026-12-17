@@ -1180,20 +1180,20 @@ describe("migrated practical guides", () => {
     expect(within(heading).getByText("Tel Aviv")).toHaveClass("whitespace-nowrap");
     expect(container.querySelector("header figure img")).toHaveAttribute("src", guide.photo.src);
     expect(guide.photo.credit).toContain("Ian and Wendy Sewell");
-    const bus = container.querySelector("#bus")!;
+    const bus = container.querySelector<HTMLElement>("#bus")!;
     expect(within(bus).getByRole("link", { name: "Getting Around Tel Aviv guide" })).toHaveClass(
       "underline",
     );
     expect(within(bus).queryByRole("link", { name: "Savidor" })).toBeNull();
     expect(bus).toHaveTextContent("₪19");
-    const connections = container.querySelector("#connections")!;
+    const connections = container.querySelector<HTMLElement>("#connections")!;
     expect(
       within(connections).getByRole("link", { name: "Getting Around Jerusalem guide" }),
     ).toHaveClass("underline");
     expect(
       within(connections).queryByRole("link", { name: "Jerusalem Central Bus Station" }),
     ).toBeNull();
-    const tours = container.querySelector("#tours")!;
+    const tours = container.querySelector<HTMLElement>("#tours")!;
     expect(within(tours).getAllByTestId("deadsea-bookable-tour")).toHaveLength(3);
     expect(tours).toHaveTextContent("US$125");
     expect(tours).toHaveTextContent("US$109");
