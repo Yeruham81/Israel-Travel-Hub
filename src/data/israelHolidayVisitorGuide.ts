@@ -150,7 +150,7 @@ export const holidayGuideGroups: HolidayGuideGroup[] = [
       {
         id: "purim",
         name: "Purim & Shushan Purim",
-        season: "Usually February or March · one main day; Jerusalem follows on the next day",
+        season: "Usually February or March · one main day. Jerusalem follows on the next day",
         impact: "local",
         why: "A lively holiday of costumes, charity, festive meals and the reading of the Book of Esther. Jerusalem observes Shushan Purim later than most Israeli cities.",
         transport:
