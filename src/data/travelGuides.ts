@@ -960,7 +960,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         title: "Entry documents and ETA-IL: what to prepare before flying",
         paragraphs: [
           "Visitors travelling on visa-exempt passports generally need an approved ETA-IL before departure. The official application fee is ₪25 (November 2026). Apply through the Population and Immigration Authority's website. Travelers who require a visa should arrange the appropriate visa before flying, while Israeli citizens and other exempt categories follow different rules.",
-          "Keep your passport, any required ETA-IL or visa, your first accommodation address and onward or return travel details accessible offline. ETA-IL is a travel authorisation; the border officer makes the final entry decision.",
+          "Keep your passport, any required ETA-IL or visa, your first accommodation address and onward or return travel details accessible offline. ETA-IL is a travel authorisation. The border officer makes the final entry decision.",
           "Check your arrival terminal and flight status with your airline or the airport before departure. For a private airport pickup, provide your flight number and arrival date in Israel, especially if your flight lands after midnight.",
         ],
         highlightedLinks: [
@@ -1034,7 +1034,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         id: "customs",
         title: "Red and green customs channels",
         paragraphs: [
-          "After baggage claim, follow the customs signs. The green channel is for travelers with nothing requiring declaration; use the red channel for goods or amounts that must be declared under Israel's customs rules.",
+          "After baggage claim, follow the customs signs. The green channel is for travelers with nothing requiring declaration. Use the red channel for goods or amounts that must be declared under Israel's customs rules.",
           "Check restrictions and declaration limits if you are carrying cash, valuable goods or regulated items. The Israel Tax Authority recommends using the red channel and asking a customs officer when you are unsure.",
           "Keep receipts and supporting documents ready for anything you need to declare. Allow time for any customs checks when arranging your pickup.",
         ],
