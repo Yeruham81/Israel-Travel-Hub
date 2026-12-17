@@ -174,7 +174,7 @@ export function EilatHotelEditorialGuide() {
           <p>{guide.overview[0]}</p>
           <Link
             to="/accommodation/eilat/"
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-card px-4 py-2.5 text-sm font-semibold text-primary no-underline hover:border-primary/60 hover:bg-secondary"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary/30 bg-card px-4 py-2.5 text-sm font-semibold text-primary hover:border-primary/60 hover:bg-secondary"
           >
             Browse all Eilat hotels <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
