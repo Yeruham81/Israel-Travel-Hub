@@ -1181,9 +1181,9 @@ describe("migrated practical guides", () => {
     expect(container.querySelector("header figure img")).toHaveAttribute("src", guide.photo.src);
     expect(guide.photo.credit).toContain("Ian and Wendy Sewell");
     const bus = container.querySelector("#bus")!;
-    expect(
-      within(bus).getByRole("link", { name: "Getting Around Tel Aviv guide" }),
-    ).toHaveClass("underline");
+    expect(within(bus).getByRole("link", { name: "Getting Around Tel Aviv guide" })).toHaveClass(
+      "underline",
+    );
     expect(within(bus).queryByRole("link", { name: "Savidor" })).toBeNull();
     expect(bus).toHaveTextContent("₪19");
     const connections = container.querySelector("#connections")!;
