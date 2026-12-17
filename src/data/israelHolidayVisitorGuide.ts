@@ -142,7 +142,7 @@ export const holidayGuideGroups: HolidayGuideGroup[] = [
         impact: "moderate",
         why: "Families light hanukkiot, eat traditional fried foods and attend celebrations during eight evenings.",
         transport:
-          "Most ordinary weekday public transport continues; Shabbat restrictions still apply on the weekend.",
+          "Most ordinary weekday public transport continues. Shabbat restrictions still apply on the weekend.",
         visitor:
           "Schools may be on holiday, making museums, hotels and family attractions busier. Evening candle-lighting events take place in public spaces.",
         tip: "Do not confuse Hanukkah with a nationwide eight-day public holiday. Most workplaces remain open.",
