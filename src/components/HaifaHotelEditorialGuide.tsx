@@ -359,9 +359,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
             Which Haifa stay suits you?
           </h2>
           <p className="mt-4 max-w-4xl leading-relaxed">
-            I recommend choosing your Haifa neighborhood before comparing rooms. The German Colony
-            puts restaurants and historic streets close by; Mount Carmel suits viewpoints and
-            upper-city dining; and the southern waterfront is convenient for beach days. Downtown
+            I recommend choosing your Haifa neighborhood before comparing rooms. The German Colony puts restaurants and historic streets close by. Mount Carmel suits viewpoints and upper-city dining, while the southern waterfront is convenient for beach days. Downtown
             and Hadar offer lively urban bases, including independent places to stay.
           </p>
           <Link
