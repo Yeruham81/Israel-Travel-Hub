@@ -708,7 +708,7 @@ const travelGuideSources: SourceReference[] = [
         "Na'im Besofash Line 711 timetable and airport stop",
         "Na'im Besofash",
         "https://busofash.co.il/?lines=711",
-        "Official Line 711 timetable and Terminal 1 stop 34609. Winter-time and daylight-saving-time schedules differ; check the exact stop, direction and date. Accessible journeys should be coordinated with the operator on 03-7313911 at least three hours before the requested pickup.",
+        "Official Line 711 timetable and Terminal 1 stop 34609. Winter-time and daylight-saving-time schedules differ. Check the exact stop, direction and date. Accessible journeys should be coordinated with the operator on 03-7313911 at least three hours before the requested pickup.",
       ],
       [
         "guide-jerusalem-tourism",
