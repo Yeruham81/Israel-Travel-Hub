@@ -491,6 +491,12 @@ export function JerusalemCityHubPage() {
                 icon: <TrainFront className="h-5 w-5" />,
               },
               {
+                to: "/travel-blog/getting-around-jerusalem/",
+                title: "Getting Around Jerusalem",
+                description: "Light rail routes, buses, fares, Old City gates and Shabbat travel.",
+                icon: <Footprints className="h-5 w-5" />,
+              },
+              {
                 to: "/travel-blog/getting-around-israel/",
                 title: "Public transport and travel in Israel",
                 description: "Rav-Kav or approved apps, buses, trains and local connections.",
