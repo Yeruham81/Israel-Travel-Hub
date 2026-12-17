@@ -1,4 +1,5 @@
 import type { TravelGuide } from "@/data/travelGuides";
+import metronit from "@/assets/guides/haifa-metronit.webp";
 
 export const haifaTransportGuide: TravelGuide = {
   id: "haifaTransport",
@@ -12,9 +13,9 @@ export const haifaTransportGuide: TravelGuide = {
   updatedAt: "2026-12-17",
   topics: ["transportation", "destinations", "tips"],
   photo: {
-    src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Metronit-Superbus-haifa.jpg/960px-Metronit-Superbus-haifa.jpg",
+    src: metronit,
     alt: "Superbus Metronit articulated bus at a Haifa transport terminal",
-    credit: "TitanRax / Wikimedia Commons · CC BY-SA 4.0",
+    credit: "TitanRax / Wikimedia Commons · CC BY-SA 4.0 · resized WebP",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Metronit-Superbus-haifa.jpg",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
