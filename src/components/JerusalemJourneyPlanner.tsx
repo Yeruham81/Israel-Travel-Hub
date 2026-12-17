@@ -154,7 +154,7 @@ const routes = {
         to: "/attractions/ein-gedi/",
         tag: "Desert oasis",
         description:
-          "Explore an oasis and desert trails. Recent floods affected routes; check currently accessible trails before setting off.",
+          "Explore an oasis and desert trails. Recent floods affected routes. Check currently accessible trails before setting off.",
         href: "https://en.parks.org.il/reserve-park/en-gedi-nature-reserve/",
         link: "Plan an Ein Gedi visit",
       },
