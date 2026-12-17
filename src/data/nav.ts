@@ -264,6 +264,7 @@ export const allNavGroups: NavGroup[] = [
             label: "How to get from Jerusalem to the Dead Sea",
             to: travelGuidePaths.jerusalemDeadSea,
           },
+          { label: "How to get from Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea },
           { label: "Taxis in Israel", to: travelGuidePaths.taxis },
           { label: "Taxi fares in Israel", to: travelGuidePaths.taxiFares },
           travelTips.uber,
