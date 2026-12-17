@@ -1214,6 +1214,16 @@ describe("migrated practical guides", () => {
     expect(related.querySelectorAll(":scope > ul > li")).toHaveLength(6);
     const next = within(container).getByRole("region", { name: "Plan the Next Part of Your Trip" });
     expect(next.querySelectorAll(":scope > ul > li")).toHaveLength(6);
+    const contact = container.querySelector<HTMLElement>("#contact")!;
+    expect(
+      within(contact).getByRole("heading", {
+        name: "Need a Private Transfer or Day Trip to the Dead Sea?",
+      }),
+    ).toBeInTheDocument();
+    expect(contact).toHaveTextContent(
+      "I'm Moshe Barak. I arrange private transfers and customized day trips from Tel Aviv to the Dead Sea, Masada and Ein Gedi. Send me your travel date, group size and preferred itinerary for a personalized quote.",
+    );
+    expect(within(contact).getByRole("form", { name: "Guide contact message" })).toBeInTheDocument();
     const sources = container.querySelector("#sources")!;
     expect(container.querySelectorAll("#sources")).toHaveLength(1);
     expect(next.compareDocumentPosition(sources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
