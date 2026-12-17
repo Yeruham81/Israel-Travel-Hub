@@ -146,21 +146,21 @@ const travelGuideSources: SourceReference[] = [
         "Taxi fares for 2026: official amendment and temporary rates",
         "Israel Ministry of Transport",
         "https://www.gov.il/BlobFolder/policy/taxi-rate-2026/he/taxi-rate-26.pdf",
-        "Official government regulated taxi rates, published March 30, 2026; interim schedule April 1, 2026–March 31, 2027 unless amended. Amounts stated before VAT.",
+        "Official government regulated taxi rates, published March 30, 2026. Interim schedule April 1, 2026–March 31, 2027 unless amended. Amounts stated before VAT.",
       ],
       [
         "taxi-tariff-hours",
         "Approved A/B/C taxi tariff periods",
         "Israel Ministry of Transport — Price Committee",
         "https://www.gov.il/blobFolder/dynamiccollectorresultitem/Decision_14032018/he/decision_and_directives_Decision_14032018.pdf",
-        "Official tariff-period framework: Sunday–Wednesday, Thursday, Friday/holiday eve, Saturday/recognized holidays; confirm later amendments if any.",
+        "Official tariff-period framework: Sunday–Wednesday, Thursday, Friday/holiday eve, and Saturday/recognized holidays. Confirm later amendments if any.",
       ],
       [
         "taxi-passenger-rights",
         "Taxi driver and passenger rights",
         "Israel Ministry of Transport",
         "https://www.gov.il/he/pages/rights_and_obligations_of_a_taxi_driver",
-        "Official guidance on regulated licensed taxi service and passenger rights; conditions may change.",
+        "Official guidance on regulated licensed taxi service and passenger rights. Conditions may change.",
       ],
       [
         "taxi-complaints",
@@ -673,7 +673,7 @@ const travelGuideSources: SourceReference[] = [
         "Yango Israel taxi booking service",
         "Yango Israel — Appli Taxi",
         "https://appli.taxi/rider/",
-        "Local operator's rider information for Yango taxi orders and listed cash/card payment choices; driver and feature availability still depend on the location and actual booking.",
+        "Local operator's rider information for Yango taxi orders and listed cash/card payment choices. Driver and feature availability still depend on the location and actual booking.",
       ],
       [
         "guide-telaviv-apps",
