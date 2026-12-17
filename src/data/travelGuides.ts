@@ -1292,7 +1292,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
       {
         label: "Weekend transport",
-        text: "Most regular trains and buses pause for Shabbat; selected alternatives operate",
+        text: "Most regular trains and buses pause for Shabbat. Selected alternatives operate",
       },
     ],
     comparison: {
@@ -1318,7 +1318,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
           "Routes in Jerusalem and the Tel Aviv area",
           "Regulated transit fare",
           "Generally suspended",
-          "Validate before boarding; routes are limited",
+          "Validate before boarding. Routes are limited",
         ],
         [
           "Licensed taxi",
@@ -1355,7 +1355,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         id: "public-transport",
         title: "Trains, buses and light rail",
         paragraphs: [
-          "Trains are useful between major cities; buses extend the network to smaller towns. Light rail and local buses are convenient for getting around cities. Consider the entire journey to your hotel, including transfers and walking distances.",
+          "Trains are useful between major cities. Buses extend the network to smaller towns. Light rail and local buses are convenient for getting around cities. Consider the entire journey to your hotel, including transfers and walking distances.",
         ],
         subsections: [
           {
@@ -1408,7 +1408,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             paragraphs: [
               "In Jerusalem, L1 connects Neve Yaakov and Hadassah Ein Kerem, L3 runs between Damascus Gate and Malha, and L4 serves HaTurim and Gilo. My getting around Jerusalem guide covers the routes and useful stations.",
               "Greater Tel Aviv's Red Line links parts of Tel Aviv–Jaffa, Ramat Gan, Bnei Brak, Petah Tikva and Bat Yam. In Haifa, the Metronit buses, Carmelit underground railway and Rakbalit cable car connect different parts of the city. The tourist cable car near Bat Galim is a different service.",
-              "Validate before boarding the Tel Aviv light rail. In Jerusalem, validate a Rav-Kav on the platform or immediately on boarding; payment apps must be validated before boarding.",
+              "Validate before boarding the Tel Aviv light rail. In Jerusalem, validate a Rav-Kav on the platform or immediately on boarding. Payment apps must be validated before boarding.",
             ],
             inlineLinks: [
               { text: "getting around Jerusalem guide", to: travelGuidePaths.jerusalemTransport },
@@ -1443,7 +1443,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         id: "paying",
         title: "Tickets, Rav-Kav and fares",
         paragraphs: [
-          "For most train, bus and light-rail journeys, use a loaded Rav-Kav card or a supported mobile ticketing app. A standard urban ride up to 15 km is ₪8, with eligible transfers during a 90-minute window. Longer journeys use distance-based fares; compare daily passes when planning several rides in one day.",
+          "For most train, bus and light-rail journeys, use a loaded Rav-Kav card or a supported mobile ticketing app. A standard urban ride up to 15 km is ₪8, with eligible transfers during a 90-minute window. Longer journeys use distance-based fares. Compare daily passes when planning several rides in one day.",
           "Cash is generally unavailable on buses. Direct contactless bank-card payment is available only on selected services, so use Rav-Kav or an approved payment app as your main option.",
         ],
         tables: [
@@ -1455,13 +1455,13 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
                 "Anonymous Rav-Kav",
                 "Buy and load at a supported counter, machine or retailer",
                 "Visitors who prefer a physical card",
-                "Validate each ride; personalized discounts are unavailable",
+                "Validate each ride. Personalized discounts are unavailable",
               ],
               [
                 "Approved mobile app",
                 "Register and add a supported payment method",
                 "Bus and rail journeys without preloading a card",
-                "Follow the app's validation steps; keep your phone charged and connected",
+                "Follow the app's validation steps. Keep your phone charged and connected",
               ],
               [
                 "Contactless bank card",
@@ -1524,7 +1524,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         paragraphs: [
           "Licensed taxis serve direct journeys, including evenings and Shabbat. Gett and Yango help book taxis where available. For booking methods, metered fares and airport collection, see my taxis in Israel guide, taxi fares guide and Ben Gurion Airport taxi guide.",
           "A local sherut (shared minibus) follows a set route and charges per passenger. Some local routes still operate, while the former regular Nesher and Amal shared airport rides have ended. My Sherut in Israel guide explains the difference.",
-          "For an airport arrival, the railway station is at Terminal 3. Authorized taxis can be requested through Gett or an airport kiosk; you can also book a private transfer in advance. My airport arrival guide covers the terminal, and my airport Shabbat guide explains weekend alternatives.",
+          "For an airport arrival, the railway station is at Terminal 3. Authorized taxis can be requested through Gett or an airport kiosk. You can also book a private transfer in advance. My airport arrival guide covers the terminal, and my airport Shabbat guide explains weekend alternatives.",
         ],
         inlineLinks: [
           { text: "taxis in Israel guide", to: travelGuidePaths.taxis },
@@ -1539,7 +1539,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-taxis",
             title: "Licensed taxis and booking apps",
             paragraphs: [
-              "Taxis can be booked at taxi stands, via your hotel or through Gett or Yango where supported. Confirm where the taxi will collect you, how the fare is calculated and how you can pay. Uber and Lyft currently do not offer passenger rides in Israel; my Uber alternatives guide compares the local booking choices.",
+              "Taxis can be booked at taxi stands, via your hotel or through Gett or Yango where supported. Confirm where the taxi will collect you, how the fare is calculated and how you can pay. Uber and Lyft currently do not offer passenger rides in Israel. My Uber alternatives guide compares the local booking choices.",
             ],
             inlineLinks: [{ text: "Uber alternatives guide", to: travelGuidePaths.uber }],
             sourceIds: [
@@ -1593,7 +1593,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-haifa",
             title: "Haifa and Mount Carmel",
             paragraphs: [
-              "Haifa's railway stations lie near the coast; much of the city climbs Mount Carmel. Use buses, the Metronit or Carmelit to get around Haifa. A taxi can be convenient for reaching hotels higher up Mount Carmel. See my getting around Haifa guide, Haifa attractions guide and airport-to-Haifa guide.",
+              "Haifa's railway stations lie near the coast. Much of the city climbs Mount Carmel. Use buses, the Metronit or Carmelit to get around Haifa. A taxi can be convenient for reaching hotels higher up Mount Carmel. See my getting around Haifa guide, Haifa attractions guide and airport-to-Haifa guide.",
             ],
             inlineLinks: [
               { text: "getting around Haifa guide", to: travelGuidePaths.haifaTransport },
@@ -1616,7 +1616,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-eilat",
             title: "Eilat, the Negev and the Dead Sea",
             paragraphs: [
-              "Eilat and the Ein Bokek hotel area are served by intercity buses; neither has passenger rail service. Check whether your journey requires a seat reservation or a connection. My Eilat attractions guide, Eilat hotel guide, Jerusalem-to-the-Dead-Sea guide and airport-to-Ein-Bokek guide provide destination-specific options.",
+              "Eilat and the Ein Bokek hotel area are served by intercity buses. Neither has passenger rail service. Check whether your journey requires a seat reservation or a connection. My Eilat attractions guide, Eilat hotel guide, Jerusalem-to-the-Dead-Sea guide and airport-to-Ein-Bokek guide provide destination-specific options.",
             ],
             inlineLinks: [
               { text: "Eilat attractions guide", to: "/attractions/eilat/" },
@@ -1659,7 +1659,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-drivers",
             title: "Private driver or organized tour?",
             paragraphs: [
-              "A private driver provides transport for your agreed itinerary; guiding, admission tickets and extra stops depend on the arrangement. An organised tour usually follows a set sightseeing itinerary. Compare hours, pickup, vehicle size and total price. See my private driver page or the tours and day trips directory.",
+              "A private driver provides transport for your agreed itinerary. Guiding, admission tickets and extra stops depend on the arrangement. An organised tour usually follows a set sightseeing itinerary. Compare hours, pickup, vehicle size and total price. See my private driver page or the tours and day trips directory.",
             ],
             inlineLinks: [
               { text: "private driver page", to: "/private-driver-in-israel/" },
@@ -1672,7 +1672,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         id: "weekends",
         title: "Shabbat and Jewish holiday travel",
         paragraphs: [
-          "Most regular trains and buses pause before Shabbat begins on Friday and resume after Saturday evening; some holidays have similar service restrictions. Check the last Friday departure and the first service after Shabbat.",
+          "Most regular trains and buses pause before Shabbat begins on Friday and resume after Saturday evening. Some holidays have similar service restrictions. Check the last Friday departure and the first service after Shabbat.",
           "Tel Aviv's free Na'im Busofash network operates selected Friday and Saturday routes, while some local sheruts and licensed taxis may be available. See Israel's Calendar of Events for holiday dates and my airport Shabbat transport guide for Line 711 at Terminal 1 and airport taxi alternatives.",
         ],
         inlineLinks: [
@@ -1794,15 +1794,15 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
       {
         q: "How do ₪8 fares and 90-minute transfers work?",
-        a: "A standard journey up to 15 km costs ₪8. Eligible bus and light-rail transfers within 90 minutes are included when you validate correctly; longer journeys and special products use other fare rules.",
+        a: "A standard journey up to 15 km costs ₪8. Eligible bus and light-rail transfers within 90 minutes are included when you validate correctly. Longer journeys and special products use other fare rules.",
       },
       {
         q: "Do I need an advance train voucher for Jerusalem?",
-        a: "Israel Railways currently requires a separate free personal voucher for travel to or from Jerusalem–Yitzhak Navon, available from 72 hours before your selected train. Check the official rule for your date; the voucher does not replace your ticket.",
+        a: "Israel Railways currently requires a separate free personal voucher for travel to or from Jerusalem–Yitzhak Navon, available from 72 hours before your selected train. Check the official rule for your date. The voucher does not replace your ticket.",
       },
       {
         q: "Does public transport operate during Shabbat?",
-        a: "Most regular trains and buses pause for much of Shabbat. Selected local shared taxis and weekend buses operate on specific routes; licensed taxis and confirmed private transfers are other options.",
+        a: "Most regular trains and buses pause for much of Shabbat. Selected local shared taxis and weekend buses operate on specific routes. Licensed taxis and confirmed private transfers are other options.",
       },
       {
         q: "Can I reach Eilat and the Dead Sea without a car?",
@@ -1954,7 +1954,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         id: "choose",
         title: "Choosing transport and walking routes",
         paragraphs: [
-          "For central sightseeing, walk between nearby attractions and use buses or light rail for longer connections. Choose a hotel near the areas you will explore most often; my where to stay in Tel Aviv guide explains convenient neighborhoods.",
+          "For central sightseeing, walk between nearby attractions and use buses or light rail for longer connections. Choose a hotel near the areas you will explore most often. My where to stay in Tel Aviv guide explains convenient neighborhoods.",
           "Explore Old Jaffa and its port on foot, walk between Neve Tzedek and Rothschild Boulevard, or spend time around Carmel Market. Tel Aviv Port, the northern museums and Old Jaffa are farther apart. See my Jaffa attraction guide and Tel Aviv beaches guide when planning individual stops.",
           "In summer, choose shaded walking routes and check accessibility if needed. Consider a taxi if you're carrying heavy luggage or staying far from the station.",
         ],
@@ -2024,7 +2024,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             rows: [
               [
                 "Anonymous Rav-Kav",
-                "Load suitable fare; validate on boarding",
+                "Load suitable fare. Validate on boarding",
                 "Validate before boarding",
                 "Transfer benefits require eligible products and validation",
               ],
@@ -2038,7 +2038,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
                 "Contactless bank card",
                 "Supported Dan buses only",
                 "Not valid as a light-rail ticket",
-                "₪8 one full-fare journey; no free transfer or profile discounts",
+                "₪8 one full-fare journey, with no free transfer or profile discounts",
               ],
             ],
           },
@@ -2048,7 +2048,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "ta-ravkav",
             title: "Rav-Kav and mobile ticketing",
             paragraphs: [
-              "Visitors can obtain an anonymous Rav-Kav without an Israeli ID, load it at supported sales points and use it for eligible public transport services. Approved transport payment apps are another option; set one up before travelling.",
+              "Visitors can obtain an anonymous Rav-Kav without an Israeli ID, load it at supported sales points and use it for eligible public transport services. Approved transport payment apps are another option. Set one up before travelling.",
               "Validate each bus boarding and before entering the Red Line, even when a transfer or pass covers the fare. The getting around Israel guide explains wider national fares and day passes.",
             ],
             inlineLinks: [{ text: "getting around Israel guide", to: travelGuidePaths.israel }],
@@ -2110,10 +2110,10 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
               ["Karlibach", "Business district and local bus connections"],
               ["Allenby", "Rothschild Boulevard, Allenby and access to Carmel Market"],
               ["Elifelet", "Neve Tzedek and south Tel Aviv"],
-              ["Shalma (Salame)", "Southern Jaffa; continue towards Old Jaffa"],
+              ["Shalma (Salame)", "Southern Jaffa. Continue towards Old Jaffa"],
               [
                 "Bloomfield Stadium",
-                "Stadium and southern Jaffa; Old Jaffa Port requires extra travel",
+                "Stadium and southern Jaffa. Old Jaffa Port requires extra travel",
               ],
             ],
           },
@@ -2309,7 +2309,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
       {
         q: "How do tourists pay for Tel Aviv buses?",
-        a: "Use a loaded Rav-Kav card, an approved payment app or a contactless card on supported Dan buses. Standard local journeys up to 15 km cost ₪8; validate each boarding.",
+        a: "Use a loaded Rav-Kav card, an approved payment app or a contactless card on supported Dan buses. Standard local journeys up to 15 km cost ₪8. Validate each boarding.",
       },
       {
         q: "Can I use a foreign Visa or Mastercard on Dan buses?",
@@ -2329,7 +2329,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
       {
         q: "Are there free buses in Tel Aviv on Shabbat?",
-        a: "Yes. Na'im Busofash runs selected free Friday and Saturday routes. Published general hours are Friday 16:30–02:00 and Saturday 09:00–17:30; individual lines vary.",
+        a: "Yes. Na'im Busofash runs selected free Friday and Saturday routes. Published general hours are Friday 16:30–02:00 and Saturday 09:00–17:30. Individual lines vary.",
       },
       {
         q: "Can visitors rent electric scooters or bikes?",
