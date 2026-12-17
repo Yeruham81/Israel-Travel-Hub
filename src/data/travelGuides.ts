@@ -185,7 +185,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       { label: "Uber & Lyft", text: "No passenger ride-booking service currently available" },
       {
         label: "Taxi-booking apps",
-        text: "Gett and Yango; availability varies by location and time",
+        text: "Gett and Yango, with availability varying by location and time",
       },
       {
         label: "Airport arrival",
@@ -204,7 +204,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       rows: [
         [
           "Gett",
-          "Request a licensed taxi through the app; Gett also runs the official airport taxi ordering system",
+          "Request a licensed taxi through the app. Gett also runs the official airport taxi ordering system",
           "Regulated metered fare or displayed offer, depending on the booking",
           "Everyday app bookings and Ben Gurion Airport taxis",
         ],
@@ -217,7 +217,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         [
           "Licensed taxi or hotel dispatcher",
           "Use a licensed taxi stand, hail a taxi or ask a hotel or local dispatch office",
-          "Regulated taxi meter and permitted charges; confirm payment method",
+          "Regulated taxi meter and permitted charges. Confirm the payment method",
           "Travelers who prefer booking without an app",
         ],
         [
@@ -413,7 +413,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
     intro:
       "The former Nesher and Amal shared taxis from Ben Gurion Airport have ended. Here's how local sherut minibuses work in Israel and which transport options now serve airport arrivals.",
     answer:
-      "Regular Nesher sherut rides to Jerusalem and Amal shared taxis to Haifa no longer operate from Ben Gurion Airport. Today, choose a train, suitable bus, licensed airport taxi or confirmed private transfer. Local sherut minibuses still operate on some routes elsewhere in Israel; commercial shared shuttles are booked separately.",
+      "Regular Nesher sherut rides to Jerusalem and Amal shared taxis to Haifa no longer operate from Ben Gurion Airport. Today, choose a train, suitable bus, licensed airport taxi or confirmed private transfer. Local sherut minibuses still operate on some routes elsewhere in Israel. Commercial shared shuttles are booked separately.",
     topics: ["transportation", "tips"],
     updatedAt: "2026-11-24",
     photo: {
@@ -437,7 +437,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       rows: [
         [
           "Local sherut (monit sherut)",
-          "Shared minibus on a set route; each passenger pays for a seat",
+          "Shared minibus on a set route, with each passenger paying for a seat",
           "Short trips along a local route when that service is running",
         ],
         [
@@ -509,7 +509,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
               [
                 "Jerusalem",
                 "Train, authorized taxi or private transfer",
-                "Jerusalem–Yitzhak Navon station; continue to the hotel by light rail or local transport",
+                "Jerusalem–Yitzhak Navon station, with a light-rail or local-transport connection to the hotel",
               ],
               [
                 "Tel Aviv",
@@ -910,7 +910,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       alt: "Welcome to Israel sign at Ben Gurion Airport arrivals",
     },
     facts: [
-      { label: "International arrivals", text: "Terminal 3; check current airport notices" },
+      { label: "International arrivals", text: "Terminal 3. Check current airport notices" },
       { label: "Entry documents", text: "Valid passport and visa or ETA-IL where required" },
       {
         label: "After baggage",
@@ -939,7 +939,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         ],
         [
           "Baggage claim",
-          "Find your flight's carousel; report missing or damaged luggage to the airline or handler",
+          "Find your flight's carousel. Report missing or damaged luggage to the airline or handler",
           "Baggage tag, report number and delivery address",
         ],
         [
@@ -959,7 +959,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         id: "before-you-fly",
         title: "Entry documents and ETA-IL: what to prepare before flying",
         paragraphs: [
-          "Visitors travelling on visa-exempt passports generally need an approved ETA-IL before departure. The official application fee is ₪25 (November 2026); apply through the Population and Immigration Authority's website. Travelers who require a visa should arrange the appropriate visa before flying, while Israeli citizens and other exempt categories follow different rules.",
+          "Visitors travelling on visa-exempt passports generally need an approved ETA-IL before departure. The official application fee is ₪25 (November 2026). Apply through the Population and Immigration Authority's website. Travelers who require a visa should arrange the appropriate visa before flying, while Israeli citizens and other exempt categories follow different rules.",
           "Keep your passport, any required ETA-IL or visa, your first accommodation address and onward or return travel details accessible offline. ETA-IL is a travel authorisation; the border officer makes the final entry decision.",
           "Check your arrival terminal and flight status with your airline or the airport before departure. For a private airport pickup, provide your flight number and arrival date in Israel, especially if your flight lands after midnight.",
         ],
@@ -979,7 +979,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         photo: airportTransferPhotos["other"]!,
         paragraphs: [
           "International arriving flights currently use Terminal 3. Terminal 1 serves domestic arrivals from Ramon Airport and also some international departures. Check the terminal shown for your particular flight, since arrival and departure terminals can differ.",
-          "If you need to travel between Terminals 3 and 1, take the free airport shuttle. At Terminal 3, board on Level G near Gate 01; at Terminal 1, use the stop opposite Gate 4. The airport lists departures approximately every 15 minutes, around the clock. Allow time to reach the stop and complete your transfer.",
+          "If you need to travel between Terminals 3 and 1, take the free airport shuttle. At Terminal 3, board on Level G near Gate 01. At Terminal 1, use the stop opposite Gate 4. The airport lists departures approximately every 15 minutes, around the clock. Allow time to reach the stop and complete your transfer.",
           "The free airport shuttle connects the terminals and airport facilities. For transport to a hotel or city, use the train, public buses, official taxis or an arranged transfer.",
         ],
         highlightedLinks: [
@@ -1063,7 +1063,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         title: "Mobile data, ATMs and essential arrivals services",
         paragraphs: [
           "Set up roaming or an eSIM before departure when possible. A working phone helps you receive your taxi ride code, reach a driver and view current train times. Save your accommodation address, pickup instructions and travel documents offline. My Israel eSIM guide explains the available data options.",
-          "Terminal 3 provides ATMs and other passenger services near the arrivals area. The local currency is the Israeli shekel (ILS); check withdrawal and exchange fees and keep a backup payment method.",
+          "Terminal 3 provides ATMs and other passenger services near the arrivals area. The local currency is the Israeli shekel (ILS). Check withdrawal and exchange fees and keep a backup payment method.",
           "Ask your airline in advance for any mobility or baggage assistance you need. The airport also lists paid porter services for travelers who want additional help with luggage.",
         ],
         inlineLinks: [{ text: "Israel eSIM guide", to: travelGuidePaths.esim }],
@@ -1079,7 +1079,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         paragraphs: [
           "Choose the most convenient transport option for your destination. Trains are convenient for reaching major cities, although you may need a bus or taxi from the station to your hotel. Buses serve selected routes, and an official airport taxi provides a direct metered journey.",
           "For an immediate taxi at Terminal 3, order through Gett or an airport kiosk and take your ride code to the official queue at ground-floor Exit 03. Advance-scheduled Gett taxis meet at Level 2, Exit 23. My Ben Gurion Airport taxi guide explains the full booking and pickup procedure.",
-          "You can arrange a private airport transfer in advance, with the vehicle, meeting point, waiting conditions and price confirmed by the provider. My airport sherut guide explains the former shared-taxi routes and today's alternatives; the taxi fares guide covers regulated meter charges.",
+          "You can arrange a private airport transfer in advance, with the vehicle, meeting point, waiting conditions and price confirmed by the provider. My airport sherut guide explains the former shared-taxi routes and today's alternatives. The taxi fares guide covers regulated meter charges.",
           "For a complete route comparison, read my destination guides to Tel Aviv, Jerusalem, Haifa and Ein Bokek at the Dead Sea. My getting around Israel guide explains how to travel around the country by train, bus and taxi.",
         ],
         inlineLinks: [
@@ -1101,7 +1101,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
               [
                 "Train",
                 "Major cities served by Israel Railways",
-                "Terminal 3 railway station, below the terminal; follow the train signs",
+                "Terminal 3 railway station, below the terminal. Follow the train signs",
               ],
               [
                 "Public bus",
@@ -1111,12 +1111,12 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
               [
                 "Immediate airport taxi",
                 "A direct ride to your address",
-                "Terminal 3 ground floor, Exit 03; use Gett or an airport taxi kiosk",
+                "Terminal 3 ground floor, Exit 03. Use Gett or an airport taxi kiosk",
               ],
               [
                 "Gett taxi booked in advance",
                 "Scheduled airport pickup using Gett",
-                "Terminal 3, Level 2, Exit 23; follow the booking details",
+                "Terminal 3, Level 2, Exit 23. Follow the booking details",
               ],
               [
                 "Pre-booked private transfer",
@@ -1129,7 +1129,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
                 "Follow your rental provider's Terminal 3 collection instructions",
               ],
             ],
-            note: "Terminals, bus stops and pickup instructions can change by service and date. The weekend Line 711 has a Terminal 1 stop; see my airport Shabbat transport guide.",
+            note: "Terminals, bus stops and pickup instructions can change by service and date. The weekend Line 711 has a Terminal 1 stop. See my airport Shabbat transport guide.",
           },
         ],
         sourceIds: ["guide-iaa", "guide-gett", "israel-rail"],
@@ -1184,7 +1184,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
         paragraphs: [
           "If a member of your party needs wheelchair assistance, help moving through the terminal or additional support on arrival, request the service from your airline before flying. Its ground-handling company arranges the arrival assistance, while the airport provides accessible facilities and shuttle buses.",
           "Confirm how you will collect strollers, oversized bags or mobility equipment and tell your airline what help is required between the aircraft and baggage claim. You can also arrange a paid airport porter service through the airport's terminal facilities.",
-          "When booking your airport transfer, mention any child seats, luggage and wheelchair accessibility requirements. My taxis in Israel guide explains general vehicle arrangements; the airport taxi guide covers accessible taxi requests at Terminal 3.",
+          "When booking your airport transfer, mention any child seats, luggage and wheelchair accessibility requirements. My taxis in Israel guide explains general vehicle arrangements. The airport taxi guide covers accessible taxi requests at Terminal 3.",
         ],
         inlineLinks: [
           { text: "taxis in Israel guide", to: travelGuidePaths.taxis },
@@ -1213,11 +1213,11 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
     faqs: [
       {
         q: "Do I need an ETA-IL or a visa to enter Israel?",
-        a: "Visitors from visa-exempt countries generally need ETA-IL approval before flying; other passports may need a visa or qualify for an exemption. The official ETA-IL fee is ₪25. Use Israel's official entry portal for passport-specific requirements.",
+        a: "Visitors from visa-exempt countries generally need ETA-IL approval before flying. Other passports may need a visa or qualify for an exemption. The official ETA-IL fee is ₪25. Use Israel's official entry portal for passport-specific requirements.",
       },
       {
         q: "What is the blue entry card and should I keep it?",
-        a: "A blue entry card is normally issued to arriving foreign visitors at passport control. Keep it with your passport; it documents your entry and may be needed for a tourist VAT-refund request on departure.",
+        a: "A blue entry card is normally issued to arriving foreign visitors at passport control. Keep it with your passport. It documents your entry and may be needed for a tourist VAT-refund request on departure.",
       },
       {
         q: "What if my checked luggage does not arrive?",
@@ -1229,7 +1229,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
       {
         q: "How early should I arrange a driver after landing?",
-        a: "Share your flight number and agree on the pickup meeting procedure in advance. Passport control and baggage collection may add considerable time; check the arrival-time planning table above.",
+        a: "Share your flight number and agree on the pickup meeting procedure in advance. Passport control and baggage collection may add considerable time. Check the arrival-time planning table above.",
       },
       {
         q: "What if I have goods to declare at customs?",
@@ -1241,7 +1241,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
       {
         q: "How can I leave the airport on Shabbat?",
-        a: "Authorized taxis and confirmed private transfers can operate during Shabbat. Free weekend Line 711 runs to parts of Tel Aviv from Terminal 1 on a limited timetable; the airport Shabbat guide covers the journey and terminal shuttle.",
+        a: "Authorized taxis and confirmed private transfers can operate during Shabbat. Free weekend Line 711 runs to parts of Tel Aviv from Terminal 1 on a limited timetable. The airport Shabbat guide covers the journey and terminal shuttle.",
       },
     ],
     sourceIds: [
