@@ -38,6 +38,7 @@ import { journeyDestinationGuides } from "@/data/guideJourneys2026";
 import { taxiGuideCluster } from "@/data/taxiGuideCluster";
 import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
+import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
 import { christianFaqs, christianToursHero } from "@/data/christianToursGuide";
 import { seniorFaqs, seniorHero, seniorUpdatedAt } from "@/data/seniorToursGuide";
@@ -2386,11 +2387,17 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   },
   jerusalemTransport: jerusalemTransportGuide,
   haifaTransport: haifaTransportGuide,
+  telAvivDeadSea: telAvivDeadSeaGuide,
   ...taxiGuideCluster,
 };
 
 // Enrich the already-migrated Jerusalem pages while retaining their full sections.
 applyJerusalemGuideEditorial(travelGuides);
+// Link the complementary Tel Aviv journey from relevant existing guides.
+const deadSeaDestinations = travelGuides.jerusalemDeadSea.sections.find((section) => section.id === "destinations");
+if (deadSeaDestinations) deadSeaDestinations.links = [...(deadSeaDestinations.links ?? []), { label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea }];
+travelGuides.telAviv.services.push({ label: "Tel Aviv to the Dead Sea", to: travelGuidePaths.telAvivDeadSea, note: "Compare buses, tours and private transport." });
+travelGuides.deadSea.related = [...travelGuides.deadSea.related.filter((id) => id !== "telAvivDeadSea"), "telAvivDeadSea"];
 
 export type GuideDirectoryEntry = {
   id: string;
