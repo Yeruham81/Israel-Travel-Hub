@@ -32,6 +32,20 @@ function handle_action(array $user): never {
         header('Location: /admin/', true, 303);
         exit;
     }
+    if ($action === 'save_message_recipients') {
+        require_permission($user,'inbox');
+        require_once __DIR__.'/MessageDelivery.php';
+        if (!message_delivery_can_edit($user)) {
+            audit_access_denied($user,'inbox');http_response_code(403);
+            throw new RuntimeException('Only owners may change message delivery recipients.');
+        }
+        if (!message_delivery_bridge_ready()) throw new RuntimeException('Email delivery settings are not active yet.');
+        $recipients=message_delivery_validate($_POST['recipients']??null);
+        message_delivery_write_state($recipients);
+        $recorded=audit_best_effort($actor,'message_recipients_saved','inbox',null,['count'=>count($recipients)]);
+        notice('Email delivery settings saved.'.(!$recorded?' Audit recording is unavailable.':''),$recorded?'success':'warning');
+        redirect('inbox');
+    }
     if ($action === 'set_turnstile') {
         require_permission($user,'inbox');
         $enabled=allowed(text_input('enabled',5),['true','false'])==='true';

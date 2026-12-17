@@ -574,3 +574,31 @@ ob_start();render_github_monitor($ghFixture,['jobs_open'=>'github-actions']);$ex
 verify(preg_match('/<details[^>]*id="github-actions"\s+open>/',$expanded)===1&&preg_match('/<details[^>]*id="github-recent-runs"\s+open>/',$expanded)===1,'GitHub filter navigation reopens parent and child');
 verify(str_contains($expanded,'name="jobs_open" value="github-actions"'),'GitHub filter preserves open target');
 echo "PASS: compact automation sections and filter navigation\n";
+
+require_once dirname(__DIR__).'/private/src/MessageDelivery.php';
+verify(message_delivery_can_edit(['role'=>'owner'])&&!message_delivery_can_edit(['role'=>'admin'])&&!message_delivery_can_edit(['role'=>'viewer']),'Only owners may change message recipients');
+$deliveryInitial=['owner@example.com','backup@example.com'];
+verify(message_delivery_validate('owner@example.com, backup@example.com')===$deliveryInitial,'Multiple recipients accepted');
+verify(message_delivery_validate('a@example.com,A@example.com')===['a@example.com'],'Duplicate recipients removed');
+foreach (['','not-an-email',"a@example.com\r\nBcc:b@example.com",array_fill(0,11,'a@example.com'),['a@example.com',false]] as $invalid)
+    verify(rejects(fn()=>message_delivery_validate($invalid)),'Invalid or excessive recipients rejected');
+$deliveryDir=sys_get_temp_dir().'/ith-message-delivery-'.bin2hex(random_bytes(8));
+mkdir($deliveryDir,0700);$deliveryFile=$deliveryDir.'/recipients.json';
+try {
+    verify(message_delivery_brevo_recipients($deliveryFile)===[['email'=>MESSAGE_DELIVERY_FALLBACK]],'Missing settings use original recipient');
+    message_delivery_write_state($deliveryInitial,$deliveryFile);
+    verify(message_delivery_read($deliveryFile)['configured'],'Initial recipients saved');
+    verify(message_delivery_brevo_recipients($deliveryFile)===[['email'=>$deliveryInitial[0]],['email'=>$deliveryInitial[1]]],'Both recipients populate Brevo to array');
+    verify((fileperms($deliveryFile)&0777)===0600,'Recipient configuration is private');
+    message_delivery_write_state(['test@example.com'],$deliveryFile);
+    verify(message_delivery_brevo_recipients($deliveryFile)===[['email'=>'test@example.com']],'Saved recipient list takes effect');
+    file_put_contents($deliveryFile,'bad json');
+    verify(message_delivery_brevo_recipients($deliveryFile)===[['email'=>MESSAGE_DELIVERY_FALLBACK]],'Corrupt state preserves original recipient');
+} finally { @unlink($deliveryFile);@rmdir($deliveryDir); }
+$quoteFixture=file_get_contents(dirname(__DIR__).'/quote-bridge/fixtures/quote.php');
+$quotePatched=message_delivery_patch_quote($quoteFixture);
+verify($quotePatched!==$quoteFixture&&str_contains($quotePatched,'ITH_MESSAGE_DELIVERY_RECIPIENTS_V1'),'Reviewed quote block patched');
+verify(message_delivery_patch_quote($quotePatched)===$quotePatched,'Quote activation is idempotent');
+verify(rejects(fn()=>message_delivery_patch_quote('<?php // unexpected code')),'Unknown delivery source not patched');
+verify(str_contains($quotePatched,"'sender' => ['email'=>\$email, 'name'=>\$draft['senderName']]")&&str_contains($quotePatched,"'replyTo' => ['email'=>\$draft['replyTo']]"),'Verified sender and visitor reply-to preserved');
+echo "PASS: message delivery recipient settings\n";
