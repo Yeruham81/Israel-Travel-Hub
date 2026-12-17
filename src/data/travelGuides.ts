@@ -76,6 +76,7 @@ export type GuideSubsection = {
   photo?: GuidePhoto;
   links?: { label: string; to: LinkProps["to"] }[];
   inlineLinks?: { text: string; to: LinkProps["to"] }[];
+  inlineExternalLinks?: { text: string; href: string }[];
   externalLinks?: { label: string; href: string }[];
   highlightedLinks?: { label: string; href: string; context: string }[];
   tables?: GuideTable[];
