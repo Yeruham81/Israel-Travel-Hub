@@ -134,6 +134,7 @@
   /* Whole-card tour links must not inherit the underline and link-blue styling
      reserved for inline prose links. Keep this scoped to attraction tour cards. */
   .prose-guide a.attraction-tour-card { color: var(--color-foreground); text-decoration: none; }
+  .prose-guide a.editorial-card-link { text-decoration: none; }
 
   /* A whole editorial guide/attraction card is the link: the title and image
      provide its affordance; no repetitive "Explore my guide" footer is needed.
