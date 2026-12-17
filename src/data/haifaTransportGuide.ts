@@ -152,7 +152,11 @@ export const haifaTransportGuide: TravelGuide = {
               "Walk from downtown or take a city bus",
               "Wadi Nisnas / Solel Boneh area",
             ],
-            ["Hadar & Talpiot Market", "City bus or Carmelit", "HaNevi'im, then walk to the market"],
+            [
+              "Hadar & Talpiot Market",
+              "City bus or Carmelit",
+              "HaNevi'im, then walk to the market",
+            ],
             [
               "Carmel Center & Louis Promenade",
               "Carmelit or city bus",
