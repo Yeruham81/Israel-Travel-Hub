@@ -57,6 +57,9 @@ describe("expanded structured data", () => {
     expect(getPlaces("/accommodation/eilat/")).toEqual([eilat]);
     expect(getPlaces("/accommodation/eilat/family/")).toEqual([eilat]);
     expect(getPlaces("/travel-blog/taxis-in-israel/")).toEqual([]);
+    expect(getPlaces("/travel-blog/getting-around-jerusalem/")).toEqual(
+      getPlaces("/travel-blog/jerusalem-travel-guide/"),
+    );
   });
 
   it("requires mapped destinations for every current or future destination and attraction guide", () => {
