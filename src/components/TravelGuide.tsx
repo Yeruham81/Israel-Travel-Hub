@@ -1981,11 +1981,19 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                                         placeholder:
                                           "Travel date, pickup, destinations and passengers…",
                                       }
-                                    : guideContactCopy(
-                                        guide.title,
-                                        guideContactKind(guide),
-                                        guide.title.split(":")[0],
-                                      )
+                                    : id === "telAvivDeadSea"
+                                      ? {
+                                          ...guideContactCopy(guide.title, "transport"),
+                                          heading:
+                                            "Need a Private Transfer or Day Trip to the Dead Sea?",
+                                          introduction:
+                                            "I'm Moshe Barak. I arrange private transfers and customized day trips from Tel Aviv to the Dead Sea, Masada and Ein Gedi. Send me your travel date, group size and preferred itinerary for a personalized quote.",
+                                        }
+                                      : guideContactCopy(
+                                          guide.title,
+                                          guideContactKind(guide),
+                                          guide.title.split(":")[0],
+                                        )
             }
           />
         )}
