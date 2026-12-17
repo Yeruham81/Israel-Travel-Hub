@@ -394,7 +394,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
               ],
               [
                 "Waiting requested by the passenger",
-                "Per hour: A ₪116.82 · B ₪140.18 · C ₪162.84; shorter periods are proportional",
+                "Per hour: A ₪116.82 · B ₪140.18 · C ₪162.84. Shorter periods are proportional",
               ],
             ],
             note: "Rates are based on the April 2026 regulations. Extra charges apply only when the legal conditions are met.",
@@ -409,7 +409,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         paragraphs: [
           "Example 1: A 5 km ride taking 15 minutes under Tariff A costs approximately ₪51.40, excluding extra charges.",
           "Example 2: A 12 km ride taking 25 minutes under Tariff B costs approximately ₪102.59. The final 2 km use the higher distance rate, while the time charge continues throughout the ride.",
-          "Your fare will depend on the journey and any permitted extra charges. The examples use the official rates before rounding; using the rounded rates in the table may give a slightly different total.",
+          "Your fare will depend on the journey and any permitted extra charges. The examples use the official rates before rounding. Using the rounded rates in the table may give a slightly different total.",
         ],
         sourceIds: ["taxi-fares-2026"],
       },
@@ -417,7 +417,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         id: "estimates",
         title: "Metered taxis, app estimates and pre-booked transfers",
         paragraphs: [
-          "Taxi apps may show an estimated fare before pickup. On metered rides, the final price follows the regulated tariff, including any permitted extras. Check the pricing terms when booking and keep the final receipt. My taxis in Israel guide explains booking methods; the Uber alternatives guide compares available apps.",
+          "Taxi apps may show an estimated fare before pickup. On metered rides, the final price follows the regulated tariff, including any permitted extras. Check the pricing terms when booking and keep the final receipt. My taxis in Israel guide explains booking methods. The Uber alternatives guide compares available apps.",
           "With a pre-booked private transfer, you can agree on the price in writing, vehicle type and pickup details. Check what the price covers, including waiting time and tolls, and review the cancellation terms. My Ben Gurion Airport taxis guide includes illustrative fares to four destinations. For a wider comparison of taxis with trains and buses, see my getting around Israel guide.",
         ],
         inlineLinks: [
