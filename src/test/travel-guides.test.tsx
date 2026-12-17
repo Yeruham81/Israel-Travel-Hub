@@ -1353,7 +1353,10 @@ describe("migrated practical guides", () => {
     expect(
       screen.getByRole("heading", { name: "Need a Private Transfer or Driver in Jerusalem?" }),
     ).toBeInTheDocument();
-    expect(container.querySelector("article")?.lastElementChild?.id).toBe("sources");
+    const photoCredits = container.querySelector('[aria-label="Photo credits and licences"]');
+    expect(photoCredits).not.toBeNull();
+    expect(container.querySelector("article")?.lastElementChild).toBe(photoCredits);
+    expect(photoCredits?.previousElementSibling?.id).toBe("sources");
     expect(container.querySelector('#sources a[href="https://cfir.co.il/"]')).not.toBeNull();
     const head = await JerusalemTransportRoute.options.head?.({} as never);
     expect(head).toMatchObject({
@@ -1476,7 +1479,10 @@ describe("migrated practical guides", () => {
     );
     expect(related.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(next.compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(container.querySelector("article")?.lastElementChild?.id).toBe("sources");
+    const photoCredits = container.querySelector('[aria-label="Photo credits and licences"]');
+    expect(photoCredits).not.toBeNull();
+    expect(container.querySelector("article")?.lastElementChild).toBe(photoCredits);
+    expect(photoCredits?.previousElementSibling?.id).toBe("sources");
     expect(container.querySelector("#sources details:not([open])")).not.toBeNull();
     expect(
       container.querySelector(
