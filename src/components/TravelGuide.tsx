@@ -813,6 +813,7 @@ function EsimSetup() {
 
 export function TravelGuidePage({ id }: { id: TravelGuideId }) {
   const guide = travelGuides[id];
+  const heading = <h1 className="guide-page-title">{guide.title}</h1>;
   // Area A entry rules introduce the Bethlehem route choices before the comparison.
   const bethlehemEntryRules =
     id === "bethlehem" ? guide.sections.find((section) => section.id === "entry-rules") : undefined;
@@ -905,13 +906,11 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               <GuideTags topics={guide.topics} />
             </div>
           )}
-          {id === "telAvivDeadSea" && (
-            <h1 className="guide-page-title mt-6 [text-wrap:wrap]">
-              How to Get from <span className="whitespace-nowrap">Tel Aviv</span> to the Dead Sea
-            </h1>
-          )}
-          <GuideHeroLayout image={<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt} />}>
-            {id !== "telAvivDeadSea" && <h1 className="guide-page-title">{guide.title}</h1>}
+          <GuideHeroLayout
+            image={<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt} />}
+            fullWidthHeading={id === "telAvivDeadSea" ? heading : undefined}
+          >
+            {id !== "telAvivDeadSea" && heading}
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
               {guide.intro}
             </p>
