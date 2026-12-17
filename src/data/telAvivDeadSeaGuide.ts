@@ -8,12 +8,12 @@ export const telAvivDeadSeaGuide: TravelGuide = {
   title: "How to Get from Tel Aviv to the Dead Sea",
   description: "Compare bus 421, connections via Jerusalem, taxis, tours and rental cars from Tel Aviv to Ein Bokek, Ein Gedi and Masada, including Shabbat travel.",
   intro: "Planning a Dead Sea day trip or hotel stay from Tel Aviv? Choose your destination first, then compare direct buses, connections via Jerusalem, private transport, tours and rental cars.",
-  answer: "Reserve Egged bus 421 from Tel Aviv Savidor Center for Ein Bokek or Masada. For Ein Gedi or the northern shore, connect via Jerusalem. A car, organised tour or private driver is more flexible for several stops or Shabbat. Allow around 2–2½ hours by car to Ein Bokek and confirm your return before leaving.",
+  answer: "Reserve Egged bus 421 from Tel Aviv Savidor Center for the Dead Sea (₪19 one way). For Ein Gedi or the northern shore, connect via Jerusalem. A car, organised tour or private driver is more flexible for several stops or Shabbat. Allow around 2–2½ hours by car to Ein Bokek and confirm your return before leaving.",
   updatedAt: "2026-12-17",
   topics: ["transportation", "destinations", "itineraries"],
   photo: P["EXISTING:masada"],
   facts: [
-    { label: "Direct bus", text: "Egged 421 from Savidor Center; reserve both directions" },
+    { label: "Direct bus", text: "Egged 421 from Savidor Center; ₪19 one way; reserve seats" },
     { label: "Drive to Ein Bokek", text: "Around 2–2½ hours in normal conditions" },
     { label: "Beach access", text: "Ein Bokek Central Beach is free to enter" },
   ],
@@ -21,7 +21,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
     caption: "Tel Aviv to the Dead Sea: Ways to Travel",
     headers: ["Transport", "Best for", "Journey time or fare", "Booking and planning"],
     rows: [
-      ["Egged 421", "Ein Bokek hotels or Masada", "About 2–2¼ hours on board; check exact fare", "Reserve a seat for each direction"],
+      ["Egged 421", "Ein Bokek hotels or Masada", "About 2–2¼ hours; ₪19 one way", "Reserve a seat for each direction"],
       ["Via Jerusalem", "Ein Gedi, northern shore or alternative departures", "Allow 3–4 hours or more; separate tickets or suitable pass", "Check both legs and return connections"],
       ["Taxi or private driver", "Direct pickup, luggage or flexible sightseeing", "Around 2–2½ hours to Ein Bokek; indicative daytime taxi ₪800–950", "Confirm price basis, waiting and return"],
       ["Organised day tour", "Masada, Ein Gedi and beach in one day", "Full day; price and inclusions vary", "Confirm Tel Aviv departure and admissions"],
@@ -62,7 +62,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       paragraphs: [
         "Egged 421 departs from the bus terminal beside Tel Aviv Savidor Center railway station (platform A). It runs via Arad and Neve Zohar to the Ein Bokek hotel district and finishes at Masada on the eastern side. It does not continue north to Ein Gedi or Qumran.",
         "This is a reserved-seat route with few departures. Allow about two hours to Ein Bokek and 2 hours 15 minutes to Masada, plus time to reach Savidor. Arrive at least 15 minutes before departure and book the return separately before travelling. A late outbound bus may leave too little sightseeing time before the last return.",
-        "Standard adult bus fares are distance-based: the official 75–120 km and 120–225 km bands are ₪19 and ₪32.50 respectively. These are tariff bands, not a confirmed quote for every stop on 421. Check the actual fare and available seat for your selected stops in Egged's reservation system. Keep your ticket ready; ordinary Rav-Kav validation alone does not reserve a seat.",
+        "Egged lists a standard adult one-way fare of ₪19 from Tel Aviv to the Dead Sea on line 421. Check the fare for your exact stop and reserve seats in Egged's booking system. Keep your ticket ready; ordinary Rav-Kav validation alone does not reserve a seat.",
       ],
       inlineLinks: [{ text: "Savidor", to: "/travel-blog/getting-around-tel-aviv/" }],
       externalLinks: [
@@ -170,7 +170,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
   checklist: ["Reserve both bus directions or arrange a return pickup.", "Bring drinking water, sun protection, a towel and sturdy shoes for hiking.", "Check park access, weather, Route 90 conditions and beach supervision before leaving."],
   faqs: [
     { q: "Is there a direct bus from Tel Aviv to the Dead Sea?", a: "Yes. Egged 421 leaves Savidor Center for Ein Bokek and Masada via Arad. Reserve seats in both directions and check the limited timetable." },
-    { q: "How much does the bus cost?", a: "Standard adult fares in the relevant distance bands are ₪19 or ₪32.50. Confirm the exact stop-to-stop fare in the Egged reservation system." },
+    { q: "How much does the bus cost?", a: "The standard adult one-way fare from Tel Aviv to the Dead Sea on Egged 421 is ₪19. Confirm the fare for your exact stop when reserving your seat." },
     { q: "Can I get to Ein Gedi directly from Tel Aviv?", a: "Line 421 does not serve Ein Gedi. Connect via Jerusalem on a suitable 486 or reserved 444 service, or use a car, tour or private driver." },
     { q: "Can I visit the Dead Sea and Masada in one day?", a: "Yes, but a rental car, private driver or organised tour is easier than coordinating limited public buses between attractions." },
     { q: "Is there a train to the Dead Sea?", a: "No. Take a train to Jerusalem or Be'er Sheva and continue by bus if a suitable connection exists." },
