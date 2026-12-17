@@ -101,7 +101,7 @@ export const hotelStyles: HotelStyle[] = [
     advantage: "A kitchen, more space and a local neighborhood feel.",
     suits: "Longer stays, families and groups who like to self-cater.",
     check:
-      "Check-in may be self-service; confirm stairs, cleaning, deposits and who to call if something goes wrong.",
+      "Check-in may be self-service. Confirm stairs, cleaning, deposits and who to call if something goes wrong.",
     photo: { ...florentin.photo, label: "Tel Aviv — Florentin" },
     link: { to: florentin.path as InternalTo, label: "Explore Florentin, Tel Aviv" },
   },
@@ -148,7 +148,7 @@ export const choiceTips: ChoiceTip[] = [
     id: "transport",
     icon: "calendar",
     title: "Friday evening, Saturday & holidays",
-    text: "Regular rail service and most buses pause for Shabbat and major Jewish holidays; some local or special services may operate. If you arrive then, plan a taxi or private transfer and confirm the hotel's late check-in.",
+    text: "Regular rail service and most buses pause for Shabbat and major Jewish holidays. Some local or special services may operate. If you arrive then, plan a taxi or private transfer and confirm the hotel's late check-in.",
   },
 ];
 
@@ -261,7 +261,7 @@ export const arrivalCards: HubCard[] = [
     id: "einbokek",
     group: "Airport to your city",
     title: "Airport to Ein Bokek",
-    text: "Getting to the Dead Sea hotels takes longer; compare buses, connections and a direct drive to your resort.",
+    text: "Getting to the Dead Sea hotels takes longer. Compare buses, connections and a direct drive to your resort.",
     cta: "Compare ways to Ein Bokek",
     to: "/travel-blog/ben-gurion-airport-to-ein-bokek/",
     photo: fromMigration("EXISTING:deadSea", "Dead Sea shoreline"),
