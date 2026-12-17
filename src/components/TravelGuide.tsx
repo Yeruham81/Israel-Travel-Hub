@@ -265,7 +265,7 @@ function showSectionReferences(guideId: TravelGuideId, sectionId: string) {
   if (guideId === "airportTaxis") return false; // Highlighted official links and consolidated sources replace repetitive footnotes.
   if (guideId === "esim") return false; // Provider names link directly to the offers; do not repeat references.
   if (guideId === "taxiFares") return false; // Single authoritative list at the end, not repeated under each paragraph.
-  if (guideId === "jerusalemDeadSea") return false; // Official links sit beside advice; a single full source list follows the contact form.
+  if (guideId === "jerusalemDeadSea" || guideId === "telAvivDeadSea") return false; // Official links sit beside advice; a single full source list follows the contact form.
   if (guideId === "bethlehem") return false; // Official links appear in sections, with the complete source list after contact.
   if (
     guideId === "israel" ||
@@ -959,7 +959,21 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         )}
         <OnThisPage
           sections={
-            id === "jerusalemDeadSea"
+            id === "telAvivDeadSea"
+              ? [
+                  ["at-a-glance", "Compare options"],
+                  ["destinations", "Destinations & times"],
+                  ["bus", "Direct bus 421"],
+                  ["connections", "Connections"],
+                  ["private", "Taxi & driver"],
+                  ["tours", "Organised tours"],
+                  ["driving", "Rental car"],
+                  ["beach", "Beaches & attractions"],
+                  ["shabbat", "Shabbat"],
+                  ["faq", "FAQ"],
+                  ["contact", "Contact me"],
+                ]
+              : id === "jerusalemDeadSea"
               ? [
                   ["at-a-glance", "Compare options"],
                   ["destinations", "Destinations & times"],
@@ -1623,6 +1637,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "telAviv" ||
               id === "jerusalemTransport" ||
               id === "haifaTransport" ||
+              id === "telAvivDeadSea" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1632,6 +1647,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "telAviv" ||
               id === "jerusalemTransport" ||
               id === "haifaTransport" ||
+              id === "telAvivDeadSea" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1664,7 +1680,8 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "israel" &&
           id !== "telAviv" &&
           id !== "jerusalemTransport" &&
-          id !== "haifaTransport" && (
+          id !== "haifaTransport" &&
+          id !== "telAvivDeadSea" && (
             <RelatedLinks title="Plan the next part of your trip" items={guide.services} />
           )}
         {id === "shabbat" && (
@@ -1693,6 +1710,19 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               { label: "Official airport taxi pickup", to: travelGuidePaths.airportTaxis },
               { label: "Ben Gurion Airport arrival tips", to: travelGuidePaths.arrival },
             ]}
+          />
+        )}
+        {id === "telAvivDeadSea" && (
+          <IconTripPlanningLinks
+            title="Plan the next part of your trip"
+            id="tel-aviv-dead-sea-trip-planning"
+            className="mt-12"
+            items={guide.services.map((item, index) => ({
+              title: item.label,
+              description: item.note ?? "",
+              to: item.to,
+              icon: [MapPinned, Car, CarFront, BedDouble, Landmark, BedDouble][index] ?? BookOpen,
+            }))}
           />
         )}
         {id === "haifaTransport" && (
