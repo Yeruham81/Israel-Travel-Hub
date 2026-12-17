@@ -404,28 +404,46 @@ function GuideDataTable({
 export function GuideParagraph({
   paragraph,
   inlineLinks,
+  inlineExternalLinks,
 }: {
   paragraph: string;
   inlineLinks?: GuideSection["inlineLinks"];
+  inlineExternalLinks?: GuideSection["inlineExternalLinks"];
 }) {
-  if (!inlineLinks?.length) return <>{paragraph}</>;
-  const matches = inlineLinks
-    .map(({ text, to }) => ({ text, to, index: paragraph.indexOf(text) }))
+  if (!inlineLinks?.length && !inlineExternalLinks?.length) return <>{paragraph}</>;
+  const matches = [
+    ...(inlineLinks ?? []).map(({ text, to }) => ({ text, to, href: undefined })),
+    ...(inlineExternalLinks ?? []).map(({ text, href }) => ({ text, href, to: undefined })),
+  ]
+    .map((link) => ({ ...link, index: paragraph.indexOf(link.text) }))
     .filter(({ index }) => index >= 0)
     .sort((a, b) => a.index - b.index);
   const parts: ReactNode[] = [];
   let pos = 0;
-  for (const { text, to, index } of matches) {
+  for (const { text, to, href, index } of matches) {
     if (index < pos) continue;
     parts.push(paragraph.slice(pos, index));
     parts.push(
-      <Link
-        key={`${index}-${text}`}
-        to={to}
-        className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-primary"
-      >
-        {text}
-      </Link>,
+      href ? (
+        <a
+          key={`${index}-${text}`}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          {text}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        <Link
+          key={`${index}-${text}`}
+          to={to}
+          className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          {text}
+        </Link>
+      ),
     );
     pos = index + text.length;
   }
@@ -883,8 +901,13 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               <GuideTags topics={guide.topics} />
             </div>
           )}
+          {id === "telAvivDeadSea" && (
+            <h1 className="guide-page-title mt-6 [text-wrap:wrap]">
+              How to Get from <span className="whitespace-nowrap">Tel Aviv</span> to the Dead Sea
+            </h1>
+          )}
           <GuideHeroLayout image={<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt} />}>
-            <h1 className="guide-page-title">{guide.title}</h1>
+            {id !== "telAvivDeadSea" && <h1 className="guide-page-title">{guide.title}</h1>}
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
               {guide.intro}
             </p>
@@ -1342,6 +1365,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                             <GuideParagraph
                               paragraph={paragraph}
                               inlineLinks={section.inlineLinks}
+                              inlineExternalLinks={section.inlineExternalLinks}
                             />
                           )}
                         </p>
@@ -1551,6 +1575,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                   </aside>
                 )}
                 {id === "jerusalemDeadSea" && section.id === "tours" && <DeadSeaTourOptions />}
+                {id === "telAvivDeadSea" && section.id === "tours" && (
+                  <DeadSeaTourOptions origin="tel-aviv" pageId="tlv_dead_sea" />
+                )}
                 {id === "bethlehem" && section.id === "tours" && <BethlehemTourOptions />}
                 {showSectionReferences(id, section.id) && (
                   <SectionReferences ids={section.sourceIds || []} />
@@ -1623,6 +1650,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           !isTaxiFareGuide &&
           id !== "esim" &&
           id !== "jerusalemDeadSea" &&
+          id !== "telAvivDeadSea" &&
           id !== "bethlehem" &&
           id !== "airportTaxis" &&
           id !== "taxis" &&
@@ -2014,7 +2042,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             intro="Official taxi tariffs, applicable times and passenger-rights references."
           />
         )}
-        {id === "jerusalemDeadSea" && (
+        {(id === "jerusalemDeadSea" || id === "telAvivDeadSea") && (
           <SourceList
             ids={sourcesFor(guide)}
             intro="Official bus, beach and national-park information."
