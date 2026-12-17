@@ -37,6 +37,7 @@ import { heritageGuides } from "@/data/guideHeritage2026";
 import { journeyDestinationGuides } from "@/data/guideJourneys2026";
 import { taxiGuideCluster } from "@/data/taxiGuideCluster";
 import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
+import { haifaTransportGuide } from "@/data/haifaTransportGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
 import { christianFaqs, christianToursHero } from "@/data/christianToursGuide";
 import { seniorFaqs, seniorHero, seniorUpdatedAt } from "@/data/seniorToursGuide";
@@ -1590,9 +1591,10 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-haifa",
             title: "Haifa and Mount Carmel",
             paragraphs: [
-              "Haifa's railway stations lie near the coast; much of the city climbs Mount Carmel. Use buses, the Metronit or Carmelit to get around Haifa. A taxi can be convenient for reaching hotels higher up Mount Carmel. See my Haifa attractions guide and airport-to-Haifa guide.",
+              "Haifa's railway stations lie near the coast; much of the city climbs Mount Carmel. Use buses, the Metronit or Carmelit to get around Haifa. A taxi can be convenient for reaching hotels higher up Mount Carmel. See my getting around Haifa guide, Haifa attractions guide and airport-to-Haifa guide.",
             ],
             inlineLinks: [
+              { text: "getting around Haifa guide", to: travelGuidePaths.haifaTransport },
               { text: "Haifa attractions guide", to: "/attractions/haifa/" },
               { text: "airport-to-Haifa guide", to: "/travel-blog/ben-gurion-airport-to-haifa/" },
             ],
@@ -2383,6 +2385,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
     ],
   },
   jerusalemTransport: jerusalemTransportGuide,
+  haifaTransport: haifaTransportGuide,
   ...taxiGuideCluster,
 };
 

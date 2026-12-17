@@ -155,6 +155,7 @@ const guides: Record<string, string[]> = {
   "/travel-blog/getting-around-israel/": ["israel"],
   "/travel-blog/getting-around-tel-aviv/": ["tel-aviv"],
   "/travel-blog/getting-around-jerusalem/": ["jerusalem"],
+  "/travel-blog/getting-around-haifa/": ["haifa"],
   "/travel-blog/israel-travel-tips/": ["israel"],
   "/travel-blog/what-to-eat-in-israel/": ["israel", "jerusalem", "tel-aviv"],
   "/travel-blog/israel-tours-for-seniors/": ["israel", "jerusalem", "masada", "galilee"],

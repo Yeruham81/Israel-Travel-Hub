@@ -267,7 +267,12 @@ function showSectionReferences(guideId: TravelGuideId, sectionId: string) {
   if (guideId === "taxiFares") return false; // Single authoritative list at the end, not repeated under each paragraph.
   if (guideId === "jerusalemDeadSea") return false; // Official links sit beside advice; a single full source list follows the contact form.
   if (guideId === "bethlehem") return false; // Official links appear in sections, with the complete source list after contact.
-  if (guideId === "israel" || guideId === "telAviv" || guideId === "jerusalemTransport")
+  if (
+    guideId === "israel" ||
+    guideId === "telAviv" ||
+    guideId === "jerusalemTransport" ||
+    guideId === "haifaTransport"
+  )
     return false; // Overview guide sources appear at the end.
   return true;
 }
@@ -800,32 +805,45 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
     ] as string[]
   ).includes(id);
   const isNationalGuide = id === "israel";
-  const isTransportOverview = isNationalGuide || id === "telAviv" || id === "jerusalemTransport";
+  const isTransportOverview =
+    isNationalGuide || id === "telAviv" || id === "jerusalemTransport" || id === "haifaTransport";
   const isTaxiFareGuide = id === "taxiFares";
   const overviewRowAnchors =
-    id === "jerusalemTransport"
-      ? ["choose", "paying", "light-rail", "national-rail", "taxis", "taxis", "bikes", "bikes"]
-      : id === "telAviv"
-        ? [
-            "choose",
-            "paying",
-            "red-line",
-            "national-rail",
-            "taxis",
-            "taxis",
-            "shabbat",
-            "bikes",
-            "bikes",
-          ]
-        : [
-            "israel-trains",
-            "israel-buses",
-            "israel-light-rail",
-            "israel-taxis",
-            "israel-sherut",
-            "israel-rentals",
-            "israel-drivers",
-          ];
+    id === "haifaTransport"
+      ? [
+          "choose",
+          "paying",
+          "metronit",
+          "carmelit",
+          "rakavlit",
+          "national-rail",
+          "taxis",
+          "rakavlit",
+          "taxis",
+        ]
+      : id === "jerusalemTransport"
+        ? ["choose", "paying", "light-rail", "national-rail", "taxis", "taxis", "bikes", "bikes"]
+        : id === "telAviv"
+          ? [
+              "choose",
+              "paying",
+              "red-line",
+              "national-rail",
+              "taxis",
+              "taxis",
+              "shabbat",
+              "bikes",
+              "bikes",
+            ]
+          : [
+              "israel-trains",
+              "israel-buses",
+              "israel-light-rail",
+              "israel-taxis",
+              "israel-sherut",
+              "israel-rentals",
+              "israel-drivers",
+            ];
   const creditedPhotos = [
     { label: "Main guide image", photo: guide.photo },
     ...guide.sections.flatMap((section) => [
@@ -1038,73 +1056,87 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                                 ["faq", "FAQ"],
                                 ["contact", "Contact me"],
                               ]
-                            : id === "jerusalemTransport"
+                            : id === "haifaTransport"
                               ? [
                                   ["at-a-glance", "Compare options"],
                                   ["choose", "Getting around"],
                                   ["paying", "Buses & tickets"],
-                                  ["light-rail", "Light rail"],
+                                  ["metronit", "Metronit"],
+                                  ["carmelit", "Carmelit"],
+                                  ["rakavlit", "Cable cars"],
                                   ["national-rail", "Rail stations"],
-                                  ["taxis", "Taxis & transfers"],
-                                  ["bikes", "Cycling & driving"],
+                                  ["taxis", "Taxis & driving"],
                                   ["shabbat", "Weekend travel"],
                                   ["accessibility", "Practical tips"],
                                   ["contact", "Contact me"],
                                 ]
-                              : id === "telAviv"
+                              : id === "jerusalemTransport"
                                 ? [
                                     ["at-a-glance", "Compare options"],
                                     ["choose", "Getting around"],
                                     ["paying", "Buses & tickets"],
-                                    ["red-line", "Red Line"],
+                                    ["light-rail", "Light rail"],
                                     ["national-rail", "Rail stations"],
-                                    ["taxis", "Taxis & sherut"],
+                                    ["taxis", "Taxis & transfers"],
                                     ["bikes", "Cycling & driving"],
                                     ["shabbat", "Weekend travel"],
                                     ["accessibility", "Practical tips"],
                                     ["contact", "Contact me"],
                                   ]
-                                : id === "israel"
+                                : id === "telAviv"
                                   ? [
-                                      ["at-a-glance", "Choosing transport"],
-                                      ["public-transport", "Public transport"],
-                                      ["paying", "Tickets & payment"],
-                                      ["taxis-and-sherut", "Taxis & transfers"],
-                                      ["destinations", "Cities & regions"],
-                                      ["rental-car", "Car rental & day trips"],
-                                      ["weekends", "Shabbat & travel tips"],
+                                      ["at-a-glance", "Compare options"],
+                                      ["choose", "Getting around"],
+                                      ["paying", "Buses & tickets"],
+                                      ["red-line", "Red Line"],
+                                      ["national-rail", "Rail stations"],
+                                      ["taxis", "Taxis & sherut"],
+                                      ["bikes", "Cycling & driving"],
+                                      ["shabbat", "Weekend travel"],
+                                      ["accessibility", "Practical tips"],
                                       ["contact", "Contact me"],
                                     ]
-                                  : id === "airportTaxis"
+                                  : id === "israel"
                                     ? [
-                                        ["at-a-glance", "Pickup points"],
-                                        ["steps", "How to book"],
-                                        ["terminal3", "Terminal 3"],
-                                        ["terminal1", "Terminal 1"],
-                                        ["scheduled", "Advance booking"],
-                                        ["fares", "Taxi fares"],
-                                        ["weekend", "Shabbat & holidays"],
-                                        ["destinations", "Popular destinations"],
-                                        ["faq", "FAQ"],
+                                        ["at-a-glance", "Choosing transport"],
+                                        ["public-transport", "Public transport"],
+                                        ["paying", "Tickets & payment"],
+                                        ["taxis-and-sherut", "Taxis & transfers"],
+                                        ["destinations", "Cities & regions"],
+                                        ["rental-car", "Car rental & day trips"],
+                                        ["weekends", "Shabbat & travel tips"],
                                         ["contact", "Contact me"],
                                       ]
-                                    : [
-                                        ["at-a-glance", "At a glance"],
-                                        ...guide.sections.map(
-                                          (section) => [section.id, section.title] as const,
-                                        ),
-                                        ["checklist", "Checklist"],
-                                        ["faq", "FAQ"],
-                                        ...(isTransportOverview
-                                          ? ([
-                                              ["contact", "Contact me"],
-                                              ["sources", "Sources"],
-                                            ] as const)
-                                          : ([
-                                              ["sources", "Sources"],
-                                              ["contact", "Contact me"],
-                                            ] as const)),
-                                      ]
+                                    : id === "airportTaxis"
+                                      ? [
+                                          ["at-a-glance", "Pickup points"],
+                                          ["steps", "How to book"],
+                                          ["terminal3", "Terminal 3"],
+                                          ["terminal1", "Terminal 1"],
+                                          ["scheduled", "Advance booking"],
+                                          ["fares", "Taxi fares"],
+                                          ["weekend", "Shabbat & holidays"],
+                                          ["destinations", "Popular destinations"],
+                                          ["faq", "FAQ"],
+                                          ["contact", "Contact me"],
+                                        ]
+                                      : [
+                                          ["at-a-glance", "At a glance"],
+                                          ...guide.sections.map(
+                                            (section) => [section.id, section.title] as const,
+                                          ),
+                                          ["checklist", "Checklist"],
+                                          ["faq", "FAQ"],
+                                          ...(isTransportOverview
+                                            ? ([
+                                                ["contact", "Contact me"],
+                                                ["sources", "Sources"],
+                                              ] as const)
+                                            : ([
+                                                ["sources", "Sources"],
+                                                ["contact", "Contact me"],
+                                              ] as const)),
+                                        ]
           }
           compactLabels={
             id === "taxis"
@@ -1590,6 +1622,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "israel" ||
               id === "telAviv" ||
               id === "jerusalemTransport" ||
+              id === "haifaTransport" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1598,6 +1631,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "israel" ||
               id === "telAviv" ||
               id === "jerusalemTransport" ||
+              id === "haifaTransport" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1629,7 +1663,8 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "sherut" &&
           id !== "israel" &&
           id !== "telAviv" &&
-          id !== "jerusalemTransport" && (
+          id !== "jerusalemTransport" &&
+          id !== "haifaTransport" && (
             <RelatedLinks title="Plan the next part of your trip" items={guide.services} />
           )}
         {id === "shabbat" && (
@@ -1658,6 +1693,19 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               { label: "Official airport taxi pickup", to: travelGuidePaths.airportTaxis },
               { label: "Ben Gurion Airport arrival tips", to: travelGuidePaths.arrival },
             ]}
+          />
+        )}
+        {id === "haifaTransport" && (
+          <IconTripPlanningLinks
+            title="Plan the next part of your trip"
+            id="haifa-transport-trip-planning"
+            className="mt-12"
+            items={guide.services.map((item, index) => ({
+              title: item.label,
+              description: item.note ?? "",
+              to: item.to,
+              icon: [Plane, Car, MapPinned, Waves, Landmark, BedDouble][index] ?? BookOpen,
+            }))}
           />
         )}
         {id === "jerusalemTransport" && (
@@ -1920,7 +1968,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                 ? "Official public transport, railway and operator information."
                 : id === "jerusalemTransport"
                   ? "Jerusalem transport, ticketing, rail and weekend service information."
-                  : "Official operator information on Tel Aviv transport, ticketing and weekend routes."
+                  : id === "haifaTransport"
+                    ? "Official Haifa public transport, ticketing and weekend service information."
+                    : "Official operator information on Tel Aviv transport, ticketing and weekend routes."
             }
             compact
             linksOnly

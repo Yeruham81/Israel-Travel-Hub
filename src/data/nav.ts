@@ -258,6 +258,7 @@ export const allNavGroups: NavGroup[] = [
           travelTips.gettingAround,
           { label: "Getting around Tel Aviv", to: travelGuidePaths.telAviv },
           { label: "Getting around Jerusalem", to: travelGuidePaths.jerusalemTransport },
+          { label: "Getting around Haifa", to: travelGuidePaths.haifaTransport },
           { label: "How to get from Jerusalem to Bethlehem", to: travelGuidePaths.bethlehem },
           {
             label: "How to get from Jerusalem to the Dead Sea",
