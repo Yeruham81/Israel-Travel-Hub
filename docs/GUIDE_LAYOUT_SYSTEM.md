@@ -87,6 +87,15 @@ The homepage is intentionally separate from these hub-page rules.
 Do not force empty sections or duplicate recommendation carousels. Maintain
 logical search-intent order, avoid changing meaning merely to match the layout.
 
+## Link and card styling
+
+- Keep inline links in editorial text visibly underlined at rest, including
+  paragraphs, lists, tables and practical tips. Do not rely on hover alone.
+- Do not underline an entire clickable card, including its description.
+  Keep card titles, buttons and standalone navigation consistent with their
+  existing affordances. Actual inline links inside non-clickable cards retain
+  their underlines.
+
 ## Page-type allowances
 
 - **Commercial service landings** (e.g., airport transfer quote pages) can
