@@ -24,6 +24,9 @@ describe("Haifa city-attractions guide", () => {
     expect(content.tourContent).toBeTruthy();
     expect(content.faqs).toHaveLength(6);
     expect(content.nearby).toHaveLength(6);
+    expect(content.nearby.map((item) => item.to)).toContain("/attractions/tel-megiddo/");
+    expect(content.nearby.map((item) => item.to)).not.toContain("/shore-excursions/haifa/");
+    expect(page).toContain('to="/shore-excursions/haifa/"');
     expect(content.planningLinks).toHaveLength(6);
     expect(page.match(/<AttractionHighlight\s+title=/g)).toHaveLength(8);
     expect(page).toMatch(sourceFragment('data-testid="haifa-itineraries"'));
