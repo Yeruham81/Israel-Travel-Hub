@@ -412,15 +412,20 @@ export function GuideParagraph({
 }) {
   if (!inlineLinks?.length && !inlineExternalLinks?.length) return <>{paragraph}</>;
   const matches = [
-    ...(inlineLinks ?? []).map(({ text, to }) => ({ text, to, href: undefined })),
-    ...(inlineExternalLinks ?? []).map(({ text, href }) => ({ text, href, to: undefined })),
+    ...(inlineLinks ?? []).map(({ text, to, hash }) => ({ text, to, hash, href: undefined })),
+    ...(inlineExternalLinks ?? []).map(({ text, href }) => ({
+      text,
+      href,
+      to: undefined,
+      hash: undefined,
+    })),
   ]
     .map((link) => ({ ...link, index: paragraph.indexOf(link.text) }))
     .filter(({ index }) => index >= 0)
     .sort((a, b) => a.index - b.index);
   const parts: ReactNode[] = [];
   let pos = 0;
-  for (const { text, to, href, index } of matches) {
+  for (const { text, to, href, hash, index } of matches) {
     if (index < pos) continue;
     parts.push(paragraph.slice(pos, index));
     if (href) {
@@ -441,6 +446,7 @@ export function GuideParagraph({
         <Link
           key={`${index}-${text}`}
           to={to}
+          {...(hash ? { hash } : {})}
           className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 focus-visible:outline-2 focus-visible:outline-primary"
         >
           {text}
