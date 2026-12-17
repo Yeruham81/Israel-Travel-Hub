@@ -149,20 +149,6 @@ function render_inbox(array $user): void {
       <?php endif; ?>
     </div>
     <?php render_inbox_statistics(); ?>
-    <?php if (message_delivery_can_edit($user)):
-        $active=message_delivery_bridge_ready();$settings=message_delivery_read();
-    ?>
-    <section class="panel" aria-label="Email delivery settings">
-      <div class="panel-heading"><h2>Email Delivery Settings</h2></div>
-      <?php if (!$active): ?><p class="small-muted">Pending activation.</p><?php elseif (!$settings['configured']): ?><p class="small-muted">Recipient settings are unavailable. Delivery is using the default address.</p><?php endif; ?>
-      <form method="post" action="/admin/?page=inbox">
-        <?=csrf_field()?><input type="hidden" name="action" value="save_message_recipients">
-        <label>Recipient email addresses<input name="recipients" type="email" multiple required maxlength="2550" value="<?=escape(implode(', ',$settings['recipients']))?>" <?=$active?'':'disabled'?>></label>
-        <p class="small-muted">Separate multiple addresses with commas.</p>
-        <button class="primary" type="submit" <?=$active?'':'disabled'?>>Save</button>
-      </form>
-    </section>
-    <?php endif; ?>
     <section class="panel inbox-panel">
       <div class="panel-heading"><h2>Incoming form messages</h2></div>
       <form method="get" action="/admin/" class="inbox-filters">
@@ -226,6 +212,22 @@ function render_inbox(array $user): void {
         </div>
       </div>
     </section>
+    <?php if (message_delivery_can_edit($user)):
+        $active=message_delivery_bridge_ready();$settings=message_delivery_read();
+    ?>
+    <details class="panel job-fold">
+      <summary><h2>Email Delivery Settings</h2></summary>
+      <div class="job-fold-body">
+      <?php if (!$active): ?><p class="small-muted">Pending activation.</p><?php elseif (!$settings['configured']): ?><p class="small-muted">Recipient settings are unavailable. Delivery is using the default address.</p><?php endif; ?>
+      <form method="post" action="/admin/?page=inbox">
+        <?=csrf_field()?><input type="hidden" name="action" value="save_message_recipients">
+        <label>Recipient email addresses<input name="recipients" type="email" multiple required maxlength="2550" value="<?=escape(implode(', ',$settings['recipients']))?>" <?=$active?'':'disabled'?>></label>
+        <p class="small-muted">Separate multiple addresses with commas.</p>
+        <button class="primary" type="submit" <?=$active?'':'disabled'?>>Save</button>
+      </form>
+      </div>
+    </details>
+    <?php endif; ?>
     <dialog class="inbox-message-dialog" id="inbox-message-dialog" aria-labelledby="inbox-message-title">
       <header class="inbox-dialog-header">
         <h2 id="inbox-message-title" data-message-title>Original submitted message</h2>
