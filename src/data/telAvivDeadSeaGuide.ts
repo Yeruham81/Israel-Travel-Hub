@@ -153,18 +153,12 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       title: "By Taxi or Private Driver",
       paragraphs: [
         "A licensed taxi or pre-booked private transfer takes you directly from your Tel Aviv hotel to a named beach, hotel or attraction. It is particularly convenient with luggage, children or an early departure.",
-        "For a regular taxi to Ein Bokek, budget roughly ₪800–950 for a weekday daytime one-way journey as an illustrative meter estimate, based on about 150–170 km and 120–150 minutes under the April 2026 tariff. Traffic, route, night or weekend rates, booking fees and tolls can raise the total. This is not a fixed quote. A private day trip has a different price basis, including the vehicle, stops and waiting time.",
+        "A one-way taxi ride from Tel Aviv to Ein Bokek costs approximately ₪800–950 during weekday daytime hours. Traffic, route, night or weekend rates, booking fees and tolls can raise the total. This is not a fixed quote. A private day trip has a different price basis, including the vehicle, stops and waiting time.",
         "For a return ride or multi-stop trip, agree on pickup, vehicle size, luggage, stops, waiting time and the return before departure. Send me your travel date, pickup address, passenger count and preferred itinerary through the contact form for a personal quote. See my taxi fares guide and private driver service.",
       ],
       inlineLinks: [
         { text: "taxi fares guide", to: "/travel-blog/taxi-fares-in-israel/" },
         { text: "private driver service", to: "/private-driver-in-israel/" },
-      ],
-      inlineExternalLinks: [
-        {
-          text: "April 2026 tariff",
-          href: "https://www.gov.il/he/pages/taxi-rate-2026",
-        },
       ],
       sourceIds: ["guide-tlv-deadsea-taxi"],
     },
