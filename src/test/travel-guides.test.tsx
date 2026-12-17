@@ -1177,7 +1177,8 @@ describe("migrated practical guides", () => {
     const guide = travelGuides.telAvivDeadSea;
     const heading = screen.getByRole("heading", { level: 1 });
     expect(heading).toHaveTextContent(guide.title);
-    expect(within(heading).getByText("Tel Aviv")).toHaveClass("whitespace-nowrap");
+    expect(heading).toHaveClass("guide-page-title");
+    expect(heading.parentElement).toHaveClass("col-span-full");
     expect(container.querySelector("header figure img")).toHaveAttribute("src", guide.photo.src);
     expect(guide.photo.credit).toContain("Ian and Wendy Sewell");
     const bus = container.querySelector<HTMLElement>("#bus")!;
