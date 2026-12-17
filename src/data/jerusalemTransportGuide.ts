@@ -374,7 +374,7 @@ export const jerusalemTransportGuide: TravelGuide = {
       id: "shabbat",
       title: "Getting Around Jerusalem on Shabbat",
       paragraphs: [
-        "Most regular city buses, light rail and national trains stop on Friday afternoon and resume on Saturday evening. Some East Jerusalem services depart near Damascus Gate from the Sultan Suleiman and Nablus Road area. Routes 255 and 275 are useful for the Mount of Olives; check Saturday departures, boarding stops and return services in the national journey planner or Moovit.",
+        "Most regular city buses, light rail and national trains stop on Friday afternoon and resume on Saturday evening. Some East Jerusalem services depart near Damascus Gate from the Sultan Suleiman and Nablus Road area. Routes 255 and 275 are useful for the Mount of Olives. Check Saturday departures, boarding stops and return services in the national journey planner or Moovit.",
         "A taxi is more practical for cross-city journeys, steep hills or when no convenient Saturday bus serves your destination. For airport arrivals on Friday evening or Saturday, see my Ben Gurion Airport on Shabbat guide before arranging a transfer.",
       ],
       inlineLinks: [{ text: "Ben Gurion Airport on Shabbat guide", to: travelGuidePaths.shabbat }],
