@@ -21,6 +21,7 @@ export const travelGuidePaths = {
   arrival: "/travel-blog/ben-gurion-airport-arrival-tips/",
   israel: "/travel-blog/getting-around-israel/",
   telAviv: "/travel-blog/getting-around-tel-aviv/",
+  jerusalemTransport: "/travel-blog/getting-around-jerusalem/",
   taxis: "/travel-blog/taxis-in-israel/",
   taxiFares: "/travel-blog/taxi-fares-in-israel/",
   airportTaxis: "/travel-blog/ben-gurion-airport-taxis/",
