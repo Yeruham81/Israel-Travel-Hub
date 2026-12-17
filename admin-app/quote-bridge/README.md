@@ -32,3 +32,17 @@ production collection. No new public endpoint or extra browser request.
 Privacy policy change is included in the reviewed static build. Publish it
 before enabling the archive. Retention follows the existing purpose-based
 policy; no automatic expiry is enabled without the owner's retention decision.
+
+## Configurable form recipients
+
+The private MessageDelivery module and owner-only Messages form manage all form
+recipients in a private, atomic JSON file. An explicitly approved production
+admin deployment with both `deploy` and `install_message_delivery_bridge`
+selected activates the reviewed recipient block, backs up the existing PHP
+endpoint outside the webroot, and preserves the privately configured initial list.
+The installer refuses unexpected source and lints the updated endpoint before
+replacement. Ordinary static and admin deployments do not alter the API.
+The fixed verified sender, visitor Reply-To, idempotency and archive are kept;
+missing or invalid recipient state falls back to the original recipient.
+Later owner saves take effect immediately without deployment. No real email
+is sent by the validation tests.
