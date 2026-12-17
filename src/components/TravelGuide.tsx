@@ -778,7 +778,7 @@ function EsimPayg({ providers }: { providers: ReturnType<typeof linksForPage> })
         ])}
       />
       <p className="mt-3 text-sm">
-        Data only; compare the purchase and balance requirements too.{" "}
+        Data only. Compare the purchase and balance requirements too.{" "}
         <EsimProviderLink name="Drimsim" providers={providers}>
           View Drimsim plans and rates
         </EsimProviderLink>
@@ -791,7 +791,7 @@ function EsimSetup() {
   const steps = [
     {
       title: "Before your flight",
-      text: "On iPhone, open Settings > Cellular / Mobile Data > Add eSIM. On Android, open Settings > SIMs or SIM manager > Add eSIM. Follow the app or QR-code instructions; menus vary by device.",
+      text: "On iPhone, open Settings > Cellular / Mobile Data > Add eSIM. On Android, open Settings > SIMs or SIM manager > Add eSIM. Follow the app or QR-code instructions. Menus vary by device.",
     },
     {
       title: "On arrival in Israel",
@@ -799,7 +799,7 @@ function EsimSetup() {
     },
     {
       title: "If you cannot connect",
-      text: "Check the active plan and selected data line, toggle airplane mode or restart the phone. Follow the provider's APN and network instructions; contact its support before deleting the eSIM.",
+      text: "Check the active plan and selected data line, toggle airplane mode or restart the phone. Follow the provider's APN and network instructions. Contact its support before deleting the eSIM.",
     },
   ];
   return (
@@ -1320,7 +1320,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             {isTaxiFareGuide && (
               <p className="mt-3 max-w-4xl text-sm leading-relaxed text-muted-foreground">
                 Rates effective April 2026, specified through March 2027 unless amended. All amounts
-                above include 18% VAT outside Eilat; the official regulation lists amounts before
+                above include 18% VAT outside Eilat. The official regulation lists amounts before
                 VAT.
               </p>
             )}
