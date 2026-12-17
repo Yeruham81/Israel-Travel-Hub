@@ -3934,7 +3934,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: fact.publisher,
     url: fact.officialUrl,
     checkedAt: "2026-12-06",
-    note: "Official hotel or operator information; confirm the selected room and current conditions.",
+    note: "Official hotel or operator information. Confirm the selected room and current conditions.",
   })),
   ...eilatHotelData.map((hotel): SourceReference => ({
     id: `hotel-${hotel.id}-listing`,
@@ -6297,7 +6297,7 @@ export const hotelRecommendations: HotelRecommendation[] = [
     name: "Albi Florentin",
     style: "Small hotel with digital self check-in",
     summary:
-      "A small hotel in Florentin offering digital self check-in. Consider it for a more independent neighbourhood stay; check the staffing and services you need.",
+      "A small hotel in Florentin offering digital self check-in. Consider it for a more independent neighbourhood stay. Check the staffing and services you need.",
     bestFor: "Independent travellers who prefer a small hotel with self check-in.",
     watch:
       "Obtain check-in instructions before arrival and confirm support availability, luggage storage and the room's noise exposure.",
