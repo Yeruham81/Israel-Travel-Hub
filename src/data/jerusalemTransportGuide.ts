@@ -372,8 +372,9 @@ export const jerusalemTransportGuide: TravelGuide = {
       title: "Getting Around Jerusalem on Shabbat",
       paragraphs: [
         "Most regular city buses, light rail and national trains pause from Friday afternoon until Saturday evening. Some East Jerusalem buses run on different schedules. Verify the specific route before relying on it.",
-        "Jerusalem does not have a citywide free Shabbat bus network comparable to Tel Aviv's. For a Friday arrival or a Saturday airport journey, consider a taxi or arrange a private transfer in advance.",
+        "Jerusalem does not have a citywide free Shabbat bus network comparable to Tel Aviv's. For a Friday arrival or a Saturday airport journey, consider a taxi or arrange a private transfer in advance. My Ben Gurion Airport on Shabbat guide explains the available options.",
       ],
+      inlineLinks: [{ text: "Ben Gurion Airport on Shabbat guide", to: travelGuidePaths.shabbat }],
       tables: [
         {
           caption: "Weekend Transport in Jerusalem",
@@ -461,7 +462,7 @@ export const jerusalemTransportGuide: TravelGuide = {
     "guide-yango-israel",
     "guide-egged-accessibility",
   ],
-  related: ["israel", "telAviv", "taxis", "taxiFares", "bethlehem", "jerusalemDeadSea", "shabbat"],
+  related: ["israel", "telAviv", "taxis", "taxiFares", "bethlehem", "jerusalemDeadSea"],
   services: [
     {
       label: "Airport to Jerusalem",
