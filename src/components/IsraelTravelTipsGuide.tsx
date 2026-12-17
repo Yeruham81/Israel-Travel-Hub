@@ -708,8 +708,8 @@ export function IsraelTravelTipsGuide() {
               <p className="mt-2 text-sm leading-relaxed">
                 Try hummus, falafel, sabich, shakshuka and local market dishes. Kosher restaurants
                 may close for Shabbat, while others remain open. Vegetarian and vegan options are
-                common in larger cities. Tap water is generally safe, subject to any local notice. 
-                always carry water on hot days.
+                common in larger cities. Tap water is generally safe, subject to any local notice.
+                Always carry water on hot days.
               </p>
               <p className="mt-3 text-sm">
                 <Link to="/travel-blog/what-to-eat-in-israel/" className={linkClass}>
