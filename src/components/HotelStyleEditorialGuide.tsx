@@ -51,7 +51,7 @@ const deadSeaHotelNotes: Record<string, HotelEditorNote> = {
       "A small luxury hotel with low-rise buildings, an infinity pool and direct beach access.",
     bestFor: "Couples and quieter upscale breaks",
     consider:
-      "Guests must be aged 10 or older; the southern location is less convenient for shops.",
+      "Guests must be aged 10 or older. The southern location is less convenient for shops.",
     beach: "Direct beach access",
   },
   "ds-herods": {
@@ -74,7 +74,7 @@ const deadSeaHotelNotes: Record<string, HotelEditorNote> = {
     summary:
       "A large resort in Ein Bokek with swimming pools, the Esprit Spa and beach facilities.",
     bestFor: "First visits and mixed-interest groups",
-    consider: "Treatments and certain facilities may cost extra; check spa entry policies.",
+    consider: "Treatments and certain facilities may cost extra. Check spa entry policies.",
     beach: "Beach beside the hotel",
   },
   "ds-oasis": {
@@ -82,7 +82,7 @@ const deadSeaHotelNotes: Record<string, HotelEditorNote> = {
     summary: "A hotel in Ein Bokek with a Moroccan-inspired spa, a short walk from the beach.",
     bestFor: "Visitors seeking an age-restricted spa atmosphere",
     consider:
-      "The hotel lists entry from 16; check-in is from 18, with accompaniment rules for younger guests.",
+      "The hotel lists entry from 16. Check-in is from 18, with accompaniment rules for younger guests.",
     beach: "Short walk to the beach",
   },
   "ds-leonardo-club": {
@@ -97,7 +97,7 @@ const deadSeaHotelNotes: Record<string, HotelEditorNote> = {
     kind: "Beachfront resort",
     summary: "A central Ein Bokek hotel with beach access, pools, a spa and family facilities.",
     bestFor: "Families who prefer an Ein Bokek base",
-    consider: "Meal plans vary; children's activities and outdoor pools can be seasonal.",
+    consider: "Meal plans vary. Children's activities and outdoor pools can be seasonal.",
     beach: "Adjacent beach access",
   },
   "ds-noga": {
@@ -105,7 +105,7 @@ const deadSeaHotelNotes: Record<string, HotelEditorNote> = {
     summary:
       "An Ein Bokek option with mineral-water pools and the Esprit Spa, a short walk from the shore.",
     bestFor: "Travelers comparing facilities and total cost",
-    consider: "Spa entry is restricted to guests aged 16+; treatments are charged separately.",
+    consider: "Spa entry is restricted to guests aged 16+, treatments are charged separately.",
     beach: "Short walk to the beach",
   },
   "ds-leonardo-plaza": {
@@ -130,7 +130,7 @@ const deadSeaHotelNotes: Record<string, HotelEditorNote> = {
       "Straightforward accommodation near Ein Gedi Nature Reserve for independent travelers and groups.",
     bestFor: "Hikers, families and budget-minded visitors",
     consider:
-      "No resort spa or nearby operating bathing beach; confirm room and reception details.",
+      "No resort spa or nearby operating bathing beach. Confirm room and reception details.",
     beach: "Travel required to an operating beach",
   },
 };
@@ -181,7 +181,7 @@ const groupCaptions: Record<string, { title: string; eyebrow: string; advice: st
     title: "Spa & wellness hotels",
     eyebrow: "Mineral pools, treatments and relaxation",
     advice:
-      "Nevo suits a broader resort holiday; Oasis is more focused on a quieter, age-restricted spa experience. Compare entry rules and treatment charges before deciding.",
+      "Nevo suits a broader resort holiday. Oasis is more focused on a quieter, age-restricted spa experience. Compare entry rules and treatment charges before deciding.",
   },
   family: {
     title: "Family & all-inclusive hotels",
@@ -382,7 +382,7 @@ export function HotelStyleEditorialGuide({ guide }: { guide: HotelStayDestinatio
           <p className="mt-4 max-w-4xl leading-relaxed">
             I recommend choosing your Dead Sea hotel according to your priorities: beach access, spa
             facilities, children's activities or overall value. The main resorts are in Ein Bokek
-            and the southern hotel district; Ein Gedi is ideal for visitors interested in desert
+            and the southern hotel district. Ein Gedi is ideal for visitors interested in desert
             landscapes and nature outings.
           </p>
           <Link
