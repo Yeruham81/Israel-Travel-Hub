@@ -157,6 +157,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
         "For a return ride or multi-stop trip, agree on pickup, vehicle size, luggage, stops, waiting time and the return before departure. Send me your travel date, pickup address, passenger count and preferred itinerary through the contact form for a personal quote. See my taxi fares guide and private driver service.",
       ],
       inlineLinks: [
+        { text: "contact form", to: "/travel-blog/tel-aviv-to-the-dead-sea/", hash: "contact" },
         { text: "taxi fares guide", to: "/travel-blog/taxi-fares-in-israel/" },
         { text: "private driver service", to: "/private-driver-in-israel/" },
       ],
