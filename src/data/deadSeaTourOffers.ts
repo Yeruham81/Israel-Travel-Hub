@@ -145,7 +145,7 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
     id: "tour-masada-ein-gedi-dead-sea-getyourguide@tours-masada-dead-sea",
     provider: "GetYourGuide",
     title: "Masada, Ein Gedi & Dead Sea",
-    subtitle: "Independent sightseeing with organised transport",
+    subtitle: "Organised transport with self-guided visits, not a fully guided tour",
     duration: "12 hrs",
     fromUsd: 109,
     rating: 4.7,
