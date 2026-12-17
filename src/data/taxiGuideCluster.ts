@@ -41,7 +41,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
     facts: [
       {
         label: "Fare",
-        text: "Regulated meter for an ordinary taxi; time, distance and tariff affect the total",
+        text: "Regulated meter for an ordinary taxi. Time, distance and tariff affect the total",
       },
       { label: "Booking", text: "Street, taxi stand, local dispatcher or an available app" },
       { label: "Payment", text: "Confirm cash, card or app payment before the journey" },
@@ -83,7 +83,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         id: "recognize",
         title: "How to Recognize a Licensed Taxi in Israel",
         paragraphs: [
-          "Licensed taxis in Israel carry a roof sign marked monit (מונית) and taxi identification details. Most are white; verify the licence information inside the vehicle and keep the taxi number if you need help after the journey.",
+          "Licensed taxis in Israel carry a roof sign marked monit (מונית) and taxi identification details. Most are white. Verify the licence information inside the vehicle and keep the taxi number if you need help after the journey.",
           "If you have booked through an app, match the license plate and driver information shown in your booking. At an airport or major transport hub, follow the official taxi signage and decline unsolicited ride offers inside the terminal.",
           "For journeys involving the West Bank, confirm in advance that the driver and vehicle are allowed to complete your route. Entry and vehicle restrictions vary by area.",
         ],
@@ -119,7 +119,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         title: "Taxi Apps in Israel: Gett, Yango and Uber",
         paragraphs: [
           "Gett and Yango let you book licensed taxis in supported areas, depending on driver availability. You can use the official Gett and Yango Israel rider websites linked below to learn about the services or get their apps. Set up your payment method, check the pickup location and have a backup option if no driver accepts your request.",
-          "Uber passenger rides are not currently available in Israel. Gett and Yango are local taxi-booking apps; compare their coverage, pickup details and payment options for your city.",
+          "Uber passenger rides are not currently available in Israel. Gett and Yango are local taxi-booking apps. Compare their coverage, pickup details and payment options for your city.",
         ],
         externalLinks: [
           { label: "Gett Israel - official website and app", href: "https://www.gett.com/il/" },
@@ -147,7 +147,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
           alt: "Yellow Taxi Entrance sign inside an airport terminal",
         },
         paragraphs: [
-          "At Ben Gurion Airport, order an authorized taxi through Gett or an airport self-service kiosk. For an immediate ride at Terminal 3, follow the official taxi line at ground-floor Exit 03; advance-scheduled Gett pickups at Terminal 3 use Level 2, Exit 23. Terminal 1 has its own taxi queue outside the main arrivals exit.",
+          "At Ben Gurion Airport, order an authorized taxi through Gett or an airport self-service kiosk. For an immediate ride at Terminal 3, follow the official taxi line at ground-floor Exit 03. Advance-scheduled Gett pickups at Terminal 3 use Level 2, Exit 23. Terminal 1 has its own taxi queue outside the main arrivals exit.",
           "My airport taxi guide explains ride codes, payment, accessibility, scheduled bookings and indicative fares to popular destinations. My airport arrival guide explains passport control, baggage collection and how to leave the airport.",
           "To find the best way to reach your destination, read my guides to getting from Ben Gurion Airport to Tel Aviv, Jerusalem, Haifa or Ein Bokek. If you prefer to arrange a vehicle and meeting point in advance, you can request a private airport transfer quote.",
         ],
@@ -218,7 +218,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         paragraphs: [
           "A taxi can take you directly to a hotel or attraction, but a train or bus may be much cheaper when service is available. Compare the total travel time and cost. The getting around Israel guide explains your transport options.",
           "The Dead Sea and Ein Bokek, Mitzpe Ramon, the Golan Heights, desert nature reserves and the crossings to Jordan and Egypt may have limited taxi availability. Arrange your return taxi in advance when visiting remote destinations.",
-          "You may need to change taxis at Checkpoint 300 (Rachel Crossing) when travelling from Jerusalem to Bethlehem. If the crossing is open to you, leave the Israeli taxi, cross on foot with the required travel documents and take a Palestinian taxi on the other side. Israeli-plated taxis generally cannot enter Palestinian Authority Area A without authorization. Check the current security situation, opening arrangements and your eligibility to cross before setting out; see the Jerusalem to Bethlehem guide.",
+          "You may need to change taxis at Checkpoint 300 (Rachel Crossing) when travelling from Jerusalem to Bethlehem. If the crossing is open to you, leave the Israeli taxi, cross on foot with the required travel documents and take a Palestinian taxi on the other side. Israeli-plated taxis generally cannot enter Palestinian Authority Area A without authorization. Check the current security situation, opening arrangements and your eligibility to cross before setting out. See the Jerusalem to Bethlehem guide.",
           "If you are traveling to the Dead Sea, consider reserving both directions or arranging a driver for several stops. My Jerusalem to the Dead Sea guide compares buses, tours, private drivers and rental cars.",
         ],
         inlineLinks: [
@@ -271,7 +271,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
       },
       {
         q: "Can I pay for a taxi by credit card?",
-        a: "Card and in-app payments depend on the provider and vehicle. Confirm your preferred method when ordering or before departure; cash in shekels is widely accepted.",
+        a: "Card and in-app payments depend on the provider and vehicle. Confirm your preferred method when ordering or before departure. Cash in shekels is widely accepted.",
       },
       {
         q: "Do drivers usually speak English?",
@@ -518,7 +518,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
     intro:
       "Taking a taxi from Ben Gurion Airport is straightforward once you know where to go. I'll explain how to order an authorized taxi, which terminal exit to use, what the meter costs and when a pre-booked private transfer may suit you better.",
     answer:
-      "For an immediate airport taxi, order through Gett or an airport self-service kiosk, save your ride code and join the official taxi queue. At Terminal 3, go to ground-floor Exit 03; at Terminal 1, use the main arrivals exit. A Gett taxi scheduled in advance at Terminal 3 uses Level 2, Exit 23. Official airport taxis charge by the regulated meter.",
+      "For an immediate airport taxi, order through Gett or an airport self-service kiosk, save your ride code and join the official taxi queue. At Terminal 3, go to ground-floor Exit 03. At Terminal 1, use the main arrivals exit. A Gett taxi scheduled in advance at Terminal 3 uses Level 2, Exit 23. Official airport taxis charge by the regulated meter.",
     topics: ["transportation", "tips"],
     photo: {
       src: "/images/travel-blog/airport-taxi-sign.webp",
@@ -554,7 +554,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         paragraphs: [
           "1. Open the Gett app or use an airport self-service kiosk. Enter your destination and create an immediate taxi order. You can order a taxi directly at a kiosk without downloading the app.",
           "2. Save the ride code shown on screen or sent by SMS. You will need it when the dispatcher or driver matches you with a taxi.",
-          "3. Join the authorized queue at your arrival terminal and show the code when your turn comes. The code identifies your ride; taxis are assigned in the order passengers reach the queue.",
+          "3. Join the authorized queue at your arrival terminal and show the code when your turn comes. The code identifies your ride. Taxis are assigned in the order passengers reach the queue.",
         ],
         highlightedLinks: [
           {
@@ -671,7 +671,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
             rows: [
               [
                 "Booking",
-                "Gett app or kiosk; advance Gett booking also available",
+                "Gett app or kiosk, with advance Gett booking also available",
                 "Arranged with the chosen operator",
               ],
               [
@@ -716,7 +716,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
         title: "Receipts, lost property and Gett support",
         paragraphs: [
           "If you leave something in the taxi or have a question about your fare, keep the ride code, receipt, travel date and taxi registration number. Contact Gett through the app or website chat. For kiosk bookings, call *2299 from the number you used to book.",
-          "For a formal complaint about a licensed taxi, use the Ministry of Transport complaint service. Airline baggage missing before you leave the airport is handled by the airline; my arrival guide explains that process.",
+          "For a formal complaint about a licensed taxi, use the Ministry of Transport complaint service. Airline baggage missing before you leave the airport is handled by the airline. My arrival guide explains that process.",
         ],
         inlineLinks: [{ text: "arrival guide", to: travelGuidePaths.arrival }],
         highlightedLinks: [
@@ -747,7 +747,7 @@ export const taxiGuideCluster: Record<"taxis" | "taxiFares" | "airportTaxis", Tr
       },
       {
         q: "Can I order a taxi without an Israeli mobile number?",
-        a: "You can use an airport self-service kiosk without downloading Gett. Make sure you can receive the ride code and any service messages on the number you provide; ask the dispatcher for help if necessary.",
+        a: "You can use an airport self-service kiosk without downloading Gett. Make sure you can receive the ride code and any service messages on the number you provide. Ask the dispatcher for help if necessary.",
       },
       {
         q: "Can I request a wheelchair-accessible taxi?",
