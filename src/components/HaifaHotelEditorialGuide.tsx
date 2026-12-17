@@ -57,15 +57,15 @@ const hotelNotes: Record<string, HotelNote> = {
     bestFor: "Couples and families who prefer an upscale Carmel base",
     consider:
       "Check how many guests your room accommodates, pool opening hours and age restrictions in executive areas.",
-    beach: "Hilltop setting; travel to the beach",
+    beach: "Hilltop setting, travel to the beach",
   },
   "haifa-schumacher": {
     kind: "Heritage boutique",
     summary:
       "A restored Templer building and modern wing with a garden and rooftop terrace in the German Colony.",
     bestFor: "Adults seeking historic architecture and a smaller hotel",
-    consider: "Adults-only policy; check your room's building, steps and breakfast arrangements.",
-    beach: "City location; travel to the beach",
+    consider: "Adults-only policy. Check your room's building, steps and breakfast arrangements.",
+    beach: "City location, travel to the beach",
   },
   "haifa-colony": {
     kind: "Historic boutique",
@@ -73,7 +73,7 @@ const hotelNotes: Record<string, HotelNote> = {
       "A preserved hotel on Ben Gurion Boulevard, close to restaurants and the lower Bahá'í Gardens.",
     bestFor: "Visitors who want to walk around the German Colony",
     consider: "Check room views, street noise, parking and whether breakfast is included.",
-    beach: "City location; travel to the beach",
+    beach: "City location, travel to the beach",
   },
   "haifa-crowne-plaza": {
     kind: "Carmel family hotel",
@@ -98,7 +98,7 @@ const hotelNotes: Record<string, HotelNote> = {
       "A modern hotel near the German Colony and downtown, convenient for urban sightseeing and dining.",
     bestFor: "Visitors prioritizing a lower-city base",
     consider: "Check parking, room views and transport to the railway station or cruise terminal.",
-    beach: "Urban hotel; travel to the coast",
+    beach: "Urban hotel, travel to the coast",
   },
   "haifa-nof": {
     kind: "Carmel city hotel",
@@ -106,14 +106,14 @@ const hotelNotes: Record<string, HotelNote> = {
       "A Carmel Center hotel overlooking Haifa Bay, also known on some booking sites as Haifa Bay View.",
     bestFor: "Travelers looking for panoramic bay views and a convenient Mount Carmel location",
     consider: "Verify 101 Hanassi Avenue if the provider uses the former Haifa Bay View name.",
-    beach: "Hilltop view; separate beach journey",
+    beach: "Hilltop view, separate beach journey",
   },
   "haifa-port-inn": {
     kind: "Independent guesthouse",
     summary: "Smaller accommodation on Derech Yafo for exploring downtown and the lower city.",
     bestFor: "Independent travelers looking for simple accommodation in downtown Haifa",
     consider: "Check room facilities, bathroom type and reception hours if you're arriving late.",
-    beach: "Downtown; travel to a swimming beach",
+    beach: "Downtown, travel to a swimming beach",
   },
   "haifa-loui-talpiot": {
     kind: "Market-area hotel",
@@ -122,7 +122,7 @@ const hotelNotes: Record<string, HotelNote> = {
     bestFor: "Food and market enthusiasts and self-catering travelers",
     consider:
       "Check kitchen equipment, steps, event noise and travel between Hadar and the Carmel.",
-    beach: "Hadar location; separate beach journey",
+    beach: "Hadar location, separate beach journey",
   },
 };
 
@@ -665,7 +665,7 @@ export function HaifaHotelEditorialGuide({ guide }: { guide: HotelStayDestinatio
           </h3>
           <p className="mt-3 leading-relaxed">
             Haifa Center–HaShmona station is a useful arrival point for the lower city and German
-            Colony; Haifa Hof HaCarmel serves the southern beach area. For Carmel Center hotels,
+            Colony. Haifa Hof HaCarmel serves the southern beach area. For Carmel Center hotels,
             plan an onward journey uphill. The{" "}
             <a
               href="https://www.carmelithaifa.com/carmelit-haifa/carmelit-haifa-about/"
