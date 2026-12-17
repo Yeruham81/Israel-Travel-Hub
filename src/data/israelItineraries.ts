@@ -101,7 +101,7 @@ const days3: ItineraryDay[] = [
     morning:
       "Enter Jerusalem’s Old City through Jaffa Gate. Walk through the Christian Quarter to the Church of the Holy Sepulchre. If time and access allow, continue to the Jewish Quarter and Western Wall. Allow time for the churches, markets and prayer sites along your route.",
     afternoon:
-      "Spend the afternoon exploring more of the Old City, or visit the Israel Museum as a separate trip across town. Allow time for travel and exhibitions. See Jerusalem museums for other options.",
+      "Spend the afternoon exploring more of the Old City, or visit the Israel Museum as a separate trip across town. Allow time for travel and exhibitions, and see Jerusalem museums for other options.",
     evening:
       "Explore Jaffa Road or eat around Mahane Yehuda. My shopping in Jerusalem guide covers local shops and markets. Opening hours may differ on Fridays and Saturdays.",
     practical:
@@ -898,7 +898,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     reality:
       "I recommend arriving in Israel the day before your five-day itinerary begins. The desert outing and the Caesarea–Haifa journey each deserve their own full day. If your flight departs on the evening of Day 5, spend less time sightseeing along the coast.",
     hotelBases:
-      "Stay in Jerusalem after Days 1–3 and in Tel Aviv after Day 4. Arriving the evening before Day 1 adds an arrival night in Jerusalem. Flying the day after Day 5 adds another Tel Aviv night.",
+      "Stay in Jerusalem after Days 1–3 and in Tel Aviv after Day 4. Arriving the evening before Day 1 adds an arrival night in Jerusalem, with flying the day after Day 5 adding another Tel Aviv night.",
     noCarAdvice:
       "Jerusalem and Tel Aviv are comfortable to explore on foot and by public transport, while the desert and northern-coast days can be organized tours, self-drive outings or trips with a private driver.",
     route: [
@@ -1329,7 +1329,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     reality:
       "Seven full sightseeing days are realistic when you arrive before Day 1 and fly on Day 8 or later. A flight on Day 7 shortens the final day, sometimes leaving no time for sightseeing. Allow extra travel time on Days 4 and 6, when you'll be changing hotels and visiting attractions along the way.",
     hotelBases:
-      "Jerusalem after Days 1–3, Tiberias or the Galilee after Days 4–5, and Tel Aviv after Day 6. Arriving the evening before Day 1 adds a Jerusalem arrival night. Flying on Day 8 adds a Tel Aviv night after Day 7.",
+      "Jerusalem after Days 1–3, Tiberias or the Galilee after Days 4–5, and Tel Aviv after Day 6. Arriving the evening before Day 1 adds a Jerusalem arrival night, with flying on Day 8 adding a Tel Aviv night after Day 7.",
     noCarAdvice:
       "Jerusalem and Tel Aviv are easy to explore on foot and with public transport when it runs, while a rental car, an organized excursion or a private driver can make the desert and dispersed Galilee sites more manageable. On the transfer to the coast, train and bus travelers may prefer just one main stop.",
     route: [
@@ -1912,7 +1912,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         focus: "Akko & northern coast",
-        travel: "Road or bus to Akko, then rail or road onward.",
+        travel: "Road/bus to Akko, then rail or road onward.",
         night: "Haifa · or Tel Aviv after Day 7",
       },
       {
