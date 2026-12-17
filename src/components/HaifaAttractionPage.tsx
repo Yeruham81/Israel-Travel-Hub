@@ -1038,9 +1038,9 @@ export const haifaDestinationContent: AttractionDestinationContent = {
       note: "Choose between Carmel, the German Colony and the Lower City.",
     },
     {
-      label: "Haifa shore excursions",
-      to: "/shore-excursions/haifa/",
-      note: "Make the most of a cruise stop in northern Israel.",
+      label: "Tel Megiddo",
+      to: "/attractions/tel-megiddo/",
+      note: "Explore the archaeological site overlooking the Jezreel Valley.",
     },
   ],
   planningLinks: [
