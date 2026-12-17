@@ -506,8 +506,7 @@ const days10: ItineraryDay[] = [
       "For the full Haifa and Caesarea route tomorrow, stay in Haifa tonight. To avoid another hotel change, continue to Tel Aviv instead and choose a shorter Day 8 without returning north to Haifa.",
     practical:
       "You'll be changing hotels today, so plan what to do with your luggage. From Tiberias, travel to Akko by road or bus. There is no railway station in Tiberias. Trains can be useful from Akko to Haifa, but Akko station is outside the old town. Plan luggage storage and local connections before setting off.",
-    overnight:
-      "Haifa after Day 7 for the full coastal route, or Tel Aviv if shortening Day 8.",
+    overnight: "Haifa after Day 7 for the full coastal route, or Tel Aviv if shortening Day 8.",
     links: [akko, L("Rosh Hanikra visitor guide", "/attractions/rosh-hanikra/"), haifaHotels],
   },
   {
@@ -1463,7 +1462,11 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
             time: "About 45–90 mins at each chosen stop",
             optional: true,
           },
-          { stop: "Magdala or a lakeside break", time: "Around 1–2 hrs, optional.", optional: true },
+          {
+            stop: "Magdala or a lakeside break",
+            time: "Around 1–2 hrs, optional.",
+            optional: true,
+          },
         ],
       },
       {
@@ -1994,7 +1997,11 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
             time: "Around 45–90 mins per chosen site",
             optional: true,
           },
-          { stop: "Magdala or a lakeside break", time: "Around 1–2 hrs, optional.", optional: true },
+          {
+            stop: "Magdala or a lakeside break",
+            time: "Around 1–2 hrs, optional.",
+            optional: true,
+          },
         ],
       },
       {
