@@ -941,9 +941,9 @@ export const haifaDestinationContent: AttractionDestinationContent = {
       <div className="grid gap-3 sm:grid-cols-2">
         <Link
           to="/tours/caesarea-haifa-acre/"
-          className="group rounded-xl border bg-card p-4 transition-colors hover:border-primary/60"
+          className="attraction-tour-card group rounded-xl border bg-card p-4 transition-colors hover:border-primary/60"
         >
-          <h3 className="font-serif text-lg font-semibold group-hover:text-primary">
+          <h3 className="font-serif text-lg font-semibold text-primary">
             Explore more Haifa, Caesarea & Akko tours
           </h3>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -956,11 +956,9 @@ export const haifaDestinationContent: AttractionDestinationContent = {
         </Link>
         <Link
           to="/shore-excursions/haifa/"
-          className="group rounded-xl border bg-card p-4 transition-colors hover:border-primary/60"
+          className="attraction-tour-card group rounded-xl border bg-card p-4 transition-colors hover:border-primary/60"
         >
-          <h3 className="font-serif text-lg font-semibold group-hover:text-primary">
-            Arriving at Haifa Port?
-          </h3>
+          <h3 className="font-serif text-lg font-semibold text-primary">Arriving at Haifa Port?</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Explore shore excursions and private transport tailored to cruise passengers and the
             ship's schedule.
@@ -1038,9 +1036,9 @@ export const haifaDestinationContent: AttractionDestinationContent = {
       note: "Choose between Carmel, the German Colony and the Lower City.",
     },
     {
-      label: "Haifa shore excursions",
-      to: "/shore-excursions/haifa/",
-      note: "Make the most of a cruise stop in northern Israel.",
+      label: "Tel Megiddo",
+      to: "/attractions/tel-megiddo/",
+      note: "Explore the archaeological site overlooking the Jezreel Valley.",
     },
   ],
   planningLinks: [

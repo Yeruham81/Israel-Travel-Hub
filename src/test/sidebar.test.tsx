@@ -382,6 +382,7 @@ describe("shared sidebar navigation", () => {
     ).toEqual([
       ["Getting around Israel", "/travel-blog/getting-around-israel/"],
       ["Getting around Tel Aviv", "/travel-blog/getting-around-tel-aviv/"],
+      ["Getting around Jerusalem", "/travel-blog/getting-around-jerusalem/"],
       ["How to get from Jerusalem to Bethlehem", "/travel-blog/jerusalem-to-bethlehem/"],
       ["How to get from Jerusalem to the Dead Sea", "/travel-blog/jerusalem-to-the-dead-sea/"],
       ["Taxis in Israel", "/travel-blog/taxis-in-israel/"],

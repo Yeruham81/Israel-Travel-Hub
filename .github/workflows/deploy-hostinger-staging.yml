@@ -1,0 +1,159 @@
+name: Deploy preview to Hostinger Staging
+
+# Only the owner can opt a same-repository pull request into staging.
+on:
+  pull_request:
+    types: [labeled, synchronize]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger-staging-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: >-
+      ${{ github.actor == github.repository_owner && (github.event_name == 'workflow_dispatch'
+          || (github.event.pull_request.head.repo.full_name == github.repository
+              && github.event.pull_request.user.login == github.repository_owner
+              && contains(github.event.pull_request.labels.*.name, 'staging-preview'))) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      HOSTINGER_STATIC_BUILD: "true"
+      VITE_INDEXABLE: "false"
+      VITE_CONSENT_LEDGER_ENABLED: "false"
+      TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      STAGING_SITE_SLUG: desired-steelblue-salmon-97
+    steps:
+      - name: Checkout the requested preview revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          persist-credentials: false
+
+      - name: Configure isolated preview origin
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Construct the temporary host only in this staging workflow; production
+          # source and metadata must never contain a trial hosting domain.
+          domain="$(printf '%s.%s%s' "$STAGING_SITE_SLUG" 'hostinger' 'site.com')"
+          echo "STAGING_DOMAIN=$domain" >> "$GITHUB_ENV"
+          echo "VITE_CANONICAL_ORIGIN=https://$domain" >> "$GITHUB_ENV"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Install locked dependencies
+        run: bash scripts/install-ci-dependencies.sh
+
+      - name: Build and verify non-indexable static preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/build-validated-static.sh
+          node scripts/verify-hostinger-static-export.mjs
+          [[ "$VITE_INDEXABLE" == false && "$VITE_CONSENT_LEDGER_ENABLED" == false ]]
+          grep -Fq 'content="noindex,nofollow"' .output/public/index.html
+
+      - name: Upload preview only to the verified staging webroot
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_SSH_KNOWN_HOSTS }}
+          SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
+          PRODUCTION_ROOT: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+        run: |
+          set -euo pipefail
+          [[ "$SSH_USER" == u344762199 && "$SSH_HOST" =~ ^[A-Za-z0-9.:-]+$ && "$SSH_PORT" =~ ^[0-9]{2,5}$ ]]
+          [[ -n "$SSH_KEY" && -n "$SSH_KNOWN_HOSTS" ]]
+          [[ "$PRODUCTION_ROOT" == "/home/$SSH_USER/domains/israel-taxi.com/public_html" || "$PRODUCTION_ROOT" == "/home/$SSH_USER/domains/israel-taxi.com/public_html/" ]]
+          remote="/home/$SSH_USER/domains/$STAGING_DOMAIN/public_html"
+          [[ "$remote" != "$PRODUCTION_ROOT" && "$remote" != "$PRODUCTION_ROOT/" ]]
+          [[ "$STAGING_DOMAIN" == "$(printf '%s.%s%s' 'desired-steelblue-salmon-97' 'hostinger' 'site.com')" ]]
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/hostinger_staging"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/hostinger_staging" "$HOME/.ssh/known_hosts"
+          trap 'rm -f "$HOME/.ssh/hostinger_staging"' EXIT
+          ssh_args=(-p "$SSH_PORT" -i "$HOME/.ssh/hostinger_staging" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
+
+          # Verify distinct roots, preserve existing rules, and block API writes.
+          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$remote" "${PRODUCTION_ROOT%/}" "$GITHUB_RUN_ID" <<'REMOTE'
+          set -euo pipefail
+          target="$1"
+          prod="$2"
+          run="$3"
+          [[ -d "$target" && ! -L "$target" && -d "$prod" ]]
+          [[ "$(realpath "$target")" == "$target" && "$(realpath "$target")" != "$(realpath "$prod")" ]]
+          [[ -f "$target/staging-version.txt" && ! -L "$target/staging-version.txt" ]]
+          [[ -f "$target/index.html" && -f "$target/.htaccess" && ! -L "$target/.htaccess" ]]
+          [[ ! -e "$target/wp-config.php" && ! -d "$target/wp-admin" ]]
+          [[ -z "$(find "$target" -type l -print -quit)" ]] || { echo "Staging contains symbolic links; refusing upload."; exit 1; }
+          grep -Fq 'X-Robots-Tag "noindex, nofollow, noarchive"' "$target/.htaccess"
+          backup="$(dirname "$target")/staging-preview-backups/$run"
+          [[ ! -L "$(dirname "$backup")" ]]
+          umask 077
+          mkdir -p "$backup"
+          cp -p "$target/.htaccess" "$backup/.htaccess"
+          if ! grep -Fq '# BEGIN ITH STAGING WRITE BLOCK' "$target/.htaccess"; then
+            tmp="$(mktemp "$target/.htaccess-staging.XXXXXX")"
+            cat "$target/.htaccess" > "$tmp"
+            cat >> "$tmp" <<'RULES'
+
+          # BEGIN ITH STAGING WRITE BLOCK
+          RewriteEngine On
+          RewriteRule ^api/quote-request(?:/|$) - [F,L,NC]
+          RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$ [NC]
+          RewriteRule ^api(?:/|$) - [F,L,NC]
+          # END ITH STAGING WRITE BLOCK
+          RULES
+            chmod --reference="$target/.htaccess" "$tmp"
+            mv "$tmp" "$target/.htaccess"
+          fi
+          REMOTE
+
+          # Verify the protections before any preview files are transferred.
+          status="$(curl --retry 2 --max-time 25 -sS -o /dev/null -w '%{http_code}' "$VITE_CANONICAL_ORIGIN/api/quote-request/")"
+          [[ "$status" == 403 ]] || { echo "::error::Staging contact API is not blocked"; exit 1; }
+
+          rsync -rltvz --delay-updates --no-perms --no-owner --no-group \
+            --backup --backup-dir="$(dirname "$remote")/staging-preview-backups/$GITHUB_RUN_ID" \
+            --exclude='/.htaccess' --exclude='/api/***' --exclude='/admin/***' \
+            --exclude='/private-admin/***' --exclude='/.well-known/***' \
+            --exclude='/.user.ini' --exclude='/staging-version.txt' \
+            --exclude='/data/boi-exchange-rates.json' --exclude='*.php' \
+            --exclude='/.ith-static-deploy-ok' \
+            -e "ssh -p $SSH_PORT -i $HOME/.ssh/hostinger_staging -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            .output/public/ "$SSH_USER@$SSH_HOST:$remote/"
+
+          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" "printf '%s\n' '$TARGET_SHA' > '$remote/staging-version.txt'"
+
+      - name: Verify served preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(curl -fsS --retry 2 --max-time 30 "$VITE_CANONICAL_ORIGIN/staging-version.txt?run=$GITHUB_RUN_ID")"
+          [[ "$version" == "$TARGET_SHA" ]]
+          for path in / /travel-blog/; do
+            curl -fsS --retry 2 --max-time 30 -D /tmp/staging-headers -o /tmp/staging-page "$VITE_CANONICAL_ORIGIN$path"
+            grep -Eiq '^x-robots-tag:.*noindex' /tmp/staging-headers
+            grep -Fq 'content="noindex,nofollow"' /tmp/staging-page
+          done
+          echo "Preview: $VITE_CANONICAL_ORIGIN" >> "$GITHUB_STEP_SUMMARY"
+          echo "Revision: $TARGET_SHA" >> "$GITHUB_STEP_SUMMARY"

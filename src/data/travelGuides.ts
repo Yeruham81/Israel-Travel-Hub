@@ -25,7 +25,7 @@ import telAvivDizengoff from "@/assets/tel-aviv/dizengoff.webp";
 import archivedBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
 import sherutNesherCardPhoto from "@/assets/guides/sherut-nesher-airport.webp";
 import sherutLocalTaxisPhoto from "@/assets/guides/sherut-local-taxis.webp";
-import jerusalemLightRail from "@/assets/guides/2026-11/jerusalem-light-rail.webp";
+import jerusalemLightRail from "@/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp";
 import telAvivLightRail from "@/assets/guides/2026-11/tel-aviv-light-rail.webp";
 import esimPhoto from "@/assets/guides/esim-israel.jpeg";
 import { expandedTravelGuides } from "@/data/travelGuideExpansion";
@@ -36,6 +36,7 @@ import { cityCultureGuides } from "@/data/guideCities2026";
 import { heritageGuides } from "@/data/guideHeritage2026";
 import { journeyDestinationGuides } from "@/data/guideJourneys2026";
 import { taxiGuideCluster } from "@/data/taxiGuideCluster";
+import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
 import { christianFaqs, christianToursHero } from "@/data/christianToursGuide";
 import { seniorFaqs, seniorHero, seniorUpdatedAt } from "@/data/seniorToursGuide";
@@ -1272,7 +1273,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
     answer:
       "Trains and intercity buses are convenient for travelling between Tel Aviv, Jerusalem and Haifa. Choose a station or stop with easy connections to your hotel. Explore city centers on foot, by local bus or light rail. For more remote attractions, consider renting a car, joining a tour or booking a private driver. Pay for most public transport using a loaded Rav-Kav or an approved ticketing app. Check service hours for Shabbat and public holidays.",
     topics: ["transportation", "destinations", "itineraries", "tips"],
-    updatedAt: "2026-11-24",
+    updatedAt: "2026-12-17",
     photo: {
       src: "/images/travel-blog/featured-getting-around-israel.webp",
       alt: "Traffic on a busy Israeli highway in the Tel Aviv area",
@@ -1402,11 +1403,21 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-light-rail",
             title: "Urban rail, Metronit and Haifa cable cars",
             paragraphs: [
-              "In Jerusalem, the Red Line serves the city center and approaches to the Old City. The first Green Line L3 service opened in August 2026 and was extended in November from the Malha area via the center to Damascus Gate. Use the latest route map to see which stations are open.",
+              "In Jerusalem, L1 connects Neve Yaakov and Hadassah Ein Kerem, L3 runs between Damascus Gate and Malha, and L4 serves HaTurim and Gilo. My getting around Jerusalem guide covers the routes and useful stations.",
               "Greater Tel Aviv's Red Line links parts of Tel Aviv–Jaffa, Ramat Gan, Bnei Brak, Petah Tikva and Bat Yam. In Haifa, the Metronit buses, Carmelit underground railway and Rakbalit cable car connect different parts of the city. The tourist cable car near Bat Galim is a different service.",
-              "Use the correct ticket or payment app for each transport service. For light rail, validate before boarding.",
+              "Validate before boarding the Tel Aviv light rail. In Jerusalem, validate a Rav-Kav on the platform or immediately on boarding; payment apps must be validated before boarding.",
             ],
-            photo: { src: jerusalemLightRail, alt: "Jerusalem light rail train by a city station" },
+            inlineLinks: [
+              { text: "getting around Jerusalem guide", to: travelGuidePaths.jerusalemTransport },
+            ],
+            photo: {
+              src: jerusalemLightRail,
+              alt: "Jerusalem light rail beside the Old City walls",
+              credit: "Photo: Gary Todd / Wikimedia Commons",
+              sourceUrl:
+                "https://commons.wikimedia.org/wiki/File:Jerusalem_Light_Rail_(41366371200).jpg",
+              licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+            },
             highlightedLinks: [
               {
                 label: "Jerusalem light rail - official service updates",
@@ -1416,6 +1427,8 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             ],
             sourceIds: [
               "jerusalem-light-rail-updates",
+              "guide-jerusalem-light-rail-operating",
+              "guide-jerusalem-light-rail-payment",
               "guide-red-line",
               "guide-urban-transit-validation",
               "guide-haifa-carmelit",
@@ -1563,10 +1576,10 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             id: "israel-jerusalem",
             title: "Jerusalem and the Old City",
             paragraphs: [
-              "Use the operating light-rail lines and buses for the city center, then walk or take a taxi where needed. Hills, steps and restricted Old City streets affect travel with luggage. See my Jerusalem travel guide and airport-to-Jerusalem guide.",
+              "Use the operating light-rail lines and buses for the city center, then walk or take a taxi where needed. Hills, steps and restricted Old City streets affect travel with luggage. See my getting around Jerusalem guide and airport-to-Jerusalem guide.",
             ],
             inlineLinks: [
-              { text: "Jerusalem travel guide", to: travelGuidePaths.jerusalem },
+              { text: "getting around Jerusalem guide", to: travelGuidePaths.jerusalemTransport },
               {
                 text: "airport-to-Jerusalem guide",
                 to: "/travel-blog/ben-gurion-airport-to-jerusalem/",
@@ -1813,7 +1826,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       "guide-gett-app",
       "guide-uber-availability",
     ],
-    related: ["telAviv", "taxis", "sherut", "shabbat", "airportTaxis", "arrival"],
+    related: ["telAviv", "jerusalemTransport", "taxis", "sherut", "shabbat", "airportTaxis"],
     services: [
       {
         label: "Airport Transfers",
@@ -2335,7 +2348,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       "guide-weekend-711",
       "guide-ravkav-2026",
     ],
-    related: ["israel", "taxis", "sherut", "shabbat", "airportTaxis", "arrival"],
+    related: ["israel", "jerusalemTransport", "taxis", "sherut", "shabbat", "airportTaxis"],
     services: [
       {
         label: "Airport to Tel Aviv",
@@ -2369,6 +2382,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
       },
     ],
   },
+  jerusalemTransport: jerusalemTransportGuide,
   ...taxiGuideCluster,
 };
 

@@ -392,7 +392,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
             href={walkingLegUrl(leg)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl border bg-card p-4 text-sm hover:border-primary/50"
+            className="rounded-xl border bg-card p-4 text-sm no-underline hover:border-primary/50"
           >
             <span className="block text-xs font-bold uppercase tracking-wide text-muted-foreground">
               Leg {i + 1} of 3
