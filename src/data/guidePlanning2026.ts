@@ -267,7 +267,7 @@ export const planningGuides = {
         id: "other",
         title: "Other traditions and national days",
         paragraphs: [
-          "Remembrance days bring sirens, ceremonies and adjusted entertainment hours; Independence Day brings public gatherings and changing transport schedules.",
+          "Remembrance days bring sirens, ceremonies and adjusted entertainment hours. Independence Day brings public gatherings and changing transport schedules.",
           "Muslim, Christian and Druze holidays affect different communities and pilgrimage sites. Christmas and Easter can change access around churches without causing a nationwide closure.",
         ],
       },
