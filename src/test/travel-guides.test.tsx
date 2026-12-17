@@ -1223,7 +1223,9 @@ describe("migrated practical guides", () => {
     expect(contact).toHaveTextContent(
       "I'm Moshe Barak. I arrange private transfers and customized day trips from Tel Aviv to the Dead Sea, Masada and Ein Gedi. Send me your travel date, group size and preferred itinerary for a personalized quote.",
     );
-    expect(within(contact).getByRole("form", { name: "Guide contact message" })).toBeInTheDocument();
+    expect(
+      within(contact).getByRole("form", { name: "Guide contact message" }),
+    ).toBeInTheDocument();
     const sources = container.querySelector("#sources")!;
     expect(container.querySelectorAll("#sources")).toHaveLength(1);
     expect(next.compareDocumentPosition(sources) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
