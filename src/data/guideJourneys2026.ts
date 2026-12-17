@@ -793,7 +793,7 @@ export const journeyDestinationGuides = {
         title: "Where to go for a Dead Sea beach day",
         paragraphs: [
           "For swimming and floating, I recommend Ein Bokek Central Beach, where public entry, showers, changing rooms, toilets, shaded areas and chairs and umbrellas are free. The promenade has drinking-water fountains, cafés and shops.",
-          "Blue-and-white parking near the central beach is paid, with additional parking above the hotel area. At hotel-operated public beaches, chairs and umbrellas may cost extra for non-guests. Use the marked, supervised swimming area; lifeguard hours vary by season.",
+          "Blue-and-white parking near the central beach is paid, with additional parking above the hotel area. At hotel-operated public beaches, chairs and umbrellas may cost extra for non-guests. Use the marked, supervised swimming area. Lifeguard hours vary by season.",
           "Bring drinking water, sun protection and a towel. Ein Bokek Central Beach has an accessible approach and beach wheelchairs available through the lifeguard station. My Dead Sea visitor guide explains bathing and accessibility in more detail.",
         ],
         photo: { src: einBokekShorePhoto, alt: "Ein Bokek shoreline and the Dead Sea landscape" },
