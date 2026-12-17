@@ -109,7 +109,7 @@ export const jerusalemTransportGuide: TravelGuide = {
           caption: "Getting to Jerusalem's Main Attractions",
           headers: ["Destination", "Recommended transport", "Where to get off"],
           rows: [
-            ["Old City – Jaffa Gate", "L1 or L3, then walk", "City Hall; continue through Mamilla"],
+            ["Old City – Jaffa Gate", "L1 or L3, then walk", "City Hall, then continue through Mamilla"],
             ["Old City – Damascus Gate", "L1 or L3", "Damascus Gate"],
             [
               "Western Wall & City of David",
@@ -172,7 +172,7 @@ export const jerusalemTransportGuide: TravelGuide = {
       title: "City Buses, Fares and Payment",
       paragraphs: [
         "Jerusalem's buses connect neighborhoods and attractions beyond the light rail network. Check the route, direction, nearest stop and last departure.",
-        "A local bus or light rail ride up to 15 km costs ₪8. Eligible transfers within 90 minutes are free when using the same Rav-Kav or payment app; validate each ride. Israel Railways has separate fares.",
+        "A local bus or light rail ride up to 15 km costs ₪8. Eligible transfers within 90 minutes are free when using the same Rav-Kav or payment app. Validate each ride. Israel Railways has separate fares.",
       ],
       tables: [
         {
@@ -195,7 +195,7 @@ export const jerusalemTransportGuide: TravelGuide = {
               "Contactless bank card",
               "Participating Egged buses",
               "Not a general light rail ticket",
-              "Single full-fare ride; no free transfers",
+              "Single full-fare ride, with no free transfers",
             ],
           ],
         },
@@ -206,7 +206,7 @@ export const jerusalemTransportGuide: TravelGuide = {
           title: "Rav-Kav and Mobile Ticketing",
           paragraphs: [
             "Visitors can buy an anonymous Rav-Kav without an Israeli ID from designated kiosks or service points and load it at participating shops, machines or with a compatible phone. Each traveler should have a card or set up an approved payment app such as Moovit or Rav-Pass before travelling.",
-            "For local travel up to 15 km, a day pass costs ₪17.50 for buses and light rail, or ₪23 including Israel Railways. A ₪17.50 pass is cheaper than three separate ₪8 fares outside the free-transfer window. Load the appropriate pass in advance on Rav-Kav; approved apps calculate the applicable daily fare from your journeys. Ordinary city bus drivers generally do not accept cash.",
+            "For local travel up to 15 km, a day pass costs ₪17.50 for buses and light rail, or ₪23 including Israel Railways. A ₪17.50 pass is cheaper than three separate ₪8 fares outside the free-transfer window. Load the appropriate pass in advance on Rav-Kav. Approved apps calculate the applicable daily fare from your journeys. Ordinary city bus drivers generally do not accept cash.",
           ],
           externalLinks: [
             {
@@ -242,7 +242,7 @@ export const jerusalemTransportGuide: TravelGuide = {
       id: "light-rail",
       title: "Jerusalem Light Rail: Operating Lines and Useful Stations",
       paragraphs: [
-        "Three light rail services link the city center, markets, Old City approaches and main transport hub. L1 uses the Red Line; L3 and L4 use the Green Line corridor and share some tracks with L1. Check the service number and destination on the platform display before boarding.",
+        "Three light rail services link the city center, markets, Old City approaches and main transport hub. L1 uses the Red Line. L3 and L4 use the Green Line corridor and share some tracks with L1. Check the service number and destination on the platform display before boarding.",
         "On regular weekdays, L3 operates from around 05:15 to midnight, with trains about every 10 minutes at peak times. Check Cfir for the timetable of each service, especially on Fridays and Saturday evenings.",
       ],
       tables: [
@@ -273,7 +273,7 @@ export const jerusalemTransportGuide: TravelGuide = {
             [
               "Central Station / Binyanei HaUma",
               "L1, L3, L4",
-              "Central Bus Station and Yitzhak Navon; separate L1 and L3/L4 platforms",
+              "Central Bus Station and Yitzhak Navon. Separate L1 and L3/L4 platforms",
             ],
             ["Mount Herzl", "L1", "Mount Herzl and onward access to Yad Vashem"],
             ["Government District", "L3, L4", "Government offices and museum district"],
@@ -313,7 +313,7 @@ export const jerusalemTransportGuide: TravelGuide = {
       title: "Jerusalem Railway and Central Bus Stations",
       paragraphs: [
         "Yitzhak Navon serves trains to Tel Aviv and Ben Gurion Airport, while the nearby Central Bus Station handles intercity buses. For journeys within Jerusalem, follow signs to the Central Station/Binyanei HaUma light rail stops or take a taxi.",
-        "The L1 and L3/L4 platforms are separate at this hub; use the pedestrian crossing near Yitzhak Navon to change lines. The national railway platforms are deep underground, so allow extra time to reach them, especially with luggage.",
+        "The L1 and L3/L4 platforms are separate at this hub. Use the pedestrian crossing near Yitzhak Navon to change lines. The national railway platforms are deep underground, so allow extra time to reach them, especially with luggage.",
       ],
       photo: {
         src: navonPlatform,
