@@ -25,7 +25,7 @@ import telAvivDizengoff from "@/assets/tel-aviv/dizengoff.webp";
 import archivedBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
 import sherutNesherCardPhoto from "@/assets/guides/sherut-nesher-airport.webp";
 import sherutLocalTaxisPhoto from "@/assets/guides/sherut-local-taxis.webp";
-import jerusalemLightRail from "@/assets/guides/2026-11/jerusalem-jaffa-road-light-rail-2025.webp";
+import jerusalemLightRail from "@/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp";
 import telAvivLightRail from "@/assets/guides/2026-11/tel-aviv-light-rail.webp";
 import esimPhoto from "@/assets/guides/esim-israel.jpeg";
 import { expandedTravelGuides } from "@/data/travelGuideExpansion";
@@ -1412,11 +1412,11 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
             ],
             photo: {
               src: jerusalemLightRail,
-              alt: "Jerusalem light rail on Jaffa Road",
-              credit: "Photo: מקף־עברי, Wikimedia Commons (cropped and converted to WebP)",
+              alt: "Jerusalem light rail beside the Old City walls",
+              credit: "Photo: Gary Todd / Wikimedia Commons",
               sourceUrl:
-                "https://commons.wikimedia.org/wiki/File:Jerusalem_Light_Rail_(Red_Line)_on_Jaffa_Road,_5_November_2025_01.jpg",
-              licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+                "https://commons.wikimedia.org/wiki/File:Jerusalem_Light_Rail_(41366371200).jpg",
+              licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
             },
             highlightedLinks: [
               {

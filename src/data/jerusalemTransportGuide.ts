@@ -1,6 +1,6 @@
 import type { TravelGuide } from "@/data/travelGuides";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
-import lightRail from "@/assets/guides/2026-11/jerusalem-jaffa-road-light-rail-2025.webp";
+import lightRail from "@/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp";
 import oldCityLane from "@/assets/guides/2026-11/jerusalem-jewish-quarter-stone-lane.webp";
 import navonPlatform from "@/assets/airport-journeys/jerusalem-navon-platform.webp";
 
@@ -17,11 +17,10 @@ export const jerusalemTransportGuide: TravelGuide = {
   topics: ["transportation", "destinations", "tips"],
   photo: {
     src: lightRail,
-    alt: "Jerusalem light rail on Jaffa Road",
-    credit: "Photo: מקף־עברי, Wikimedia Commons (cropped and converted to WebP)",
-    sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:Jerusalem_Light_Rail_(Red_Line)_on_Jaffa_Road,_5_November_2025_01.jpg",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    alt: "Jerusalem light rail beside the Old City walls",
+    credit: "Photo: Gary Todd / Wikimedia Commons",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jerusalem_Light_Rail_(41366371200).jpg",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
   },
   facts: [
     { label: "Standard local fare", text: "₪8 up to 15 km, with eligible 90-minute transfers" },

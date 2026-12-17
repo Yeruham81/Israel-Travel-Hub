@@ -1303,12 +1303,12 @@ describe("migrated practical guides", () => {
     );
     expect(container.querySelector("header figure img")?.getAttribute("src")).toBe(guide.photo.src);
     expect(guide.photo.src).not.toBe(travelGuides.telAviv.photo.src);
-    expect(guide.photo.alt).toBe("Jerusalem light rail on Jaffa Road");
-    expect(guide.photo.src).toContain("jerusalem-jaffa-road-light-rail-2025");
-    expect(container.querySelector("header figure img")?.getAttribute("srcset") || "").not.toContain(
-      "jerusalem-light-rail-2a53521f88",
-    );
-    expect(guide.photo.licenseUrl).toBe("https://creativecommons.org/licenses/by-sa/4.0/");
+    expect(guide.photo.alt).toBe("Jerusalem light rail beside the Old City walls");
+    expect(guide.photo.src).toContain("jerusalem-old-city-light-rail-2018");
+    expect(
+      container.querySelector("header figure img")?.getAttribute("srcset") || "",
+    ).not.toContain("jerusalem-light-rail-2a53521f88");
+    expect(guide.photo.licenseUrl).toBe("https://creativecommons.org/publicdomain/zero/1.0/");
     for (const section of guide.sections) {
       expect(container.querySelector("#" + section.id)).not.toBeNull();
     }
