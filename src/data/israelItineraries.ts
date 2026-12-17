@@ -101,7 +101,7 @@ const days3: ItineraryDay[] = [
     morning:
       "Enter Jerusalem’s Old City through Jaffa Gate. Walk through the Christian Quarter to the Church of the Holy Sepulchre. If time and access allow, continue to the Jewish Quarter and Western Wall. Allow time for the churches, markets and prayer sites along your route.",
     afternoon:
-      "Spend the afternoon exploring more of the Old City, or visit the Israel Museum as a separate trip across town. Allow time for travel and exhibitions; see Jerusalem museums for other options.",
+      "Spend the afternoon exploring more of the Old City, or visit the Israel Museum as a separate trip across town. Allow time for travel and exhibitions. See Jerusalem museums for other options.",
     evening:
       "Explore Jaffa Road or eat around Mahane Yehuda. My shopping in Jerusalem guide covers local shops and markets. Opening hours may differ on Fridays and Saturdays.",
     practical:
@@ -118,9 +118,9 @@ const days3: ItineraryDay[] = [
     region: "Judean Desert",
     image: "EXISTING:masada",
     morning:
-      "Leave Jerusalem early for Masada National Park’s eastern entrance via Road 90. If planning your own transport, review how to get from Jerusalem to the Dead Sea before departure. The eastern side has the cable car and Snake Path; the Roman Ramp uses a separate western approach via Arad. Allow about two to three hours on site, plus driving and queues. Check opening and heat restrictions and reserve your Masada visit on the official park page before setting out.",
+      "Leave Jerusalem early for Masada National Park’s eastern entrance via Road 90. If planning your own transport, review how to get from Jerusalem to the Dead Sea before departure. The eastern side has the cable car and Snake Path. The Roman Ramp uses a separate western approach via Arad. Allow about two to three hours on site, plus driving and queues. Check opening and heat restrictions and reserve your Masada visit on the official park page before setting out.",
     afternoon:
-      "Continue to a designated bathing beach at Ein Bokek. Allow roughly one to two hours for changing, floating and showering, plus the transfer from Masada and the journey back to Jerusalem. The Dead Sea visitor guide explains bathing precautions; see Dead Sea attractions if you want to swap the beach for a different stop.",
+      "Continue to a designated bathing beach at Ein Bokek. Allow roughly one to two hours for changing, floating and showering, plus the transfer from Masada and the journey back to Jerusalem. The Dead Sea visitor guide explains bathing precautions. See Dead Sea attractions if you want to swap the beach for a different stop.",
     evening: "Allow enough time to drive back to Jerusalem after visiting the Dead Sea.",
     practical:
       "Carry water and sun protection, and check the last cable-car ascent and trail restrictions. If you prefer not to drive, compare Masada and Dead Sea day tours that cover both stops. For a hiking alternative, consider Ein Gedi and check which trails are open.",
@@ -136,7 +136,7 @@ const days3: ItineraryDay[] = [
     region: "Tel Aviv–Jaffa",
     image: "EXISTING:coast",
     morning:
-      "Take the train from Jerusalem Yitzhak Navon station to Tel Aviv when services are running, then continue to Old Jaffa by bus or taxi. Check the Israel Railways journey planner for your date; plan a different transfer if no trains run. Walk through Jaffa’s historic hill, lanes and port, with the flea-market district nearby when its shops are open.",
+      "Take the train from Jerusalem Yitzhak Navon station to Tel Aviv when services are running, then continue to Old Jaffa by bus or taxi. Check the Israel Railways journey planner for your date. Plan a different transfer if no trains run. Walk through Jaffa’s historic hill, lanes and port, with the flea-market district nearby when its shops are open.",
     afternoon:
       "Continue toward Neve Tzedek and the seafront promenade, or pause at the beaches in Tel Aviv. If art and culture matter more than the coast, choose Tel Aviv museums instead. You can also spend the afternoon exploring Carmel Market when it's open.",
     evening:
@@ -144,7 +144,7 @@ const days3: ItineraryDay[] = [
     practical:
       "Arrange luggage storage in Tel Aviv before leaving Jerusalem. Check its opening hours and allow enough time to collect your bags and reach the airport. See Ben Gurion Airport connections to plan your departure.",
     overnight:
-      "If extending your trip, compare where to stay in Tel Aviv; otherwise, no additional hotel is needed.",
+      "If extending your trip, compare where to stay in Tel Aviv. Otherwise, no additional hotel is needed.",
     links: [
       telaviv,
       telavivHotels,
@@ -180,14 +180,14 @@ const fiveExtra: ItineraryDay[] = [
     region: "Coast and Haifa",
     image: "EXISTING:haifa",
     morning:
-      "Visit Caesarea National Park for Roman and Crusader-era remains and the coastal setting. Decide what you want to see there before adding a second city; an unhurried park visit takes longer than a quick photo stop.",
+      "Visit Caesarea National Park for Roman and Crusader-era remains and the coastal setting. Decide what you want to see there before adding a second city. An unhurried park visit takes longer than a quick photo stop.",
     afternoon:
       "Continue to Haifa for a German Colony walk and an available Bahá’í Gardens viewpoint. A full terrace tour is different from independently visiting a viewing area and generally requires a reservation.",
     evening:
-      "If returning to Tel Aviv, budget for the southbound journey; stay in Haifa if you plan to continue north the next day.",
+      "If returning to Tel Aviv, budget for the southbound journey. Stay in Haifa if you plan to continue north the next day.",
     practical:
       "A multi-stop Caesarea–Haifa outing is simplest by organized transport, self-drive or a prearranged driver. Public transport can work for specific segments but needs extra station-to-site transfers.",
-    overnight: "Tel Aviv for a central-airport departure; Haifa only if it fits the next leg.",
+    overnight: "Tel Aviv for a central-airport departure, or Haifa if it fits the next leg.",
     links: [caesarea, haifa, haifaHotels],
   },
 ];
@@ -201,9 +201,9 @@ const days5: ItineraryDay[] = [
     afternoon:
       "Continue toward the Jewish Quarter and Western Wall if time and access allow, then enjoy the lanes and markets at an unhurried pace. The larger museums and Mount of Olives are better suited to your separate Jerusalem day.",
     evening:
-      "Choose dinner near Jaffa Road, Mamilla or Mahane Yehuda. The shopping in Jerusalem guide covers markets and neighborhoods; opening times vary around Friday, Saturday and holidays.",
+      "Choose dinner near Jaffa Road, Mamilla or Mahane Yehuda. The shopping in Jerusalem guide covers markets and neighborhoods. Opening times vary around Friday, Saturday and holidays.",
     practical:
-      "Expect steps and uneven stone streets around the Old City. Religious sites have different visiting rules, dress expectations and service times; access to the Temple Mount/Haram al-Sharif is especially restricted.",
+      "Expect steps and uneven stone streets around the Old City. Religious sites have different visiting rules, dress expectations and service times. Access to the Temple Mount/Haram al-Sharif is especially restricted.",
     overnight:
       "Jerusalem after Day 1, with the same hotel for the next two sightseeing days. Compare where to stay in Jerusalem for a convenient base.",
     links: [
@@ -222,7 +222,7 @@ const days5: ItineraryDay[] = [
     evening:
       "Return to your Jerusalem hotel and enjoy a relaxed evening after the desert excursion.",
     practical:
-      "Bring drinking water, sun protection and suitable footwear. Masada and Dead Sea day tours, a rental car and a private driver offer different levels of flexibility; for self-drive planning, see how to get from Jerusalem to the Dead Sea.",
+      "Bring drinking water, sun protection and suitable footwear. Masada and Dead Sea day tours, a rental car and a private driver offer different levels of flexibility. For self-drive planning, see how to get from Jerusalem to the Dead Sea.",
     overnight: "Jerusalem after Day 2, at the same hotel.",
     links: [
       masada,
@@ -274,13 +274,13 @@ const days5: ItineraryDay[] = [
     morning:
       "Head north from Tel Aviv for Caesarea National Park. Allow about two to three hours for the Roman theatre, harbour remains and Crusader-era setting, plus transport. The official Caesarea park page lists opening hours and the last admission time.",
     afternoon:
-      "Continue to Haifa for the German Colony and its view towards the lower Bahá’í Gardens terraces. For a higher panorama, choose the upper viewing area on Yefe Nof Street instead, allowing for the extra uphill journey. Guided terrace tours have separate access and usually require advance booking; check the official Bahá’í Gardens visitor information.",
+      "Continue to Haifa for the German Colony and its view towards the lower Bahá’í Gardens terraces. For a higher panorama, choose the upper viewing area on Yefe Nof Street instead, allowing for the extra uphill journey. Guided terrace tours have separate access and usually require advance booking. Check the official Bahá’í Gardens visitor information.",
     evening:
       "Return to Tel Aviv for dinner or onward travel. Allow plenty of time for the southbound journey.",
     practical:
-      "Allow time to travel from the railway stations to Caesarea National Park and Haifa's hillside attractions. A guided coastal excursion, rental car or private driver can connect both; on public transport, compare a simpler single-stop day. See Caesarea and Haifa day tour options.",
+      "Allow time to travel from the railway stations to Caesarea National Park and Haifa's hillside attractions. A guided coastal excursion, rental car or private driver can connect both. On public transport, compare a simpler single-stop day. See Caesarea and Haifa day tour options.",
     overnight:
-      "No additional hotel for a Day 5 departure; otherwise stay another night in Tel Aviv. Haifa is an overnight option mainly for travelers continuing north.",
+      "No additional hotel for a Day 5 departure. Otherwise stay another night in Tel Aviv. Haifa is an overnight option mainly for travelers continuing north.",
     links: [caesarea, haifa, L("Haifa accommodation", "/travel-blog/best-hotels-in-haifa/")],
   },
 ];
@@ -322,13 +322,13 @@ const days7: ItineraryDay[] = [
     ...days5[1]!,
     name: "Masada and the Dead Sea: a full desert day",
     morning:
-      "Leave Jerusalem early for the eastern entrance of Masada National Park via Road 90, where the cable car and Snake Path start. The Roman Ramp uses a different western approach near Arad. The official Masada visitor page explains park entry, the last cable car and heat-related trail restrictions; check these before setting out, and allow time for queues.",
+      "Leave Jerusalem early for the eastern entrance of Masada National Park via Road 90, where the cable car and Snake Path start. The Roman Ramp uses a different western approach near Arad. The official Masada visitor page explains park entry, the last cable car and heat-related trail restrictions. Check these before setting out, and allow time for queues.",
     afternoon:
       "Continue to a designated bathing beach at Ein Bokek, accounting for the transfer, changing facilities and showers as well as time in the water. The Dead Sea visitor guide covers bathing precautions. For a hiking alternative, consider Ein Gedi.",
     evening:
       "Return to Jerusalem and enjoy a restful evening before the longer northbound journey tomorrow.",
     practical:
-      "Carry drinking water and sun protection and confirm current Masada operating conditions. Compare Masada and Dead Sea tours, a rental car or a private driver; the Jerusalem to Dead Sea guide covers self-directed travel options.",
+      "Carry drinking water and sun protection and confirm current Masada operating conditions. Compare Masada and Dead Sea tours, a rental car or a private driver. The Jerusalem to Dead Sea guide covers self-directed travel options.",
     overnight: "Jerusalem after Day 3, your last night before moving north.",
     links: [masada, deadSea, L("Jerusalem to Dead Sea", "/travel-blog/jerusalem-to-the-dead-sea/")],
   },
@@ -343,7 +343,7 @@ const days7: ItineraryDay[] = [
     evening:
       "Check into your hotel in Tiberias or elsewhere in the Galilee and enjoy a relaxed evening after the journey north.",
     practical:
-      "Allow time for the drive north, sightseeing and checking into your next hotel. A self-drive route or private driver can connect Nazareth and a lakeside stop directly; public transport may mean changing services and arranging a separate local transfer, especially with luggage.",
+      "Allow time for the drive north, sightseeing and checking into your next hotel. A self-drive route or private driver can connect Nazareth and a lakeside stop directly. Public transport may mean changing services and arranging a separate local transfer, especially with luggage.",
     overnight: "Tiberias or the Galilee after Day 4, for the first of two nights in the north.",
     links: [nazareth, L("Magdala travel guide", "/attractions/magdala/"), tiberiasHotels],
   },
@@ -367,7 +367,7 @@ const days7: ItineraryDay[] = [
     region: "Haifa and coast",
     image: "EXISTING:haifa",
     morning:
-      "Leave your Galilee hotel for Haifa. The German Colony gives a view towards the lower Bahá’í Gardens; for a higher panorama, choose the separate upper viewpoint at 61 Yefe Nof Street with time for the uphill transfer. Guided terrace tours require advance arrangements. Check the official Bahá’í Gardens visitor information for access and closures.",
+      "Leave your Galilee hotel for Haifa. The German Colony gives a view towards the lower Bahá’í Gardens. For a higher panorama, choose the separate upper viewpoint at 61 Yefe Nof Street with time for the uphill transfer. Guided terrace tours require advance arrangements. Check the official Bahá’í Gardens visitor information for access and closures.",
     afternoon:
       "Travel onwards to Caesarea National Park for the Roman theatre, historic harbour and archaeological remains. If travelling by train, arrange a bus or taxi from the station to Caesarea National Park and check the official Caesarea park page for closing and last-entry times before leaving Haifa.",
     evening:
@@ -383,11 +383,11 @@ const days7: ItineraryDay[] = [
     morning:
       "If you have a full sightseeing day, explore Old Jaffa's historic hill, port and flea-market streets at an unhurried pace. For a morning or midday flight, skip sightseeing and head to the airport instead. The Old Jaffa guide has more walking-route ideas for travelers with time.",
     afternoon:
-      "With enough time before a late flight, or if flying on Day 8, continue towards Neve Tzedek and the seafront promenade. Choose a Tel Aviv beach, Carmel Market or a museum only after checking your airport transfer timing; keep any Day 7 departure sightseeing short.",
+      "With enough time before a late flight, or if flying on Day 8, continue towards Neve Tzedek and the seafront promenade. Choose a Tel Aviv beach, Carmel Market or a museum only after checking your airport transfer timing. Keep any Day 7 departure sightseeing short.",
     evening:
       "If flying on Day 8, enjoy a final dinner in Tel Aviv. If departing on Day 7, allow plenty of time for the airport journey and check-in.",
     practical:
-      "Work backwards from your flight's check-in time when planning how to reach Ben Gurion Airport from your actual hotel or sightseeing stop. Morning and midday departures usually make Day 7 a travel day, not a full sightseeing day. Tel Aviv's railway stations are not on the beach or in Old Jaffa, and regular public transport is limited on Shabbat; allow a generous airport margin.",
+      "Work backwards from your flight's check-in time when planning how to reach Ben Gurion Airport from your actual hotel or sightseeing stop. Morning and midday departures usually make Day 7 a travel day, not a full sightseeing day. Tel Aviv's railway stations are not on the beach or in Old Jaffa, and regular public transport is limited on Shabbat. Allow a generous airport margin.",
     overnight: "Depart on Day 7, or add a Tel Aviv night after Day 7 if flying the following day.",
     links: [telaviv, telavivHotels, L("Airport transfers", "/airport-transfers/")],
   },
@@ -437,12 +437,12 @@ const days10: ItineraryDay[] = [
     region: "Judean Desert",
     image: "EXISTING:masada",
     morning:
-      "Leave Jerusalem early for Masada National Park via Road 90. The eastern entrance has the cable car and Snake Path; the Roman Ramp uses a separate western approach near Arad. Check the official Masada visitor page for entry, the last cable car and heat-related restrictions.",
+      "Leave Jerusalem early for Masada National Park via Road 90. The eastern entrance has the cable car and Snake Path. The Roman Ramp uses a separate western approach near Arad. Check the official Masada visitor page for entry, the last cable car and heat-related restrictions.",
     afternoon:
       "Continue to a designated Ein Bokek bathing beach for floating, changing and showering. The Dead Sea visitor guide covers bathing precautions. If you prefer hiking, consider visiting Ein Gedi Nature Reserve as an alternative.",
     evening: "Return to Jerusalem and allow time to rest before tomorrow's longer drive north.",
     practical:
-      "Bring water, sun protection and suitable shoes. Compare Masada and Dead Sea day tours, a rental car or a private driver; the Jerusalem to Dead Sea guide explains independent transport choices.",
+      "Bring water, sun protection and suitable shoes. Compare Masada and Dead Sea day tours, a rental car or a private driver. The Jerusalem to Dead Sea guide explains independent transport choices.",
     overnight: "Jerusalem after Day 3, your last night before leaving the region.",
     links: [masada, deadSea, L("Jerusalem to Dead Sea", "/travel-blog/jerusalem-to-the-dead-sea/")],
   },
@@ -457,7 +457,7 @@ const days10: ItineraryDay[] = [
     evening:
       "Check into accommodation in Tiberias or another convenient Galilee base and enjoy a relaxed dinner after the intercity journey.",
     practical:
-      "Allow time for travelling with your luggage, visiting Nazareth and checking into your Galilee hotel. A car or private driver can connect the stops; buses may require changes and additional local rides, particularly between Nazareth and the lake.",
+      "Allow time for travelling with your luggage, visiting Nazareth and checking into your Galilee hotel. A car or private driver can connect the stops. Buses may require changes and additional local rides, particularly between Nazareth and the lake.",
     overnight: "Tiberias or the Galilee after Day 4, for the first of three nights in the north.",
     links: [nazareth, L("Magdala guide", "/attractions/magdala/"), tiberiasHotels],
   },
@@ -466,7 +466,7 @@ const days10: ItineraryDay[] = [
     region: "Sea of Galilee",
     image: "itinerary-7day-capernaum",
     morning:
-      "Visit Capernaum and, if it fits your interests, the Mount of Beatitudes. Each church and archaeological site has its own entrance and opening hours; check the official Capernaum National Park visitor information for the park area.",
+      "Visit Capernaum and, if it fits your interests, the Mount of Beatitudes. Each church and archaeological site has its own entrance and opening hours. Check the official Capernaum National Park visitor information for the park area.",
     afternoon:
       "Choose one or two more lakeside stops: the churches at Tabgha, the archaeological site at Magdala or a relaxing break by the lake. Allow time for short drives and separate entrances.",
     evening: "Return to your Galilee hotel for dinner and a relaxed evening.",
@@ -486,7 +486,7 @@ const days10: ItineraryDay[] = [
     evening:
       "Enjoy a third evening at the same Galilee hotel, with time for dinner and an easy start tomorrow.",
     practical:
-      "Nature sites can have seasonal restrictions and different entrances. Choose a currently accessible destination in the same region if your first choice is closed; border-area routes require particular care and up-to-date official advice.",
+      "Nature sites can have seasonal restrictions and different entrances. Choose a currently accessible destination in the same region if your first choice is closed. Border-area routes require particular care and up-to-date official advice.",
     overnight: "Tiberias or the Galilee after Day 6, for a third night at the same hotel.",
     links: [
       lake,
@@ -499,15 +499,15 @@ const days10: ItineraryDay[] = [
     region: "Akko and Haifa",
     image: "itinerary-10day-akko-port",
     morning:
-      "Leave the Galilee for Old Akko. Visit the Knights' Halls or Templar Tunnel and explore the market streets; choose sites based on actual opening hours. The official Old Akko visiting information lists opening hours; ticket sales end one hour before closing, so plan to arrive earlier.",
+      "Leave the Galilee for Old Akko. Visit the Knights' Halls or Templar Tunnel and explore the market streets. Choose sites based on actual opening hours. The official Old Akko visiting information lists opening hours. Ticket sales end one hour before closing, so plan to arrive earlier.",
     afternoon:
       "Walk by Akko's historic harbour, then continue south to Haifa. Rosh Hanikra lies north of Akko, so include it only as a planned detour with confirmed visitor access and enough time for the onward journey.",
     evening:
       "For the full Haifa and Caesarea route tomorrow, stay in Haifa tonight. To avoid another hotel change, continue to Tel Aviv instead and choose a shorter Day 8 without returning north to Haifa.",
     practical:
-      "You'll be changing hotels today, so plan what to do with your luggage. From Tiberias, travel to Akko by road or bus; there is no railway station in Tiberias. Trains can be useful from Akko to Haifa, but Akko station is outside the old town. Plan luggage storage and local connections before setting off.",
+      "You'll be changing hotels today, so plan what to do with your luggage. From Tiberias, travel to Akko by road or bus. There is no railway station in Tiberias. Trains can be useful from Akko to Haifa, but Akko station is outside the old town. Plan luggage storage and local connections before setting off.",
     overnight:
-      "Haifa after Day 7 for the full coastal route; alternatively Tel Aviv if shortening Day 8.",
+      "Haifa after Day 7 for the full coastal route, or Tel Aviv if shortening Day 8.",
     links: [akko, L("Rosh Hanikra visitor guide", "/attractions/rosh-hanikra/"), haifaHotels],
   },
   {
@@ -521,7 +521,7 @@ const days10: ItineraryDay[] = [
     evening:
       "Continue to Tel Aviv, check into your hotel and keep the evening flexible after the coastal journey.",
     practical:
-      "A car, guided coastal excursion or private driver makes a Haifa–Caesarea transfer simpler. Rail travelers need local connections to the gardens and the national park; the site entrances are not at the stations.",
+      "A car, guided coastal excursion or private driver makes a Haifa–Caesarea transfer simpler. Rail travelers need local connections to the gardens and the national park. The site entrances are not at the stations.",
     overnight: "Tel Aviv after Day 8, for the first of two nights in the city.",
     links: [haifa, caesarea, telavivHotels],
   },
@@ -536,7 +536,7 @@ const days10: ItineraryDay[] = [
     evening:
       "Enjoy dinner in Tel Aviv or an evening along the promenade, with your hotel within practical reach.",
     practical:
-      "Jaffa, the beachfront and Rothschild Boulevard are different areas; allow time between them and check local public transport and market opening days.",
+      "Jaffa, the beachfront and Rothschild Boulevard are different areas. Allow time between them and check local public transport and market opening days.",
     overnight: "Tel Aviv after Day 9, for a second night at the same hotel.",
     links: [telaviv, telavivHotels, L("Tel Aviv beaches", "/travel-blog/beaches-in-tel-aviv/")],
   },
@@ -551,7 +551,7 @@ const days10: ItineraryDay[] = [
     evening:
       "Enjoy a final Tel Aviv dinner if departing tomorrow. If flying tonight, allow enough time for the airport journey, security and check-in instead of scheduling another activity.",
     practical:
-      "Work backwards from your airline's check-in instructions, hotel location and actual departure date. Tel Aviv's main railway stations are not in Old Jaffa or at the beach, and regular public transport is limited during Shabbat; compare airport transfer options in advance.",
+      "Work backwards from your airline's check-in instructions, hotel location and actual departure date. Tel Aviv's main railway stations are not in Old Jaffa or at the beach, and regular public transport is limited during Shabbat. Compare airport transfer options in advance.",
     overnight:
       "Depart on Day 10, or add a Tel Aviv night after Day 10 if your flight is on Day 11.",
     links: [
@@ -724,7 +724,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Floating at a designated Ein Bokek beach", time: "About 1–2 hrs, plus travel" },
           {
             stop: "Ein Gedi Nature Reserve instead of the beach",
-            time: "Optional; confirm open trails, access and journey times",
+            time: "Optional. Confirm open trails, access and journey times.",
             optional: true,
           },
         ],
@@ -736,7 +736,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Neve Tzedek and the seafront", time: "About 1–2 hrs" },
           {
             stop: "Carmel Market or a Tel Aviv museum instead of extra beach time",
-            time: "Optional; check opening days and transfer times",
+            time: "Optional. Check opening days and transfer times.",
             optional: true,
           },
         ],
@@ -897,9 +897,9 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       "With five full days in Israel, this route brings together Jerusalem’s historic quarters, Masada and the Dead Sea, Tel Aviv–Jaffa and the northern coast. Spend your second day in Jerusalem exploring museums and religious sites, or choose a day trip to Bethlehem or Jericho.",
     idealFor: "First-time visitors who enjoy historic sites, the desert and Mediterranean cities",
     reality:
-      "I recommend arriving in Israel the day before your five-day itinerary begins. The desert outing and the Caesarea–Haifa journey each deserve their own full day; if your flight departs on the evening of Day 5, spend less time sightseeing along the coast.",
+      "I recommend arriving in Israel the day before your five-day itinerary begins. The desert outing and the Caesarea–Haifa journey each deserve their own full day. If your flight departs on the evening of Day 5, spend less time sightseeing along the coast.",
     hotelBases:
-      "Stay in Jerusalem after Days 1–3 and in Tel Aviv after Day 4. Arriving the evening before Day 1 adds an arrival night in Jerusalem; flying the day after Day 5 adds another Tel Aviv night.",
+      "Stay in Jerusalem after Days 1–3 and in Tel Aviv after Day 4. Arriving the evening before Day 1 adds an arrival night in Jerusalem. Flying the day after Day 5 adds another Tel Aviv night.",
     noCarAdvice:
       "Jerusalem and Tel Aviv are comfortable to explore on foot and by public transport, while the desert and northern-coast days can be organized tours, self-drive outings or trips with a private driver.",
     route: [
@@ -945,7 +945,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         focus: "Caesarea & Haifa",
-        travel: "Tour / car / driver; extra transit changes",
+        travel: "Tour, car or driver, with extra transit changes.",
         night: "Departure / optional Tel Aviv night",
       },
     ],
@@ -969,7 +969,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Designated Ein Bokek bathing beach", time: "About 1–2 hrs, plus travel" },
           {
             stop: "Ein Gedi Nature Reserve instead of the beach",
-            time: "Optional; confirm open trails and travel time",
+            time: "Optional. Confirm open trails and travel time.",
             optional: true,
           },
         ],
@@ -980,7 +980,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Israel Museum for art and archaeology", time: "About 2–3 hrs" },
           {
             stop: "Mount of Olives viewpoints & Gethsemane instead",
-            time: "Around 2–3 hrs; separate city route",
+            time: "Around 2–3 hrs, on a separate city route.",
             optional: true,
           },
           {
@@ -997,7 +997,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Neve Tzedek and the seafront promenade", time: "Around 1–2 hrs" },
           {
             stop: "Carmel Market or a Tel Aviv museum",
-            time: "Optional; check opening days and times",
+            time: "Optional. Check opening days and times.",
             optional: true,
           },
         ],
@@ -1009,7 +1009,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Haifa's German Colony & lower gardens viewpoint", time: "Around 45–75 mins" },
           {
             stop: "Upper Bahá’í Gardens panorama instead",
-            time: "Optional; allow extra travel uphill",
+            time: "Optional. Allow extra travel uphill.",
             optional: true,
           },
         ],
@@ -1045,7 +1045,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           },
           {
             heading: "Departing on Day 5",
-            text: "For a morning or midday flight, go straight to Ben Gurion Airport. With a late flight, choose a short stop in Tel Aviv or Caesarea only if the journey, security and check-in allow it; skip the full Haifa and Caesarea circuit.",
+            text: "For a morning or midday flight, go straight to Ben Gurion Airport. With a late flight, choose a short stop in Tel Aviv or Caesarea only if the journey, security and check-in allow it. Skip the full Haifa and Caesarea circuit.",
           },
         ],
       },
@@ -1199,7 +1199,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         heading: "Train journeys and airport transfers",
-        text: "The Israel transport guide explains train and bus options; service varies around Shabbat and holidays. Allow for the journey from your final sightseeing stop to Ben Gurion Airport.",
+        text: "The Israel transport guide explains train and bus options. Service varies around Shabbat and holidays. Allow for the journey from your final sightseeing stop to Ben Gurion Airport.",
         to: "/travel-blog/getting-around-israel/",
         label: "Israel transport guide",
       },
@@ -1218,7 +1218,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     beforeYouGo: [
       {
         heading: "Check entry requirements",
-        text: "Visa or ETA-IL arrangements depend on your passport. Check the official Israel entry portal and the latest travel advice before non-refundable bookings; the Israel travel essentials guide covers other preparations.",
+        text: "Visa or ETA-IL arrangements depend on your passport. Check the official Israel entry portal and the latest travel advice before non-refundable bookings. The Israel travel essentials guide covers other preparations.",
         to: "/travel-blog/israel-travel-tips/",
         label: "Israel travel essentials guide",
       },
@@ -1265,7 +1265,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         q: "Is it possible to see Caesarea and Haifa in one day?",
-        a: "It can be a rewarding full day by organized transport, car or private driver. Allow several hours at Caesarea and enough time for Haifa's viewpoints; public transport needs more connections.",
+        a: "It can be a rewarding full day by organized transport, car or private driver. Allow several hours at Caesarea and enough time for Haifa's viewpoints. Public transport needs more connections.",
       },
       {
         q: "What if I fly home on Day 5?",
@@ -1330,7 +1330,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     reality:
       "Seven full sightseeing days are realistic when you arrive before Day 1 and fly on Day 8 or later. A flight on Day 7 shortens the final day, sometimes leaving no time for sightseeing. Allow extra travel time on Days 4 and 6, when you'll be changing hotels and visiting attractions along the way.",
     hotelBases:
-      "Jerusalem after Days 1–3, Tiberias or the Galilee after Days 4–5, and Tel Aviv after Day 6. Arriving the evening before Day 1 adds a Jerusalem arrival night; flying on Day 8 adds a Tel Aviv night after Day 7.",
+      "Jerusalem after Days 1–3, Tiberias or the Galilee after Days 4–5, and Tel Aviv after Day 6. Arriving the evening before Day 1 adds a Jerusalem arrival night. Flying on Day 8 adds a Tel Aviv night after Day 7.",
     noCarAdvice:
       "Jerusalem and Tel Aviv are easy to explore on foot and with public transport when it runs, while a rental car, an organized excursion or a private driver can make the desert and dispersed Galilee sites more manageable. On the transfer to the coast, train and bus travelers may prefer just one main stop.",
     route: [
@@ -1385,7 +1385,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         focus: "Haifa & Caesarea",
-        travel: "Transfer south / tour / car; transit changes",
+        travel: "Transfer south by tour or car, with transit changes.",
         night: "Tel Aviv · after Day 6",
       },
       {
@@ -1401,7 +1401,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Jaffa Gate, Christian Quarter & Holy Sepulchre", time: "About 2–3 hrs" },
           {
             stop: "Jewish Quarter & Western Wall",
-            time: "About 1–2 hrs; depending on access",
+            time: "About 1–2 hrs, depending on access.",
             optional: true,
           },
           { stop: "Old City markets", time: "Around 45–90 mins" },
@@ -1413,7 +1413,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Israel Museum", time: "About 2–3 hrs" },
           {
             stop: "Mount of Olives & Gethsemane",
-            time: "Around 2–3 hrs; separate city route",
+            time: "Around 2–3 hrs, on a separate city route.",
             optional: true,
           },
           {
@@ -1430,7 +1430,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Ein Bokek bathing beach", time: "About 1–2 hrs, plus travel" },
           {
             stop: "Ein Gedi Nature Reserve",
-            time: "Optional; verify opening and trails",
+            time: "Optional. Verify opening and trails.",
             optional: true,
           },
         ],
@@ -1463,7 +1463,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
             time: "About 45–90 mins at each chosen stop",
             optional: true,
           },
-          { stop: "Magdala or a lakeside break", time: "Around 1–2 hrs; optional", optional: true },
+          { stop: "Magdala or a lakeside break", time: "Around 1–2 hrs, optional.", optional: true },
         ],
       },
       {
@@ -1472,7 +1472,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Haifa's German Colony viewpoint", time: "Around 45–75 mins" },
           {
             stop: "Upper Bahá’í Gardens panorama",
-            time: "Optional; separate uphill journey",
+            time: "Optional. Allow time for the separate uphill journey.",
             optional: true,
           },
           { stop: "Caesarea National Park", time: "About 2–3 hrs, plus intercity travel" },
@@ -1485,7 +1485,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Neve Tzedek & promenade", time: "Around 1–2 hrs" },
           {
             stop: "Beach, Carmel Market or a museum",
-            time: "Optional; allow for your flight",
+            time: "Optional. Allow time for your flight.",
             optional: true,
           },
         ],
@@ -1704,7 +1704,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         heading: "Use the coastal sights as a transfer day",
-        text: "The drive from the Galilee via Haifa and Caesarea to Tel Aviv works as one route, but public transport requires additional transfers. A planned coastal tour may be simpler; travelers relying on rail can choose a single major stop.",
+        text: "The drive from the Galilee via Haifa and Caesarea to Tel Aviv works as one route, but public transport requires additional transfers. A planned coastal tour may be simpler. Travelers relying on rail can choose a single major stop.",
         to: "/tours/caesarea-haifa-acre/",
         label: "Coastal tour choices",
       },
@@ -1760,7 +1760,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     faqs: [
       {
         q: "Are seven days enough to visit Jerusalem, the Galilee and Tel Aviv?",
-        a: "Seven full sightseeing days can accommodate these regions with a desert excursion and two northern nights if you arrive before Day 1 and fly on Day 8 or later. A Day 7 flight cuts into the final day; an early departure may leave no time for Tel Aviv sightseeing.",
+        a: "Seven full sightseeing days can accommodate these regions with a desert excursion and two northern nights if you arrive before Day 1 and fly on Day 8 or later. A Day 7 flight cuts into the final day. An early departure may leave no time for Tel Aviv sightseeing.",
       },
       {
         q: "How many hotels and nights do I need for this route?",
@@ -1788,7 +1788,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         q: "What should I change if my flight leaves on Day 7 or during Shabbat?",
-        a: "Morning or midday flights may leave no usable sightseeing time; treat Day 7 as a departure day. For later flights, choose at most a short stop and leave generous time to reach Ben Gurion Airport for security and check-in. Rail and bus services can be limited during Shabbat, so verify transport for your specific departure date.",
+        a: "Morning or midday flights may leave no usable sightseeing time. Treat Day 7 as a departure day. For later flights, choose at most a short stop and leave generous time to reach Ben Gurion Airport for security and check-in. Rail and bus services can be limited during Shabbat, so verify transport for your specific departure date.",
       },
     ],
     relatedGuides: [
@@ -1843,7 +1843,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     idealFor:
       "First-time visitors who want a broader route with heritage sites, the Galilee and the coast, without changing hotels every night",
     reality:
-      "Ten full sightseeing days work best if you arrive before Day 1 and fly on Day 11 or later. A flight on Day 10 shortens the final day, sometimes leaving no time for sightseeing. Days 4, 7 and 8 involve hotel transfers; the core route stays in central and northern Israel.",
+      "Ten full sightseeing days work best if you arrive before Day 1 and fly on Day 11 or later. A flight on Day 10 shortens the final day, sometimes leaving no time for sightseeing. Days 4, 7 and 8 involve hotel transfers. The core route stays in central and northern Israel.",
     hotelBases:
       "Jerusalem after Days 1–3, Tiberias or the Galilee after Days 4–6, Haifa after Day 7, and Tel Aviv after Days 8–9. To avoid a Haifa hotel change, continue to Tel Aviv on Day 7 and shorten Day 8. Add arrival or departure nights according to your flights.",
     noCarAdvice:
@@ -1909,7 +1909,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         focus: "Akko & northern coast",
-        travel: "Road/bus to Akko; rail or road onward",
+        travel: "Road or bus to Akko, then rail or road onward.",
         night: "Haifa · or Tel Aviv after Day 7",
       },
       {
@@ -1933,7 +1933,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
         day: 1,
         steps: [
           { stop: "Jaffa Gate and Christian Quarter", time: "About 1–2 hrs" },
-          { stop: "Church of the Holy Sepulchre", time: "About 1–2 hrs; access varies" },
+          { stop: "Church of the Holy Sepulchre", time: "About 1–2 hrs, depending on access." },
           {
             stop: "Jewish Quarter and Western Wall",
             time: "About 1–2 hrs if time permits",
@@ -1947,7 +1947,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Israel Museum", time: "About 2–3 hrs" },
           {
             stop: "Mount of Olives and Gethsemane",
-            time: "Separate city route; about 2–3 hrs",
+            time: "Separate city route, about 2–3 hrs",
             optional: true,
           },
           {
@@ -1964,7 +1964,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Ein Bokek bathing beach", time: "About 1–2 hrs plus travel" },
           {
             stop: "Ein Gedi Nature Reserve",
-            time: "Alternative; check access and trails",
+            time: "Alternative. Check access and trails.",
             optional: true,
           },
         ],
@@ -1994,7 +1994,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
             time: "Around 45–90 mins per chosen site",
             optional: true,
           },
-          { stop: "Magdala or a lakeside break", time: "Around 1–2 hrs; optional", optional: true },
+          { stop: "Magdala or a lakeside break", time: "Around 1–2 hrs, optional.", optional: true },
         ],
       },
       {
@@ -2006,7 +2006,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           },
           {
             stop: "Mount Tabor heritage visit",
-            time: "Alternative; allow local travel",
+            time: "Alternative. Allow time for local travel.",
             optional: true,
           },
           {
@@ -2023,7 +2023,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Old Akko market and harbour", time: "Around 1–2 hrs" },
           {
             stop: "Rosh Hanikra detour north of Akko",
-            time: "Optional; allow extra travel and verify access",
+            time: "Optional. Allow extra travel and verify access.",
             optional: true,
           },
         ],
@@ -2034,7 +2034,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           { stop: "Haifa German Colony viewpoint", time: "Around 45–75 mins if based in Haifa" },
           {
             stop: "Upper Bahá’í Gardens panorama",
-            time: "Alternative viewpoint; local transfer",
+            time: "Alternative viewpoint, with a local transfer.",
             optional: true,
           },
           { stop: "Caesarea National Park", time: "About 2–3 hrs, plus intercity travel" },
@@ -2055,15 +2055,15 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       {
         day: 10,
         steps: [
-          { stop: "Tel Aviv museum", time: "Optional; with a full final day", optional: true },
+          { stop: "Tel Aviv museum", time: "Optional on a full final day.", optional: true },
           {
             stop: "Seafront promenade or a beach",
-            time: "Optional; if flight timing permits",
+            time: "Optional, if flight timing permits.",
             optional: true,
           },
           {
             stop: "Carmel Market or final shopping",
-            time: "Optional; check operating days",
+            time: "Optional. Check operating days.",
             optional: true,
           },
         ],
@@ -2117,7 +2117,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
           },
           {
             heading: "Three-base option: continue to Tel Aviv",
-            text: "After Akko, continue to Tel Aviv and sleep there on Days 7–9. On Day 8 choose Caesarea alone or a quieter Tel Aviv day; the four-base option instead stays in Haifa on Day 7.",
+            text: "After Akko, continue to Tel Aviv and sleep there on Days 7–9. On Day 8 choose Caesarea alone or a quieter Tel Aviv day. The four-base option instead stays in Haifa on Day 7.",
           },
         ],
       },
@@ -2327,7 +2327,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         days: "Day 9",
-        focus: "Return to central Israel; allow a full transfer day",
+        focus: "Return to central Israel and allow a full transfer day.",
         base: "Tel Aviv or near Ben Gurion Airport",
       },
       {
@@ -2359,7 +2359,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
       },
       {
         heading: "Choose transport for the long travel days",
-        text: "Masada and Dead Sea tours are practical alternatives to self-driving in the desert. For the Galilee and coast, a car, private driver or organized trip reduces station-to-attraction transfers; the Israel transport guide explains rail and bus options.",
+        text: "Masada and Dead Sea tours are practical alternatives to self-driving in the desert. For the Galilee and coast, a car, private driver or organized trip reduces station-to-attraction transfers. The Israel transport guide explains rail and bus options.",
         to: "/travel-blog/getting-around-israel/",
         label: "Israel transport guide",
       },
@@ -2432,7 +2432,7 @@ export const itineraries: Record<ItineraryId, ItineraryGuide> = {
     faqs: [
       {
         q: "Are ten days enough to visit Jerusalem, the Galilee and Tel Aviv?",
-        a: "Yes, with ten usable sightseeing days and arrival before Day 1. This route combines Jerusalem, a Dead Sea excursion, the Galilee, Akko, Haifa, Caesarea and Tel Aviv. A Day 10 departure shortens the final day; an early flight may leave no sightseeing time.",
+        a: "Yes, with ten usable sightseeing days and arrival before Day 1. This route combines Jerusalem, a Dead Sea excursion, the Galilee, Akko, Haifa, Caesarea and Tel Aviv. A Day 10 departure shortens the final day. An early flight may leave no sightseeing time.",
       },
       {
         q: "How many hotels and nights do I need?",
