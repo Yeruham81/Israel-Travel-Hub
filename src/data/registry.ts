@@ -482,6 +482,22 @@ const travelGuideSources: SourceReference[] = [
     note: "Published adult fare bands; exact origin-to-destination fare requires the operator's planner.",
   },
   {
+    id: "guide-tlv-deadsea-frequency",
+    title: "Egged 421 timetable from Tel Aviv to Masada",
+    publisher: "Moovit",
+    url: "https://moovitapp.com/index/en/public_transit-time-421_by_advance_reservation-Israel-1-1-110173565-6606243-0",
+    checkedAt: "2026-12-17",
+    note: "Published timetable pattern; confirm current departures and return seats with Egged.",
+  },
+  {
+    id: "guide-tlv-deadsea-fuel",
+    title: "Official fuel prices",
+    publisher: "Ministry of Energy and Infrastructure",
+    url: "https://www.gov.il/en/pages/fuel_prices_xls",
+    checkedAt: "2026-12-17",
+    note: "December 2026 self-service petrol price: ₪7.61 per litre. Round-trip fuel estimates assume an ordinary petrol car.",
+  },
+  {
     id: "guide-tlv-deadsea-taxi",
     title: "Regulated taxi tariffs effective April 2026",
     publisher: "Ministry of Transport",
