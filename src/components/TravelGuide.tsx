@@ -813,7 +813,6 @@ function EsimSetup() {
 
 export function TravelGuidePage({ id }: { id: TravelGuideId }) {
   const guide = travelGuides[id];
-  const heading = <h1 className="guide-page-title">{guide.title}</h1>;
   // Area A entry rules introduce the Bethlehem route choices before the comparison.
   const bethlehemEntryRules =
     id === "bethlehem" ? guide.sections.find((section) => section.id === "entry-rules") : undefined;
@@ -886,7 +885,11 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
   return (
     <main className="mx-auto max-w-5xl px-4 pb-8">
       <article>
-        <header className="pt-6">
+        <header
+          className={
+            id === "telAvivDeadSea" ? "pt-6 [&_.guide-page-title]:[text-wrap:wrap]" : "pt-6"
+          }
+        >
           <Breadcrumbs
             items={[
               { name: "Home", to: "/" },
@@ -906,11 +909,8 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               <GuideTags topics={guide.topics} />
             </div>
           )}
-          <GuideHeroLayout
-            image={<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt} />}
-            fullWidthHeading={id === "telAvivDeadSea" ? heading : undefined}
-          >
-            {id !== "telAvivDeadSea" && heading}
+          <GuideHeroLayout image={<GuideHeroMedia src={guide.photo.src} alt={guide.photo.alt} />}>
+            <h1 className="guide-page-title">{guide.title}</h1>
             <p data-guide-intro className="mt-4 max-w-3xl text-lg leading-relaxed text-foreground">
               {guide.intro}
             </p>
