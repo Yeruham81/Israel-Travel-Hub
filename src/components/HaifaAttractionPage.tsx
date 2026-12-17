@@ -958,9 +958,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           to="/shore-excursions/haifa/"
           className="attraction-tour-card group rounded-xl border bg-card p-4 transition-colors hover:border-primary/60"
         >
-          <h3 className="font-serif text-lg font-semibold text-primary">
-            Arriving at Haifa Port?
-          </h3>
+          <h3 className="font-serif text-lg font-semibold text-primary">Arriving at Haifa Port?</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Explore shore excursions and private transport tailored to cruise passengers and the
             ship's schedule.
