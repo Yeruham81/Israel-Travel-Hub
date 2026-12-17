@@ -24,7 +24,15 @@ export function introFitsFourLines(height: number, lineHeight: number): boolean 
  * photo on the right on desktop. On phones and tablets the photo stacks below
  * the text, without narrowing the heading.
  */
-export function GuideHeroLayout({ children, image }: { children: ReactNode; image?: ReactNode }) {
+export function GuideHeroLayout({
+  children,
+  image,
+  fullWidthHeading,
+}: {
+  children: ReactNode;
+  image?: ReactNode;
+  fullWidthHeading?: ReactNode;
+}) {
   const layoutRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -81,6 +89,7 @@ export function GuideHeroLayout({ children, image }: { children: ReactNode; imag
       className={`guide-hero-layout mt-6 grid min-w-0 items-start gap-5 ${image ? "lg:grid-cols-[minmax(0,1.85fr)_minmax(0,0.9fr)] lg:gap-7" : ""}`}
       data-testid="guide-hero-layout"
     >
+      {fullWidthHeading && <div className="col-span-full min-w-0">{fullWidthHeading}</div>}
       <div className="min-w-0">{children}</div>
       {image && <div className="min-w-0">{image}</div>}
     </div>
