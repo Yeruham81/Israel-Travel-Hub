@@ -157,7 +157,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
             Fridays and ordinary holiday eves: <strong>{visit.winterFriday}</strong>
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
-            Rosh Hashanah, Passover and Yom Kippur eves: <strong>{visit.holidayEves}</strong>;
+            Rosh Hashanah, Passover and Yom Kippur eves: <strong>{visit.holidayEves}</strong>,
             closed on Yom Kippur.
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
