@@ -5,7 +5,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { ViaDolorosaRouteMap } from "@/components/ViaDolorosaRouteMap";
 import { ExternalTourCard } from "@/components/TourCatalog";
 import { CuratedPartnerTourCard } from "@/components/CuratedPartnerTourCard";
@@ -20,10 +20,10 @@ const featuredWalks = tourProducts.filter(
   (tour) =>
     tour.status === "published" &&
     (tour.id === "jerusalem-old-city-walk" || tour.id === "jerusalem-private-oldcity-walk"),
-);
+),
 const stations = info.stations;
 const gateDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Lions%20Gate%20Jerusalem%20Israel&travelmode=walking";
+  "https://www.google.com/maps/dir/?api=1&destination=Lions%20Gate%20Jerusalem%20Israel&travelmode=walking",
 /** Consecutive walking legs keep the detour to Stations VIII and IX explicit. */
 const walkingLegs = [
   {
@@ -54,14 +54,14 @@ const walkingLegs = [
     ],
     destination: "Church of the Holy Sepulchre, Jerusalem, Israel",
   },
-] as const;
+] as const,
 const walkingLegUrl = (leg: (typeof walkingLegs)[number]) =>
   "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" +
   encodeURIComponent(leg.origin) +
   "&destination=" +
   encodeURIComponent(leg.destination) +
   "&waypoints=" +
-  leg.waypoints.map(encodeURIComponent).join("%7C");
+  leg.waypoints.map(encodeURIComponent).join("%7C"),
 
 export const viaDolorosaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/via-dolorosa/",
@@ -155,7 +155,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <p>
           The walk traditionally begins at the former Antonia area near{" "}
           <strong>Al-Umariyya School</strong>, where Station I recalls Jesus being condemned to
-          death. The school is in use; pilgrims generally start at the street outside, depending on
+          death. The school is in use, pilgrims generally start at the street outside, depending on
           local access.
         </p>
         <p>
@@ -502,11 +502,11 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
                 Terra Sancta Museum
               </th>
               <td className="px-3 py-3 align-top">
-                Tue–Sun 09:00–18:00 summer / 09:00–17:00 winter; Mon 14:00–18:00 summer /
+                Tue–Sun 09:00–18:00 summer / 09:00–17:00 winter, Mon 14:00–18:00 summer /
                 14:00–17:00 winter. Last admission 30 minutes before closing.
               </td>
               <td className="px-3 py-3 align-top">
-                ₪30 Via Dolorosa Experience; ₪40 museum tour; ₪50 combined ticket (standard
+                ₪30 Via Dolorosa Experience, ₪40 museum tour, ₪50 combined ticket (standard
                 admission)
               </td>
               <td className="px-3 py-3 align-top">
@@ -637,7 +637,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Arrange a drop-off near Lion's Gate or another suitable road approach. For a visit
-            ending near the Holy Sepulchre, plan pickup near Jaffa Gate or New Gate;{" "}
+            ending near the Holy Sepulchre, plan pickup near Jaffa Gate or New Gate,{" "}
             <a href="#contact" className={inlineLink}>
               contact me
             </a>{" "}
@@ -853,7 +853,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
     { label: "Christian Information Center - Jerusalem pilgrimage walk", url: official.cityGuide },
     { label: "The Jerusalem Foundation - Via Dolorosa access restoration", url: official.mobility },
   ],
-};
+},
 
 export function ViaDolorosaAttractionPage() {
   return <AttractionDestinationPage content={viaDolorosaDestinationContent} />;
