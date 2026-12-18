@@ -27,15 +27,15 @@ export const mountOlivesSite = {
   hours: [
     {
       name: "Seven Arches panoramic lookout",
-      time: "Open-air terrace; no fixed public ticketing hours",
+      time: "Open-air terrace, no fixed public ticketing hours",
       admission: "Free",
       note: "Access can change for local events",
     },
     {
       name: "Pater Noster Church",
       time: "Current temporary hours: Tue & Thu 09:00–12:00",
-      admission: "₪12; students ₪10",
-      note: "The standard schedule also lists Sat 08:00–12:00; confirm Saturday access before visiting",
+      admission: "₪12, students ₪10",
+      note: "The standard schedule also lists Sat 08:00–12:00, confirm Saturday access before visiting",
     },
     {
       name: "Chapel of the Ascension",
@@ -45,7 +45,7 @@ export const mountOlivesSite = {
     },
     {
       name: "Dominus Flevit",
-      time: "Mon–Thu & Sat 08:30–17:00; Fri & Sun 08:30–11:50 and 14:00–17:00",
+      time: "Mon–Thu & Sat 08:30–17:00, Fri & Sun 08:30–11:50 and 14:00–17:00",
       admission: "Check on arrival",
       note: "Separate hillside entrance",
     },
@@ -53,13 +53,13 @@ export const mountOlivesSite = {
       name: "Church of St Mary Magdalene",
       time: "Tue, Thu & Sat 10:00–12:00",
       admission: "Check on arrival",
-      note: "Short visiting window; separate entrance",
+      note: "Short visiting window, separate entrance",
     },
     {
       name: "Church of All Nations (Gethsemane)",
-      time: "Daily 07:30–18:00 Apr–Sep; 07:30–17:00 Oct–Mar",
+      time: "Daily 07:30–18:00 Apr–Sep, 07:30–17:00 Oct–Mar",
       admission: "Generally free",
-      note: "Last entry about 10 minutes before closing; grotto hours differ",
+      note: "Last entry about 10 minutes before closing, grotto hours differ",
     },
     {
       name: "Tomb of the Virgin Mary",
@@ -71,7 +71,7 @@ export const mountOlivesSite = {
       name: "Mount of Olives Jewish cemetery",
       time: "Access varies by cemetery section and purpose",
       admission: "No general sightseeing ticket",
-      note: "Active burial grounds; the information center is temporarily closed",
+      note: "Active burial grounds, the information center is temporarily closed",
     },
   ],
 } as const;
