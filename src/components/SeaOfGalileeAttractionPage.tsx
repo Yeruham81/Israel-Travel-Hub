@@ -10,7 +10,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { affiliateConfig } from "@/data/registry";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 const lakeHero = "/images/attractions/sea-of-galilee.webp";
@@ -34,7 +34,7 @@ const sources = {
   arbel: "https://en.parks.org.il/reserve-park/arbel-national-park-and-nature-reserve/",
   egged: "https://www.egged.co.il/",
   lakeAuthority: "https://ikinneret.org.il/",
-},
+};
 const maps = {
   tiberias: "https://www.google.com/maps/dir/?api=1&destination=Tiberias%2C%20Israel",
   tzemach:
@@ -44,7 +44,7 @@ const maps = {
   kursi:
     "https://www.google.com/maps/dir/?api=1&destination=Kursi%20Beach%2C%20Sea%20of%20Galilee%2C%20Israel",
   lake: "https://www.google.com/maps/search/?api=1&query=Sea%20of%20Galilee%2C%20Israel",
-},
+};
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -52,7 +52,7 @@ function External({ href, children }: { href: string; children: ReactNode }) {
       {children}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
-  ),
+  );
 }
 
 export const seaOfGalileeSite = {
@@ -62,7 +62,7 @@ export const seaOfGalileeSite = {
   updatedAt: "2026-11-21",
   hero: { src: lakeHero, alt: "Blue waters of the Sea of Galilee with the surrounding hills" },
   sources,
-} as const,
+} as const;
 
 export const galileeTours = [
   {
@@ -92,7 +92,7 @@ export const galileeTours = [
     photo: { src: privateCard, alt: "Historic architecture in Tiberias near the Sea of Galilee" },
     departure: "Private tour · Tel Aviv",
   },
-] as const,
+] as const;
 
 export function SeaOfGalileeTourCards() {
   return (
@@ -133,10 +133,10 @@ export function SeaOfGalileeTourCards() {
               })
             }
           />
-        ),
+        );
       })}
     </div>
-  ),
+  );
 }
 
 /** A lakeside visitor guide, rather than a second list of the individual church pages. */
@@ -705,7 +705,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     { label: "Israel Nature and Parks Authority - Arbel National Park", url: sources.arbel },
     { label: "Egged - official bus and route planning", url: sources.egged },
   ],
-},
+};
 
 export function SeaOfGalileeAttractionPage() {
   return <AttractionDestinationPage content={seaOfGalileeDestinationContent} />;
