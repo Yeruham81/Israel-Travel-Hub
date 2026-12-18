@@ -9,17 +9,17 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { mountBeatitudesSite } from "@/data/mountBeatitudesSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
 // A single Google Maps pin is sufficient to orient visitors; do not draw a route in the embedded map.
 const locationMapEmbed =
-  "https://maps.google.com/maps?q=Church%20of%20the%20Beatitudes%2C%20Israel&hl=en&z=14&t=m&output=embed";
+  "https://maps.google.com/maps?q=Church%20of%20the%20Beatitudes%2C%20Israel&hl=en&z=14&t=m&output=embed",
 const locationMapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Church%20of%20the%20Beatitudes%2C%20Israel&hl=en";
+  "https://www.google.com/maps/search/?api=1&query=Church%20of%20the%20Beatitudes%2C%20Israel&hl=en",
 const churchDrivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Beatitudes%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Beatitudes%2C%20Israel&travelmode=driving",
 const visit = mountBeatitudesSite.visit;
 const source = mountBeatitudesSite.sources;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
@@ -582,7 +582,7 @@ export const mountBeatitudesDestinationContent: AttractionDestinationContent = {
       note: "Background on the marked long-distance route linking Tabgha, the Mount of Beatitudes and Capernaum.",
     },
   ],
-};
+},
 
 export function MountBeatitudesAttractionPage() {
   return <AttractionDestinationPage content={mountBeatitudesDestinationContent} />;
