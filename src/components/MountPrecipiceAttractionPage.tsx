@@ -46,7 +46,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "30–45 minutes",
-      note: "For the lookout; 1–2 hours with a longer ridge walk",
+      note: "For the lookout, 1–2 hours with a longer ridge walk",
     },
     { icon: "admission", label: "Admission", value: "Free", note: "Public open-air viewpoint" },
     {
@@ -200,17 +200,17 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
         <ul className="mt-3 grid list-disc gap-x-6 gap-y-2 pl-5 text-sm leading-relaxed sm:grid-cols-2 sm:text-base">
           <li>
             <strong>Weather:</strong> Visibility over the valley is clearer on some days than
-            others; exposed areas can be windy.
+            others, exposed areas can be windy.
           </li>
           <li>
-            <strong>Footwear:</strong> Comfortable walking shoes are enough for the paved lookout;
+            <strong>Footwear:</strong> Comfortable walking shoes are enough for the paved lookout,
             choose sturdier shoes for unpaved trails.
           </li>
           <li>
             <strong>Facilities:</strong> Bring drinking water for your visit to the lookout.
           </li>
           <li>
-            <strong>Walking further:</strong> The Gospel Trail leads away from the summit; it is a
+            <strong>Walking further:</strong> The Gospel Trail leads away from the summit, it is a
             separate hike, not the short lookout circuit.
           </li>
         </ul>
@@ -384,7 +384,7 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
       <p>
         According to the Gospel of Luke (4:29–30), a crowd in Nazareth led Jesus towards a cliff
         after he spoke in the synagogue, intending to throw him down. The text says he passed
-        through the crowd and went away. <strong>It does not identify this exact cliff</strong>; the
+        through the crowd and went away. <strong>It does not identify this exact cliff</strong>, the
         association with Mount Precipice is a later Christian tradition.
       </p>
       <p>
