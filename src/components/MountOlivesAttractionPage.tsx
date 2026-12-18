@@ -255,7 +255,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       </div>
       <p className="text-sm leading-relaxed">
         <strong>Pater Noster:</strong> The table lists the published temporary visiting schedule.
-        The standard timetable also mentions Saturday; confirm its actual opening day with the{" "}
+        The standard timetable also mentions Saturday. Confirm its actual opening day with the{" "}
         <a
           href={official.churchHours}
           target="_blank"
@@ -309,7 +309,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
               City of David cemetery mapping system
             </a>{" "}
             to locate particular graves and approaches. Guided cemetery tours for organised groups
-            require booking at least eight working days ahead; the{" "}
+            require booking at least eight working days ahead, the{" "}
             <a
               href={official.cemetery}
               target="_blank"
