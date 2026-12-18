@@ -636,7 +636,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             See the main Bahá’í Gardens card above for entrances, admission and booking details.
-            Access hours vary by area; use the{" "}
+            Access hours vary by area, use the{" "}
             <a
               className={inlineLink}
               href={official.bahai}
@@ -717,7 +717,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               <strong>Haifa Center HaShmona</strong> is practical for the Lower City and German
-              Colony; <strong>Hof HaCarmel</strong> is convenient for the southern beaches and
+              Colony, <strong>Hof HaCarmel</strong> is convenient for the southern beaches and
               onward buses. Bat Galim station serves the western waterfront. Use{" "}
               <a
                 href={official.rail}
@@ -742,7 +742,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             <p className="mt-2 text-sm leading-relaxed">
               Haifa's underground Carmelit connects Downtown (Paris Square) with Carmel Center via
               several hillside stops. It is especially useful when combining the Lower City with
-              Louis Promenade. Service does not operate through Shabbat itself; consult{" "}
+              Louis Promenade. Service does not operate through Shabbat itself, consult{" "}
               <a
                 href={official.carmelit}
                 className={inlineLink}
@@ -812,7 +812,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               If you want to cover the upper Carmel, German Colony and western coast in the same
-              day, a vehicle makes the transitions easier. Parking arrangements differ by district;
+              day, a vehicle makes the transitions easier. Parking arrangements differ by district,
               allow time for a drop-off or paid parking. For a private transfer or full-day driver,{" "}
               <a className={inlineLink} href="#contact">
                 send me an inquiry
@@ -990,11 +990,11 @@ export const haifaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Can I visit the Bahá’í Gardens without booking?",
-      a: "Yes. The designated viewpoints are available for self-guided visits; the separate guided route requires a reservation. See the entrances and booking details in the first attraction card.",
+      a: "Yes. The designated viewpoints are available for self-guided visits, the separate guided route requires a reservation. See the entrances and booking details in the first attraction card.",
     },
     {
       q: "Can I walk from the top of the Bahá’í Gardens to the German Colony through the terraces?",
-      a: "No. The public viewpoints are separate; the terraces are not an unrestricted top-to-bottom public walkway. A reserved guided tour follows an authorised route with its own meeting and exit points.",
+      a: "No. The public viewpoints are separate, the terraces are not an unrestricted top-to-bottom public walkway. A reserved guided tour follows an authorised route with its own meeting and exit points.",
     },
     {
       q: "Is Haifa easy to visit without a car?",
@@ -1089,21 +1089,21 @@ export const haifaDestinationContent: AttractionDestinationContent = {
     },
     {
       label: "Wadi Nisnas",
-      credit: "Adam Jones · CC BY-SA 2.0; resized and converted to WebP",
+      credit: "Adam Jones · CC BY-SA 2.0, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Street_Scene_-_Wadi_Nisnas_Neighborhood_-_Haifa_-_Israel_-_01_(5690594824).jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     },
     {
       label: "Turkish Market",
-      credit: "Shlomo Roded / PikiWiki Israel · CC BY 2.5; resized and converted to WebP",
+      credit: "Shlomo Roded / PikiWiki Israel · CC BY 2.5, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:110861_haifa_-_the_turkish_market_PikiWiki_Israel.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
     },
     {
       label: "Bat Galim",
-      credit: "Michal Freiman / PikiWiki Israel · CC BY 2.5; resized and converted to WebP",
+      credit: "Michal Freiman / PikiWiki Israel · CC BY 2.5, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:111718_haifa,_a_view_of_the_bat_galim_neighborhood_PikiWiki_Israel.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
