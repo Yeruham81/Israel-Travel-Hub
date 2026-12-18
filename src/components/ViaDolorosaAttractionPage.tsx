@@ -502,7 +502,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
                 Terra Sancta Museum
               </th>
               <td className="px-3 py-3 align-top">
-                Tue–Sun 09:00–18:00 summer / 09:00–17:00 winter; Mon 14:00–18:00 summer /
+                Tue–Sun 09:00–18:00 summer / 09:00–17:00 winter, Mon 14:00–18:00 summer /
                 14:00–17:00 winter. Last admission 30 minutes before closing.
               </td>
               <td className="px-3 py-3 align-top">
