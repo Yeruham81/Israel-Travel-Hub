@@ -10,18 +10,18 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { tabghaSite } from "@/data/tabghaSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
 // One location pin gives visitors the general position of Tabgha without displaying a route.
 const tabghaMapEmbed =
-  "https://maps.google.com/maps?q=Tabgha%2C%20Israel&hl=en&z=15&t=m&output=embed";
+  "https://maps.google.com/maps?q=Tabgha%2C%20Israel&hl=en&z=15&t=m&output=embed",
 const tabghaMapLarger = "https://www.google.com/maps/search/?api=1&query=Tabgha%2C%20Israel&hl=en";
 const multiplicationDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Multiplication%2C%20Tabgha%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Multiplication%2C%20Tabgha%2C%20Israel&travelmode=driving",
 const primacyDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Primacy%20of%20Peter%2C%20Tabgha%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Primacy%20of%20Peter%2C%20Tabgha%2C%20Israel&travelmode=driving",
 
 const visitorAreas = [
   {
@@ -31,7 +31,7 @@ const visitorAreas = [
         <p>
           <strong>Monday–Saturday:</strong> {tabghaSite.multiplication.hours} (last entry{" "}
           {tabghaSite.multiplication.lastEntry}). <strong>Sunday:</strong> no regular sightseeing
-          visits; the church is accessible to Mass participants only.
+          visits, the church is accessible to Mass participants only.
         </p>
         <p className="mt-1">
           The Benedictine church with the loaves-and-fishes mosaic. Individual visits are generally
@@ -63,10 +63,10 @@ const visitorAreas = [
     source: "Primacy visitor hours (CIC)",
     sourceUrl: tabghaSite.sources.primacyHours,
   },
-] as const;
+] as const,
 
 const phoneLinkClass =
-  "inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4";
+  "inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4",
 
 export const tabghaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/tabgha/",
@@ -226,7 +226,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         <strong>Start with the Church of the Multiplication.</strong> Its last visitor admission is
-        at 14:45; afterwards, continue to the Primacy chapel beside the lake. On Sundays, the
+        at 14:45, afterwards, continue to the Primacy chapel beside the lake. On Sundays, the
         Primacy chapel is the better choice for a sightseeing visit.
       </AttractionPracticalTip>
       <div
@@ -704,7 +704,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       note: "Custody report confirming the ramp was built, current access arrangements should be checked with the chapel.",
     },
   ],
-};
+},
 
 export function TabghaAttractionPage() {
   return <AttractionDestinationPage content={tabghaDestinationContent} />;
