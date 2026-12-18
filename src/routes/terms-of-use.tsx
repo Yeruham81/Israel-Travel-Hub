@@ -248,8 +248,8 @@ const sections: LegalSection[] = [
         <p>
           Check the appropriate official authority or operator for your date and circumstances. A
           guide does not replace personalized legal, medical, immigration or other professional
-          advice. Hotel shortlists are editorial selections, not claims that I have
-          personally stayed at every property. Tell me if you find an error so it can be reviewed.
+          advice. Hotel shortlists are editorial selections, not claims that I have personally
+          stayed at every property. Tell me if you find an error so it can be reviewed.
         </p>
       </>
     ),
