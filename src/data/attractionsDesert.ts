@@ -31,13 +31,13 @@ export const desertAttractions: Record<string, Attraction> = {
       {
         name: "Marked desert trails",
         description:
-          "Walking options differ by difficulty, shade and access; routes at the bottom of the crater need extra planning.",
+          "Walking options differ by difficulty, shade and access, routes at the bottom of the crater need extra planning.",
         tip: "Carry ample water and maps, and check heat and flash-flood warnings.",
       },
       {
         name: "Stargazing and desert experiences",
         description:
-          "The remote Negev setting can provide striking night skies; authorised activities vary by provider and weather.",
+          "The remote Negev setting can provide striking night skies, authorised activities vary by provider and weather.",
         tip: "Use a reputable local guide for off-road access and never drive on unmarked trails.",
       },
     ],
@@ -47,7 +47,7 @@ export const desertAttractions: Record<string, Attraction> = {
       "For a desert outing, a rental car or confirmed driver gives more flexibility, with weather constraints.",
     ],
     planning: [
-      "Summer midday heat can be dangerous; choose cooler hours.",
+      "Summer midday heat can be dangerous, choose cooler hours.",
       "Do not approach wild ibex or feed animals.",
       "Park only in authorised places and never walk near unstable cliffs.",
       "Check weather, flash floods, trail closures and site access with the parks authority.",
@@ -111,7 +111,7 @@ export const desertAttractions: Record<string, Attraction> = {
     ],
     planning: [
       "Rockfall and flash-flood restrictions can change with little warning.",
-      "Bring water, closed shoes and sun protection; water in the canyon is not drinking water.",
+      "Bring water, closed shoes and sun protection, water in the canyon is not drinking water.",
       "Do not enter closed trail sections or cross barricades.",
       "Pair this with a Dead Sea stop only after confirming the reserve will be open.",
     ],
