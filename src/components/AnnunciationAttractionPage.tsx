@@ -9,17 +9,17 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { annunciationSite } from "@/data/annunciationSite";
 import nazarethPhoto from "@/assets/guides/2026-10/basilica-of-the-annunciation.webp";
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Basilica%20of%20the%20Annunciation%2C%20Nazareth%2C%20Israel&hl=en&z=16&t=m&output=embed",
+  "https://maps.google.com/maps?q=Basilica%20of%20the%20Annunciation%2C%20Nazareth%2C%20Israel&hl=en&z=16&t=m&output=embed";
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Basilica%20of%20the%20Annunciation%2C%20Nazareth%2C%20Israel&hl=en",
+  "https://www.google.com/maps/search/?api=1&query=Basilica%20of%20the%20Annunciation%2C%20Nazareth%2C%20Israel&hl=en";
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Basilica%20of%20the%20Annunciation%2C%20Nazareth%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Basilica%20of%20the%20Annunciation%2C%20Nazareth%2C%20Israel&travelmode=driving";
 
 export const annunciationDestinationContent: AttractionDestinationContent = {
   path: "/attractions/basilica-of-the-annunciation/",
@@ -459,7 +459,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       <p>
         According to Luke 1:26–38, the angel Gabriel announced to Mary in Nazareth that she would
         bear Jesus. Catholic tradition venerates the grotto beneath the basilica as the place of
-        this event. The Gospel does not identify the precise cave, the association belongs to the
+        this event. The Gospel does not identify the precise cave. The association belongs to the
         Christian history of the site.
       </p>
       <p>
@@ -675,7 +675,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       note: "Parish contact information and scheduled Masses.",
     },
   ],
-},
+};
 
 export function AnnunciationAttractionPage() {
   return <AttractionDestinationPage content={annunciationDestinationContent} />;
