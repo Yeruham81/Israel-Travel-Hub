@@ -8,7 +8,7 @@ import {
   AttractionDestinationPage,
   AttractionHighlight,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { ramonCraterSite } from "@/data/ramonCraterSite";
 import camelHillPhoto from "@/assets/negev/ramon-camel-hill.webp";
 import widePhoto from "@/assets/negev/ramon-wide.webp";
@@ -24,13 +24,13 @@ const minsaraPhoto = "/images/attractions/ramon-haminsara-columns.webp";
 const sandRatPhoto = "/images/attractions/hai-ramon-fat-sand-rat.webp";
 const starsPhoto = "/images/attractions/ramon-stargazing.webp";
 const centerDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Makhtesh%20Ramon%20Visitors%20Center%2C%20Mitzpe%20Ramon%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Makhtesh%20Ramon%20Visitors%20Center%2C%20Mitzpe%20Ramon%2C%20Israel&travelmode=driving",
 const minsaraDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=HaMinsara%2C%20Makhtesh%20Ramon%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=HaMinsara%2C%20Makhtesh%20Ramon%2C%20Israel&travelmode=driving",
 const colorsDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Ramon%20Colors%20National%20Park%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Ramon%20Colors%20National%20Park%2C%20Israel&travelmode=driving",
 const mapEmbed =
-  "https://maps.google.com/maps?q=Makhtesh%20Ramon%2C%20Israel&hl=en&z=10&t=m&output=embed";
+  "https://maps.google.com/maps?q=Makhtesh%20Ramon%2C%20Israel&hl=en&z=10&t=m&output=embed",
 const mapLarger = "https://www.google.com/maps/search/?api=1&query=Makhtesh%20Ramon%2C%20Israel";
 
 export const ramonCraterDestinationContent: AttractionDestinationContent = {
@@ -171,7 +171,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         </p>
         <p>
           The park is open from sunrise to sunset. Respect temporary restoration signs and stay out
-          of the water-filled quarry pits; no drinking water is available on the route.{" "}
+          of the water-filled quarry pits, no drinking water is available on the route.{" "}
           <a
             href={official.colors}
             target="_blank"
@@ -407,7 +407,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>Facilities:</strong> Restrooms, information and services are available at the
-            visitor center; do not expect water or toilets at every desert stop.
+            visitor center, do not expect water or toilets at every desert stop.
           </li>
           <li>
             <strong>Wildlife:</strong> Observe ibex from a distance and never feed them.
@@ -440,7 +440,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Mitzpe Ramon sits on <strong>Route 40, south of Be'er Sheva</strong>. The crater rim is
-        beside the town; HaMinsara, Ramon Colors and some trailheads are farther along or off the
+        beside the town, HaMinsara, Ramon Colors and some trailheads are farther along or off the
         road. Save your destination on Google Maps before setting out.
       </p>
       <div className="grid gap-3 sm:grid-cols-3" data-testid="ramon-three-stops">
@@ -796,7 +796,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
   ],
-};
+},
 
 export function RamonCraterAttractionPage() {
   return <AttractionDestinationPage content={ramonCraterDestinationContent} />;
