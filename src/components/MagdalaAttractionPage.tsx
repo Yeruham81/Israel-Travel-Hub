@@ -9,7 +9,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { magdalaSite } from "@/data/magdalaSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
@@ -17,11 +17,11 @@ const visit = magdalaSite.visit;
 const sources = magdalaSite.sources;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Magdala%20Archaeological%20Park%2C%20Migdal%2C%20Israel&hl=en&z=15&t=m&output=embed";
+  "https://maps.google.com/maps?q=Magdala%20Archaeological%20Park%2C%20Migdal%2C%20Israel&hl=en&z=15&t=m&output=embed",
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Magdala%20Archaeological%20Park%2C%20Migdal%2C%20Israel&hl=en";
+  "https://www.google.com/maps/search/?api=1&query=Magdala%20Archaeological%20Park%2C%20Migdal%2C%20Israel&hl=en",
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Magdala%20Archaeological%20Park%2C%20Migdal%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Magdala%20Archaeological%20Park%2C%20Migdal%2C%20Israel&travelmode=driving",
 
 export const magdalaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/magdala/",
@@ -164,7 +164,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
             </div>
           </dl>
           <p className="mt-2 text-sm">
-            Both are normally open daily. On 24 December, visiting hours are 08:00–12:00; the site
+            Both are normally open daily. On 24 December, visiting hours are 08:00–12:00, the site
             is closed on Christmas Day (25 December) and Yom Kippur. Access during religious
             services may vary.
           </p>
@@ -635,7 +635,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
       note: "24 December morning hours and closures on Christmas Day and Yom Kippur.",
     },
   ],
-};
+},
 
 export function MagdalaAttractionPage() {
   return <AttractionDestinationPage content={magdalaDestinationContent} />;
