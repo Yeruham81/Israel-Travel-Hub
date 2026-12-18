@@ -637,7 +637,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Arrange a drop-off near Lion's Gate or another suitable road approach. For a visit
-            ending near the Holy Sepulchre, plan pickup near Jaffa Gate or New Gate;{" "}
+            ending near the Holy Sepulchre, plan pickup near Jaffa Gate or New Gate.{" "}
             <a href="#contact" className={inlineLink}>
               contact me
             </a>{" "}
