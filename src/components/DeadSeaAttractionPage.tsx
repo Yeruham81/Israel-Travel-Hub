@@ -138,7 +138,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       </AttractionHighlight>
       <AttractionPracticalTip>
         Bring water shoes, a towel and plenty of drinking water. A small cut or freshly shaved skin
-        can sting surprisingly strongly in the salty water, rinse off after your float.
+        can sting surprisingly strongly in the salty water; rinse off after your float.
       </AttractionPracticalTip>
       <AttractionHighlight title="Dead Sea mud and mineral treatments">
         <p>
@@ -382,7 +382,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
               <Link to="/attractions/masada/" className={inlineLink}>
                 Masada
               </Link>{" "}
-              in the cooler morning hours, allow two to three hours for the plateau.
+              in the cooler morning hours; allow two to three hours for the plateau.
             </li>
             <li>
               Continue to Ein Bokek for a late-morning or afternoon beach stop within supervised
@@ -400,7 +400,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         For a comfortable day, choose <strong>two principal stops</strong>, usually Masada and the
-        beach. If you also want to hike in Ein Gedi, check its current route access and start early,
+        beach. If you also want to hike in Ein Gedi, check its current route access and start early;
         the reserve may limit entry after floods.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
