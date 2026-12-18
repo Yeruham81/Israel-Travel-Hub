@@ -7,7 +7,7 @@ import {
   AttractionContentImage,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { jaffaSite } from "@/data/jaffaSite";
 import { JaffaAttractionsMap } from "@/components/JaffaAttractionsMap";
 import { ExternalTourCard } from "@/components/TourCatalog";
@@ -27,19 +27,19 @@ const photos = {
   museum: "/images/attractions/jaffa-ilana-goor-museum.webp",
   nalagaat: "/images/attractions/jaffa-nalagaat-center.webp",
   food: "/images/attractions/jaffa-food.webp",
-} as const;
+} as const,
 const clockDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking";
+  "https://www.google.com/maps/dir/?api=1&destination=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking",
 /** Three ordered waypoints per route work on both mobile and desktop Google Maps. */
 const shortWalkMapUrl =
-  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel&destination=Jaffa%20Port%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking&waypoints=HaPisga%20Garden%2C%20Old%20Jaffa%2C%20Israel%7CKedumim%20Square%2C%20Tel%20Aviv-Yafo%2C%20Israel%7CMazal%20Dagim%20Street%2C%20Old%20Jaffa%2C%20Israel";
+  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel&destination=Jaffa%20Port%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking&waypoints=HaPisga%20Garden%2C%20Old%20Jaffa%2C%20Israel%7CKedumim%20Square%2C%20Tel%20Aviv-Yafo%2C%20Israel%7CMazal%20Dagim%20Street%2C%20Old%20Jaffa%2C%20Israel",
 const halfDayWalkMapUrl =
-  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Flea%20Market%2C%20Tel%20Aviv-Yafo%2C%20Israel&destination=Jaffa%20Port%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking&waypoints=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel%7CHaPisga%20Garden%2C%20Old%20Jaffa%2C%20Israel%7CKedumim%20Square%2C%20Tel%20Aviv-Yafo%2C%20Israel";
+  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Flea%20Market%2C%20Tel%20Aviv-Yafo%2C%20Israel&destination=Jaffa%20Port%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking&waypoints=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel%7CHaPisga%20Garden%2C%20Old%20Jaffa%2C%20Israel%7CKedumim%20Square%2C%20Tel%20Aviv-Yafo%2C%20Israel",
 const gentleWalkMapUrl =
-  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Port%2C%20Tel%20Aviv-Yafo%2C%20Israel&destination=Jaffa%20Flea%20Market%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking&waypoints=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel";
+  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Port%2C%20Tel%20Aviv-Yafo%2C%20Israel&destination=Jaffa%20Flea%20Market%2C%20Tel%20Aviv-Yafo%2C%20Israel&travelmode=walking&waypoints=Jaffa%20Clock%20Tower%2C%20Tel%20Aviv-Yafo%2C%20Israel",
 const jaffaTours = ["old-jaffa-walk", "tel-aviv-jaffa-small-group", "jaffa-carmel-walk"].map((id) =>
   tourProducts.find((tour) => tour.id === id)!,
-);
+),
 
 export const jaffaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/jaffa/",
@@ -154,7 +154,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
       >
         <p>
           The hilltop square sits beside galleries, historic lanes and sea-facing viewpoints. The
-          Visitors Center beneath it has presented Jaffa's archaeological history; check the{" "}
+          Visitors Center beneath it has presented Jaffa's archaeological history, check the{" "}
           <a
             href={official.oldJaffa}
             target="_blank"
@@ -173,7 +173,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
       >
         <p>
           St. Peter's Church is a Franciscan landmark associated with Christian traditions about
-          Peter in Joppa. It is an active church; dress respectfully and check{" "}
+          Peter in Joppa. It is an active church, dress respectfully and check{" "}
           <a
             href={official.church}
             target="_blank"
@@ -199,7 +199,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           between the busier squares.
         </p>
         <p>
-          Explore several adjoining lanes to discover the artists’ quarter; comfortable shoes help
+          Explore several adjoining lanes to discover the artists’ quarter, comfortable shoes help
           on steps and uneven historic paving.
         </p>
       </AttractionHighlight>
@@ -444,7 +444,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         >
           official Old Jaffa walking map (Hebrew PDF)
         </a>
-        ; the city also offers a{" "}
+        , the city also offers a{" "}
         <a
           href={official.municipalWalkingMap}
           target="_blank"
@@ -539,7 +539,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 Jaffa Flea Market
               </th>
               <td className="px-3 py-3 align-top">
-                Sun–Thu 09:00–17:00; Fri 09:00–14:00; stalls closed Saturday
+                Sun–Thu 09:00–17:00, Fri 09:00–14:00, stalls closed Saturday
               </td>
               <td className="px-3 py-3 align-top">Free to browse</td>
               <td className="px-3 py-3 align-top">
@@ -551,7 +551,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 >
                   Market information
                 </a>
-                ; cafés may differ
+                , cafés may differ
               </td>
             </tr>
             <tr className="border-b">
@@ -642,7 +642,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 Jaffa tourist information center
               </th>
               <td className="px-3 py-3 align-top">
-                Sun–Thu 09:00–17:30; Fri 09:00–16:00; Sat 10:00–16:00
+                Sun–Thu 09:00–17:30, Fri 09:00–16:00, Sat 10:00–16:00
               </td>
               <td className="px-3 py-3 align-top">Free visitor information</td>
               <td className="px-3 py-3 align-top">
@@ -759,7 +759,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
               </a>{" "}
               provides free buses on selected routes. The city lists lines 706 and 718 serving the
               flea-market area and other Jaffa stops. Check the current stops and operating days
-              before travelling; this is separate from the Red Line light rail.
+              before travelling, this is separate from the Red Line light rail.
             </p>
           </article>
           <article className="rounded-xl border bg-card p-4">
@@ -1146,7 +1146,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
     { label: "Na Laga'at - performances and experiences", url: official.nalagaat },
     { label: "DAN KAL - Red Line information", url: official.transit },
   ],
-};
+},
 
 export function JaffaAttractionPage() {
   return <AttractionDestinationPage content={jaffaDestinationContent} />;
