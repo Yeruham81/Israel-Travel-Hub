@@ -596,7 +596,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Can I visit Mount Zion on Sunday?",
-      a: "Yes. The Cenacle and David's Tomb have separate arrangements; Dormition Abbey welcomes sightseeing visitors from 11:30, while St Peter in Gallicantu is normally closed.",
+      a: "Yes. The Cenacle and David's Tomb have separate arrangements, Dormition Abbey welcomes sightseeing visitors from 11:30, while St Peter in Gallicantu is normally closed.",
     },
     {
       q: "Can I visit Oskar Schindler's grave?",
@@ -727,8 +727,8 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
     { label: "Viator - Jerusalem Highlights from Tel Aviv", url: mountZionTours[1].sourceUrl },
     { label: "Viator - Jerusalem Classic Tour", url: mountZionTours[2].sourceUrl },
   ],
-},
+};
 
 export function MountZionAttractionPage() {
-  return <AttractionDestinationPage content={mountZionDestinationContent} />,
+  return <AttractionDestinationPage content={mountZionDestinationContent} />;
 }
