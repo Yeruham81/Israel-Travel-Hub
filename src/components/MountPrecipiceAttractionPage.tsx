@@ -203,8 +203,8 @@ export const mountPrecipiceDestinationContent: AttractionDestinationContent = {
             others, exposed areas can be windy.
           </li>
           <li>
-            <strong>Footwear:</strong> Comfortable walking shoes are enough for the paved lookout;
-            choose sturdier shoes for unpaved trails.
+            <strong>Footwear:</strong> Comfortable walking shoes are enough for the paved lookout.
+            Choose sturdier shoes for unpaved trails.
           </li>
           <li>
             <strong>Facilities:</strong> Bring drinking water for your visit to the lookout.
