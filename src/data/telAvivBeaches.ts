@@ -137,7 +137,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     },
     bestFor: "Gender-separated bathing",
     summary:
-      "The city's designated religious bathing beach. During the official bathing season, women's bathing days are Sunday, Tuesday and Thursday, and men's bathing days are Monday, Wednesday and Friday.",
+      "The city's designated religious bathing beach. During the official bathing season, women's bathing days are Sunday · Tuesday · Thursday, and men's bathing days are Monday · Wednesday · Friday.",
     tip: "Facilities include a playground, kiosk, lockers and accessible shade shelters.",
     access: "Northern promenade, near the Nordau street area.",
     accessShort: "Near Nordau Street",
