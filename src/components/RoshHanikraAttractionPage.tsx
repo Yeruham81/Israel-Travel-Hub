@@ -234,7 +234,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
             >
               combined ticket with Old Akko
             </a>
-            . Akko entry can be used separately within seven days of purchase; Rosh Hanikra
+            . Akko entry can be used separately within seven days of purchase, Rosh Hanikra
             admission is for the selected visit day.
           </p>
           <p className="mt-3 text-sm">
