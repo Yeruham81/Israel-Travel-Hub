@@ -46,19 +46,19 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "60–90 minutes",
-      note: "Cable car, grottoes and viewpoint; excluding travel",
+      note: "Cable car, grottoes and viewpoint, excluding travel",
     },
     {
       icon: "admission",
       label: "Entry",
       value: "₪47 adult",
-      note: "Reduced admission ₪39; child with disability ₪29",
+      note: "Reduced admission ₪39, child with disability ₪29",
     },
     {
       icon: "hours",
       label: "Open daily",
       value: "Last entry 16:00 / 18:00",
-      note: "Autumn–winter / summer; closes one hour later",
+      note: "Autumn–winter / summer, closes one hour later",
     },
     {
       icon: "highlights",
@@ -234,7 +234,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
             >
               combined ticket with Old Akko
             </a>
-            . Akko entry can be used separately within seven days of purchase; Rosh Hanikra
+            . Akko entry can be used separately within seven days of purchase, Rosh Hanikra
             admission is for the selected visit day.
           </p>
           <p className="mt-3 text-sm">
@@ -440,7 +440,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
       <p>
         During the Second World War, military engineers carved railway tunnels through the cliffs
         for the <strong>Haifa–Beirut–Tripoli railway</strong>. The line connected ports and military
-        routes along the eastern Mediterranean; the connection across the border was interrupted in
+        routes along the eastern Mediterranean, the connection across the border was interrupted in
         the events surrounding 1948.
       </p>
       <p>
@@ -477,7 +477,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
               Explore northern coastal tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Compare Akko and Haifa itineraries; check which ones also visit Rosh Hanikra.
+              Compare Akko and Haifa itineraries, check which ones also visit Rosh Hanikra.
             </p>
             <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
               Explore tours <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -646,8 +646,8 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
       note: "Background on the railway tunnels and their wartime construction.",
     },
   ],
-};
+},
 
 export function RoshHanikraAttractionPage() {
-  return <AttractionDestinationPage content={roshHanikraDestinationContent} />;
+  return <AttractionDestinationPage content={roshHanikraDestinationContent} />,
 }
