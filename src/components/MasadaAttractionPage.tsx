@@ -56,7 +56,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "2–3 hours",
-      note: "On the plateau; extra time for hiking or the museum",
+      note: "On the plateau, extra time for hiking or the museum",
     },
     {
       icon: "admission",
@@ -68,7 +68,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Park hours",
       value: "From 08:00",
-      note: "Seasonal closing; hiking can begin earlier",
+      note: "Seasonal closing, hiking can begin earlier",
     },
     {
       icon: "highlights",
@@ -344,7 +344,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         </div>
         <p className="mt-3 text-sm leading-relaxed sm:text-base">
           For example, regular adult entry plus a return cable-car ticket comes to{" "}
-          <strong>₪91</strong>; child entry plus return cable car comes to <strong>₪53</strong>.
+          <strong>₪91</strong>, child entry plus return cable car comes to <strong>₪53</strong>.
         </p>
         <a
           href={official.cableCar}
@@ -357,7 +357,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         <strong>Heat restrictions can change your hike.</strong> On very hot days the park may limit
-        the Snake Path much earlier than normal opening hours; during extreme summer heat, it can
+        the Snake Path much earlier than normal opening hours, during extreme summer heat, it can
         close for ascent at 07:00 and descent at 08:00. Check the official{" "}
         <a
           href={official.snakePath}
@@ -383,7 +383,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
             in your ticket.
           </li>
           <li>
-            <strong>Museum hours:</strong> Sunday–Thursday and Saturday, 08:30–15:30; Friday and
+            <strong>Museum hours:</strong> Sunday–Thursday and Saturday, 08:30–15:30, Friday and
             holiday eves, 08:30–14:30, subject to special closures. Reserve in advance.
           </li>
           <li>
@@ -393,7 +393,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>What to bring:</strong> Water, hat, sun protection and sturdy shoes. Shade is
-            limited on the plateau; sudden desert flooding can also affect roads and trails.
+            limited on the plateau, sudden desert flooding can also affect roads and trails.
           </li>
           <li>
             <strong>Facilities:</strong> The eastern visitor complex has parking, restrooms, food
@@ -676,7 +676,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         After the Jewish revolt against Rome began in 66 CE, rebels occupied the mountaintop. Roman
         forces eventually laid siege to Masada, building a ring of camps and a ramp against the
         western side. The events of the final siege are known largely from the first-century
-        historian Josephus; not every part of his account can be independently verified
+        historian Josephus, not every part of his account can be independently verified
         archaeologically.
       </p>
       <p>
@@ -757,15 +757,15 @@ export const masadaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is the cable car included in the admission ticket?",
-      a: "No. Park entrance and cable-car tickets are priced separately; make sure your reservation or tour package specifies both.",
+      a: "No. Park entrance and cable-car tickets are priced separately, make sure your reservation or tour package specifies both.",
     },
     {
       q: "Which Masada entrance should I use?",
-      a: "Masada East serves the cable car, Snake Path and museum; Masada West serves the Roman Ramp and night show. Check the directions for your chosen entrance in the How to get there section.",
+      a: "Masada East serves the cable car, Snake Path and museum, Masada West serves the Roman Ramp and night show. Check the directions for your chosen entrance in the How to get there section.",
     },
     {
       q: "Can I see sunrise at Masada using the cable car?",
-      a: "The Snake Path can open before dawn, subject to weather restrictions. Regular cable-car hours start later; special sunrise cable-car departures run only on selected dates and require booking.",
+      a: "The Snake Path can open before dawn, subject to weather restrictions. Regular cable-car hours start later, special sunrise cable-car departures run only on selected dates and require booking.",
     },
     {
       q: "How difficult is the Snake Path?",
@@ -896,8 +896,8 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       note: "Differences between the eastern and western entrances.",
     },
   ],
-};
+},
 
 export function MasadaAttractionPage() {
-  return <AttractionDestinationPage content={masadaDestinationContent} />;
+  return <AttractionDestinationPage content={masadaDestinationContent} />,
 }
