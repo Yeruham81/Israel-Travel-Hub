@@ -171,7 +171,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "1–2 days",
-      note: "Half a day for a beach; longer to explore the lake",
+      note: "Half a day for a beach, longer to explore the lake",
     },
     {
       icon: "admission",
@@ -551,7 +551,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
         <Link to="/attractions/tabgha/" className={inlineLink}>
           Tabgha
         </Link>{" "}
-        guides; the lake itself also rewards time simply spent enjoying the setting.
+        guides, the lake itself also rewards time simply spent enjoying the setting.
       </p>
     </div>
   ),
@@ -559,7 +559,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-3">
       <p>
         These existing Viator and GetYourGuide partner tours offer organised ways to explore parts
-        of the Galilee from Jerusalem or Tel Aviv. Tour itineraries vary; check whether your chosen
+        of the Galilee from Jerusalem or Tel Aviv. Tour itineraries vary, check whether your chosen
         tour includes a boat ride, swimming or a Jordan River baptism ceremony.
       </p>
       <SeaOfGalileeTourCards />
@@ -705,8 +705,8 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     { label: "Israel Nature and Parks Authority - Arbel National Park", url: sources.arbel },
     { label: "Egged - official bus and route planning", url: sources.egged },
   ],
-};
+},
 
 export function SeaOfGalileeAttractionPage() {
-  return <AttractionDestinationPage content={seaOfGalileeDestinationContent} />;
+  return <AttractionDestinationPage content={seaOfGalileeDestinationContent} />,
 }
