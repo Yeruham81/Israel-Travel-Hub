@@ -155,7 +155,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <p>
           The walk traditionally begins at the former Antonia area near{" "}
           <strong>Al-Umariyya School</strong>, where Station I recalls Jesus being condemned to
-          death. The school is in use; pilgrims generally start at the street outside, depending on
+          death. The school is in use, pilgrims generally start at the street outside, depending on
           local access.
         </p>
         <p>
@@ -502,11 +502,11 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
                 Terra Sancta Museum
               </th>
               <td className="px-3 py-3 align-top">
-                Tue–Sun 09:00–18:00 summer / 09:00–17:00 winter; Mon 14:00–18:00 summer /
+                Tue–Sun 09:00–18:00 summer / 09:00–17:00 winter, Mon 14:00–18:00 summer /
                 14:00–17:00 winter. Last admission 30 minutes before closing.
               </td>
               <td className="px-3 py-3 align-top">
-                ₪30 Via Dolorosa Experience; ₪40 museum tour; ₪50 combined ticket (standard
+                ₪30 Via Dolorosa Experience, ₪40 museum tour, ₪50 combined ticket (standard
                 admission)
               </td>
               <td className="px-3 py-3 align-top">
@@ -637,7 +637,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             Arrange a drop-off near Lion's Gate or another suitable road approach. For a visit
-            ending near the Holy Sepulchre, plan pickup near Jaffa Gate or New Gate;{" "}
+            ending near the Holy Sepulchre, plan pickup near Jaffa Gate or New Gate.{" "}
             <a href="#contact" className={inlineLink}>
               contact me
             </a>{" "}
@@ -757,7 +757,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Which gate is best for the Via Dolorosa?",
-      a: "Lion's Gate is a convenient approach to the early stations. Damascus Gate offers access through the Muslim Quarter; Jaffa Gate or New Gate work well when finishing near the Holy Sepulchre.",
+      a: "Lion's Gate is a convenient approach to the early stations. Damascus Gate offers access through the Muslim Quarter, Jaffa Gate or New Gate work well when finishing near the Holy Sepulchre.",
     },
     {
       q: "Can I follow the Via Dolorosa with a wheelchair or stroller?",

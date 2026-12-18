@@ -12,7 +12,7 @@ export const shoreDestinationRows: Record<ShorePortId, readonly (readonly string
     [
       "Nazareth & Galilee",
       "Christian heritage & lakeside sites",
-      "About 40 km to Nazareth; 62 km direct to Tiberias",
+      "About 40 km to Nazareth, 62 km direct to Tiberias",
       "Full day",
     ],
     ["Tel Aviv & Jaffa", "City, markets and waterfront", "About 95 km · 1.25–1.75 hr", "Full day"],

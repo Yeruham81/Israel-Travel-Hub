@@ -45,7 +45,7 @@ export const topTenExperiences: TopTenExperience[] = [
     practical:
       "Different stretches suit families, swimming, beach sports and walking. Look for the current bathing-season signs and lifeguard flags before entering the sea, and remember that a waterfront walk needs no swimming conditions.",
     gettingThere:
-      "Tel Aviv's beachfront is walkable from many central hotels; buses, taxis and cycling routes connect other neighbourhoods. Old Jaffa is farther south along the promenade.",
+      "Tel Aviv's beachfront is walkable from many central hotels. Buses, taxis and cycling routes connect other neighbourhoods. Old Jaffa is farther south along the promenade.",
     tip: "For a first visit, I would start around Gordon or Frishman and save Jaffa for a separate walk towards sunset.",
     mapRegion: "tel-aviv",
     mapLinks: [
@@ -70,7 +70,7 @@ export const topTenExperiences: TopTenExperience[] = [
     tagline: "Historic streets, sacred places and neighbourhoods",
     region: "Jerusalem",
     bestFor: "Heritage, faith & city walking",
-    visitTime: "A full day; ideally longer",
+    visitTime: "A full day, ideally longer",
     visitStyle: "City & heritage",
     description:
       "The Old City is one of the most memorable places to explore in Israel. Take time for its quarters, gates, market lanes and places of worship, then include a neighbourhood or museum that speaks to your interests. Jerusalem rewards an unhurried visit.",
@@ -103,7 +103,7 @@ export const topTenExperiences: TopTenExperience[] = [
       "Mahane Yehuda in Jerusalem and Carmel Market in Tel Aviv are useful starting points. Produce stalls, cafés and evening venues have different hours. Ask about ingredients, allergens, portion sizes and prices before ordering.",
     gettingThere:
       "Both markets are accessible from central city neighbourhoods by walking and public transport. I recommend exploring one market and the surrounding streets in a single outing.",
-    tip: "Choose three or four things you genuinely want to taste; leave room for a bakery or dessert and enjoy the neighbourhood between stops.",
+    tip: "Choose three or four things you genuinely want to taste. Leave room for a bakery or dessert and enjoy the neighbourhood between stops.",
     mapRegion: "tel-aviv",
     mapLinks: [
       { label: "Carmel Market", query: "Carmel Market, Tel Aviv-Yafo, Israel" },
@@ -155,7 +155,7 @@ export const topTenExperiences: TopTenExperience[] = [
     description:
       "Masada's archaeological remains and sweeping views over the Judean Desert make it a compelling experience. Take time to explore the plateau, learn about Masada's history and enjoy the desert views.",
     practical:
-      "The eastern entrance has a cable car; hiking options depend on the trail, the chosen entrance and the weather. Extreme heat can affect trail access. Check the Israel Nature and Parks Authority's current route notices, reservations and last entry before travelling.",
+      "The eastern entrance has a cable car. Hiking options depend on the trail, the chosen entrance and the weather. Extreme heat can affect trail access. Check the Israel Nature and Parks Authority's current route notices, reservations and last entry before travelling.",
     gettingThere:
       "Most visitors come by car, organised tour or arranged transfer from Jerusalem or the Dead Sea. The western Roman Ramp entrance is reached by a different road from the eastern cable-car entrance.",
     tip: "I would decide between the cable car and walking only after checking the actual weather and trail status for your day.",
@@ -219,14 +219,14 @@ export const topTenExperiences: TopTenExperience[] = [
     tagline: "Garden terraces, city views and a coastal setting",
     region: "Haifa",
     bestFor: "Gardens, architecture & viewpoints",
-    visitTime: "2–4 hours; more for Haifa",
+    visitTime: "2–4 hours, more for Haifa",
     visitStyle: "Gardens & city",
     description:
       "The Bahá'í Gardens are a striking feature of Haifa's hillside. Enjoy the views from the permitted public areas, then explore the German Colony, a museum or the waterfront for a fuller sense of the city.",
     practical:
       "Public viewpoints, self-guided visitor areas and guided tours have different access arrangements. The gardens are a religious site, and guided visits require advance reservations. Check the official visitor site for your chosen entrance, current access and dress expectations.",
     gettingThere:
-      "Haifa is reachable by mainline rail. The gardens are spread over a steep hillside; choose the entrance and onward transport before setting off on foot.",
+      "Haifa is reachable by mainline rail. The gardens are spread over a steep hillside. Choose the entrance and onward transport before setting off on foot.",
     tip: "I would pair one garden viewpoint or booked tour with a walk through the German Colony. Access to the terraces follows the garden's visitor arrangements.",
     mapRegion: "haifa",
     mapLinks: [{ label: "Bahá'í Gardens", query: "Bahai Gardens, Haifa, Israel" }],
@@ -443,7 +443,7 @@ export const topTenSuggestedRoutes = [
 export const topTenFaqs = [
   {
     q: "Which experiences should I choose for my first visit to Israel?",
-    a: "I would prioritise Jerusalem, time on the Mediterranean coast and one regional excursion that matches your interests. If history appeals most, consider Masada; if you prefer nature or relaxation, think about a Dead Sea beach or the Galilee.",
+    a: "I would prioritise Jerusalem, time on the Mediterranean coast and one regional excursion that matches your interests. If history appeals most, consider Masada. If you prefer nature or relaxation, think about a Dead Sea beach or the Galilee.",
   },
   {
     q: "How many days do I need to experience Israel?",

@@ -31,7 +31,7 @@ export const haifaMuseumAreas: { id: HaifaMuseumArea; name: string; intro: strin
     id: "downtown",
     name: "Downtown, Wadi Nisnas & German Colony",
     intro:
-      "Combine the City Museum and Haifa Museum of Art in a visit to downtown Haifa. The Railway Museum is farther east at historic Haifa East station; check the route before combining all three.",
+      "Combine the City Museum and Haifa Museum of Art in a visit to downtown Haifa. The Railway Museum is farther east at historic Haifa East station. Check the route before combining all three.",
   },
   {
     id: "hadar",
@@ -64,9 +64,9 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Changing art exhibitions and Israeli culture",
     duration: "1–2 hours",
     priceNis: 40,
-    admission: "Adult ₪40 on the municipal price list; concessions and combined passes vary.",
-    openingDays: "Sun, Tue–Wed, Sat 10:00–16:00; Thu 10:00–18:00; Fri 10:00–14:00. Mon closed.",
-    booking: "General visits usually do not require booking; check current exhibitions.",
+    admission: "Adult ₪40 on the municipal price list. Concessions and combined passes vary.",
+    openingDays: "Sun, Tue–Wed, Sat 10:00–16:00, Thu 10:00–18:00, Fri 10:00–14:00. Mon closed.",
+    booking: "General visits usually do not require booking. Check current exhibitions.",
     intro:
       "Haifa's principal contemporary-art museum presents changing Israeli and international exhibitions in a historic building at the meeting point of Hadar and Wadi Nisnas. The displays vary, so I would check what's on before choosing a visit.",
     highlights: [
@@ -88,18 +88,18 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Haifa's communities, urban history and the German Colony",
     duration: "45–90 minutes",
     priceNis: 30,
-    admission: "Adult ₪30 on the municipal price list; check exhibition and ticket availability.",
+    admission: "Adult ₪30 on the municipal price list. Check exhibition and ticket availability.",
     openingDays:
-      "Usually Sun, Tue–Wed, Sat 10:00–16:00; Thu 10:00–18:00; Fri 10:00–14:00. Mon closed, but may close for exhibition installation.",
+      "Usually Sun, Tue–Wed, Sat 10:00–16:00, Thu 10:00–18:00, Fri 10:00–14:00. Mon closed, but the museum may also close for exhibition installation.",
     booking:
-      "Check that an exhibition is open before travelling; temporary changeovers can close the building.",
+      "Check that an exhibition is open before travelling. Temporary changeovers can close the building.",
     intro:
       "The City Museum occupies a restored Templer-era building in the German Colony. Its exhibitions explore Haifa's diverse communities and the city's changing character.",
     highlights: [
       "Changing exhibitions about the city's architecture, people and social history.",
       "A convenient pairing with Ben Gurion Avenue and views towards the Bahá'í terraces.",
     ],
-    tip: "Make this part of a German Colony walk; the museum sometimes closes between exhibitions, so check the day's programme before setting out.",
+    tip: "Make this part of a German Colony walk. The museum sometimes closes between exhibitions, so check the day's programme before setting out.",
     url: "https://www.hcm.org.il/eng",
     featured: false,
   },
@@ -115,7 +115,7 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     duration: "1–1.5 hours",
     admission: "Check the current Israel Railways museum tariff and concession rates.",
     openingDays:
-      "Usually Sun–Thu during daytime hours; closed on weekends. Confirm the live museum timetable.",
+      "Usually open Sun–Thu during daytime hours and closed on weekends. Confirm the live museum timetable.",
     booking: "Confirm opening, last admission and any group requirements with Israel Railways.",
     intro:
       "Inside the historic Haifa East station complex, the Railway Museum traces rail travel from Ottoman and British Mandate lines to the modern railway system. Its surviving locomotives and carriages are the main draw.",
@@ -141,9 +141,9 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Families, experiments and interactive discovery",
     duration: "2.5–4 hours",
     admission:
-      "Admission varies by date and eligibility; children under 5 enter free with an advance-issued ticket.",
+      "Admission varies by date and eligibility. Children under 5 enter free with an advance-issued ticket.",
     openingDays:
-      "Changes by date, season and school holidays; use the official live opening calendar.",
+      "Opening times change by date, season and school holidays. Use the official live opening calendar.",
     booking: "Book a dated admission ticket online in advance to secure your preferred visit.",
     intro:
       "MadaTech fills the historic Technion campus with interactive exhibitions, science demonstrations and outdoor installations. It's an excellent choice for families and anyone interested in science.",
@@ -172,7 +172,7 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     admission:
       "General admission is free. Workshops and special activities may incur additional charges.",
     openingDays:
-      "Usually Sun, Tue–Wed 10:00–16:00; Thu 10:00–18:00; Fri 10:00–14:00. Mon and Sat closed.",
+      "Usually Sun, Tue–Wed 10:00–16:00, Thu 10:00–18:00 and Fri 10:00–14:00. Mon and Sat closed.",
     booking: "Check the exhibition programme and access arrangements.",
     intro:
       "Housed in artist Hermann Struck's former home, this smaller museum introduces his printmaking work, personal objects and the artistic world of the early twentieth century. Exhibitions also explore different printmaking techniques.",
@@ -194,10 +194,10 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Japanese prints, crafts and quieter exhibitions",
     duration: "1–1.5 hours",
     priceNis: 40,
-    admission: "Adult ₪40 on the municipal price list; discounts and combined tickets vary.",
-    openingDays: "Sun, Tue–Wed, Sat 10:00–16:00; Thu 10:00–18:00; Fri 10:00–14:00. Mon closed.",
+    admission: "Adult ₪40 on the municipal price list. Discounts and combined tickets vary.",
+    openingDays: "Sun, Tue–Wed, Sat 10:00–16:00, Thu 10:00–18:00, Fri 10:00–14:00. Mon closed.",
     booking:
-      "General visits usually do not require booking; check workshops and special events separately.",
+      "General visits usually do not require booking. Check workshops and special events separately.",
     intro:
       "A dedicated museum of Japanese art on the Carmel ridge, Tikotin shows prints, ceramics, textiles and other works through changing exhibitions.",
     highlights: [
@@ -218,7 +218,8 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     theme: "Artist's home & Jewish art",
     bestFor: "École de Paris painting and personal collections",
     duration: "45–75 minutes when open",
-    admission: "Closed for renovation; admission will need reconfirmation when it reopens.",
+    admission:
+      "The museum is closed for renovation. Admission will need reconfirmation when it reopens.",
     openingDays: "Temporarily closed for renovation.",
     booking: "Do not plan an interior visit until the operator announces reopening.",
     intro:
@@ -242,10 +243,11 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Ancient Israel, maritime archaeology and art",
     duration: "1.5–2 hours",
     priceNis: 0,
-    admission: "Free general admission; a specialist heritage wing may have separate arrangements.",
+    admission:
+      "General admission is free. A specialist heritage wing may have separate arrangements.",
     openingDays:
-      "Usually Sun, Mon, Wed–Thu 10:00–16:00; Tue to 19:00; Fri 10:00–13:00; Sat 10:00–14:00. Check campus updates.",
-    booking: "General entry is free; confirm access to particular galleries and groups in advance.",
+      "Usually Sun, Mon and Wed–Thu 10:00–16:00, Tue until 19:00, Fri 10:00–13:00 and Sat 10:00–14:00. Check campus updates.",
+    booking: "General entry is free. Confirm access to particular galleries and groups in advance.",
     intro:
       "The Reuben and Edith Hecht Museum is inside the University of Haifa campus. Archaeological finds, ancient crafts, the Ma'agan Michael shipwreck and art galleries make it a rewarding stop for visitors interested in the region's long history.",
     highlights: [
@@ -267,9 +269,9 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Ships, ancient trade and Mediterranean seafaring",
     duration: "1–1.5 hours",
     priceNis: 40,
-    admission: "Adult ₪40 on the municipal price list; combined Haifa Museums tickets may apply.",
-    openingDays: "Sun, Tue–Wed, Sat 10:00–16:00; Thu 10:00–18:00; Fri 10:00–14:00. Mon closed.",
-    booking: "General visitors can normally buy admission; check exhibition availability.",
+    admission: "Adult ₪40 on the municipal price list. Combined Haifa Museums tickets may apply.",
+    openingDays: "Sun, Tue–Wed, Sat 10:00–16:00, Thu 10:00–18:00, Fri 10:00–14:00. Mon closed.",
+    booking: "General visitors can normally buy admission. Check exhibition availability.",
     intro:
       "The National Maritime Museum explores navigation, ancient maritime trade and archaeology through ship models, finds from the sea and historical artefacts. It is a separate institution from the neighbouring immigration and naval museum.",
     highlights: [
@@ -292,7 +294,7 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     duration: "1.5–2 hours",
     priceNis: 20,
     admission: "Adults: ₪20. Reduced admission rates are available.",
-    openingDays: "Sun–Thu 09:00–16:00; Fri and Sat closed.",
+    openingDays: "Sun–Thu 09:00–16:00, closed Fri and Sat.",
     booking: "Contact the museum in advance for tours and current vessel-access arrangements.",
     intro:
       "This Ministry of Defense museum tells the story of clandestine Jewish immigration under the British Mandate and the development of Israel's navy. The ships and submarines are major attractions, though access to interiors can vary.",

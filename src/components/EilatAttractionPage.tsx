@@ -250,7 +250,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <p>
           This protected reef is among Eilat's main snorkeling spots. Marked access points help
           visitors enter the water without trampling coral, and the reserve has beach facilities.
-          Entry is paid; check the current visitor rules, capacity and advance reservation advice on
+          Entry is paid. Check the current visitor rules, capacity and advance reservation advice on
           the {sourcesLink(official.coralReserve, "Israel Nature and Parks Authority website")}.
         </p>
         <p>
@@ -296,7 +296,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           with separate requirements and reservations.
         </p>
         <p>
-          Dolphin sightings are <strong>not guaranteed</strong>; the animals are free to approach or
+          Dolphin sightings are <strong>not guaranteed</strong>, the animals are free to approach or
           stay away. Consult the{" "}
           {sourcesLink(official.dolphinReef, "official Dolphin Reef visit information")} and the{" "}
           {sourcesLink(official.dolphinSwim, "activity rules")} before booking. Guided snorkeling is
@@ -389,7 +389,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         ))}
       </div>
       <AttractionPracticalTip>
-        Look for a designated bathing beach with an operating lifeguard station; beach cafés and
+        Look for a designated bathing beach with an operating lifeguard station, beach cafés and
         deck chairs are separate facilities. Check for an active lifeguard and follow the flags and
         on-site signs before swimming.
       </AttractionPracticalTip>
@@ -429,7 +429,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
       >
         <p>
           Timna is a desert landscape of sandstone formations, archaeological copper-mining sites
-          and dramatic viewpoints, a short drive north of the city. The park is extensive; many
+          and dramatic viewpoints, a short drive north of the city. The park is extensive, many
           visitors combine short walks with drives between its main sites.
         </p>
         <p>
@@ -449,7 +449,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
       >
         <p>
           The Red Canyon is a short but dramatic sandstone gorge outside the city, reached via Road
-          12. Some marked routes involve narrow passages, steps or ladders; they are not suitable
+          12. Some marked routes involve narrow passages, steps or ladders, they are not suitable
           for every visitor. Other Eilat Mountains routes include viewpoints and longer hikes with
           very different difficulty levels.
         </p>
@@ -472,7 +472,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <p>
           For a quieter side of Eilat, the {sourcesLink(official.birds, "Eilat Birdwatching Park")}{" "}
           near the northern entrance to the city provides habitat for migratory birds. It is
-          particularly interesting during migration periods; check whether guided walks are offered
+          particularly interesting during migration periods, check whether guided walks are offered
           for your dates.
         </p>
         {placeLink("Eilat Birdwatching Park, Israel")}
@@ -563,7 +563,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4" data-testid="eilat-visitor-essentials">
       <p>
         There is <strong>no single entrance fee or opening-hours timetable for Eilat</strong>.
-        Public streets, the promenade and many beaches are free to access; admission to managed
+        Public streets, the promenade and many beaches are free to access, admission to managed
         marine parks, nature reserves, Timna Park and organised activities is separate. Check each
         operator's rules before purchasing.
       </p>
@@ -575,7 +575,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           </h3>
           <p className="mt-2 text-sm leading-relaxed">
             Coral Beach Reserve, Dolphin Reef, the Underwater Observatory and Timna Park all have
-            different prices and visiting requirements. Some activities need advance booking; the
+            different prices and visiting requirements. Some activities need advance booking, the
             park or operator's official page is the best place to verify availability.
           </p>
         </article>
@@ -667,7 +667,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           </p>
           <p className="mt-2 text-sm leading-relaxed">
             There is no passenger railway to Eilat. Long-distance bus, road travel and flights
-            through Ramon Airport are the main connections from central Israel; verify current
+            through Ramon Airport are the main connections from central Israel, verify current
             schedules and services.
           </p>
         </article>
@@ -719,7 +719,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
           <h3 className="font-serif text-lg font-semibold">Do not underestimate the desert</h3>
           <p className="mt-2 text-sm leading-relaxed">
             Use official marked trails, start early and check weather warnings. Some routes have
-            ladders or exposed areas; a suitable guide is sensible if you are unfamiliar with the
+            ladders or exposed areas, a suitable guide is sensible if you are unfamiliar with the
             terrain.
           </p>
         </article>
@@ -791,11 +791,11 @@ export const eilatDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "What is the best season for Eilat?",
-      a: "The sea can be enjoyed across much of the year depending on conditions. Cooler months are often more comfortable for desert hikes; summer outings require particular heat precautions. Check the forecast and local notices.",
+      a: "The sea can be enjoyed across much of the year depending on conditions. Cooler months are often more comfortable for desert hikes, summer outings require particular heat precautions. Check the forecast and local notices.",
     },
     {
       q: "How do I reach Eilat from Ramon Airport?",
-      a: "Egged serves the airport-city corridor with routes including 30 and 50; taxis and arranged pickups are other choices. Check the official Ramon Airport and Egged information for the correct stop, timetable and accessibility arrangements.",
+      a: "Egged serves the airport-city corridor with routes including 30 and 50, taxis and arranged pickups are other choices. Check the official Ramon Airport and Egged information for the correct stop, timetable and accessibility arrangements.",
     },
   ],
   nearby: [
@@ -872,20 +872,20 @@ export const eilatDestinationContent: AttractionDestinationContent = {
     {
       label: "Eilat Birdwatching Park",
       credit:
-        "Israel Zeller / Zeller Zalmanson, PikiWiki Israel · CC BY 2.5; cropped, resized and converted to WebP",
+        "Israel Zeller / Zeller Zalmanson, PikiWiki Israel · CC BY 2.5, cropped, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_85046_eilat_bird_park.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
     },
     {
       label: "Eilat Botanical Garden",
-      credit: "Tiia Monto · CC BY-SA 3.0; cropped, resized and converted to WebP",
+      credit: "Tiia Monto · CC BY-SA 3.0, cropped, resized and converted to WebP",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Eilat_Botanical_garden_12.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
     {
       label: "Glass-bottom boat",
-      credit: "Yonatan Dodin · CC BY 4.0; cropped, resized and converted to WebP",
+      credit: "Yonatan Dodin · CC BY 4.0, cropped, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Glass-bottom_boat,_Israel_Yam_7,_Eilat_(2023).jpg",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/",

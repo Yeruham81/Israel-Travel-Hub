@@ -20,7 +20,7 @@ export const mountOlivesAttractionUpdate: Required<
   takeaway:
     "For a first visit, begin at the lookout near the Seven Arches Hotel, then follow the Palm Sunday road to Dominus Flevit and Gethsemane. Allow about two to three hours if you want to enter churches. You can continue from the foot of the hill to the Old City, or make the viewpoint a final stop after exploring Jerusalem.",
   duration:
-    "30–45 minutes for the panorama; around 2–3 hours with Gethsemane and selected churches",
+    "30–45 minutes for the panorama, around 2–3 hours with Gethsemane and selected churches",
   image: {
     src: "/images/attractions/mount-of-olives.webp",
     alt: "The Mount of Olives hillside facing Jerusalem Old City",
@@ -50,7 +50,7 @@ export const mountOlivesAttractionUpdate: Required<
     },
     {
       q: "Is it free to visit the Mount of Olives?",
-      a: "The outdoor viewpoint is generally free. Pater Noster and the Chapel of the Ascension charge small entrance fees; other churches have their own visiting arrangements. Check the admission table before you go.",
+      a: "The outdoor viewpoint is generally free. Pater Noster and the Chapel of the Ascension charge small entrance fees. Other churches have their own visiting arrangements. Check the admission table before you go.",
     },
     {
       q: "Can I visit the churches on a Sunday?",
@@ -75,7 +75,7 @@ export const mountOlivesEditorialUpdate: SacredHillEditorial = {
   eyebrow: "Jerusalem · Viewpoint & pilgrimage route",
   snapshot: [
     { label: "Main viewpoint", value: "Seven Arches Hotel terrace" },
-    { label: "Allow", value: "30–45 min for the view; half a day with churches" },
+    { label: "Allow", value: "30–45 min for the view, half a day with churches" },
     { label: "Combine with", value: "Lion's Gate, Gethsemane and the Old City" },
     { label: "Bus connections", value: "84, 255 or 275, depending on your starting point" },
   ],
@@ -96,7 +96,7 @@ export const mountOlivesEditorialUpdate: SacredHillEditorial = {
     },
     {
       name: "A longer Mount of Olives pilgrimage",
-      time: "Roughly 3–4 hours; more with services",
+      time: "Roughly 3–4 hours, more with services",
       bestFor: "Visitors interested in the traditional biblical sites",
       steps: [
         "Begin in the At-Tur area with Pater Noster, known for its displays of the Lord's Prayer in many languages.",
@@ -136,7 +136,7 @@ export const mountOlivesEditorialUpdate: SacredHillEditorial = {
     {
       name: "Chapel of the Ascension",
       description:
-        "This small domed chapel in At-Tur is a traditional site of the Ascension of Jesus. It stands within a modest walled enclosure, a short distance from Pater Noster; other Christian denominations also maintain Ascension traditions on the hill.",
+        "This small domed chapel in At-Tur is a traditional site of the Ascension of Jesus. It stands within a modest walled enclosure, a short distance from Pater Noster. Other Christian denominations also maintain Ascension traditions on the hill.",
       visit:
         "Allow a few minutes to visit the chapel and its courtyard before continuing along the ridge.",
       tipLabel: "Good to pair with",
@@ -174,7 +174,7 @@ export const mountOlivesEditorialUpdate: SacredHillEditorial = {
       description:
         "At the foot of the hill, Gethsemane is remembered as the place where Jesus prayed before his arrest. The garden's ancient olive trees stand beside the Church of All Nations, also known as the Basilica of the Agony, with its richly decorated façade and atmospheric interior.",
       visit:
-        "I recommend finishing your Mount of Olives walk at Gethsemane before continuing to Lion's Gate. Allow time inside the basilica as well as at the garden railings; services may take place during the day.",
+        "I recommend finishing your Mount of Olives walk at Gethsemane before continuing to Lion's Gate. Allow time inside the basilica as well as at the garden railings. Services may take place during the day.",
       tipLabel: "Onward route",
       image: {
         src: "/images/jerusalem/church-of-all-nations.webp",
@@ -229,7 +229,7 @@ export const mountOlivesEditorialUpdate: SacredHillEditorial = {
     },
     {
       title: "Walking from the Old City",
-      text: "From Lion's Gate, the road toward Gethsemane brings you to the foot of the Mount of Olives. You can explore the gardens and nearby churches there and return to the Old City; reaching the main lookout requires continuing up the hillside. Wear comfortable walking shoes, especially if you plan to follow the historic Palm Sunday road.",
+      text: "From Lion's Gate, the road toward Gethsemane brings you to the foot of the Mount of Olives. You can explore the gardens and nearby churches there and return to the Old City. Reaching the main lookout requires continuing up the hillside. Wear comfortable walking shoes, especially if you plan to follow the historic Palm Sunday road.",
     },
   ],
   practical: [
@@ -256,7 +256,7 @@ export const mountOlivesEditorialUpdate: SacredHillEditorial = {
     "The ridge also has a central place in Jewish history and religious tradition. For centuries, people have chosen burial on its slopes overlooking Jerusalem, giving the hillside cemetery its distinctive appearance today.",
   ],
   hotelNote:
-    "If you're staying several nights, a hotel near Jaffa Gate, Mamilla or the centre can make Old City visits easier; a Mount of Olives hotel is a different choice, often made for the setting and the views.",
+    "If you're staying several nights, a hotel near Jaffa Gate, Mamilla or the centre can make Old City visits easier. A Mount of Olives hotel is a different choice, often made for the setting and the views.",
   relatedHotel: {
     text: "Jerusalem accommodation guide",
     to: "/travel-blog/where-to-stay-in-jerusalem/",

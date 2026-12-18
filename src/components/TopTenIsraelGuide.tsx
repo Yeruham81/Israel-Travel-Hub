@@ -394,7 +394,7 @@ export function TopTenIsraelGuide() {
             <a className={linkClass} href="#masada">
               Masada
             </a>
-            ; for relaxation, consider{" "}
+            . For relaxation, consider{" "}
             <a className={linkClass} href="#dead-sea">
               the Dead Sea
             </a>
@@ -681,7 +681,7 @@ export function TopTenIsraelGuide() {
               <Footprints aria-hidden="true" className="h-5 w-5 text-primary" />
               <h3 className="mt-2 font-bold">Match activity to your pace</h3>
               <p className="mt-2 text-sm leading-relaxed">
-                The Old City has stone paving and steps; desert viewpoints, water activities and
+                The Old City has stone paving and steps. Desert viewpoints, water activities and
                 park trails involve different demands. Choose access and activity levels that fit
                 your group.
               </p>

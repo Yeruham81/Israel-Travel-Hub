@@ -240,7 +240,7 @@ export const planningGuides = {
         ["Yom Kippur", "Major interruption to transport, airport operations and business activity"],
         [
           "Shabbat and major Jewish holidays",
-          "Rail and most scheduled bus services pause; local exceptions",
+          "Rail and most scheduled bus services pause, with local exceptions",
         ],
         ["Chol HaMoed", "Travel usually continues but parks and hotels may be busy"],
         ["National and other religious dates", "Check ceremonies and local opening arrangements"],
@@ -267,7 +267,7 @@ export const planningGuides = {
         id: "other",
         title: "Other traditions and national days",
         paragraphs: [
-          "Remembrance days bring sirens, ceremonies and adjusted entertainment hours; Independence Day brings public gatherings and changing transport schedules.",
+          "Remembrance days bring sirens, ceremonies and adjusted entertainment hours. Independence Day brings public gatherings and changing transport schedules.",
           "Muslim, Christian and Druze holidays affect different communities and pilgrimage sites. Christmas and Easter can change access around churches without causing a nationwide closure.",
         ],
       },
@@ -299,7 +299,7 @@ export const planningGuides = {
       },
       {
         q: "When do Jewish holidays begin?",
-        a: "Usually at sunset on the preceding civil evening; the dates move each year on the Gregorian calendar.",
+        a: "Usually at sunset on the preceding civil evening. The dates move each year on the Gregorian calendar.",
       },
       {
         q: "What is Chol HaMoed?",

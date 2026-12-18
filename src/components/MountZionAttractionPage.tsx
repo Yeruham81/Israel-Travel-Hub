@@ -147,7 +147,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Plan for",
       value: "Sunday differences",
-      note: "Abbey opens 11:30; Gallicantu closed",
+      note: "Abbey opens 11:30, Gallicantu closed",
     },
     {
       icon: "highlights",
@@ -168,7 +168,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
       <a href={zionGateDirections} target="_blank" rel="noopener noreferrer" className={inlineLink}>
         Zion Gate
       </a>
-      . The Upper Room is upstairs from David’s Tomb; both have their own visitor and worship
+      . The Upper Room is upstairs from David’s Tomb, both have their own visitor and worship
       arrangements. See{" "}
       <a href={official.dormition} target="_blank" rel="noopener noreferrer" className={inlineLink}>
         Dormition Abbey’s hours
@@ -298,7 +298,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>David's Tomb:</strong> Respect the separate prayer areas, modest dress and
-            photography rules; men should carry a head covering.
+            photography rules. Men should carry a head covering.
           </li>
           <li>
             <strong>Schindler's grave:</strong> The Catholic cemetery has a{" "}
@@ -391,7 +391,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
             <h3 className="font-semibold">Public buses</h3>
           </div>
           <p className="mt-2 text-sm leading-relaxed">
-            Bus 38 serves Mount Zion/Ma’ale HaShalom and Zion Gate/Habad; bus 2 also serves the Zion
+            Bus 38 serves Mount Zion/Ma’ale HaShalom and Zion Gate/Habad, bus 2 also serves the Zion
             Gate area. Check the direction of the circular 38 route and departures on the{" "}
             <a
               href={official.busPlanner}
@@ -420,7 +420,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
             >
               sanctuary’s approach via Hebron Road
             </a>
-            . A separate pickup can make a longer visit easier;{" "}
+            . A separate pickup can make a longer visit easier.{" "}
             <a href="#contact" className={inlineLink}>
               tell me your plans
             </a>
@@ -596,7 +596,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Can I visit Mount Zion on Sunday?",
-      a: "Yes. The Cenacle and David's Tomb have separate arrangements; Dormition Abbey welcomes sightseeing visitors from 11:30, while St Peter in Gallicantu is normally closed.",
+      a: "Yes. The Cenacle and David's Tomb have separate arrangements, Dormition Abbey welcomes sightseeing visitors from 11:30, while St Peter in Gallicantu is normally closed.",
     },
     {
       q: "Can I visit Oskar Schindler's grave?",
@@ -680,26 +680,26 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "David’s Tomb",
-      credit: "Jacek555 / Wikimedia Commons · CC BY-SA 3.0; resized and cropped to WebP",
+      credit: "Jacek555 / Wikimedia Commons · CC BY-SA 3.0, resized and cropped to WebP",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:The_cenotaph_of_David%27s_Tomb.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
     {
       label: "Zion Gate",
-      credit: "Marco Plassio / Wikimedia Commons · CC BY-SA 3.0; resized and cropped to WebP",
+      credit: "Marco Plassio / Wikimedia Commons · CC BY-SA 3.0, resized and cropped to WebP",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Jerusalem_-_Zion_gate.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
     {
       label: "Oskar Schindler’s grave",
-      credit: "Marco Plassio / Wikimedia Commons · CC BY-SA 3.0; resized and cropped to WebP",
+      credit: "Marco Plassio / Wikimedia Commons · CC BY-SA 3.0, resized and cropped to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Jerusalem_-_Oskar_Schindler%27s_Grave.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
     {
       label: "Chamber of the Holocaust",
-      credit: "Adam Jones / Wikimedia Commons · CC BY-SA 2.0; resized and cropped to WebP",
+      credit: "Adam Jones / Wikimedia Commons · CC BY-SA 2.0, resized and cropped to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Chamber_of_the_Holocaust_-_Outside_King_David%27s_Tomb_-_Jerusalem_-_Israel_-_02_(5676110809).jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",

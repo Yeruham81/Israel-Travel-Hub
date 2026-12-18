@@ -767,7 +767,7 @@ export function DeadSeaAttractionsGuide() {
               <CarFront aria-hidden className="h-5 w-5 text-primary" />
               <h3 className="mt-2 font-bold">Choose transport for your plan</h3>
               <p className="mt-2 text-sm leading-relaxed">
-                A focused beach day may work by bus; combining sites usually takes more effort.
+                A focused beach day may work by bus. Combining sites usually takes more effort.
                 Compare{" "}
                 <Link
                   to="/travel-blog/getting-around-israel/"
@@ -1010,7 +1010,7 @@ export function DeadSeaAttractionsGuide() {
                 : credit.id === "einot-tsukim"
                   ? "Einot Tsukim"
                   : "Moshe Novomeysky Visitor Center",
-            credit: credit.author + " · " + credit.license + "; cropped to fit the layout",
+            credit: credit.author + " · " + credit.license + ", cropped to fit the layout",
             sourceUrl: credit.sourceUrl,
             licenseUrl: credit.licenseUrl,
           }))}

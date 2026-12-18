@@ -31,13 +31,13 @@ export const viaDolorosaSite = {
       n: 1,
       name: "Jesus is condemned to death",
       place: "Al-Umariyya School courtyard (traditional starting area)",
-      note: "Access to the school courtyard depends on arrangements; begin at the street outside.",
+      note: "Access to the school courtyard depends on arrangements, begin at the street outside.",
     },
     {
       n: 2,
       name: "Jesus takes up the cross",
       place: "Franciscan Chapel of the Condemnation & Church of the Flagellation",
-      note: "Opposite the first station; both are within the Franciscan compound.",
+      note: "Opposite the first station, both are within the Franciscan compound.",
     },
     {
       n: 3,
@@ -49,7 +49,7 @@ export const viaDolorosaSite = {
       n: 4,
       name: "Jesus meets his mother Mary",
       place: "Armenian Catholic Church of Our Lady of Sorrows",
-      note: "A few steps south of Station III; marked by a relief over the doorway.",
+      note: "A few steps south of Station III, marked by a relief over the doorway.",
     },
     {
       n: 5,

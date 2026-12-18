@@ -63,7 +63,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Opening hours",
       value: "From 08:00",
-      note: "Seasonal closing; last entry one hour earlier",
+      note: "Seasonal closing, last entry one hour earlier",
     },
     {
       icon: "highlights",
@@ -136,7 +136,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Qasr el-Yahud is operated by the Israel Nature and Parks Authority. Admission is free for
-        all visitors; book a visit online before arriving. Baptism services and any purchases are
+        all visitors, book a visit online before arriving. Baptism services and any purchases are
         arranged separately.
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="qasr-hours-booking">
@@ -157,7 +157,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
             Fridays and ordinary holiday eves: <strong>{visit.winterFriday}</strong>
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
-            Rosh Hashanah, Passover and Yom Kippur eves: <strong>{visit.holidayEves}</strong>;
+            Rosh Hashanah, Passover and Yom Kippur eves: <strong>{visit.holidayEves}</strong>,
             closed on Yom Kippur.
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
@@ -185,7 +185,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Book your visit through the official Qasr el-Yahud website. Reservation dates normally
-            open <strong>up to two weeks in advance</strong>; dates farther ahead may not appear
+            open <strong>up to two weeks in advance</strong>, dates farther ahead may not appear
             yet. Booking the visit does not include a baptism ceremony or transport.
           </p>
           <a
@@ -206,11 +206,11 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
         </div>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Entering the river is permitted in the designated baptism area when staff allow it.
-          Clothing must <strong>cover shoulders and knees</strong>; swimwear alone is not permitted.
+          Clothing must <strong>cover shoulders and knees</strong>, swimwear alone is not permitted.
           Baptism robes and towels can be purchased on site, subject to availability.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
-          Arrange your own officiant and ceremony time; the parks authority does not provide clergy.{" "}
+          Arrange your own officiant and ceremony time, the parks authority does not provide clergy.{" "}
           <strong>Group ceremonies and special events may require advance approval</strong> from the
           site manager, in addition to your regular visitor reservation. See the{" "}
           <a
@@ -277,7 +277,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         The entrance is on the <strong>western bank of the lower Jordan River, near Jericho</strong>
-        , roughly 10 km north of the Dead Sea. Follow the signposted access road; do not take
+        , roughly 10 km north of the Dead Sea. Follow the signposted access road, do not take
         unmarked tracks in this border-area landscape.
       </p>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -531,11 +531,11 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "What are the opening hours?",
-      a: "The site opens at 08:00. In summer it closes at 17:00 on most days and 16:00 on Fridays; in winter at 16:00 and 15:00 respectively. Special holiday eves close at 13:00. Last entry is one hour before closing, and security restrictions can change access.",
+      a: "The site opens at 08:00. In summer it closes at 17:00 on most days and 16:00 on Fridays, in winter at 16:00 and 15:00 respectively. Special holiday eves close at 13:00. Last entry is one hour before closing, and security restrictions can change access.",
     },
     {
       q: "Can I enter the river in a swimsuit?",
-      a: "No. The operator requires clothing that covers the shoulders and knees; ordinary swimwear alone is not permitted. Use the authorized baptism steps and follow instructions from site staff.",
+      a: "No. The operator requires clothing that covers the shoulders and knees, ordinary swimwear alone is not permitted. Use the authorized baptism steps and follow instructions from site staff.",
     },
     {
       q: "Is a priest provided for a baptism?",
@@ -563,7 +563,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     {
       label: "Ein Gedi Nature Reserve",
       to: "/attractions/ein-gedi/",
-      note: "Waterfalls and oasis trails; check which routes are currently open.",
+      note: "Waterfalls and oasis trails, check which routes are currently open.",
     },
     {
       label: "Yardenit",

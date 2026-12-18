@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
         <p>
           Contact and quote forms are active. Google Analytics, Microsoft Clarity, embedded maps and
           booking widgets are available subject to your consent choices. Advertising and online
-          payments are not currently active; I will explain the relevant arrangements and choices
+          payments are not currently active. I will explain the relevant arrangements and choices
           before introducing them.
         </p>
       </>
@@ -52,14 +52,14 @@ const sections: LegalSection[] = [
         <p>
           You can browse the guides without providing personal information through the inquiry
           forms. Providing this information is voluntary. Fields marked as required are needed to
-          respond or prepare the requested service; without sufficient contact or journey details I
+          respond or prepare the requested service. Without sufficient contact or journey details, I
           may not be able to give a quote or arrange it.
         </p>
         <p>
           The contact and quote forms send the entered details directly through this website when
           you press their Send button. Filling in fields does not send them, and the website does
           not save those inquiry fields in browser storage. A success message appears only after the
-          email service accepts the message; if sending is unavailable or cannot be confirmed, the
+          email service accepts the message. If sending is unavailable or cannot be confirmed, the
           form shows an error and retains your entered details. An email acknowledgement, if
           provided, confirms receipt of your inquiry only. All bookings require separate
           confirmation.
@@ -133,7 +133,7 @@ const sections: LegalSection[] = [
           rates and their refresh times. With Analytics permission, it also keeps a local record of
           up to 200 outbound-link clicks, containing page and offer identifiers and timestamps. That
           click-recording feature does not upload the record or include your inquiry fields. These
-          records can remain until replaced or cleared; expiry of a rate for display does not
+          records can remain until replaced or cleared. Expiry of a rate for display does not
           necessarily delete the stored cache.
         </p>
         <p>
@@ -192,7 +192,7 @@ const sections: LegalSection[] = [
           request the relevant provider and purpose choices through the applicable consent service.
           An earlier approval of booking widgets does not grant advertising permission. Advertising
           cookies, use of advertising-related data and ad personalisation are controlled separately
-          from Analytics; any ad-personalisation choice will also depend on the advertising
+          from Analytics. Any ad-personalisation choice will also depend on the advertising
           provider's consent controls.
         </p>
         <p>
@@ -218,13 +218,13 @@ const sections: LegalSection[] = [
           Microsoft Clarity measures website usability through heatmaps and masked session
           recordings, including clicks, scrolling, page navigation and browser or device
           information. It may use cookies to recognize sessions. Contact and quote form sections are
-          explicitly masked; advertising storage is not enabled through this integration. Microsoft
+          explicitly masked. Advertising storage is not enabled through this integration. Microsoft
           may process data outside Israel. Read its{" "}
           <ExtLink href="https://privacy.microsoft.com/en-us/privacystatement">
             privacy statement
           </ExtLink>
           . Withdrawal of Analytics permission reloads the page if Clarity has already started, to
-          prevent further recording; unsent form details may be lost on reload.
+          prevent further recording. Unsent form details may be lost on reload.
         </p>
         <p>
           The website may include outbound booking links, advertisements and embedded booking or
@@ -238,7 +238,7 @@ const sections: LegalSection[] = [
           choice. Following one opens the provider's website, where its own cookies and privacy
           choices apply. An approved embedded widget may contact its provider and use cookies,
           identifiers or referral tracking. Withdrawal stops future use of that category on this
-          website; it does not erase information already received by an external provider. Your
+          website. It does not erase information already received by an external provider. Your
           browser's site-data controls and the provider's own privacy settings offer further
           choices.
         </p>
@@ -332,7 +332,7 @@ const sections: LegalSection[] = [
           I operate in Israel. Hosting, email, analytics, advertising, widget and payment providers
           may process information in other countries as well. The applicable safeguards and transfer
           arrangements depend on the provider and the law governing the processing. Where safeguards
-          or a specific lawful transfer mechanism are required, they must be in place; this notice
+          or a specific lawful transfer mechanism are required, they must be in place. This notice
           does not treat your visit as blanket consent to any international transfer.
         </p>
         <p>
@@ -345,8 +345,8 @@ const sections: LegalSection[] = [
         <p>
           I use reasonable organisational and technical measures appropriate to the information and
           service. No internet transmission or storage system can be guaranteed completely secure. I
-          will address security incidents and provide any notifications required by applicable law;
-          this paragraph does not exclude rights or obligations that cannot lawfully be excluded.
+          will address security incidents and provide any notifications required by applicable law.
+          This paragraph does not exclude rights or obligations that cannot lawfully be excluded.
         </p>
       </>
     ),
@@ -366,7 +366,7 @@ const sections: LegalSection[] = [
         <p>
           Please describe your request and include sufficient information to identify the relevant
           correspondence. I may need proportionate identity verification before disclosing or
-          changing records; please do not send sensitive identity documents unless a suitable method
+          changing records. Please do not send sensitive identity documents unless a suitable method
           has been agreed. Requests will be handled under the applicable legal requirements.
         </p>
         <p>
@@ -387,7 +387,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           An adult should make an inquiry or booking on behalf of a child. A child's age or
-          practical assistance needs may be relevant to transport; detailed identity or health
+          practical assistance needs may be relevant to transport. Detailed identity or health
           records are not needed in a routine inquiry. A parent or guardian can contact me about
           information supplied by a child.
         </p>
@@ -401,7 +401,7 @@ const sections: LegalSection[] = [
           The date at the top of this page identifies the current version of this policy. I will
           update the policy when data-handling practices change, including before introducing
           advertising or online payments. Where a new use requires notice or consent, it will be
-          addressed before that use begins; an update does not retrospectively turn browsing into
+          addressed before that use begins. An update does not retrospectively turn browsing into
           consent.
         </p>
       </>

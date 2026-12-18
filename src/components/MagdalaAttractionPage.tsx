@@ -164,7 +164,7 @@ export const magdalaDestinationContent: AttractionDestinationContent = {
             </div>
           </dl>
           <p className="mt-2 text-sm">
-            Both are normally open daily. On 24 December, visiting hours are 08:00–12:00; the site
+            Both are normally open daily. On 24 December, visiting hours are 08:00–12:00. The site
             is closed on Christmas Day (25 December) and Yom Kippur. Access during religious
             services may vary.
           </p>

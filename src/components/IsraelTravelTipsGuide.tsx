@@ -367,14 +367,14 @@ export function IsraelTravelTipsGuide() {
               >
                 ETA-IL
               </a>{" "}
-              before starting their journey; other visitors may need a visa. Apply directly through
+              before starting their journey. Other visitors may need a visa. Apply directly through
               the official government portal.
             </p>
             <p>
               The Population and Immigration Authority recommends applying at least 72 hours{" "}
               <strong>before making flight, hotel or other travel bookings</strong>, allowing time
               for processing or corrections. An ETA-IL can be valid for up to two years or until
-              your passport expires, whichever comes first; permitted stays and admission remain
+              your passport expires, whichever comes first. Permitted stays and admission remain
               subject to the applicable rules and border decision. Recheck the portal shortly before
               departure.
             </p>
@@ -434,7 +434,7 @@ export function IsraelTravelTipsGuide() {
               Pack comfortable walking shoes, sun protection and a refillable water bottle. Add
               layers and a rain jacket for cooler months, modest clothing for religious sites, and
               suitable footwear for archaeological sites or desert trails. Israel uses 230V/50Hz
-              electricity, commonly with Type H sockets; check your device and adapter.
+              electricity, commonly with Type H sockets. Check your device and adapter.
             </p>
             <p>
               See my{" "}
@@ -478,7 +478,7 @@ export function IsraelTravelTipsGuide() {
               >
                 Israel Airports Authority
               </a>{" "}
-              advises arriving three hours before departure for security procedures; follow any more
+              advises arriving three hours before departure for security procedures. Follow any more
               specific airline instructions and confirm your departure terminal.
             </p>
             <p>
@@ -497,7 +497,7 @@ export function IsraelTravelTipsGuide() {
             <p>
               Shabbat begins on Friday evening and ends on Saturday evening, with times changing
               through the year. Trains and most regular bus services usually stop during this
-              period; many businesses and attractions also close or reduce hours. Transport can stop
+              period. Many businesses and attractions also close or reduce hours. Transport can stop
               well before sunset on Friday and resume after Shabbat ends.
             </p>
             <p>
@@ -543,7 +543,7 @@ export function IsraelTravelTipsGuide() {
             <p>
               For a first visit, seven to ten days can cover Jerusalem and Tel Aviv plus some time
               in the Dead Sea or northern Israel without rushing. Three days is better spent in one
-              area; five days can combine the two main cities and perhaps a day trip. Leave time for
+              area. Five days can combine the two main cities and perhaps a day trip. Leave time for
               traffic, meals, queues, check-in and journeys between stops.
             </p>
             <p>
@@ -624,7 +624,7 @@ export function IsraelTravelTipsGuide() {
               required, including before boarding light rail.
             </p>
             <p>
-              Licensed taxis are helpful for shorter rides and luggage; a{" "}
+              Licensed taxis are helpful for shorter rides and luggage. A{" "}
               <Link to="/private-driver-in-israel/" className={linkClass}>
                 private driver
               </Link>{" "}
@@ -690,7 +690,7 @@ export function IsraelTravelTipsGuide() {
               <p className="mt-2 text-sm leading-relaxed">
                 The regular Israeli working week is Sunday to Thursday. Friday is shorter for many
                 businesses, and weekend opening varies. Allow extra time around commuting periods
-                and confirm your stop and station; signage and navigation apps often provide English
+                and confirm your stop and station. Signage and navigation apps often provide English
                 names, but exact spellings can differ.
               </p>
             </div>
@@ -708,8 +708,8 @@ export function IsraelTravelTipsGuide() {
               <p className="mt-2 text-sm leading-relaxed">
                 Try hummus, falafel, sabich, shakshuka and local market dishes. Kosher restaurants
                 may close for Shabbat, while others remain open. Vegetarian and vegan options are
-                common in larger cities. Tap water is generally safe, subject to any local notice;
-                always carry water on hot days.
+                common in larger cities. Tap water is generally safe, subject to any local notice.
+                Always carry water on hot days.
               </p>
               <p className="mt-3 text-sm">
                 <Link to="/travel-blog/what-to-eat-in-israel/" className={linkClass}>
@@ -723,7 +723,7 @@ export function IsraelTravelTipsGuide() {
                 Old City lanes, archaeological sites and nature reserves can include steep paths,
                 steps and uneven surfaces. Verify accessible entrances and suitable vehicles ahead
                 of time. Border crossings and some areas have different entry, vehicle and insurance
-                rules; confirm the rules for your route, rental car or tour in advance.
+                rules. Confirm the rules for your route, rental car or tour in advance.
               </p>
             </div>
           </div>
@@ -792,7 +792,7 @@ export function IsraelTravelTipsGuide() {
         <SourcesDisclosure>
           <p className="mb-3 leading-relaxed">
             Official information and planning resources. Entry conditions, security guidance,
-            transport services and opening hours can change; check again for your travel dates.
+            transport services and opening hours can change. Check again for your travel dates.
           </p>
           <ul className="grid gap-2 sm:grid-cols-2">
             {travelTipsSources.map((source) => (

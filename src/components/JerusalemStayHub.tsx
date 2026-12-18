@@ -170,7 +170,7 @@ export function JerusalemStayHub({
                 >
                   Jewish holidays
                 </Link>{" "}
-                can affect transport and dining in West Jerusalem; other neighborhoods may follow
+                can affect transport and dining in West Jerusalem. Other neighborhoods may follow
                 different schedules.
               </p>
             </div>

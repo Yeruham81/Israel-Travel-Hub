@@ -48,7 +48,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "60–90 minutes",
-      note: "At the summit; allow time for the ascent",
+      note: "At the summit, allow time for the ascent",
     },
     {
       icon: "admission",
@@ -434,7 +434,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
       <p>
         Christian tradition identifies Mount Tabor as the place where Jesus was transfigured before
         Peter, James and John, with Moses and Elijah beside him. The Gospels describe the event but{" "}
-        <strong>do not name the mountain</strong>; the association with Mount Tabor developed in
+        <strong>do not name the mountain</strong>, the association with Mount Tabor developed in
         early Christian tradition.
       </p>
       <p>
@@ -520,11 +520,11 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
   faqs: [
     {
       q: "Can I drive to the summit of Mount Tabor?",
-      a: "Private cars may drive up when permitted. Large coaches stop below the summit; passengers can continue by local taxi.",
+      a: "Private cars may drive up when permitted. Large coaches stop below the summit, passengers can continue by local taxi.",
     },
     {
       q: "What are the Church of the Transfiguration's opening hours?",
-      a: "Monday–Friday 08:00–17:00; Saturday–Sunday 08:00–12:00 and 14:00–16:30, according to the Franciscan sanctuary. Confirm changes for services and holidays.",
+      a: "Monday–Friday 08:00–17:00, Saturday–Sunday 08:00–12:00 and 14:00–16:30, according to the Franciscan sanctuary. Confirm changes for services and holidays.",
     },
     {
       q: "Is Mount Tabor free to visit?",
@@ -540,7 +540,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Mount Tabor the same as the Mount of Beatitudes?",
-      a: "No. Mount Tabor rises over the Jezreel Valley in Lower Galilee; the Mount of Beatitudes overlooks the Sea of Galilee.",
+      a: "No. Mount Tabor rises over the Jezreel Valley in Lower Galilee, the Mount of Beatitudes overlooks the Sea of Galilee.",
     },
     {
       q: "Did the Transfiguration definitely take place here?",

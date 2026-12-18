@@ -65,7 +65,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Park hours",
       value: "From 08:00",
-      note: "Seasonal closing; entry stops one hour before",
+      note: "Seasonal closing, entry stops one hour before",
     },
     {
       icon: "highlights",
@@ -77,7 +77,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       icon: "access",
       label: "Accessibility",
       value: "Partial / varied",
-      note: "Several accessible areas; uneven ruins elsewhere",
+      note: "Several accessible areas, uneven ruins elsewhere",
     },
   ],
   glanceNote: (
@@ -266,7 +266,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
           </dl>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
-            Children under 5 enter free; group rates apply to groups of more than 30 people. Matmon
+            Children under 5 enter free. Group rates apply to groups of more than 30 people. Matmon
             members receive admission under their membership terms.
           </p>
           <div className="mt-3 border-t pt-3">
@@ -329,17 +329,17 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>Accessibility:</strong> Accessible routes cover sections including the theater,
-            hippodrome, promenade, ancient city and visitors' center; some archaeological ground is
+            hippodrome, promenade, ancient city and visitors' center. Some archaeological ground is
             uneven.
           </li>
           <li>
             <strong>Facilities and parking:</strong> Parking, restrooms and restaurants are
-            available. Harbor parking may become chargeable after the national park closes; check
+            available. Harbor parking may become chargeable after the national park closes, check
             the signs if you are staying for dinner.
           </li>
           <li>
             <strong>Displays:</strong> The “Caesarea Experience” near the theater is currently
-            listed as not open; the harbor visitors' center is a different exhibition.
+            listed as not open, the harbor visitors' center is a different exhibition.
           </li>
         </ul>
         <p className="mt-3 text-sm leading-relaxed">
@@ -372,7 +372,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow signs for Caesarea National Park from the coastal road. For the theater start
-              at the southern entrance; for the harbor visitors' center, use the northern entrance.{" "}
+              at the southern entrance, for the harbor visitors' center, use the northern entrance.{" "}
               <Link to="/car-rental/" className={inlineLink}>
                 A rental car
               </Link>{" "}
@@ -614,11 +614,11 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
   faqs: [
     {
       q: "How much does Caesarea National Park cost?",
-      a: "Full park admission costs ₪46 for an adult and ₪27 for a child aged 5–18. Students and adults in groups of more than 30 pay ₪39; children in qualifying groups and Israeli senior citizens pay ₪23. Harbor-only admission costs ₪18 and excludes the theater, hippodrome and visitors' center.",
+      a: "Full park admission costs ₪46 for an adult and ₪27 for a child aged 5–18. Students and adults in groups of more than 30 pay ₪39, children in qualifying groups and Israeli senior citizens pay ₪23. Harbor-only admission costs ₪18 and excludes the theater, hippodrome and visitors' center.",
     },
     {
       q: "What are the opening hours?",
-      a: "The park opens at 08:00. April–October it closes at 17:00 (16:00 on Fridays and other holiday eves); November–March at 16:00 (15:00 on Fridays and other holiday eves). On Rosh Hashanah, Passover and Yom Kippur eves, it closes at 13:00. Last park entry is one hour before closing.",
+      a: "The park opens at 08:00. April–October it closes at 17:00 (16:00 on Fridays and other holiday eves). November–March at 16:00 (15:00 on Fridays and other holiday eves). On Rosh Hashanah, Passover and Yom Kippur eves, it closes at 13:00. Last park entry is one hour before closing.",
     },
     {
       q: "Do I need to reserve a visit?",
@@ -638,11 +638,11 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Caesarea accessible for wheelchair users?",
-      a: "Several areas are accessible, including sections of the theater, hippodrome, promenade and harbor visitors' center. Ancient paths can be uneven; check the official accessibility information for your route.",
+      a: "Several areas are accessible, including sections of the theater, hippodrome, promenade and harbor visitors' center. Ancient paths can be uneven, check the official accessibility information for your route.",
     },
     {
       q: "Which other places combine well with Caesarea?",
-      a: "Haifa is a natural next stop if you're heading north; Old Akko suits a longer coastal day, while Old Jaffa is an option when returning south.",
+      a: "Haifa is a natural next stop if you're heading north, Old Akko suits a longer coastal day, while Old Jaffa is an option when returning south.",
     },
   ],
   nearby: [

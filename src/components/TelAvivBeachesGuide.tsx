@@ -134,7 +134,7 @@ const faqs = [
   },
   {
     q: "Are Tel Aviv beaches free?",
-    a: "Access to the municipal public beaches is free. Sunbeds, chairs, umbrellas, parking or nearby businesses may charge separately. In 2026, reported standard prices are ₪12 for a chair or umbrella and ₪22 for a sunbed; rental prices may change.",
+    a: "Access to the municipal public beaches is free. Sunbeds, chairs, umbrellas, parking or nearby businesses may charge separately. In 2026, reported standard prices are ₪12 for a chair or umbrella and ₪22 for a sunbed. Rental prices may change.",
   },
   {
     q: "Where are dogs allowed off the leash?",
@@ -158,7 +158,7 @@ faqs.push(
   },
   {
     q: "Are Tel Aviv beaches open on Shabbat?",
-    a: "Public beaches and the promenade are accessible on Shabbat; swimming is permitted in designated zones while lifeguards are on duty. Nordau has its own separate-bathing timetable.",
+    a: "Public beaches and the promenade are accessible on Shabbat. Swimming is permitted in designated zones while lifeguards are on duty. Nordau has its own separate-bathing timetable.",
   },
   {
     q: "When is jellyfish season in Tel Aviv?",
@@ -564,11 +564,11 @@ export function TelAvivBeachesGuide() {
             {[
               [
                 "Spring · March–May",
-                "Sea around 17–22°C. Pleasant for coastal walks; swimming becomes more comfortable in late spring.",
+                "Sea around 17–22°C. Coastal walks are pleasant, while swimming becomes more comfortable in late spring.",
               ],
               [
                 "Summer · June–August",
-                "Sea around 25–29°C. Best for swimming and beach life; bring sun protection. Jellyfish often arrive in early summer.",
+                "Sea around 25–29°C, ideal for swimming and beach life. Bring sun protection. Jellyfish often arrive in early summer.",
               ],
               [
                 "Autumn · September–November",
@@ -576,7 +576,7 @@ export function TelAvivBeachesGuide() {
               ],
               [
                 "Winter · December–February",
-                "Sea around 17–21°C. Enjoy the promenade and beach cafés; swim only at staffed stations.",
+                "Sea around 17–21°C. Enjoy the promenade and beach cafés. Swim only at staffed stations.",
               ],
             ].map(([title, desc]) => (
               <div key={title} className="rounded-xl border bg-card p-4">
@@ -607,9 +607,10 @@ export function TelAvivBeachesGuide() {
               <h3 className="font-bold">Swimming and lifeguards</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Swim only in a declared bathing zone when lifeguards are on duty. White flag:
-                bathing permitted; red: dangerous conditions, follow lifeguard instructions; black:
-                swimming prohibited. Follow local instructions and water-quality warnings. If
-                jellyfish are present, check current local reports and avoid contact with them.
+                bathing permitted. Red flag: dangerous conditions, follow lifeguard instructions.
+                Black flag: swimming prohibited. Follow local instructions and water-quality
+                warnings. If jellyfish are present, check current local reports and avoid contact
+                with them.
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
@@ -648,8 +649,8 @@ export function TelAvivBeachesGuide() {
                 </table>
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
-                Reported standard rates; availability and prices may change. Parking is charged
-                separately where applicable.
+                These are reported standard rates. Availability and prices may change. Parking is
+                charged separately where applicable.
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
@@ -661,7 +662,7 @@ export function TelAvivBeachesGuide() {
                 <OfficialLink href={officialBeachFacilities}>
                   facilities and accessibility guide
                 </OfficialLink>{" "}
-                for the exact location; the slope at North Tzuk limits wheelchair access.
+                for the exact location. The slope at North Tzuk limits wheelchair access.
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
@@ -680,7 +681,7 @@ export function TelAvivBeachesGuide() {
                 Hilton, Charles Clore and some northern areas have water-sport zones. Use the
                 designated area for your activity and check the posted rules before surfing near a
                 bathing zone. There are no lifeguard services at Aviv Beach. It is used for water
-                sports; for swimming, head to a declared beach with lifeguards on duty, such as
+                sports. For swimming, head to a declared beach with lifeguards on duty, such as
                 Geula.
               </p>
             </div>
@@ -695,7 +696,7 @@ export function TelAvivBeachesGuide() {
                 >
                   Jewish holidays and holiday eves
                 </Link>{" "}
-                can change services and transit; check current official notices.
+                can change services and transit. Check current official notices.
               </p>
             </div>
           </div>
@@ -767,8 +768,8 @@ export function TelAvivBeachesGuide() {
               <div className="p-4">
                 <h3 className="text-lg font-semibold">Palmahim Beach</h3>
                 <p className="mt-2 text-sm leading-relaxed">
-                  A protected natural shoreline south of the city. Pedestrian access is free;
-                  vehicles may incur entry or parking charges, and swimming arrangements follow park
+                  A protected natural shoreline south of the city. Pedestrian access is free.
+                  Vehicles may incur entry or parking charges, and swimming arrangements follow park
                   notices.
                 </p>
                 <p className="mt-4 text-xs">
@@ -839,7 +840,7 @@ export function TelAvivBeachesGuide() {
             I use the city's official beach descriptions for the municipal beach list, safety,
             accessibility and separate-bathing rules, and the Israel Nature and Parks Authority for
             Palmahim. Lifeguard operation, flags, sea conditions, facilities and park fees can
-            change; confirm the details for your visit.
+            change. Confirm the details for your visit.
           </p>
           <ul className="grid gap-x-5 gap-y-2 text-sm sm:grid-cols-2">
             <li>

@@ -296,12 +296,12 @@ const extras = [
   },
   {
     title: "Cana",
-    text: "Kafr Kanna, linked by tradition with the wedding miracle; an optional stop from Nazareth.",
+    text: "Kafr Kanna, linked by tradition with the wedding miracle, is an optional stop from Nazareth.",
     to: "/attractions/basilica-of-the-annunciation/" as const,
   },
   {
     title: "Emmaus traditions",
-    text: "Several places have been proposed; check the specific location before organising a visit.",
+    text: "Several places have been proposed. Check the specific location before organising a visit.",
     to: "/travel-blog/jerusalem-travel-guide/" as const,
   },
   {
@@ -720,7 +720,7 @@ export function ChristianToursGuide() {
           entries={[
             {
               label: "Sea of Galilee photograph",
-              credit: "Ian Scott / Wikimedia Commons · CC BY-SA 2.0; resized to WebP",
+              credit: "Ian Scott / Wikimedia Commons · CC BY-SA 2.0, resized to WebP",
               sourceUrl:
                 "https://commons.wikimedia.org/wiki/File:Tiberias_from_the_Sea_of_Galilee_(5809646279).jpg",
               licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",

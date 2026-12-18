@@ -147,7 +147,7 @@ describe("international price estimates", () => {
           "€" + Math.round(fare / 5).toLocaleString("en-US"),
         );
         expect(screen.getByTestId("airport-route-fx-note")).toHaveTextContent(
-          "I confirm the full price before booking. The ILS fare includes any applicable night, weekend or holiday surcharge; USD and EUR estimates use current exchange rates.",
+          "I confirm the full price before booking. The ILS fare includes any applicable night, weekend or holiday surcharge. USD and EUR estimates use current exchange rates.",
         );
       }
     },

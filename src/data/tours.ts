@@ -1136,7 +1136,7 @@ export const tourCategories: TourCategory[] = [
     match: { destinations: ["jerusalem"] },
     paragraphs: [
       "Explore Jerusalem's Old City on foot, through historic stone streets, colourful markets and sacred landmarks. Tours starting in Jerusalem allow more time for sightseeing, while departures from Tel Aviv include travel to Jerusalem.",
-      "For a first visit, I recommend dedicating a full day to Jerusalem. Jerusalem–Bethlehem itineraries involve more travel and crossing arrangements; check the operator's current requirements. My private-driver service offers flexible transport along your chosen itinerary, with a licensed guide available by separate arrangement.",
+      "For a first visit, I recommend dedicating a full day to Jerusalem. Jerusalem–Bethlehem itineraries involve more travel and crossing arrangements. Check the operator's current requirements. My private-driver service offers flexible transport along your chosen itinerary, with a licensed guide available by separate arrangement.",
     ],
     choices: [
       {
@@ -1308,7 +1308,7 @@ export const tourCategories: TourCategory[] = [
     faqs: [
       {
         q: "Do all tours on this page visit Bethlehem, Jericho and Qasr al-Yahud?",
-        a: "Some focus on Bethlehem; others combine it with Jericho and Qasr al-Yahud. Check which sites your chosen tour visits before booking.",
+        a: "Some focus on Bethlehem, while others combine it with Jericho and Qasr al-Yahud. Check which sites your chosen tour visits before booking.",
       },
       {
         q: "Which Jordan River baptismal site is relevant to these itineraries?",
@@ -1377,7 +1377,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "What is the difference between a private guided tour and a private driver?",
-        a: "An externally listed private guided tour includes the guiding described in that product. My own private car-and-driver service provides transport and an itinerary agreed with you; licensed guiding, admission fees and meals are separate.",
+        a: "An externally listed private guided tour includes the guiding described in that product. My own private car-and-driver service provides transport and an itinerary agreed with you. Licensed guiding, admission fees and meals are separate.",
       },
       {
         q: "Can I see Nazareth and the Sea of Galilee in one day?",
@@ -1401,8 +1401,8 @@ export const tourCategories: TourCategory[] = [
     photo: airport["caesarea"]!,
     match: { destinations: ["caesarea", "haifa", "akko"] },
     paragraphs: [
-      "Explore three of Israel's most fascinating coastal destinations: Caesarea’s Roman theatre and archaeological harbour, Haifa’s Bahá’í Gardens setting and Akko’s UNESCO-listed Old City. Shared tours usually stop at a panoramic viewpoint overlooking the Bahá’í Gardens. Guided visits inside the terraces require separate arrangements. Allow time for Caesarea’s archaeological park and Akko’s underground attractions; admission arrangements vary.",
-      "Some itineraries also include Rosh Hanikra, near the Lebanese border. Access to the grottos and coastal border area can change; confirm the route and alternatives with the operator.",
+      "Explore three of Israel's most fascinating coastal destinations: Caesarea’s Roman theatre and archaeological harbour, Haifa’s Bahá’í Gardens setting and Akko’s UNESCO-listed Old City. Shared tours usually stop at a panoramic viewpoint overlooking the Bahá’í Gardens. Guided visits inside the terraces require separate arrangements. Allow time for Caesarea’s archaeological park and Akko’s underground attractions. Admission arrangements vary.",
+      "Some itineraries also include Rosh Hanikra, near the Lebanese border. Access to the grottos and coastal border area can change. Confirm the route and alternatives with the operator.",
       "Day trips from Jerusalem generally involve longer travel times than departures from Tel Aviv. Compare group size, meeting point, included tickets, language and the available time in each city. I offer flexible private transport along the northern coast, with licensed guiding and admission tickets arranged separately.",
     ],
     choices: [
@@ -1422,7 +1422,7 @@ export const tourCategories: TourCategory[] = [
     faqs: [
       {
         q: "Can I depart from Jerusalem as well as Tel Aviv?",
-        a: "Yes. The catalog lists options from both cities. Journeys from Jerusalem are normally longer; select the correct departure and verify the meeting point, pickup arrangements and duration on the booking page.",
+        a: "Yes. The catalog lists options from both cities. Journeys from Jerusalem are normally longer. Select the correct departure and verify the meeting point, pickup arrangements and duration on the booking page.",
       },
       {
         q: "Do all tours visit Caesarea, Haifa and Akko?",
@@ -1442,7 +1442,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "How does a private driver differ from a private guided tour?",
-        a: "Private guided tours include the guiding services described by the tour operator. My private driving service covers transport and agreed stops; a licensed guide, attraction tickets and meals are separate unless specifically included in the quote.",
+        a: "Private guided tours include the guiding services described by the tour operator. My private driving service covers transport and agreed stops. A licensed guide, attraction tickets and meals are separate unless specifically included in the quote.",
       },
       {
         q: "Can I use these tours when arriving by cruise ship?",
@@ -1503,7 +1503,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "Are these the same as Masada and Dead Sea tours?",
-        a: "No. This category focuses on Mitzpe Ramon and Makhtesh Ramon in the central Negev; Masada and Dead Sea day tours appear in their own category.",
+        a: "No. This category focuses on Mitzpe Ramon and Makhtesh Ramon in the central Negev. Masada and Dead Sea day tours appear in their own category.",
       },
     ],
     reading: ["masada", "deadSea", "eilat", "tips"],
@@ -1550,7 +1550,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "Can I depart from Jerusalem or Tel Aviv?",
-        a: "Yes. Several tours list pickup from those cities; others meet locally in northern Israel. Check each booking page for the actual departure and return plan.",
+        a: "Yes. Several tours list pickup from those cities, while others meet locally in northern Israel. Check each booking page for the actual departure and return plan.",
       },
       {
         q: "Are Mount Bental and Katzrin included on every tour?",
@@ -1582,7 +1582,7 @@ export const tourCategories: TourCategory[] = [
     photo: migration["what-to-eat-in-israel"],
     match: { tags: ["food"] },
     paragraphs: [
-      "Jerusalem's Mahane Yehuda tours concentrate on the stalls and food traditions of one bustling market; Tel Aviv options range from Levinsky and Carmel Market tastings to a longer Jaffa-to-Carmel walk and a hands-on cooking workshop.",
+      "Jerusalem's Mahane Yehuda tours concentrate on the stalls and food traditions of one bustling market. Tel Aviv options range from Levinsky and Carmel Market tastings to a longer Jaffa-to-Carmel walk and a hands-on cooking workshop.",
       "A guided market tour usually lasts two to three hours. Longer culinary tours combine food tastings with neighborhood history, architecture and guided walks. A private culinary guide offers flexibility, but check the exact itinerary and whether drinks or a full meal are included.",
       "Markets and independent stalls follow different Friday, Shabbat and holiday schedules. Tell the supplier about allergies, vegetarian options, kosher needs and any other restrictions before booking. Ask which food stops can offer suitable substitutions. Most listings start at a designated city meeting point.",
     ],
@@ -1607,7 +1607,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "Do market tastings count as a full meal?",
-        a: "Some tours provide several substantial samples; others combine small tastes with sightseeing. Check the inclusions, drinks and expected food quantities before booking.",
+        a: "Some tours provide several substantial samples, while others combine small tastes with sightseeing. Check the inclusions, drinks and expected food quantities before booking.",
       },
       {
         q: "Are there vegetarian, vegan or kosher options?",
@@ -1639,7 +1639,7 @@ export const tourCategories: TourCategory[] = [
     photo: airport["eilat"]!,
     match: { destinations: ["eilat"] },
     paragraphs: [
-      "Most experiences on this page start at local meeting points in Eilat; arrange travel from Jerusalem or Tel Aviv separately. Boat trips and snorkeling excursions offer opportunities to explore the Red Sea's marine life. Jeep excursions explore the surrounding mountains and desert landscapes, with selected tours including guided hikes, scenic stops and refreshments.",
+      "Most experiences on this page start at local meeting points in Eilat. Arrange travel from Jerusalem or Tel Aviv separately. Boat trips and snorkeling excursions offer opportunities to explore the Red Sea's marine life. Jeep excursions explore the surrounding mountains and desert landscapes, with selected tours including guided hikes, scenic stops and refreshments.",
       "A glass-bottom boat cruise is a relaxing way to enjoy the Red Sea and its underwater scenery from the boat. For guided snorkelling, you should be comfortable swimming in the sea and use suitable equipment. Check how long you'll spend in the water, the swimming requirements, minimum age and what's included. The advertised duration may also include instruction and preparation.",
       "Timna Park and the Red Canyon offer opportunities to explore the desert beyond Eilat. Walking routes can involve steps or ladders, rough ground and exposure to heat. Confirm your hotel's pickup eligibility, physical requirements, site admissions, the planned route and weather-related cancellation terms directly with the supplier.",
     ],
@@ -1725,7 +1725,7 @@ export const toursHubDescription =
 export const toursHubFaqs = [
   {
     q: "What's the difference between a guided tour and a private driver?",
-    a: "Guided tours include the services of a guide as described in the itinerary. My private driver service provides transportation and agreed stops; licensed guiding is a separate service to arrange if needed.",
+    a: "Guided tours include the services of a guide as described in the itinerary. My private driver service provides transportation and agreed stops. Licensed guiding is a separate service to arrange if needed.",
   },
   {
     q: "Where do tours start, and is hotel pickup included?",

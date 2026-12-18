@@ -401,11 +401,11 @@ const faqs = [
   },
   {
     q: "Do I need a reservation for Yad Vashem?",
-    a: "Entry is free. Reserve a Holocaust History Museum entry slot online to secure your preferred time; walk-in entry depends on availability. Children under ten cannot enter the Holocaust History Museum.",
+    a: "Entry is free. Reserve a Holocaust History Museum entry slot online to secure your preferred time. Walk-in entry depends on availability. Children under ten cannot enter the Holocaust History Museum.",
   },
   {
     q: "Can I visit the Rockefeller Archaeological Museum?",
-    a: "Rockefeller is closed to regular walk-in visitors. Occasionally organised, pre-booked tours may be available; check with Tower of David or the current operator before making plans.",
+    a: "Rockefeller is closed to regular walk-in visitors. Occasionally organised, pre-booked tours may be available. Check with Tower of David or the current operator before making plans.",
   },
   {
     q: "Which Jerusalem museums are best for children?",
@@ -532,7 +532,7 @@ export function JerusalemMuseumsGuide() {
           <SectionHeading
             id="compare"
             title="Compare Jerusalem museums at a glance"
-            intro="Regular adult rates checked in November 2026 where published by operators. Times are planning estimates; visitor arrangements can change."
+            intro="Regular adult rates checked in November 2026 where published by operators. Times are planning estimates. Visitor arrangements can change."
           />
           <div
             role="region"
@@ -645,7 +645,7 @@ export function JerusalemMuseumsGuide() {
                 <div className="mt-5">
                   <PlanningTip>
                     Rockefeller is closed to regular walk-in visitors. Only include an interior
-                    visit after securing an organised tour; otherwise, admire its exterior near
+                    visit after securing an organised tour. Otherwise, admire its exterior near
                     Herod's Gate.
                   </PlanningTip>
                 </div>
@@ -786,7 +786,7 @@ export function JerusalemMuseumsGuide() {
               <h3 className="font-bold">Tickets and languages</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Book timed visits at Yad Vashem, Bloomfield, Begin Center and multimedia venues
-                ahead. For the Time Elevator, arrange English audio by phone; other guided tours may
+                ahead. For the Time Elevator, arrange English audio by phone. Other guided tours may
                 have language-specific dates.
               </p>
             </div>
@@ -880,7 +880,7 @@ export function JerusalemMuseumsGuide() {
           <p className="mb-3 text-sm leading-relaxed">
             Visitor information is based on official museum and operator pages checked in November
             2026. Ticket prices, opening hours, guided-tour schedules and access arrangements may
-            change; confirm details for your dates.
+            change. Confirm details for your dates.
           </p>
           <ul className="grid gap-x-5 gap-y-2 text-sm sm:grid-cols-2">
             {museums.map((m) => (

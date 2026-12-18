@@ -58,7 +58,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Visitor hours",
       value: annunciationSite.hours.generalVisitors,
-      note: "Last entry " + annunciationSite.hours.lastEntry + "; check feast days",
+      note: "Last entry " + annunciationSite.hours.lastEntry + ", check feast days",
     },
     {
       icon: "highlights",
@@ -183,7 +183,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
             <strong>Sightseeing ends at 18:00.</strong> From{" "}
             <strong>{annunciationSite.hours.eveningPrayer}</strong>, the lower basilica is available
-            for <strong>silent prayer only</strong>; the upper basilica is closed and these are not
+            for <strong>silent prayer only</strong>, the upper basilica is closed and these are not
             additional tourist visiting hours. Services and major celebrations may change access.
           </p>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
@@ -216,7 +216,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
             >
               Nazareth parish's published Mass schedule
             </a>{" "}
-            for the basilica, grotto and St. Joseph's Church; times may change for special
+            for the basilica, grotto and St. Joseph's Church, times may change for special
             celebrations.
           </p>
           <p className="mt-3 text-sm">
@@ -459,7 +459,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       <p>
         According to Luke 1:26–38, the angel Gabriel announced to Mary in Nazareth that she would
         bear Jesus. Catholic tradition venerates the grotto beneath the basilica as the place of
-        this event. The Gospel does not identify the precise cave; the association belongs to the
+        this event. The Gospel does not identify the precise cave. The association belongs to the
         Christian history of the site.
       </p>
       <p>

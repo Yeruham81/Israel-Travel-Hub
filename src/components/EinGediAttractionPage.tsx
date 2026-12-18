@@ -91,7 +91,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
   glanceNote: (
     <>
       <strong>Trail update (November 2026):</strong> Following the October floods, Nahal David has a
-      shortened waterfall walk; Nahal Arugot and the upper paths have different conditions and
+      shortened waterfall walk, Nahal Arugot and the upper paths have different conditions and
       difficulty levels.{" "}
       <a href={official.overview} target="_blank" rel="noopener noreferrer" className={inlineLink}>
         Check the latest site-by-site status
@@ -133,8 +133,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         <p>
           South of Nahal David, Nahal Arugot offers a more demanding canyon hike. The route towards
           the Hidden Waterfall has been modified after flooding and is currently intended for{" "}
-          <strong>experienced hikers</strong>. The red-marked trail follows the drier northern bank;
-          the blue-marked option includes sections in the stream bed.
+          <strong>experienced hikers</strong>. The red-marked trail follows the drier northern bank.
+          The blue-marked option includes sections in the stream bed.
         </p>
         <p>
           Allow several hours and check the conditions of any pools before setting off. This trail
@@ -160,7 +160,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           entrances.
         </p>
         <p>
-          Keep your distance from the animals and store food securely; feeding wildlife harms the
+          Keep your distance from the animals and store food securely. Feeding wildlife harms the
           reserve's ecosystem.
         </p>
       </AttractionHighlight>
@@ -220,7 +220,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Ein Gedi has separate entrances for its two streams and ancient synagogue.{" "}
-        <strong>Reserve a visit for each entrance you plan to use</strong>; the route notices below
+        <strong>Reserve a visit for each entrance you plan to use</strong>, the route notices below
         explain the currently available walks.
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="ein-gedi-hours-tickets">
@@ -328,7 +328,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         </h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Nahal David and Nahal Arugot require <strong>separate visit reservations</strong>. The
-          official links below open each site's information and visit-coordination page; continue to
+          official links below open each site's information and visit-coordination page. Continue to
           its reservation system to choose an available time. The antiquities-only ticket is
           separate.
         </p>
@@ -383,7 +383,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>Accessible areas:</strong> A roughly 500-metre paved Nahal David approach,
-            resting points and the synagogue have accessibility features; natural canyon routes are
+            resting points and the synagogue have accessibility features, natural canyon routes are
             often unsuitable for wheelchairs.
           </li>
           <li>
@@ -694,7 +694,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Ein Gedi wheelchair accessible?",
-      a: "The Nahal David entrance area has accessible features, and the ancient synagogue and its mosaic floor are accessible. Confirm the exact open section before arriving; natural canyon trails are generally not wheelchair accessible.",
+      a: "The Nahal David entrance area has accessible features, and the ancient synagogue and its mosaic floor are accessible. Confirm the exact open section before arriving, natural canyon trails are generally not wheelchair accessible.",
     },
     {
       q: "Can I swim in the Dead Sea at Ein Gedi?",
@@ -774,7 +774,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "Ancient synagogue mosaic at Ein Gedi",
-      credit: "Stéphanie Gromann / Wikimedia Commons (attribution license; optimized WebP)",
+      credit: "Stéphanie Gromann / Wikimedia Commons (attribution license, optimized WebP)",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Ein_Gedi_synagogue058.JPG",
     },
   ],

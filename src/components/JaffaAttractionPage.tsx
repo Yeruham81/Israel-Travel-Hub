@@ -154,7 +154,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
       >
         <p>
           The hilltop square sits beside galleries, historic lanes and sea-facing viewpoints. The
-          Visitors Center beneath it has presented Jaffa's archaeological history; check the{" "}
+          Visitors Center beneath it has presented Jaffa's archaeological history. Check the{" "}
           <a
             href={official.oldJaffa}
             target="_blank"
@@ -173,7 +173,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
       >
         <p>
           St. Peter's Church is a Franciscan landmark associated with Christian traditions about
-          Peter in Joppa. It is an active church; dress respectfully and check{" "}
+          Peter in Joppa. It is an active church, dress respectfully and check{" "}
           <a
             href={official.church}
             target="_blank"
@@ -199,7 +199,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
           between the busier squares.
         </p>
         <p>
-          Explore several adjoining lanes to discover the artists’ quarter; comfortable shoes help
+          Explore several adjoining lanes to discover the artists’ quarter, comfortable shoes help
           on steps and uneven historic paving.
         </p>
       </AttractionHighlight>
@@ -444,7 +444,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         >
           official Old Jaffa walking map (Hebrew PDF)
         </a>
-        ; the city also offers a{" "}
+        , the city also offers a{" "}
         <a
           href={official.municipalWalkingMap}
           target="_blank"
@@ -539,7 +539,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 Jaffa Flea Market
               </th>
               <td className="px-3 py-3 align-top">
-                Sun–Thu 09:00–17:00; Fri 09:00–14:00; stalls closed Saturday
+                Sun–Thu 09:00–17:00, Fri 09:00–14:00, stalls closed Saturday
               </td>
               <td className="px-3 py-3 align-top">Free to browse</td>
               <td className="px-3 py-3 align-top">
@@ -551,7 +551,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 >
                   Market information
                 </a>
-                ; cafés may differ
+                , cafés may differ
               </td>
             </tr>
             <tr className="border-b">
@@ -581,7 +581,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
               >
                 Ilana Goor Museum
               </th>
-              <td className="px-3 py-3 align-top">Sun–Thu & Sat 10:00–16:00; Fri 10:00–14:00</td>
+              <td className="px-3 py-3 align-top">Sun–Thu & Sat 10:00–16:00, Fri 10:00–14:00</td>
               <td className="px-3 py-3 align-top">₪45 adult</td>
               <td className="px-3 py-3 align-top">
                 <a
@@ -642,7 +642,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 Jaffa tourist information center
               </th>
               <td className="px-3 py-3 align-top">
-                Sun–Thu 09:00–17:30; Fri 09:00–16:00; Sat 10:00–16:00
+                Sun–Thu 09:00–17:30, Fri 09:00–16:00, Sat 10:00–16:00
               </td>
               <td className="px-3 py-3 align-top">Free visitor information</td>
               <td className="px-3 py-3 align-top">
@@ -759,7 +759,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
               </a>{" "}
               provides free buses on selected routes. The city lists lines 706 and 718 serving the
               flea-market area and other Jaffa stops. Check the current stops and operating days
-              before travelling; this is separate from the Red Line light rail.
+              before travelling, this is separate from the Red Line light rail.
             </p>
           </article>
           <article className="rounded-xl border bg-card p-4">
@@ -1099,7 +1099,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "Wishing Bridge",
-      credit: "Dr. Avishai Teicher / PikiWiki Israel · CC BY 2.5; resized and converted to WebP",
+      credit: "Dr. Avishai Teicher / PikiWiki Israel · CC BY 2.5, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_14029_Wishing_Bridge_in_Old_Jaffa.JPG",
       licenseUrl: "https://creativecommons.org/licenses/by/2.5/",

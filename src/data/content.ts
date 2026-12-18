@@ -160,7 +160,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
       },
     ],
     gettingAround: [
-      "From the eastern side of Downtown, allow roughly 10–15 minutes to walk to Jaffa Gate; hotels farther west take longer. Mahane Yehuda is usually a walk of about 10–20 minutes or a short light-rail journey.",
+      "From the eastern side of Downtown, allow roughly 10–15 minutes to walk to Jaffa Gate. Hotels farther west take longer. Mahane Yehuda is usually a walk of about 10–20 minutes or a short light-rail journey.",
       "From Jerusalem–Yitzhak Navon station, take the light rail or a taxi to your hotel. Many central streets are pedestrianized, so confirm the nearest permitted taxi stop. For a Shabbat arrival, check the actual transport service and your hotel's check-in instructions in advance.",
     ],
     arrivalTips: [
@@ -197,12 +197,12 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     metaDescription:
       "Compare luxury hotels near Jerusalem's Jaffa Gate. Discover Mamilla and King David Street views, Old City access and luggage-arrival tips.",
     summary:
-      "Mamilla is close to Jaffa Gate and major luxury hotels; King David Street extends farther south, so the exact property changes the walk to the Old City.",
+      "Mamilla is close to Jaffa Gate and major luxury hotels. King David Street extends farther south, so the exact property changes the walk to the Old City.",
     bestFor: "Luxury stays & easy Old City access",
     suits: ["first-visit", "luxury", "family"],
     priceLevel: "Upscale to luxury",
     watch:
-      "Hotel and restaurant costs are generally higher; Old City views depend on the room category.",
+      "Hotel and restaurant costs are generally higher. Old City views depend on the room category.",
     photo: {
       src: mamillaPhoto,
       alt: "Mamilla avenue and the surrounding hotel district seen from Jerusalem's Old City",
@@ -308,7 +308,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
       },
     ],
     gettingAround: [
-      "Plan your arrival through the gate most convenient for your hotel. Jaffa Gate connects with Mamilla and western Jerusalem; Damascus Gate serves the northern side; Zion and Dung gates may suit parts of the Jewish Quarter. Ask the hotel which arrival route is currently appropriate.",
+      "Plan your arrival through the gate most convenient for your hotel. Jaffa Gate connects with Mamilla and western Jerusalem. Damascus Gate serves the northern side. Zion and Dung gates may suit parts of the Jewish Quarter. Ask the hotel which arrival route is currently appropriate.",
       "Travel between sites mainly on foot and allow extra time beyond a map's distance estimate. Vehicle restrictions and site-entry arrangements can change. If you need step-free access, confirm both the route to the hotel and accessibility within the building.",
     ],
     arrivalTips: [
@@ -327,7 +327,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         q: "Which quarter should I choose?",
-        a: "Match the quarter to the places you plan to visit, then compare the nearest gate and actual walking route. Jaffa Gate is practical for Mamilla and Downtown; the Jewish Quarter suits extended time around its heritage sites.",
+        a: "Match the quarter to the places you plan to visit, then compare the nearest gate and actual walking route. Jaffa Gate is practical for Mamilla and Downtown. The Jewish Quarter suits extended time around its heritage sites.",
       },
       {
         q: "Is staying near Jaffa Gate easier with luggage?",
@@ -345,12 +345,12 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     metaDescription:
       "Stay by Mahane Yehuda Market or in Nachlaot. Compare food and nightlife, quiet lanes, hotel locations and Friday-evening arrangements.",
     summary:
-      "Rooms beside Mahane Yehuda Market can be affected by morning deliveries and late bars; residential lanes inside Nachlaot provide a different setting.",
+      "Rooms beside Mahane Yehuda Market can be affected by morning deliveries and late bars. Residential lanes inside Nachlaot provide a different setting.",
     bestFor: "Food lovers, nightlife & local character",
     suits: ["food", "nightlife", "car-free", "long-stay"],
     priceLevel: "Budget to upscale",
     watch:
-      "Market deliveries and bars can be noisy; the atmosphere changes substantially on Shabbat.",
+      "Market deliveries and bars can be noisy. The atmosphere changes substantially on Shabbat.",
     photo: mahaneYehudaTourPhoto,
     map: {
       lat: 31.7845,
@@ -397,7 +397,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         q: "Is the market open throughout Shabbat?",
-        a: "Most market stalls close on Friday afternoon and remain closed during Shabbat. Individual restaurants and bars keep their own hours; check the businesses you intend to use.",
+        a: "Most market stalls close on Friday afternoon and remain closed during Shabbat. Individual restaurants and bars keep their own hours. Check the businesses you intend to use.",
       },
       {
         q: "Is an apartment useful for a longer stay?",
@@ -454,7 +454,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     ],
     gettingAround: [
       "From hotels immediately beside the northern walls, Damascus Gate can be only a short walk away. Properties around the American Colony are farther north. Allow roughly 3–15 minutes from the most central hotels and check the actual walking route from your property.",
-      "Ask the hotel for the street name and entrance your driver should use. The Damascus Gate light-rail area can be useful when service operates, although the walk to the stop varies by property. Businesses here may keep different Saturday hours from West Jerusalem; confirm meals, transfers and site access individually.",
+      "Ask the hotel for the street name and entrance your driver should use. The Damascus Gate light-rail area can be useful when service operates, although the walk to the stop varies by property. Businesses here may keep different Saturday hours from West Jerusalem. Confirm meals, transfers and site access individually.",
     ],
     arrivalTips: [
       "Share the exact hotel map location and entrance with your transfer provider.",
@@ -463,7 +463,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     ],
     bookingTips: [
       "Allow more travel time from the Mount of Olives and outlying neighborhoods to Damascus Gate.",
-      "In heritage buildings, room layouts can vary; compare the room category and accessibility.",
+      "In heritage buildings, room layouts can vary. Compare the room category and accessibility.",
     ],
     faqs: [
       {
@@ -495,7 +495,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     suits: ["quiet", "family", "long-stay", "luxury"],
     priceLevel: "Midrange to luxury",
     watch:
-      "You are farther from the Old City; check current street works and the hotel's recommended arrival route.",
+      "You are farther from the Old City. Check current street works and the hotel's recommended arrival route.",
     photo: {
       src: germanColonyPhoto,
       alt: "A pavement café and historic stone buildings on Emek Refaim in the German Colony",
@@ -542,7 +542,7 @@ export const jerusalemAreaGuides: NeighborhoodStayGuide[] = [
     faqs: [
       {
         q: "Are the German Colony and Baka the same neighborhood?",
-        a: "They are adjoining areas. The German Colony centers on Emek Refaim and is closer to the First Station; Baka stretches farther south and east around Bethlehem Road.",
+        a: "They are adjoining areas. The German Colony centers on Emek Refaim and is closer to the First Station. Baka stretches farther south and east around Bethlehem Road.",
       },
       {
         q: "Can I walk to the Old City?",
@@ -622,7 +622,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         q: "Is the beachfront convenient for a first visit?",
-        a: "Yes, particularly if you want beach time alongside city sightseeing. The central strip gives access to the promenade and inland cafés; Jaffa and the northern port still require a longer walk or a ride.",
+        a: "Yes, particularly if you want beach time alongside city sightseeing. The central strip gives access to the promenade and inland cafés. Jaffa and the northern port still require a longer walk or a ride.",
       },
       {
         q: "What is the difference between full and side sea view?",
@@ -640,7 +640,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     metaDescription:
       "Stay by Dizengoff Square, the White City and central cafés. Compare boutique hotel options, beach walks and transport without a car.",
     summary:
-      "Dizengoff Square has central cafés, boutiques and city walks; the sea is farther west. A hotel farther along Dizengoff Street may be well away from the square.",
+      "Dizengoff Square has central cafés, boutiques and city walks, the sea is farther west. A hotel farther along Dizengoff Street may be well away from the square.",
     bestFor: "First visits, cafés & exploring on foot",
     suits: ["first-visit", "car-free", "nightlife", "history"],
     priceLevel: "Mid-range to upscale",
@@ -668,7 +668,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         name: "Dizengoff Street cafés",
-        text: "Independent shops, places to eat and bars offer options throughout the day; the atmosphere varies along the street.",
+        text: "Independent shops, places to eat and bars offer options throughout the day. The atmosphere varies along the street.",
       },
       {
         name: "Meir Park & Dizengoff Center",
@@ -718,7 +718,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     suits: ["beach", "family", "quiet", "long-stay"],
     priceLevel: "Mid-range to upscale",
     watch:
-      "The port can be lively; a quiet residential side street and a waterfront hotel offer different evenings.",
+      "The port can be lively. A quiet residential side street and a waterfront hotel offer different evenings.",
     photo: {
       src: oldNorthPhoto,
       alt: "Aerial view of Tel Aviv Port and the Yarkon River meeting the Mediterranean",
@@ -750,7 +750,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
     ],
     gettingAround: [
-      "Map the route from your hotel to the particular beach or park entrance you plan to use. Independence Park lies south of Tel Aviv Port. Central Tel Aviv is closer from the southern Old North; Jaffa is a substantially longer coastal walk from the port.",
+      "Map the route from your hotel to the particular beach or park entrance you plan to use. Independence Park lies south of Tel Aviv Port. Central Tel Aviv is closer from the southern Old North. Jaffa is a substantially longer coastal walk from the port.",
       "Buses and taxis help with trips to the southern city and railway stations. For an airport arrival, choose your onward connection based on your hotel's exact address. Ask about parking if driving, and check services for your exact arrival time.",
     ],
     arrivalTips: [
@@ -765,7 +765,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     faqs: [
       {
         q: "Is the Old North the same as Tel Aviv Port?",
-        a: "No. The Old North is a broader residential district. The port is its northern waterfront destination; a hotel described as Old North may be a walk away from it.",
+        a: "No. The Old North is a broader residential district. The port is its northern waterfront destination. A hotel described as Old North may be a walk away from it.",
       },
       {
         q: "Is this a useful area for families?",
@@ -773,7 +773,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         q: "Is it convenient for exploring Jaffa every day?",
-        a: "Jaffa is at the other end of the coastal city. A stay here works best if you are comfortable using transport for southern outings; choose Jaffa or the southern center if those are your main focus.",
+        a: "Jaffa is at the other end of the coastal city. A stay here works best if you are comfortable using transport for southern outings. Choose Jaffa or the southern center if those are your main focus.",
       },
     ],
   },
@@ -787,7 +787,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     metaDescription:
       "Explore boutique hotels and apartments around Shabazi Street. Compare quiet Neve Tzedek lanes, beach walks and access in heritage buildings.",
     summary:
-      "Neve Tzedek's historic core is low-rise and walkable; properties on Lilienblum or Herzl may sit on its busier edges.",
+      "Neve Tzedek's historic core is low-rise and walkable. Properties on Lilienblum or Herzl may sit on its busier edges.",
     bestFor: "Couples, historic streets & boutique stays",
     suits: ["history", "quiet", "food", "luxury"],
     priceLevel: "Mid-range to luxury",
@@ -815,7 +815,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         name: "Suzanne Dellal area",
-        text: "Historic buildings and courtyards around the dance and cultural center form a useful neighborhood landmark; check events separately.",
+        text: "Historic buildings and courtyards around the dance and cultural center form a useful neighborhood landmark. Check events separately.",
       },
       {
         name: "Charles Clore Park & the southern promenade",
@@ -823,8 +823,8 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
     ],
     gettingAround: [
-      "The southern promenade is roughly 10–15 minutes on foot from many parts of Neve Tzedek, with a different walk from hotels on its eastern edges. Rothschild and Florentin are nearby; Jaffa is farther south.",
-      "Neve Tzedek is best explored on foot. For luggage, a late arrival or an airport transfer, ask where a car can legally stop and which doorway is yours. If bringing a car, arrange parking before arrival; spaces in the historic lanes are limited.",
+      "The southern promenade is roughly 10–15 minutes on foot from many parts of Neve Tzedek, with a different walk from hotels on its eastern edges. Rothschild and Florentin are nearby. Jaffa is farther south.",
+      "Neve Tzedek is best explored on foot. For luggage, a late arrival or an airport transfer, ask where a car can legally stop and which doorway is yours. If bringing a car, arrange parking before arrival. Spaces in the historic lanes are limited.",
     ],
     arrivalTips: [
       "Check whether your hotel is inside Neve Tzedek or on its eastern edge.",
@@ -832,7 +832,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       "Arrange the drop-off and any independent check-in instructions before a late arrival.",
     ],
     bookingTips: [
-      "Compare full hotel service with a more independent guesthouse format; both appear in the wider area.",
+      "Compare full hotel service with a more independent guesthouse format. Both appear in the wider area.",
       "Confirm room size, noise exposure and whether breakfast is offered or included.",
     ],
     faqs: [
@@ -860,11 +860,11 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     metaDescription:
       "Where to stay in Jaffa: compare Old Jaffa's historic lanes with the flea-market district, beach access and luggage drop-off points.",
     summary:
-      "Old Jaffa's historic hill brings slopes and stone lanes; the flea-market area puts evening cafés closer but may be noisier.",
+      "Old Jaffa's historic hill brings slopes and stone lanes. The flea-market area puts evening cafés closer but may be noisier.",
     bestFor: "Historic atmosphere, galleries & market evenings",
     suits: ["history", "food", "views", "luxury"],
     priceLevel: "Mid-range to luxury",
-    watch: "Old Jaffa has slopes and steps; the flea-market streets can be lively at night.",
+    watch: "Old Jaffa has slopes and steps. The flea-market streets can be lively at night.",
     photo: {
       src: jaffaPhoto,
       alt: "Aerial view of Old Jaffa, its port and the Mediterranean coast",
@@ -896,7 +896,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
     ],
     gettingAround: [
-      "Old Jaffa and the flea-market district can be explored on foot, but the hill and steps affect accessibility. The coastal route north links toward Neve Tzedek and central Tel Aviv; allow a longer walk or use transport if your daily plans center on Dizengoff or the port.",
+      "Old Jaffa and the flea-market district can be explored on foot, but the hill and steps affect accessibility. The coastal route north links toward Neve Tzedek and central Tel Aviv. Allow a longer walk or use transport if your daily plans center on Dizengoff or the port.",
       "For an airport transfer, use the exact Jaffa address and ask the hotel which entrance a vehicle can reach. Check whether you can reach your room from the hotel entrance without using stairs. Confirm the whole arrival route if you have a stroller, limited mobility or heavy luggage.",
     ],
     arrivalTips: [
@@ -936,7 +936,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       "Street art, neighborhood bars and Levinsky Market make Florentin a lively base for exploring southern Tel Aviv. Small hotels and independent stays are the main accommodation style.",
     bestFor: "Nightlife, food & an independent city stay",
     suits: ["nightlife", "food", "long-stay"],
-    priceLevel: "Budget to mid-range; dates vary",
+    priceLevel: "Budget to mid-range, dates vary",
     watch:
       "Bars, workshops and building activity make the exact block and room orientation important.",
     photo: florentinTourPhoto,
@@ -966,7 +966,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
     ],
     gettingAround: [
-      "The beach is approximately 15–25 minutes away on foot, depending on where you stay in Florentin. The walk toward Neve Tzedek or lower Rothschild is shorter from the neighborhood's northern edge; central Dizengoff and the northern port are farther away.",
+      "The beach is approximately 15–25 minutes away on foot, depending on where you stay in Florentin. The walk toward Neve Tzedek or lower Rothschild is shorter from the neighborhood's northern edge. Central Dizengoff and the northern port are farther away.",
       "Ask your accommodation for the exact doorway and airport drop-off instructions. Smaller properties may use remote support or self check-in, so obtain the access process before traveling. Confirm current bus or train connections for your date and the onward journey to Florentin.",
     ],
     arrivalTips: [
@@ -1023,7 +1023,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     overview: [
       "Kerem HaTeimanim, the Yemenite Quarter, occupies small streets between the Carmel Market area and the coast. Its low-rise buildings, residential lanes and places serving Yemenite food create a distinct setting close to several of Tel Aviv's busiest visitor routes.",
       "Kerem HaTeimanim combines easy beach access with the food and atmosphere of Carmel Market. Explore nearby Nachalat Binyamin, Neve Tzedek and Rothschild Boulevard, or follow the coastal promenade. It works particularly well if you enjoy exploring on foot.",
-      "Check whether your accommodation is within the Yemenite Quarter or on one of the busier surrounding streets. Properties around Allenby and Nachalat Binyamin are often grouped with the quarter but sit on its market-facing edges. The inner lanes can feel more residential; market deliveries, main-road activity and evening venues create a different atmosphere around the perimeter.",
+      "Check whether your accommodation is within the Yemenite Quarter or on one of the busier surrounding streets. Properties around Allenby and Nachalat Binyamin are often grouped with the quarter but sit on its market-facing edges. The inner lanes can feel more residential. Market deliveries, main-road activity and evening venues create a different atmosphere around the perimeter.",
     ],
     highlights: [
       {
@@ -1077,12 +1077,12 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     metaDescription:
       "Compare hotels by Rothschild Boulevard for Bauhaus streets, cafés, nightlife and a central city base. Check room noise and booking terms.",
     summary:
-      "Rothschild's southern end connects toward Neve Tzedek and Florentin; its northern end is nearer Habima. Both are inland, with different walks to the coast.",
+      "Rothschild's southern end connects toward Neve Tzedek and Florentin. Its northern end is nearer Habima. Both are inland, with different walks to the coast.",
     bestFor: "Architecture, restaurants & a stylish city stay",
     suits: ["history", "food", "nightlife", "luxury", "car-free"],
     priceLevel: "Mid-range to luxury",
     watch:
-      "Rothschild is a long inland boulevard; check which end you are booking and the walk to the beach.",
+      "Rothschild is a long inland boulevard. Check which end you are booking and the walk to the beach.",
     photo: {
       src: rothschildPhoto,
       alt: "The shaded central promenade and trees of Rothschild Boulevard in Tel Aviv",
@@ -1096,7 +1096,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
     },
     overview: [
       "Rothschild Boulevard is a long, tree-lined route through the central and southern city, with a central walking strip and buildings from different periods of Tel Aviv's development. The surrounding White City streets mix historic architecture, offices, restaurants and residential life.",
-      "Stay around Rothschild Boulevard for historic architecture, excellent restaurants and evening walks. Some hotels stand directly on the boulevard; others, including The Norman on Nachmani Street, are a short walk away. The surrounding streets are home to stylish boutique hotels and luxury accommodation.",
+      "Stay around Rothschild Boulevard for historic architecture, excellent restaurants and evening walks. Some hotels stand directly on the boulevard. Others, including The Norman on Nachmani Street, are a short walk away. The surrounding streets are home to stylish boutique hotels and luxury accommodation.",
       "Choose your hotel according to the part of the boulevard you want to explore. The southern end connects toward Neve Tzedek, Florentin and Levinsky Market, while the northern end leads toward Habima and the wider center. Rooms overlooking the boulevard may be affected by traffic and nightlife noise. The beach is approximately 15–30 minutes away on foot.",
     ],
     highlights: [
@@ -1110,7 +1110,7 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       },
       {
         name: "Habima & southern-center connections",
-        text: "The northern end points toward the cultural center; the southern end gives access toward Neve Tzedek and Florentin.",
+        text: "The northern end points toward the cultural center. The southern end gives access toward Neve Tzedek and Florentin.",
       },
     ],
     gettingAround: [
@@ -1123,13 +1123,13 @@ export const telAvivAreaGuides: NeighborhoodStayGuide[] = [
       "Ask for the hotel's exact parking or taxi entrance.",
     ],
     bookingTips: [
-      "Compare the property's facilities and the selected room category; the district includes very different hotel formats.",
+      "Compare the property's facilities and the selected room category. The district includes very different hotel formats.",
       "For a special stay, confirm any terrace, view, breakfast or leisure access explicitly in your booking.",
     ],
     faqs: [
       {
         q: "Is Rothschild Boulevard a beachfront location?",
-        a: "No. It is inland. Choose Rothschild Boulevard for its city atmosphere; the walk to the coast takes around 15–30 minutes depending on your hotel and route.",
+        a: "No. It is inland. Choose Rothschild Boulevard for its city atmosphere. The walk to the coast takes around 15–30 minutes depending on your hotel and route.",
       },
       {
         q: "Are all hotels in this guide on the boulevard?",
@@ -1152,7 +1152,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
     city: "Jerusalem",
     reviewedAt: "2026-11-26",
     areaIntro:
-      "For a first visit, Downtown is a practical starting point. Mamilla puts luxury hotels close to Jaffa Gate; the Old City offers the most immersive historic stay. Choose the market for food and nightlife, the northern East Jerusalem hotel district for Damascus Gate, or the German Colony and Baka for a more residential base.",
+      "For a first visit, Downtown is a practical starting point. Mamilla puts luxury hotels close to Jaffa Gate. The Old City offers the most immersive historic stay. Choose the market for food and nightlife, the northern East Jerusalem hotel district for Damascus Gate, or the German Colony and Baka for a more residential base.",
     quickPicks: [
       {
         areaId: "downtown",
@@ -1177,7 +1177,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
     intro:
       "Explore my recommended Jerusalem hotels, from lively Downtown and Mamilla to the historic Old City and quieter residential neighborhoods.",
     overview: [
-      "Most first-time visitors want to be within walking distance of the Old City gates. The western city center gives that plus restaurants and the light rail; staying inside the walls is atmospheric but involves stairs, cobbles and limited vehicle access.",
+      "Most first-time visitors want to be within walking distance of the Old City gates. The western city center gives that plus restaurants and the light rail. Staying inside the walls is atmospheric but involves stairs, cobbles and limited vehicle access.",
       "From Friday afternoon to Saturday evening much of West Jerusalem slows down for Shabbat: many restaurants and public transport pause. East Jerusalem and the Old City's Christian and Muslim quarters keep a different rhythm. Plan meals and arrivals with that in mind.",
       "For a first trip without a car, compare Downtown and Mamilla before choosing an Old City address: a short map distance can still involve uphill walking, steps or a luggage drop-off outside the walls. Check your hotel entrance, not just the neighborhood name.",
     ],
@@ -1210,7 +1210,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
       },
       {
         q: "How do I get from Ben Gurion Airport to my hotel?",
-        a: "Use my private airport-to-Jerusalem transfer page for hotel drop-offs and a quote request. For neutral transport choices, read Getting around Israel; for a Friday-night or Saturday arrival, read my airport-on-Shabbat guide.",
+        a: "Use my private airport-to-Jerusalem transfer page for hotel drop-offs and a quote request. For neutral transport choices, read Getting around Israel. For a Friday-night or Saturday arrival, read my airport-on-Shabbat guide.",
       },
     ],
     sourceIds: ["owner-stay-jerusalem"],
@@ -1279,7 +1279,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
     faqs: [
       {
         q: "Beach or city center for a first visit?",
-        a: "Both work; the city is compact. Beachfront suits relaxed days and families, while Rothschild and Dizengoff suit food and nightlife. Jaffa adds historic atmosphere.",
+        a: "Both work, the city is compact. Beachfront suits relaxed days and families, while Rothschild and Dizengoff suit food and nightlife. Jaffa adds historic atmosphere.",
       },
       {
         q: "Do I need a car in Tel Aviv?",
@@ -1287,11 +1287,11 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
       },
       {
         q: "Where can I find hotel recommendations for each area?",
-        a: "Open any of the eight neighborhood guides above. Each guide introduces the neighborhood, nearby attractions, transport options and my hotel recommendations. You can also compare Tel Aviv hotels here using the area filters; check actual rates and booking terms on the provider site.",
+        a: "Open any of the eight neighborhood guides above. Each guide introduces the neighborhood, nearby attractions, transport options and my hotel recommendations. You can also compare Tel Aviv hotels here using the area filters. Check actual rates and booking terms on the provider site.",
       },
       {
         q: "How do I get from Ben Gurion Airport?",
-        a: "Use my private airport-to-Tel Aviv transfer page for an arranged hotel pickup. For walking, buses, rail and taxis during your stay, read Getting around Tel Aviv; check the airport-on-Shabbat guide for weekend arrivals.",
+        a: "Use my private airport-to-Tel Aviv transfer page for an arranged hotel pickup. For walking, buses, rail and taxis during your stay, read Getting around Tel Aviv. Check the airport-on-Shabbat guide for weekend arrivals.",
       },
     ],
     sourceIds: ["owner-stay-telaviv"],
@@ -1312,7 +1312,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
     intro:
       "Tiberias is the main town on the Sea of Galilee and a base for Christian sites, the Golan and northern Israel. Choose between the walkable lakefront, quieter hillside views or countryside stays around the lake.",
     overview: [
-      "Many Galilee sights are spread around the lake, so think about how you'll get around. Staying in Tiberias gives you restaurants and some public transport; countryside stays usually need a car or a driver.",
+      "Many Galilee sights are spread around the lake, so think about how you'll get around. Staying in Tiberias gives you restaurants and some public transport. Countryside stays usually need a car or a driver.",
       "Summer is hot at lake level, which sits well below sea level. Air-conditioning, shade and pool access matter more here than in Jerusalem.",
     ],
     areas: [
@@ -1326,13 +1326,13 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
         name: "Upper hillside (Kiryat Shmuel area)",
         suits: ["views", "quiet"],
         text: "Higher up the hill with lake views and calmer streets.",
-        watch: "Steep roads; you'll likely drive or take taxis to the lake.",
+        watch: "Steep roads, you'll likely drive or take taxis to the lake.",
       },
       {
         name: "Around the lake (kibbutz and country guesthouses)",
         suits: ["family", "quiet", "views"],
         text: "Rural settings near beaches and sites on the north, east or south shores.",
-        watch: "A car or driver is usually essential; evening dining options are limited.",
+        watch: "A car or driver is usually essential. Evening dining options are limited.",
       },
     ],
     checklist: [
@@ -1354,7 +1354,7 @@ export const cityStayGuides: Record<CityStayGuide["id"], CityStayGuide> = {
       },
       {
         q: "Do you list specific hotels?",
-        a: "The Tiberias destination guide now compares ten hotels and hostels, with focused family and luxury guides. Property information is checked against primary operator sources; room rates and availability are confirmed on the booking site.",
+        a: "The Tiberias destination guide now compares ten hotels and hostels, with focused family and luxury guides. Property information is checked against primary operator sources. Room rates and availability are confirmed on the booking site.",
       },
       {
         q: "When is it hottest?",
@@ -1484,7 +1484,7 @@ export const deadSeaStayGuide: HotelStayDestination = {
   categoryIntro:
     "Explore my spa and family hotel guides to compare wellness facilities, age restrictions, children's activities, rooms and meal plans.",
   comparisonIntro:
-    "Compare locations and access before room rates. The table includes nine resort hotels and two Ein Gedi alternatives; a sea view, a mineral-water pool and an operating beach are different features.",
+    "Compare locations and access before room rates. The table includes nine resort hotels and two Ein Gedi alternatives. A sea view, a mineral-water pool and an operating beach are different features.",
   comparison: [
     { key: "location", label: "Location" },
     { key: "beach", label: "Beach arrangement" },
@@ -1501,7 +1501,7 @@ export const deadSeaStayGuide: HotelStayDestination = {
     lat: 31.1997,
     lon: 35.3634,
     bounds: [35.325, 31.13, 35.405, 31.49],
-    reference: "Ein Bokek reference point; map also covers the southern district and Ein Gedi",
+    reference: "Ein Bokek reference point, map also covers the southern district and Ein Gedi",
   },
   locations: [
     {
@@ -1514,11 +1514,11 @@ export const deadSeaStayGuide: HotelStayDestination = {
     },
     {
       name: "Ein Gedi",
-      text: "An inland nature-focused alternative north of the resort strip. Choose it for the surrounding landscape and local outings; plan a separate journey if you want to visit an operating Dead Sea beach.",
+      text: "An inland nature-focused alternative north of the resort strip. Choose it for the surrounding landscape and local outings. Plan a separate journey if you want to visit an operating Dead Sea beach.",
     },
   ],
   arrival: [
-    "When booking transport, specify your hotel's name and location in Ein Bokek, the southern resort district or Ein Gedi. If arriving by bus, check the stop and the final walk with luggage; for a driver, confirm the entrance and return pickup.",
+    "When booking transport, specify your hotel's name and location in Ein Bokek, the southern resort district or Ein Gedi. If arriving by bus, check the stop and the final walk with luggage. For a driver, confirm the entrance and return pickup.",
     "A car or a booked driver is useful for combining your stay with Masada and other sites along Route 90. Check current transport services, attraction access and hotel check-in for your travel date, especially Friday evening, Saturday and holidays. Reserve child seats or accessible transport where needed.",
   ],
   groups: [
@@ -1564,7 +1564,7 @@ export const deadSeaStayGuide: HotelStayDestination = {
       id: "ein-gedi",
       title: "Nature-focused stays near Ein Gedi",
       intro:
-        "I recommend these two options for travelers who want to explore Ein Gedi's nature reserve and surrounding desert. Ein Gedi Hotel adds gardens and a spa; the HI hostel offers a simpler base near the nature-reserve area. Check current access to the places you plan to visit.",
+        "I recommend these two options for travelers who want to explore Ein Gedi's nature reserve and surrounding desert. Ein Gedi Hotel adds gardens and a spa. The HI hostel offers a simpler base near the nature-reserve area. Check current access to the places you plan to visit.",
       hotelIds: ["ds-ein-gedi", "ds-hi-ein-gedi"],
       photo: deadSeaPhotos.einGedi,
       browsePageId: "stay-deadsea-ein-gedi-browse",
@@ -1589,7 +1589,7 @@ export const deadSeaStayGuide: HotelStayDestination = {
     },
     {
       q: "Which Dead Sea hotel has an all-inclusive format?",
-      a: "Leonardo Club Dead Sea is marketed by its operator as all-inclusive. Check the exact package, drinks, meal times and activity inclusions. Other hotels' breakfast or half-board rates are different products; the family guide explains how to compare them.",
+      a: "Leonardo Club Dead Sea is marketed by its operator as all-inclusive. Check the exact package, drinks, meal times and activity inclusions. Other hotels' breakfast or half-board rates are different products. The family guide explains how to compare them.",
     },
     {
       q: "Does having a spa mean the hotel is adults-only?",
@@ -1667,7 +1667,7 @@ export const tiberiasStayGuide: HotelStayDestination = {
   reviewedAt: "2026-11-26",
   photo: tiberiasPhotos.waterfront,
   categoryIntro:
-    "Explore two focused comparisons: water parks, children's facilities and meal plans for families; or beach access, heritage settings and guest ages for a luxury or couples' break. Central and budget options remain in the complete guide below.",
+    "Explore two focused comparisons: water parks, children's facilities and meal plans for families. Or beach access, heritage settings and guest ages for a luxury or couples' break. Central and budget options remain in the complete guide below.",
   comparisonIntro:
     "All ten places below are in Tiberias. Compare a private swimming beach, a walk to the promenade and a room with a lake view as different features. Rural guesthouses around the Sea of Galilee offer a quieter alternative to staying in Tiberias.",
   comparison: [
@@ -1679,20 +1679,20 @@ export const tiberiasStayGuide: HotelStayDestination = {
     "See the map and compare the central waterfront, upper streets and lakeside hotel locations.",
   overview: [
     "Choose Tiberias if you want a town base with restaurants, the waterfront promenade and places to stay at several price levels. When choosing a hotel for sightseeing, consider travel distances to Capernaum, Tabgha and other sites around the lake. A central address helps with time in town, while a rental car, organized excursion or booked driver makes a different kind of trip possible.",
-    "For families, Gai Beach combines a water park and a declared swimming beach; Leonardo Club combines activities with a central location, but its operator currently posts a full-board notice despite the all-inclusive branding. Caesar Premier is another family comparison if access to the promenade matters more than water slides. The focused family guide explains these differences before presenting room links.",
-    "For an upscale break, compare U Boutique Kinneret's contemporary lakefront format, Galei Kinneret's 12+ guest policy and The Scots Hotel's historic buildings and usual 16+ policy. Sofia and Emily's offer other city-hotel formats; Tiberia Hotel and Tiberias Hostel provide smaller alternatives.",
+    "For families, Gai Beach combines a water park and a declared swimming beach. Leonardo Club combines activities with a central location, but its operator currently posts a full-board notice despite the all-inclusive branding. Caesar Premier is another family comparison if access to the promenade matters more than water slides. The focused family guide explains these differences before presenting room links.",
+    "For an upscale break, compare U Boutique Kinneret's contemporary lakefront format, Galei Kinneret's 12+ guest policy and The Scots Hotel's historic buildings and usual 16+ policy. Sofia and Emily's offer other city-hotel formats. Tiberia Hotel and Tiberias Hostel provide smaller alternatives.",
   ],
   map: {
     lat: 32.7889,
     lon: 35.5418,
     bounds: [35.525, 32.762, 35.558, 32.812],
     reference:
-      "Central Tiberias waterfront reference point; the map also shows the nearby northern and southern shores",
+      "Central Tiberias waterfront reference point. The map also shows the nearby northern and southern shores",
   },
   locations: [
     {
       name: "Promenade & lower town",
-      text: "Useful for waterfront walks, restaurants and the marina. Caesar Premier and The Scots Hotel are central waterfront comparisons; Leonardo Club and the hostel are town bases. Hotels near the promenade vary in their access to private swimming beaches.",
+      text: "Useful for waterfront walks, restaurants and the marina. Caesar Premier and The Scots Hotel are central waterfront comparisons. Leonardo Club and the hostel are town bases. Hotels near the promenade vary in their access to private swimming beaches.",
     },
     {
       name: "Streets above the waterfront",
@@ -1700,7 +1700,7 @@ export const tiberiasStayGuide: HotelStayDestination = {
     },
     {
       name: "Lakeside hotel edges",
-      text: "U Boutique is toward the northern edge of the central waterfront; Galei Kinneret and Gai Beach are to the south. Compare the hotel's own beach and facilities, then consider journeys to dinner or sightseeing outside the property.",
+      text: "U Boutique is toward the northern edge of the central waterfront. Galei Kinneret and Gai Beach are to the south. Compare the hotel's own beach and facilities, then consider journeys to dinner or sightseeing outside the property.",
     },
   ],
   arrival: [
@@ -1750,7 +1750,7 @@ export const tiberiasStayGuide: HotelStayDestination = {
   checklist: [
     "Check the exact Tiberias address and the walking route, including hills",
     "Distinguish a swimming beach from a promenade or lake-view room",
-    "Enter all guests and children's ages; check hotel and facility restrictions separately",
+    "Enter all guests and children's ages. Check hotel and facility restrictions separately",
     "Confirm seasonal pools, water parks and essential facilities directly",
     "Read the actual meal plan, parking charges, taxes and final room total",
     "Confirm arrival arrangements and the cancellation deadline for the selected rate",
@@ -1770,7 +1770,7 @@ export const tiberiasStayGuide: HotelStayDestination = {
     },
     {
       q: "Are the luxury hotels adults-only?",
-      a: "They have different policies. U Boutique accepts families, Galei Kinneret states a minimum age of 12, and The Scots Hotel usually accepts guests from 16 with holiday and July–August exceptions. Confirm directly for all guests and dates; a spa can have additional restrictions.",
+      a: "They have different policies. U Boutique accepts families, Galei Kinneret states a minimum age of 12, and The Scots Hotel usually accepts guests from 16 with holiday and July–August exceptions. Confirm directly for all guests and dates. A spa can have additional restrictions.",
     },
     {
       q: "Does a lakefront hotel guarantee a swimming beach?",
@@ -1822,7 +1822,7 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
     decisions: [
       {
         title: "Water park or a town base?",
-        text: "Gai Beach's water park and declared beach suit time at the hotel. Leonardo Club and Caesar are central town comparisons, with different pool and activity arrangements; neither should be assumed to include a private beach.",
+        text: "Gai Beach's water park and declared beach suit time at the hotel. Leonardo Club and Caesar are central town comparisons, with different pool and activity arrangements. Neither should be assumed to include a private beach.",
       },
       {
         title: "Toddlers, school-age children or teens?",
@@ -1855,7 +1855,7 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
       {
         hotelId: "tib-leonardo-club",
         summary:
-          "Leonardo Club is a centrally located family hotel with children's and teens' clubs, pools and seasonal water slides. Compare it when activities and on-site meals matter alongside access to town. The operator currently describes the package as full board. An all-inclusive package has different inclusions; compare the written terms and total cost.",
+          "Leonardo Club is a centrally located family hotel with children's and teens' clubs, pools and seasonal water slides. Compare it when activities and on-site meals matter alongside access to town. The operator currently describes the package as full board. An all-inclusive package has different inclusions. Compare the written terms and total cost.",
         bestFor:
           "Families looking for an activity hotel near the promenade and a package built around meals.",
         watch:
@@ -1868,7 +1868,7 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
         bestFor:
           "Families prioritizing a central promenade location and hotel facilities between excursions.",
         watch:
-          "Confirm outdoor-pool opening, family-room beds and current children's programming. The thermal mineral pool is 18+; ask separately about facilities appropriate for your children. Check meals, parking and the actual swimming plan.",
+          "Confirm outdoor-pool opening, family-room beds and current children's programming. The thermal mineral pool is 18+. Ask separately about facilities appropriate for your children. Check meals, parking and the actual swimming plan.",
       },
     ],
     detailTitle: "Full board, all-inclusive & a room that works for everyone",
@@ -1917,7 +1917,7 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         q: "Should I choose a family room or connecting rooms?",
-        a: "Compare the actual floor plan, beds and maximum occupancy. A family room may keep everyone in one space; connecting rooms require an internal doorway between two rooms. If that connection is essential, get it confirmed in writing.",
+        a: "Compare the actual floor plan, beds and maximum occupancy. A family room may keep everyone in one space, connecting rooms require an internal doorway between two rooms. If that connection is essential, get it confirmed in writing.",
       },
     ],
     sourceIds: [],
@@ -1937,9 +1937,9 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
     detailNavLabel: "Beach, spa & ages",
     checklistTitle: "Setting, guest ages & spa",
     overview: [
-      "U Boutique Kinneret offers a contemporary lakefront hotel with a smaller boutique format; Galei Kinneret combines a private beach and spa with a minimum guest age of 12; The Scots Hotel offers historic basalt-stone buildings, gardens and a central waterfront setting. Compare these experiences before comparing room names.",
+      "U Boutique Kinneret offers a contemporary lakefront hotel with a smaller boutique format. Galei Kinneret combines a private beach and spa with a minimum guest age of 12. The Scots Hotel offers historic basalt-stone buildings, gardens and a central waterfront setting. Compare these experiences before comparing room names.",
       "For a couples' holiday, consider privacy, lake views and your preferred leisure facilities. Book a lake-view room if you want a view, and check swimming-beach access separately. Check the exact room and how you reach the water.",
-      "U Boutique accepts families; Galei Kinneret allows guests from 12; The Scots Hotel usually has a 16+ policy, with holiday and July–August exceptions that need direct confirmation. Ask about your travel dates and distinguish admission to the hotel from entry to a spa or treatment area.",
+      "U Boutique accepts families. Galei Kinneret allows guests from 12. The Scots Hotel usually has a 16+ policy, with holiday and July–August exceptions that need direct confirmation. Ask about your travel dates and distinguish admission to the hotel from entry to a spa or treatment area.",
     ],
     decisions: [
       {
@@ -1948,7 +1948,7 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         title: "Will you actually swim in the lake?",
-        text: "U Boutique and Galei Kinneret advertise private beach areas; confirm operation for your dates. At The Scots Hotel, enjoy the gardens and seasonal pool; arrange lake swimming separately.",
+        text: "U Boutique and Galei Kinneret advertise private beach areas. Confirm operation for your dates. At The Scots Hotel, enjoy the gardens and seasonal pool. Arrange lake swimming separately.",
       },
       {
         title: "How quiet do you need the stay to be?",
@@ -2001,7 +2001,7 @@ const tiberiasCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         title: "Check hotel ages and spa ages separately",
-        text: "Galei Kinneret's operator states a hotel minimum age of 12. The Scots Hotel normally accepts guests from 16, with exceptions in holidays and July–August; direct confirmation is needed for younger guests. U Boutique accepts families. In every case, a spa, pool or treatment can have separate access rules.",
+        text: "Galei Kinneret's operator states a hotel minimum age of 12. The Scots Hotel normally accepts guests from 16, with exceptions in holidays and July–August. Direct confirmation is needed for younger guests. U Boutique accepts families. In every case, a spa, pool or treatment can have separate access rules.",
       },
       {
         title: "Book the wellness experience you intend to use",
@@ -2105,7 +2105,7 @@ export const haifaStayGuide: HotelStayDestination = {
   categoryIntro:
     "Open a focused boutique comparison for design, heritage and guest-age policies, or a family guide for pools, room layouts and the choice between the beach and Mount Carmel. Luxury, mid-range and independent options are also covered in the complete guide below.",
   comparisonIntro:
-    "Haifa's steep hills influence walking routes and daily transport. A room with a bay view on the Carmel is different from a hotel beside a swimming beach; the German Colony and downtown offer another urban base. Compare locations and facilities before looking at the final room total.",
+    "Haifa's steep hills influence walking routes and daily transport. A room with a bay view on the Carmel is different from a hotel beside a swimming beach. The German Colony and downtown offer another urban base. Compare locations and facilities before looking at the final room total.",
   comparison: [
     { key: "location", label: "City setting" },
     { key: "beach", label: "Beach access" },
@@ -2123,12 +2123,12 @@ export const haifaStayGuide: HotelStayDestination = {
     lon: 34.9884,
     bounds: [34.951, 32.785, 35.017, 32.837],
     reference:
-      "German Colony reference point; map also covers Carmel Center, Hadar and the southern beachfront",
+      "German Colony reference point, map also covers Carmel Center, Hadar and the southern beachfront",
   },
   locations: [
     {
       name: "German Colony & lower city",
-      text: "Historic streets and restaurants below the Bahá'í Gardens, with downtown and the port district nearby. Botanica, Schumacher, Colony and Golden Crown are comparisons here; Port Inn is a lower-city option. Check the actual port entrance and station route if arriving with luggage.",
+      text: "Historic streets and restaurants below the Bahá'í Gardens, with downtown and the port district nearby. Botanica, Schumacher, Colony and Golden Crown are comparisons here. Port Inn is a lower-city option. Check the actual port entrance and station route if arriving with luggage.",
     },
     {
       name: "Carmel Center & Hadar",
@@ -2140,7 +2140,7 @@ export const haifaStayGuide: HotelStayDestination = {
     },
   ],
   arrival: [
-    "Arrange the journey to the exact hotel entrance. If arriving by train, choose the station and final transfer for your property; a lower-city hotel, a Carmel hotel and the southern beachfront need different plans. Check current services, the walk with luggage and any steps or steep streets, especially for late arrivals or mobility needs.",
+    "Arrange the journey to the exact hotel entrance. If arriving by train, choose the station and final transfer for your property. A lower-city hotel, a Carmel hotel and the southern beachfront need different plans. Check current services, the walk with luggage and any steps or steep streets, especially for late arrivals or mobility needs.",
     "If combining a stay with a cruise, confirm your terminal, ship schedule and the actual pickup or drop-off point. Check the walking route from your hotel to the cruise terminal entrance. For Galilee outings, compare a rental car, tour or booked driver, and confirm hotel parking and date-specific transport around Shabbat and holidays.",
   ],
   groups: [
@@ -2156,7 +2156,7 @@ export const haifaStayGuide: HotelStayDestination = {
       id: "boutique",
       title: "Boutique hotels & historic character",
       intro:
-        "The Schumacher combines a preserved building and newer wing with an adults-only policy; The Colony Hotel offers a heritage address on Ben Gurion Boulevard. The detailed boutique guide also includes Botanica as a larger design-led alternative.",
+        "The Schumacher combines a preserved building and newer wing with an adults-only policy. The Colony Hotel offers a heritage address on Ben Gurion Boulevard. The detailed boutique guide also includes Botanica as a larger design-led alternative.",
       hotelIds: ["haifa-schumacher", "haifa-colony"],
       photo: haifaPhotos.colony,
       guidePath: "/accommodation/haifa/boutique/",
@@ -2176,7 +2176,7 @@ export const haifaStayGuide: HotelStayDestination = {
       id: "mid-range",
       title: "Practical city hotels & mid-range comparisons",
       intro:
-        "Golden Crown is a lower-city base near the German Colony; Nof is a Carmel address with bay views. Compare the total room price, hotel facilities and your daily transport needs.",
+        "Golden Crown is a lower-city base near the German Colony. Nof is a Carmel address with bay views. Compare the total room price, hotel facilities and your daily transport needs.",
       hotelIds: ["haifa-golden-crown", "haifa-nof"],
       photo: haifaPhotos.midrange,
     },
@@ -2184,7 +2184,7 @@ export const haifaStayGuide: HotelStayDestination = {
       id: "budget",
       title: "Budget-minded & independent stays",
       intro:
-        "Port Inn is a downtown guesthouse comparison; Loui Talpiot adds a market-neighborhood location and room kitchenettes. Check the exact room and included services, with meals, bathrooms and arrival arrangements part of the decision.",
+        "Port Inn is a downtown guesthouse comparison. Loui Talpiot adds a market-neighborhood location and room kitchenettes. Check the exact room and included services, with meals, bathrooms and arrival arrangements part of the decision.",
       hotelIds: ["haifa-port-inn", "haifa-loui-talpiot"],
       photo: haifaPhotos.budget,
     },
@@ -2208,7 +2208,7 @@ export const haifaStayGuide: HotelStayDestination = {
     },
     {
       q: "Which boutique hotels are suitable for a couples' break?",
-      a: "Compare The Schumacher and The Colony Hotel for heritage settings in the German Colony, and Botanica for contemporary design, a spa and a seasonal rooftop plunge pool. Check the individual age policy, room and inclusions; boutique is not a single facilities standard.",
+      a: "Compare The Schumacher and The Colony Hotel for heritage settings in the German Colony, and Botanica for contemporary design, a spa and a seasonal rooftop plunge pool. Check the individual age policy, room and inclusions, boutique is not a single facilities standard.",
     },
     {
       q: "Are Botanica and Schumacher options for young children?",
@@ -2264,7 +2264,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
     overview: [
       "Haifa's German Colony offers boutique hotels near historic architecture, cafés and restaurants. The Schumacher and The Colony Hotel offer different heritage settings. Botanica is included as a larger, contemporary luxury alternative for visitors who put design and wellness facilities ahead of a small property size.",
       "Boutique hotels differ in their leisure facilities, dining options, room features and guest-age policies. Compare your actual room and the way you plan to spend the day. Schumacher's garden and sun terrace, Colony's historic boulevard setting and Botanica's spa and seasonal plunge pool create different stays within the same broad neighborhood.",
-      "Minimum guest ages vary between hotels. Schumacher's own site describes adults-only stays; Botanica's operator lists an age restriction from 16. Check the minimum guest age for your chosen hotel and travel dates. Families with younger children should start with the dedicated family guide.",
+      "Minimum guest ages vary between hotels. Schumacher's own site describes adults-only stays. Botanica's operator lists an age restriction from 16. Check the minimum guest age for your chosen hotel and travel dates. Families with younger children should start with the dedicated family guide.",
     ],
     decisions: [
       {
@@ -2277,11 +2277,11 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         title: "Main boulevard or side-street address?",
-        text: "Colony sits on Ben Gurion Boulevard; Schumacher is on Lohamei HaGeta'ot Street; Botanica is beside the lower gardens. Check the room's outlook, street noise and walk to your chosen restaurants.",
+        text: "Colony sits on Ben Gurion Boulevard. Schumacher is on Lohamei HaGeta'ot Street. Botanica is beside the lower gardens. Check the room's outlook, street noise and walk to your chosen restaurants.",
       },
       {
         title: "Can every guest stay?",
-        text: "Get the hotel's precise minimum guest age confirmed. A couples' atmosphere, a restricted admission policy and spa age limits are separate matters; room capacity is another check.",
+        text: "Get the hotel's precise minimum guest age confirmed. A couples' atmosphere, a restricted admission policy and spa age limits are separate matters. Room capacity is another check.",
       },
     ],
     comparison: [
@@ -2293,7 +2293,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
       {
         hotelId: "haifa-schumacher",
         summary:
-          "Choose The Schumacher when a preserved building, garden and smaller neighborhood-hotel format are central to the trip. Its combination of historic and modern wings gives another room choice within the German Colony. The operator describes the hotel as adults-only; check its guest age policy before booking.",
+          "Choose The Schumacher when a preserved building, garden and smaller neighborhood-hotel format are central to the trip. Its combination of historic and modern wings gives another room choice within the German Colony. The operator describes the hotel as adults-only. Check its guest age policy before booking.",
         bestFor:
           "Couples and independent adults seeking heritage character, design and a German Colony base.",
         watch:
@@ -2330,7 +2330,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         title: "Read guest policies before choosing dates",
-        text: "Schumacher's operator describes adults-only accommodation. Botanica describes an age-restricted stay from 16; confirm its exact minimum-age rule for every guest. At Colony, check the selected room's occupancy and any relevant facility rules.",
+        text: "Schumacher's operator describes adults-only accommodation. Botanica describes an age-restricted stay from 16. Confirm its exact minimum-age rule for every guest. At Colony, check the selected room's occupancy and any relevant facility rules.",
       },
       {
         title: "Compare the complete hotel experience",
@@ -2352,7 +2352,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         q: "Are these hotels all adults-only?",
-        a: "They have different policies. Schumacher's own site says adults-only; Botanica's operator lists a restriction from age 16. Confirm exact eligibility directly and check Colony's selected room and facility policies separately.",
+        a: "They have different policies. Schumacher's own site says adults-only. Botanica's operator lists a restriction from age 16. Confirm exact eligibility directly and check Colony's selected room and facility policies separately.",
       },
       {
         q: "Does a boutique hotel in Haifa necessarily have a pool?",
@@ -2419,7 +2419,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
         bestFor:
           "Families prioritizing immediate access to the beach area, pools and a coastal holiday setting.",
         watch:
-          "Confirm the suite's actual bedrooms, beds, balcony and outlook. Check pool and beach operation; the operator lists children's club activity on weekends, holidays and July–August. Arrange transport for outings away from the beachfront.",
+          "Confirm the suite's actual bedrooms, beds, balcony and outlook. Check pool and beach operation. The operator lists children's club activity on weekends, holidays and July–August. Arrange transport for outings away from the beachfront.",
       },
       {
         hotelId: "haifa-crowne-plaza",
@@ -2444,7 +2444,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
     details: [
       {
         title: "Check family facilities for your travel dates",
-        text: "Ask about current pool opening, children's access, adult supervision and any maintenance. Leonardo Plaza's published children's club schedule covers weekends, holidays and July–August; verify the actual dates and age groups. Crowne Plaza offers an indoor pool; ask separately about children's activities. Check the seasonal opening dates of Dan Carmel's outdoor and children's pools.",
+        text: "Ask about current pool opening, children's access, adult supervision and any maintenance. Leonardo Plaza's published children's club schedule covers weekends, holidays and July–August. Verify the actual dates and age groups. Crowne Plaza offers an indoor pool. Ask separately about children's activities. Check the seasonal opening dates of Dan Carmel's outdoor and children's pools.",
       },
       {
         title: "Book the right room category for every child",
@@ -2460,7 +2460,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
       },
     ],
     checklist: [
-      "Enter all adults and each child's age; confirm the actual beds and capacity",
+      "Enter all adults and each child's age. Confirm the actual beds and capacity",
       "Ask about pool access, supervision, opening and maintenance for your dates",
       "Check club dates and age groups",
       "Check cots, a separate bedroom or any essential connecting doorway",
@@ -2486,7 +2486,7 @@ const haifaCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         q: "Are Botanica and Schumacher included as young-family options?",
-        a: "No. Their guest-age policies make them different choices from these family hotels. Check the boutique guide for those policies; this shortlist focuses on Leonardo Plaza, Crowne Plaza and Dan Carmel.",
+        a: "No. Their guest-age policies make them different choices from these family hotels. Check the boutique guide for those policies. This shortlist focuses on Leonardo Plaza, Crowne Plaza and Dan Carmel.",
       },
     ],
     sourceIds: ["haifa-dan-carmel-rooms"],
@@ -2637,7 +2637,7 @@ export const hotelCategoryGuides: HotelCategoryGuide[] = [
       {
         hotelId: "ds-herods",
         summary:
-          "Choose Herods if you want a substantial spa and an adjoining beach in the southern hotel district. It suits spending much of the stay at the resort; that setting is less convenient for frequent walks to Ein Bokek's shops and restaurants.",
+          "Choose Herods if you want a substantial spa and an adjoining beach in the southern hotel district. It suits spending much of the stay at the resort. That setting is less convenient for frequent walks to Ein Bokek's shops and restaurants.",
         bestFor: "A resort-focused couples' break combining the Vitalis Spa with beach time.",
         watch:
           "Check which Vitalis Spa facilities are included in your room rate. Check treatment availability, spa age limits and the exact room outlook before paying.",
@@ -2802,7 +2802,7 @@ export const hotelCategoryGuides: HotelCategoryGuide[] = [
       },
       {
         title: "Plan around freshwater pools and activities",
-        text: "Check children's swimming pools and activity schedules; the Dead Sea itself is unsuitable for ordinary swimming. Ask about shaded areas, the walk between facilities and any age or height restrictions before choosing the hotel.",
+        text: "Check children's swimming pools and activity schedules. The Dead Sea itself is unsuitable for ordinary swimming. Ask about shaded areas, the walk between facilities and any age or height restrictions before choosing the hotel.",
       },
     ],
     checklist: [

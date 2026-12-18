@@ -171,7 +171,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "1–2 days",
-      note: "Half a day for a beach; longer to explore the lake",
+      note: "Half a day for a beach, longer to explore the lake",
     },
     {
       icon: "admission",
@@ -456,7 +456,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
               Continue to Tabgha and the Mount of Beatitudes, checking each site's opening hours.
             </li>
             <li>
-              Choose Magdala or a Tiberias waterfront stop if time permits; allow for the drive
+              Choose Magdala or a Tiberias waterfront stop if time permits, allow for the drive
               back.
             </li>
           </ol>
@@ -494,7 +494,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>Swim only at designated beaches while lifeguards are on duty.</li>
             <li>
-              Take water shoes for rocky lake edges; keep children within reach and follow lifeguard
+              Take water shoes for rocky lake edges, keep children within reach and follow lifeguard
               warnings.
             </li>
             <li>
@@ -551,7 +551,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
         <Link to="/attractions/tabgha/" className={inlineLink}>
           Tabgha
         </Link>{" "}
-        guides; the lake itself also rewards time simply spent enjoying the setting.
+        guides, the lake itself also rewards time simply spent enjoying the setting.
       </p>
     </div>
   ),
@@ -559,7 +559,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-3">
       <p>
         These existing Viator and GetYourGuide partner tours offer organised ways to explore parts
-        of the Galilee from Jerusalem or Tel Aviv. Tour itineraries vary; check whether your chosen
+        of the Galilee from Jerusalem or Tel Aviv. Tour itineraries vary, check whether your chosen
         tour includes a boat ride, swimming or a Jordan River baptism ceremony.
       </p>
       <SeaOfGalileeTourCards />

@@ -111,7 +111,7 @@ export const migrationSources: SourceReference[] = [
     publisher: "Christian Information Center",
     url: "https://www.cicts.org/en/east-jerusalem-bus-lines",
     checkedAt: "2026-10-23",
-    note: "Lists the Arab bus station outside Damascus Gate, 231 towards Beit Jala and 234 to the checkpoint by Rachel's Tomb; stop and route direction must be confirmed on the travel date.",
+    note: "Lists the Arab bus station outside Damascus Gate, 231 towards Beit Jala and 234 to the checkpoint by Rachel's Tomb. Stop and route direction must be confirmed on the travel date.",
   },
   {
     id: "m26-cicts-grotto-hours",
@@ -119,7 +119,7 @@ export const migrationSources: SourceReference[] = [
     publisher: "Christian Information Center",
     url: "https://www.cicts.org/bethlehem-basilica-of-the-nativity-cts/",
     checkedAt: "2026-11-13",
-    note: "Official 21 October 2026 announcement: Grotto of the Nativity visiting hours are 12:30–14:30 Monday–Saturday and 11:00–15:00 Sunday during restoration; these are not the basilica opening hours.",
+    note: "Official 21 October 2026 announcement: Grotto of the Nativity visiting hours are 12:30–14:30 Monday–Saturday and 11:00–15:00 Sunday during restoration. These are not the basilica opening hours.",
   },
   {
     id: "m26-custodia-nativity-restoration",
@@ -511,7 +511,7 @@ export const migrationSources: SourceReference[] = [
     publisher: "UNESCO World Heritage Centre",
     url: "https://whc.unesco.org/en/list/1433/",
     checkedAt: "2026-11-13",
-    note: "World Heritage listing for the Church of the Nativity and pilgrimage route in Bethlehem; this does not establish current visitor access or opening hours.",
+    note: "World Heritage listing for the Church of the Nativity and pilgrimage route in Bethlehem. This does not establish current visitor access or opening hours.",
   },
   {
     id: "m26-bethlehem-entry",

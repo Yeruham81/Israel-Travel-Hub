@@ -25,9 +25,9 @@ export const mountZionSite = {
   hours: [
     {
       name: "Room of the Last Supper (Cenacle)",
-      time: "Daily 08:00–18:00; Yom Kippur closure",
+      time: "Daily 08:00–18:00, Yom Kippur closure",
       admission: "Usually free",
-      note: "Upstairs from David’s Tomb; staircase to the visitor entrance",
+      note: "Upstairs from David’s Tomb, staircase to the visitor entrance",
     },
     {
       name: "David’s Tomb",
@@ -37,15 +37,15 @@ export const mountZionSite = {
     },
     {
       name: "Dormition Abbey",
-      time: "Mon–Sat 09:00–17:00; Sunday 11:30–17:00",
+      time: "Mon–Sat 09:00–17:00. Sunday 11:30–17:00",
       admission: "Generally free",
       note: "The abbey publishes its timetable and holiday notices on its official site",
     },
     {
       name: "St Peter in Gallicantu",
-      time: "Mon–Sat 08:30–17:00; closed Sunday, 25 Dec and 1 Jan",
+      time: "Mon–Sat 08:30–17:00, closed Sunday, 25 Dec and 1 Jan",
       admission: "Check at entrance",
-      note: "The sanctuary reports accessible facilities; arrive via Hebron Road by car",
+      note: "The sanctuary reports accessible facilities, arrive via Hebron Road by car",
     },
     {
       name: "Zion Gate",
@@ -57,13 +57,13 @@ export const mountZionSite = {
       name: "Oskar Schindler’s grave",
       time: "Catholic cemetery: daily 09:00–16:00",
       admission: "No general admission ticket listed",
-      note: "Separate gate on the southern slope; if locked during hours, use the contact number posted on the gate",
+      note: "Separate gate on the southern slope, if locked during hours, use the contact number posted on the gate",
     },
     {
       name: "Chamber of the Holocaust (Martef HaShoa)",
-      time: "Sun–Thu 09:00–14:00; generally closed Fri, Sat and Jewish holidays",
+      time: "Sun–Thu 09:00–14:00, generally closed Fri, Sat and Jewish holidays",
       admission: "Confirm with museum",
-      note: "Group visits by prior arrangement; museum may close on Jewish holidays",
+      note: "Group visits by prior arrangement, museum may close on Jewish holidays",
     },
   ],
 } as const;

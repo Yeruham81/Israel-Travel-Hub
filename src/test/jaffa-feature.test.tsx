@@ -86,7 +86,7 @@ describe("Jaffa multi-stop city attractions guide", () => {
     expect(component).toMatch(sourceFragment("Ilana Goor Museum"));
     expect(component).toMatch(sourceFragment("₪45 adult"));
     expect(component).toMatch(/advance reservations?/i);
-    expect(component).toMatch(sourceFragment("Sun–Thu 09:00–17:00; Fri 09:00–14:00"));
+    expect(component).toMatch(sourceFragment("Sun–Thu 09:00–17:00, Fri 09:00–14:00"));
     expect(component).toMatch(sourceFragment("Naim BaSofash weekend service"));
     expect(component).toMatch(sourceFragment("Dr. Avishai Teicher / PikiWiki Israel"));
     expect(component).toMatch(sourceFragment("CC BY 2.5"));

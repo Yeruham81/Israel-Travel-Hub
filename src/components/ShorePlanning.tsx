@@ -84,7 +84,7 @@ export function ShorePortPlanning({ id, name }: { id: ShorePortId; name: string 
         <p className="mt-3 text-sm text-muted-foreground">
           Allow extra time for traffic, sightseeing, port access and return to the ship. Distances
           and driving times are approximate and depend on your pickup point and route. The Galilee
-          figures are direct journeys; a combined itinerary adds travel between stops.
+          figures are direct journeys. A combined itinerary adds travel between stops.
         </p>
       </section>
       <section id="shore-map" aria-labelledby="shore-map-h" className="mt-10 scroll-mt-24">

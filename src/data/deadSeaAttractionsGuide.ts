@@ -43,13 +43,13 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Saltwater & relaxation",
     bestFor: "First-time visitors, swimming facilities & families",
     allow: "2–3 hours",
-    access: "Free public beach; supervised bathing areas only",
+    access: "Free public beach, supervised bathing areas only",
     description:
       "I recommend Ein Bokek's public beach for a first visit. Float in the salty water, then relax along the promenade.",
     practical:
-      "Public showers, shade and visitor facilities are available in the central beach area. Enter the water slowly, keep your face and eyes clear, avoid swallowing the water, and rinse thoroughly afterwards. Follow lifeguard instructions; do not enter the sea outside permitted bathing zones.",
+      "Public showers, shade and visitor facilities are available in the central beach area. Enter the water slowly, keep your face and eyes clear, avoid swallowing the water, and rinse thoroughly afterwards. Follow lifeguard instructions, do not enter the sea outside permitted bathing zones.",
     gettingThere:
-      "Set your navigation to Ein Bokek Central Beach. The public beach is beside the hotel strip; check parking conditions and the last transport connection.",
+      "Set your navigation to Ein Bokek Central Beach. The public beach is beside the hotel strip, check parking conditions and the last transport connection.",
     tip: "I'd give the beach its own unhurried slot after sightseeing. Fresh water, sandals and a towel make the visit much more comfortable.",
     image: {
       src: beach,
@@ -78,7 +78,7 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Archaeology & viewpoints",
     bestFor: "History, desert views & memorable landscapes",
     allow: "3–4 hours on site",
-    access: "Paid national-park entry; cable car costs extra",
+    access: "Paid national-park entry, cable car costs extra",
     description:
       "Masada stands above the Judean Desert and the Dead Sea, preserving Herod's palace complex, ancient fortifications and the history of the Jewish revolt against Rome. The sweeping views are as memorable as the archaeological remains.",
     practical:
@@ -116,8 +116,8 @@ export const deadSeaStops: DeadSeaStop[] = [
     area: "Central Dead Sea",
     kind: "Nature reserve & oasis",
     bestFor: "Desert vegetation, wildlife & walking",
-    allow: "Varies by currently open trail; some walks take around 3 hours",
-    access: "Paid reserve; entry and reservations vary by trail",
+    allow: "Varies by currently open trail, some walks take around 3 hours",
+    access: "Paid reserve, entry and reservations vary by trail",
     description:
       "Ein Gedi is an oasis of springs, vegetation and wildlife beside the desert escarpment. Its stream valleys and resident ibex make a striking contrast with the bare slopes around the Dead Sea.",
     practical:
@@ -152,11 +152,11 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Archaeology & Dead Sea Scrolls",
     bestFor: "Ancient history, archaeology & religious heritage",
     allow: "1–2 hours",
-    access: "Paid national park; verify opening times",
+    access: "Paid national park, verify opening times",
     description:
       "At Qumran, archaeological remains help tell the story of the community associated with the Dead Sea Scrolls. Visitors can examine the excavations and look towards the cliffs and caves where manuscripts were discovered.",
     practical:
-      "At Qumran, you can explore the archaeological remains and view the famous Dead Sea Scrolls caves from outside. Bring sun protection; much of the visit is exposed.",
+      "At Qumran, you can explore the archaeological remains and view the famous Dead Sea Scrolls caves from outside. Bring sun protection, much of the visit is exposed.",
     gettingThere:
       "Qumran is in the northern Dead Sea area near Kibbutz Kalia, well north of Ein Bokek. Combine it with other sites along the northern Dead Sea.",
     tip: "If the scrolls interest you, allow time to read the interpretation at the archaeological site.",
@@ -183,13 +183,13 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Short canyon walk",
     bestFor: "An active break near the Ein Bokek hotels",
     allow: "Around 2–3 hours",
-    access: "Free trail; check weather and trail conditions",
+    access: "Free trail, check weather and trail conditions",
     description:
       "A short distance from the resort strip, the Nahal Bokek trail follows a small freshwater stream through a desert canyon. Reeds, shallow pools and changing rock scenery offer a welcome alternative to an entire day on the shore.",
     practical:
       "The route is roughly 3 km out and back, with some walking in shallow water. The entry is from the designated hikers' parking area reached via the Sonol petrol station access road. Do not park on Route 90. Never enter a wadi when flooding is possible, even if local skies look clear.",
     gettingThere:
-      "Navigate to the Nahal Bokek trailhead at the designated hikers' parking by the Sonol station in Ein Bokek; the waterfront beach is a different destination.",
+      "Navigate to the Nahal Bokek trailhead at the designated hikers' parking by the Sonol station in Ein Bokek, the waterfront beach is a different destination.",
     tip: "I'd take water shoes and dry footwear for afterwards, and choose a cooler period of the day. A wet canyon walk needs proper grip even if it is described as family-friendly.",
     official: {
       label: "Nahal Bokek trail - Tamar Regional Council",
@@ -214,7 +214,7 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Nature reserve & freshwater pools",
     bestFor: "Families, oasis scenery & a quieter stop",
     allow: "1½–3 hours",
-    access: "Paid reserve; pools depend on lifeguard and seasonal schedules",
+    access: "Paid reserve, pools depend on lifeguard and seasonal schedules",
     description:
       "Einot Tsukim, also known as Enot Tsukim or Ein Feshkha, protects freshwater springs and distinctive wetlands along the northern Dead Sea. It is a good choice when you would like oasis scenery, short walks and picnic time.",
     practical:
@@ -245,13 +245,13 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Geology & viewpoints",
     bestFor: "Unusual salt geology and desert scenery",
     allow: "1–3 hours depending on the route",
-    access: "Public viewpoints or guided routes; site-specific rules",
+    access: "Public viewpoints or guided routes, site-specific rules",
     description:
       "Mount Sodom is a remarkable ridge of salt rock at the southern end of the Dead Sea. The folds, cliffs and pale desert landscape make it an appealing stop for travelers interested in geology and dramatic scenery.",
     practical:
       "Not every salt-cave or ridge route is open for independent visits. Caves, technical descents and challenging off-road tracks require appropriate access, equipment and qualified guiding. Do not improvise a route into unstable salt formations.",
     gettingThere:
-      "Mount Sodom has several distinct trailheads and viewpoints. The signed hiking approaches are not the same as the mapped lookout; consult the Israel Nature and Parks Authority route directions before choosing where to park.",
+      "Mount Sodom has several distinct trailheads and viewpoints. The signed hiking approaches are not the same as the mapped lookout, consult the Israel Nature and Parks Authority route directions before choosing where to park.",
     tip: "I would choose a short marked viewpoint or book a specialist guide if exploring the caves is your priority.",
     image: {
       src: "/images/dead-sea-attractions/mount-sodom.webp",
@@ -280,7 +280,7 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Wellness & easy sightseeing",
     bestFor: "A relaxing afternoon or a resort stay",
     allow: "1–3 hours, or a spa session",
-    access: "Promenade free; mud treatments and spa access may cost extra",
+    access: "Promenade free, mud treatments and spa access may cost extra",
     description:
       "The Dead Sea experience is about more than floating. Ein Bokek's promenade is a pleasant place to walk between the beach, gardens and cafés, while nearby resorts offer optional mud treatments and spa facilities.",
     practical:
@@ -314,12 +314,12 @@ export const deadSeaStops: DeadSeaStop[] = [
     area: "Southern Dead Sea",
     kind: "Local history & heritage",
     bestFor: "An indoor-friendly cultural stop",
-    allow: "About 1½ hours for the tour; arrive 15 minutes early",
+    allow: "About 1½ hours for the tour, arrive 15 minutes early",
     access: "Guided admission by advance booking",
     description:
       "The restored historic potash-workers' camp at Sdom tells the story of early Dead Sea industry and the people who worked here. It adds a human and industrial-history perspective to a region better known for beaches and desert ruins.",
     practical:
-      "Admission is by a pre-booked guided tour. Choose your date and time in the official Hebrew booking calendar, and arrive about 15 minutes early. The operator's public pages show differing opening hours; use the available booking times for your visit.",
+      "Admission is by a pre-booked guided tour. Choose your date and time in the official Hebrew booking calendar, and arrive about 15 minutes early. The operator's public pages show differing opening hours, use the available booking times for your visit.",
     gettingThere:
       "The visitor center is near Sdom, south of Ein Bokek. Set your navigation to the visitor center itself.",
     tip: "I'd choose an available guided time on the official website first, arrive 15 minutes early, and then plan the other southern Dead Sea stops around it.",
@@ -346,7 +346,7 @@ export const deadSeaStops: DeadSeaStop[] = [
     kind: "Guided adventures & stargazing",
     bestFor: "Jeep trips, desert scenery & night skies",
     allow: "A few hours or an evening",
-    access: "Operator-dependent; guided activities require booking",
+    access: "Operator-dependent, guided activities require booking",
     description:
       "Choose a daylight guided jeep outing or specialist canyon adventure for dramatic desert terrain, or book a separate evening stargazing experience when the sky is clear.",
     practical:
@@ -456,7 +456,7 @@ export const deadSeaRouteIdeas = [
     tip: "I would keep the programme to these two main stops and allow plenty of time for road travel, parking and showers.",
     timeBudget: "Allow a full day, usually around 8–10 hours including travel from Jerusalem.",
     travel:
-      "Best by car, private driver or an organised tour; check the Masada east-entrance access and afternoon beach facilities.",
+      "Best by car, private driver or an organised tour, check the Masada east-entrance access and afternoon beach facilities.",
   },
   {
     title: "An easy day based in Ein Bokek",
@@ -467,7 +467,7 @@ export const deadSeaRouteIdeas = [
     tip: "Choose either the walk or a longer spa session for a comfortable afternoon.",
     timeBudget: "Allow roughly 5–7 hours around Ein Bokek, depending on hiking and spa time.",
     travel:
-      "Stay locally or drive between the hotel area and the designated canyon parking; avoid midday hiking in hot weather.",
+      "Stay locally or drive between the hotel area and the designated canyon parking, avoid midday hiking in hot weather.",
   },
   {
     title: "Two days from north to south",

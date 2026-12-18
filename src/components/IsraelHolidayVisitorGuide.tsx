@@ -62,18 +62,18 @@ const rows = [
   {
     situation: "Yom Kippur",
     transport: "Normal public transport stops and flight operations are suspended",
-    visitor: "Most businesses close; arrange meals and stay near your accommodation",
+    visitor: "Most businesses close, so arrange meals and stay near your accommodation",
     pressure: "Not an ordinary sightseeing or transfer day",
   },
   {
     situation: "Shabbat & major Jewish festival days",
-    transport: "Most trains and regular buses do not operate; services end early on the eve",
+    transport: "Most trains and regular buses do not operate, and services end early on the eve",
     visitor: "Closures vary across cities, neighbourhoods and operators",
     pressure: "A confirmed transfer or walkable itinerary may be necessary",
   },
   {
     situation: "Chol HaMoed (intermediate festival days)",
-    transport: "Many regular services run; special schedules and high demand are possible",
+    transport: "Many regular services run, with special schedules and high demand also possible",
     visitor: "Family attractions, national parks and hotels can be especially busy",
     pressure: "Book popular visits and lodging in advance",
   },
@@ -119,7 +119,7 @@ const planning = [
   },
   {
     title: "Departure, flights and airport transfers",
-    text: "Ben Gurion Airport normally operates during Shabbat, although airlines have different policies; Yom Kippur is a major exception. Check your flight times and available airport transport before travelling.",
+    text: "Ben Gurion Airport normally operates during Shabbat, although airlines have different policies, while Yom Kippur is a major exception. Check your flight times and available airport transport before travelling.",
   },
 ];
 const faq = [
@@ -133,7 +133,7 @@ const faq = [
   },
   {
     q: "Can I fly into or out of Israel on Yom Kippur?",
-    a: "Ben Gurion Airport suspends regular flights during Yom Kippur. Check the Israeli Airports Authority and your airline for precise times; do not plan a flight or connection based on the day before or after without confirmation.",
+    a: "Ben Gurion Airport suspends regular flights during Yom Kippur. Check the Israeli Airports Authority and your airline for precise times, so do not plan a flight or connection based on the day before or after without confirmation.",
   },
   {
     q: "Why do Jewish holiday dates change each year?",

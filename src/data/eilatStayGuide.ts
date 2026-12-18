@@ -143,7 +143,7 @@ export const eilatStayGuide: HotelStayDestination = {
     },
     {
       q: "Do I need a car in Eilat?",
-      a: "A car is not essential for a central beach holiday. It can be useful for exploring the southern coast or desert attractions such as Timna Park; taxis and local buses are alternatives.",
+      a: "A car is not essential for a central beach holiday. It can be useful for exploring the southern coast or desert attractions such as Timna Park. Taxis and local buses are alternatives.",
     },
     {
       q: "Is Eilat suitable for a winter holiday?",

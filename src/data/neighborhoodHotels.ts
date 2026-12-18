@@ -151,7 +151,7 @@ const supplemental: (HotelRecommendation & { expediaUrl: string })[] = [
     summary:
       "Historic guesthouse in the Muslim Quarter close to the Via Dolorosa and local bazaars.",
     bestFor: "Old City heritage travelers",
-    watch: "Plan a walking route from the nearest accessible gate; compare room sizes and stairs.",
+    watch: "Plan a walking route from the nearest accessible gate. Compare room sizes and stairs.",
     sourceId: "hotel-jlm-hashimi-expedia-listing",
     expediaUrl: "https://www.expedia.com/Jerusalem-Hotels-Hashimi-Hotel.h2539297.Hotel-Information",
   },

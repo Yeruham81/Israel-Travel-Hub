@@ -87,7 +87,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
   ],
   glanceNote: (
     <>
-      <strong>Choose your experience:</strong> The rim viewpoints are free to explore; the indoor{" "}
+      <strong>Choose your experience:</strong> The rim viewpoints are free to explore, the indoor{" "}
       <a href={official.center} target="_blank" rel="noopener noreferrer" className={inlineLink}>
         Ramon Visitor Center
       </a>{" "}
@@ -171,7 +171,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         </p>
         <p>
           The park is open from sunrise to sunset. Respect temporary restoration signs and stay out
-          of the water-filled quarry pits; no drinking water is available on the route.{" "}
+          of the water-filled quarry pits, no drinking water is available on the route.{" "}
           <a
             href={official.colors}
             target="_blank"
@@ -212,7 +212,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         title="Hai Ramon — desert wildlife park"
         image={{
           src: sandRatPhoto,
-          alt: "A fat sand rat, one of the desert animals featured at Hai Ramon; representative photograph taken at another wildlife facility",
+          alt: "A fat sand rat, one of the desert animals featured at Hai Ramon, representative photograph taken at another wildlife facility",
         }}
       >
         <p>
@@ -397,7 +397,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
             vehicle and stay on designated roads.
           </li>
           <li>
-            <strong>Cliffs:</strong> Keep behind barriers and away from unstable edges; supervise
+            <strong>Cliffs:</strong> Keep behind barriers and away from unstable edges, supervise
             children near viewpoints.
           </li>
           <li>
@@ -407,7 +407,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>Facilities:</strong> Restrooms, information and services are available at the
-            visitor center; do not expect water or toilets at every desert stop.
+            visitor center, do not expect water or toilets at every desert stop.
           </li>
           <li>
             <strong>Wildlife:</strong> Observe ibex from a distance and never feed them.
@@ -440,7 +440,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Mitzpe Ramon sits on <strong>Route 40, south of Be'er Sheva</strong>. The crater rim is
-        beside the town; HaMinsara, Ramon Colors and some trailheads are farther along or off the
+        beside the town, HaMinsara, Ramon Colors and some trailheads are farther along or off the
         road. Save your destination on Google Maps before setting out.
       </p>
       <div className="grid gap-3 sm:grid-cols-3" data-testid="ramon-three-stops">
@@ -784,14 +784,14 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "HaMinsara columns",
-      credit: "Yuvalr · CC BY-SA 3.0; resized",
+      credit: "Yuvalr · CC BY-SA 3.0, resized",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Sandy_rectangular_and_hexagonal_prisms_at_the_centre_of_Makhtesh_Ramon_-_Ha-Minsara_(The_Carpentry_Shop),_Israel.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
     {
       label: "Fat sand rat",
-      credit: "SuperJew · CC BY-SA 3.0; resized",
+      credit: "SuperJew · CC BY-SA 3.0, resized",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Fat_Sand_Rat.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },

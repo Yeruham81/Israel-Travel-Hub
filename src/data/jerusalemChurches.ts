@@ -71,7 +71,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "The traditional place of Jesus' crucifixion, burial and resurrection, with the Edicule, Calvary and chapels maintained by different Christian communities.",
     highlight: "Calvary, the Edicule and the rotunda",
-    hours: "Daily: summer 05:00–20:45; October until 20:00; winter 04:00–19:00; March until 19:30",
+    hours: "Daily: summer 05:00–20:45, October until 20:00, winter 04:00–19:00, March until 19:30",
     admission: "Free general entry",
     tip: "Allow time for queues at the Edicule and active liturgies. Access to chapels varies.",
     lat: 31.77846,
@@ -90,8 +90,8 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "A striking Crusader-era church beside the archaeological Pools of Bethesda, traditionally associated with Mary's birthplace.",
     highlight: "Stone vaulting, resonant acoustics and the ancient pools",
-    hours: "Mon–Sat 08:00–12:00 and 14:00–16:00; closed Sunday",
-    admission: "₪12; students ₪10",
+    hours: "Mon–Sat 08:00–12:00 and 14:00–16:00, closed Sunday",
+    admission: "₪12, students ₪10",
     tip: "Pair this with the eastern end of the Via Dolorosa, near Lion's Gate.",
     lat: 31.7814,
     lon: 35.2364,
@@ -109,12 +109,12 @@ export const jerusalemChurches: JerusalemChurch[] = [
     name: "Lutheran Church of the Redeemer",
     tradition: "Lutheran",
     description:
-      "A nineteenth-century Protestant church beside the Holy Sepulchre; its tower is an excellent way to orient yourself above the Old City.",
+      "A nineteenth-century Protestant church beside the Holy Sepulchre. Its tower is an excellent way to orient yourself above the Old City.",
     highlight: "Bell tower and Jerusalem rooftop views",
     hours:
       "Verify before visiting: the church operator lists Tue–Sat 11:00–15:00 for visitor facilities but currently says the archaeological park is closed",
     admission:
-      "Church entry and tower: confirm current access and charges; archaeological park reported closed",
+      "Church entry and tower: confirm current access and charges. The archaeological park is reported closed.",
     tip: "The official website lists a temporary archaeological-park closure. Check current opening arrangements for the tower and exhibition before visiting.",
     lat: 31.777846,
     lon: 35.230419,
@@ -136,7 +136,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "A richly decorated twelfth-century cathedral at the heart of Jerusalem's Armenian Christian community, used primarily for worship.",
     highlight: "Oil lamps, patterned tiles and Armenian liturgy",
-    hours: "Mon–Fri and Sun 06:30–07:30; daily 15:00–15:30; Sat 06:30–10:00",
+    hours: "Mon–Fri and Sun 06:30–07:30, daily 15:00–15:30, Sat 06:30–10:00",
     admission: "Confirm access",
     tip: "Visitors are usually admitted during these brief periods of worship. Respect the services and check access in advance.",
     lat: 31.774616,
@@ -158,7 +158,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "Part of the Franciscan complex near the beginning of the traditional Via Dolorosa, recalling the scourging of Jesus.",
     highlight: "Courtyard and early Stations of the Cross",
-    hours: "Daily 07:00–18:00 in summer; until 17:00 in winter",
+    hours: "Daily 07:00–18:00 in summer, until 17:00 in winter",
     admission: "Church: check at entrance",
     tip: "The Terra Sancta Museum on the same grounds has separate hours and admission.",
     lat: 31.78044,
@@ -179,9 +179,9 @@ export const jerusalemChurches: JerusalemChurch[] = [
       "A chapel along the Via Dolorosa near the Roman-period arch and the ancient pavement known as the Lithostrotos.",
     highlight: "Ecce Homo arch and Lithostrotos",
     hours:
-      "Daily 08:00–17:00 for the Lithostrotos; Good Friday prayer only. Basilica is available for prayer and worship with separate arrangements.",
+      "Daily 08:00–17:00 for the Lithostrotos. Good Friday visits are for prayer only. The basilica is available for prayer and worship with separate arrangements.",
     admission: "Check the site for any ticketed sections",
-    tip: "The arch is Roman-period; its association with the trial of Jesus is traditional, not archaeologically established.",
+    tip: "The arch is Roman-period. Its association with the trial of Jesus is traditional, not archaeologically established.",
     lat: 31.7803,
     lon: 35.2333,
     photo: "/images/jerusalem/churches/ecce-homo.webp",
@@ -198,7 +198,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "A historic Protestant church near Jaffa Gate, with a heritage center explaining the community's nineteenth-century history.",
     highlight: "Heritage center and distinctive church interior",
-    hours: "Wed–Fri and Sun 09:00–15:00; closed Mon, Tue and Sat",
+    hours: "Wed–Fri and Sun 09:00–15:00, closed Mon, Tue and Sat",
     admission: "Check heritage-center arrangements",
     tip: "Groups must arrange visits with the heritage center in advance.",
     lat: 31.7761,
@@ -221,7 +221,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "A small living church preserving the Syriac Christian tradition, with its own account of the site of the Last Supper.",
     highlight: "Syriac heritage and traditional Upper Room association",
-    hours: "Mon–Fri 08:30–15:30; Sat until 14:00; closed Sunday",
+    hours: "Mon–Fri 08:30–15:30, Sat until 14:00, closed Sunday",
     admission: "Check access",
     tip: "Compare its Upper Room tradition with the Cenacle on Mount Zion.",
     lat: 31.775913,
@@ -265,9 +265,9 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "Also known as the Basilica of the Agony, this church recalls Jesus' prayer before his arrest beside the Garden of Gethsemane.",
     highlight: "Barluzzi's mosaics and the traditional Rock of Agony",
-    hours: "Daily 07:30–18:00 Apr–Sep; 07:30–17:00 Oct–Mar; last entry 10 minutes before close",
+    hours: "Daily 07:30–18:00 Apr–Sep, 07:30–17:00 Oct–Mar, last entry 10 minutes before close",
     admission: "Generally free",
-    tip: "The nearby grotto has different visiting hours; keep voices low inside.",
+    tip: "The nearby grotto has different visiting hours. Keep voices low inside.",
     lat: 31.7792,
     lon: 35.2396,
     photo: "/images/jerusalem/church-of-all-nations.webp",
@@ -284,7 +284,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "A teardrop-shaped chapel commemorating the Gospel account of Jesus weeping over Jerusalem, with a celebrated framed view across the Old City.",
     highlight: "Altar window overlooking Jerusalem",
-    hours: "Mon–Thu and Sat 08:30–17:00; Fri and Sun 08:30–11:50 and 14:00–17:00",
+    hours: "Mon–Thu and Sat 08:30–17:00, Fri and Sun 08:30–11:50 and 14:00–17:00",
     admission: "Confirm at entrance",
     tip: "The approach is steep and the chapel is on the hillside, not at the top lookout.",
     lat: 31.777981,
@@ -324,7 +324,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
       "A convent and cave traditionally linked to Jesus' teaching, with the Lord's Prayer displayed in many languages.",
     highlight: "Lord's Prayer plaques and Eleona cave",
     hours: "Temporary schedule: Tue and Thu 09:00–12:00 (published regular hours differ)",
-    admission: "₪12; students ₪10",
+    admission: "₪12, students ₪10",
     tip: "Check the temporary opening schedule for your visit.",
     lat: 31.778095,
     lon: 35.245078,
@@ -375,7 +375,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "An imposing basilica connected to the tradition of Mary's Dormition, with a circular sanctuary and distinctive tower.",
     highlight: "Basilica, crypt and tower exterior",
-    hours: "Mon–Sat 09:00–17:00; Sun 11:30–17:00 (basilica; special liturgies may alter access)",
+    hours: "Mon–Sat 09:00–17:00, Sun 11:30–17:00 (basilica, special liturgies may alter access)",
     admission: "Check special areas",
     tip: "Prayer and monastery schedules can affect access to the crypt.",
     lat: 31.772097,
@@ -394,9 +394,9 @@ export const jerusalemChurches: JerusalemChurch[] = [
     description:
       "A hillside church recalling Peter's denial of Jesus, with remains and underground spaces interpreted through Christian tradition.",
     highlight: "Mosaics, archaeological spaces and views",
-    hours: "Mon–Sat 08:30–17:00; closed Sun; closed 25 Dec and 1 Jan",
+    hours: "Mon–Sat 08:30–17:00, closed Sun, closed 25 Dec and 1 Jan",
     admission: "Check on arrival",
-    tip: "Visitors with reduced mobility can use an accessible itinerary along sloping paths; ask the sanctuary about access and parking. The ancient steps are uneven, and it is uncertain whether Jesus used them.",
+    tip: "Visitors with reduced mobility can use an accessible itinerary along sloping paths, and ask the sanctuary about access and parking. The ancient steps are uneven, and it is uncertain whether Jesus used them.",
     lat: 31.77139,
     lon: 35.23194,
     photo: "/images/jerusalem/mount-zion/st-peter-in-gallicantu.webp",
@@ -411,9 +411,9 @@ export const jerusalemChurches: JerusalemChurch[] = [
     name: "The Cenacle (Upper Room)",
     tradition: "Historic Christian site · not an active church",
     description:
-      "A medieval hall traditionally associated with the Last Supper and Pentecost, close to Dormition Abbey; not a church with regular tourist liturgy.",
+      "A medieval hall traditionally associated with the Last Supper and Pentecost, close to Dormition Abbey. It is not a church with regular tourist liturgy.",
     highlight: "Gothic-style interior and layered history",
-    hours: "Generally 08:00–18:00; closed Yom Kippur",
+    hours: "Generally 08:00–18:00, closed Yom Kippur",
     admission: "General access normally free",
     tip: "Check visiting and group prayer arrangements for the Upper Room separately from Dormition Abbey.",
     lat: 31.771719,
@@ -432,7 +432,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
     highlight: "Magnificat inscriptions and painted interiors",
     hours: "08:00–11:45, 14:30–18:00 summer / until 17:00 winter",
     admission: "Generally free",
-    tip: "The uphill approach includes steps; allow extra time.",
+    tip: "The uphill approach includes steps, so allow extra time.",
     lat: 31.76444,
     lon: 35.15778,
     photo: "/images/jerusalem/church-of-visitation.webp",
@@ -450,7 +450,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
       "The traditional birthplace of John the Baptist, with a richly decorated church and grotto in the heart of Ein Karem.",
     highlight: "Traditional birth grotto and decorative tilework",
     hours:
-      "08:00–12:00 and 14:00–18:00 summer / until 17:00 winter; Sunday from 09:00; last entry 15 minutes early",
+      "08:00–12:00 and 14:00–18:00 summer / until 17:00 winter, Sunday from 09:00, last entry 15 minutes early",
     admission: "Generally free",
     tip: "To visit both churches, allow time for the uphill walk to the Visitation and plan around its midday closure.",
     lat: 31.76806,

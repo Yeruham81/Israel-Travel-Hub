@@ -87,7 +87,7 @@ export const heritageGuides = {
     description: magdalaSite.description,
     intro: magdalaSite.intro,
     answer:
-      "Choose Magdala for first-century archaeology and the modern Duc In Altum setting, then confirm what your admission and visit include. The ancient settlement is associated with Mary Magdalene’s traditional home region; that association is not archaeological proof of a particular house or a documented birthplace.",
+      "Choose Magdala for first-century archaeology and the modern Duc In Altum setting, then confirm what your admission and visit include. The ancient settlement is associated with Mary Magdalene’s traditional home region, that association is not archaeological proof of a particular house or a documented birthplace.",
     topics: ["attractions", "destinations", "religion"],
     photo: magdalaSite.hero,
     facts: [
@@ -243,7 +243,7 @@ export const heritageGuides = {
       },
       {
         label: "Ceremony",
-        text: "Arrange clergy; there is no resident priest",
+        text: "Arrange clergy, there is no resident priest",
       },
     ],
     comparison: {
@@ -289,7 +289,7 @@ export const heritageGuides = {
         id: "fees-hours",
         title: "Entry, facilities and visitor timing",
         paragraphs: [
-          "The operator’s current FAQ describes free site entry and no charge for conducting a baptism, with fees for robes and some facilities. Read the exact current terms when arranging your visit; do not bring an old robe-price quote and assume it still applies.",
+          "The operator’s current FAQ describes free site entry and no charge for conducting a baptism, with fees for robes and some facilities. Read the exact current terms when arranging your visit, do not bring an old robe-price quote and assume it still applies.",
           "Published pages can display different seasonal hour sets. Confirm the visitor opening, the latest permitted baptism and whether a group needs an appointment. A site’s closing time is not necessarily the time at which a ceremony can begin.",
         ],
       },
@@ -420,7 +420,7 @@ export const heritageGuides = {
         title: "What to expect at the designated visitor area",
         paragraphs: [
           "Visitors come to see the river, pray and, when permitted and arranged, take part in a baptism. Use the marked visitor route and follow staff instructions about access to steps and the water. River conditions and operational restrictions can affect the experience.",
-          "Keep the ceremony areas quiet and ask before photographing participants. Stay within the authorised visitor zone; surrounding tracks or historic compounds are not automatically open just because the main site is receiving visitors.",
+          "Keep the ceremony areas quiet and ask before photographing participants. Stay within the authorised visitor zone, surrounding tracks or historic compounds are not automatically open just because the main site is receiving visitors.",
         ],
       },
       {
@@ -428,7 +428,7 @@ export const heritageGuides = {
         title: "Plan a ceremony rather than assuming one is included",
         paragraphs: [
           "Agree the officiant, language, religious requirements and time in advance. Ask the site or organiser about changing arrangements, clothing, group size and the current rules for entering the water. Do not carry over Yardenit’s robe policy or an old claim about on-site hire without confirmation.",
-          "If visiting with a tour, read whether it includes only a stop, a guided explanation or an actual ceremony. Allow time to change and prepare; a brief photo stop may not be suitable for the experience you want.",
+          "If visiting with a tour, read whether it includes only a stop, a guided explanation or an actual ceremony. Allow time to change and prepare, a brief photo stop may not be suitable for the experience you want.",
         ],
       },
       {

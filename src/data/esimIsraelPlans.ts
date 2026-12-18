@@ -123,9 +123,9 @@ export const esimUnlimitedPlans: EsimPlan[] = [
 ];
 export const esimFairUse: Record<EsimProvider, string> = {
   Saily: "—",
-  Airalo: "3 GB/day; then 1 Mbps",
+  Airalo: "3 GB/day, then 1 Mbps",
   Yesim: "Operator fair-use limits",
-  GigSky: "3.5 GB/day; speed may decrease until the next 24-hour reset",
+  GigSky: "3.5 GB/day. Speed may decrease until the next 24-hour reset",
 };
 export const esimUsd = (amount: number) => "$" + amount.toFixed(2);
 export const esimPlanPrice = (plan: EsimPlan) =>
@@ -177,16 +177,16 @@ export const drimsimEurPerMb = 0.01;
 export const esimFeatureRows: string[][] = [
   [
     "Saily",
-    "Local partners; 4G/5G where supported",
+    "Local partners, with 4G/5G where supported",
     "Supported",
     "Additional plan in app",
     "Optional US number / minutes / texts",
-    "First supported network; activate within 180 days",
+    "First supported network, activate within 180 days",
     "App / help center",
   ],
   [
     "Airalo",
-    "Annatel listed; speed varies",
+    "Annatel is listed. Speed varies",
     "Check selected package",
     "Top-up or renewal where offered",
     "Selected voice/text packages",
@@ -195,16 +195,16 @@ export const esimFeatureRows: string[][] = [
   ],
   [
     "Yesim",
-    "Local partners; 3G–5G",
+    "Local partners, with 3G–5G",
     "Operator-dependent",
     "Balance top-up",
     "Data-only plan",
-    "First compatible network; within 180 days",
+    "First compatible network, within 180 days",
     "24/7 support",
   ],
   [
     "GigSky",
-    "Local partners; 4G/5G where supported",
+    "Local partners, with 4G/5G where supported",
     "Supported",
     "Add a plan to existing eSIM",
     "Data only",

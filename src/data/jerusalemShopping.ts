@@ -32,7 +32,7 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     practical:
       "Before purchasing a special piece, ask where it was made and check the materials and final price. Bargaining is welcome at some market stalls, while many shops have fixed prices.",
     gettingThere:
-      "Start near Jaffa Gate, Damascus Gate or the gate closest to your chosen quarter; expect narrow, uneven lanes and some steps.",
+      "Start near Jaffa Gate, Damascus Gate or the gate closest to your chosen quarter. Expect narrow, uneven lanes and some steps.",
     lat: 31.7783,
     lon: 35.231,
     photo: {
@@ -53,7 +53,7 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     practical:
       "For artwork or fragile gifts, check whether the piece is handmade, the packing arrangements and any shipping charges before buying.",
     gettingThere:
-      "Inside the Jewish Quarter of the Old City; use the quarter's pedestrian routes and allow time for steps.",
+      "Inside the Jewish Quarter of the Old City. Use the quarter's pedestrian routes and allow time for steps.",
     lat: 31.7749,
     lon: 35.2315,
     photo: {
@@ -96,7 +96,7 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     practical:
       "Check the opening hours of the studio you want to visit and the dates of the annual arts festival.",
     gettingThere:
-      "Near Sultan's Pool, a downhill walk from the Mamilla/Jaffa Gate area; allow for the return climb.",
+      "Near Sultan's Pool, a downhill walk from the Mamilla/Jaffa Gate area. Allow for the return climb.",
     lat: 31.7729,
     lon: 35.2246,
     photo: {
@@ -111,14 +111,14 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     district: "City center & markets",
     bestFor: "Food, spices, produce & market atmosphere",
     area: "Jaffa Road / Agripas",
-    when: "Morning for produce; Friday early",
+    when: "Morning for produce, Friday early",
     highlights: "Food stalls · Spices · Street food",
     description:
       "Mahane Yehuda is where I would send food lovers first. The market is full of produce sellers, spices, baked goods, specialty food stalls and places to eat. Its evening restaurant and bar scene is quite different from daytime food shopping.",
     practical:
       "Visit in the morning for fresh produce and traditional market stalls, especially on Fridays. Restaurants and tasting tours have their own hours and menus.",
     gettingThere:
-      "Near the Mahane Yehuda light-rail stop on Jaffa Road; Agripas Street is another useful approach.",
+      "Near the Mahane Yehuda light-rail stop on Jaffa Road. Agripas Street is another useful approach.",
     lat: 31.7848,
     lon: 35.2118,
     photo: {
@@ -154,7 +154,7 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     district: "City center & markets",
     bestFor: "Handmade designs & Friday art stalls",
     area: "Bezalel and Shatz pedestrian streets",
-    when: "Usually Friday; check this week's notice",
+    when: "Usually Friday. Check this week's notice.",
     highlights: "Jewellery · Prints · Ceramics",
     description:
       "The Friday arts fair brings makers and small stalls to the Bezalel and Shatz pedestrian-street area. Look for jewellery, ceramics, photography, woodwork, prints and independent design.",
@@ -186,7 +186,7 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     practical:
       "Combine it with a German Colony walk or a visit to the First Station nearby. Check opening hours with individual shops.",
     gettingThere:
-      "South of the city center in the German Colony; buses and taxis may be more convenient than a long walk.",
+      "South of the city center in the German Colony, where buses and taxis may be more convenient than a long walk.",
     lat: 31.762,
     lon: 35.2212,
     photo: {
@@ -232,7 +232,7 @@ export const jerusalemShoppingPlaces: ShoppingPlace[] = [
     practical:
       "It is outside the historic center, so allow for the journey each way. Check the mall directory and the opening hours of the specific store you plan to visit.",
     gettingThere:
-      "On Agudat Sport Beitar Street in southwest Jerusalem; take a bus, taxi or drive.",
+      "On Agudat Sport Beitar Street in southwest Jerusalem. Take a bus, taxi or drive.",
     lat: 31.7507,
     lon: 35.191,
     photo: {

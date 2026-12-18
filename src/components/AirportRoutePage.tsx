@@ -322,7 +322,7 @@ export function AirportRoutePage({ id }: { id: AirportTransferRouteId }) {
             data-testid="airport-route-fx-note"
           >
             I confirm the full price before booking. The ILS fare includes any applicable night,
-            weekend or holiday surcharge; USD and EUR estimates use current exchange rates.
+            weekend or holiday surcharge. USD and EUR estimates use current exchange rates.
           </p>
           <a
             href="#request-quote"

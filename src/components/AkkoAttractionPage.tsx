@@ -117,7 +117,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Main sites",
       value: "From 09:00",
-      note: "Most close at 17:00; Friday at 16:00",
+      note: "Most close at 17:00, Friday at 16:00",
     },
     {
       icon: "highlights",
@@ -129,7 +129,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
       icon: "access",
       label: "Getting around",
       value: "On foot",
-      note: "Uneven lanes; some attractions have restrictions",
+      note: "Uneven lanes, some attractions have restrictions",
     },
   ],
   glanceNote: (
@@ -364,7 +364,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           .
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Included in the combined ticket; check opening days
+          Included in the combined ticket, check opening days
         </p>
       </AttractionHighlight>
       <AttractionPracticalTip>
@@ -482,10 +482,10 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <th scope="row" className="sticky left-0 z-10 bg-card px-3 py-3 font-semibold">
                 Knights’ Halls
               </th>
-              <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00; Fri 09:00–16:00</td>
+              <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket · ₪55 adult</td>
               <td className="px-3 py-3">
-                Allow around 60 minutes; some historic areas have steps ·{" "}
+                Allow around 60 minutes. Some historic areas have steps ·{" "}
                 <a
                   href={official.knights}
                   target="_blank"
@@ -500,10 +500,10 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <th scope="row" className="sticky left-0 z-10 bg-card px-3 py-3 font-semibold">
                 Templars’ Tunnel
               </th>
-              <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00; Fri 09:00–16:00</td>
+              <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
-                Short underground visit; temporary wheelchair restriction ·{" "}
+                Short underground visit, temporary wheelchair restriction ·{" "}
                 <a
                   href={official.accessibility}
                   target="_blank"
@@ -518,7 +518,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <th scope="row" className="sticky left-0 z-10 bg-card px-3 py-3 font-semibold">
                 Al-Basha Turkish Bath
               </th>
-              <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00; Fri 09:00–16:00</td>
+              <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
                 Indoor historical presentation ·{" "}
@@ -557,7 +557,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Individual stalls set their own hours</td>
               <td className="px-3 py-3">Free to browse</td>
               <td className="px-3 py-3">
-                Food and shopping; busiest during daytime ·{" "}
+                Food and shopping, busiest during daytime ·{" "}
                 <a
                   href={official.market}
                   target="_blank"
@@ -609,7 +609,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
                 Ramchal Synagogue & Heritage Center
               </th>
               <td className="px-3 py-3">
-                Sun–Thu 09:00–17:00; Fri 09:00–16:00; closed Sat & Jewish holidays
+                Sun–Thu 09:00–17:00, Fri 09:00–16:00, closed Sat & Jewish holidays
               </td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
@@ -643,7 +643,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <h3 className="font-serif text-xl font-semibold">Where to buy tickets</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           You can buy the combined ticket online in advance or at the Visitors Center ticket office
-          and machines. Each heritage site has its own entrance; show your ticket when visiting the
+          and machines. Each heritage site has its own entrance. Show your ticket when visiting the
           included attractions.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
@@ -674,7 +674,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
             lifts and ramps. Arrange a suitable sequence with the Visitors Center.
           </li>
           <li>
-            <strong>Knights’ Halls:</strong> Much of the complex is accessible; the Prisoners Hall
+            <strong>Knights’ Halls:</strong> Much of the complex is accessible, the Prisoners Hall
             and escape tunnel have restrictions.
           </li>
           <li>
@@ -926,7 +926,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <strong>Ramchal Synagogue</strong> according to their opening hours.
             </li>
             <li>
-              Walk towards the <strong>harbour</strong>; add the Templars’ Tunnel if time permits.
+              Walk towards the <strong>harbour</strong>, add the Templars’ Tunnel if time permits.
             </li>
           </ol>
           <a
@@ -950,7 +950,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin near the Visitors Center, browse the Old Market and continue towards the harbour.
           This outdoor route avoids several underground attractions and lets you stop for breaks.
-          Expect uneven stone paving and some slopes; contact the{" "}
+          Expect uneven stone paving and some slopes. Contact the{" "}
           <a
             href={official.accessibility}
             target="_blank"
@@ -1208,28 +1208,28 @@ export const akkoDestinationContent: AttractionDestinationContent = {
     {
       label: "Turkish Bath",
       credit:
-        "Zeev Stein / PikiWiki Israel (Turkish Bath) · CC BY 2.5; resized and converted to WebP",
+        "Zeev Stein / PikiWiki Israel (Turkish Bath) · CC BY 2.5, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:108248_el_basha_hammam_in_acre_PikiWiki_Israel.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
     },
     {
       label: "Market",
-      credit: "Yaniv Ben-Arie (market) · CC BY-SA 2.0; resized and converted to WebP",
+      credit: "Yaniv Ben-Arie (market) · CC BY-SA 2.0, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:The_market_in_Acre_(Akko)_(373226896).jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     },
     {
       label: "Treasures in the Wall Museum",
-      credit: "Adam Jones (museum collection) · CC BY-SA 2.0; resized and converted to WebP",
+      credit: "Adam Jones (museum collection) · CC BY-SA 2.0, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Antique_Padlocks_-_Treasures_in_the_Wall_Museum_-_Akko_(Acre)_-_Israel.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     },
     {
       label: "Ramchal Synagogue",
-      credit: "Deror Avi (Ramchal Synagogue) · CC BY-SA 3.0; resized and converted to WebP",
+      credit: "Deror Avi (Ramchal Synagogue) · CC BY-SA 3.0, resized and converted to WebP",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Acco_Ramhal_Synagogue_IMG_0281.JPG",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },

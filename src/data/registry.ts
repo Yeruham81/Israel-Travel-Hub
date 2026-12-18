@@ -146,21 +146,21 @@ const travelGuideSources: SourceReference[] = [
         "Taxi fares for 2026: official amendment and temporary rates",
         "Israel Ministry of Transport",
         "https://www.gov.il/BlobFolder/policy/taxi-rate-2026/he/taxi-rate-26.pdf",
-        "Official government regulated taxi rates, published March 30, 2026; interim schedule April 1, 2026–March 31, 2027 unless amended. Amounts stated before VAT.",
+        "Official government regulated taxi rates, published March 30, 2026. Interim schedule April 1, 2026–March 31, 2027 unless amended. Amounts stated before VAT.",
       ],
       [
         "taxi-tariff-hours",
         "Approved A/B/C taxi tariff periods",
         "Israel Ministry of Transport — Price Committee",
         "https://www.gov.il/blobFolder/dynamiccollectorresultitem/Decision_14032018/he/decision_and_directives_Decision_14032018.pdf",
-        "Official tariff-period framework: Sunday–Wednesday, Thursday, Friday/holiday eve, Saturday/recognized holidays; confirm later amendments if any.",
+        "Official tariff-period framework: Sunday–Wednesday, Thursday, Friday/holiday eve, and Saturday/recognized holidays. Confirm later amendments if any.",
       ],
       [
         "taxi-passenger-rights",
         "Taxi driver and passenger rights",
         "Israel Ministry of Transport",
         "https://www.gov.il/he/pages/rights_and_obligations_of_a_taxi_driver",
-        "Official guidance on regulated licensed taxi service and passenger rights; conditions may change.",
+        "Official guidance on regulated licensed taxi service and passenger rights. Conditions may change.",
       ],
       [
         "taxi-complaints",
@@ -174,7 +174,7 @@ const travelGuideSources: SourceReference[] = [
         "Terminal 1 and Terminal 3 flight operations update, June 2026",
         "Israel Airports Authority",
         "https://www.iaa.gov.il/en/airports/ben-gurion/notifications-and-updates/",
-        "IAA notice dated June 24, 2026: Terminal 1 reopened for domestic arrivals; international arriving flights continue to Terminal 3, although international departures may use either terminal. Check for later operational changes.",
+        "IAA notice dated June 24, 2026: Terminal 1 reopened for domestic arrivals. International arriving flights continue to Terminal 3, although international departures may use either terminal. Check for later operational changes.",
       ],
       [
         "guide-blue-entry-card",
@@ -202,14 +202,14 @@ const travelGuideSources: SourceReference[] = [
         "Terminal 3 services and facilities",
         "Israel Airports Authority",
         "https://www.iaa.gov.il/en/airports/ben-gurion/terminal3sevices/",
-        "Terminal services including ATMs, paid luggage porter assistance and other facilities; individual locations and opening times can change.",
+        "Terminal services including ATMs, paid luggage porter assistance and other facilities. Individual locations and opening times can change.",
       ],
       [
         "guide-iaa-accessibility",
         "Accessible services at Ben Gurion Airport",
         "Israel Airports Authority",
         "https://www.iaa.gov.il/en/airports/ben-gurion/accessibility/",
-        "Airport accessibility and accessible internal shuttle information; airlines and ground handlers organize arriving passenger assistance.",
+        "Airport accessibility and accessible internal shuttle information. Airlines and ground handlers organize arriving passenger assistance.",
       ],
       [
         "guide-accessible-airport",
@@ -272,7 +272,7 @@ const travelGuideSources: SourceReference[] = [
         "Israel fixed and unlimited plans",
         "Yesim",
         "https://yesim.app/country/israel/",
-        "Israel packages include fixed and unlimited options; the provider explains fair-use speed limitations. Unlimited does not guarantee continuous maximum speed.",
+        "Israel packages include fixed and unlimited options. The provider explains fair-use speed limitations. Unlimited does not guarantee continuous maximum speed.",
       ],
       [
         "guide-esim-gigsky",
@@ -303,7 +303,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Saily",
     url: "https://saily.com/es-419/esim-israel/",
     checkedAt: "2026-11-26",
-    note: "Published USD fixed data packages, corroborated by November price listings: 1GB/7 days $3.99; 3GB/30 days $5.99; 5GB/30 days $7.99; 10GB/30 days $11.99; 20GB/30 days $16.99.",
+    note: "Published USD fixed data packages, corroborated by November price listings: 1GB/7 days $3.99, 3GB/30 days $5.99, 5GB/30 days $7.99, 10GB/30 days $11.99, 20GB/30 days $16.99.",
   },
   {
     id: "guide-esim-airalo-fixed",
@@ -311,7 +311,7 @@ const travelGuideSources: SourceReference[] = [
     title: "Israel fixed-data packages",
     url: "https://www.airalo.com/israel-esim/annatel-3days-1gb",
     checkedAt: "2026-11-26",
-    note: "USD fixed-data packages grouped by actual validity; includes 50GB/30 days.",
+    note: "USD fixed-data packages grouped by actual validity, including 50GB/30 days.",
   },
   {
     id: "guide-esim-airalo-mena",
@@ -319,7 +319,7 @@ const travelGuideSources: SourceReference[] = [
     title: "Middle East and North Africa 5GB plan",
     url: "https://www.airalo.com/middle-east-and-north-africa-esim/mena-30days-5gb",
     checkedAt: "2026-11-26",
-    note: "5GB/30 days at USD 18; check included countries.",
+    note: "5GB/30 days at USD 18. Check included countries.",
   },
   {
     id: "guide-esim-airalo-fup",
@@ -391,7 +391,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Uber",
     url: "https://www.uber.com/il/en/",
     checkedAt: "2026-11-11",
-    note: "Uber's official Israel page shows passenger rides unavailable; an app download is not an operating service.",
+    note: "Uber's official Israel page shows passenger rides unavailable. An app download is not an operating service.",
   },
   {
     id: "guide-lyft-cities",
@@ -423,7 +423,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Population and Immigration Authority",
     url: "https://israel-entry.piba.gov.il/",
     checkedAt: null,
-    note: "Official portal for passport-specific entry eligibility and ETA-IL applications. The published ETA-IL application fee is ₪25 as checked in November 2026; approval does not guarantee admission at the border.",
+    note: "Official portal for passport-specific entry eligibility and ETA-IL applications. The published ETA-IL application fee is ₪25 as checked in November 2026. Approval does not guarantee admission at the border.",
   },
   {
     id: "guide-tourist-emergency",
@@ -673,7 +673,7 @@ const travelGuideSources: SourceReference[] = [
         "Yango Israel taxi booking service",
         "Yango Israel — Appli Taxi",
         "https://appli.taxi/rider/",
-        "Local operator's rider information for Yango taxi orders and listed cash/card payment choices; driver and feature availability still depend on the location and actual booking.",
+        "Local operator's rider information for Yango taxi orders and listed cash/card payment choices. Driver and feature availability still depend on the location and actual booking.",
       ],
       [
         "guide-telaviv-apps",
@@ -687,7 +687,7 @@ const travelGuideSources: SourceReference[] = [
         "Gett Israel taxi-booking app",
         "Gett",
         "https://www.gett.com/il/",
-        "Local taxi app and dispatcher services; pricing, methods of payment and availability should be checked in the current booking screen.",
+        "Local taxi app and dispatcher services. Pricing, methods of payment and availability should be checked in the current booking screen.",
       ],
       [
         "guide-711-hours",
@@ -708,7 +708,7 @@ const travelGuideSources: SourceReference[] = [
         "Na'im Besofash Line 711 timetable and airport stop",
         "Na'im Besofash",
         "https://busofash.co.il/?lines=711",
-        "Official Line 711 timetable and Terminal 1 stop 34609. Winter-time and daylight-saving-time schedules differ; check the exact stop, direction and date. Accessible journeys should be coordinated with the operator on 03-7313911 at least three hours before the requested pickup.",
+        "Official Line 711 timetable and Terminal 1 stop 34609. Winter-time and daylight-saving-time schedules differ. Check the exact stop, direction and date. Accessible journeys should be coordinated with the operator on 03-7313911 at least three hours before the requested pickup.",
       ],
       [
         "guide-jerusalem-tourism",
@@ -1102,7 +1102,7 @@ export const shoreTourProducts: ShoreTourProduct[] = [
     destinationIds: ["nazareth", "galilee"],
     title: "Christian heritage in Galilee from Haifa Port",
     summary:
-      "A guided day visiting Nazareth and Christian sites around the Sea of Galilee. The listing includes ship pickup and drop-off; confirm the exact group arrangement.",
+      "A guided day visiting Nazareth and Christian sites around the Sea of Galilee. The listing includes ship pickup and drop-off. Confirm the exact group arrangement.",
     publicUrl:
       "https://www.getyourguide.com/haifa-l2051/haifa-port-full-day-christianity-tour-to-galilee-t482329/",
     groupFormat: "confirm",
@@ -1336,7 +1336,7 @@ export const shoreTourProducts: ShoreTourProduct[] = [
     destinationIds: ["jerusalem", "bethlehem"],
     title: "Jerusalem & Bethlehem from Haifa — small group",
     summary:
-      "An extended guided excursion from Haifa Port to Jerusalem and Bethlehem with port pickup and return aligned to your ship's visit; plan for a long road journey.",
+      "An extended guided excursion from Haifa Port to Jerusalem and Bethlehem includes port pickup and return aligned to your ship's visit. Plan for a long road journey.",
     publicUrl:
       "https://www.viator.com/tours/Haifa/Jerusalem-and-Bethlehem-Tour-from-Haifa-Port/d4472-7367P43",
     groupFormat: "shared",
@@ -1871,7 +1871,7 @@ export const tourProducts: TourProduct[] = [
     tagIds: ["heritage", "art"],
     title: "Tel Aviv & Jaffa at your own pace",
     summary:
-      "Explore Tel Aviv and Old Jaffa by private vehicle, with your choice of neighborhoods, scenic stops and markets. I arrange the driving and pickup around your plans; a licensed guide is separate.",
+      "Explore Tel Aviv and Old Jaffa by private vehicle, with your choice of neighborhoods, scenic stops and markets. I arrange the driving and pickup around your plans. A licensed guide is separate.",
     duration: "Full day · Customized itinerary",
     length: "full-day",
     format: "private",
@@ -3934,7 +3934,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: fact.publisher,
     url: fact.officialUrl,
     checkedAt: "2026-12-06",
-    note: "Official hotel or operator information; confirm the selected room and current conditions.",
+    note: "Official hotel or operator information. Confirm the selected room and current conditions.",
   })),
   ...eilatHotelData.map((hotel): SourceReference => ({
     id: `hotel-${hotel.id}-listing`,
@@ -4024,7 +4024,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Jerusalem Tourism",
     url: "https://www.jerusalemtourism.org/jerusalem-cruise-port/",
     checkedAt: "2026-11-26",
-    note: "Approx. 70 km from Ashdod and 150 km from Haifa; allow road traffic and port access time.",
+    note: "Approx. 70 km from Ashdod and 150 km from Haifa. Allow road traffic and port access time.",
   },
   {
     id: "shore-distance-haifa-tlv",
@@ -4048,7 +4048,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Ashdod Port Company",
     url: "https://www.ashdodport.co.il/english/aboutashdodport/pages/passengers-cruises.aspx",
     checkedAt: null,
-    note: "Official passenger-terminal information. Confirm the terminal, meeting point and any shuttle arrangements for the actual port call; no current cruise schedule or general access permission is asserted.",
+    note: "Official passenger-terminal information. Confirm the terminal, meeting point and any shuttle arrangements for the actual port call. No current cruise schedule or general access permission is asserted.",
   },
   {
     id: "shore-viator-ashdod-jerusalem-bethlehem-usd",
@@ -4122,7 +4122,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Dan Hotels",
     url: "https://www.danhotels.com/HaifaHotels/DanCarmelHaifaHotel/Rooms",
     checkedAt: HAIFA_STAY_REVIEW_DATE,
-    note: "Room occupancy varies by category; some rooms accept two adults and two children, while certain executive rooms and lounge access have different restrictions. Confirm the exact room, beds and ages in your offer.",
+    note: "Room occupancy varies by category. Some rooms accept two adults and two children, while certain executive rooms and lounge access have different restrictions. Confirm the exact room, beds and ages in your offer.",
   },
   {
     id: "owner-hotels-deadsea",
@@ -4154,7 +4154,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Leonardo Hotels",
     url: "https://www.leonardo-hotels.com/dead-sea/herods-dead-sea-hotel/spa",
     checkedAt: DEAD_SEA_STAY_REVIEW_DATE,
-    note: "Primary spa information; reconfirm access, treatment charges and age restrictions for the facilities you intend to use.",
+    note: "Primary spa information. Reconfirm access, treatment charges and age restrictions for the facilities you intend to use.",
   },
   {
     id: "ds-ein-gedi-spa",
@@ -4378,7 +4378,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Moshe Barak",
     url: "",
     checkedAt: JERUSALEM_STAY_REVIEW_DATE,
-    note: "Publisher's original six-area Jerusalem guide, used for neighborhood descriptions, practical advice, selected accommodation and existing Expedia booking links. Property identity and style also checked against hotel sources; live rates and availability are not displayed.",
+    note: "Publisher's original six-area Jerusalem guide, used for neighborhood descriptions, practical advice, selected accommodation and existing Expedia booking links. Property identity and style also checked against hotel sources, live rates and availability are not displayed.",
   },
   {
     id: "owner-stay-telaviv",
@@ -5297,7 +5297,7 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
     style: "Intimate luxury resort · guests aged 10+",
     summary:
       "A smaller luxury resort in the southern hotel district, with an infinity pool and direct access to the beach. Choose it for a more intimate hotel experience, keeping its minimum guest age in mind.",
-    bestFor: "Couples and travelers seeking a quieter luxury stay; guests must be at least ten.",
+    bestFor: "Couples and travelers seeking a quieter luxury stay. Guests must be at least ten.",
     watch: "Confirm the minimum age for every guest, your exact room category and meal inclusions.",
     sourceId: "hotel-ds-kayma-official",
     resortFacts: {
@@ -5325,8 +5325,8 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
       location: "Neve Zohar / southern hotel district",
       beach: "Adjoining serviced beach via a deck path",
       spa: "Vitalis Spa, mineral pools and treatment options",
-      agePolicy: "Family hotel; confirm spa age limits",
-      children: "Children's facilities; confirm the activity schedule",
+      agePolicy: "Family hotel. Confirm spa age limits",
+      children: "Children's facilities. Confirm the activity schedule",
       meals: "Meal plan depends on the rate selected",
     },
   },
@@ -5365,10 +5365,10 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-ds-nevo-official",
     resortFacts: {
       location: "Ein Bokek",
-      beach: "Beach beside the hotel; confirm the access route",
+      beach: "Beach beside the hotel. Confirm the access route",
       spa: "Esprit Spa, mineral-water pools and treatments",
-      agePolicy: "Hotel accepts families; confirm spa age limits",
-      children: "Kids' club and pool facilities; schedules vary",
+      agePolicy: "Hotel accepts families. Confirm spa age limits",
+      children: "Kids' club and pool facilities, schedules vary",
       meals: "Meals depend on the selected booking offer",
     },
   },
@@ -5388,7 +5388,7 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
       location: "Ein Bokek",
       beach: "Short walk to the beach",
       spa: "Heated Dead Sea water pool, hammam, sauna and treatments",
-      agePolicy: "Entry 16+; check-in 18+; confirm accompaniment",
+      agePolicy: "Entry 16+. Check-in 18+. Confirm accompaniment",
       children: "No guests under 16 under the published policy",
       meals: "Confirm breakfast and dinner inclusions",
     },
@@ -5408,10 +5408,10 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
     resortFacts: {
       location: "Southern hotel district, near Neve Zohar",
       beach: "Adjacent beach with direct access",
-      spa: "Spa facilities; confirm age limits and extras",
-      agePolicy: "Family resort; facility-specific restrictions apply",
+      spa: "Spa facilities. Confirm age limits and extras",
+      agePolicy: "Family resort, facility-specific restrictions apply",
       children: "Water park, children's pools and activity clubs",
-      meals: "Marketed as all-inclusive; confirm package details",
+      meals: "Marketed as all-inclusive. Confirm package details",
     },
   },
   {
@@ -5430,7 +5430,7 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
       location: "Ein Bokek promenade",
       beach: "Hotel access to the adjacent beach",
       spa: "Indoor mineral-water pool, spa and treatments",
-      agePolicy: "Families welcome; check spa age restrictions",
+      agePolicy: "Families welcome. Check spa age restrictions",
       children: "Children's club and pool facilities",
       meals: "Check which meals and drinks the rate includes",
     },
@@ -5450,9 +5450,9 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
     resortFacts: {
       location: "Ein Bokek",
       beach: "Short walk to the beach",
-      spa: "Two Dead Sea pools; treatments charged separately",
-      agePolicy: "Spa entry 16+; the hotel itself accepts families",
-      children: "Children's activities; verify seasonal programming",
+      spa: "Two Dead Sea pools, treatments charged separately",
+      agePolicy: "Spa entry 16+. The hotel itself accepts families",
+      children: "Children's activities. Verify seasonal programming",
       meals: "Check your chosen room offer and meal plan",
     },
   },
@@ -5471,9 +5471,9 @@ export const deadSeaHotelRecommendations: (HotelRecommendation & {
     resortFacts: {
       location: "Neve Zohar / southern hotel district",
       beach: "Pathway or hotel shuttle to the beach",
-      spa: "Hotel spa; check inclusions and minimum ages",
-      agePolicy: "Family hotel; spa rules are separate",
-      children: "Family and connecting rooms; children's activities",
+      spa: "Hotel spa. Check inclusions and minimum ages",
+      agePolicy: "Family hotel, spa rules are separate",
+      children: "Family and connecting rooms, children's activities",
       meals: "Confirm the meal plan for the selected rate",
     },
   },
@@ -5539,9 +5539,9 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-u-boutique-official",
     resortFacts: {
       location: "Northern edge of the central waterfront",
-      beach: "Private beach area; confirm seasonal access",
-      spa: "Spa facilities; check access and treatment extras",
-      agePolicy: "Families accepted; check individual spa age limits",
+      beach: "Private beach area. Confirm seasonal access",
+      spa: "Spa facilities. Check access and treatment extras",
+      agePolicy: "Families accepted. Check individual spa age limits",
       children: "Seasonal outdoor pool and shallow children's pool",
       meals: "Check the selected room's meal plan",
     },
@@ -5561,8 +5561,8 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-galei-kinneret-official",
     resortFacts: {
       location: "Southern waterfront, near the town",
-      beach: "Private beach; seasonal operation",
-      spa: "Spa and pool; confirm access inclusions",
+      beach: "Private beach, seasonal operation",
+      spa: "Spa and pool. Confirm access inclusions",
       agePolicy: "Hotel guests 12+",
       children: "Minimum guest age: 12",
       meals: "Check meals and dining reservations in the offer",
@@ -5575,7 +5575,7 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     name: "The Scots Hotel",
     style: "Heritage hotel in restored hospital buildings",
     summary:
-      "Historic basalt-stone buildings and gardens on the central waterfront create a distinctive heritage stay. Choose it for the architecture and atmosphere; lakeside gardens do not mean a swimming beach.",
+      "Historic basalt-stone buildings and gardens on the central waterfront create a distinctive heritage stay. Choose it for the architecture and atmosphere, lakeside gardens do not mean a swimming beach.",
     bestFor:
       "Couples interested in a historic setting, gardens and a central base for exploring Tiberias.",
     watch:
@@ -5583,9 +5583,9 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-scots-official",
     resortFacts: {
       location: "Central waterfront and historic town",
-      beach: "Lakefront gardens; no swimming beach assumed",
-      spa: "Spa services and seasonal outdoor pool; check inclusions",
-      agePolicy: "Generally 16+; holiday and July–August exceptions need confirmation",
+      beach: "Lakefront gardens, no swimming beach assumed",
+      spa: "Spa services and seasonal outdoor pool. Check inclusions",
+      agePolicy: "Generally 16+, holiday and July–August exceptions need confirmation",
       children: "Children's stays require checking the date-specific policy",
       meals: "Compare the selected dining package",
     },
@@ -5604,10 +5604,10 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-gai-beach-official",
     resortFacts: {
       location: "Southern lakeshore, beyond the central promenade",
-      beach: "Declared beach beside the water park; check operation",
-      spa: "Hotel spa; confirm entry ages and charges",
-      agePolicy: "Families accepted; water attractions have separate rules",
-      children: "Water park with slides and children's areas; seasonal calendar",
+      beach: "Declared beach beside the water park. Check operation",
+      spa: "Hotel spa. Confirm entry ages and charges",
+      agePolicy: "Families accepted, water attractions have separate rules",
+      children: "Water park with slides and children's areas, seasonal calendar",
       meals: "Compare the exact breakfast or other board package",
     },
   },
@@ -5618,7 +5618,7 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     name: "Leonardo Club Tiberias",
     style: "Central family hotel · check the current board basis",
     summary:
-      "A central hotel with children's and teens' clubs, pools and seasonal water slides. Although marketed as all-inclusive, the operator currently posts a notice that it is running on full board instead; confirm the exact package before booking.",
+      "A central hotel with children's and teens' clubs, pools and seasonal water slides. Although marketed as all-inclusive, the operator currently posts a notice that it is running on full board instead. Confirm the exact package before booking.",
     bestFor:
       "Families who want on-site activities and meals while staying near the town and promenade.",
     watch:
@@ -5631,11 +5631,11 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     },
     resortFacts: {
       location: "Central Tiberias, a walk from the promenade",
-      beach: "No private beach; plan swimming separately",
+      beach: "No private beach. Plan swimming separately",
       spa: "Check which wellness facilities are currently available",
-      agePolicy: "Families accepted; confirm slide and club ages",
-      children: "Children's and teens' clubs; seasonal water slides",
-      meals: "Marketed all-inclusive, but current operator notice says full board; confirm",
+      agePolicy: "Families accepted. Confirm slide and club ages",
+      children: "Children's and teens' clubs, seasonal water slides",
+      meals: "Marketed all-inclusive, but current operator notice says full board. Confirm",
     },
   },
   {
@@ -5645,7 +5645,7 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     name: "Caesar Premier Tiberias",
     style: "Full-service hotel by the promenade",
     summary:
-      "A central promenade hotel with family facilities, an outdoor pool and a spa with a thermal mineral pool. It suits visitors combining hotel time with walks in town; the thermal pool is for guests aged 18 and over.",
+      "A central promenade hotel with family facilities, an outdoor pool and a spa with a thermal mineral pool. It suits visitors combining hotel time with walks in town. The thermal pool is for guests aged 18 and over.",
     bestFor:
       "Families and couples seeking a central waterfront base with conventional hotel facilities.",
     watch:
@@ -5653,9 +5653,9 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-caesar-official",
     resortFacts: {
       location: "On the central promenade",
-      beach: "Promenade location; no private beach assumed",
-      spa: "Spa and thermal mineral pool; mineral pool 18+",
-      agePolicy: "Family hotel; thermal mineral pool 18+",
+      beach: "Promenade location, no private beach assumed",
+      spa: "Spa and thermal mineral pool, mineral pool 18+",
+      agePolicy: "Family hotel, thermal mineral pool 18+",
       children: "Outdoor pool, children's playroom and family-room options",
       meals: "Check the selected room and board basis",
     },
@@ -5675,8 +5675,8 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-sofia-official",
     resortFacts: {
       location: "Palmach Street, above the lower waterfront",
-      beach: "Walk down to the shore; no adjoining swimming beach assumed",
-      spa: "Hotel spa; check access, age limits and treatments",
+      beach: "Walk down to the shore, no adjoining swimming beach assumed",
+      spa: "Hotel spa. Check access, age limits and treatments",
       agePolicy: "Confirm guest and facility policies for your party",
       children: "Check room occupancy and facilities for your children's ages",
       meals: "Compare the selected dining package",
@@ -5696,11 +5696,11 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-emily-official",
     resortFacts: {
       location: "Near the southern side of downtown",
-      beach: "Near the shore; no private beach assumed",
-      spa: "No resort-spa package assumed; confirm any required facilities",
+      beach: "Near the shore, no private beach assumed",
+      spa: "No resort-spa package assumed. Confirm any required facilities",
       agePolicy: "Check room and guest policies for your party",
-      children: "Confirm room capacity; no large resort activity program assumed",
-      meals: "B&B format; lunch/dinner by advance arrangement at extra cost",
+      children: "Confirm room capacity, no large resort activity program assumed",
+      meals: "B&B format, lunch/dinner by advance arrangement at extra cost",
     },
   },
   {
@@ -5714,12 +5714,12 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     bestFor:
       "Independent visitors who need a simple town base and can confirm the room's essential facilities.",
     watch:
-      "The primary source is the operator's public profile. Confirm reception and late arrival, bathroom, accessibility, parking and all required facilities directly; a pool or spa is not assumed.",
+      "The primary source is the operator's public profile. Confirm reception and late arrival, bathroom, accessibility, parking and all required facilities directly. A pool or spa is not assumed.",
     sourceId: "hotel-tib-tiberia-official",
     resortFacts: {
       location: "Central Tiberias",
-      beach: "Town base; arrange swimming separately",
-      spa: "No spa or pool assumed; confirm required facilities",
+      beach: "Town base. Arrange swimming separately",
+      spa: "No spa or pool assumed. Confirm required facilities",
       agePolicy: "Confirm with the property for the selected room",
       children: "Check occupancy and sleeping arrangements directly",
       meals: "Confirm whether any meals are included",
@@ -5740,11 +5740,11 @@ export const tiberiasHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-tib-hostel-official",
     resortFacts: {
       location: "Central town, between the bus station and lake",
-      beach: "Walk to the waterfront; no private beach",
+      beach: "Walk to the waterfront, no private beach",
       spa: "Hostel facilities, not a spa resort",
       agePolicy: "Check dorm and private-room policies for your party",
       children: "Private-room capacity and suitability need confirmation",
-      meals: "Shared kitchen; do not assume a meal package",
+      meals: "Shared kitchen, do not assume a meal package",
     },
   },
 ];
@@ -5766,10 +5766,10 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-botanica-official",
     resortFacts: {
       location: "German Colony, beside the lower Bahá'í Gardens",
-      beach: "City location; transport needed for a beach day",
-      spa: "Spa and seasonal rooftop plunge pool; confirm inclusions",
-      agePolicy: "Operator describes guests aged 16+; reconfirm eligibility",
-      children: "Not a young-family hotel; age-restricted admission",
+      beach: "City location, transport needed for a beach day",
+      spa: "Spa and seasonal rooftop plunge pool. Confirm inclusions",
+      agePolicy: "Operator describes guests aged 16+. Reconfirm eligibility",
+      children: "Not a young-family hotel, age-restricted admission",
       meals: "Check breakfast and any other dining inclusions",
     },
   },
@@ -5788,10 +5788,10 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-dan-carmel-official",
     resortFacts: {
       location: "Carmel Center, by the Louis Promenade",
-      beach: "Hilltop location; separate journey to the shore",
-      spa: "Outdoor pool, children's pool and wellness facilities; check operation",
-      agePolicy: "Family hotel; certain room floors and lounge access have separate rules",
-      children: "Separate children's pool; selected rooms accommodate families",
+      beach: "Hilltop location, separate journey to the shore",
+      spa: "Outdoor pool, children's pool and wellness facilities. Check operation",
+      agePolicy: "Family hotel, certain room floors and lounge access have separate rules",
+      children: "Separate children's pool, selected rooms accommodate families",
       meals: "Compare the specific breakfast or other board offer",
     },
   },
@@ -5811,8 +5811,8 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     resortFacts: {
       location: "German Colony, on Lohamei HaGeta'ot Street",
       beach: "German Colony location, with transport to the beach",
-      spa: "Treatment room and rooftop sun terrace; confirm services",
-      agePolicy: "Operator's own site says adults-only; confirm minimum age",
+      spa: "Treatment room and rooftop sun terrace. Confirm services",
+      agePolicy: "Operator's own site says adults-only. Confirm minimum age",
       children: "Adults-only hotel",
       meals: "Check breakfast inclusion and where it is served",
     },
@@ -5832,8 +5832,8 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-colony-official",
     resortFacts: {
       location: "Ben Gurion Boulevard, German Colony",
-      beach: "Boulevard setting; separate trip to a swimming beach",
-      spa: "Rooftop terrace and spa services; check access and extras",
+      beach: "Boulevard setting, separate trip to a swimming beach",
+      spa: "Rooftop terrace and spa services. Check access and extras",
       agePolicy: "Confirm guest and treatment policies for your party",
       children: "Check the selected room's capacity and beds directly",
       meals: "Check breakfast and any package inclusions",
@@ -5854,11 +5854,11 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-crowne-plaza-official",
     resortFacts: {
       location: "Yefe Nof Street, near Carmel Center",
-      beach: "Hilltop base; arrange transport to the beach",
-      spa: "Heated indoor pool and health club; check facility ages",
-      agePolicy: "Families accepted; minimum check-in age and facility ages differ",
-      children: "Indoor pool; confirm child access and room occupancy",
-      meals: "Check the actual rate; children's dining offers have conditions",
+      beach: "Hilltop base. Arrange transport to the beach",
+      spa: "Heated indoor pool and health club. Check facility ages",
+      agePolicy: "Families accepted, minimum check-in age and facility ages differ",
+      children: "Indoor pool. Confirm child access and room occupancy",
+      meals: "Check the actual rate. Children's dining offers have conditions",
     },
   },
   {
@@ -5876,10 +5876,10 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-leonardo-plaza-official",
     resortFacts: {
       location: "Southern beachfront, by the beach promenade",
-      beach: "Beach access from the pool area; confirm current swimming arrangements",
-      spa: "Main pool covered and heated in colder seasons; confirm operation",
-      agePolicy: "Family hotel; pool and club rules need age-specific confirmation",
-      children: "Children's pools; club on weekends, holidays and July–August",
+      beach: "Beach access from the pool area. Confirm current swimming arrangements",
+      spa: "Main pool covered and heated in colder seasons. Confirm operation",
+      agePolicy: "Family hotel, pool and club rules need age-specific confirmation",
+      children: "Children's pools, club on weekends, holidays and July–August",
       meals: "Compare breakfast and any other board basis in the offer",
     },
   },
@@ -5899,10 +5899,10 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     resortFacts: {
       location: "Derech Yafo, near the German Colony and lower city",
       beach: "Near the port and downtown Haifa",
-      spa: "Gym advertised; no resort-spa or pool package assumed",
+      spa: "Gym advertised, no resort-spa or pool package assumed",
       agePolicy: "Confirm the selected room's guest policy",
-      children: "Check room capacity; no children's resort program assumed",
-      meals: "Breakfast offered; verify inclusion in the selected rate",
+      children: "Check room capacity, no children's resort program assumed",
+      meals: "Breakfast offered. Verify inclusion in the selected rate",
     },
   },
   {
@@ -5919,8 +5919,8 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-nof-official",
     resortFacts: {
       location: "101 Hanassi Avenue, Carmel Center",
-      beach: "Bay outlook from the hill; separate journey to the beach",
-      spa: "Gym advertised; confirm any other required leisure facilities",
+      beach: "Bay outlook from the hill, separate journey to the beach",
+      spa: "Gym advertised. Confirm any other required leisure facilities",
       agePolicy: "Confirm room and facility policies for your party",
       children: "Check the exact room's occupancy and sleeping arrangements",
       meals: "Check breakfast or dining inclusions in the selected rate",
@@ -5941,7 +5941,7 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-port-inn-official",
     resortFacts: {
       location: "34 Derech Yafo, lower city",
-      beach: "Downtown base; arrange beach visits separately",
+      beach: "Downtown base. Arrange beach visits separately",
       spa: "No resort-spa or pool facilities assumed",
       agePolicy: "Confirm the chosen room's guest policy directly",
       children: "Confirm capacity and room suitability with the property",
@@ -5963,11 +5963,11 @@ export const haifaHotelRecommendations: (HotelRecommendation & {
     sourceId: "hotel-haifa-loui-talpiot-official",
     resortFacts: {
       location: "HaHalutz Street, Talpiot Market / Hadar",
-      beach: "Hillside urban neighborhood; separate trip to the shore",
-      spa: "Courtyard and rooftop setting; no resort-spa package assumed",
+      beach: "Hillside urban neighborhood, separate trip to the shore",
+      spa: "Courtyard and rooftop setting, no resort-spa package assumed",
       agePolicy: "Check room occupancy and policies for your party",
-      children: "Operator lists family layouts; confirm the actual beds",
-      meals: "Room kitchenettes; confirm equipment and any meal inclusions",
+      children: "Operator lists family layouts. Confirm the actual beds",
+      meals: "Room kitchenettes. Confirm equipment and any meal inclusions",
     },
   },
 ];
@@ -6085,7 +6085,7 @@ export const hotelRecommendations: HotelRecommendation[] = [
       "An Atlas boutique hotel on Mesilat Yesharim Street in Nachlaot, with interiors focused on Israeli art and design. Its position lets you explore both the market and Downtown without choosing a room directly above the market's busiest lanes.",
     bestFor: "Couples and solo travelers who want boutique design and a central neighborhood base.",
     watch:
-      "Check the walking route to the market, room orientation and parking arrangements; being nearby is different from staying inside the market.",
+      "Check the walking route to the market, room orientation and parking arrangements. Being nearby is different from staying inside the market.",
     sourceId: "hotel-bezalel-official",
   },
   {
@@ -6297,7 +6297,7 @@ export const hotelRecommendations: HotelRecommendation[] = [
     name: "Albi Florentin",
     style: "Small hotel with digital self check-in",
     summary:
-      "A small hotel in Florentin offering digital self check-in. Consider it for a more independent neighbourhood stay; check the staffing and services you need.",
+      "A small hotel in Florentin offering digital self check-in. Consider it for a more independent neighbourhood stay. Check the staffing and services you need.",
     bestFor: "Independent travellers who prefer a small hotel with self check-in.",
     watch:
       "Obtain check-in instructions before arrival and confirm support availability, luggage storage and the room's noise exposure.",

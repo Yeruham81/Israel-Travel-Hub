@@ -171,7 +171,7 @@ export function OldCityJerusalemRouteMap() {
         </h3>
         <p className="mt-1.5 text-sm text-muted-foreground">
           Select a landmark or an entrance gate to locate it on the map. Blue numbers mark
-          landmarks; gold letters mark gates.
+          landmarks, gold letters mark gates.
         </p>
       </div>
       <div className="grid lg:grid-cols-[minmax(0,1.48fr)_minmax(0,1fr)]">

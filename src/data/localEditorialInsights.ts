@@ -26,12 +26,12 @@ export const areaDecisionNotes: Record<string, AreaDecision> = {
     compare:
       "Downtown has a broader mix of dining streets and hotel formats. A guesthouse inside the Old City trades easier vehicle access for a stay within the walls.",
     arrival:
-      "A room described as having an Old City view is different from merely booking a hotel near the walls; use the selected room category and the street-side reception entrance.",
+      "A room described as having an Old City view is different from merely booking a hotel near the walls. Use the selected room category and the street-side reception entrance.",
   },
   "old-city": {
     heading: "Choose the gate before the hotel transfer",
     choose:
-      "Jaffa Gate serves many Christian and Armenian Quarter stays; Damascus Gate serves northern approaches. Ask about access to your particular accommodation.",
+      "Jaffa Gate serves many Christian and Armenian Quarter stays. Damascus Gate serves northern approaches. Ask about access to your particular accommodation.",
     compare:
       "Mamilla or the hotel district north of Damascus Gate may work better if steps, a stroller or door-to-door unloading matter more than sleeping inside the walls.",
     arrival:
@@ -78,7 +78,7 @@ export const areaDecisionNotes: Record<string, AreaDecision> = {
     choose:
       "Staying near Dizengoff Square puts cafés, Bauhaus architecture and the central beaches within walking distance.",
     compare:
-      "A hotel much farther north on Dizengoff serves a different set of neighborhoods; a central beachfront stay is better for visitors who want the sand immediately nearby.",
+      "A hotel much farther north on Dizengoff serves a different set of neighborhoods. A central beachfront stay is better for visitors who want the sand immediately nearby.",
     arrival:
       "Check your hotel's street number and its distance from Dizengoff Square. From your arrival station in Tel Aviv, continue to your hotel by bus or taxi.",
   },
@@ -102,7 +102,7 @@ export const areaDecisionNotes: Record<string, AreaDecision> = {
   "telaviv-jaffa": {
     heading: "Sleep on Old Jaffa's hill or beside the flea market?",
     choose:
-      "The historic hill offers stone lanes and a different setting near the old port; it can require slopes and steps with luggage.",
+      "The historic hill offers stone lanes and a different setting near the old port. It can require slopes and steps with luggage.",
     compare:
       "Near the Clock Tower and flea market, cafés and evening restaurants are closer to many accommodation entrances, but noise can last later.",
     arrival:
@@ -129,9 +129,9 @@ export const areaDecisionNotes: Record<string, AreaDecision> = {
   "telaviv-rothschild": {
     heading: "Which end of Rothschild fits your itinerary?",
     choose:
-      "The boulevard's southern end suits walks toward Neve Tzedek, Florentin and the Levinsky area; its northern end is closer to Habima and central cultural venues.",
+      "The boulevard's southern end suits walks toward Neve Tzedek, Florentin and the Levinsky area. Its northern end is closer to Habima and central cultural venues.",
     compare:
-      "For repeated swimming trips, a central beachfront hotel is simpler; Rothschild is an inland urban base with restaurants and architectural streets.",
+      "For repeated swimming trips, a central beachfront hotel is simpler. Rothschild is an inland urban base with restaurants and architectural streets.",
     arrival:
       "Check the street number and whether the hotel is on the boulevard or an adjoining lane. Room noise and vehicle access vary by block.",
   },
@@ -150,7 +150,7 @@ export const destinationBaseChoices: Record<string, BaseChoice[]> = {
       visitor: "Planning to spend most of the stay inside a resort",
       base: "Southern hotel district / Neve Zohar",
       reason:
-        "The resort-led setting makes meal plans and on-site facilities particularly important; outside dining is less convenient.",
+        "The resort-led setting makes meal plans and on-site facilities particularly important. Outside dining is less convenient.",
     },
     {
       visitor: "Prioritizing nature and inland scenery",
@@ -228,7 +228,7 @@ export const categoryDecisionExamples: Record<
   "deadsea:spa": {
     heading: "Example: two guests with different spa priorities",
     situation:
-      "One guest wants mineral-water facilities and treatments; the other mainly wants a comfortable hotel and beach time.",
+      "One guest wants mineral-water facilities and treatments. The other mainly wants a comfortable hotel and beach time.",
     decision:
       "Check whether your package includes spa treatments, indoor mineral pools and access to a beach with lifeguards, and which benefits apply to each guest.",
   },
@@ -251,7 +251,7 @@ export const categoryDecisionExamples: Record<
     situation:
       "A premium lakeside hotel may set a minimum guest age, while another accepts children but limits spa access.",
     decision:
-      "Check every guest's eligibility before selecting the hotel, then compare whether you need a swimming beach, heritage atmosphere or a contemporary room; a lake-view booking does not settle those questions.",
+      "Check every guest's eligibility before selecting the hotel, then compare whether you need a swimming beach, heritage atmosphere or a contemporary room. A lake-view booking does not settle those questions.",
   },
   "haifa:boutique": {
     heading: "Example: a couple choosing between two heritage stays",
@@ -263,7 +263,7 @@ export const categoryDecisionExamples: Record<
   "haifa:family": {
     heading: "Example: a family spending half the trip at the beach",
     situation:
-      "A Carmel hotel with an indoor pool offers a hilltop city base; allow travel time to and from the beach.",
+      "A Carmel hotel with an indoor pool offers a hilltop city base. Allow travel time to and from the beach.",
     decision:
       "Consider the hotel's location, travel times and swimming facilities: a seafront hotel may be easier for beach days, while Carmel works better when the family plans viewpoints and city outings.",
   },
@@ -271,7 +271,7 @@ export const categoryDecisionExamples: Record<
 
 /** Short arrival distinctions for the city-wide area comparison tables. */
 export const areaArrivalSignals: Record<string, string> = {
-  downtown: "Pedestrian sections of Jaffa Road; confirm vehicle drop-off",
+  downtown: "Pedestrian sections of Jaffa Road. Confirm vehicle drop-off",
   mamilla: "Use the hotel street entrance, not the pedestrian avenue",
   "old-city": "Nearest permitted gate, steps and luggage walk matter",
   "mahane-yehuda": "Market traffic and late apartment entry require planning",
@@ -284,5 +284,5 @@ export const areaArrivalSignals: Record<string, string> = {
   "telaviv-jaffa": "Historic hill often means slopes or steps after drop-off",
   "telaviv-florentin": "Confirm self-check-in access codes and contact details",
   "telaviv-kerem": "Inner lanes and market-edge entrances are different",
-  "telaviv-rothschild": "Boulevard is long; identify the correct block and entrance",
+  "telaviv-rothschild": "Boulevard is long, identify the correct block and entrance",
 };

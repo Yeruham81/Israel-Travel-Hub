@@ -191,7 +191,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         comparison: {
           cost: "₪21",
           advantages: "Fast and affordable",
-          drawbacks: "Ends at Yitzhak Navon station; no Shabbat service",
+          drawbacks: "Ends at Yitzhak Navon station. No Shabbat service",
         },
         heading: "Taking the direct train to Jerusalem–Yitzhak Navon",
         paragraphs: [
@@ -211,7 +211,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "taxi",
         name: "Official airport taxi",
         time: "45–60+ min",
-        cost: "Regulated meter; check current taxi tariff",
+        cost: "Regulated meter. Check the current taxi tariff",
         bestFor: "Immediate ride to the address",
         doorToDoor: "Yes",
         availability: "Usually around the clock",
@@ -239,13 +239,13 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "private",
         name: "Private transfer arranged ahead",
         time: "45–60+ min",
-        cost: "Written quote; published weekday starting rate on booking page",
+        cost: "Written quote. Published weekday starting rate on the booking page",
         bestFor: "Family, groups and special pickup needs",
         doorToDoor: "To agreed vehicle-accessible point",
         availability: "By confirmation",
         comparison: {
           advantages: "Pre-arranged pickup and vehicle choice",
-          drawbacks: "Book ahead; extras may apply",
+          drawbacks: "Book ahead. Extras may apply",
         },
         heading: "When is a pre-booked private pickup worthwhile?",
         paragraphs: [
@@ -268,7 +268,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         cost: "About ₪14.50 per adult (when operating)",
         bestFor: "Only if its timetable fits your flight",
         doorToDoor: "No",
-        availability: "Sparse departures; confirm date and operator",
+        availability: "Sparse departures. Confirm the date and operator",
         comparison: {
           cost: "≈₪14.50",
           advantages: "Public-transport alternative",
@@ -373,11 +373,11 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       },
       {
         q: "Can the train take me directly to the Old City or Mamilla?",
-        a: "No. The train stops at Jerusalem–Yitzhak Navon near the central bus station. Continue by light rail, suitable taxi or a walk; check the gate and hotel entrance if carrying luggage.",
+        a: "No. The train stops at Jerusalem–Yitzhak Navon near the central bus station. Continue by light rail, suitable taxi or a walk. Check the gate and hotel entrance if carrying luggage.",
       },
       {
         q: "How much is a taxi from the airport to Jerusalem?",
-        a: "Official airport taxis use the regulated meter. The total depends on the exact address, traffic, pickup time and permitted extras; check the current taxi tariff and pay according to the meter.",
+        a: "Official airport taxis use the regulated meter. The total depends on the exact address, traffic, pickup time and permitted extras. Check the current taxi tariff and pay according to the meter.",
       },
       {
         q: "Does bus 485 still run directly to Jerusalem?",
@@ -500,9 +500,9 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         "If you're arriving during the day with little luggage, the train is a convenient option. For Old Jaffa, family luggage or late arrivals, compare the whole door-to-door journey.",
     },
     answer:
-      "The train is usually the fastest low-cost choice during operating hours. Choose the station that works best for your hotel, then continue by bus or taxi. Bus 445 may serve a more convenient city stop; an official taxi or private transfer goes directly to an accessible address.",
+      "The train is usually the fastest low-cost choice during operating hours. Choose the station that works best for your hotel, then continue by bus or taxi. Bus 445 may serve a more convenient city stop. An official taxi or private transfer goes directly to an accessible address.",
     trainIntro:
-      "The airport railway station is below Terminal 3; follow the train signs after customs. If you arrive at Terminal 1, take the free internal shuttle to Terminal 3 first. Buy a train ticket at the station or use an accepted Rav-Kav or payment app. A standard adult train ticket to Tel Aviv costs ₪11.50. Tel Aviv has four mainline stations: HaHagana, HaShalom, Savidor Center and University. None is directly on the beachfront, so plan how to reach your hotel by bus, taxi, light rail or on foot. The Ben Gurion Airport arrival guide explains what to do at the airport; the getting around Tel Aviv guide covers city transport.",
+      "The airport railway station is below Terminal 3. Follow the train signs after customs. If you arrive at Terminal 1, take the free internal shuttle to Terminal 3 first. Buy a train ticket at the station or use an accepted Rav-Kav or payment app. A standard adult train ticket to Tel Aviv costs ₪11.50. Tel Aviv has four mainline stations: HaHagana, HaShalom, Savidor Center and University. None is directly on the beachfront, so plan how to reach your hotel by bus, taxi, light rail or on foot. The Ben Gurion Airport arrival guide explains what to do at the airport. The getting around Tel Aviv guide covers city transport.",
     photo: {
       src: "/images/home/transfer-tel-aviv-beach-skyline.webp",
       alt: "Tel Aviv Mediterranean beachfront and skyline",
@@ -579,7 +579,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         comparison: {
           cost: "₪11.50",
           advantages: "Quick, low-cost and avoids traffic",
-          drawbacks: "Train stops inland; hotel connection often required",
+          drawbacks: "Train stops inland. A hotel connection is often required",
         },
         heading: "Train from Ben Gurion Airport to Tel Aviv",
         paragraphs: [
@@ -606,11 +606,11 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         cost: "₪8–14.50 per adult, depending on stop",
         bestFor: "Addresses near its city stops",
         doorToDoor: "No",
-        availability: "Timetable dependent; Shabbat restrictions",
+        availability: "Timetable dependent. Shabbat restrictions apply",
         comparison: {
           cost: "₪8–14.50",
           advantages: "May reach central or beachfront stops",
-          drawbacks: "Slower; timetable and stop dependent",
+          drawbacks: "Slower. Depends on the timetable and stop",
         },
         heading: "Bus 445: another route into central Tel Aviv",
         paragraphs: [
@@ -630,12 +630,12 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "taxi",
         name: "Official airport taxi",
         time: "About 20–40+ min after pickup",
-        cost: "Regulated meter; no fixed fare",
+        cost: "Regulated meter. No fixed fare",
         bestFor: "Direct on-demand hotel ride",
         doorToDoor: "Yes, where accessible",
         availability: "Usually around the clock",
         comparison: {
-          cost: "Metered; varies",
+          cost: "Metered, with variable fares",
           advantages: "Direct ride, including on Shabbat",
           drawbacks: "Traffic, fares and queue time vary",
         },
@@ -659,13 +659,13 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "private",
         name: "Advance private transfer",
         time: "About 20–40+ min after pickup",
-        cost: "Written quote; weekday starting rate on booking page",
+        cost: "Written quote. Weekday starting rate on the booking page",
         bestFor: "Families, extra luggage, planned meeting",
         doorToDoor: "To confirmed address",
         availability: "By confirmation",
         comparison: {
           advantages: "Agreed vehicle, meeting point and price",
-          drawbacks: "Advance confirmation; costs more than rail",
+          drawbacks: "Advance confirmation required. Costs more than rail",
         },
         heading: "When a pre-booked transfer is useful",
         paragraphs: [
@@ -692,12 +692,12 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         comparison: {
           cost: "Free",
           advantages: "Free limited Shabbat option",
-          drawbacks: "Terminal 1 only; sparse trips, not door to door",
+          drawbacks: "Terminal 1 only. Sparse trips, not door to door",
         },
         heading: "Free weekend bus 711 on Shabbat",
         paragraphs: [
           "Tel Aviv's municipality lists the free Naim Busofash line 711 via Ben Gurion Airport Terminal 1 between Shoham and central Tel Aviv. ",
-          "If arriving at Terminal 3, take the free internal shuttle from Level G near Gate 01 to Terminal 1. Bus 711 serves airport stop 34609 on its limited timetable; check the Tel Aviv-bound direction and final walk. My airport Shabbat guide explains how to reach Terminal 1 and when trains resume on Saturday evening.",
+          "If arriving at Terminal 3, take the free internal shuttle from Level G near Gate 01 to Terminal 1. Bus 711 serves airport stop 34609 on its limited timetable. Check the Tel Aviv-bound direction and final walk. My airport Shabbat guide explains how to reach Terminal 1 and when trains resume on Saturday evening.",
         ],
         inlineLinks: [
           { text: "airport Shabbat guide", to: "/travel-blog/from-ben-gurion-airport-on-shabbat/" },
@@ -785,7 +785,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       },
     ],
     connections: [
-      "Beachfront accommodation: the station is usually inland; compare a local bus or taxi for the last leg, especially with luggage.",
+      "Beachfront accommodation: the station is usually inland. Compare a local bus or taxi for the last leg, especially with luggage.",
       "Old Jaffa: narrow streets and steps may mean walking the last part of your journey. Ask your hotel where a taxi can drop you off.",
       "For Dizengoff Street or Rothschild Boulevard, compare nearby bus stops before choosing a train station.",
     ],
@@ -830,7 +830,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       },
       {
         q: "How do I pay for a train or bus to Tel Aviv?",
-        a: "A standard adult train ticket costs ₪11.50. Buy a single train ticket at the airport railway station or use a loaded Rav-Kav or supported payment app. Bus 445 costs ₪8–14.50 depending on your stop; pay with a loaded Rav-Kav or supported payment app.",
+        a: "A standard adult train ticket costs ₪11.50. Buy a single train ticket at the airport railway station or use a loaded Rav-Kav or supported payment app. Bus 445 costs ₪8–14.50 depending on your stop. Pay with a loaded Rav-Kav or supported payment app.",
       },
       {
         q: "Can I get an Uber from Ben Gurion Airport to Tel Aviv?",
@@ -945,9 +945,9 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       takeaway: "Choose the station with the easiest onward route to your hotel.",
     },
     answer:
-      "The train is usually the best low-cost option when running. Choose a station near your destination: Hof HaCarmel for southern Haifa, Bat Galim for the coast or Center HaShmona for downtown. Hotels on Mount Carmel generally need an uphill bus or taxi; a direct taxi or private transfer avoids that change.",
+      "The train is usually the best low-cost option when running. Choose a station near your destination: Hof HaCarmel for southern Haifa, Bat Galim for the coast or Center HaShmona for downtown. Hotels on Mount Carmel generally need an uphill bus or taxi. A direct taxi or private transfer avoids that change.",
     trainIntro:
-      "The Ben Gurion Airport railway station is below Terminal 3. Follow the train signs after customs; passengers using Terminal 1 first need the free internal shuttle to Terminal 3. Direct trains to Haifa take approximately 80–110 minutes, depending on your destination station and the service. Buy a ticket at the station or use a valid Rav-Kav or supported payment app. A standard adult train ticket costs ₪30.50. Choose the station nearest your hotel. Haifa's railway stations are near the coast. To reach a hotel on Mount Carmel, you'll usually need a bus or taxi. My Ben Gurion Airport arrival guide explains what to do at the airport, and the getting around Israel guide covers public transport.",
+      "The Ben Gurion Airport railway station is below Terminal 3. Follow the train signs after customs. Passengers using Terminal 1 first need the free internal shuttle to Terminal 3. Direct trains to Haifa take approximately 80–110 minutes, depending on your destination station and the service. Buy a ticket at the station or use a valid Rav-Kav or supported payment app. A standard adult train ticket costs ₪30.50. Choose the station nearest your hotel. Haifa's railway stations are near the coast. To reach a hotel on Mount Carmel, you'll usually need a bus or taxi. My Ben Gurion Airport arrival guide explains what to do at the airport, and the getting around Israel guide covers public transport.",
     photo: {
       src: "/images/travel-blog/featured-airport-haifa.webp",
       alt: "Route to Haifa from Ben Gurion Airport",
@@ -1014,11 +1014,11 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         cost: "₪30.50 per adult (one way)",
         bestFor: "Budget-minded intercity travel",
         doorToDoor: "No",
-        availability: "Varies; not during the main Shabbat break",
+        availability: "Varies by date. No service during the main Shabbat break",
         comparison: {
           cost: "₪30.50",
           advantages: "Direct, affordable, avoids road traffic",
-          drawbacks: "Coastal stations; uphill hotel connection may be needed",
+          drawbacks: "Coastal stations. Hotels may need an uphill connection",
         },
         heading: "Train from Ben Gurion Airport to Haifa",
         paragraphs: [
@@ -1039,14 +1039,14 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "taxi",
         name: "Official airport taxi",
         time: "About 75–110+ min after pickup",
-        cost: "Regulated meter; no fixed fare",
+        cost: "Regulated meter. No fixed fare",
         bestFor: "On-demand arrival at a hotel",
         doorToDoor: "Yes, where accessible",
         availability: "Usually around the clock",
         comparison: {
           cost: "Regulated meter",
           advantages: "Direct ride at any time, including Shabbat",
-          drawbacks: "Meter varies with traffic and tariff; luggage limits",
+          drawbacks: "Meter varies with traffic and tariff. Luggage limits apply",
         },
         heading: "Official airport taxi to Haifa",
         paragraphs: [
@@ -1068,13 +1068,13 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "private",
         name: "Pre-booked private transfer",
         time: "About 75–110+ min after pickup",
-        cost: "Written quote; starting rate on booking page",
+        cost: "Written quote. Starting rate on the booking page",
         bestFor: "Large parties, bags, timed connections",
         doorToDoor: "To agreed point",
         availability: "By confirmation",
         comparison: {
           advantages: "Vehicle size, pickup and written price arranged",
-          drawbacks: "Book and confirm in advance; costs more than rail",
+          drawbacks: "Book and confirm in advance. Costs more than rail",
         },
         heading: "When a pre-booked transfer is useful",
         paragraphs: [
@@ -1092,7 +1092,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "bus",
         name: "Bus 905 (limited)",
         time: "About 110–125+ min when available",
-        cost: "Distance-based fare; limited service",
+        cost: "Distance-based fare. Limited service",
         bestFor: "Arrivals that coincide with the bus timetable",
         doorToDoor: "No",
         availability: "Limited departures on Saturday night and early Sunday morning",
@@ -1196,7 +1196,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
     connections: [
       "Downtown, German Colony and lower Bahá’í Gardens: Center HaShmona is often a practical station, but check the walk and your hotel entrance.",
       "Carmel Center and hilltop accommodation: plan an uphill bus or taxi. A nearby coastal station may still require a steep climb.",
-      "Cruise departures: Center HaShmona is near the port district, but the passenger entrance and baggage route are distinct; verify the ship, check-in deadline and access rules.",
+      "Cruise departures: Center HaShmona is near the port district, but the passenger entrance and baggage route are distinct. Verify the ship, check-in deadline and access rules.",
     ],
     weekend: [
       "Rail service normally pauses during the main Shabbat period and most Jewish holidays. Published bus 905 service is limited to Saturday night and early Sunday, and must be checked for your specific date.",
@@ -1343,7 +1343,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         {
           label: "Train to Jerusalem–Yitzhak Navon",
           detail:
-            "Allow time to exit the deep station and reach the intercity platforms at Jerusalem Central Bus Station; obtain a free personal voucher for your selected train as well as a valid ticket.",
+            "Allow time to exit the deep station and reach the intercity platforms at Jerusalem Central Bus Station. Obtain a free personal voucher for your selected train as well as a valid ticket.",
         },
         {
           label: "Continue to the hotel district",
@@ -1357,7 +1357,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
     answer:
       "For a lower-cost journey, take the train to Jerusalem and connect to bus 486 or reserved-seat bus 444. Allow roughly 3–4 hours or more and check the last bus before boarding the train. A metered taxi or confirmed private transfer goes straight to the hotel.",
     trainIntro:
-      "Ben Gurion Airport railway station is directly below Terminal 3; follow the train signs after customs. Passengers arriving at Terminal 1 need the airport's free internal shuttle to Terminal 3. The train to Jerusalem–Yitzhak Navon usually takes about 26–30 minutes. You can buy a single train ticket at the station or use an accepted Rav-Kav or payment app. Each passenger also needs a free personal voucher for the selected Jerusalem train, in addition to a valid ticket. My airport arrival guide explains what to do at the airport, and the getting around Israel guide covers public transport tickets.",
+      "Ben Gurion Airport railway station is directly below Terminal 3. Follow the train signs after customs. Passengers arriving at Terminal 1 need the airport's free internal shuttle to Terminal 3. The train to Jerusalem–Yitzhak Navon usually takes about 26–30 minutes. You can buy a single train ticket at the station or use an accepted Rav-Kav or payment app. Each passenger also needs a free personal voucher for the selected Jerusalem train, in addition to a valid ticket. My airport arrival guide explains what to do at the airport, and the getting around Israel guide covers public transport tickets.",
     photo: {
       src: "/images/travel-blog/featured-airport-ein-bokek.webp",
       alt: "Road and scenery approaching Ein Bokek at the Dead Sea",
@@ -1464,7 +1464,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "taxi",
         name: "Official airport taxi",
         time: "About 1h 45m–2h 30m+ after pickup",
-        cost: "Regulated meter; check current tariff",
+        cost: "Regulated meter. Check the current tariff",
         bestFor: "On-arrival direct ride to a resort",
         doorToDoor: "To accessible hotel entrance",
         availability: "Subject to available licensed taxis",
@@ -1477,7 +1477,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         paragraphs: [
           ...commonTaxi,
           "The taxi fare depends on the regulated tariff, journey time, distance and any permitted additional charges. See my official airport taxi guide for pickup instructions and the taxi fares in Israel guide for how metered fares are calculated.",
-          "Give the driver your complete hotel name: Ein Bokek, Hamei Zohar, Neve Zohar and Ein Gedi are distinct destinations. Check luggage space, payment, any planned stop and hotel access before leaving the airport. There is no Uber passenger-car service in Israel; my Uber alternatives guide explains available apps.",
+          "Give the driver your complete hotel name: Ein Bokek, Hamei Zohar, Neve Zohar and Ein Gedi are distinct destinations. Check luggage space, payment, any planned stop and hotel access before leaving the airport. There is no Uber passenger-car service in Israel. My Uber alternatives guide explains available apps.",
         ],
         inlineLinks: [
           { text: "official airport taxi guide", to: "/travel-blog/ben-gurion-airport-taxis/" },
@@ -1494,13 +1494,13 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         id: "private",
         name: "Pre-booked private transfer",
         time: "About 1h 45m–2h 30m+ after pickup",
-        cost: "Published weekday vehicle starting rate; written quote",
+        cost: "Published weekday vehicle starting rate. Written quote",
         bestFor: "Families, several bags, late arrival",
         doorToDoor: "To agreed hotel entrance",
         availability: "Only after confirmation",
         comparison: {
           advantages: "Confirmed vehicle and agreed meeting point",
-          drawbacks: "Must be booked and confirmed; costlier than public transport",
+          drawbacks: "Must be booked and confirmed. Costs more than public transport",
         },
         heading: "When a pre-booked transfer is useful",
         paragraphs: [
@@ -1535,7 +1535,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         paragraphs: [
           ...commonRental,
           "Consider renting a car if you also plan to visit Masada, Ein Gedi or other destinations. Compare rental prices, insurance and parking costs on DiscoverCars' Israel rental search.",
-          "Check current police, weather and road notices before the drive, particularly after rain in the Judean Desert. Flash floods can temporarily close Route 90; never drive into water covering the road. Check pickup hours, parking and insurance terms, especially if you are landing on Shabbat or a Jewish holiday.",
+          "Check current police, weather and road notices before the drive, particularly after rain in the Judean Desert. Flash floods can temporarily close Route 90. Never drive into water covering the road. Check pickup hours, parking and insurance terms, especially if you are landing on Shabbat or a Jewish holiday.",
         ],
         inlineLinks: [{ text: "DiscoverCars' Israel rental search", to: "/car-rental/" }],
         checklist: [
@@ -1549,7 +1549,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
         name: "Airport train → Jerusalem–Yitzhak Navon",
         time: "About 26–30 min by train",
         usefulFor:
-          "Starts below Terminal 3; adult single ticket ₪21, plus the free Jerusalem-line voucher.",
+          "Starts below Terminal 3, adult single ticket ₪21, plus the free Jerusalem-line voucher.",
       },
       {
         name: "Navon → Jerusalem Central Bus Station",
@@ -1565,7 +1565,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       {
         name: "Egged bus 444 → Ein Bokek",
         time: "Check departure times",
-        usefulFor: "Reserved-seat Jerusalem–Eilat bus; book in advance and verify the hotel stop.",
+        usefulFor: "Reserved-seat Jerusalem–Eilat bus. Book in advance and verify the hotel stop.",
       },
     ],
     arrivalAreas: [
@@ -1608,7 +1608,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       },
       {
         q: "How do I pay for the airport train and Dead Sea bus?",
-        a: "Train tickets are available at Ben Gurion Airport railway station, with accepted Rav-Kav or payment-app options where supported. A standard adult bus fare from Jerusalem to Ein Bokek is about ₪19; use an accepted payment method or Egged's advance seat-booking process where required.",
+        a: "Train tickets are available at Ben Gurion Airport railway station, with accepted Rav-Kav or payment-app options where supported. A standard adult bus fare from Jerusalem to Ein Bokek is about ₪19. Use an accepted payment method or Egged's advance seat-booking process where required.",
       },
       {
         q: "Is bus 421 via Tel Aviv a good alternative?",
@@ -1616,7 +1616,7 @@ const byId: Record<AirportJourneyId, AirportJourneyGuide> = {
       },
       {
         q: "What if road 90 is closed because of flooding?",
-        a: "Check police and official road notices, and follow closures. Flash floods can make the road dangerous; do not drive through a flooded roadway or assume a hired vehicle can legally bypass a closure.",
+        a: "Check police and official road notices, and follow closures. Flash floods can make the road dangerous. Do not drive through a flooded roadway or assume a hired vehicle can legally bypass a closure.",
       },
       {
         q: "Is there a direct train from Ben Gurion Airport to Ein Bokek?",

@@ -24,7 +24,7 @@ export const photoCredits: PhotoCredit[] = [
     subject: "Phone displaying an eSIM graphic (practical guide card)",
     sourceUrl: "",
     license: "Reused from the publisher's original eSIM guide",
-    changes: "Original JPEG retained; not a provider app or a network speed test",
+    changes: "Original JPEG retained",
   },
   {
     asset: "haifa-hotels",
@@ -190,7 +190,7 @@ export const photoCredits: PhotoCredit[] = [
   {
     asset: "category illustrations",
     subject: "Hotel room, airport pickup, guided walk, cruise passengers at a harbour, road trip",
-    license: "AI-generated illustrations for this site; not real properties, companies or people",
+    license: "AI-generated illustrations for this site",
     changes: "Resized and converted to WebP",
   },
 ];

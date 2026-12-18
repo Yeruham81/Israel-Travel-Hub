@@ -31,7 +31,7 @@ const visitorAreas = [
         <p>
           <strong>Monday–Saturday:</strong> {tabghaSite.multiplication.hours} (last entry{" "}
           {tabghaSite.multiplication.lastEntry}). <strong>Sunday:</strong> no regular sightseeing
-          visits; the church is accessible to Mass participants only.
+          visits, the church is accessible to Mass participants only.
         </p>
         <p className="mt-1">
           The Benedictine church with the loaves-and-fishes mosaic. Individual visits are generally
@@ -49,7 +49,7 @@ const visitorAreas = [
     details: (
       <>
         <p>
-          <strong>Daily:</strong> {tabghaSite.primacy.hours}; last entry{" "}
+          <strong>Daily:</strong> {tabghaSite.primacy.hours}, last entry{" "}
           {tabghaSite.primacy.lastEntry}.
         </p>
         <p className="mt-1">
@@ -100,13 +100,13 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Multiplication church",
       value: tabghaSite.multiplication.hours,
-      note: "Monday–Saturday; Sunday worship only",
+      note: "Monday–Saturday. Sunday worship only",
     },
     {
       icon: "hours",
       label: "Primacy church",
       value: tabghaSite.primacy.hours,
-      note: "Daily; last entry " + tabghaSite.primacy.lastEntry,
+      note: "Daily, last entry " + tabghaSite.primacy.lastEntry,
     },
     {
       icon: "access",
@@ -226,7 +226,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         <strong>Start with the Church of the Multiplication.</strong> Its last visitor admission is
-        at 14:45; afterwards, continue to the Primacy chapel beside the lake. On Sundays, the
+        at 14:45. Afterwards, continue to the Primacy chapel beside the lake. On Sundays, the
         Primacy chapel is the better choice for a sightseeing visit.
       </AttractionPracticalTip>
       <div
@@ -583,7 +583,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is the Church of the Multiplication open on Sundays?",
-      a: "There are no regular sightseeing visits on Sundays; access is reserved for Mass participants. Monday–Saturday visitor hours are 09:00–15:00 (last entry 14:45). The Church of the Primacy of Peter normally welcomes visitors on Sundays.",
+      a: "There are no regular sightseeing visits on Sundays, access is reserved for Mass participants. Monday–Saturday visitor hours are 09:00–15:00 (last entry 14:45). The Church of the Primacy of Peter normally welcomes visitors on Sundays.",
     },
     {
       q: "Is there an entry fee?",
@@ -595,7 +595,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Tabgha the same as Capernaum?",
-      a: "No. They are nearby places with different sights. Tabgha is known for two churches; Capernaum is known for its ancient synagogue and traditional House of Peter.",
+      a: "No. They are nearby places with different sights. Tabgha is known for two churches, Capernaum is known for its ancient synagogue and traditional House of Peter.",
     },
     {
       q: "Can I visit with limited mobility?",
@@ -681,7 +681,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
     {
       label: "Christian Information Center — Primacy of Peter opening hours",
       url: tabghaSite.sources.primacyHours,
-      note: "Franciscan shrine's published hours, holiday exceptions and phone number; linked to its entry in the official timetable.",
+      note: "Franciscan shrine's published hours, holiday exceptions and phone number, linked to its entry in the official timetable.",
     },
     {
       label: "Benedictine Tabgha Priory — Church of the Multiplication",
@@ -701,7 +701,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
     {
       label: "Custody of the Holy Land — Primacy chapel accessibility ramp",
       url: tabghaSite.sources.primacyAccessibility,
-      note: "Custody report confirming the ramp was built; current access arrangements should be checked with the chapel.",
+      note: "Custody report confirming the ramp was built, current access arrangements should be checked with the chapel.",
     },
   ],
 };

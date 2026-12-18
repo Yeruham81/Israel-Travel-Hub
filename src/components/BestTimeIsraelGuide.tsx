@@ -575,7 +575,7 @@ function HolidayAndWeather() {
         </Tip>
         <Tip>
           <strong>Rain and desert floods:</strong> Flash floods can occur downstream of rainfall.
-          Never enter a desert streambed under a flood warning; check the{" "}
+          Never enter a desert streambed under a flood warning. Check the{" "}
           <External href="https://ims.gov.il/en/warning">official weather alerts</External> and{" "}
           <External href="https://en.parks.org.il/">park notices</External> before setting out.
         </Tip>

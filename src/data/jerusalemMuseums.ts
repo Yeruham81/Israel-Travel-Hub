@@ -66,16 +66,16 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Dead Sea Scrolls, archaeology and world art",
     duration: "3–4 hours or longer",
     priceNis: 62,
-    admission: "Adult ₪62; students ₪45; children 5–18 ₪31 (free on Tuesdays and Saturdays)",
-    openingDays: "Mon, Wed, Thu & Sat 10:00–16:00; Tue 16:00–20:00; Fri 10:00–14:00; closed Sun",
-    booking: "General admission; check special exhibitions and dates",
+    admission: "Adult ₪62, students ₪45, children 5–18 ₪31 (free on Tuesdays and Saturdays)",
+    openingDays: "Mon, Wed, Thu & Sat 10:00–16:00, Tue 16:00–20:00, Fri 10:00–14:00, closed Sun",
+    booking: "General admission. Check special exhibitions and dates.",
     intro:
       "Jerusalem's flagship art and archaeology museum brings together the Shrine of the Book, the Second Temple model, Jewish Art and Life galleries and international collections on a sprawling campus.",
     highlights: [
       "Shrine of the Book and Second Temple Jerusalem model",
       "Archaeology Wing and Jewish Art and Life",
     ],
-    tip: "Choose a few wings ahead of time; the Shrine of the Book and the model alone deserve an unhurried visit.",
+    tip: "Choose a few wings ahead of time. The Shrine of the Book and the model alone deserve an unhurried visit.",
     url: "https://www.imj.org.il/en",
     ticketUrl: "https://www.imj.org.il/en/node/1249261",
     featured: true,
@@ -94,10 +94,10 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Ancient Near East, archaeology and history",
     duration: "1.5–2 hours",
     priceNis: 44,
-    admission: "Adult ₪44; children 5–18 and students ₪22",
+    admission: "Adult ₪44, children 5–18 and students ₪22",
     openingDays:
-      "Sun–Tue & Thu 10:00–17:00; Wed until 21:00; Fri until 14:00; check selected Saturdays",
-    booking: "Regular entry; free scheduled guided tours are included",
+      "Sun–Tue & Thu 10:00–17:00, Wed until 21:00, Fri until 14:00, check selected Saturdays",
+    booking: "Regular entry includes free scheduled guided tours",
     intro:
       "A focused collection of objects from Egypt, Mesopotamia, Persia and the surrounding ancient world provides context for biblical texts and the cultures of the region.",
     highlights: [
@@ -122,8 +122,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Families, children and interactive exhibits",
     duration: "2–3 hours",
     priceNis: 65,
-    admission: "Regular admission ₪65; family ticket options are available",
-    openingDays: "Programme-based; usually Sun–Thu and Sat, with holiday variations",
+    admission: "Regular admission ₪65. Family ticket options are available.",
+    openingDays: "Programme-based, usually Sun–Thu and Sat, with holiday variations",
     booking: "Advance online ticket reservation required",
     intro:
       "A playful, hands-on museum where children and adults can experiment with scientific ideas, engineering, technology and changing workshops.",
@@ -136,7 +136,7 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     ticketUrl: "https://mada.smarticket.co.il/en/",
     featured: true,
     highlightsForFamilies:
-      "Many activities work especially well for school-age children; age guidance depends on each workshop.",
+      "Many activities work especially well for school-age children. Age guidance depends on each workshop.",
   },
   {
     id: "yad",
@@ -153,20 +153,20 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     duration: "2–3 hours",
     priceNis: 0,
     admission: "Free entry to the museum and memorial campus",
-    openingDays: "Sun–Thu and Friday mornings; closed Sat and Jewish holidays",
-    booking: "Reserve a free museum entry slot online; walk-ins depend on availability",
+    openingDays: "Sun–Thu and Friday mornings, closed Sat and Jewish holidays",
+    booking: "Reserve a free museum entry slot online. Walk-ins depend on availability.",
     intro:
       "Israel's Holocaust remembrance center combines the Holocaust History Museum with monuments, archives, survivor testimony and contemplative spaces across its campus.",
     highlights: [
       "Holocaust History Museum and Hall of Names",
       "Children's Memorial and the Avenue of the Righteous",
     ],
-    tip: "Give this visit its own time and pace. The Holocaust History Museum admits visitors aged 10 and over; younger children can visit suitable campus spaces.",
+    tip: "Give this visit its own time and pace. The Holocaust History Museum admits visitors aged 10 and over. Younger children can visit suitable campus spaces.",
     url: "https://www.yadvashem.org/",
     ticketUrl: "https://online-reservations.yadvashem.org/en/reservations/specificActivity/104",
     featured: true,
     highlightsForFamilies:
-      "The Holocaust History Museum is for ages 10+; some memorial spaces can be visited separately.",
+      "The Holocaust History Museum is for ages 10+. Some memorial spaces can be visited separately.",
   },
   {
     id: "tower",
@@ -182,8 +182,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "City history, citadel architecture and panoramic views",
     duration: "2–3 hours",
     priceNis: 55,
-    admission: "Adult ₪55; ages 5–18 ₪35; night experience requires a separate ticket",
-    openingDays: "Sun–Sat with seasonal and event-based hours; confirm your date",
+    admission: "Adult ₪55, ages 5–18 ₪35, night experience requires a separate ticket",
+    openingDays: "Sun–Sat with seasonal and event-based hours. Confirm your date.",
     booking: "Daytime museum admission and night shows are sold separately",
     intro:
       "A historic citadel at Jaffa Gate has been renewed as a museum explaining Jerusalem's layered history with multimedia galleries, archaeology and city views.",
@@ -209,8 +209,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     theme: "Archaeology & architecture",
     bestFor: "Historic architecture and archaeological collections",
     duration: "About 1 hour if a tour is arranged",
-    admission: "No regular walk-in admission; organised tours may be ticketed",
-    openingDays: "Closed to regular walk-in visitors; check prearranged tours",
+    admission: "No regular walk-in admission. Organised tours may be ticketed.",
+    openingDays: "Closed to regular walk-in visitors. Check prearranged tours.",
     booking: "Check Tower of David's programme for occasional booked tours",
     intro:
       "One of Jerusalem's landmark archaeological buildings holds major regional collections, but general public access has been restricted. Guided access has occasionally been organised.",
@@ -218,7 +218,7 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     tip: "Visit the interior only if you've booked a guided tour. You can see the facade from Sultan Suleiman Street.",
     url: "https://www.tod.org.il/en/tours-around-jerusalem/",
     ticketUrl: "https://www.tod.org.il/en/event/treasures-of-the-rockefeller-in-en/",
-    closureNote: "Closed to regular walk-in visitors; check organised tours.",
+    closureNote: "Closed to regular walk-in visitors. Check organised tours.",
   },
   {
     id: "time",
@@ -234,9 +234,9 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Families who enjoy immersive historical storytelling",
     duration: "About 1 hour",
     priceNis: 58,
-    admission: "Regular ticket ₪58; online price advertised at ₪49",
-    openingDays: "Show times vary; generally Sun–Fri, closed Sat",
-    booking: "Book a timed performance; arrange English audio by phone",
+    admission: "Regular ticket ₪58, online price advertised at ₪49",
+    openingDays: "Show times vary by date, generally Sun–Fri. Closed Sat.",
+    booking: "Book a timed performance. Arrange English audio by phone.",
     intro:
       "This indoor audiovisual show uses moving seats to take visitors through different periods of Jerusalem's history.",
     highlights: [
@@ -247,7 +247,7 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     url: "https://www.time-elevator.co.il/en/",
     ticketUrl: "https://www.time-elevator.co.il/en/",
     highlightsForFamilies:
-      "Entry from age 5; the operator suggests the experience for children around age 9 and older.",
+      "Entry from age 5, and the operator suggests the experience for children around age 9 and older.",
   },
   {
     id: "prison",
@@ -263,8 +263,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "British Mandate prison history and underground movements",
     duration: "60–90 minutes",
     priceNis: 20,
-    admission: "Adult ₪20; youth, students and seniors ₪15",
-    openingDays: "Sun–Thu 09:00–17:00; Fri group visits by prior arrangement; closed Sat",
+    admission: "Adult ₪20, youth, students and seniors ₪15",
+    openingDays: "Sun–Thu 09:00–17:00, Fri group visits by prior arrangement, closed Sat",
     booking: "Arrange a guided visit for groups and special hours",
     intro:
       "A restored British Mandate prison preserves original cells and tells the stories of the underground prisoners and the events surrounding the establishment of Israel.",
@@ -288,9 +288,9 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     theme: "Multimedia heritage",
     bestFor: "Christian support for Zionism and modern history",
     duration: "About 1 hour",
-    admission: "Guided experience; check current admission at booking",
-    openingDays: "Guided sessions Sun–Fri; closed Sat; check actual tour times",
-    booking: "Guided tour only; reserve your preferred language and slot",
+    admission: "Guided experience. Check current admission at booking.",
+    openingDays: "Guided sessions Sun–Fri. Closed Sat. Check actual tour times.",
+    booking: "Guided tour only. Reserve your preferred language and slot.",
     intro:
       "The museum uses multimedia exhibits to present its account of non-Jewish supporters of Zionism and the founding of Israel.",
     highlights: [
@@ -316,8 +316,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     duration: "Around 90 minutes",
     priceNis: 50,
     admission: "Guided English exhibition tour ₪35–50 depending on ticket type",
-    openingDays: "Guided tours on selected Sun–Fri dates; closed Sat",
-    booking: "Book a dated guided tour; exhibition age guidance may apply",
+    openingDays: "Guided tours on selected Sun–Fri dates, closed Sat",
+    booking: "Book a dated guided tour. Exhibition age guidance may apply.",
     intro:
       "A contemporary exhibition and cultural center devoted to human dignity, dialogue and identity, with themed gallery tours and changing public programmes.",
     highlights: ["Guided tours of current exhibitions", "Contemporary cultural and social themes"],
@@ -325,7 +325,7 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     url: "https://www.motj.org.il/en/",
     ticketUrl: "https://tickets.motj.org.il/en/",
     featured: true,
-    highlightsForFamilies: "Some exhibitions are restricted to ages 16+; check the exact tour.",
+    highlightsForFamilies: "Some exhibitions are restricted to ages 16+. Check the exact tour.",
   },
   {
     id: "music",
@@ -341,8 +341,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Jewish musical traditions and interactive experiences",
     duration: "60–90 minutes",
     priceNis: 60,
-    admission: "Adult ₪60; child or senior ₪45; student ₪40",
-    openingDays: "Sun–Thu 10:00–19:00; Fri until 14:00; closed Sat",
+    admission: "Adult ₪60, child or senior ₪45, student ₪40",
+    openingDays: "Sun–Thu 10:00–19:00, Fri until 14:00, closed Sat",
     booking: "Reserve guided or self-guided tours in advance",
     intro:
       "Seven exhibition spaces introduce musical instruments and traditions from Jewish communities around the world, with sound, audiovisual tools and guided interpretation.",
@@ -354,7 +354,7 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     url: "https://hebrewmusicmuseum.com/about/",
     ticketUrl: "https://hebrewmusicmuseum.com/buy-tickets/",
     highlightsForFamilies:
-      "Interactive elements make this appealing for families; tablet tours are designed for ages 10+.",
+      "Interactive elements make this appealing for families. Tablet tours are designed for ages 10+.",
   },
   {
     id: "italian",
@@ -370,9 +370,9 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Italian Jewish culture, ritual art and history",
     duration: "45–75 minutes",
     priceNis: 30,
-    admission: "Adult ₪30; concession tickets available",
-    openingDays: "Sun, Tue & Thu 10:30–16:30; other days by arrangement",
-    booking: "Tickets online or at the museum; check group visits",
+    admission: "Adult ₪30, concession tickets available",
+    openingDays: "Sun, Tue & Thu 10:30–16:30, other days by arrangement",
+    booking: "Tickets online or at the museum. Check group visits.",
     intro:
       "An intimate museum devoted to the art and traditions of Italian Jewish communities, with historic ritual objects and a carefully preserved synagogue setting.",
     highlights: [
@@ -397,9 +397,9 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Art, dialogue and Jerusalem's urban history",
     duration: "60–90 minutes",
     priceNis: 35,
-    admission: "Adult ₪35; students and seniors ₪30",
-    openingDays: "Mon & Wed 10:00–17:00; Thu 14:00–20:00; Fri 10:00–14:00",
-    booking: "Regular admission; arrange group visits in advance",
+    admission: "Adult ₪35, students and seniors ₪30",
+    openingDays: "Mon & Wed 10:00–17:00, Thu 14:00–20:00, Fri 10:00–14:00",
+    booking: "Regular admission. Arrange group visits in advance.",
     intro:
       "A contemporary-art museum in a building on the former division line between east and west Jerusalem, using exhibitions to explore society, borders and shared life.",
     highlights: [
@@ -424,9 +424,9 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Islamic decorative art and historic timepieces",
     duration: "1.5–2 hours",
     priceNis: 44,
-    admission: "Adult ₪44; child ₪25; eligible concessions available",
-    openingDays: "Mon–Wed 10:00–15:00; Thu until 16:00; Fri & Sat 10:00–14:00",
-    booking: "General admission; reserve special exhibitions and activities",
+    admission: "Adult ₪44, child ₪25, eligible concessions available",
+    openingDays: "Mon–Wed 10:00–15:00, Thu until 16:00, Fri & Sat 10:00–14:00",
+    booking: "General admission. Reserve special exhibitions and activities.",
     intro:
       "A specialised collection of ceramics, manuscripts, jewellery and metalwork from across Islamic cultures, alongside the remarkable Sir David Salomons collection of watches and clocks.",
     highlights: [
@@ -451,8 +451,8 @@ export const jerusalemMuseums: JerusalemMuseumEntry[] = [
     bestFor: "Political history and multimedia storytelling",
     duration: "75–90 minutes",
     priceNis: 30,
-    admission: "Adult ₪30; senior, student and child ₪25",
-    openingDays: "Sun–Thu 09:00–16:30; Fri until 12:30; closed Sat",
+    admission: "Adult ₪30, senior, student and child ₪25",
+    openingDays: "Sun–Thu 09:00–16:30, Fri until 12:30, closed Sat",
     booking: "Pre-book a guided multimedia museum tour",
     intro:
       "A multimedia presentation traces Menachem Begin's life from Poland to his leadership in Israel and the peace agreement with Egypt, alongside the center's educational collections.",
@@ -484,7 +484,7 @@ export const jerusalemAdditionalMuseums = [
   {
     name: "Old Yishuv Court Museum",
     place: "Jewish Quarter, Old City",
-    note: "A heritage museum focused on everyday Jewish life in the Old City in earlier centuries; check entry arrangements with the operator.",
+    note: "A heritage museum focused on everyday Jewish life in the Old City in earlier centuries. Check entry arrangements with the operator.",
     url: "https://www.oyc.co.il/",
   },
 ];

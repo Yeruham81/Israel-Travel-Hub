@@ -174,7 +174,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           .
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Free entry; opening hours vary seasonally
+          Free entry, opening hours vary seasonally
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -226,7 +226,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           shortly before your visit.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Limited visiting windows; no general admission to the shrine interiors
+          Limited visiting windows, no general admission to the shrine interiors
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -248,7 +248,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           ticket or have limited visiting hours.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Public lanes free; indoor attractions may be ticketed
+          Public lanes free, indoor attractions may be ticketed
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -298,7 +298,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           before going.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Museum admission: {info.towerAdult} adult; Jaffa Gate itself is free
+          Museum admission: {info.towerAdult} adult, Jaffa Gate itself is free
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -341,7 +341,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           before booking.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Ticketed guided tour; advance booking recommended
+          Ticketed guided tour, advance booking recommended
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -371,7 +371,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           paths, which affect wheelchair and stroller access.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Markets and gate free; separate Ramparts Walk: {info.rampartsAdult} per adult
+          Markets and gate free, separate Ramparts Walk: {info.rampartsAdult} per adult
         </p>
       </AttractionHighlight>
       <AttractionPracticalTip>
@@ -447,7 +447,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 >
                   Prayer and visitor guidance
                 </a>
-                ; screening at busy times
+                , screening at busy times
               </td>
             </tr>
             <tr className="border-b">
@@ -457,7 +457,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
               >
                 Church of the Holy Sepulchre
               </th>
-              <td className="px-3 py-3 align-top">Daily; hours vary seasonally and for services</td>
+              <td className="px-3 py-3 align-top">Daily, hours vary seasonally and for services</td>
               <td className="px-3 py-3 align-top">Free</td>
               <td className="px-3 py-3 align-top">
                 <a
@@ -468,7 +468,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 >
                   Church opening hours
                 </a>
-                ; allow time for queues
+                , allow time for queues
               </td>
             </tr>
             <tr className="border-b">
@@ -521,7 +521,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 Tower of David Museum
               </th>
               <td className="px-3 py-3 align-top">
-                Sun 12:00–17:00; Mon, Wed, Thu 09:00–17:00; Tue 09:00–20:00; Fri, Sat 09:00–15:00
+                Sun 12:00–17:00, Mon, Wed, Thu 09:00–17:00, Tue 09:00–20:00, Fri, Sat 09:00–15:00
               </td>
               <td className="px-3 py-3 align-top">{info.towerAdult} adult</td>
               <td className="px-3 py-3 align-top">
@@ -533,7 +533,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 >
                   Tickets and hours
                 </a>
-                ; last entry one hour before closing
+                , last entry one hour before closing
               </td>
             </tr>
             <tr className="border-b">
@@ -544,7 +544,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 Ramparts Walk
               </th>
               <td className="px-3 py-3 align-top">
-                Sat–Thu 09:00–16:00 winter / 17:00 summer; Fridays and holiday eves 09:00–14:00
+                Sat–Thu 09:00–16:00 winter / 17:00 summer, Fridays and holiday eves 09:00–14:00
               </td>
               <td className="px-3 py-3 align-top">{info.rampartsAdult} adult</td>
               <td className="px-3 py-3 align-top">
@@ -556,7 +556,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 >
                   Tickets
                 </a>
-                ; enter at Jaffa Gate and choose north or south
+                , enter at Jaffa Gate and choose north or south
               </td>
             </tr>
             <tr className="border-b">
@@ -577,7 +577,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 >
                   Choose and book a tour
                 </a>
-                ; follow its specific meeting-point directions
+                , follow its specific meeting-point directions
               </td>
             </tr>
           </tbody>
@@ -650,8 +650,8 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <h3 className="font-serif text-xl font-semibold">Choose the right entrance gate</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin at <strong>Jaffa Gate</strong> for the Tower of David and the Christian and Armenian
-          Quarters; use <strong>Dung Gate</strong> for the Western Wall; choose{" "}
-          <strong>Damascus Gate</strong> for the Muslim Quarter markets; or enter through{" "}
+          Quarters, use <strong>Dung Gate</strong> for the Western Wall, choose{" "}
+          <strong>Damascus Gate</strong> for the Muslim Quarter markets, or enter through{" "}
           <strong>Zion Gate</strong> when arriving from Mount Zion. <strong>New Gate</strong> serves
           the Christian Quarter, while <strong>Lion's Gate</strong> connects the eastern Old City
           with the Mount of Olives.
@@ -730,7 +730,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
   transportContent: (
     <div className="mt-4 space-y-4">
       <p>
-        Choose a gate close to your first stop. The Old City is best explored on foot; private
+        Choose a gate close to your first stop. The Old City is best explored on foot, private
         vehicles and taxis approach from the roads outside its historic walls.
       </p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" data-testid="jerusalem-old-city-gates">
@@ -781,7 +781,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <article className="rounded-xl border bg-card p-3 sm:p-4">
           <h3 className="font-serif text-lg font-semibold">Zion Gate</h3>
           <p className="mt-2 text-sm leading-relaxed">
-            Armenian and Jewish Quarters; a convenient connection to{" "}
+            Armenian and Jewish Quarters, a convenient connection to{" "}
             <Link to="/attractions/mount-zion/" className={inlineLink}>
               Mount Zion
             </Link>
@@ -1068,7 +1068,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
       <p>
         The walls that visitors see today were rebuilt under the Ottoman sultan Suleiman the
         Magnificent in the sixteenth century. The city’s modern history includes the changes of 1948
-        and 1967; its quarters and sacred sites continue to hold profound meaning for different
+        and 1967, its quarters and sacred sites continue to hold profound meaning for different
         communities.
       </p>
       <p>

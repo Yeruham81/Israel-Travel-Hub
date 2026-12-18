@@ -196,7 +196,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       <AttractionPracticalTip>
         Planning a longer pilgrimage? You could also consider the Augusta Victoria church complex or
         the traditional Palm Sunday site at Bethphage. These are optional stops away from the main
-        downhill route; confirm public visiting arrangements directly before adding them.
+        downhill route, confirm public visiting arrangements directly before adding them.
       </AttractionPracticalTip>
     </div>
   ),
@@ -205,8 +205,8 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       <p>
         The open-air panoramic viewpoint is free. The churches, monasteries and pilgrimage sites
         below follow separate schedules, and Pater Noster and the Chapel of the Ascension charge
-        their own entrance fees. Opening hours can change during religious services and holidays;
-        check before visiting.
+        their own entrance fees. Opening hours can change during religious services and holidays.
+        Check before visiting.
       </p>
       <div
         role="region"
@@ -255,7 +255,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       </div>
       <p className="text-sm leading-relaxed">
         <strong>Pater Noster:</strong> The table lists the published temporary visiting schedule.
-        The standard timetable also mentions Saturday; confirm its actual opening day with the{" "}
+        The standard timetable also mentions Saturday. Confirm its actual opening day with the{" "}
         <a
           href={official.churchHours}
           target="_blank"
@@ -309,7 +309,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
               City of David cemetery mapping system
             </a>{" "}
             to locate particular graves and approaches. Guided cemetery tours for organised groups
-            require booking at least eight working days ahead; the{" "}
+            require booking at least eight working days ahead, the{" "}
             <a
               href={official.cemetery}
               target="_blank"
@@ -389,7 +389,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
             >
               public transport planner
             </a>
-            ; routes may change.
+            , routes may change.
           </p>
           <p className="mt-2 text-sm leading-relaxed">
             The light rail and most Israeli city buses do not operate during Shabbat, from Friday
@@ -404,7 +404,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
           <p className="mt-2 text-sm leading-relaxed">
             A taxi to Seven Arches avoids climbing up from the Kidron Valley. If you plan to walk
             downhill, arrange pickup near Gethsemane. For a visit without the steep downhill walk, I
-            can help arrange separate drop-offs at the viewpoint and near Gethsemane;{" "}
+            can help arrange separate drop-offs at the viewpoint and near Gethsemane.{" "}
             <a href="#contact" className={inlineLink}>
               send me your preferred date and pickup location
             </a>
@@ -441,7 +441,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
           <p className="text-xs font-bold uppercase tracking-wide text-primary">Around 2–3 hours</p>
           <h3 className="mt-2 text-lg font-semibold">The classic downhill walk</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Start at the lookout, walk past Dominus Flevit and finish at Gethsemane; continue to
+            Start at the lookout, walk past Dominus Flevit and finish at Gethsemane. Continue to
             Lion's Gate if time allows.
           </p>
         </article>
@@ -693,7 +693,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "Jewish cemetery photograph",
-      credit: "Berthold Werner / Wikimedia Commons · CC BY-SA 3.0; resized and compressed to WebP",
+      credit: "Berthold Werner / Wikimedia Commons · CC BY-SA 3.0, resized and compressed to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Jerusalem_Mount_of_Olives_BW_2010-09-20_07-57-31.JPG",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",

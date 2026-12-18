@@ -119,7 +119,7 @@ const editorialDescriptions: Record<string, string> = {
 const groupTips: Record<string, { title: string; text: string }> = {
   luxury: {
     title: "Resort or spa retreat?",
-    text: "Families can enjoy the larger North Beach resorts; couples seeking peace and quiet may prefer the adults-only Vitalis.",
+    text: "Families can enjoy the larger North Beach resorts. Couples seeking peace and quiet may prefer the adults-only Vitalis.",
   },
   family: {
     title: "Suites or family activities?",
@@ -335,8 +335,8 @@ export function EilatHotelEditorialGuide() {
 
           <h3 className="mt-8 text-xl font-semibold">Arriving in Eilat and exploring the region</h3>
           <p>
-            Ramon Airport is north of the city. Buses and taxis connect the airport with Eilat;
-            allow a little longer if your hotel is on the southern coast.
+            Ramon Airport is north of the city. Buses and taxis connect the airport with Eilat.
+            Allow a little longer if your hotel is on the southern coast.
           </p>
           <p>
             A car is useful for trips into the desert, but not essential for a beach holiday near

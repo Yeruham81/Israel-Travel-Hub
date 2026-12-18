@@ -94,7 +94,7 @@ const guides: Record<AirportTransferRouteId, RouteGuide> = {
     areas: [
       {
         title: "Beachfront hotels",
-        text: "Provide the full hotel name and the correct vehicle entrance; some seafront properties have a separate luggage drop-off.",
+        text: "Provide the full hotel name and the correct vehicle entrance. Some seafront properties have a separate luggage drop-off.",
       },
       {
         title: "Old Jaffa & the port area",
@@ -150,7 +150,7 @@ const guides: Record<AirportTransferRouteId, RouteGuide> = {
     areas: [
       {
         title: "Downtown & the German Colony",
-        text: "Share the exact hotel entrance; smaller streets and restored buildings may have a designated place to unload bags.",
+        text: "Share the exact hotel entrance. Smaller streets and restored buildings may have a designated place to unload bags.",
       },
       {
         title: "Mount Carmel & Carmel Centre",
@@ -158,7 +158,7 @@ const guides: Record<AirportTransferRouteId, RouteGuide> = {
       },
       {
         title: "Beachfront & Bat Galim",
-        text: "Name the property and preferred entrance; Haifa's coastal districts cover several distinct drop-off areas.",
+        text: "Name the property and preferred entrance. Haifa's coastal districts cover several distinct drop-off areas.",
       },
     ],
     example: {
@@ -198,7 +198,7 @@ const guides: Record<AirportTransferRouteId, RouteGuide> = {
     intro:
       "Arrange a private transfer between Ben Gurion Airport and your Ein Bokek hotel at the Dead Sea. Share the hotel, flight and luggage details for a personal quote.",
     checklistTip:
-      "The starting fare covers Ein Bokek; mention Neve Zohar, Ein Gedi, Masada or other stops separately.",
+      "The starting fare covers Ein Bokek. Mention Neve Zohar, Ein Gedi, Masada or other stops separately.",
     journeyTitle: "Driving to your Ein Bokek hotel",
     journeyText:
       "Allow around 1 hour 45 minutes to 2 hours 30 minutes or more after pickup from Ben Gurion Airport. Share your exact Dead Sea hotel so I can confirm the route and fare.",
@@ -222,7 +222,7 @@ const guides: Record<AirportTransferRouteId, RouteGuide> = {
       situation:
         "A Masada visit adds sightseeing time and can change the journey to your Ein Bokek hotel.",
       response:
-        "Mention the Masada stop in your request. I can quote the extended drive and waiting time; arrange site admission and opening hours for your visit.",
+        "Mention the Masada stop in your request. I can quote the extended drive and waiting time. Arrange site admission and opening hours for your visit.",
     },
     planningTitle: "Extra stops and return journeys",
     planningText:

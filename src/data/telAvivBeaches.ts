@@ -40,7 +40,8 @@ export const telAvivBeaches: TelAvivBeach[] = [
     summary:
       "At Tel Aviv's northern edge near Herzliya, North Tzuk offers lawns, shade shelters and a quieter setting than the central beaches. Free parking is available near the entrance.",
     tip: "The slope on the approach limits wheelchair access. Check the accessible route before travelling.",
-    access: "Far north; bus, taxi or car is usually more convenient from central hotels.",
+    access:
+      "This beach is far north, so a bus, taxi or car is usually more convenient from central hotels.",
     accessShort: "Northern edge",
     highlights: "Lawns · Shade · Free parking",
     lat: 32.14376,
@@ -60,8 +61,8 @@ export const telAvivBeaches: TelAvivBeach[] = [
     bestFor: "Room away from the centre",
     summary:
       "An open northern beach with large lawns, a restaurant, a playground, sports facilities and accessible paths.",
-    tip: "Free parking is available near the entrance; accessible beach showers and water-access chairs are listed by the municipality.",
-    access: "Northern Tel Aviv; plan a return ride and check the precise entrance.",
+    tip: "Free parking is available near the entrance. The municipality also lists accessible beach showers and water-access chairs.",
+    access: "In northern Tel Aviv, plan a return ride and check the precise entrance.",
     accessShort: "Far north",
     highlights: "Free parking · Playground · Accessible facilities",
     lat: 32.14019,
@@ -88,7 +89,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     summary:
       "North of Tel Aviv Port, this broad beach has a more local feel, with lawns, a promenade towards the port and designated water-sport and dog areas.",
     tip: "The designated off-leash area is south of the kite-surfing section.",
-    access: "North of the port; use a suitable bus, taxi or car.",
+    access: "The beach is north of the port, so use a suitable bus, taxi or car.",
     accessShort: "North of the port",
     highlights: "Lawns · Kite-surfing · Paid parking",
     lat: 32.12203,
@@ -116,7 +117,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     summary:
       "Beside Tel Aviv Port, Metzitzim is popular with families for its playground, baby shower, beach library and nearby cafés.",
     tip: "Choose the marked swimming area and keep children under close supervision, regardless of how calm the water appears.",
-    access: "Beside Tel Aviv Port; a pleasant addition to a port visit.",
+    access: "Its location beside Tel Aviv Port makes it a pleasant addition to a port visit.",
     accessShort: "By Tel Aviv Port",
     highlights: "Playground · Hot showers · Floodlit volleyball",
     lat: 32.09418,
@@ -136,7 +137,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     },
     bestFor: "Gender-separated bathing",
     summary:
-      "The city's designated religious bathing beach. During the official bathing season, women: Sunday · Tuesday · Thursday; men: Monday · Wednesday · Friday.",
+      "The city's designated religious bathing beach. During the official bathing season, women's bathing days are Sunday · Tuesday · Thursday, and men's bathing days are Monday · Wednesday · Friday.",
     tip: "Facilities include a playground, kiosk, lockers and accessible shade shelters.",
     access: "Northern promenade, near the Nordau street area.",
     accessShort: "Near Nordau Street",
@@ -163,7 +164,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     },
     bestFor: "LGBTQ+ social scene and water sports",
     summary:
-      "The area below the Hilton Hotel is especially well known for its LGBTQ+ scene, as well as surfing and other water-based activities. Use the marked swimming and surfing areas; the dog beach lies farther north.",
+      "The area below the Hilton Hotel is especially well known for its LGBTQ+ scene, as well as surfing and other water-based activities. Use the marked swimming and surfing areas. The dog beach lies farther north.",
     tip: "The dog-friendly off-leash area is north of the declared swimming beach, with its own signs.",
     access: "Near Independence Park, north of the marina.",
     accessShort: "Near Independence Park",
@@ -221,7 +222,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     summary:
       "One of the simplest beaches to reach if you stay near the central promenade. Frishman works well for a few hours by the sea followed by lunch or sightseeing inland.",
     tip: "If you're meeting someone, use the Frishman Street beach entrance as your meeting point.",
-    access: "End of Frishman Street; convenient for many beachfront hotels.",
+    access: "The beach is at the end of Frishman Street, near many beachfront hotels.",
     accessShort: "Frishman Street",
     highlights: "Volleyball · Children's facilities",
     lat: 32.08055,
@@ -310,7 +311,7 @@ export const telAvivBeaches: TelAvivBeach[] = [
     },
     bestFor: "A beach day with Jaffa views",
     summary:
-      "Beside Charles Clore Park, the beach offers changing rooms, a café, lawns, a playground and walking and cycling paths. Swim within the marked bathing zone; the southern stretch is designated for water sports.",
+      "Beside Charles Clore Park, the beach offers changing rooms, a café, lawns, a playground and walking and cycling paths. Swim within the marked bathing zone. The southern stretch is designated for water sports.",
     tip: "Combine the park and shoreline with Neve Tzedek or an Old Jaffa walk. The permitted off-leash dog section is south of the declared beach.",
     access: "Along the coast south of central Tel Aviv, near Charles Clore Park.",
     accessShort: "Charles Clore Park",

@@ -26,7 +26,7 @@ const points = [
   {
     id: "viewpoint",
     name: "Seven Arches viewpoint",
-    note: "Panorama near the hotel; accessible separately by car",
+    note: "Panorama near the hotel, accessible separately by car",
     lat: 31.77555,
     lon: 35.24333,
   },
@@ -39,7 +39,7 @@ const points = [
   {
     id: "mary-magdalene",
     name: "St Mary Magdalene Church",
-    note: "Different entrance; short visiting windows",
+    note: "Different entrance, short visiting windows",
     ...sanctuary("mary-magdalene"),
   },
   {

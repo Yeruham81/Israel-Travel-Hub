@@ -86,11 +86,11 @@ export const expandedTravelGuides = {
     facts: [
       {
         label: "Free weekend bus",
-        text: "Line 711 from Terminal 1 to central Tel Aviv; winter service ends earlier on Saturdays",
+        text: "Line 711 from Terminal 1 to central Tel Aviv. Winter service ends earlier on Saturdays",
       },
       {
         label: "Direct ride",
-        text: "Authorized airport taxis operate 24/7; regulated meter and official queue",
+        text: "Authorized airport taxis operate 24/7, with a regulated meter and official queue",
       },
       { label: "After Shabbat", text: "Check when trains and buses resume after Shabbat" },
     ],
@@ -101,12 +101,12 @@ export const expandedTravelGuides = {
         [
           "Free bus 711",
           "Flexible travellers heading to central Tel Aviv",
-          "Board at Terminal 1; winter and summer schedules differ; choose your final stop",
+          "Board at Terminal 1. Winter and summer schedules differ. Choose your final stop",
         ],
         [
           "Official airport taxi",
           "Direct travel to your final address",
-          "Gett or airport kiosk, Terminal 3 Exit 03; Shabbat meter tariffs apply",
+          "Gett or airport kiosk, Terminal 3 Exit 03. Shabbat meter tariffs apply",
         ],
         [
           "Pre-booked private transfer",
@@ -181,7 +181,7 @@ export const expandedTravelGuides = {
         id: "weekend-711",
         title: "Free weekend bus 711: Ben Gurion Airport to Tel Aviv",
         paragraphs: [
-          "The free Na’im Besofash Line 711 connects Shoham with central Tel Aviv via Ben Gurion Airport Terminal 1. The November 2026 winter-time route listing shows Friday 15:45–01:30 and Saturday 10:30–16:30, about every two hours. Saturday service ends earlier during Israel’s winter time; daylight-saving-time schedules extend service later in the day. Check the timetable for the exact departure times from Terminal 1.",
+          "The free Na’im Besofash Line 711 connects Shoham with central Tel Aviv via Ben Gurion Airport Terminal 1. The November 2026 winter-time route listing shows Friday 15:45–01:30 and Saturday 10:30–16:30, about every two hours. Saturday service ends earlier during Israel’s winter time, while daylight-saving-time schedules extend service later in the day. Check the timetable for the exact departure times from Terminal 1.",
           "At the airport, use Ben Gurion Airport / Terminal 1, stop 34609, in the Tel Aviv-bound direction. The line serves HaRakevet Street, Rothschild Boulevard, Habima Square, Dizengoff Center and the Tel Aviv Museum. Use the table below to find the bus stop closest to your hotel.",
           "Allow time for passport control, baggage collection and the shuttle from Terminal 3 to Terminal 1. Select the stop closest to your hotel and plan the remaining walk or local ride. For holidays and summer travel, use the operator’s current timetable for the exact date and direction.",
         ],
@@ -238,7 +238,7 @@ export const expandedTravelGuides = {
           alt: "Official taxi sign at Ben Gurion Airport",
         },
         paragraphs: [
-          "Licensed airport taxis operate 24 hours a day, including Shabbat, and charge a regulated meter fare at the applicable Shabbat tariff. For an immediate ride, get a ride code through Gett or an airport taxi kiosk and join the official queue at Terminal 3 ground-floor Exit 03 (or follow the official Terminal 1 pickup signs). A kiosk can issue the code without the Gett app; the same queue procedure applies. My Ben Gurion Airport taxi guide explains the steps.",
+          "Licensed airport taxis operate 24 hours a day, including Shabbat, and charge a regulated meter fare at the applicable Shabbat tariff. For an immediate ride, get a ride code through Gett or an airport taxi kiosk and join the official queue at Terminal 3 ground-floor Exit 03 (or follow the official Terminal 1 pickup signs). A kiosk can issue the code without the Gett app. The same queue procedure applies. My Ben Gurion Airport taxi guide explains the steps.",
           "Gett lists cash, card and in-app payment options for airport taxis. For a Gett taxi booked in advance, book in the app at least two hours before pickup and follow the separate meeting instructions at Terminal 3 Level 2, Exit 23.",
           "A pre-booked private transfer can provide a confirmed vehicle, meeting point and price. Tell me your flight number, full destination address, number of travellers, luggage and any child-seat or accessibility needs. I will explain the waiting, payment and cancellation terms before a booking is confirmed. You can compare private airport-transfer options.",
         ],
@@ -252,7 +252,7 @@ export const expandedTravelGuides = {
         id: "costs",
         title: "Estimated airport taxi fares on Shabbat",
         paragraphs: [
-          "Line 711 is free. The table below uses the regulated Shabbat taxi meter tariffs, which are higher than the corresponding ordinary weekday daytime Tariff A. Saturday daytime generally uses Tariff B (06:00–19:00) and Saturday evening/night Tariff C (19:00–06:00). Friday uses B from 16:00 and C from 21:00. These are estimated meter journeys for planning; for the exact rules and permitted additions, see my Israeli taxi fares guide.",
+          "Line 711 is free. The table below uses the regulated Shabbat taxi meter tariffs, which are higher than the corresponding ordinary weekday daytime Tariff A. Saturday daytime generally uses Tariff B (06:00–19:00) and Saturday evening/night Tariff C (19:00–06:00). Friday uses B from 16:00 and C from 21:00. These are estimated meter journeys for planning. For the exact rules and permitted additions, see my Israeli taxi fares guide.",
         ],
         tables: [shabbatAirportTaxiFareTable],
         inlineLinks: [{ text: "Israeli taxi fares guide", to: travelGuidePaths.taxiFares }],
@@ -272,7 +272,7 @@ export const expandedTravelGuides = {
         id: "destinations",
         title: "Getting to Tel Aviv, Jerusalem, Haifa and the Dead Sea",
         paragraphs: [
-          "Line 711 serves central Tel Aviv; choose the bus stop that best matches your hotel and consult my Ben Gurion Airport to Tel Aviv guide for onward travel. The table below compares destinations during the main Shabbat transport break. My Ben Gurion Airport to Jerusalem guide, Ben Gurion Airport to Haifa guide and Ben Gurion Airport to Ein Bokek guide cover longer journeys.",
+          "Line 711 serves central Tel Aviv. Choose the bus stop that best matches your hotel and consult my Ben Gurion Airport to Tel Aviv guide for onward travel. The table below compares destinations during the main Shabbat transport break. My Ben Gurion Airport to Jerusalem guide, Ben Gurion Airport to Haifa guide and Ben Gurion Airport to Ein Bokek guide cover longer journeys.",
           "For direct travel to Jerusalem, Haifa or other destinations beyond the Line 711 route, consider an official airport taxi or a confirmed private transfer. My sherut guide explains current shared-taxi alternatives elsewhere in Israel.",
         ],
         inlineLinks: [
@@ -316,12 +316,12 @@ export const expandedTravelGuides = {
               ],
               [
                 "Ein Bokek / Dead Sea",
-                "Confirmed direct ride or suitable rental car; taxi may be possible",
+                "Confirmed direct ride or suitable rental car, with a taxi also possible",
                 "Exact resort address and long-distance quote",
               ],
               [
                 "Nazareth, Tiberias / Galilee",
-                "Confirmed direct ride or suitable rental car; taxi may be possible",
+                "Confirmed direct ride or suitable rental car, with a taxi also possible",
                 "Arrival time and accommodation access",
               ],
             ],
@@ -338,7 +338,7 @@ export const expandedTravelGuides = {
         },
         paragraphs: [
           "If you're arriving on Saturday evening, check when trains and buses to your destination resume. Include time for arrivals and your final connection to the hotel. The official timetable links appear below, and my getting around Israel guide explains the wider network.",
-          "Travelling to Ben Gurion Airport for a Saturday flight? Line 711 toward Shoham serves Terminal 1 when scheduled; the free airport shuttle then connects to Terminal 3. Plan enough time for airline check-in and security.",
+          "Travelling to Ben Gurion Airport for a Saturday flight? Line 711 toward Shoham serves Terminal 1 when scheduled. The free airport shuttle then connects to Terminal 3. Plan enough time for airline check-in and security.",
         ],
         inlineLinks: [{ text: "getting around Israel guide", to: travelGuidePaths.israel }],
         sourceIds: ["israel-rail", "guide-weekend-711", "guide-iaa"],
@@ -366,7 +366,7 @@ export const expandedTravelGuides = {
     faqs: [
       {
         q: "Does Line 711 pick up directly at Terminal 3?",
-        a: "No. It serves Terminal 1; follow the airport shuttle steps above and check the stop and direction on the operator's timetable.",
+        a: "No. It serves Terminal 1. Follow the airport shuttle steps above and check the stop and direction on the operator's timetable.",
       },
       {
         q: "When is the last Line 711 bus from the airport on Saturday?",

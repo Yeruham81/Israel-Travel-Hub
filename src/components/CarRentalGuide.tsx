@@ -152,7 +152,7 @@ export function CarRentalGuide() {
         <Section id="compare-rentals" title="Compare car rental prices in Israel">
           <p>
             Search DiscoverCars for your pickup location, travel dates and return point. Ben Gurion
-            Airport is selected to start; you can choose another location. Compare the complete
+            Airport is selected to start, and you can choose another location. Compare the complete
             rental price alongside the supplier, fuel policy, deposit and cancellation terms.
           </p>
           <DiscoverCarsSearchWidget />
@@ -171,7 +171,7 @@ export function CarRentalGuide() {
               </p>
               <p className="mt-3">
                 The Airports Authority lists several counters in Terminal 3’s Eastern Gallery.
-                Collection and return locations vary by company; use the instructions for your
+                Collection and return locations vary by company. Use the instructions for your
                 supplier and check the{" "}
                 <a
                   href="https://www.iaa.gov.il/en/airports/ben-gurion/car-rental-companies/"
@@ -325,7 +325,7 @@ export function CarRentalGuide() {
             <p className="mt-3">
               Choose a car with enough seats and luggage space. Check whether it has a manual or
               automatic gearbox, air conditioning and any child seats you requested. A compact car
-              is easier to park in cities; families or travellers with more luggage may need a
+              is easier to park in cities. Families or travellers with more luggage may need a
               larger car. Check what the rental company means by “or similar” before choosing a
               vehicle category.
             </p>
@@ -338,7 +338,7 @@ export function CarRentalGuide() {
           <p>
             <strong>Navigation and fuel:</strong> use your preferred navigation app, save key
             addresses and keep a charging cable handy. Check the fuel type and return policy at
-            collection; plan fuel stops before longer desert journeys. My{" "}
+            collection, and plan fuel stops before longer desert journeys. My{" "}
             <Link to="/travel-blog/best-esim-for-israel/" className={inline}>
               Israel eSIM guide
             </Link>{" "}

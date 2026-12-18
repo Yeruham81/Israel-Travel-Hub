@@ -236,7 +236,7 @@ const affiliateTours = [
     image: tourPhotos["neve-tzedek-walk"]!.src,
     alt: tourPhotos["neve-tzedek-walk"]!.alt,
     duration: "1½ hours",
-    meeting: "Shabazi Street; confirm your selected starting point",
+    meeting: "Shabazi Street. Confirm your selected starting point.",
     fromUsd: null,
     ratingLabel: null,
   },
@@ -245,7 +245,7 @@ const affiliateTours = [
     provider: "Viator",
     title: "Tel Aviv Guided Cycling Tour",
     description:
-      "Explore waterfront paths and neighborhood landmarks by bike; check the route, cycling requirements and inclusions",
+      "Explore waterfront paths and neighborhood landmarks by bike. Check the route, cycling requirements and inclusions.",
     image: tourPhotos["tel-aviv-cycling"]!.src,
     alt: tourPhotos["tel-aviv-cycling"]!.alt,
     duration: "About 3 hours",
@@ -868,7 +868,7 @@ export function TelAvivAttractionsGuide() {
               <CalendarDays aria-hidden className="h-5 w-5 text-primary" />
               <h3 className="mt-2 font-bold">Look at the calendar</h3>
               <p className="mt-2 text-sm leading-relaxed">
-                Carmel Market and many shops change their hours before Shabbat; museums and
+                Carmel Market and many shops change their hours before Shabbat. Museums and
                 performances have separate schedules. My{" "}
                 <Link
                   to="/travel-blog/calendar-of-events/"
@@ -888,7 +888,7 @@ export function TelAvivAttractionsGuide() {
                 <External url="https://www.tel-aviv.gov.il/en/Live/Transportation/Pages/PublicTransportaiton.aspx">
                   Na'im BeSofash weekend shuttle
                 </External>{" "}
-                serves parts of the metropolitan area; check current routes and schedules before
+                serves parts of the metropolitan area. Check current routes and schedules before
                 relying on it. Rail stations are inland. See my{" "}
                 <Link
                   to="/travel-blog/getting-around-tel-aviv/"
