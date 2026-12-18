@@ -5,7 +5,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { mountZionEditorialUpdate } from "@/data/mountZionRevision";
 import { mountZionSite } from "@/data/mountZionSite";
 import guidedTourPhoto from "@/assets/home/guided-tour-card.webp";
@@ -17,15 +17,15 @@ const mountZionHillsidePhoto = "/images/jerusalem/mount-zion/mount-zion-hillside
 const official = mountZionSite.official;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const zionGateDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Zion%20Gate%20Jerusalem%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Zion%20Gate%20Jerusalem%20Israel&travelmode=driving";
 const gallicantuDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Saint%20Peter%20in%20Gallicantu%20Jerusalem%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Saint%20Peter%20in%20Gallicantu%20Jerusalem%20Israel&travelmode=driving";
 const oldCityWalk =
-  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Gate%20Jerusalem&destination=Zion%20Gate%20Jerusalem&travelmode=walking",
+  "https://www.google.com/maps/dir/?api=1&origin=Jaffa%20Gate%20Jerusalem&destination=Zion%20Gate%20Jerusalem&travelmode=walking";
 const gallicantuWalk =
-  "https://www.google.com/maps/dir/?api=1&origin=Zion%20Gate%20Jerusalem&destination=Saint%20Peter%20in%20Gallicantu%20Jerusalem&travelmode=walking",
+  "https://www.google.com/maps/dir/?api=1&origin=Zion%20Gate%20Jerusalem&destination=Saint%20Peter%20in%20Gallicantu%20Jerusalem&travelmode=walking";
 const westernWallWalk =
-  "https://www.google.com/maps/dir/?api=1&origin=Zion%20Gate%20Jerusalem&destination=Western%20Wall%20Jerusalem&travelmode=walking",
+  "https://www.google.com/maps/dir/?api=1&origin=Zion%20Gate%20Jerusalem&destination=Western%20Wall%20Jerusalem&travelmode=walking";
 const walkingLegs = [
   {
     title: "Jaffa Gate to Zion Gate",
@@ -42,7 +42,7 @@ const walkingLegs = [
     href: westernWallWalk,
     description: "Through the Jewish Quarter after your Mount Zion visit",
   },
-] as const,
+] as const;
 
 const stopOrder = [
   "Zion Gate",
@@ -52,10 +52,10 @@ const stopOrder = [
   "The Chamber of the Holocaust",
   "St Peter in Gallicantu",
   "Oskar Schindler's grave",
-],
+];
 const orderedStops = [...mountZionEditorialUpdate.stops].sort(
   (a, b) => stopOrder.indexOf(a.name) - stopOrder.indexOf(b.name),
-),
+);
 
 const mountZionTours = [
   {
@@ -105,7 +105,7 @@ const mountZionTours = [
     href: "https://viator.tpk.lv/YV4HrN5E",
     editorialPrice: { amount: 122.62, currency: "EUR" as const, basis: "per_person" as const },
   },
-] as const,
+] as const;
 
 export const mountZionDestinationContent: AttractionDestinationContent = {
   path: "/attractions/mount-zion/",
@@ -298,7 +298,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>David's Tomb:</strong> Respect the separate prayer areas, modest dress and
-            photography rules, men should carry a head covering.
+            photography rules. Men should carry a head covering.
           </li>
           <li>
             <strong>Schindler's grave:</strong> The Catholic cemetery has a{" "}
@@ -420,7 +420,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
             >
               sanctuary’s approach via Hebron Road
             </a>
-            . A separate pickup can make a longer visit easier,{" "}
+            . A separate pickup can make a longer visit easier;{" "}
             <a href="#contact" className={inlineLink}>
               tell me your plans
             </a>
@@ -727,7 +727,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
     { label: "Viator - Jerusalem Highlights from Tel Aviv", url: mountZionTours[1].sourceUrl },
     { label: "Viator - Jerusalem Classic Tour", url: mountZionTours[2].sourceUrl },
   ],
-},
+};
 
 export function MountZionAttractionPage() {
   return <AttractionDestinationPage content={mountZionDestinationContent} />;
