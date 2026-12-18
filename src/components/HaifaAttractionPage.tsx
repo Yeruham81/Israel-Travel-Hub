@@ -636,7 +636,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             See the main Bahá’í Gardens card above for entrances, admission and booking details.
-            Access hours vary by area, use the{" "}
+            Access hours vary by area; use the{" "}
             <a
               className={inlineLink}
               href={official.bahai}
@@ -742,7 +742,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             <p className="mt-2 text-sm leading-relaxed">
               Haifa's underground Carmelit connects Downtown (Paris Square) with Carmel Center via
               several hillside stops. It is especially useful when combining the Lower City with
-              Louis Promenade. Service does not operate through Shabbat itself, consult{" "}
+              Louis Promenade. Service does not operate through Shabbat itself; consult{" "}
               <a
                 href={official.carmelit}
                 className={inlineLink}
@@ -812,7 +812,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               If you want to cover the upper Carmel, German Colony and western coast in the same
-              day, a vehicle makes the transitions easier. Parking arrangements differ by district,
+              day, a vehicle makes the transitions easier. Parking arrangements differ by district;
               allow time for a drop-off or paid parking. For a private transfer or full-day driver,{" "}
               <a className={inlineLink} href="#contact">
                 send me an inquiry
@@ -1082,7 +1082,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "German Colony",
-      credit: "Lizzy Shaanan / PikiWiki Israel · CC BY 2.5; resized and converted to WebP",
+      credit: "Lizzy Shaanan / PikiWiki Israel · CC BY 2.5, resized and converted to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:150421_haifa_-_ben_gurion_boulevard_PikiWiki_Israel.jpg",
       licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
