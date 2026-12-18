@@ -423,7 +423,7 @@ export function SeniorToursGuide() {
                 label: "Very short walking segments",
                 detail:
                   "A drive between viewpoints, one easily reached attraction, seating and an unhurried lunch.",
-                note: "Good when walking distances need to be kept to a minimum; entrance access still needs confirmation.",
+                note: "Good when walking distances need to be kept to a minimum. Entrance access still needs confirmation.",
               },
               {
                 name: "Short, manageable visits",
@@ -478,7 +478,7 @@ export function SeniorToursGuide() {
               <Link to="/attractions/caesarea/" className={lnk}>
                 Caesarea
               </Link>{" "}
-              has designated accessible visitor areas; the precise entrance and route still matter.
+              has designated accessible visitor areas. The precise entrance and route still matter.
             </p>
             <p>
               If you use a cane, walker or wheelchair, please tell me in advance. A folding walking
@@ -503,7 +503,7 @@ export function SeniorToursGuide() {
               <External href="https://en.parks.org.il/accessibility/">
                 Israel Nature and Parks Authority's accessibility guide and site map
               </External>{" "}
-              explains visitor facilities; the relevant official site pages are also linked beside
+              explains visitor facilities. The relevant official site pages are also linked beside
               each day-trip idea. Ask each venue about the actual step-free entrance, toilets,
               parking, queues and routes available on your planned day.
             </p>
@@ -595,7 +595,7 @@ export function SeniorToursGuide() {
         <SourcesDisclosure>
           <p className="text-sm leading-relaxed">
             Accessibility depends on the route, date and facilities available. Please confirm the
-            details directly with each attraction; I'll check vehicle requirements separately when
+            details directly with each attraction. I'll check vehicle requirements separately when
             planning your journey.
           </p>
           <CompactResourceLinks

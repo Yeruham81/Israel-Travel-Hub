@@ -409,7 +409,7 @@ function Tours() {
       <SectionHeading
         id="food-tours"
         title="Food walks and market tastings"
-        intro="Guided food tours offer an introduction to local ingredients, historic markets and the culinary traditions behind each dish. These experiences are offered by external providers; check availability, exact tastings, meeting points and dietary arrangements for your dates."
+        intro="Guided food tours offer an introduction to local ingredients, historic markets and the culinary traditions behind each dish. These experiences are offered by external providers. Check availability, exact tastings, meeting points and dietary arrangements for your dates."
       />
       <div data-testid="israel-food-tour-cards" className="grid gap-4 md:grid-cols-3">
         {offers.map((tour) => (
@@ -452,11 +452,11 @@ function Practical() {
     },
     {
       title: "Payment and service",
-      text: "Prices are usually listed in Israeli shekels (ILS). Cards are common but a backup payment option is useful at small stalls. For table service, around 10–15% tipping is customary; check the bill.",
+      text: "Prices are usually listed in Israeli shekels (ILS). Cards are common but a backup payment option is useful at small stalls. For table service, around 10–15% tipping is customary. Check the bill.",
     },
     {
       title: "A few easy ordering words",
-      text: "Pita = pocket bread; laffa = wrap; charif = spicy; bli = without; bevakasha = please. If you have dietary restrictions, ask about all the ingredients before ordering.",
+      text: "Pita = pocket bread, laffa = wrap, charif = spicy, bli = without, and bevakasha = please. If you have dietary restrictions, ask about all the ingredients before ordering.",
     },
   ];
   return (
@@ -485,7 +485,7 @@ function Practical() {
             holiday observances
           </Link>{" "}
           and the individual business's hours. If you have a severe food allergy, obtain clear
-          confirmation from the vendor; a dish name alone cannot confirm safety.
+          confirmation from the vendor. A dish name alone cannot confirm safety.
         </Tip>
       </div>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -747,13 +747,13 @@ export function IsraelFoodGuide() {
             })),
             {
               label: "Mahane Yehuda Market photo",
-              credit: "Yoninah / Wikimedia Commons · CC BY-SA 3.0; cropped and resized into WebP",
+              credit: "Yoninah / Wikimedia Commons · CC BY-SA 3.0, cropped and resized into WebP",
               sourceUrl: "https://commons.wikimedia.org/wiki/File:Mahane_Yehuda_shoppers.jpg",
               licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
             },
             {
               label: "Levinsky Market spice shop",
-              credit: "Lior Golgher / PikiWiki Israel · CC BY 2.5; cropped and resized into WebP",
+              credit: "Lior Golgher / PikiWiki Israel · CC BY 2.5, cropped and resized into WebP",
               sourceUrl:
                 "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9177_Levinsky_market_in_Tel_Aviv.JPG",
               licenseUrl: "https://creativecommons.org/licenses/by/2.5/",

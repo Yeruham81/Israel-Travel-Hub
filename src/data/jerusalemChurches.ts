@@ -324,7 +324,7 @@ export const jerusalemChurches: JerusalemChurch[] = [
       "A convent and cave traditionally linked to Jesus' teaching, with the Lord's Prayer displayed in many languages.",
     highlight: "Lord's Prayer plaques and Eleona cave",
     hours: "Temporary schedule: Tue and Thu 09:00–12:00 (published regular hours differ)",
-    admission: "₪12; students ₪10",
+    admission: "₪12, students ₪10",
     tip: "Check the temporary opening schedule for your visit.",
     lat: 31.778095,
     lon: 35.245078,

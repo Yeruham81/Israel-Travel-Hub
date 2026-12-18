@@ -72,9 +72,9 @@ export const seniorDayTrips: SeniorDay[] = [
     title: "Masada by cable car & the Dead Sea",
     duration: "Full-day",
     sampleOrder: [
-      "Start early at Masada's eastern visitor entrance; check cable-car operation and the accessible areas before buying tickets.",
+      "Start early at Masada's eastern visitor entrance. Check cable-car operation and the accessible areas before buying tickets.",
       "Ride the cable car and choose a section of the plateau and viewpoints suited to your mobility.",
-      "Continue to Ein Bokek for a relaxed lunch or a Dead Sea viewpoint; enter the water only if conditions and personal needs allow.",
+      "Continue to Ein Bokek for a relaxed lunch or a Dead Sea viewpoint. Enter the water only if conditions and personal needs allow.",
     ],
     restStop:
       "Use the visitor complex before or after the cable car, then plan a seated break at Ein Bokek.",
@@ -116,14 +116,14 @@ export const seniorDayTrips: SeniorDay[] = [
     ],
     restStop: "Enjoy a relaxed lunch overlooking the Sea of Galilee after visiting Nazareth.",
     shortenDay:
-      "Choose the lakeside highlights first and save additional churches or Mount Tabor for a second day; an overnight Galilee base can help.",
+      "Choose the lakeside highlights first and save additional churches or Mount Tabor for a second day. An overnight Galilee base can help.",
     image: "/images/attractions/sea-of-galilee.webp",
     alt: "Sea of Galilee surrounded by low green hills",
     intro:
       "A journey north can combine Nazareth's churches with peaceful lakeside sites. For a more relaxed visit, I recommend spending two days exploring Nazareth and the Sea of Galilee.",
     easy: "Choose one main Nazareth church and one or two lakeside stops, with time for the scenery and a quiet meal.",
     watchFor:
-      "Some sanctuaries have steps, uneven paths and busy services. Drive times from Jerusalem are longer than they appear on a small map; verify the entry and mobility details for each location.",
+      "Some sanctuaries have steps, uneven paths and busy services. Drive times from Jerusalem are longer than they appear on a small map. Verify the entry and mobility details for each location.",
     suggestedStops: [
       { label: "Annunciation Basilica", to: "/attractions/basilica-of-the-annunciation/" },
       { label: "Sea of Galilee", to: "/attractions/sea-of-galilee/" },
@@ -139,7 +139,7 @@ export const seniorDayTrips: SeniorDay[] = [
     sampleOrder: [
       "Explore a selected visitor route at Caesarea, beginning at the entrance that best suits your walking needs.",
       "Pause for a seated lunch around Caesarea Harbor or Haifa before continuing along the coast.",
-      "Finish at a Haifa viewpoint; add Akko's waterfront only when energy and the remaining travel time permit.",
+      "Finish at a Haifa viewpoint. Add Akko's waterfront only when energy and the remaining travel time permit.",
     ],
     restStop:
       "A relaxed meal near Caesarea Harbor or Haifa's German Colony can provide a comfortable break between stops.",
@@ -160,7 +160,7 @@ export const seniorDayTrips: SeniorDay[] = [
       "The Mediterranean coast offers a good mix of archaeology, city panoramas and relaxed waterside stops. Choose two highlights for a comfortable day with plenty of time at each stop.",
     easy: "For a relaxed day, explore the accessible parts of Caesarea and visit a viewpoint in Haifa or the waterfront in Akko.",
     watchFor:
-      "Caesarea has designated accessible areas; check the precise visitor route and its surfaces. The Baháʼí Gardens' terraces and Akko's historic lanes may include steps and uneven ground.",
+      "Caesarea has designated accessible areas. Check the precise visitor route and its surfaces. The Baháʼí Gardens' terraces and Akko's historic lanes may include steps and uneven ground.",
     suggestedStops: [
       { label: "Caesarea", to: "/attractions/caesarea/" },
       { label: "Haifa", to: "/attractions/haifa/" },

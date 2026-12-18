@@ -35,8 +35,8 @@ export const foodDishes: FoodDish[] = [
     summary:
       "Spiced meat shaved from a rotating spit and tucked into pita or a soft laffa wrap, usually with salads and sauces.",
     order:
-      "Ask for chicken, turkey or another available meat; choose pita, laffa or a plate. Say whether you want spicy sauce.",
-    note: "Meat-based; ask what comes with the meal and which sauces contain sesame or dairy.",
+      "Ask for chicken, turkey or another available meat. Choose pita, laffa or a plate. Say whether you want spicy sauce.",
+    note: "This dish is meat-based. Ask what comes with the meal and which sauces contain sesame or dairy.",
     roots:
       "A familiar Middle Eastern street-food favourite with roots in Ottoman-era roasting traditions.",
     photo: photos["food-1"],
@@ -49,7 +49,7 @@ export const foodDishes: FoodDish[] = [
     summary:
       "Crisp fried chickpea fritters, often stuffed into pita with chopped salad, pickles and tahini.",
     order: "Try a falafel pita and ask for a small amount of zhug if you want a little heat.",
-    note: "The fritters are commonly plant-based; check bread, sauces, shared equipment and sesame allergens.",
+    note: "The fritters are commonly plant-based. Check bread, sauces, shared equipment and sesame allergens.",
     roots: "A popular Middle Eastern dish with many regional variations.",
     photo: photos["food-2"],
   },
@@ -60,7 +60,7 @@ export const foodDishes: FoodDish[] = [
     kind: "plates",
     summary:
       "A mix of chicken, often including hearts, liver or spleen, grilled with onions and spices.",
-    order: "Choose a pita, laffa or plate; ask which cuts are included before ordering.",
+    order: "Choose a pita, laffa or plate. Ask which cuts are included before ordering.",
     note: "Contains meat and may contain offal.",
     roots: "A classic Jerusalem street food.",
     photo: photos["food-3"],
@@ -73,7 +73,7 @@ export const foodDishes: FoodDish[] = [
     summary:
       "A bowl of smooth chickpeas and tahini served with warm pita and often whole chickpeas, olive oil or other toppings.",
     order:
-      "Try a hummus plate for lunch; ask for whole chickpeas, masabacha or a cooked topping if available.",
+      "Try a hummus plate for lunch. Ask for whole chickpeas, masabacha or a cooked topping if available.",
     note: "Tahini contains sesame. A bowl of hummus is often a full meal, not just a small dip.",
     roots:
       "A cherished dish across the Levant, with Palestinian, Arab and other regional traditions.",
@@ -86,7 +86,7 @@ export const foodDishes: FoodDish[] = [
     kind: "plates",
     summary:
       "Eggs gently cooked in a tomato-and-pepper sauce, typically served bubbling hot with bread for dipping.",
-    order: "A good breakfast or brunch choice; ask whether bread, salad or cheese is included.",
+    order: "This is a good breakfast or brunch choice. Ask whether bread, salad or cheese is included.",
     note: "Contains eggs, and some versions add dairy. Spice levels vary.",
     roots: "Linked to North African cooking traditions and now common on local breakfast menus.",
     photo: photos["food-5"],
@@ -99,8 +99,8 @@ export const foodDishes: FoodDish[] = [
     summary:
       "A pita packed with fried aubergine (eggplant), boiled egg, salad, tahini and often tangy amba sauce.",
     order:
-      "Ask for amba if you enjoy a tangy mango-pickle flavour; request less sauce if you prefer a milder sandwich.",
-    note: "Usually contains egg and sesame; ask about any additions or substitutions.",
+      "Ask for amba if you enjoy a tangy mango-pickle flavour. Request less sauce if you prefer a milder sandwich.",
+    note: "This dish usually contains egg and sesame. Ask about any additions or substitutions.",
     roots: "Associated with Iraqi-Jewish food traditions and particularly popular as a sandwich.",
     photo: photos["food-6"],
   },
@@ -110,7 +110,7 @@ export const foodDishes: FoodDish[] = [
     pronunciation: "boo-REH-kahs",
     kind: "bakery",
     summary:
-      "Golden flaky pastries with fillings such as potato, cheese or spinach; an easy bakery stop between sights.",
+      "Golden flaky pastries with fillings such as potato, cheese or spinach make an easy bakery stop between sights.",
     order: "Ask for the filling and whether the pastry is priced per piece or by weight.",
     note: "Often contains wheat, and some fillings contain dairy. The shape alone does not guarantee what is inside.",
     roots:
@@ -138,7 +138,7 @@ export const foodDishes: FoodDish[] = [
     summary:
       "A chilled, silky pudding with floral syrup, often finished with coconut or crushed nuts.",
     order:
-      "Try a small cup after lunch; ask whether the pudding itself is milk-based or made with a nondairy alternative.",
+      "Try a small cup after lunch. Ask whether the pudding itself is milk-based or made with a nondairy alternative.",
     note: "May contain dairy and often has nut toppings. Versions differ from stall to stall.",
     roots: "A dessert enjoyed across the eastern Mediterranean and Middle East.",
     photo: photos["food-9"],
@@ -150,7 +150,7 @@ export const foodDishes: FoodDish[] = [
     kind: "sweets",
     summary:
       "Warm crisp pastry with sweet syrup and usually a soft cheese filling, often sprinkled with pistachios.",
-    order: "A freshly made portion is worth sharing; ask what kind of filling is used.",
+    order: "A freshly made portion is worth sharing. Ask what kind of filling is used.",
     note: "Often contains dairy, wheat and pistachios or other nuts.",
     roots:
       "A Levantine dessert especially associated with Palestinian and wider Arab culinary traditions.",
@@ -173,7 +173,7 @@ export const foodStarterIdeas = [
   {
     title: "For a classic local lunch",
     description:
-      "Try a bowl of hummus with pita; choose toppings and portion size before ordering.",
+      "Try a bowl of hummus with pita. Choose toppings and portion size before ordering.",
     ids: ["hummus"],
   },
   {
@@ -187,24 +187,24 @@ export const foodStarterIdeas = [
 export const foodExtras = [
   {
     name: "Pita and laffa",
-    text: "Pita is a pocket bread; laffa is a larger, soft flatbread often used as a wrap.",
+    text: "Pita is a pocket bread. Laffa is a larger, soft flatbread often used as a wrap.",
   },
   {
     name: "Tahini (tahina)",
-    text: "Creamy sauce made from ground sesame, often mixed with lemon and water; a common allergen.",
+    text: "Creamy sauce made from ground sesame, often mixed with lemon and water. It is a common allergen.",
   },
   {
     name: "Amba",
     text: "Tangy, seasoned mango-pickle sauce, often added to sabich and some meat wraps.",
   },
-  { name: "Zhug (schug)", text: "A spicy chilli-and-herb condiment; the heat varies by kitchen." },
+  { name: "Zhug (schug)", text: "A spicy chilli-and-herb condiment. The heat varies by kitchen." },
   {
     name: "Za’atar and labneh",
-    text: "Herb-and-spice blend with tangy strained yogurt, often enjoyed with bread; labneh contains dairy.",
+    text: "Za’atar is an herb-and-spice blend. Labneh is tangy strained yogurt, often enjoyed with bread, and it contains dairy.",
   },
   {
     name: "Israeli-style salad",
-    text: "Finely chopped tomato and cucumber with other vegetables and herbs; often served at breakfast or beside a main.",
+    text: "Israeli salad is made with finely chopped tomato and cucumber, along with other vegetables and herbs. It is often served at breakfast or beside a main.",
   },
 ];
 
@@ -215,7 +215,7 @@ export const foodMarkets = [
     place: "Jerusalem",
     mood: "Market stalls, bakeries and hearty home-style dishes",
     why: "Taste pastries, spices, filled sandwiches and cooked meals in one walk. The nearby streets also have evening venues.",
-    tip: "Friday shopping can be busy and many stalls close for Shabbat; verify the particular vendor's hours.",
+    tip: "Friday shopping can be busy and many stalls close for Shabbat. Verify the particular vendor's hours.",
     image: "/images/food-guide/mahane-yehuda-food-stalls.webp",
     alt: "Crowds and food stalls inside Jerusalem’s Mahane Yehuda Market",
     guide: "/travel-blog/shopping-in-jerusalem/",
@@ -227,7 +227,7 @@ export const foodMarkets = [
     place: "Tel Aviv",
     mood: "Street-food stands, fruit, juices and nearby small eateries",
     why: "Combine a savoury snack with a walk through the market and adjacent historic streets without needing a formal restaurant meal.",
-    tip: "Some businesses open on different schedules; the whole market does not share one opening time.",
+    tip: "Some businesses open on different schedules. The whole market does not share one opening time.",
     image: "/images/tel-aviv-attractions/carmel-market.webp",
     alt: "Food and produce stalls at Tel Aviv's Carmel Market",
     guide: "/travel-blog/attractions-in-tel-aviv/",
@@ -334,6 +334,6 @@ export const foodFAQs = [
   },
   {
     q: "What is a typical tip in a restaurant?",
-    a: "For table service, about 10–15% is customary according to Tel Aviv's official visitor information; a tip is not ordinarily expected for every self-service takeaway purchase. Check your bill for any service charge.",
+    a: "For table service, about 10–15% is customary according to Tel Aviv's official visitor information. A tip is not ordinarily expected for every self-service takeaway purchase. Check your bill for any service charge.",
   },
 ];

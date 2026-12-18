@@ -355,12 +355,12 @@ export function JordanRiverBaptismGuidePage() {
                   ],
                   [
                     "Entry",
-                    "Free; robes and some facilities cost extra",
+                    "Free. Robes and some facilities cost extra.",
                     "Free, but advance registration is required",
                   ],
                   [
                     "Ceremony",
-                    "White robe required; arrange clergy",
+                    "A white robe is required. Arrange clergy through your church or group.",
                     "Coordinate clergy and river-access rules",
                   ],
                   [
@@ -535,7 +535,7 @@ export function JordanRiverBaptismGuidePage() {
             monastery district included historical minefields and restricted compounds. Never go
             beyond fences, enter closed monastery grounds or leave marked access routes
             independently. Some monastery visits may be offered only as authorised guided
-            activities; follow current park and security instructions.{" "}
+            activities. Follow current park and security instructions.{" "}
             <a
               href="https://inmaa.mod.gov.il/En/OurDoingEn/MineFieldsEn/Pages/TheBaptismSite.aspx"
               target="_blank"
@@ -569,7 +569,7 @@ export function JordanRiverBaptismGuidePage() {
               [
                 "3",
                 "Check each site’s requirements",
-                "Reserve admission at Qasr el-Yahud. At Yardenit, ordinary parties of up to 40 need no advance visit coordination; notify the site for a larger group. In either case, separately confirm ceremony timing, dress and facilities.",
+                "Reserve admission at Qasr el-Yahud. At Yardenit, ordinary parties of up to 40 need no advance visit coordination. Notify the site for a larger group. In either case, separately confirm ceremony timing, dress and facilities.",
               ],
               [
                 "4",

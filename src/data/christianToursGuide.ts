@@ -50,7 +50,7 @@ export const christianAreas: ChristianArea[] = [
     intro:
       "Jerusalem is the natural starting point for many pilgrimages. The Church of the Holy Sepulchre is revered by several Christian traditions as the place of Jesus' crucifixion, burial and resurrection. The Via Dolorosa is a traditional Stations of the Cross route, not a historically verified street-by-street account.",
     planning:
-      "Allow a full day for the Old City and selected Mount of Olives or Mount Zion stops; a second day gives space for prayer, services and unhurried visits. Explore the Old City on foot, allowing for stone steps and uneven lanes.",
+      "Allow a full day for the Old City and selected Mount of Olives or Mount Zion stops. A second day gives space for prayer, services and unhurried visits. Explore the Old City on foot, allowing for stone steps and uneven lanes.",
     sites: [
       {
         name: "Church of the Holy Sepulchre",
@@ -295,7 +295,7 @@ export const christianRoutes = [
     title: "Nazareth & the Sea of Galilee",
     subtitle: "A northern Christian heritage stay",
     steps: [
-      "Day 1: Nazareth's Annunciation churches; optional Cana and Mount Tabor",
+      "Day 1: Nazareth's Annunciation churches, with optional stops at Cana and Mount Tabor",
       "Stay near Nazareth or the lake",
       "Day 2: Capernaum, Tabgha and the Mount of Beatitudes",
       "Consider Magdala or Yardenit if your schedule permits",
@@ -523,7 +523,7 @@ export const christianFaqs = [
   },
   {
     q: "Do I need a licensed tour guide for Christian sightseeing?",
-    a: "You can visit many sites independently. A licensed guide can explain the history and religious significance of the places you visit. I provide private transportation; professional guiding should be arranged separately.",
+    a: "You can visit many sites independently. A licensed guide can explain the history and religious significance of the places you visit. I provide private transportation. Arrange professional guiding separately.",
   },
   {
     q: "Can tourists visit churches on Sundays?",
@@ -531,7 +531,7 @@ export const christianFaqs = [
   },
   {
     q: "What should I wear when visiting churches?",
-    a: "Wear modest clothing that covers your shoulders and knees. Some monasteries and sacred spaces have stricter rules; carry a scarf or additional layer and follow the site's signs.",
+    a: "Wear modest clothing that covers your shoulders and knees. Some monasteries and sacred spaces have stricter rules. Carry a scarf or additional layer and follow the site's signs.",
   },
   {
     q: "Can I see Christian sites without renting a car?",

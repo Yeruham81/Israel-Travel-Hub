@@ -416,7 +416,7 @@ function MuseumMap() {
 const faqs = [
   {
     q: "Is there a combined ticket for Bialik Square?",
-    a: "Bialik House lists a ₪75 combined ticket for Bialik Square. The square includes the City Museum, Bialik House, Liebling Haus, Rubin Museum and Felicja Blumental Centre; confirm which venues and exhibitions the pass currently covers.",
+    a: "Bialik House lists a ₪75 combined ticket for Bialik Square. The square includes the City Museum, Bialik House, Liebling Haus, Rubin Museum and Felicja Blumental Centre. Confirm which venues and exhibitions the pass currently covers.",
   },
   {
     q: "Which museum would you choose for a first visit to Tel Aviv?",
@@ -436,11 +436,11 @@ const faqs = [
   },
   {
     q: "Are museums open on Saturdays and Jewish holidays?",
-    a: "Opening days differ from one museum to another; some open on Saturdays and others do not. Holiday eves and special events can change hours even at museums that normally open. Check the official timetable before making the journey.",
+    a: "Opening days differ from one museum to another. Some open on Saturdays and others do not. Holiday eves and special events can change hours even at museums that normally open. Check the official timetable before making the journey.",
   },
   {
     q: "Can I visit Independence Hall right now?",
-    a: "Independence Hall is closed until further notice for restoration. You can still include its exterior on a Rothschild Boulevard walk; check the operator for reopening news before planning an interior visit.",
+    a: "Independence Hall is closed until further notice for restoration. You can still include its exterior on a Rothschild Boulevard walk. Check the operator for reopening news before planning an interior visit.",
   },
 ];
 
@@ -558,7 +558,7 @@ export function TelAvivMuseumsGuide() {
           <SectionHeading
             id="compare"
             title="Compare Tel Aviv museums at a glance"
-            intro="Regular adult admission rates checked in November 2026. Visit durations are my estimates; opening days, concessions, exhibitions and booking terms may change."
+            intro="Regular adult admission rates checked in November 2026. Visit durations are my estimates. Opening days, concessions, exhibitions and booking terms may change."
           />
           <div
             role="region"
@@ -631,7 +631,7 @@ export function TelAvivMuseumsGuide() {
             </table>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            *Free general admission only; guided experiences, exhibitions or programmes may have
+            *General admission is free. Guided experiences, exhibitions or programmes may have
             additional charges. Check each venue's official page before booking.
           </p>
         </section>
@@ -667,7 +667,7 @@ export function TelAvivMuseumsGuide() {
                     <OfficialLink href="https://www.bialikmuseum.org.il/pages?pageid=14">
                       Bialik House advertises a ₪75 combined ticket
                     </OfficialLink>
-                    ; confirm its participating venues before purchasing. Save the main Tel Aviv
+                    . Confirm its participating venues before purchasing. Save the main Tel Aviv
                     Museum of Art for a separate substantial visit.
                   </PlanningTip>
                 </div>
@@ -822,7 +822,7 @@ export function TelAvivMuseumsGuide() {
               <h3 className="font-bold">Tickets and language</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Check admission prices, last entry, English-language options and age guidance on
-                each museum's website. Book a time for the Palmach Museum; the City Museum and
+                each museum's website. Book a time for the Palmach Museum. The City Museum and
                 Steinhardt also sell tickets online.
               </p>
             </div>
@@ -931,25 +931,25 @@ export function TelAvivMuseumsGuide() {
           entries={[
             {
               label: "Bauhaus Center",
-              credit: "Itzuvit · CC BY-SA 3.0; resized and compressed to WebP",
+              credit: "Itzuvit · CC BY-SA 3.0, resized and compressed to WebP",
               sourceUrl: "https://commons.wikimedia.org/wiki/File:Bauhaus_Center_Tel_Aviv.JPG",
               licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
             },
             {
               label: "Bialik House",
-              credit: "Ori Lubin; resized and compressed to WebP",
+              credit: "Ori Lubin, resized and compressed to WebP",
               sourceUrl: "https://commons.wikimedia.org/wiki/File:Bialik_Bldg.jpg",
             },
             {
               label:
                 "Bauhaus-era building (illustrating White City architecture in the Liebling Haus entry)",
-              credit: "Talmoryair · CC BY 3.0; resized and compressed to WebP",
+              credit: "Talmoryair · CC BY 3.0, resized and compressed to WebP",
               sourceUrl: "https://commons.wikimedia.org/wiki/File:Bauhaus_Tel-Aviv_museum.jpg",
               licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
             },
             {
               label: "Rubin Museum",
-              credit: "Yoram Shoval · CC BY-SA 4.0; resized and compressed to WebP",
+              credit: "Yoram Shoval · CC BY-SA 4.0, resized and compressed to WebP",
               sourceUrl:
                 "https://commons.wikimedia.org/wiki/File:Rubin_Museum_Tel_Aviv,_Room_39.jpg",
               licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",

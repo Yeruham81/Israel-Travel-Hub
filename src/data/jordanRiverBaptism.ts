@@ -60,7 +60,7 @@ export const baptismTourGroups = [
 export const baptismFaqs = [
   {
     q: "Which Jordan River baptism site should I choose?",
-    a: "Yardenit is often best for a Galilee-based baptism using modern facilities; Qasr el-Yahud suits a journey to the traditional lower-Jordan landscape near Jericho. Choose with your church leader before arranging transport.",
+    a: "Yardenit is often best for a Galilee-based baptism using modern facilities. Qasr el-Yahud suits a journey to the traditional lower-Jordan landscape near Jericho. Choose with your church leader before arranging transport.",
   },
   {
     q: "Are Yardenit and Qasr el-Yahud the same place?",

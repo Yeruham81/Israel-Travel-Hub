@@ -44,7 +44,7 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Historic streets & harbour",
     bestFor: "History, viewpoints and harbour walks",
     time: "2–4 hours",
-    entry: "Public lanes and viewpoints free; selected sites charge",
+    entry: "Public lanes and viewpoints are free, while selected sites charge admission.",
     description:
       "Jaffa's historic stone alleys, Kedumim Square, churches, galleries and fishing harbour contrast beautifully with modern Tel Aviv. You can spend a rewarding morning walking from the Clock Tower up to the old hill, down to the port and across to the flea market.",
     practical:
@@ -73,14 +73,14 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Seaside & relaxation",
     bestFor: "Swimming, people-watching and sunset walks",
     time: "1–3 hours or longer",
-    entry: "Promenade free; supervised public beaches are generally free",
+    entry: "The promenade and supervised public beaches are generally free.",
     description:
       "The Mediterranean coastline is Tel Aviv's most immediately recognisable attraction. Gordon, Frishman and neighbouring central beaches are convenient for a dip, a rest beneath the shade and a walk along the continuous promenade towards Jaffa or the northern port.",
     practical:
       "Swim only in designated areas while lifeguards are on duty, and check sea conditions, flags and any seasonal restrictions. Facilities, accessibility, sports areas and lifeguard hours differ by beach.",
     tip: "I prefer choosing one central beach close to the day's other plans.",
     transport:
-      "Walk or cycle along the beachfront; buses and taxis serve parallel streets. Tel Aviv's railway stations are farther inland, so take a bus or taxi to the beach.",
+      "Walk or cycle along the beachfront. Buses and taxis serve parallel streets. Tel Aviv's railway stations are farther inland, so take a bus or taxi to the beach.",
     image: { src: beaches, alt: "Sandy Mediterranean bathing beach and blue sea in Tel Aviv" },
     guide: { label: "My complete Tel Aviv beach guide", to: "/travel-blog/beaches-in-tel-aviv/" },
     official: {
@@ -105,14 +105,14 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Markets & local food",
     bestFor: "Street food, lively stalls and local atmosphere",
     time: "1–2 hours",
-    entry: "Free to explore; food and tastings extra",
+    entry: "The market is free to explore. Food and tastings cost extra.",
     description:
       "Carmel Market is one of the liveliest places in Tel Aviv, filled with fresh produce, spices, pastries and street food. The neighbouring Kerem HaTeimanim streets offer a quieter contrast with low-rise houses and small places to eat.",
     practical:
-      "The market is usually liveliest on weekdays and Friday mornings, and most stalls close before Shabbat. Opening hours vary between shops and stalls. The nearby Nahalat Binyamin Arts & Crafts Fair generally runs on Tuesdays and Fridays; check the organisers’ current schedule. The pedestrian lanes can be busy and uneven; watch for delivery carts.",
+      "The market is usually liveliest on weekdays and Friday mornings, and most stalls close before Shabbat. Opening hours vary between shops and stalls. The nearby Nahalat Binyamin Arts & Crafts Fair generally runs on Tuesdays and Fridays. Check the organisers’ current schedule. The pedestrian lanes can be busy and uneven. Watch for delivery carts.",
     tip: "I'd come hungry, taste a few things that appeal to you and then walk towards the nearby Nahalat Binyamin crafts area when the fair is operating.",
     transport:
-      "Best approached on foot from central Tel Aviv, the seafront or Allenby Street; parking nearby can be difficult.",
+      "You can best reach it on foot from central Tel Aviv, the seafront or Allenby Street. Parking nearby can be difficult.",
     image: {
       src: "/images/tel-aviv-attractions/carmel-market.webp",
       alt: "Carmel Market in central Tel Aviv",
@@ -142,7 +142,7 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Architecture & neighborhoods",
     bestFor: "Historic streets, boutiques and relaxed cafés",
     time: "1–2 hours",
-    entry: "Neighborhood streets free; exhibitions and performances vary",
+    entry: "Neighborhood streets are free, while exhibition and performance prices vary.",
     description:
       "Neve Tzedek developed outside old Jaffa before Tel Aviv was founded. Its restored houses, colourful doorways, galleries and pedestrian-friendly side streets invite a slower wander. The Suzanne Dellal Centre adds a cultural landmark in the heart of the area.",
     practical:
@@ -171,14 +171,14 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Bauhaus architecture & city life",
     bestFor: "Design, city history and relaxed boulevard walks",
     time: "1–2 hours",
-    entry: "Outdoor architecture walk free; guided visits vary",
+    entry: "The outdoor architecture walk is free. Guided visits vary in price.",
     description:
       "Rothschild Boulevard is an attractive place to understand Tel Aviv's early development and its concentration of International Style architecture. Tree-lined paths, cafés, nearby streets and historic public buildings make it an appealing self-guided walk.",
     practical:
       "The UNESCO-listed White City covers a broad historic area, not one building. Buildings are mostly private or in active use, so admire their façades from public streets. Check whether Independence Hall and other historic buildings are open to visitors or closed for renovation.",
     tip: "Start near the southern end of Rothschild Boulevard and take time to explore the surrounding side streets.",
     transport:
-      "Reach the boulevard on foot from Allenby, the market area or the Red Line; allow time to continue towards Habima.",
+      "Walk to the boulevard from Allenby, the market area or the Red Line. Allow time to continue towards Habima.",
     image: {
       src: rothschild,
       alt: "Shaded Rothschild Boulevard and its surrounding early Tel Aviv architecture",
@@ -203,7 +203,7 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Museums & exhibitions",
     bestFor: "Art, architecture and an indoor alternative",
     time: "2–3 hours",
-    entry: "Museum admission applies; some events require separate booking",
+    entry: "Museum admission applies. Some events require separate booking.",
     description:
       "The Tel Aviv Museum of Art combines Israeli and international modern and contemporary works with striking architecture and rotating exhibitions. It's my first choice for enjoying art on a particularly hot or rainy day.",
     practical:
@@ -235,11 +235,11 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Street art & neighborhood food",
     bestFor: "Urban culture, murals and speciality food shops",
     time: "1½–2½ hours",
-    entry: "Street walk free; food and guided activities extra",
+    entry: "Street walks are free. Food and guided activities cost extra.",
     description:
       "Florentin is known for its workshops, cafés, old industrial façades and ever-changing street art. Close by, Levinsky Market is known for spices, speciality food stores, coffee and small places to taste Mediterranean and Middle Eastern flavours.",
     practical:
-      "Florentin's street art is constantly changing, with new murals appearing regularly. Some streets are busy working areas and should be explored respectfully. Market shop hours vary; many close for Shabbat, while restaurants and bars may follow different schedules.",
+      "Florentin's street art is constantly changing, with new murals appearing regularly. Some streets are busy working areas and should be explored respectfully. Market shop hours vary. Many shops close for Shabbat, while restaurants and bars may follow different schedules.",
     tip: "I'd choose a guided street-art or food walk if you want stories behind the area, or wander independently with no fixed list of murals.",
     transport:
       "The area is accessible on foot from Neve Tzedek and the southern city center. Check light-rail and bus stops for a more direct arrival.",
@@ -260,14 +260,14 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Food & heritage",
     bestFor: "Food stalls, restored buildings and a relaxed break",
     time: "1–2 hours",
-    entry: "Public compound free; food purchases extra",
+    entry: "The public compound is free. Food purchases cost extra.",
     description:
       "Sarona blends restored nineteenth-century buildings and landscaped pedestrian paths with a modern indoor food market. It is an easy food-focused stop, with a different atmosphere from the bustle of Carmel Market and convenient access from the eastern city center.",
     practical:
       "The restored buildings and indoor food market have different visiting hours. Check when the stalls, shops and exhibitions you want to visit are open.",
     tip: "I'd plan Sarona as a lunch or early-evening stop near the museum or business district, not as a replacement for the street-market atmosphere at Carmel.",
     transport:
-      "The complex is east of Rothschild and close to the Azrieli and Hashalom area; walking, buses and taxis are practical depending on your starting point.",
+      "The complex is east of Rothschild and close to the Azrieli and Hashalom area. Walking, buses and taxis are practical depending on your starting point.",
     image: {
       src: "/images/tel-aviv-attractions/sarona-market.webp",
       alt: "Glass entrance to Sarona Market in Tel Aviv",
@@ -285,14 +285,14 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Urban squares & shopping streets",
     bestFor: "Cafés, local design and people-watching",
     time: "1–2 hours",
-    entry: "Public square free; shops and activities extra",
+    entry: "The public square is free to visit. Shops and activities may charge.",
     description:
       "Dizengoff Square and the surrounding central streets show another side of the city: neighborhood cafés, shops, design stores and a lively everyday street scene. The square itself is a convenient meeting point when exploring central Tel Aviv.",
     practical:
       "Explore the neighborhood on foot and enjoy its cafés, shops and architecture. Shops, occasional markets and events vary by date. Be aware of cycling lanes and road crossings, particularly when walking with children.",
     tip: "I'd combine Dizengoff with the central beaches or a visit to the museum, depending on the weather and how much time you have.",
     transport:
-      "Walk from the central seafront or use local buses; the square is not a suburban rail stop.",
+      "Walk from the central seafront or use local buses. The square is not a suburban rail stop.",
     image: { src: dizengoff, alt: "Dizengoff Square and the surrounding central Tel Aviv streets" },
     mapLinks: [{ label: "Dizengoff Square", query: "Dizengoff Square Tel Aviv Israel" }],
   },
@@ -304,7 +304,7 @@ export const telAvivExperiences: TelAvivExperience[] = [
     category: "Waterfront & recreation",
     bestFor: "Families, casual dining and seaside walks",
     time: "1½–3 hours",
-    entry: "Public waterfront free; businesses and activities charge",
+    entry: "The public waterfront is free to access. Businesses and activities charge.",
     description:
       "The redeveloped Tel Aviv Port, often called Namal Tel Aviv, offers broad seafront boardwalks, cafés and shops. Nearby Yarkon Park offers walking and cycling paths, open lawns and recreational facilities away from the busy city center.",
     practical:
@@ -468,7 +468,7 @@ export const telAvivFaqs = [
   },
   {
     q: "What can I do on Shabbat (Saturday)?",
-    a: "On Shabbat, enjoy the seafront, public squares and neighborhood walks. Many markets close and regular public transport is limited. The free Na’im BeSofash weekend shuttle serves parts of greater Tel Aviv on Fridays and Saturdays; check its current routes and times with the municipality. Also check lifeguard hours and the city’s event calendar.",
+    a: "On Shabbat, enjoy the seafront, public squares and neighborhood walks. Many markets close and regular public transport is limited. The free Na’im BeSofash weekend shuttle serves parts of greater Tel Aviv on Fridays and Saturdays. Check its current routes and times with the municipality. Also check lifeguard hours and the city’s event calendar.",
   },
   {
     q: "How should I get around Tel Aviv?",
@@ -476,7 +476,7 @@ export const telAvivFaqs = [
   },
   {
     q: "Are the beaches and Old Jaffa accessible?",
-    a: "Some promenade and waterfront routes are relatively accessible, but historic Jaffa has slopes, steps and cobblestones. Each beach has different accessible facilities; check the specific entrance and arrangements in advance.",
+    a: "Some promenade and waterfront routes are relatively accessible, but historic Jaffa has slopes, steps and cobblestones. Each beach has different accessible facilities. Check the specific entrance and arrangements in advance.",
   },
 ];
 export const telAvivEditorialOverview: Attraction = {

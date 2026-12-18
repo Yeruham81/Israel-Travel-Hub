@@ -409,7 +409,7 @@ const faqs = [
   },
   {
     q: "Can I visit the museums without a car?",
-    a: "Yes, though the city's elevation matters. Pair nearby downtown or Allenby Road museums on foot where practical; reach Hadar, the Carmel Centre and University of Haifa by bus, taxi or another local connection. Allow time for hill climbs.",
+    a: "Yes, though the city's elevation matters. Pair nearby downtown or Allenby Road museums on foot where practical. Reach Hadar, the Carmel Centre and University of Haifa by bus, taxi or another local connection. Allow time for hill climbs.",
   },
   {
     q: "Are Haifa museums open on Saturdays and holidays?",
@@ -681,7 +681,7 @@ export function HaifaMuseumsGuide() {
             {[
               {
                 label: "Art & exhibitions",
-                text: "Haifa Museum of Art for contemporary shows; Tikotin for a Japanese-art collection.",
+                text: "Haifa Museum of Art for contemporary shows, while Tikotin offers a Japanese-art collection.",
                 href: "#museum-art",
               },
               {
@@ -919,7 +919,7 @@ export function HaifaMuseumsGuide() {
           entries={haifaMuseumPhotoCredits.map((photo) => ({
             label: photo.label,
             credit:
-              photo.author + " · " + photo.license + "; cropped, resized and converted to WebP",
+              photo.author + " · " + photo.license + ", cropped, resized and converted to WebP",
             sourceUrl: photo.sourceUrl,
             licenseUrl: photo.licenseUrl,
           }))}
