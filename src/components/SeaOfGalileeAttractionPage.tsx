@@ -46,7 +46,7 @@ const maps = {
   lake: "https://www.google.com/maps/search/?api=1&query=Sea%20of%20Galilee%2C%20Israel",
 };
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
-function External({ href, children }: { href: string; children: ReactNode }) {
+function External({ href, children }: { href: string, children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={inlineLink}>
       {children}
