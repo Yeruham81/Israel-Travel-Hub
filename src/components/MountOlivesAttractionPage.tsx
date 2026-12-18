@@ -389,7 +389,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
             >
               public transport planner
             </a>
-            , routes may change.
+            ; routes may change.
           </p>
           <p className="mt-2 text-sm leading-relaxed">
             The light rail and most Israeli city buses do not operate during Shabbat, from Friday
