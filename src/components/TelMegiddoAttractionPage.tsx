@@ -51,13 +51,13 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
       icon: "admission",
       label: "Standard admission",
       value: telMegiddoSite.prices.adult + " adult",
-      note: telMegiddoSite.prices.child + " child; other categories may differ",
+      note: telMegiddoSite.prices.child + " child, other categories may differ",
     },
     {
       icon: "hours",
       label: "Regular opening",
       value: "08:00 daily",
-      note: "Seasonal closing times; last entry 1 hour earlier",
+      note: "Seasonal closing times, last entry 1 hour earlier",
     },
     {
       icon: "highlights",
@@ -104,7 +104,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           temples, alongside foundations of buildings from other periods.
         </p>
         <p>
-          I recommend taking a moment at the viewpoint over the excavation; understanding the layers
+          I recommend taking a moment at the viewpoint over the excavation, understanding the layers
           makes the later buildings much easier to appreciate.
         </p>
       </AttractionHighlight>
@@ -193,7 +193,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             <strong>Last admission is one hour before closing.</strong> On some holiday eves,
             including Yom Kippur eve, the park has an earlier <strong>13:00 closing time</strong>.
-            Holiday-eve opening hours can differ from Friday hours; confirm the schedule for your
+            Holiday-eve opening hours can differ from Friday hours, confirm the schedule for your
             date on the official park page.
           </p>
         </article>
@@ -566,7 +566,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Tel Megiddo the biblical Armageddon?",
-      a: "The name Armageddon is widely associated with Megiddo in the Book of Revelation. The archaeological remains tell the documented history of ancient settlement and warfare; religious interpretations are a separate subject.",
+      a: "The name Armageddon is widely associated with Megiddo in the Book of Revelation. The archaeological remains tell the documented history of ancient settlement and warfare, religious interpretations are a separate subject.",
     },
     {
       q: "Can I get there by public transport?",
