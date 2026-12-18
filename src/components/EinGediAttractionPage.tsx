@@ -9,7 +9,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { einGediSite } from "@/data/einGediSite";
 import rockGorgePhoto from "@/assets/guides/dead-sea-excursions/ein-gedi-rock-gorge.jpg";
 import ibexPhoto from "@/assets/guides/ein-gedi-ibex.webp";
@@ -26,15 +26,15 @@ const info = einGediSite.visit;
 const official = einGediSite.sources;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const davidDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Ein%20Gedi%20Nature%20Reserve%20Nahal%20David%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Ein%20Gedi%20Nature%20Reserve%20Nahal%20David%2C%20Israel&travelmode=driving";
 const arugotDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Nahal%20Arugot%20Ein%20Gedi%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Nahal%20Arugot%20Ein%20Gedi%2C%20Israel&travelmode=driving";
 const antiquitiesDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Ein%20Gedi%20Ancient%20Synagogue%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Ein%20Gedi%20Ancient%20Synagogue%2C%20Israel&travelmode=driving";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Ein%20Gedi%20Nature%20Reserve%2C%20Israel&hl=en&z=13&t=m&output=embed",
+  "https://maps.google.com/maps?q=Ein%20Gedi%20Nature%20Reserve%2C%20Israel&hl=en&z=13&t=m&output=embed";
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Ein%20Gedi%20Nature%20Reserve%2C%20Israel",
+  "https://www.google.com/maps/search/?api=1&query=Ein%20Gedi%20Nature%20Reserve%2C%20Israel";
 
 export const einGediDestinationContent: AttractionDestinationContent = {
   path: "/attractions/ein-gedi/",
@@ -91,7 +91,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
   glanceNote: (
     <>
       <strong>Trail update (November 2026):</strong> Following the October floods, Nahal David has a
-      shortened waterfall walk, Nahal Arugot and the upper paths have different conditions and
+      shortened waterfall walk; Nahal Arugot and the upper paths have different conditions and
       difficulty levels.{" "}
       <a href={official.overview} target="_blank" rel="noopener noreferrer" className={inlineLink}>
         Check the latest site-by-site status
@@ -133,7 +133,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         <p>
           South of Nahal David, Nahal Arugot offers a more demanding canyon hike. The route towards
           the Hidden Waterfall has been modified after flooding and is currently intended for{" "}
-          <strong>experienced hikers</strong>. The red-marked trail follows the drier northern bank,
+          <strong>experienced hikers</strong>. The red-marked trail follows the drier northern bank;
           the blue-marked option includes sections in the stream bed.
         </p>
         <p>
@@ -160,7 +160,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           entrances.
         </p>
         <p>
-          Keep your distance from the animals and store food securely, feeding wildlife harms the
+          Keep your distance from the animals and store food securely. Feeding wildlife harms the
           reserve's ecosystem.
         </p>
       </AttractionHighlight>
@@ -328,7 +328,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         </h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Nahal David and Nahal Arugot require <strong>separate visit reservations</strong>. The
-          official links below open each site's information and visit-coordination page, continue to
+          official links below open each site's information and visit-coordination page. Continue to
           its reservation system to choose an available time. The antiquities-only ticket is
           separate.
         </p>
@@ -785,7 +785,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     { label: "Nature and Parks Authority - Nahal Arugot", url: official.arugot },
     { label: "Nature and Parks Authority - Ein Gedi Antiquities", url: official.antiquities },
   ],
-},
+};
 
 export function EinGediAttractionPage() {
   return <AttractionDestinationPage content={einGediDestinationContent} />;
