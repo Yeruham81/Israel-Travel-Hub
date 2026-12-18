@@ -13,20 +13,20 @@ export const jerusalemAttractions: Record<string, Attraction> = {
     image: oldCityJerusalemSite.hero,
     intro: oldCityJerusalemSite.intro,
     takeaway:
-      "Choose your gate by the sites you want to visit. Jaffa Gate works well for the Christian and Armenian quarters; Dung Gate is convenient for the Western Wall and Jewish Quarter. A half-day is enough for one or two areas, not every landmark.",
+      "Choose your gate by the sites you want to visit. Jaffa Gate works well for the Christian and Armenian quarters, Dung Gate is convenient for the Western Wall and Jewish Quarter. A half-day is enough for one or two areas, not every landmark.",
     duration: "Half day to full day",
     highlights: [
       {
         name: "The four quarters: choose your focus",
         description:
           "The Jewish, Christian, Muslim and Armenian Quarters each have distinctive places of worship, streets and history. Walking routes do not follow neat dividing lines, and a single visit rarely covers everything in depth.",
-        tip: "Begin with the quarter most relevant to your interests; allow time for the lanes between sights.",
+        tip: "Begin with the quarter most relevant to your interests, allow time for the lanes between sights.",
       },
       {
         name: "Western Wall and the Jewish Quarter",
         description:
           "The Western Wall is an active prayer site. Nearby lanes lead to the Cardo, historic synagogues and archaeological remains. Access and visitor conduct may change around prayers and holidays.",
-        tip: "Dung Gate is a useful approach for the Western Wall; use the entry suitable for your mobility and security arrangements.",
+        tip: "Dung Gate is a useful approach for the Western Wall, use the entry suitable for your mobility and security arrangements.",
       },
       {
         name: "Holy Sepulchre and the Christian Quarter",
@@ -48,13 +48,13 @@ export const jerusalemAttractions: Record<string, Attraction> = {
       },
     ],
     arrival: [
-      "Jaffa Gate is a convenient approach for the Tower of David, Christian and Armenian Quarters. Dung Gate commonly works for the Western Wall; Damascus Gate is closer to many Muslim Quarter streets.",
+      "Jaffa Gate is a convenient approach for the Tower of David, Christian and Armenian Quarters. Dung Gate commonly works for the Western Wall, Damascus Gate is closer to many Muslim Quarter streets.",
       "Jerusalem–Yitzhak Navon railway station is not an Old City entrance. Continue by local transport to an appropriate gate.",
       "Most lanes are pedestrian-only with slopes, steps and uneven stones. Check the accessible route and the nearest legal vehicle drop-off for your specific site or accommodation.",
     ],
     planning: [
       "Allow half a day for one or two focused areas, or more for multiple quarters and museum or church interiors.",
-      "Dress and conduct standards differ at working prayer sites; follow posted instructions, security checks and photography requests.",
+      "Dress and conduct standards differ at working prayer sites, follow posted instructions, security checks and photography requests.",
       "Do not count on entry to the Temple Mount/Haram al-Sharif without checking current access restrictions and the rules for your visit.",
       "Check worship services, Shabbat, religious holidays and any locally announced closures for the date you intend to visit.",
     ],
@@ -65,11 +65,11 @@ export const jerusalemAttractions: Record<string, Attraction> = {
       },
       {
         q: "Which gate is closest to the Western Wall?",
-        a: "Dung Gate is often the most direct approach; security arrangements can alter pedestrian access.",
+        a: "Dung Gate is often the most direct approach, security arrangements can alter pedestrian access.",
       },
       {
         q: "Can a driver take me to an Old City hotel?",
-        a: "A car may reach an adjacent gate or road-accessible entrance; many lodging entrances require a final walk.",
+        a: "A car may reach an adjacent gate or road-accessible entrance, many lodging entrances require a final walk.",
       },
     ],
     official: [
@@ -117,8 +117,8 @@ export const jerusalemAttractions: Record<string, Attraction> = {
       },
     ],
     arrival: [
-      "Lion's Gate provides a useful approach toward the early Stations; Damascus Gate is another way through the market.",
-      "The light rail serves northern Old City approaches near Damascus Gate; continue on foot.",
+      "Lion's Gate provides a useful approach toward the early Stations, Damascus Gate is another way through the market.",
+      "The light rail serves northern Old City approaches near Damascus Gate, continue on foot.",
       "Arrange a taxi pickup at a named road-accessible gate, such as Jaffa Gate or New Gate, when finishing at the Holy Sepulchre.",
     ],
     planning: [
@@ -138,7 +138,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
       },
       {
         q: "Is the outdoor route free?",
-        a: "Yes. Public lanes can be visited free of charge; associated museums and some interior attractions have their own arrangements.",
+        a: "Yes. Public lanes can be visited free of charge, associated museums and some interior attractions have their own arrangements.",
       },
     ],
     official: [
@@ -158,8 +158,8 @@ export const jerusalemAttractions: Record<string, Attraction> = {
     intro:
       "Jerusalem's museums are too varied for a single ranking. The Israel Museum suits art and archaeology, Yad Vashem requires dedicated time for Holocaust remembrance, and Tower of David connects the city's history to its walls. Choose by subject, location and how much time you can give a visit.",
     takeaway:
-      "For a first museum afternoon, choose one major institution rather than racing between three. Group the Israel Museum, Bible Lands Museum and Science Museum near Givat Ram; pair Tower of David with Jaffa Gate; allow a separate reflective visit to Yad Vashem. Check the institution's own ticket and visitor information.",
-    duration: "Two to four hours at a major institution; shorter for selected specialist museums",
+      "For a first museum afternoon, choose one major institution rather than racing between three. Group the Israel Museum, Bible Lands Museum and Science Museum near Givat Ram, pair Tower of David with Jaffa Gate, allow a separate reflective visit to Yad Vashem. Check the institution's own ticket and visitor information.",
+    duration: "Two to four hours at a major institution, shorter for selected specialist museums",
     highlights: [
       {
         name: "Israel Museum",
@@ -171,7 +171,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
         name: "Yad Vashem",
         description:
           "The Holocaust History Museum, Hall of Names and memorials form a place of remembrance rather than a general entertainment attraction.",
-        tip: "Check advance reservation requirements, age guidance and accessibility; allow time afterward.",
+        tip: "Check advance reservation requirements, age guidance and accessibility, allow time afterward.",
       },
       {
         name: "Tower of David Jerusalem Museum",
@@ -183,7 +183,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
         name: "Bible Lands Museum Jerusalem",
         description:
           "Civilisations of the ancient Near East, material culture and stories that help place biblical texts in a historical context.",
-        tip: "Close to the Israel Museum; decide if two cultural institutions fit your available energy and time.",
+        tip: "Close to the Israel Museum, decide if two cultural institutions fit your available energy and time.",
       },
       {
         name: "Rockefeller Archaeological Museum",
@@ -207,7 +207,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
         name: "Museum of the Underground Prisoners",
         description:
           "A museum in a former prison in the Russian Compound examining the British Mandate period and underground movements.",
-        tip: "A focused historical visit; check whether visits require booking.",
+        tip: "A focused historical visit, check whether visits require booking.",
       },
       {
         name: "Menachem Begin Heritage Center",
@@ -225,7 +225,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
         name: "Museum of Tolerance Jerusalem",
         description:
           "An institution presenting exhibitions and events on coexistence, dialogue and society.",
-        tip: "Confirm what is currently open to the public; events and general visiting are different.",
+        tip: "Confirm what is currently open to the public, events and general visiting are different.",
       },
       {
         name: "Time Elevator Jerusalem",
@@ -236,19 +236,19 @@ export const jerusalemAttractions: Record<string, Attraction> = {
     ],
     arrival: [
       "The Israel Museum is in Givat Ram, Yad Vashem on Mount Herzl, and Tower of David by Jaffa Gate. Plan distinct transport routes.",
-      "Light rail, buses or a taxi may save considerable time between institutions; walking all three is unrealistic for most visitors.",
+      "Light rail, buses or a taxi may save considerable time between institutions, walking all three is unrealistic for most visitors.",
       "For families, check whether children meet each museum's minimum age guidance.",
     ],
     planning: [
-      "Check official admission, discounted tickets and advance reservations; an online ticket may not include special exhibitions.",
+      "Check official admission, discounted tickets and advance reservations, an online ticket may not include special exhibitions.",
       "Security screening and bag restrictions can add time.",
       "Consider a long lunch break or a quiet activity after visiting Yad Vashem.",
-      "Museum opening patterns around Shabbat and holidays vary; never assume one museum's schedule applies to others.",
+      "Museum opening patterns around Shabbat and holidays vary, never assume one museum's schedule applies to others.",
     ],
     faqs: [
       {
         q: "Which museum should I visit first?",
-        a: "Tower of David suits a short introduction to Jerusalem near Jaffa Gate; the Israel Museum is better for a broad art-and-archaeology afternoon. Yad Vashem is a separate remembrance visit.",
+        a: "Tower of David suits a short introduction to Jerusalem near Jaffa Gate, the Israel Museum is better for a broad art-and-archaeology afternoon. Yad Vashem is a separate remembrance visit.",
       },
       {
         q: "Do all Jerusalem museums use one ticket?",
@@ -303,20 +303,20 @@ export const jerusalemAttractions: Record<string, Attraction> = {
       {
         name: "Jewish cemetery and nearby sacred sites",
         description:
-          "The historic cemetery reflects centuries of Jewish burial tradition; the hillside also has Christian monasteries and chapels with their own arrangements.",
+          "The historic cemetery reflects centuries of Jewish burial tradition, the hillside also has Christian monasteries and chapels with their own arrangements.",
         tip: "Respect mourners and avoid treating burial areas as shortcuts or photo backdrops.",
       },
     ],
     arrival: [
       "A taxi or arranged vehicle to the upper ridge makes a downhill visit easier.",
-      "Walking from the Old City involves descending and climbing the Kidron Valley; evaluate heat and mobility.",
+      "Walking from the Old City involves descending and climbing the Kidron Valley, evaluate heat and mobility.",
       "Select a lower pickup point before heading down, and check whether a vehicle can reach it.",
     ],
     planning: [
       "Set priorities: viewpoint, one or two churches and the valley is often enough.",
       "Carry water, sun protection and sturdy footwear.",
       "Check church access around festivals and services.",
-      "Some visitor routes are not wheelchair accessible; use a suitable viewpoint if needed.",
+      "Some visitor routes are not wheelchair accessible, use a suitable viewpoint if needed.",
     ],
     faqs: mountOlivesAttractionUpdate.faqs,
     official: mountOlivesAttractionUpdate.official,
@@ -334,7 +334,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
         name: "The Cenacle (traditional Last Supper Room)",
         description:
           "An upper chamber of the historic building is traditionally linked to the Last Supper, with medieval and later architectural layers.",
-        tip: "Verify access separately; the space's historical association should not be confused with proof of the original room.",
+        tip: "Verify access separately, the space's historical association should not be confused with proof of the original room.",
       },
       {
         name: "David's Tomb",
@@ -352,7 +352,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
         name: "St Peter in Gallicantu",
         description:
           "A church on the eastern slope connected by tradition with Peter's denial of Jesus. It has separate visitor arrangements and a steep approach.",
-        tip: "Allow time for steps and views; do not presume it is part of a Cenacle visit.",
+        tip: "Allow time for steps and views, do not presume it is part of a Cenacle visit.",
       },
       {
         name: "Zion Gate and the Armenian Quarter",
@@ -369,7 +369,7 @@ export const jerusalemAttractions: Record<string, Attraction> = {
     planning: [
       "Dress modestly and remain quiet during prayer.",
       "Allow extra time for holidays, services and any restricted site.",
-      "Use sturdy shoes; Mount Zion's paving and stairways are uneven.",
+      "Use sturdy shoes, Mount Zion's paving and stairways are uneven.",
       "Choose a manageable combination with the Old City, rather than walking back and forth repeatedly.",
     ],
     faqs: mountZionAttractionUpdate.faqs,
