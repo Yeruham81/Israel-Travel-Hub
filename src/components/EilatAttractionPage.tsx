@@ -11,13 +11,13 @@ import {
   Sun,
   Ticket,
   Mountain,
-} from "lucide-react",
+} from "lucide-react";
 import {
   AttractionDestinationPage,
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { eilatSite } from "@/data/eilatSite";
 import { affiliateConfig } from "@/data/registry";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
@@ -28,26 +28,26 @@ import mountainsPhoto from "@/assets/home/hero-eilat-mountains-large.webp";
 const official = eilatSite.official;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const map = (place: string) =>
-  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place),
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(place);
 const directions = (origin: string, destination: string, waypoints: string[] = []) =>
   "https://www.google.com/maps/dir/?api=1&origin=" +
   encodeURIComponent(origin) +
   "&destination=" +
   encodeURIComponent(destination) +
   "&travelmode=driving" +
-  (waypoints.length ? "&waypoints=" + waypoints.map(encodeURIComponent).join("%7C") : ""),
+  (waypoints.length ? "&waypoints=" + waypoints.map(encodeURIComponent).join("%7C") : "");
 const maps = {
   city: "https://maps.google.com/maps?q=Eilat%2C%20Israel&hl=en&z=12&t=m&output=embed",
   marine: directions("Coral Beach Nature Reserve, Eilat, Israel", "North Beach, Eilat, Israel", [
     "Underwater Observatory Marine Park, Eilat, Israel",
   ]),
   desert: directions("Eilat, Israel", "Timna Park, Israel"),
-},
+};
 const sourcesLink = (url: string, name: string) => (
   <a href={url} target="_blank" rel="noopener noreferrer" className={inlineLink}>
     {name}
   </a>
-),
+);
 const placeLink = (place: string, name = "View location on Google Maps") => (
   <a
     href={map(place)}
@@ -57,7 +57,7 @@ const placeLink = (place: string, name = "View location on Google Maps") => (
   >
     {name} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
   </a>
-),
+);
 
 const photos = {
   reserve: "/images/attractions/eilat-coral-beach.webp",
@@ -67,7 +67,7 @@ const photos = {
   glassBottom: "/images/attractions/eilat-glass-bottom-boat.webp",
   birdwatching: "/images/attractions/eilat-birdwatching-park.webp",
   botanical: "/images/attractions/eilat-botanical-garden.webp",
-} as const,
+} as const;
 
 /** Selected product-specific partner listings; prices and ratings are non-live editorial snapshots. */
 const partnerTours = [
@@ -107,7 +107,7 @@ const partnerTours = [
     photoAlt: "Landscape of the Eilat Mountains illustrating the wider desert tour region",
     subId: "attractions_eilat_red_canyon",
   },
-] as const,
+] as const;
 
 function EilatPartnerTours() {
   const tours = partnerTours.flatMap((tour) => {
@@ -121,9 +121,9 @@ function EilatPartnerTours() {
       )
     )
       return [];
-    link.searchParams.set("sub_id", tour.subId),
+    link.searchParams.set("sub_id", tour.subId);
     return [{ ...tour, href: link.toString() }];
-  }),
+  });
   if (!tours.length) return null;
   return (
     <div
@@ -157,7 +157,7 @@ function EilatPartnerTours() {
         />
       ))}
     </div>
-  ),
+  );
 }
 
 export const eilatDestinationContent: AttractionDestinationContent = {
@@ -250,7 +250,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
         <p>
           This protected reef is among Eilat's main snorkeling spots. Marked access points help
           visitors enter the water without trampling coral, and the reserve has beach facilities.
-          Entry is paid, check the current visitor rules, capacity and advance reservation advice on
+          Entry is paid. Check the current visitor rules, capacity and advance reservation advice on
           the {sourcesLink(official.coralReserve, "Israel Nature and Parks Authority website")}.
         </p>
         <p>
@@ -911,7 +911,7 @@ export const eilatDestinationContent: AttractionDestinationContent = {
     { label: "Egged - Eilat and Ramon Airport bus routes", url: official.egged },
     { label: "National public transport journey planner", url: official.transportPlanner },
   ],
-},
+};
 export function EilatAttractionPage() {
   return <AttractionDestinationPage content={eilatDestinationContent} />;
 }
