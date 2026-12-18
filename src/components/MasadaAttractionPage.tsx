@@ -9,7 +9,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { masadaSite } from "@/data/masadaSite";
 import palacePhoto from "@/assets/guides/dead-sea-excursions/masada-palace.webp";
 import ruinsPhoto from "@/assets/guides/dead-sea-excursions/masada-ruins.webp";
@@ -23,13 +23,13 @@ const fees = masadaSite.visit;
 const official = masadaSite.sources;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const eastDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Masada%20National%20Park%20East%20Entrance%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Masada%20National%20Park%20East%20Entrance%2C%20Israel&travelmode=driving",
 const westDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Masada%20West%20Entrance%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Masada%20West%20Entrance%2C%20Israel&travelmode=driving",
 const mapEmbed =
-  "https://maps.google.com/maps?q=Masada%20National%20Park%2C%20Israel&hl=en&z=11&t=m&output=embed";
+  "https://maps.google.com/maps?q=Masada%20National%20Park%2C%20Israel&hl=en&z=11&t=m&output=embed",
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Masada%20National%20Park%20Israel";
+  "https://www.google.com/maps/search/?api=1&query=Masada%20National%20Park%20Israel",
 
 export const masadaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/masada/",
@@ -357,7 +357,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         <strong>Heat restrictions can change your hike.</strong> On very hot days the park may limit
-        the Snake Path much earlier than normal opening hours; during extreme summer heat, it can
+        the Snake Path much earlier than normal opening hours, during extreme summer heat, it can
         close for ascent at 07:00 and descent at 08:00. Check the official{" "}
         <a
           href={official.snakePath}
@@ -393,7 +393,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>What to bring:</strong> Water, hat, sun protection and sturdy shoes. Shade is
-            limited on the plateau; sudden desert flooding can also affect roads and trails.
+            limited on the plateau, sudden desert flooding can also affect roads and trails.
           </li>
           <li>
             <strong>Facilities:</strong> The eastern visitor complex has parking, restrooms, food
@@ -449,7 +449,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
           </div>
         </dl>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Closed January–April. November–December shows are weather-dependent; confirm availability
+          Closed January–April. November–December shows are weather-dependent, confirm availability
           and the starting time for your date.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
@@ -492,7 +492,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="font-serif text-xl font-semibold">Masada West - Road 3199</h3>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
-            Roman Ramp Trail, west campground and night show. Approach from Arad; there is{" "}
+            Roman Ramp Trail, west campground and night show. Approach from Arad, there is{" "}
             <strong>no direct road connection</strong> to the eastern entrance.
           </p>
           <a
@@ -676,7 +676,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         After the Jewish revolt against Rome began in 66 CE, rebels occupied the mountaintop. Roman
         forces eventually laid siege to Masada, building a ring of camps and a ramp against the
         western side. The events of the final siege are known largely from the first-century
-        historian Josephus; not every part of his account can be independently verified
+        historian Josephus, not every part of his account can be independently verified
         archaeologically.
       </p>
       <p>
@@ -896,7 +896,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
       note: "Differences between the eastern and western entrances.",
     },
   ],
-};
+},
 
 export function MasadaAttractionPage() {
   return <AttractionDestinationPage content={masadaDestinationContent} />;
