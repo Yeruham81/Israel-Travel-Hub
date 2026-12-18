@@ -160,7 +160,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           entrances.
         </p>
         <p>
-          Keep your distance from the animals and store food securely, feeding wildlife harms the
+          Keep your distance from the animals and store food securely; feeding wildlife harms the
           reserve's ecosystem.
         </p>
       </AttractionHighlight>
@@ -694,7 +694,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Ein Gedi wheelchair accessible?",
-      a: "The Nahal David entrance area has accessible features, and the ancient synagogue and its mosaic floor are accessible. Confirm the exact open section before arriving; natural canyon trails are generally not wheelchair accessible.",
+      a: "The Nahal David entrance area has accessible features, and the ancient synagogue and its mosaic floor are accessible. Confirm the exact open section before arriving, natural canyon trails are generally not wheelchair accessible.",
     },
     {
       q: "Can I swim in the Dead Sea at Ein Gedi?",
@@ -785,8 +785,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     { label: "Nature and Parks Authority - Nahal Arugot", url: official.arugot },
     { label: "Nature and Parks Authority - Ein Gedi Antiquities", url: official.antiquities },
   ],
-},
+};
 
 export function EinGediAttractionPage() {
-  return <AttractionDestinationPage content={einGediDestinationContent} />,
+  return <AttractionDestinationPage content={einGediDestinationContent} />;
 }
