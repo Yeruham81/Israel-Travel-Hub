@@ -420,7 +420,7 @@ export const mountZionDestinationContent: AttractionDestinationContent = {
             >
               sanctuary’s approach via Hebron Road
             </a>
-            . A separate pickup can make a longer visit easier;{" "}
+            . A separate pickup can make a longer visit easier.{" "}
             <a href="#contact" className={inlineLink}>
               tell me your plans
             </a>
