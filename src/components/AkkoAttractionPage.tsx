@@ -950,7 +950,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin near the Visitors Center, browse the Old Market and continue towards the harbour.
           This outdoor route avoids several underground attractions and lets you stop for breaks.
-          Expect uneven stone paving and some slopes, contact the{" "}
+          Expect uneven stone paving and some slopes; contact the{" "}
           <a
             href={official.accessibility}
             target="_blank"
@@ -1234,8 +1234,8 @@ export const akkoDestinationContent: AttractionDestinationContent = {
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
   ],
-},
+};
 
 export function AkkoAttractionPage() {
-  return <AttractionDestinationPage content={akkoDestinationContent} />,
+  return <AttractionDestinationPage content={akkoDestinationContent} />;
 }
