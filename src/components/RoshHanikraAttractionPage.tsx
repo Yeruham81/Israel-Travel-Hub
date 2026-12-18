@@ -8,18 +8,18 @@ import {
   AttractionDestinationPage,
   AttractionHighlight,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { roshHanikraSite } from "@/data/roshHanikraSite";
 import haifaPhoto from "@/assets/haifa/panorama.webp";
 import akkoPhoto from "@/assets/shore-excursions/akko-port.jpg";
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Rosh%20Hanikra%20Grottoes%2C%20Israel&hl=en&z=14&t=m&output=embed";
+  "https://maps.google.com/maps?q=Rosh%20Hanikra%20Grottoes%2C%20Israel&hl=en&z=14&t=m&output=embed",
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Rosh%20Hanikra%20Grottoes%2C%20Israel&hl=en";
+  "https://www.google.com/maps/search/?api=1&query=Rosh%20Hanikra%20Grottoes%2C%20Israel&hl=en",
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Rosh%20Hanikra%20Grottoes%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Rosh%20Hanikra%20Grottoes%2C%20Israel&travelmode=driving",
 
 export const roshHanikraDestinationContent: AttractionDestinationContent = {
   path: "/attractions/rosh-hanikra/",
@@ -234,7 +234,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
             >
               combined ticket with Old Akko
             </a>
-            . Akko entry can be used separately within seven days of purchase; Rosh Hanikra
+            . Akko entry can be used separately within seven days of purchase, Rosh Hanikra
             admission is for the selected visit day.
           </p>
           <p className="mt-3 text-sm">
@@ -440,7 +440,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
       <p>
         During the Second World War, military engineers carved railway tunnels through the cliffs
         for the <strong>Haifa–Beirut–Tripoli railway</strong>. The line connected ports and military
-        routes along the eastern Mediterranean; the connection across the border was interrupted in
+        routes along the eastern Mediterranean, the connection across the border was interrupted in
         the events surrounding 1948.
       </p>
       <p>
@@ -477,7 +477,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
               Explore northern coastal tours
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Compare Akko and Haifa itineraries; check which ones also visit Rosh Hanikra.
+              Compare Akko and Haifa itineraries, check which ones also visit Rosh Hanikra.
             </p>
             <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
               Explore tours <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -646,7 +646,7 @@ export const roshHanikraDestinationContent: AttractionDestinationContent = {
       note: "Background on the railway tunnels and their wartime construction.",
     },
   ],
-};
+},
 
 export function RoshHanikraAttractionPage() {
   return <AttractionDestinationPage content={roshHanikraDestinationContent} />;
