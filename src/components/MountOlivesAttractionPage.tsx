@@ -5,7 +5,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { mountOlivesEditorialUpdate } from "@/data/mountOlivesRevision";
 import { mountOlivesSite } from "@/data/mountOlivesSite";
 import guidedTourPhoto from "@/assets/home/guided-tour-card.webp";
@@ -16,15 +16,15 @@ import { CuratedPartnerTourCard } from "@/components/CuratedPartnerTourCard";
 const official = mountOlivesSite.official;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const viewpointDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Seven%20Arches%20Hotel%20Mount%20of%20Olives%20Jerusalem&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Seven%20Arches%20Hotel%20Mount%20of%20Olives%20Jerusalem&travelmode=driving";
 const gethsemaneDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20All%20Nations%20Gethsemane%20Jerusalem&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20All%20Nations%20Gethsemane%20Jerusalem&travelmode=driving";
 const lionGateWalk =
-  "https://www.google.com/maps/dir/?api=1&origin=Church%20of%20All%20Nations%20Gethsemane%20Jerusalem&destination=Lions%20Gate%20Jerusalem&travelmode=walking",
+  "https://www.google.com/maps/dir/?api=1&origin=Church%20of%20All%20Nations%20Gethsemane%20Jerusalem&destination=Lions%20Gate%20Jerusalem&travelmode=walking";
 const upperRidgeWalk =
-  "https://www.google.com/maps/dir/?api=1&origin=Pater%20Noster%20Church%20Jerusalem&destination=Seven%20Arches%20Hotel%20Mount%20of%20Olives%20Jerusalem&travelmode=walking",
+  "https://www.google.com/maps/dir/?api=1&origin=Pater%20Noster%20Church%20Jerusalem&destination=Seven%20Arches%20Hotel%20Mount%20of%20Olives%20Jerusalem&travelmode=walking";
 const downhillWalk =
-  "https://www.google.com/maps/dir/?api=1&origin=Seven%20Arches%20Hotel%20Mount%20of%20Olives%20Jerusalem&destination=Church%20of%20All%20Nations%20Gethsemane%20Jerusalem&travelmode=walking",
+  "https://www.google.com/maps/dir/?api=1&origin=Seven%20Arches%20Hotel%20Mount%20of%20Olives%20Jerusalem&destination=Church%20of%20All%20Nations%20Gethsemane%20Jerusalem&travelmode=walking";
 const walkingLinks = [
   {
     title: "Pater Noster to Seven Arches",
@@ -41,7 +41,7 @@ const walkingLinks = [
     url: lionGateWalk,
     description: "Continue into the Old City on foot",
   },
-],
+];
 
 const mountOlivesTours = [
   {
@@ -98,7 +98,7 @@ const mountOlivesTours = [
     sourceUrl: "https://www.viator.com/tours/Jerusalem/jerusalem-daily-tour/d921-208675P3",
     href: "https://viator.tpk.lv/YV4HrN5E",
   },
-] as const,
+] as const;
 
 export const mountOlivesDestinationContent: AttractionDestinationContent = {
   path: "/attractions/mount-of-olives/",
@@ -205,7 +205,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       <p>
         The open-air panoramic viewpoint is free. The churches, monasteries and pilgrimage sites
         below follow separate schedules, and Pater Noster and the Chapel of the Ascension charge
-        their own entrance fees. Opening hours can change during religious services and holidays,
+        their own entrance fees. Opening hours can change during religious services and holidays;
         check before visiting.
       </p>
       <div
@@ -255,7 +255,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       </div>
       <p className="text-sm leading-relaxed">
         <strong>Pater Noster:</strong> The table lists the published temporary visiting schedule.
-        The standard timetable also mentions Saturday, confirm its actual opening day with the{" "}
+        The standard timetable also mentions Saturday; confirm its actual opening day with the{" "}
         <a
           href={official.churchHours}
           target="_blank"
@@ -309,7 +309,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
               City of David cemetery mapping system
             </a>{" "}
             to locate particular graves and approaches. Guided cemetery tours for organised groups
-            require booking at least eight working days ahead, the{" "}
+            require booking at least eight working days ahead; the{" "}
             <a
               href={official.cemetery}
               target="_blank"
@@ -404,7 +404,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
           <p className="mt-2 text-sm leading-relaxed">
             A taxi to Seven Arches avoids climbing up from the Kidron Valley. If you plan to walk
             downhill, arrange pickup near Gethsemane. For a visit without the steep downhill walk, I
-            can help arrange separate drop-offs at the viewpoint and near Gethsemane,{" "}
+            can help arrange separate drop-offs at the viewpoint and near Gethsemane;{" "}
             <a href="#contact" className={inlineLink}>
               send me your preferred date and pickup location
             </a>
@@ -441,7 +441,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
           <p className="text-xs font-bold uppercase tracking-wide text-primary">Around 2–3 hours</p>
           <h3 className="mt-2 text-lg font-semibold">The classic downhill walk</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Start at the lookout, walk past Dominus Flevit and finish at Gethsemane, continue to
+            Start at the lookout, walk past Dominus Flevit and finish at Gethsemane. Continue to
             Lion's Gate if time allows.
           </p>
         </article>
@@ -720,7 +720,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       url: mountOlivesTours[2].sourceUrl,
     },
   ],
-},
+};
 
 export function MountOlivesAttractionPage() {
   return <AttractionDestinationPage content={mountOlivesDestinationContent} />;
