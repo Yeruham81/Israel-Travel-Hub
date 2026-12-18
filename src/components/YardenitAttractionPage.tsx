@@ -46,7 +46,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
       icon: "duration",
       label: "Time needed",
       value: "30–60 minutes",
-      note: "For a riverside visit; allow longer for baptism",
+      note: "For a riverside visit, allow longer for baptism",
     },
     {
       icon: "admission",
@@ -154,7 +154,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           </p>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
             A special white baptism robe is required and can be rented or purchased on site. Other
-            clothing may be worn underneath; swimwear alone is not permitted in the baptism water.
+            clothing may be worn underneath, swimwear alone is not permitted in the baptism water.
           </p>
           <a
             href={yardenitSite.sources.faq}
@@ -437,7 +437,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
   faqs: [
     {
       q: "Is entry to Yardenit free?",
-      a: "Yes. Entry and the baptism ceremony itself are free; white robes and some facilities cost extra.",
+      a: "Yes. Entry and the baptism ceremony itself are free, white robes and some facilities cost extra.",
     },
     {
       q: "Do I need to book a baptism in advance?",
@@ -445,7 +445,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is there a priest at Yardenit?",
-      a: "There is no resident priest; Yardenit can provide local clergy contacts on request.",
+      a: "There is no resident priest, Yardenit can provide local clergy contacts on request.",
     },
     {
       q: "What should I wear for a baptism?",
@@ -558,7 +558,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
     {
       label: "Yardenit — contact and visiting arrangements",
       url: yardenitSite.sources.contact,
-      note: "Phone, email and visitor information; confirm hours directly.",
+      note: "Phone, email and visitor information, confirm hours directly.",
     },
   ],
 };
