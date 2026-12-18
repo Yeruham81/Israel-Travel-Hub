@@ -154,7 +154,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
       >
         <p>
           The hilltop square sits beside galleries, historic lanes and sea-facing viewpoints. The
-          Visitors Center beneath it has presented Jaffa's archaeological history; check the{" "}
+          Visitors Center beneath it has presented Jaffa's archaeological history, check the{" "}
           <a
             href={official.oldJaffa}
             target="_blank"
@@ -444,7 +444,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
         >
           official Old Jaffa walking map (Hebrew PDF)
         </a>
-        ; the city also offers a{" "}
+        , the city also offers a{" "}
         <a
           href={official.municipalWalkingMap}
           target="_blank"
@@ -539,7 +539,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 Jaffa Flea Market
               </th>
               <td className="px-3 py-3 align-top">
-                Sun–Thu 09:00–17:00; Fri 09:00–14:00; stalls closed Saturday
+                Sun–Thu 09:00–17:00, Fri 09:00–14:00, stalls closed Saturday
               </td>
               <td className="px-3 py-3 align-top">Free to browse</td>
               <td className="px-3 py-3 align-top">
@@ -551,7 +551,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 >
                   Market information
                 </a>
-                ; cafés may differ
+                , cafés may differ
               </td>
             </tr>
             <tr className="border-b">
@@ -581,7 +581,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
               >
                 Ilana Goor Museum
               </th>
-              <td className="px-3 py-3 align-top">Sun–Thu & Sat 10:00–16:00; Fri 10:00–14:00</td>
+              <td className="px-3 py-3 align-top">Sun–Thu & Sat 10:00–16:00, Fri 10:00–14:00</td>
               <td className="px-3 py-3 align-top">₪45 adult</td>
               <td className="px-3 py-3 align-top">
                 <a
@@ -642,7 +642,7 @@ export const jaffaDestinationContent: AttractionDestinationContent = {
                 Jaffa tourist information center
               </th>
               <td className="px-3 py-3 align-top">
-                Sun–Thu 09:00–17:30; Fri 09:00–16:00; Sat 10:00–16:00
+                Sun–Thu 09:00–17:30, Fri 09:00–16:00, Sat 10:00–16:00
               </td>
               <td className="px-3 py-3 align-top">Free visitor information</td>
               <td className="px-3 py-3 align-top">
