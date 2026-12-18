@@ -636,7 +636,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             See the main Bahá’í Gardens card above for entrances, admission and booking details.
-            Access hours vary by area; use the{" "}
+            Access hours vary by area, use the{" "}
             <a
               className={inlineLink}
               href={official.bahai}
@@ -742,7 +742,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             <p className="mt-2 text-sm leading-relaxed">
               Haifa's underground Carmelit connects Downtown (Paris Square) with Carmel Center via
               several hillside stops. It is especially useful when combining the Lower City with
-              Louis Promenade. Service does not operate through Shabbat itself; consult{" "}
+              Louis Promenade. Service does not operate through Shabbat itself, consult{" "}
               <a
                 href={official.carmelit}
                 className={inlineLink}
