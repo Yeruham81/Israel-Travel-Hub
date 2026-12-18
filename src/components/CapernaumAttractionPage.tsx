@@ -67,7 +67,7 @@ const visitorAreas = [
     source: "Parks Authority — official visitor hours",
     url: visitSources.parkHebrew,
   },
-] as const;
+] as const,
 
 /** Map shown in English, zoomed out enough to show Capernaum's place beside the Sea of Galilee.
  * The classic Google Maps iframe supports language selection without a project API key. */
@@ -353,7 +353,7 @@ const page: AttractionDestinationContent = {
               >
                 {capernaumSite.franciscan.phone}
               </a>
-              ; national park{" "}
+              , national park{" "}
               <a
                 href={`tel:${capernaumSite.park.phoneHref}`}
                 className="inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4"
@@ -371,7 +371,7 @@ const page: AttractionDestinationContent = {
           <strong>Clothing:</strong> Choose respectful dress for churches and sacred spaces.
         </li>
         <li>
-          <strong>Comfort:</strong> Wear shoes suitable for uneven stones; bring drinking water and
+          <strong>Comfort:</strong> Wear shoes suitable for uneven stones, bring drinking water and
           sun protection.
         </li>
         <li>
@@ -554,7 +554,7 @@ const page: AttractionDestinationContent = {
         <strong>A relaxing break by the lake.</strong> The national park's shaded seating areas
         offer a pleasant spot for a short break overlooking the Sea of Galilee. Bring a light snack
         before continuing to Tabgha or the Mount of Beatitudes. Swimming and lighting fires are
-        prohibited in the national park; please take your litter with you.
+        prohibited in the national park, please take your litter with you.
       </AttractionPracticalTip>
     </div>
   ),
@@ -649,7 +649,7 @@ const page: AttractionDestinationContent = {
     },
     {
       q: "Can I combine Capernaum with Nazareth in one day?",
-      a: "Yes, if you have a vehicle or suitable prearranged tour. Capernaum combines naturally with Tabgha and the Mount of Beatitudes; Allow extra time for the drive to Nazareth and sightseeing there.",
+      a: "Yes, if you have a vehicle or suitable prearranged tour. Capernaum combines naturally with Tabgha and the Mount of Beatitudes. Allow extra time for the drive to Nazareth and sightseeing there.",
     },
     {
       q: "Is a public bus a convenient way to visit?",
@@ -757,10 +757,10 @@ const page: AttractionDestinationContent = {
       note: "Separate visitor area, marine terminal, accessibility information, navigation and park rules.",
     },
   ],
-};
+},
 
 export function CapernaumAttractionPage() {
-  return <AttractionDestinationPage content={page} />;
+  return <AttractionDestinationPage content={page} />,
 }
 
-export { page as capernaumDestinationContent };
+export { page as capernaumDestinationContent },
