@@ -54,9 +54,9 @@ export const northernAttractions: Record<string, Attraction> = {
       },
     ],
     arrival: [
-      "Tiberias is reached by intercity buses from major hubs; lakeside sites can be harder to reach independently.",
+      "Tiberias is reached by intercity buses from major hubs, lakeside sites can be harder to reach independently.",
       "Allow significant time to get between shores, especially without a car.",
-      "A private driver may be worthwhile for multiple small sites; confirm the itinerary and return timing.",
+      "A private driver may be worthwhile for multiple small sites, confirm the itinerary and return timing.",
     ],
     planning: [
       "Respect religious services, and verify closures and opening times on official sites.",
@@ -94,7 +94,7 @@ export const northernAttractions: Record<string, Attraction> = {
         name: "Hospitaller Halls and citadel",
         description:
           "Underground Crusader-era ceremonial and service halls reveal the scale of Akko's medieval history.",
-        tip: "Check touring routes and opening times; ticket bundles can change.",
+        tip: "Check touring routes and opening times, ticket bundles can change.",
       },
       {
         name: "Templar Tunnel",
@@ -106,7 +106,7 @@ export const northernAttractions: Record<string, Attraction> = {
         name: "Old market and lanes",
         description:
           "A busy mix of food stalls, shops, religious buildings and residential alleys creates the atmosphere of a living historic city.",
-        tip: "Visit respectfully; private homes and courtyards are not tourist exhibits.",
+        tip: "Visit respectfully, private homes and courtyards are not tourist exhibits.",
       },
       {
         name: "Ottoman Khan, walls and harbour",
@@ -118,7 +118,7 @@ export const northernAttractions: Record<string, Attraction> = {
     arrival: [
       "Akko has a train station outside the old town, followed by a local bus, taxi or a walk.",
       "A visit from Haifa can be relatively straightforward by rail, though Shabbat services are restricted.",
-      "Old Town lanes are mostly explored on foot; arrange a road-accessible drop-off.",
+      "Old Town lanes are mostly explored on foot, arrange a road-accessible drop-off.",
     ],
     planning: [
       "Check official attraction ticket combinations and any required reservation.",
@@ -197,7 +197,7 @@ export const northernAttractions: Record<string, Attraction> = {
       {
         name: "Mount Carmel and city overlooks",
         description: "Higher districts provide expansive views of the bay and port.",
-        tip: "The hill can be steep; use transport between upper and lower stops.",
+        tip: "The hill can be steep, use transport between upper and lower stops.",
       },
       {
         name: "Bat Galim and the coast",
@@ -218,7 +218,7 @@ export const northernAttractions: Record<string, Attraction> = {
       "If arriving on a cruise, verify the passenger terminal and security gate before making plans.",
     ],
     planning: [
-      "Check official Bahá’í Gardens access procedures; the full terrace route is not an unrestricted public walkway.",
+      "Check official Bahá’í Gardens access procedures, the full terrace route is not an unrestricted public walkway.",
       "Allow additional journey time between steep neighborhoods.",
       "Observe religious-site clothing and photography guidance.",
       "A combination of hillside gardens and coast works better than many museum stops in one afternoon.",
@@ -226,7 +226,7 @@ export const northernAttractions: Record<string, Attraction> = {
     faqs: [
       {
         q: "Can I walk through all Bahá’í Garden terraces?",
-        a: "Only designated areas and authorised guided routes may be open; see the official Gardens visit guidance.",
+        a: "Only designated areas and authorised guided routes may be open, see the official Gardens visit guidance.",
       },
       {
         q: "What is the best train stop for downtown Haifa?",
