@@ -372,7 +372,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow signs for Caesarea National Park from the coastal road. For the theater start
-              at the southern entrance; for the harbor visitors' center, use the northern entrance.{" "}
+              at the southern entrance, for the harbor visitors' center, use the northern entrance.{" "}
               <Link to="/car-rental/" className={inlineLink}>
                 A rental car
               </Link>{" "}
