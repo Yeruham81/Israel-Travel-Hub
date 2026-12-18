@@ -8,17 +8,17 @@ import {
   AttractionDestinationPage,
   AttractionHighlight,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { telMegiddoSite } from "@/data/telMegiddoSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Tel%20Megiddo%20National%20Park%2C%20Road%2066%2C%20Israel&hl=en&z=15&t=m&output=embed",
+  "https://maps.google.com/maps?q=Tel%20Megiddo%20National%20Park%2C%20Road%2066%2C%20Israel&hl=en&z=15&t=m&output=embed";
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Tel%20Megiddo%20National%20Park%2C%20Israel&hl=en",
+  "https://www.google.com/maps/search/?api=1&query=Tel%20Megiddo%20National%20Park%2C%20Israel&hl=en";
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Tel%20Megiddo%20National%20Park%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Tel%20Megiddo%20National%20Park%2C%20Israel&travelmode=driving";
 
 export const telMegiddoDestinationContent: AttractionDestinationContent = {
   path: "/attractions/tel-megiddo/",
@@ -665,7 +665,7 @@ export const telMegiddoDestinationContent: AttractionDestinationContent = {
       note: "Explanation of the underground engineering and the site's visitor route.",
     },
   ],
-},
+};
 
 export function TelMegiddoAttractionPage() {
   return <AttractionDestinationPage content={telMegiddoDestinationContent} />;
