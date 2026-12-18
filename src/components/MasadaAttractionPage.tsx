@@ -492,7 +492,7 @@ export const masadaDestinationContent: AttractionDestinationContent = {
         <article className="rounded-xl border bg-card p-4">
           <h3 className="font-serif text-xl font-semibold">Masada West - Road 3199</h3>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
-            Roman Ramp Trail, west campground and night show. Approach from Arad; there is{" "}
+            Roman Ramp Trail, west campground and night show. Approach from Arad, there is{" "}
             <strong>no direct road connection</strong> to the eastern entrance.
           </p>
           <a
