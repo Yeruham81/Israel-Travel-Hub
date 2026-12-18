@@ -52,7 +52,7 @@ const points = [
   {
     id: "gallicantu",
     name: "St Peter in Gallicantu",
-    note: "Lower hillside; approach from Hebron Road",
+    note: "Lower hillside, approach from Hebron Road",
     area: "lower",
     query: "Saint Peter in Gallicantu Jerusalem Israel",
     lat: 31.77139,
