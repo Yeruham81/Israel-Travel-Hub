@@ -768,8 +768,8 @@ export function TelAvivBeachesGuide() {
               <div className="p-4">
                 <h3 className="text-lg font-semibold">Palmahim Beach</h3>
                 <p className="mt-2 text-sm leading-relaxed">
-                  A protected natural shoreline south of the city. Pedestrian access is free;
-                  vehicles may incur entry or parking charges, and swimming arrangements follow park
+                  A protected natural shoreline south of the city. Pedestrian access is free.
+                  Vehicles may incur entry or parking charges, and swimming arrangements follow park
                   notices.
                 </p>
                 <p className="mt-4 text-xs">

@@ -1308,7 +1308,7 @@ export const tourCategories: TourCategory[] = [
     faqs: [
       {
         q: "Do all tours on this page visit Bethlehem, Jericho and Qasr al-Yahud?",
-        a: "Some focus on Bethlehem; others combine it with Jericho and Qasr al-Yahud. Check which sites your chosen tour visits before booking.",
+        a: "Some focus on Bethlehem, while others combine it with Jericho and Qasr al-Yahud. Check which sites your chosen tour visits before booking.",
       },
       {
         q: "Which Jordan River baptismal site is relevant to these itineraries?",
@@ -1377,7 +1377,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "What is the difference between a private guided tour and a private driver?",
-        a: "An externally listed private guided tour includes the guiding described in that product. My own private car-and-driver service provides transport and an itinerary agreed with you; licensed guiding, admission fees and meals are separate.",
+        a: "An externally listed private guided tour includes the guiding described in that product. My own private car-and-driver service provides transport and an itinerary agreed with you. Licensed guiding, admission fees and meals are separate.",
       },
       {
         q: "Can I see Nazareth and the Sea of Galilee in one day?",
@@ -1422,7 +1422,7 @@ export const tourCategories: TourCategory[] = [
     faqs: [
       {
         q: "Can I depart from Jerusalem as well as Tel Aviv?",
-        a: "Yes. The catalog lists options from both cities. Journeys from Jerusalem are normally longer; select the correct departure and verify the meeting point, pickup arrangements and duration on the booking page.",
+        a: "Yes. The catalog lists options from both cities. Journeys from Jerusalem are normally longer. Select the correct departure and verify the meeting point, pickup arrangements and duration on the booking page.",
       },
       {
         q: "Do all tours visit Caesarea, Haifa and Akko?",
@@ -1442,7 +1442,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "How does a private driver differ from a private guided tour?",
-        a: "Private guided tours include the guiding services described by the tour operator. My private driving service covers transport and agreed stops; a licensed guide, attraction tickets and meals are separate unless specifically included in the quote.",
+        a: "Private guided tours include the guiding services described by the tour operator. My private driving service covers transport and agreed stops. A licensed guide, attraction tickets and meals are separate unless specifically included in the quote.",
       },
       {
         q: "Can I use these tours when arriving by cruise ship?",
@@ -1503,7 +1503,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "Are these the same as Masada and Dead Sea tours?",
-        a: "No. This category focuses on Mitzpe Ramon and Makhtesh Ramon in the central Negev; Masada and Dead Sea day tours appear in their own category.",
+        a: "No. This category focuses on Mitzpe Ramon and Makhtesh Ramon in the central Negev. Masada and Dead Sea day tours appear in their own category.",
       },
     ],
     reading: ["masada", "deadSea", "eilat", "tips"],
@@ -1550,7 +1550,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "Can I depart from Jerusalem or Tel Aviv?",
-        a: "Yes. Several tours list pickup from those cities; others meet locally in northern Israel. Check each booking page for the actual departure and return plan.",
+        a: "Yes. Several tours list pickup from those cities, while others meet locally in northern Israel. Check each booking page for the actual departure and return plan.",
       },
       {
         q: "Are Mount Bental and Katzrin included on every tour?",
@@ -1607,7 +1607,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         q: "Do market tastings count as a full meal?",
-        a: "Some tours provide several substantial samples; others combine small tastes with sightseeing. Check the inclusions, drinks and expected food quantities before booking.",
+        a: "Some tours provide several substantial samples, while others combine small tastes with sightseeing. Check the inclusions, drinks and expected food quantities before booking.",
       },
       {
         q: "Are there vegetarian, vegan or kosher options?",
@@ -1725,7 +1725,7 @@ export const toursHubDescription =
 export const toursHubFaqs = [
   {
     q: "What's the difference between a guided tour and a private driver?",
-    a: "Guided tours include the services of a guide as described in the itinerary. My private driver service provides transportation and agreed stops; licensed guiding is a separate service to arrange if needed.",
+    a: "Guided tours include the services of a guide as described in the itinerary. My private driver service provides transportation and agreed stops. Licensed guiding is a separate service to arrange if needed.",
   },
   {
     q: "Where do tours start, and is hotel pickup included?",

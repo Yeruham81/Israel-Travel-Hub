@@ -77,7 +77,7 @@ export const rentalCostRows = [
   [
     "Taxes and cancellation",
     "Applicable taxes and cancellation policy",
-    "Keep your entry permit; confirm any tourist VAT exemption and the refund method.",
+    "Keep your entry permit. Confirm any tourist VAT exemption and the refund method.",
   ],
 ];
 
@@ -85,7 +85,7 @@ export const rentalChecklists = {
   collect: [
     "Bring the booking voucher, original driving licence, passport, entry permit and the required payment card.",
     "Confirm the return location, agreed time, fuel level, mileage allowance and deposit.",
-    "Photograph the bodywork, wheels, glass and interior; have existing damage recorded before leaving.",
+    "Photograph the bodywork, wheels, glass and interior, and have existing damage recorded before leaving.",
     "Check the fuel type, lights, air conditioning, child seats and room for all your bags.",
     "Save the supplier’s roadside-assistance number and your rental documents.",
   ],
@@ -109,7 +109,7 @@ export const carRentalFaqs = [
   },
   {
     q: "Do I need an international driving permit?",
-    a: "Check the selected supplier’s rules for your original licence. Hertz Israel requires an international permit when the licence uses a non-Latin script; Eldan asks for one when the licence is not in English. Bring the original licence alongside any required permit.",
+    a: "Check the selected supplier’s rules for your original licence. Hertz Israel requires an international permit when the licence uses a non-Latin script. Eldan asks for one when the licence is not in English. Bring the original licence alongside any required permit.",
   },
   {
     q: "Can I use a debit card for the deposit?",
@@ -125,7 +125,7 @@ export const carRentalFaqs = [
   },
   {
     q: "Can I drive the rental car to Bethlehem or across a border?",
-    a: "Have the supplier confirm permitted territory and insurance cover for your complete route. Hertz Israel’s contract excludes Area A, including Bethlehem. For a Bethlehem visit, plan a suitable tour or separately arranged transport; arrange cross-border travel separately with the relevant operators.",
+    a: "Have the supplier confirm permitted territory and insurance cover for your complete route. Hertz Israel’s contract excludes Area A, including Bethlehem. For a Bethlehem visit, plan a suitable tour or separately arranged transport. Arrange cross-border travel separately with the relevant operators.",
   },
   {
     q: "Can I return the car in another Israeli city?",
@@ -148,7 +148,7 @@ export const carRentalSources: SourceReference[] = [
     title: "Rental documents, driver requirements and charges",
     url: "https://www.hertz.co.il/en/GoodToKnow/InfoIsrael/.aspx",
     checkedAt: CAR_RENTAL_UPDATED,
-    note: "Supplier-specific licence, payment-card, entry-permit and tourist VAT requirements; check the conditions of your chosen offer.",
+    note: "Supplier-specific licence, payment-card, entry-permit and tourist VAT requirements. Check the conditions of your chosen offer.",
   },
   {
     id: "car-rental-eldan-terms",
@@ -172,7 +172,7 @@ export const carRentalSources: SourceReference[] = [
     title: "Understanding the security deposit",
     url: "https://www.discovercars.com/help/articles/picking-up-your-car/security-deposits/how-much-is-the-security-deposit",
     checkedAt: CAR_RENTAL_UPDATED,
-    note: "Deposit amounts vary by supplier and vehicle; the selected Rental Conditions specify the payment-card requirements.",
+    note: "Deposit amounts vary by supplier and vehicle. The selected Rental Conditions specify the payment-card requirements.",
   },
   {
     id: "car-rental-discover-cover",
@@ -180,7 +180,7 @@ export const carRentalSources: SourceReference[] = [
     title: "Full Coverage and the supplier’s deposit",
     url: "https://www.discovercars.com/help/articles/protection-coverage/discovercars-full-coverage/do-i-need-to-leave-a-security-deposit-if-i-purchase-full-coverage-online",
     checkedAt: CAR_RENTAL_UPDATED,
-    note: "Full Coverage reimburses eligible charges under its terms; the supplier’s deposit and contract remain applicable.",
+    note: "Full Coverage reimburses eligible charges under its terms. The supplier’s deposit and contract remain applicable.",
   },
   {
     id: "car-rental-road6",

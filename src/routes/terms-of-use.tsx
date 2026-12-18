@@ -49,7 +49,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Pressing a form's Send button submits your details directly through the website for email
-          delivery. Wait for the on-page confirmation; if sending is unavailable or cannot be
+          delivery. Wait for the on-page confirmation. If sending is unavailable or cannot be
           confirmed, the form displays an error. Submitting an inquiry or receiving an automatic
           acknowledgement does not confirm a booking. All bookings require separate confirmation.
         </p>
@@ -121,14 +121,14 @@ const sections: LegalSection[] = [
           <a href={`mailto:${airportTransferContact.email}?subject=Booking%20cancellation`}>
             email a cancellation request
           </a>{" "}
-          with your name and booking or journey details. You must send the email; preparing a
+          with your name and booking or journey details. You must send the email. Preparing a
           message on this site does not deliver it. Keep a copy and ask for an acknowledgement. Lack
           of a reply does not by itself invalidate a cancellation notice given in time. This contact
           option does not restrict any other cancellation method available to you by law.
         </p>
         <p>
           Please notify me promptly of any changes to your flight, cruise schedule or itinerary. A
-          requested change depends on availability and may require a revised quote; it is not
+          requested change depends on availability and may require a revised quote. It is not
           automatically agreed by sending a message. Ask about the effect on timing, price and any
           deposit before accepting the change.
         </p>
@@ -199,7 +199,7 @@ const sections: LegalSection[] = [
         <p>
           Information about my own transport prices, reviews or cancellation terms should not be
           assumed to apply to a different operator. I remain responsible for my own statements and
-          legal obligations; describing another business as independent does not remove obligations
+          legal obligations. Describing another business as independent does not remove obligations
           the law places on me.
         </p>
       </>
@@ -218,7 +218,7 @@ const sections: LegalSection[] = [
         <p>
           A commercial placement does not promise the lowest price, availability, a particular
           result or independent endorsement. Confirm the actual offer with the identified provider.
-          An advertisement or widget may load resources from an outside provider before you click;
+          An advertisement or widget may load resources from an outside provider before you click.
           the{" "}
           <Link to="/privacy-policy/" hash="analytics-advertising">
             Privacy Policy
@@ -248,7 +248,7 @@ const sections: LegalSection[] = [
         <p>
           Check the appropriate official authority or operator for your date and circumstances. A
           guide does not replace personalized legal, medical, immigration or other professional
-          advice. Hotel shortlists are editorial selections; they are not claims that I have
+          advice. Hotel shortlists are editorial selections, not claims that I have
           personally stayed at every property. Tell me if you find an error so it can be reviewed.
         </p>
       </>
@@ -309,13 +309,13 @@ const sections: LegalSection[] = [
         <p>
           Israeli law applies to these website terms, subject to mandatory protections or
           jurisdiction rules that may apply to you. Disputes may be brought before a court with
-          lawful jurisdiction; these terms do not require you to waive a forum or remedy that the
+          lawful jurisdiction. These terms do not require you to waive a forum or remedy that the
           law guarantees.
         </p>
         <p>
           The date at the top of this page identifies the current version of these terms. Updates
           address future use and new features. Updating a web page does not by itself
-          retrospectively change the price or conditions of an already confirmed booking; any change
+          retrospectively change the price or conditions of an already confirmed booking. Any change
           must have a valid contractual or legal basis.
         </p>
         <p>
