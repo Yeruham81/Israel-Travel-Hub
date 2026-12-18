@@ -63,10 +63,10 @@ const visitorAreas = [
     source: "Primacy visitor hours (CIC)",
     sourceUrl: tabghaSite.sources.primacyHours,
   },
-] as const,
+] as const;
 
 const phoneLinkClass =
-  "inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4",
+  "inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4";
 
 export const tabghaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/tabgha/",
@@ -100,13 +100,13 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Multiplication church",
       value: tabghaSite.multiplication.hours,
-      note: "Monday–Saturday; Sunday worship only",
+      note: "Monday–Saturday. Sunday worship only",
     },
     {
       icon: "hours",
       label: "Primacy church",
       value: tabghaSite.primacy.hours,
-      note: "Daily; last entry " + tabghaSite.primacy.lastEntry,
+      note: "Daily, last entry " + tabghaSite.primacy.lastEntry,
     },
     {
       icon: "access",
@@ -226,7 +226,7 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         <strong>Start with the Church of the Multiplication.</strong> Its last visitor admission is
-        at 14:45, afterwards, continue to the Primacy chapel beside the lake. On Sundays, the
+        at 14:45; afterwards, continue to the Primacy chapel beside the lake. On Sundays, the
         Primacy chapel is the better choice for a sightseeing visit.
       </AttractionPracticalTip>
       <div
@@ -704,8 +704,8 @@ export const tabghaDestinationContent: AttractionDestinationContent = {
       note: "Custody report confirming the ramp was built, current access arrangements should be checked with the chapel.",
     },
   ],
-},
+};
 
 export function TabghaAttractionPage() {
-  return <AttractionDestinationPage content={tabghaDestinationContent} />,
+  return <AttractionDestinationPage content={tabghaDestinationContent} />;
 }
