@@ -353,7 +353,7 @@ const page: AttractionDestinationContent = {
               >
                 {capernaumSite.franciscan.phone}
               </a>
-              ; national park{" "}
+              , national park{" "}
               <a
                 href={`tel:${capernaumSite.park.phoneHref}`}
                 className="inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4"
