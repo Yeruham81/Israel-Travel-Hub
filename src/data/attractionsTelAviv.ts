@@ -25,7 +25,7 @@ export const telAvivAttractions: Record<string, Attraction> = {
         name: "St Peter's Church",
         description:
           "The landmark Franciscan church overlooks the harbour and reflects Jaffa's importance in Christian heritage.",
-        tip: "Check opening and service times; dress modestly.",
+        tip: "Check opening and service times, dress modestly.",
       },
       {
         name: "Jaffa Port",
@@ -43,13 +43,13 @@ export const telAvivAttractions: Record<string, Attraction> = {
         name: "Flea market neighborhood",
         description:
           "Vintage shops, stalls, small studios and cafés line the streets east of the old-town hill.",
-        tip: "Individual shop hours vary; weekend dining can differ from market trading.",
+        tip: "Individual shop hours vary, weekend dining can differ from market trading.",
       },
     ],
     arrival: [
       "Reach Jaffa by Red Line light rail, local bus or taxi from central Tel Aviv.",
       "The promenade provides an enjoyable, longer walk from southern Tel Aviv beach districts.",
-      "Use a road-accessible drop-off for private transport; the hilltop alleys remain pedestrian.",
+      "Use a road-accessible drop-off for private transport, the hilltop alleys remain pedestrian.",
     ],
     planning: [
       "Plan the historical hill, port and flea market as adjacent but distinct areas.",
