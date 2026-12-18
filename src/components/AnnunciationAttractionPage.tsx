@@ -58,7 +58,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Visitor hours",
       value: annunciationSite.hours.generalVisitors,
-      note: "Last entry " + annunciationSite.hours.lastEntry + "; check feast days",
+      note: "Last entry " + annunciationSite.hours.lastEntry + ", check feast days",
     },
     {
       icon: "highlights",
@@ -183,7 +183,7 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
             <strong>Sightseeing ends at 18:00.</strong> From{" "}
             <strong>{annunciationSite.hours.eveningPrayer}</strong>, the lower basilica is available
-            for <strong>silent prayer only</strong>; the upper basilica is closed and these are not
+            for <strong>silent prayer only</strong>, the upper basilica is closed and these are not
             additional tourist visiting hours. Services and major celebrations may change access.
           </p>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
@@ -675,8 +675,8 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       note: "Parish contact information and scheduled Masses.",
     },
   ],
-};
+},
 
 export function AnnunciationAttractionPage() {
-  return <AttractionDestinationPage content={annunciationDestinationContent} />;
+  return <AttractionDestinationPage content={annunciationDestinationContent} />,
 }
