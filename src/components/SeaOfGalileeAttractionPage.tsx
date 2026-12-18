@@ -10,7 +10,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { affiliateConfig } from "@/data/registry";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 const lakeHero = "/images/attractions/sea-of-galilee.webp";
@@ -34,7 +34,7 @@ const sources = {
   arbel: "https://en.parks.org.il/reserve-park/arbel-national-park-and-nature-reserve/",
   egged: "https://www.egged.co.il/",
   lakeAuthority: "https://ikinneret.org.il/",
-};
+},
 const maps = {
   tiberias: "https://www.google.com/maps/dir/?api=1&destination=Tiberias%2C%20Israel",
   tzemach:
@@ -44,7 +44,7 @@ const maps = {
   kursi:
     "https://www.google.com/maps/dir/?api=1&destination=Kursi%20Beach%2C%20Sea%20of%20Galilee%2C%20Israel",
   lake: "https://www.google.com/maps/search/?api=1&query=Sea%20of%20Galilee%2C%20Israel",
-};
+},
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 function External({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -52,7 +52,7 @@ function External({ href, children }: { href: string; children: ReactNode }) {
       {children}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
-  );
+  ),
 }
 
 export const seaOfGalileeSite = {
@@ -62,7 +62,7 @@ export const seaOfGalileeSite = {
   updatedAt: "2026-11-21",
   hero: { src: lakeHero, alt: "Blue waters of the Sea of Galilee with the surrounding hills" },
   sources,
-} as const;
+} as const,
 
 export const galileeTours = [
   {
@@ -92,7 +92,7 @@ export const galileeTours = [
     photo: { src: privateCard, alt: "Historic architecture in Tiberias near the Sea of Galilee" },
     departure: "Private tour · Tel Aviv",
   },
-] as const;
+] as const,
 
 export function SeaOfGalileeTourCards() {
   return (
@@ -133,10 +133,10 @@ export function SeaOfGalileeTourCards() {
               })
             }
           />
-        );
+        ),
       })}
     </div>
-  );
+  ),
 }
 
 /** A lakeside visitor guide, rather than a second list of the individual church pages. */
@@ -456,7 +456,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
               Continue to Tabgha and the Mount of Beatitudes, checking each site's opening hours.
             </li>
             <li>
-              Choose Magdala or a Tiberias waterfront stop if time permits; allow for the drive
+              Choose Magdala or a Tiberias waterfront stop if time permits, allow for the drive
               back.
             </li>
           </ol>
@@ -494,7 +494,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>Swim only at designated beaches while lifeguards are on duty.</li>
             <li>
-              Take water shoes for rocky lake edges; keep children within reach and follow lifeguard
+              Take water shoes for rocky lake edges, keep children within reach and follow lifeguard
               warnings.
             </li>
             <li>
@@ -551,7 +551,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
         <Link to="/attractions/tabgha/" className={inlineLink}>
           Tabgha
         </Link>{" "}
-        guides; the lake itself also rewards time simply spent enjoying the setting.
+        guides, the lake itself also rewards time simply spent enjoying the setting.
       </p>
     </div>
   ),
@@ -559,7 +559,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-3">
       <p>
         These existing Viator and GetYourGuide partner tours offer organised ways to explore parts
-        of the Galilee from Jerusalem or Tel Aviv. Tour itineraries vary; check whether your chosen
+        of the Galilee from Jerusalem or Tel Aviv. Tour itineraries vary, check whether your chosen
         tour includes a boat ride, swimming or a Jordan River baptism ceremony.
       </p>
       <SeaOfGalileeTourCards />
@@ -705,7 +705,7 @@ export const seaOfGalileeDestinationContent: AttractionDestinationContent = {
     { label: "Israel Nature and Parks Authority - Arbel National Park", url: sources.arbel },
     { label: "Egged - official bus and route planning", url: sources.egged },
   ],
-};
+},
 
 export function SeaOfGalileeAttractionPage() {
   return <AttractionDestinationPage content={seaOfGalileeDestinationContent} />;
