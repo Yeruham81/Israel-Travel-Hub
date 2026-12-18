@@ -9,17 +9,17 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { yardenitSite } from "@/data/yardenitSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Yardenit%20Baptismal%20Site%2C%20Kibbutz%20Kinneret%2C%20Israel&hl=en&z=15&t=m&output=embed";
+  "https://maps.google.com/maps?q=Yardenit%20Baptismal%20Site%2C%20Kibbutz%20Kinneret%2C%20Israel&hl=en&z=15&t=m&output=embed",
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Yardenit%20Baptismal%20Site%2C%20Kibbutz%20Kinneret%2C%20Israel&hl=en";
+  "https://www.google.com/maps/search/?api=1&query=Yardenit%20Baptismal%20Site%2C%20Kibbutz%20Kinneret%2C%20Israel&hl=en",
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Yardenit%20Baptismal%20Site%2C%20Kibbutz%20Kinneret%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Yardenit%20Baptismal%20Site%2C%20Kibbutz%20Kinneret%2C%20Israel&travelmode=driving",
 
 export const yardenitDestinationContent: AttractionDestinationContent = {
   path: "/attractions/yardenit/",
@@ -154,7 +154,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           </p>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
             A special white baptism robe is required and can be rented or purchased on site. Other
-            clothing may be worn underneath; swimwear alone is not permitted in the baptism water.
+            clothing may be worn underneath, swimwear alone is not permitted in the baptism water.
           </p>
           <a
             href={yardenitSite.sources.faq}
@@ -561,7 +561,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
       note: "Phone, email and visitor information, confirm hours directly.",
     },
   ],
-};
+},
 
 export function YardenitAttractionPage() {
   return <AttractionDestinationPage content={yardenitDestinationContent} />;
