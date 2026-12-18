@@ -171,7 +171,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
         </p>
         <p>
           The park is open from sunrise to sunset. Respect temporary restoration signs and stay out
-          of the water-filled quarry pits, no drinking water is available on the route.{" "}
+          of the water-filled quarry pits; no drinking water is available on the route.{" "}
           <a
             href={official.colors}
             target="_blank"
@@ -440,7 +440,7 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Mitzpe Ramon sits on <strong>Route 40, south of Be'er Sheva</strong>. The crater rim is
-        beside the town, HaMinsara, Ramon Colors and some trailheads are farther along or off the
+        beside the town; HaMinsara, Ramon Colors and some trailheads are farther along or off the
         road. Save your destination on Google Maps before setting out.
       </p>
       <div className="grid gap-3 sm:grid-cols-3" data-testid="ramon-three-stops">
@@ -796,8 +796,8 @@ export const ramonCraterDestinationContent: AttractionDestinationContent = {
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
   ],
-},
+};
 
 export function RamonCraterAttractionPage() {
-  return <AttractionDestinationPage content={ramonCraterDestinationContent} />,
+  return <AttractionDestinationPage content={ramonCraterDestinationContent} />;
 }
