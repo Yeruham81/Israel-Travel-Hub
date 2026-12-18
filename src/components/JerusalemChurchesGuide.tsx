@@ -138,7 +138,7 @@ const faqs = [
   },
   {
     q: "Is the Garden Tomb the same place as the Church of the Holy Sepulchre?",
-    a: "No. They are separate places. The Holy Sepulchre is the traditional site of the crucifixion and resurrection for numerous historic churches; the Garden Tomb is a different site popular with some Protestant visitors.",
+    a: "No. They are separate places. The Holy Sepulchre is the traditional site of the crucifixion and resurrection for numerous historic churches. The Garden Tomb is a different site popular with some Protestant visitors.",
   },
   {
     q: "Is the Mount of Olives walk accessible to everyone?",
@@ -501,13 +501,13 @@ export function JerusalemChurchesGuide() {
                     "Old City",
                     "Holy Sepulchre, Via Dolorosa, St Anne",
                     "Half day",
-                    "Walkable lanes; stairs, crowds and uneven paving",
+                    "Walkable lanes, stairs, crowds and uneven paving",
                   ],
                   [
                     "Mount of Olives",
                     "Gethsemane, Dominus Flevit, Pater Noster",
                     "Half day",
-                    "Steep hillside; consider a vehicle to the upper viewpoint",
+                    "Steep hillside, so consider a vehicle to the upper viewpoint",
                   ],
                   [
                     "Mount Zion",
@@ -519,7 +519,7 @@ export function JerusalemChurchesGuide() {
                     "Ein Karem",
                     "Visitation and St John the Baptist",
                     "Half day including transport",
-                    "Separate drive; uphill paths between the churches",
+                    "Separate drive, with uphill paths between the churches",
                   ],
                 ].map((row) => (
                   <tr key={row[0]} className="border-b last:border-0">
@@ -659,7 +659,7 @@ export function JerusalemChurchesGuide() {
               },
               {
                 title: "Stairs and steep paths",
-                text: "The Old City has uneven paving; Mount of Olives paths can be steep; the Tomb of the Virgin Mary has a long staircase. Verify accessibility directly for your destination.",
+                text: "The Old City has uneven paving, Mount of Olives paths can be steep, and the Tomb of the Virgin Mary has a long staircase. Verify accessibility directly for your destination.",
               },
               {
                 title: "Transport and meeting places",

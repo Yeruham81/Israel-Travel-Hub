@@ -249,7 +249,7 @@ export const jerusalemHubFaqs = [
   },
   {
     q: "Do I need a rental car while sightseeing in Jerusalem?",
-    a: "Not for most central sightseeing. Walking, city buses, light rail and taxis are often more practical; a private driver is useful for a tailored route or several widely separated stops. A rental may suit a wider road trip.",
+    a: "Not for most central sightseeing. Walking, city buses, light rail and taxis are often more practical. A private driver is useful for a tailored route or several widely separated stops. A rental may suit a wider road trip.",
   },
   {
     q: "What should I know about Jerusalem on Shabbat or holidays?",
@@ -257,7 +257,7 @@ export const jerusalemHubFaqs = [
   },
   {
     q: "What should I wear to religious sites in Jerusalem?",
-    a: "Carry clothing that covers shoulders and knees as a sensible starting point; individual synagogues, churches, mosques and holy compounds may have additional rules. Follow staff instructions and respect services and worshippers.",
+    a: "Carry clothing that covers shoulders and knees as a sensible starting point. Individual synagogues, churches, mosques and holy compounds may have additional rules. Follow staff instructions and respect services and worshippers.",
   },
   {
     q: "Can I visit Bethlehem or the Dead Sea on a day trip from Jerusalem?",

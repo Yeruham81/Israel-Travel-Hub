@@ -123,7 +123,7 @@ const faqs = [
   },
   {
     q: "Should I bargain in Jerusalem's markets?",
-    a: "In some traditional market stalls polite bargaining is welcome; fixed-price shops, galleries and chain stores work differently. Confirm the final price before paying.",
+    a: "In some traditional market stalls, polite bargaining is welcome. Fixed-price shops, galleries and chain stores work differently. Confirm the final price before paying.",
   },
   {
     q: "When does the Bezalel Arts Fair take place?",

@@ -283,7 +283,7 @@ export function JerusalemCityHubPage() {
               <Link className={linkClass} to="/attractions/via-dolorosa/">
                 Via Dolorosa
               </Link>{" "}
-              if Christian pilgrimage interests you; use a second day for the{" "}
+              if Christian pilgrimage interests you. Use a second day for the{" "}
               <Link className={linkClass} to="/attractions/mount-of-olives/">
                 Mount of Olives
               </Link>{" "}
@@ -453,7 +453,7 @@ export function JerusalemCityHubPage() {
           <p className="max-w-4xl leading-relaxed">
             The fast intercity train reaches <strong>Jerusalem–Yitzhak Navon</strong>, beside the
             central bus station. From there, continue to the Old City or your hotel by light rail,
-            bus, taxi or on foot. Most of the Old City's historic lanes are pedestrian routes; a
+            bus, taxi or on foot. Most of the Old City's historic lanes are pedestrian routes. A
             driver can help between road-accessible stops but cannot drive through the quarters.
             Check{" "}
             <Link to="/travel-blog/calendar-of-events/" className={linkClass}>
@@ -605,7 +605,7 @@ export function JerusalemCityHubPage() {
           <Tip>
             For a private day trip, I recommend choosing your main destination and allowing enough
             time to explore it on foot before adding other stops. A private driver handles
-            transport; licensed guiding and entrance tickets are separate unless specifically
+            transport. Licensed guiding and entrance tickets are separate unless specifically
             arranged.
           </Tip>
         </section>
