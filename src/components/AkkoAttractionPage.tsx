@@ -485,7 +485,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket · ₪55 adult</td>
               <td className="px-3 py-3">
-                Allow around 60 minutes; some historic areas have steps ·{" "}
+                Allow around 60 minutes. Some historic areas have steps ·{" "}
                 <a
                   href={official.knights}
                   target="_blank"
@@ -503,7 +503,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
-                Short underground visit; temporary wheelchair restriction ·{" "}
+                Short underground visit, temporary wheelchair restriction ·{" "}
                 <a
                   href={official.accessibility}
                   target="_blank"
@@ -557,7 +557,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Individual stalls set their own hours</td>
               <td className="px-3 py-3">Free to browse</td>
               <td className="px-3 py-3">
-                Food and shopping; busiest during daytime ·{" "}
+                Food and shopping, busiest during daytime ·{" "}
                 <a
                   href={official.market}
                   target="_blank"
@@ -609,7 +609,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
                 Ramchal Synagogue & Heritage Center
               </th>
               <td className="px-3 py-3">
-                Sun–Thu 09:00–17:00; Fri 09:00–16:00, closed Sat & Jewish holidays
+                Sun–Thu 09:00–17:00, Fri 09:00–16:00, closed Sat & Jewish holidays
               </td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
@@ -950,7 +950,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin near the Visitors Center, browse the Old Market and continue towards the harbour.
           This outdoor route avoids several underground attractions and lets you stop for breaks.
-          Expect uneven stone paving and some slopes; contact the{" "}
+          Expect uneven stone paving and some slopes. Contact the{" "}
           <a
             href={official.accessibility}
             target="_blank"
