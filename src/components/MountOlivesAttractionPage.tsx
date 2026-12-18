@@ -205,8 +205,8 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
       <p>
         The open-air panoramic viewpoint is free. The churches, monasteries and pilgrimage sites
         below follow separate schedules, and Pater Noster and the Chapel of the Ascension charge
-        their own entrance fees. Opening hours can change during religious services and holidays;
-        check before visiting.
+        their own entrance fees. Opening hours can change during religious services and holidays.
+        Check before visiting.
       </p>
       <div
         role="region"
@@ -404,7 +404,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
           <p className="mt-2 text-sm leading-relaxed">
             A taxi to Seven Arches avoids climbing up from the Kidron Valley. If you plan to walk
             downhill, arrange pickup near Gethsemane. For a visit without the steep downhill walk, I
-            can help arrange separate drop-offs at the viewpoint and near Gethsemane;{" "}
+            can help arrange separate drop-offs at the viewpoint and near Gethsemane.{" "}
             <a href="#contact" className={inlineLink}>
               send me your preferred date and pickup location
             </a>
