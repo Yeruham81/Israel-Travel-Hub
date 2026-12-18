@@ -91,7 +91,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
   glanceNote: (
     <>
       <strong>Trail update (November 2026):</strong> Following the October floods, Nahal David has a
-      shortened waterfall walk; Nahal Arugot and the upper paths have different conditions and
+      shortened waterfall walk, Nahal Arugot and the upper paths have different conditions and
       difficulty levels.{" "}
       <a href={official.overview} target="_blank" rel="noopener noreferrer" className={inlineLink}>
         Check the latest site-by-site status
