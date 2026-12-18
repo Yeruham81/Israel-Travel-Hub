@@ -155,7 +155,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <p>
           The walk traditionally begins at the former Antonia area near{" "}
           <strong>Al-Umariyya School</strong>, where Station I recalls Jesus being condemned to
-          death. The school is in use, pilgrims generally start at the street outside, depending on
+          death. The school is in use; pilgrims generally start at the street outside, depending on
           local access.
         </p>
         <p>
@@ -853,8 +853,8 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
     { label: "Christian Information Center - Jerusalem pilgrimage walk", url: official.cityGuide },
     { label: "The Jerusalem Foundation - Via Dolorosa access restoration", url: official.mobility },
   ],
-},
+};
 
 export function ViaDolorosaAttractionPage() {
-  return <AttractionDestinationPage content={viaDolorosaDestinationContent} />,
+  return <AttractionDestinationPage content={viaDolorosaDestinationContent} />;
 }
