@@ -174,7 +174,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           .
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Free entry, opening hours vary seasonally
+          Free entry; opening hours vary seasonally
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -226,7 +226,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           shortly before your visit.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Limited visiting windows, no general admission to the shrine interiors
+          Limited visiting windows; no general admission to the shrine interiors
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -730,7 +730,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
   transportContent: (
     <div className="mt-4 space-y-4">
       <p>
-        Choose a gate close to your first stop. The Old City is best explored on foot, private
+        Choose a gate close to your first stop. The Old City is best explored on foot; private
         vehicles and taxis approach from the roads outside its historic walls.
       </p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" data-testid="jerusalem-old-city-gates">
@@ -781,7 +781,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <article className="rounded-xl border bg-card p-3 sm:p-4">
           <h3 className="font-serif text-lg font-semibold">Zion Gate</h3>
           <p className="mt-2 text-sm leading-relaxed">
-            Armenian and Jewish Quarters, a convenient connection to{" "}
+            Armenian and Jewish Quarters; a convenient connection to{" "}
             <Link to="/attractions/mount-zion/" className={inlineLink}>
               Mount Zion
             </Link>
@@ -1068,7 +1068,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
       <p>
         The walls that visitors see today were rebuilt under the Ottoman sultan Suleiman the
         Magnificent in the sixteenth century. The city’s modern history includes the changes of 1948
-        and 1967, its quarters and sacred sites continue to hold profound meaning for different
+        and 1967; its quarters and sacred sites continue to hold profound meaning for different
         communities.
       </p>
       <p>
