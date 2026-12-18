@@ -219,7 +219,7 @@ const sections: LegalSection[] = [
           A commercial placement does not promise the lowest price, availability, a particular
           result or independent endorsement. Confirm the actual offer with the identified provider.
           An advertisement or widget may load resources from an outside provider before you click.
-          the{" "}
+          The{" "}
           <Link to="/privacy-policy/" hash="analytics-advertising">
             Privacy Policy
           </Link>{" "}
