@@ -389,7 +389,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
             >
               public transport planner
             </a>
-            ; routes may change.
+            , routes may change.
           </p>
           <p className="mt-2 text-sm leading-relaxed">
             The light rail and most Israeli city buses do not operate during Shabbat, from Friday
@@ -693,7 +693,7 @@ export const mountOlivesDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "Jewish cemetery photograph",
-      credit: "Berthold Werner / Wikimedia Commons · CC BY-SA 3.0; resized and compressed to WebP",
+      credit: "Berthold Werner / Wikimedia Commons · CC BY-SA 3.0, resized and compressed to WebP",
       sourceUrl:
         "https://commons.wikimedia.org/wiki/File:Jerusalem_Mount_of_Olives_BW_2010-09-20_07-57-31.JPG",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
