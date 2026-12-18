@@ -524,7 +524,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "What are the Church of the Transfiguration's opening hours?",
-      a: "Monday–Friday 08:00–17:00; Saturday–Sunday 08:00–12:00 and 14:00–16:30, according to the Franciscan sanctuary. Confirm changes for services and holidays.",
+      a: "Monday–Friday 08:00–17:00, Saturday–Sunday 08:00–12:00 and 14:00–16:30, according to the Franciscan sanctuary. Confirm changes for services and holidays.",
     },
     {
       q: "Is Mount Tabor free to visit?",
@@ -540,7 +540,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Is Mount Tabor the same as the Mount of Beatitudes?",
-      a: "No. Mount Tabor rises over the Jezreel Valley in Lower Galilee; the Mount of Beatitudes overlooks the Sea of Galilee.",
+      a: "No. Mount Tabor rises over the Jezreel Valley in Lower Galilee, the Mount of Beatitudes overlooks the Sea of Galilee.",
     },
     {
       q: "Did the Transfiguration definitely take place here?",
@@ -643,8 +643,8 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
       note: "Road directions, the summit trail, Gate of the Wind and historic remains.",
     },
   ],
-},
+};
 
 export function MountTaborAttractionPage() {
-  return <AttractionDestinationPage content={mountTaborDestinationContent} />,
+  return <AttractionDestinationPage content={mountTaborDestinationContent} />;
 }
