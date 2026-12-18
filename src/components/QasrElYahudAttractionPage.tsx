@@ -9,7 +9,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { qasrElYahudSite } from "@/data/qasrElYahudSite";
 import riverbankPhoto from "@/assets/guides/dead-sea-excursions/jordan-river-qasr-al-yahud.webp";
 import ceremonyPhoto from "@/assets/guides/qasr-el-yahud.jpg";
@@ -20,11 +20,11 @@ const visit = qasrElYahudSite.visit;
 const official = qasrElYahudSite.sources;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const routeDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Qasr%20el%20Yahud%20Baptismal%20Site%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Qasr%20el%20Yahud%20Baptismal%20Site%2C%20Israel&travelmode=driving",
 const mapEmbed =
-  "https://maps.google.com/maps?q=Qasr%20el%20Yahud%20Baptismal%20Site&hl=en&z=13&t=m&output=embed";
+  "https://maps.google.com/maps?q=Qasr%20el%20Yahud%20Baptismal%20Site&hl=en&z=13&t=m&output=embed",
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Qasr%20el%20Yahud%20Baptismal%20Site";
+  "https://www.google.com/maps/search/?api=1&query=Qasr%20el%20Yahud%20Baptismal%20Site",
 
 export const qasrElYahudDestinationContent: AttractionDestinationContent = {
   path: "/attractions/qasr-el-yahud/",
@@ -136,7 +136,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Qasr el-Yahud is operated by the Israel Nature and Parks Authority. Admission is free for
-        all visitors; book a visit online before arriving. Baptism services and any purchases are
+        all visitors, book a visit online before arriving. Baptism services and any purchases are
         arranged separately.
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="qasr-hours-booking">
@@ -157,7 +157,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
             Fridays and ordinary holiday eves: <strong>{visit.winterFriday}</strong>
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
-            Rosh Hashanah, Passover and Yom Kippur eves: <strong>{visit.holidayEves}</strong>;
+            Rosh Hashanah, Passover and Yom Kippur eves: <strong>{visit.holidayEves}</strong>,
             closed on Yom Kippur.
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
@@ -210,7 +210,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           Baptism robes and towels can be purchased on site, subject to availability.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
-          Arrange your own officiant and ceremony time; the parks authority does not provide clergy.{" "}
+          Arrange your own officiant and ceremony time, the parks authority does not provide clergy.{" "}
           <strong>Group ceremonies and special events may require advance approval</strong> from the
           site manager, in addition to your regular visitor reservation. See the{" "}
           <a
@@ -277,7 +277,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         The entrance is on the <strong>western bank of the lower Jordan River, near Jericho</strong>
-        , roughly 10 km north of the Dead Sea. Follow the signposted access road; do not take
+        , roughly 10 km north of the Dead Sea. Follow the signposted access road, do not take
         unmarked tracks in this border-area landscape.
       </p>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -656,7 +656,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       note: "The separately managed heritage site on the Jordanian bank.",
     },
   ],
-};
+},
 
 export function QasrElYahudAttractionPage() {
   return <AttractionDestinationPage content={qasrElYahudDestinationContent} />;
