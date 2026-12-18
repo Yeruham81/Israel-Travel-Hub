@@ -1871,7 +1871,7 @@ export const tourProducts: TourProduct[] = [
     tagIds: ["heritage", "art"],
     title: "Tel Aviv & Jaffa at your own pace",
     summary:
-      "Explore Tel Aviv and Old Jaffa by private vehicle, with your choice of neighborhoods, scenic stops and markets. I arrange the driving and pickup around your plans; a licensed guide is separate.",
+      "Explore Tel Aviv and Old Jaffa by private vehicle, with your choice of neighborhoods, scenic stops and markets. I arrange the driving and pickup around your plans. A licensed guide is separate.",
     duration: "Full day · Customized itinerary",
     length: "full-day",
     format: "private",
