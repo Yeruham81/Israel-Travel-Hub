@@ -63,7 +63,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
       icon: "hours",
       label: "Opening hours",
       value: "From 08:00",
-      note: "Seasonal closing; last entry one hour earlier",
+      note: "Seasonal closing, last entry one hour earlier",
     },
     {
       icon: "highlights",
@@ -185,7 +185,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           </p>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
             Book your visit through the official Qasr el-Yahud website. Reservation dates normally
-            open <strong>up to two weeks in advance</strong>; dates farther ahead may not appear
+            open <strong>up to two weeks in advance</strong>, dates farther ahead may not appear
             yet. Booking the visit does not include a baptism ceremony or transport.
           </p>
           <a
@@ -206,7 +206,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
         </div>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Entering the river is permitted in the designated baptism area when staff allow it.
-          Clothing must <strong>cover shoulders and knees</strong>; swimwear alone is not permitted.
+          Clothing must <strong>cover shoulders and knees</strong>, swimwear alone is not permitted.
           Baptism robes and towels can be purchased on site, subject to availability.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
@@ -531,11 +531,11 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "What are the opening hours?",
-      a: "The site opens at 08:00. In summer it closes at 17:00 on most days and 16:00 on Fridays; in winter at 16:00 and 15:00 respectively. Special holiday eves close at 13:00. Last entry is one hour before closing, and security restrictions can change access.",
+      a: "The site opens at 08:00. In summer it closes at 17:00 on most days and 16:00 on Fridays, in winter at 16:00 and 15:00 respectively. Special holiday eves close at 13:00. Last entry is one hour before closing, and security restrictions can change access.",
     },
     {
       q: "Can I enter the river in a swimsuit?",
-      a: "No. The operator requires clothing that covers the shoulders and knees; ordinary swimwear alone is not permitted. Use the authorized baptism steps and follow instructions from site staff.",
+      a: "No. The operator requires clothing that covers the shoulders and knees, ordinary swimwear alone is not permitted. Use the authorized baptism steps and follow instructions from site staff.",
     },
     {
       q: "Is a priest provided for a baptism?",
@@ -563,7 +563,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
     {
       label: "Ein Gedi Nature Reserve",
       to: "/attractions/ein-gedi/",
-      note: "Waterfalls and oasis trails; check which routes are currently open.",
+      note: "Waterfalls and oasis trails, check which routes are currently open.",
     },
     {
       label: "Yardenit",
