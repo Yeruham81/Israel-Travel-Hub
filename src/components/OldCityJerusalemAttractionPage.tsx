@@ -298,7 +298,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           before going.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Museum admission: {info.towerAdult} adult; Jaffa Gate itself is free
+          Museum admission: {info.towerAdult} adult, Jaffa Gate itself is free
         </p>
       </AttractionHighlight>
       <AttractionHighlight
@@ -371,7 +371,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
           paths, which affect wheelchair and stroller access.
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Markets and gate free; separate Ramparts Walk: {info.rampartsAdult} per adult
+          Markets and gate free, separate Ramparts Walk: {info.rampartsAdult} per adult
         </p>
       </AttractionHighlight>
       <AttractionPracticalTip>
@@ -521,7 +521,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 Tower of David Museum
               </th>
               <td className="px-3 py-3 align-top">
-                Sun 12:00–17:00; Mon, Wed, Thu 09:00–17:00; Tue 09:00–20:00; Fri, Sat 09:00–15:00
+                Sun 12:00–17:00, Mon, Wed, Thu 09:00–17:00, Tue 09:00–20:00, Fri, Sat 09:00–15:00
               </td>
               <td className="px-3 py-3 align-top">{info.towerAdult} adult</td>
               <td className="px-3 py-3 align-top">
@@ -544,7 +544,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
                 Ramparts Walk
               </th>
               <td className="px-3 py-3 align-top">
-                Sat–Thu 09:00–16:00 winter / 17:00 summer; Fridays and holiday eves 09:00–14:00
+                Sat–Thu 09:00–16:00 winter / 17:00 summer, Fridays and holiday eves 09:00–14:00
               </td>
               <td className="px-3 py-3 align-top">{info.rampartsAdult} adult</td>
               <td className="px-3 py-3 align-top">
@@ -781,7 +781,7 @@ export const oldCityJerusalemDestinationContent: AttractionDestinationContent = 
         <article className="rounded-xl border bg-card p-3 sm:p-4">
           <h3 className="font-serif text-lg font-semibold">Zion Gate</h3>
           <p className="mt-2 text-sm leading-relaxed">
-            Armenian and Jewish Quarters; a convenient connection to{" "}
+            Armenian and Jewish Quarters, a convenient connection to{" "}
             <Link to="/attractions/mount-zion/" className={inlineLink}>
               Mount Zion
             </Link>
