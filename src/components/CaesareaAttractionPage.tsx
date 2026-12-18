@@ -9,7 +9,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { caesareaSite } from "@/data/caesareaSite";
 import theaterPhoto from "@/assets/home/caesarea-theatre.webp";
 import coastPanorama from "@/assets/home/hero-refresh-caesarea-coast-v4-large.webp";
@@ -20,13 +20,13 @@ const visit = caesareaSite.visit;
 const sources = caesareaSite.sources;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Caesarea%20National%20Park%2C%20Israel&hl=en&z=14&t=m&output=embed",
+  "https://maps.google.com/maps?q=Caesarea%20National%20Park%2C%20Israel&hl=en&z=14&t=m&output=embed";
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Caesarea%20National%20Park%2C%20Israel&hl=en",
+  "https://www.google.com/maps/search/?api=1&query=Caesarea%20National%20Park%2C%20Israel&hl=en";
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Caesarea%20National%20Park%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Caesarea%20National%20Park%2C%20Israel&travelmode=driving";
 const aqueductDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Caesarea%20Aqueduct%20Beach%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Caesarea%20Aqueduct%20Beach%2C%20Israel&travelmode=driving";
 
 export const caesareaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/caesarea/",
@@ -266,7 +266,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
           </dl>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
-            Children under 5 enter free, group rates apply to groups of more than 30 people. Matmon
+            Children under 5 enter free. Group rates apply to groups of more than 30 people. Matmon
             members receive admission under their membership terms.
           </p>
           <div className="mt-3 border-t pt-3">
@@ -329,7 +329,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
           </li>
           <li>
             <strong>Accessibility:</strong> Accessible routes cover sections including the theater,
-            hippodrome, promenade, ancient city and visitors' center, some archaeological ground is
+            hippodrome, promenade, ancient city and visitors' center. Some archaeological ground is
             uneven.
           </li>
           <li>
@@ -372,7 +372,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow signs for Caesarea National Park from the coastal road. For the theater start
-              at the southern entrance, for the harbor visitors' center, use the northern entrance.{" "}
+              at the southern entrance; for the harbor visitors' center, use the northern entrance.{" "}
               <Link to="/car-rental/" className={inlineLink}>
                 A rental car
               </Link>{" "}
@@ -752,7 +752,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       note: "Archaeological history and key locations around the harbor.",
     },
   ],
-},
+};
 
 export function CaesareaAttractionPage() {
   return <AttractionDestinationPage content={caesareaDestinationContent} />;
