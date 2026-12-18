@@ -7,7 +7,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { DeadSeaTourOptions } from "@/components/DeadSeaTourOptions";
 import overviewPhoto from "@/assets/dead-sea/landscape.webp";
 import floatingPhoto from "@/assets/dead-sea/beach.webp";
@@ -25,7 +25,7 @@ const links = {
   qumran: "https://en.parks.org.il/reserve-park/qumran-park/",
   bathingRules: "https://www.gov.il/he/pages/sea-rules?chapterindex=1",
   geology: "https://www.gov.il/he/departments/topics/dead-sea3",
-};
+},
 const maps = {
   einBokek:
     "https://www.google.com/maps/dir/?api=1&destination=Ein%20Bokek%20Central%20Beach%2C%20Israel",
@@ -33,14 +33,14 @@ const maps = {
     "https://www.google.com/maps/dir/?api=1&destination=Hamei%20Zohar%20Central%20Beach%2C%20Israel",
   hotelArea:
     "https://www.google.com/maps/search/?api=1&query=Ein%20Bokek%20hotels%20Dead%20Sea%20Israel",
-};
+},
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const External = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className={inlineLink}>
     {children}
     <span className="sr-only"> (opens in a new tab)</span>
   </a>
-);
+),
 
 export const deadSeaSite = {
   title: "Dead Sea: Floating, Beaches & Visitor Guide",
@@ -52,7 +52,7 @@ export const deadSeaSite = {
     alt: "The mineral-rich waters and desert landscape of the Dead Sea in Israel",
   },
   sources: links,
-} as const;
+} as const,
 
 /** One individual visitor destination, distinct from the regional attractions roundup. */
 export const deadSeaDestinationContent: AttractionDestinationContent = {
@@ -138,7 +138,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       </AttractionHighlight>
       <AttractionPracticalTip>
         Bring water shoes, a towel and plenty of drinking water. A small cut or freshly shaved skin
-        can sting surprisingly strongly in the salty water; rinse off after your float.
+        can sting surprisingly strongly in the salty water, rinse off after your float.
       </AttractionPracticalTip>
       <AttractionHighlight title="Dead Sea mud and mineral treatments">
         <p>
@@ -316,7 +316,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
           <p className="mt-2 text-sm leading-relaxed">
             Jerusalem is generally about 1½–2 hours from Ein Bokek, while Tel Aviv is commonly 2½–3
             hours away, depending on traffic, weather and your starting point. The usual approach is
-            via Route 1 and Route 90; follow current navigation and road notices.
+            via Route 1 and Route 90, follow current navigation and road notices.
           </p>
           <p className="mt-2 text-sm leading-relaxed">
             For more than one stop, such as Masada and the beach, a car or{" "}
@@ -382,7 +382,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
               <Link to="/attractions/masada/" className={inlineLink}>
                 Masada
               </Link>{" "}
-              in the cooler morning hours; allow two to three hours for the plateau.
+              in the cooler morning hours, allow two to three hours for the plateau.
             </li>
             <li>
               Continue to Ein Bokek for a late-morning or afternoon beach stop within supervised
@@ -400,7 +400,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         For a comfortable day, choose <strong>two principal stops</strong>, usually Masada and the
-        beach. If you also want to hike in Ein Gedi, check its current route access and start early;
+        beach. If you also want to hike in Ein Gedi, check its current route access and start early,
         the reserve may limit entry after floods.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
@@ -648,7 +648,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
     { label: "Israel Nature and Parks Authority - Qumran", url: links.qumran },
     { label: "Geological Survey of Israel - Dead Sea", url: links.geology },
   ],
-};
+},
 
 export function DeadSeaAttractionPage() {
   return <AttractionDestinationPage content={deadSeaDestinationContent} />;
