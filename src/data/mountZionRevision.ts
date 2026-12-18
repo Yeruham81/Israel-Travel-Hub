@@ -19,7 +19,7 @@ export const mountZionAttractionUpdate: Required<
     "Mount Zion sits immediately outside Jerusalem's Old City walls, just beyond Zion Gate. Within a short walk are the traditional Room of the Last Supper, David's Tomb and Dormition Abbey. St Peter in Gallicantu and the Catholic cemetery lie a little farther down the hill. It's an easy addition to an Old City visit, with several important Christian and Jewish places in one neighbourhood.",
   takeaway:
     "If you have an hour or two, walk out through Zion Gate, see Dormition Abbey and visit the Upper Room and David's Tomb in the adjoining complex. With another hour, explore St Peter in Gallicantu or pay your respects at Oskar Schindler's grave. On Sundays, make the abbey an afternoon stop and plan Gallicantu for another day.",
-  duration: "About 1–2 hours for the central sites; 2½–3 hours with additional stops",
+  duration: "About 1–2 hours for the central sites, 2½–3 hours with additional stops",
   image: {
     src: mountZionPhoto,
     alt: "Dormition Abbey on Mount Zion just south of Jerusalem's Old City walls",
@@ -65,7 +65,7 @@ export const mountZionAttractionUpdate: Required<
     },
     {
       q: "Can I visit independently or should I join a tour?",
-      a: "The main sites can be visited on foot without a tour. A guided visit can be valuable if you want to explore the traditions and history in more depth; private transport is useful for arrivals, onward travel or a wider city itinerary.",
+      a: "The main sites can be visited on foot without a tour. A guided visit can be valuable if you want to explore the traditions and history in more depth. Private transport is useful for arrivals, onward travel or a wider city itinerary.",
     },
     {
       q: "What if I have limited mobility?",
@@ -78,9 +78,9 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
   eyebrow: "Jerusalem · Beside Zion Gate",
   snapshot: [
     { label: "Where to start", value: "Zion Gate, south of the Old City" },
-    { label: "Allow", value: "1–2 hours; longer for Gallicantu or the cemetery" },
+    { label: "Allow", value: "1–2 hours, longer for Gallicantu or the cemetery" },
     { label: "Easy to combine", value: "Armenian and Jewish Quarters" },
-    { label: "Public transport", value: "Bus 38; also bus 2 at Zion Gate" },
+    { label: "Public transport", value: "Bus 38, also bus 2 at Zion Gate" },
   ],
   routeIntro:
     "Mount Zion works best as part of a walking day in Jerusalem. The Upper Room, David's Tomb and Dormition Abbey are all within a few minutes' walk of Zion Gate. Pick the order that suits your Old City itinerary.",
@@ -105,20 +105,20 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
         "Start with the central Mount Zion circuit: Dormition Abbey, the Upper Room and David's Tomb, all within a short walk.",
         "Choose an additional stop: St Peter in Gallicantu for the Passion story, or the Catholic cemetery for Oskar Schindler's grave.",
         "Return to Zion Gate if you have visited the lower sites, or arrange a pickup at a suitable road-accessible point.",
-        "Enter the Old City through Zion Gate and explore the Armenian and Jewish Quarters; you can continue toward the Western Wall or the Christian Quarter.",
+        "Enter the Old City through Zion Gate and explore the Armenian and Jewish Quarters. You can continue toward the Western Wall or the Christian Quarter.",
       ],
       note: "Choose either the church or the cemetery, as they are on different parts of the hillside. Allow time to walk back uphill to Zion Gate.",
     },
   ],
   stopIntro:
-    "Begin near Zion Gate for the main landmarks. The last two stops lead downhill to separate entrances; allow more time for either one.",
+    "Begin near Zion Gate for the main landmarks. The last two stops lead downhill to separate entrances. Allow more time for either one.",
   stops: [
     {
       name: "Room of the Last Supper (Cenacle)",
       description:
         "Tradition identifies this vaulted upper chamber with the Last Supper and Pentecost. Its Gothic-style ribbed vaults reflect centuries of religious and architectural change, including the building’s later use as a mosque.",
       visit:
-        "Enter from the historic courtyard and climb the stairs to the hall. Look for the ribbed stone vaults and Islamic-era architectural details; the traditional Tomb of David is downstairs.",
+        "Enter from the historic courtyard and climb the stairs to the hall. Look for the ribbed stone vaults and Islamic-era architectural details. The traditional Tomb of David is downstairs.",
       tipLabel: "Finding the entrance",
       image: {
         src: "/images/jerusalem/mount-zion/cenacle-upper-room.webp",
@@ -140,7 +140,7 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
     {
       name: "Dormition Abbey",
       description:
-        "Dormition Abbey’s round basilica and bell tower rise beside Zion Gate. The Benedictine church commemorates Mary’s Dormition, or falling asleep; the main church is decorated with mosaics and the crypt has a reclining image of Mary.",
+        "Dormition Abbey’s round basilica and bell tower rise beside Zion Gate. The Benedictine church commemorates Mary’s Dormition, or falling asleep. The main church is decorated with mosaics and the crypt has a reclining image of Mary.",
       visit:
         "I would include both the mosaics in the main church and the crypt when they are open. The round architecture is easier to appreciate when you also walk around the exterior.",
       tipLabel: "Don't miss",
@@ -172,7 +172,7 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
     {
       name: "Zion Gate",
       description:
-        "Zion Gate connects Mount Zion with the Armenian and Jewish Quarters of the Old City. Its stone entrance is one of Jerusalem's most memorable gates; marks left by the battles of 1948 can still be seen in the masonry.",
+        "Zion Gate connects Mount Zion with the Armenian and Jewish Quarters of the Old City. Its stone entrance is one of Jerusalem's most memorable gates. Marks left by the battles of 1948 can still be seen in the masonry.",
       visit:
         "Zion Gate is a convenient entrance to the Old City after visiting Mount Zion. If you want to visit the Western Wall afterwards, continue through the Jewish Quarter.",
       tipLabel: "Continue your walk",
@@ -198,7 +198,7 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
       description:
         "Founded in 1949, this memorial honours Jewish communities destroyed in the Holocaust. Memorial plaques, rescued sacred objects and urns containing victims’ ashes make it a place for a reflective visit.",
       visit:
-        "Find the museum near David’s Tomb and allow time for its memorial displays. It normally welcomes visitors Sunday to Thursday, 09:00–14:00; groups should arrange a visit ahead of time.",
+        "Find the museum near David’s Tomb and allow time for its memorial displays. It normally welcomes visitors Sunday to Thursday, 09:00–14:00, groups should arrange a visit ahead of time.",
       tipLabel: "An additional stop",
       image: {
         src: "/images/jerusalem/mount-zion/chamber-of-the-holocaust.webp",
@@ -219,7 +219,7 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
     },
     {
       title: "Bus 38 and nearby stops",
-      text: "Route 38 makes a loop through central Jerusalem, Mamilla and the Old City area. Useful stops include Har Tsiyon/Ma'ale HaShalom and Zion Gate/Habad; route 2 also serves Zion Gate/Habad. Be sure to choose the right stop and direction because route 38 is circular. Check departures on the day of your trip.",
+      text: "Route 38 makes a loop through central Jerusalem, Mamilla and the Old City area. Useful stops include Har Tsiyon/Ma'ale HaShalom and Zion Gate/Habad. Route 2 also serves Zion Gate/Habad. Be sure to choose the right stop and direction because route 38 is circular. Check departures on the day of your trip.",
       links: [
         {
           label: "Line 38 route and stops",
@@ -243,7 +243,7 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
     },
     {
       title: "For church and prayer visits",
-      text: "Cover shoulders and knees in the churches and bring a head covering for men entering David's Tomb. Services and prayer take priority; follow any notices about photographs.",
+      text: "Cover shoulders and knees in the churches and bring a head covering for men entering David's Tomb. Services and prayer take priority. Follow any notices about photographs.",
     },
     {
       title: "The central sites are close together",
@@ -263,7 +263,7 @@ export const mountZionEditorialUpdate: SacredHillEditorial = {
     "The Chamber of the Holocaust was established in 1949 as an early memorial to murdered Jewish communities. Oskar Schindler is buried in the Catholic cemetery on Mount Zion.",
   ],
   hotelNote:
-    "Staying near Mamilla or Jaffa Gate makes it easier to explore Mount Zion and the Old City on foot; a hotel in central Jerusalem also works well if you plan to use public transport.",
+    "Staying near Mamilla or Jaffa Gate makes it easier to explore Mount Zion and the Old City on foot. A hotel in central Jerusalem also works well if you plan to use public transport.",
   relatedHotel: {
     text: "Jerusalem accommodation guide",
     to: "/travel-blog/where-to-stay-in-jerusalem/",
