@@ -160,7 +160,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
           entrances.
         </p>
         <p>
-          Keep your distance from the animals and store food securely; feeding wildlife harms the
+          Keep your distance from the animals and store food securely, feeding wildlife harms the
           reserve's ecosystem.
         </p>
       </AttractionHighlight>
@@ -220,7 +220,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     <div className="mt-4 space-y-4">
       <p>
         Ein Gedi has separate entrances for its two streams and ancient synagogue.{" "}
-        <strong>Reserve a visit for each entrance you plan to use</strong>; the route notices below
+        <strong>Reserve a visit for each entrance you plan to use</strong>, the route notices below
         explain the currently available walks.
       </p>
       <div className="grid gap-3 sm:grid-cols-2" data-testid="ein-gedi-hours-tickets">
@@ -774,7 +774,7 @@ export const einGediDestinationContent: AttractionDestinationContent = {
   photoCredits: [
     {
       label: "Ancient synagogue mosaic at Ein Gedi",
-      credit: "Stéphanie Gromann / Wikimedia Commons (attribution license; optimized WebP)",
+      credit: "Stéphanie Gromann / Wikimedia Commons (attribution license, optimized WebP)",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Ein_Gedi_synagogue058.JPG",
     },
   ],
@@ -785,8 +785,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
     { label: "Nature and Parks Authority - Nahal Arugot", url: official.arugot },
     { label: "Nature and Parks Authority - Ein Gedi Antiquities", url: official.antiquities },
   ],
-};
+},
 
 export function EinGediAttractionPage() {
-  return <AttractionDestinationPage content={einGediDestinationContent} />;
+  return <AttractionDestinationPage content={einGediDestinationContent} />,
 }
