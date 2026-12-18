@@ -155,7 +155,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
         <p>
           The walk traditionally begins at the former Antonia area near{" "}
           <strong>Al-Umariyya School</strong>, where Station I recalls Jesus being condemned to
-          death. The school is in use; pilgrims generally start at the street outside, depending on
+          death. The school is in use, pilgrims generally start at the street outside, depending on
           local access.
         </p>
         <p>
@@ -757,7 +757,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Which gate is best for the Via Dolorosa?",
-      a: "Lion's Gate is a convenient approach to the early stations. Damascus Gate offers access through the Muslim Quarter; Jaffa Gate or New Gate work well when finishing near the Holy Sepulchre.",
+      a: "Lion's Gate is a convenient approach to the early stations. Damascus Gate offers access through the Muslim Quarter, Jaffa Gate or New Gate work well when finishing near the Holy Sepulchre.",
     },
     {
       q: "Can I follow the Via Dolorosa with a wheelchair or stroller?",
@@ -853,8 +853,8 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
     { label: "Christian Information Center - Jerusalem pilgrimage walk", url: official.cityGuide },
     { label: "The Jerusalem Foundation - Via Dolorosa access restoration", url: official.mobility },
   ],
-};
+},
 
 export function ViaDolorosaAttractionPage() {
-  return <AttractionDestinationPage content={viaDolorosaDestinationContent} />;
+  return <AttractionDestinationPage content={viaDolorosaDestinationContent} />,
 }
