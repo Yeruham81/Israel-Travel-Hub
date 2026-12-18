@@ -506,7 +506,7 @@ export const viaDolorosaDestinationContent: AttractionDestinationContent = {
                 14:00–17:00 winter. Last admission 30 minutes before closing.
               </td>
               <td className="px-3 py-3 align-top">
-                ₪30 Via Dolorosa Experience; ₪40 museum tour; ₪50 combined ticket (standard
+                ₪30 Via Dolorosa Experience, ₪40 museum tour, ₪50 combined ticket (standard
                 admission)
               </td>
               <td className="px-3 py-3 align-top">
