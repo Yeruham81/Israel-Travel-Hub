@@ -88,7 +88,7 @@ describe("Masada upgraded attraction guide", () => {
     expect(page).toContain("Masada East - Route 90");
     expect(page).toContain("Masada West - Road 3199");
     expect(page).toContain("no direct road connection");
-    expect(page).toContain("during extreme summer heat");
+    expect(page).toContain("During extreme summer heat");
     expect(page).toContain("special sunrise cable-car departures");
     expect(page).toContain('data-testid="masada-hours-tickets"');
     expect(page).toContain('data-testid="masada-cable-prices"');
