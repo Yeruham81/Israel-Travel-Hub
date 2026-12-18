@@ -812,8 +812,8 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               If you want to cover the upper Carmel, German Colony and western coast in the same
-              day, a vehicle makes the transitions easier. Parking arrangements differ by district;
-              allow time for a drop-off or paid parking. For a private transfer or full-day driver,{" "}
+              day, a vehicle makes the transitions easier. Parking arrangements differ by district.
+              Allow time for a drop-off or paid parking. For a private transfer or full-day driver,{" "}
               <a className={inlineLink} href="#contact">
                 send me an inquiry
               </a>
