@@ -6,7 +6,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage";
+} from "@/components/AttractionDestinationPage",
 import { akkoSite } from "@/data/akkoSite";
 import { AkkoAttractionsMap } from "@/components/AkkoAttractionsMap";
 import { ExternalTourCard } from "@/components/TourCatalog";
@@ -16,7 +16,7 @@ const official = akkoSite.official;
 const info = akkoSite.visitor;
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const drivingDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Old%20Akko%20Visitors%20Center%2C%20Weizmann%201%2C%20Akko%2C%20Israel&travelmode=driving";
+  "https://www.google.com/maps/dir/?api=1&destination=Old%20Akko%20Visitors%20Center%2C%20Weizmann%201%2C%20Akko%2C%20Israel&travelmode=driving",
 const walkingMap = "https://www.akko.org.il/wp-content/uploads/2021/12/old-akko-eng.-map.pdf";
 const mapRoute = (origin: string, waypoints: string[], destination: string) =>
   "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" +
@@ -24,12 +24,12 @@ const mapRoute = (origin: string, waypoints: string[], destination: string) =>
   "&destination=" +
   encodeURIComponent(destination) +
   "&waypoints=" +
-  encodeURIComponent(waypoints.join("|"));
+  encodeURIComponent(waypoints.join("|")),
 const shortWalk = mapRoute(
   "Old Akko Visitors Center Weizmann 1 Acre Israel",
   ["Knights Halls Acre Israel", "Old Akko Market Israel", "Templars Tunnel Asher 37 Akko Israel"],
   "Akko Fishing Port Israel",
-);
+),
 const fullWalk = mapRoute(
   "Old Akko Visitors Center Weizmann 1 Acre Israel",
   [
@@ -40,17 +40,17 @@ const fullWalk = mapRoute(
     "Ramchal Synagogue Acre Israel",
   ],
   "Akko Fishing Port Israel",
-);
+),
 const gentleWalk = mapRoute(
   "Old Akko Visitors Center Acre Israel",
   ["Old Akko Market Israel"],
   "Akko Fishing Port Israel",
-);
+),
 const featuredAkkoTours = [
   "north-coast-small-group",
   "caesarea-haifa-akko",
   "coast-coach-tel-aviv",
-].map((id) => tourProducts.find((tour) => tour.id === id)!);
+].map((id) => tourProducts.find((tour) => tour.id === id)!),
 const images = {
   knights: "/images/attractions/akko-knights-halls.webp",
   tunnel: "/images/attractions/akko-templar-tunnel.webp",
@@ -60,7 +60,7 @@ const images = {
   harbour: "/images/attractions/akko-fishing-harbour.webp",
   museum: "/images/attractions/akko-treasures-museum.webp",
   ramchal: "/images/attractions/akko-ramchal-synagogue.webp",
-} as const;
+} as const,
 
 export const akkoDestinationContent: AttractionDestinationContent = {
   path: "/attractions/akko-acre/",
@@ -364,7 +364,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
           .
         </p>
         <p className="text-xs font-semibold text-muted-foreground">
-          Included in the combined ticket; check opening days
+          Included in the combined ticket, check opening days
         </p>
       </AttractionHighlight>
       <AttractionPracticalTip>
@@ -485,7 +485,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket · ₪55 adult</td>
               <td className="px-3 py-3">
-                Allow around 60 minutes; some historic areas have steps ·{" "}
+                Allow around 60 minutes, some historic areas have steps ·{" "}
                 <a
                   href={official.knights}
                   target="_blank"
@@ -503,7 +503,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Sun–Thu & Sat 09:00–17:00, Fri 09:00–16:00</td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
-                Short underground visit; temporary wheelchair restriction ·{" "}
+                Short underground visit, temporary wheelchair restriction ·{" "}
                 <a
                   href={official.accessibility}
                   target="_blank"
@@ -557,7 +557,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
               <td className="px-3 py-3">Individual stalls set their own hours</td>
               <td className="px-3 py-3">Free to browse</td>
               <td className="px-3 py-3">
-                Food and shopping; busiest during daytime ·{" "}
+                Food and shopping, busiest during daytime ·{" "}
                 <a
                   href={official.market}
                   target="_blank"
@@ -609,7 +609,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
                 Ramchal Synagogue & Heritage Center
               </th>
               <td className="px-3 py-3">
-                Sun–Thu 09:00–17:00; Fri 09:00–16:00; closed Sat & Jewish holidays
+                Sun–Thu 09:00–17:00, Fri 09:00–16:00, closed Sat & Jewish holidays
               </td>
               <td className="px-3 py-3">Combined ticket</td>
               <td className="px-3 py-3">
@@ -643,7 +643,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <h3 className="font-serif text-xl font-semibold">Where to buy tickets</h3>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           You can buy the combined ticket online in advance or at the Visitors Center ticket office
-          and machines. Each heritage site has its own entrance; show your ticket when visiting the
+          and machines. Each heritage site has its own entrance, show your ticket when visiting the
           included attractions.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
@@ -950,7 +950,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
           Begin near the Visitors Center, browse the Old Market and continue towards the harbour.
           This outdoor route avoids several underground attractions and lets you stop for breaks.
-          Expect uneven stone paving and some slopes; contact the{" "}
+          Expect uneven stone paving and some slopes, contact the{" "}
           <a
             href={official.accessibility}
             target="_blank"
@@ -1234,7 +1234,7 @@ export const akkoDestinationContent: AttractionDestinationContent = {
       licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     },
   ],
-};
+},
 
 export function AkkoAttractionPage() {
   return <AttractionDestinationPage content={akkoDestinationContent} />;
