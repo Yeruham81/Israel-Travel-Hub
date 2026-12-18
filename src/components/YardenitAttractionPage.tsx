@@ -154,7 +154,7 @@ export const yardenitDestinationContent: AttractionDestinationContent = {
           </p>
           <p className="mt-2 text-sm leading-relaxed sm:text-base">
             A special white baptism robe is required and can be rented or purchased on site. Other
-            clothing may be worn underneath, swimwear alone is not permitted in the baptism water.
+            clothing may be worn underneath; swimwear alone is not permitted in the baptism water.
           </p>
           <a
             href={yardenitSite.sources.faq}
