@@ -14,13 +14,13 @@ import {
   TrainFront,
   Ticket,
   TramFront,
-} from "lucide-react",
+} from "lucide-react";
 import {
   AttractionDestinationPage,
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { haifaSite } from "@/data/haifaSite";
 import { affiliateConfig } from "@/data/registry";
 import { recordOutboundClick } from "@/lib/outbound";
@@ -41,17 +41,17 @@ const pictures = {
   batGalim: "/images/attractions/haifa-bat-galim.webp",
   beach: "/images/attractions/haifa-beach.webp",
   museums: museumsPhoto,
-} as const,
+} as const;
 
 const placeMap = (query: string) =>
-  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query),
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
 const walkingMap = (origin: string, destination: string, waypoints: string[]) =>
   "https://www.google.com/maps/dir/?api=1&origin=" +
   encodeURIComponent(origin) +
   "&destination=" +
   encodeURIComponent(destination) +
   "&travelmode=walking&waypoints=" +
-  waypoints.map(encodeURIComponent).join("%7C"),
+  waypoints.map(encodeURIComponent).join("%7C");
 export const downtownWalkingRoute = walkingMap(
   "Ben Gurion Boulevard, German Colony, Haifa, Israel",
   "Turkish Market, Moshe Aharon Street, Haifa, Israel",
@@ -59,28 +59,28 @@ export const downtownWalkingRoute = walkingMap(
     "Bahai Gardens Lower Viewpoint, 21 Hagefen Street, Haifa, Israel",
     "Wadi Nisnas Market, Haifa, Israel",
   ],
-),
+);
 export const carmelWalkingRoute = walkingMap(
   "Carmel Center, Haifa, Israel",
   "Bahai Gardens Upper Balcony, 61 Yefe Nof, Haifa, Israel",
   ["Louis Promenade, Yefe Nof Street, Haifa, Israel"],
-),
+);
 export const downtownFullRoute = downtownWalkingRoute;
 const mapEmbed = "https://maps.google.com/maps?q=Haifa%2C%20Israel&hl=en&z=12&t=m&output=embed";
 
 export type TourPlacement = {
-  id: string,
-  platform: "GetYourGuide" | "Viator",
-  productCode: string,
-  title: string,
-  description: string,
-  duration: string,
-  priceFrom: string,
-  rating: string,
-  image: string,
-  affiliateKey: string,
-  subId: string,
-},
+  id: string;
+  platform: "GetYourGuide" | "Viator";
+  productCode: string;
+  title: string;
+  description: string;
+  duration: string;
+  priceFrom: string;
+  rating: string;
+  image: string;
+  affiliateKey: string;
+  subId: string;
+};
 /** Provider listing IDs and published snapshots checked 20 November 2026.
  * Travelpayouts redirect destinations still require separate periodic QA.
  */
@@ -127,7 +127,7 @@ export const haifaTourPlacements: TourPlacement[] = [
     affiliateKey: "tour-north-coast-small-group-viator@tours-northern-coast",
     subId: "haifa_coast_viator",
   },
-],
+];
 
 /** Only display product-specific, already-configured Travelpayouts links. */
 function HaifaPartnerTours() {
@@ -135,8 +135,8 @@ function HaifaPartnerTours() {
     const base = affiliateConfig[tour.affiliateKey]?.trackingUrl;
     return base?.startsWith("https://") && base.includes(".tpm.li/")
       ? [{ ...tour, url: base + "?sub_id=" + encodeURIComponent(tour.subId) }]
-      : [],
-  }),
+      : [];
+  });
   if (!placements.length) return null;
   // Prioritize established products with documented starting prices and substantial verified review history.
   placements.sort((a, b) => {
@@ -145,9 +145,9 @@ function HaifaPartnerTours() {
       const reviews = Number(tour.rating.split("·")[1]?.trim().split(" ")[0]) || 0;
       const priced = Number(tour.priceFrom.replace(/[^0-9.]/g, "")) > 0;
       return (priced ? 100 : 0) + rating * 10 + Math.log1p(reviews) * 5;
-    },
+    };
     return score(b) - score(a);
-  }),
+  });
   return (
     <div
       className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
@@ -167,7 +167,7 @@ function HaifaPartnerTours() {
               const count = Number(tour.rating.split("·")[1]?.trim().split(" ")[0]);
               return Number.isFinite(value) && Number.isFinite(count)
                 ? { value, count }
-                : undefined,
+                : undefined;
             })()}
             price={(() => {
               const amount = Number(tour.priceFrom.replace(/[^0-9.]/g, ""));
@@ -179,7 +179,7 @@ function HaifaPartnerTours() {
                       ? ("per_group" as const)
                       : ("per_person" as const),
                   }
-                : undefined,
+                : undefined;
             })()}
             href={tour.url}
             onClick={() =>
@@ -196,7 +196,7 @@ function HaifaPartnerTours() {
         Check available dates, current prices, inclusions and reviews on the booking website.
       </p>
     </div>
-  ),
+  );
 }
 
 const directions = (query: string, label = "View location on Google Maps") => (
@@ -208,7 +208,7 @@ const directions = (query: string, label = "View location on Google Maps") => (
   >
     {label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
   </a>
-),
+);
 
 export const haifaDestinationContent: AttractionDestinationContent = {
   path: "/attractions/haifa/",
@@ -636,7 +636,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
           </div>
           <p className="mt-2 text-sm leading-relaxed">
             See the main Bahá’í Gardens card above for entrances, admission and booking details.
-            Access hours vary by area, use the{" "}
+            Access hours vary by area; use the{" "}
             <a
               className={inlineLink}
               href={official.bahai}
@@ -742,7 +742,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             <p className="mt-2 text-sm leading-relaxed">
               Haifa's underground Carmelit connects Downtown (Paris Square) with Carmel Center via
               several hillside stops. It is especially useful when combining the Lower City with
-              Louis Promenade. Service does not operate through Shabbat itself, consult{" "}
+              Louis Promenade. Service does not operate through Shabbat itself; consult{" "}
               <a
                 href={official.carmelit}
                 className={inlineLink}
@@ -812,7 +812,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               If you want to cover the upper Carmel, German Colony and western coast in the same
-              day, a vehicle makes the transitions easier. Parking arrangements differ by district,
+              day, a vehicle makes the transitions easier. Parking arrangements differ by district;
               allow time for a drop-off or paid parking. For a private transfer or full-day driver,{" "}
               <a className={inlineLink} href="#contact">
                 send me an inquiry
@@ -1143,7 +1143,7 @@ export const haifaDestinationContent: AttractionDestinationContent = {
     { label: "Ministry of Transport - official bus route planner", url: official.buses },
     { label: "Haifa Museums - official museum programme", url: official.haifaMuseums },
   ],
-},
+};
 
 export function HaifaAttractionPage() {
   return <AttractionDestinationPage content={haifaDestinationContent} />;
