@@ -218,7 +218,8 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     theme: "Artist's home & Jewish art",
     bestFor: "École de Paris painting and personal collections",
     duration: "45–75 minutes when open",
-    admission: "The museum is closed for renovation. Admission will need reconfirmation when it reopens.",
+    admission:
+      "The museum is closed for renovation. Admission will need reconfirmation when it reopens.",
     openingDays: "Temporarily closed for renovation.",
     booking: "Do not plan an interior visit until the operator announces reopening.",
     intro:
@@ -242,7 +243,8 @@ export const haifaMuseums: HaifaMuseumEntry[] = [
     bestFor: "Ancient Israel, maritime archaeology and art",
     duration: "1.5–2 hours",
     priceNis: 0,
-    admission: "General admission is free. A specialist heritage wing may have separate arrangements.",
+    admission:
+      "General admission is free. A specialist heritage wing may have separate arrangements.",
     openingDays:
       "Usually Sun, Mon and Wed–Thu 10:00–16:00, Tue until 19:00, Fri 10:00–13:00 and Sat 10:00–14:00. Check campus updates.",
     booking: "General entry is free. Confirm access to particular galleries and groups in advance.",

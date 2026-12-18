@@ -40,7 +40,8 @@ export const telAvivBeaches: TelAvivBeach[] = [
     summary:
       "At Tel Aviv's northern edge near Herzliya, North Tzuk offers lawns, shade shelters and a quieter setting than the central beaches. Free parking is available near the entrance.",
     tip: "The slope on the approach limits wheelchair access. Check the accessible route before travelling.",
-    access: "This beach is far north, so a bus, taxi or car is usually more convenient from central hotels.",
+    access:
+      "This beach is far north, so a bus, taxi or car is usually more convenient from central hotels.",
     accessShort: "Northern edge",
     highlights: "Lawns · Shade · Free parking",
     lat: 32.14376,

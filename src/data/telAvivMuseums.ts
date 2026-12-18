@@ -190,7 +190,8 @@ export const museums: MuseumEntry[] = [
     duration: "30–60 minutes, longer with a tour",
     openingDays: "Sun–Fri (closed Sat). Check the holiday schedule.",
     priceNis: 0,
-    admission: "Gallery entry is free. Self-guided audio tours cost ₪90. Guided tours are priced separately.",
+    admission:
+      "Gallery entry is free. Self-guided audio tours cost ₪90. Guided tours are priced separately.",
     booking: "Check dates for guided White City tours or choose the self-guided audio walk",
     intro:
       "A gallery, bookshop and starting point for guided and self-guided White City architecture walks.",
@@ -213,7 +214,8 @@ export const museums: MuseumEntry[] = [
     theme: "Jewish culture",
     bestFor: "Jewish history, identity & families",
     duration: "2–3 hours",
-    openingDays: "Daily, normally 10:00–17:00 (Fri until 14:00), with occasional exceptional closures.",
+    openingDays:
+      "Daily, normally 10:00–17:00 (Fri until 14:00), with occasional exceptional closures.",
     priceNis: 54,
     admission: "Adult ₪54, under 5 free",
     booking: "Heroes gallery: Sat timed visits, book ahead (ages 6–12)",

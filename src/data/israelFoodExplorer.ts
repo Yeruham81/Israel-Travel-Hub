@@ -86,7 +86,8 @@ export const foodDishes: FoodDish[] = [
     kind: "plates",
     summary:
       "Eggs gently cooked in a tomato-and-pepper sauce, typically served bubbling hot with bread for dipping.",
-    order: "This is a good breakfast or brunch choice. Ask whether bread, salad or cheese is included.",
+    order:
+      "This is a good breakfast or brunch choice. Ask whether bread, salad or cheese is included.",
     note: "Contains eggs, and some versions add dairy. Spice levels vary.",
     roots: "Linked to North African cooking traditions and now common on local breakfast menus.",
     photo: photos["food-5"],

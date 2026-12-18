@@ -607,9 +607,10 @@ export function TelAvivBeachesGuide() {
               <h3 className="font-bold">Swimming and lifeguards</h3>
               <p className="mt-2 text-sm leading-relaxed">
                 Swim only in a declared bathing zone when lifeguards are on duty. White flag:
-                bathing permitted. Red flag: dangerous conditions, follow lifeguard instructions. Black flag:
-                swimming prohibited. Follow local instructions and water-quality warnings. If
-                jellyfish are present, check current local reports and avoid contact with them.
+                bathing permitted. Red flag: dangerous conditions, follow lifeguard instructions.
+                Black flag: swimming prohibited. Follow local instructions and water-quality
+                warnings. If jellyfish are present, check current local reports and avoid contact
+                with them.
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
@@ -648,8 +649,8 @@ export function TelAvivBeachesGuide() {
                 </table>
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
-                These are reported standard rates. Availability and prices may change. Parking is charged
-                separately where applicable.
+                These are reported standard rates. Availability and prices may change. Parking is
+                charged separately where applicable.
               </p>
             </div>
             <div className="rounded-xl border bg-card p-5">
