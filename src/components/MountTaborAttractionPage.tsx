@@ -9,19 +9,19 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { mountTaborSite } from "@/data/mountTaborSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
 const inlineLink = "font-semibold text-primary underline underline-offset-4";
 const mapEmbed =
-  "https://maps.google.com/maps?q=Church%20of%20the%20Transfiguration%2C%20Mount%20Tabor%2C%20Israel&hl=en&z=14&t=m&output=embed",
+  "https://maps.google.com/maps?q=Church%20of%20the%20Transfiguration%2C%20Mount%20Tabor%2C%20Israel&hl=en&z=14&t=m&output=embed";
 const mapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Church%20of%20the%20Transfiguration%2C%20Mount%20Tabor%2C%20Israel&hl=en",
+  "https://www.google.com/maps/search/?api=1&query=Church%20of%20the%20Transfiguration%2C%20Mount%20Tabor%2C%20Israel&hl=en";
 const churchDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Transfiguration%2C%20Mount%20Tabor%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Church%20of%20the%20Transfiguration%2C%20Mount%20Tabor%2C%20Israel&travelmode=driving";
 const terminalDirections =
-  "https://www.google.com/maps/dir/?api=1&destination=Har%20Tabor%20Terminal%2C%20Shibli%2C%20Israel&travelmode=driving",
+  "https://www.google.com/maps/dir/?api=1&destination=Har%20Tabor%20Terminal%2C%20Shibli%2C%20Israel&travelmode=driving";
 
 export const mountTaborDestinationContent: AttractionDestinationContent = {
   path: "/attractions/mount-tabor/",
@@ -643,7 +643,7 @@ export const mountTaborDestinationContent: AttractionDestinationContent = {
       note: "Road directions, the summit trail, Gate of the Wind and historic remains.",
     },
   ],
-},
+};
 
 export function MountTaborAttractionPage() {
   return <AttractionDestinationPage content={mountTaborDestinationContent} />;
