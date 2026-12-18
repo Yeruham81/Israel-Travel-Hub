@@ -266,7 +266,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
           </dl>
           <p className="mt-3 text-sm leading-relaxed sm:text-base">
-            Children under 5 enter free, group rates apply to groups of more than 30 people. Matmon
+            Children under 5 enter free; group rates apply to groups of more than 30 people. Matmon
             members receive admission under their membership terms.
           </p>
           <div className="mt-3 border-t pt-3">
@@ -372,7 +372,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
             </div>
             <p className="mt-2 text-sm leading-relaxed">
               Follow signs for Caesarea National Park from the coastal road. For the theater start
-              at the southern entrance, for the harbor visitors' center, use the northern entrance.{" "}
+              at the southern entrance; for the harbor visitors' center, use the northern entrance.{" "}
               <Link to="/car-rental/" className={inlineLink}>
                 A rental car
               </Link>{" "}
@@ -618,7 +618,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "What are the opening hours?",
-      a: "The park opens at 08:00. April–October it closes at 17:00 (16:00 on Fridays and other holiday eves); November–March at 16:00 (15:00 on Fridays and other holiday eves). On Rosh Hashanah, Passover and Yom Kippur eves, it closes at 13:00. Last park entry is one hour before closing.",
+      a: "The park opens at 08:00. April–October it closes at 17:00 (16:00 on Fridays and other holiday eves). November–March at 16:00 (15:00 on Fridays and other holiday eves). On Rosh Hashanah, Passover and Yom Kippur eves, it closes at 13:00. Last park entry is one hour before closing.",
     },
     {
       q: "Do I need to reserve a visit?",
@@ -642,7 +642,7 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "Which other places combine well with Caesarea?",
-      a: "Haifa is a natural next stop if you're heading north; Old Akko suits a longer coastal day, while Old Jaffa is an option when returning south.",
+      a: "Haifa is a natural next stop if you're heading north, Old Akko suits a longer coastal day, while Old Jaffa is an option when returning south.",
     },
   ],
   nearby: [
@@ -752,8 +752,8 @@ export const caesareaDestinationContent: AttractionDestinationContent = {
       note: "Archaeological history and key locations around the harbor.",
     },
   ],
-},
+};
 
 export function CaesareaAttractionPage() {
-  return <AttractionDestinationPage content={caesareaDestinationContent} />,
+  return <AttractionDestinationPage content={caesareaDestinationContent} />;
 }
