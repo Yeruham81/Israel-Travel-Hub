@@ -80,13 +80,13 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       icon: "location",
       label: "Location",
       value: "Judean Desert",
-      note: "Between Israel and Jordan; Ein Bokek is the main resort area",
+      note: "Between Israel and Jordan, Ein Bokek is the main resort area",
     },
     {
       icon: "duration",
       label: "Time needed",
       value: "2–4 hours",
-      note: "Beach visit; a full day with Masada",
+      note: "Beach visit, a full day with Masada",
     },
     {
       icon: "admission",
@@ -138,7 +138,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       </AttractionHighlight>
       <AttractionPracticalTip>
         Bring water shoes, a towel and plenty of drinking water. A small cut or freshly shaved skin
-        can sting surprisingly strongly in the salty water; rinse off after your float.
+        can sting surprisingly strongly in the salty water, rinse off after your float.
       </AttractionPracticalTip>
       <AttractionHighlight title="Dead Sea mud and mineral treatments">
         <p>
@@ -382,7 +382,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
               <Link to="/attractions/masada/" className={inlineLink}>
                 Masada
               </Link>{" "}
-              in the cooler morning hours; allow two to three hours for the plateau.
+              in the cooler morning hours, allow two to three hours for the plateau.
             </li>
             <li>
               Continue to Ein Bokek for a late-morning or afternoon beach stop within supervised
@@ -400,7 +400,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
       </div>
       <AttractionPracticalTip>
         For a comfortable day, choose <strong>two principal stops</strong>, usually Masada and the
-        beach. If you also want to hike in Ein Gedi, check its current route access and start early;
+        beach. If you also want to hike in Ein Gedi, check its current route access and start early,
         the reserve may limit entry after floods.
       </AttractionPracticalTip>
       <div className="rounded-xl border bg-card p-4 sm:p-5">
@@ -431,9 +431,9 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
             Floating safely
           </h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-            <li>Keep your head and face above the water; never dive or try to swim underwater.</li>
+            <li>Keep your head and face above the water, never dive or try to swim underwater.</li>
             <li>Move gently, avoid splashing other bathers and avoid swallowing the water.</li>
-            <li>Wear water shoes; salt crystals and hot sand can be sharp or uncomfortable.</li>
+            <li>Wear water shoes, salt crystals and hot sand can be sharp or uncomfortable.</li>
             <li>Rinse thoroughly after bathing and protect phones and jewellery from salt.</li>
           </ul>
         </article>
@@ -556,7 +556,7 @@ export const deadSeaDestinationContent: AttractionDestinationContent = {
     },
     {
       q: "What is the best time of year to visit?",
-      a: "Spring and autumn often offer the most comfortable daytime temperatures. Summer can be extremely hot; winter days may be pleasant but desert storms can disrupt travel.",
+      a: "Spring and autumn often offer the most comfortable daytime temperatures. Summer can be extremely hot, winter days may be pleasant but desert storms can disrupt travel.",
     },
     {
       q: "Can I reach the Dead Sea by bus?",
