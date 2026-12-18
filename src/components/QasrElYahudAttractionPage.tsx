@@ -210,7 +210,7 @@ export const qasrElYahudDestinationContent: AttractionDestinationContent = {
           Baptism robes and towels can be purchased on site, subject to availability.
         </p>
         <p className="mt-2 text-sm leading-relaxed sm:text-base">
-          Arrange your own officiant and ceremony time; the parks authority does not provide clergy.{" "}
+          Arrange your own officiant and ceremony time, the parks authority does not provide clergy.{" "}
           <strong>Group ceremonies and special events may require advance approval</strong> from the
           site manager, in addition to your regular visitor reservation. See the{" "}
           <a
