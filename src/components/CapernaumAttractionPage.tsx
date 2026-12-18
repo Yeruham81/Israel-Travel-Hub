@@ -10,7 +10,7 @@ import {
   AttractionHighlight,
   AttractionPracticalTip,
   type AttractionDestinationContent,
-} from "@/components/AttractionDestinationPage",
+} from "@/components/AttractionDestinationPage";
 import { capernaumSite } from "@/data/capernaumSite";
 import galileePhoto from "@/assets/home/hero-galilee-sm.webp";
 
@@ -67,14 +67,14 @@ const visitorAreas = [
     source: "Parks Authority — official visitor hours",
     url: visitSources.parkHebrew,
   },
-] as const,
+] as const;
 
 /** Map shown in English, zoomed out enough to show Capernaum's place beside the Sea of Galilee.
  * The classic Google Maps iframe supports language selection without a project API key. */
 const locationMapEmbed =
-  "https://maps.google.com/maps?q=Capernaum%2C%20Sea%20of%20Galilee%2C%20Israel&hl=en&z=11&t=m&output=embed",
+  "https://maps.google.com/maps?q=Capernaum%2C%20Sea%20of%20Galilee%2C%20Israel&hl=en&z=11&t=m&output=embed";
 const locationMapLarger =
-  "https://www.google.com/maps/search/?api=1&query=Capernaum%2C%20Israel&hl=en",
+  "https://www.google.com/maps/search/?api=1&query=Capernaum%2C%20Israel&hl=en";
 
 const page: AttractionDestinationContent = {
   path: "/attractions/capernaum/",
@@ -353,7 +353,7 @@ const page: AttractionDestinationContent = {
               >
                 {capernaumSite.franciscan.phone}
               </a>
-              , national park{" "}
+              ; national park{" "}
               <a
                 href={`tel:${capernaumSite.park.phoneHref}`}
                 className="inline-block whitespace-nowrap font-semibold text-primary underline underline-offset-4"
@@ -554,7 +554,7 @@ const page: AttractionDestinationContent = {
         <strong>A relaxing break by the lake.</strong> The national park's shaded seating areas
         offer a pleasant spot for a short break overlooking the Sea of Galilee. Bring a light snack
         before continuing to Tabgha or the Mount of Beatitudes. Swimming and lighting fires are
-        prohibited in the national park, please take your litter with you.
+        prohibited in the national park. Please take your litter with you.
       </AttractionPracticalTip>
     </div>
   ),
@@ -757,7 +757,7 @@ const page: AttractionDestinationContent = {
       note: "Separate visitor area, marine terminal, accessibility information, navigation and park rules.",
     },
   ],
-},
+};
 
 export function CapernaumAttractionPage() {
   return <AttractionDestinationPage content={page} />;
