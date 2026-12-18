@@ -675,8 +675,8 @@ export const annunciationDestinationContent: AttractionDestinationContent = {
       note: "Parish contact information and scheduled Masses.",
     },
   ],
-},
+};
 
 export function AnnunciationAttractionPage() {
-  return <AttractionDestinationPage content={annunciationDestinationContent} />,
+  return <AttractionDestinationPage content={annunciationDestinationContent} />;
 }
