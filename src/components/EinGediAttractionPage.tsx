@@ -133,8 +133,8 @@ export const einGediDestinationContent: AttractionDestinationContent = {
         <p>
           South of Nahal David, Nahal Arugot offers a more demanding canyon hike. The route towards
           the Hidden Waterfall has been modified after flooding and is currently intended for{" "}
-          <strong>experienced hikers</strong>. The red-marked trail follows the drier northern bank;
-          the blue-marked option includes sections in the stream bed.
+          <strong>experienced hikers</strong>. The red-marked trail follows the drier northern bank.
+          The blue-marked option includes sections in the stream bed.
         </p>
         <p>
           Allow several hours and check the conditions of any pools before setting off. This trail
