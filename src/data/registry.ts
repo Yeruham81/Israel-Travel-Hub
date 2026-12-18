@@ -1102,7 +1102,7 @@ export const shoreTourProducts: ShoreTourProduct[] = [
     destinationIds: ["nazareth", "galilee"],
     title: "Christian heritage in Galilee from Haifa Port",
     summary:
-      "A guided day visiting Nazareth and Christian sites around the Sea of Galilee. The listing includes ship pickup and drop-off; confirm the exact group arrangement.",
+      "A guided day visiting Nazareth and Christian sites around the Sea of Galilee. The listing includes ship pickup and drop-off. Confirm the exact group arrangement.",
     publicUrl:
       "https://www.getyourguide.com/haifa-l2051/haifa-port-full-day-christianity-tour-to-galilee-t482329/",
     groupFormat: "confirm",
@@ -1336,7 +1336,7 @@ export const shoreTourProducts: ShoreTourProduct[] = [
     destinationIds: ["jerusalem", "bethlehem"],
     title: "Jerusalem & Bethlehem from Haifa — small group",
     summary:
-      "An extended guided excursion from Haifa Port to Jerusalem and Bethlehem with port pickup and return aligned to your ship's visit; plan for a long road journey.",
+      "An extended guided excursion from Haifa Port to Jerusalem and Bethlehem includes port pickup and return aligned to your ship's visit. Plan for a long road journey.",
     publicUrl:
       "https://www.viator.com/tours/Haifa/Jerusalem-and-Bethlehem-Tour-from-Haifa-Port/d4472-7367P43",
     groupFormat: "shared",
@@ -4024,7 +4024,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Jerusalem Tourism",
     url: "https://www.jerusalemtourism.org/jerusalem-cruise-port/",
     checkedAt: "2026-11-26",
-    note: "Approx. 70 km from Ashdod and 150 km from Haifa; allow road traffic and port access time.",
+    note: "Approx. 70 km from Ashdod and 150 km from Haifa. Allow road traffic and port access time.",
   },
   {
     id: "shore-distance-haifa-tlv",
@@ -4048,7 +4048,7 @@ const sourceCatalog: SourceReference[] = [
     publisher: "Ashdod Port Company",
     url: "https://www.ashdodport.co.il/english/aboutashdodport/pages/passengers-cruises.aspx",
     checkedAt: null,
-    note: "Official passenger-terminal information. Confirm the terminal, meeting point and any shuttle arrangements for the actual port call; no current cruise schedule or general access permission is asserted.",
+    note: "Official passenger-terminal information. Confirm the terminal, meeting point and any shuttle arrangements for the actual port call. No current cruise schedule or general access permission is asserted.",
   },
   {
     id: "shore-viator-ashdod-jerusalem-bethlehem-usd",

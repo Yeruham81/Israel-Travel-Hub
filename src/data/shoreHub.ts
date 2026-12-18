@@ -137,7 +137,7 @@ export const shorePlanningSteps = [
   {
     title: "Plan a trip that suits your group",
     description:
-      "Share your group size and accessibility needs; check vehicle capacity and cancellation terms.",
+      "Share your group size and accessibility needs, then check vehicle capacity and cancellation terms.",
   },
 ];
 
