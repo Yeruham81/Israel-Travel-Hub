@@ -153,6 +153,7 @@ const guides: Record<string, string[]> = {
   "/travel-blog/jerusalem-to-the-dead-sea/": ["jerusalem", "dead-sea"],
   "/travel-blog/tel-aviv-to-the-dead-sea/": ["tel-aviv", "dead-sea", "masada"],
   "/travel-blog/jerusalem-to-bethlehem/": ["jerusalem", "bethlehem"],
+  "/travel-blog/tel-aviv-to-bethlehem/": ["tel-aviv", "bethlehem"],
   "/travel-blog/getting-around-israel/": ["israel"],
   "/travel-blog/getting-around-tel-aviv/": ["tel-aviv"],
   "/travel-blog/getting-around-jerusalem/": ["jerusalem"],
