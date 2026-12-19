@@ -28,6 +28,15 @@ OUT = Path("src/assets/travel-blog-hub")
 QUALITY_FLOOR = 36.0
 CARD_SIZES = '(min-width: 1280px) 360px, (min-width: 640px) calc(50vw - 26px), calc(100vw - 32px)'
 EXPLORE_SIZES = '(min-width: 640px) 112px, 96px'
+# This owner-selected photo already has shared, reviewed responsive variants.
+# Reuse them on the directory cards as well as on the guide itself.
+SHARED_DIRECTORY_VARIANTS = {
+    "/src/assets/guides/bethlehem/nativity-courtyard.jpg": [
+        (384, "public/images/stage5-responsive/nativity-courtyard-e0671378a9-384.webp"),
+        (768, "public/images/stage5-responsive/nativity-courtyard-e0671378a9-768.webp"),
+        (1152, "public/images/stage5-responsive/nativity-courtyard-e0671378a9-1152.webp"),
+    ],
+}
 EXPLORE_SOURCES = {
     "hotel-room": "/src/assets/home/hotel-room.webp",
     "road-trip": "/src/assets/home/road-trip.webp",
@@ -98,6 +107,34 @@ def convert(source: str, original: Image.Image, width: int) -> dict | None:
         raise ValueError(f"Image fidelity below threshold {name}: {recalc}")
     return {"path":name,"width":width,"height":height,"bytes":len(chosen[0]),"psnrDb":recalc,"quality":chosen[2]}
 
+
+def reuse_shared_variants(source: str, original: Image.Image, variants: list[tuple[int, str]]) -> list[dict]:
+    """Verify existing shared images before putting them in the directory map."""
+    raw_bytes = repo_file(source).stat().st_size
+    result = []
+    for width, path in variants:
+        file = ROOT / path
+        if not file.is_file() or width <= 0 or width >= original.width:
+            raise ValueError(f"Missing or invalid shared responsive image: {path}")
+        expected_size = (width, max(1, round(original.height * width / original.width)))
+        with Image.open(file) as opened:
+            if opened.format != "WEBP" or opened.size != expected_size:
+                raise ValueError(f"Wrong format or dimensions for shared image: {path}")
+            candidate = opened.convert("RGB")
+        reference = original.resize(expected_size, Image.Resampling.LANCZOS)
+        score = psnr(reference, candidate)
+        size = file.stat().st_size
+        if score < QUALITY_FLOOR:
+            raise ValueError(f"Shared image fidelity below threshold {path}: {score}")
+        if size >= raw_bytes * 0.90 or raw_bytes - size < 3000:
+            raise ValueError(f"Shared image does not provide sufficient savings: {path}")
+        result.append({
+            "path": path, "width": width, "height": expected_size[1], "bytes": size,
+            "psnrDb": score, "quality": None, "reused": True,
+        })
+    return result
+
+
 def validate_manifest(manifest: dict) -> list[str]:
     """Validate exact guide and topic coverage; the Vitest exporter checks real routes."""
     size = manifest["directorySize"]
@@ -147,7 +184,11 @@ def responsive_photo_sources() -> tuple[dict, dict]:
         if group=="explore":
             widths=[min(360,orig.width-1)] if orig.width>360 else []
         # Downscale only. Always keep the native-resolution source for high-DPR.
-        results=[v for width in sorted(set(widths)) if (v:=convert(source,orig,width))]
+        results = (
+            reuse_shared_variants(source, orig, SHARED_DIRECTORY_VARIANTS[source])
+            if group == "directory" and source in SHARED_DIRECTORY_VARIANTS
+            else [v for width in sorted(set(widths)) if (v:=convert(source,orig,width))]
+        )
         rows[source]={
             "group":group,
             "originalDimensions":[orig.width,orig.height],
