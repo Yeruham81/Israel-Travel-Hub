@@ -11,20 +11,17 @@ const partnerId = 622032;
 const targets = [
   {
     id: "tlv-deadsea-beach-viator",
-    url:
-      "https://www.viator.com/tours/Tel-Aviv/Dead-Sea-Spa-and-Wellness-Trip-from-Tel-Aviv/d920-5209SEAHEALTH",
+    url: "https://www.viator.com/tours/Tel-Aviv/Dead-Sea-Spa-and-Wellness-Trip-from-Tel-Aviv/d920-5209SEAHEALTH",
     sub_id: "tlv_dead_sea_beach_viator",
   },
   {
     id: "tlv-deadsea-masada-gyg",
-    url:
-      "https://www.getyourguide.com/tel-aviv-l487/masada-the-dead-sea-full-day-tour-from-tel-aviv-t21580/",
+    url: "https://www.getyourguide.com/tel-aviv-l487/masada-the-dead-sea-full-day-tour-from-tel-aviv-t21580/",
     sub_id: "tlv_dead_sea_masada_gyg",
   },
   {
     id: "tlv-deadsea-masada-eingedi-gyg",
-    url:
-      "https://www.getyourguide.com/tel-aviv-l487/masada-ein-gedi-and-dead-sea-day-trip-from-tel-aviv-t195356/",
+    url: "https://www.getyourguide.com/tel-aviv-l487/masada-ein-gedi-and-dead-sea-day-trip-from-tel-aviv-t195356/",
     sub_id: "tlv_dead_sea_masada_eingedi_gyg",
   },
   {

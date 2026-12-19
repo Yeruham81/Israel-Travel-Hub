@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { travelGuides } from "@/data/travelGuides";
 import { affiliateConfig } from "@/data/registry";
-import {
-  telAvivDeadSeaSearchLinks,
-  telAvivDeadSeaTourCards,
-} from "@/data/deadSeaTourOffers";
+import { telAvivDeadSeaSearchLinks, telAvivDeadSeaTourCards } from "@/data/deadSeaTourOffers";
 
 describe("Tel Aviv to the Dead Sea guide", () => {
   it("links each transport option to its corresponding section", () => {
