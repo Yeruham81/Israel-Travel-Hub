@@ -40,7 +40,14 @@ describe("owner voice throughout the public site", () => {
       for (const section of guide.sections)
         for (const link of section.inlineLinks || []) {
           expect(
-            section.paragraphs.some((p) => p.includes(link.text)),
+            [
+              ...section.paragraphs,
+              ...(section.boldBulletLabels
+                ? (section.bullets ?? [])
+                    .filter((bullet) => bullet.indexOf(":") > 0)
+                    .map((bullet) => bullet.slice(bullet.indexOf(":") + 1))
+                : []),
+            ].some((p) => p.includes(link.text)),
             guide.id + ":" + link.text,
           ).toBe(true);
         }
