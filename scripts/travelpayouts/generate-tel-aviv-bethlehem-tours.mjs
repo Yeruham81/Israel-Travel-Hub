@@ -8,7 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 const pageId = "tel-aviv-to-bethlehem";
 const projectId = 406243;
 const partnerId = 622032;
-const targets = [
+const allTargets = [
   {
     id: "tlv-bethlehem-day-viator",
     url: "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jerusalem-Day-Tour-from-Tel-Aviv/d920-6540P98",
@@ -35,11 +35,24 @@ const targets = [
     sub_id: "tlv_bethlehem_jericho_viator",
   },
   {
-    id: "tlv-bethlehem-deadsea-viator",
-    url: "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Bethlehem-and-Dead-Sea-from-Tel-Aviv/d920-152120P15",
-    sub_id: "tlv_bethlehem_deadsea_viator",
+    id: "tlv-bethlehem-deadsea-tourist-israel-viator",
+    url: "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Dead-Sea-and-Bethlehem-from-Tel-Aviv/d920-26254P11",
+    sub_id: "tlv_bethlehem_deadsea_touristisrael_viator",
+  },
+  {
+    id: "tlv-bethlehem-search-viator",
+    url: "https://www.viator.com/Tel-Aviv/Bethlehem/day-trips-d920-d22419",
+    sub_id: "tlv_bethlehem_search_viator",
+  },
+  {
+    id: "tlv-bethlehem-search-gyg",
+    url: "https://www.getyourguide.com/s/?q=Bethlehem%20from%20Tel%20Aviv",
+    sub_id: "tlv_bethlehem_search_gyg",
   },
 ];
+const targets = process.argv.includes("--revision")
+  ? allTargets.filter((target) => target.id.includes("-search-") || target.id.includes("tourist-israel"))
+  : allTargets;
 const unique = new Set();
 for (const item of targets) {
   const url = new URL(item.url);
@@ -49,7 +62,7 @@ for (const item of targets) {
   )
     throw new Error("Unsupported provider URL");
   if (
-    !/^tlv_bethlehem_(day|nativity|private|jerusalem|jericho|deadsea)_(viator|gyg)$/.test(
+    !/^tlv_bethlehem_(day|nativity|private|jerusalem|jericho|deadsea_touristisrael|search)_(viator|gyg)$/.test(
       item.sub_id,
     )
   )
@@ -59,7 +72,7 @@ for (const item of targets) {
   [item.id, item.sub_id, item.url].forEach((value) => unique.add(value));
 }
 if (process.argv.includes("--validate")) {
-  console.log("Validated " + targets.length + " product URLs for " + pageId);
+  console.log("Validated " + targets.length + " booking URLs for " + pageId);
   process.exit(0);
 }
 const token = process.env.TRAVELPAYOUTS_API_TOKEN;
