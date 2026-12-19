@@ -1,6 +1,6 @@
 {
   "scope": "Only /travel-blog/ guide-directory and two oversized Explore Israel further thumbnails",
-  "numberOfGuides": 42,
+  "numberOfGuides": 47,
   "topicsChecked": [
     "all",
     "transportation",
@@ -14,31 +14,31 @@
     "shopping"
   ],
   "topicCounts": {
-    "all": 42,
-    "transportation": 17,
-    "destinations": 27,
+    "all": 47,
+    "transportation": 21,
+    "destinations": 32,
     "attractions": 11,
-    "itineraries": 12,
-    "tips": 30,
-    "accommodation": 5,
+    "itineraries": 13,
+    "tips": 33,
+    "accommodation": 6,
     "connectivity": 1,
-    "religion": 6,
+    "religion": 7,
     "shopping": 1
   },
-  "uniqueCoverSources": 42,
+  "uniqueCoverSources": 47,
   "nativeSourceFilesPreserved": true,
   "qualityThresholdPSNRdB": 36.0,
-  "variantsCreated": 43,
-  "originalBytesAcrossUniqueDirectoryCovers": 2739167,
-  "oneXBytesAcrossUniqueDirectoryCovers": 1368914,
-  "oneXPotentialSavingsBytes": 1370253,
+  "variantsCreated": 50,
+  "originalBytesAcrossUniqueDirectoryCovers": 3212258,
+  "oneXBytesAcrossUniqueDirectoryCovers": 1525398,
+  "oneXPotentialSavingsBytes": 1686860,
   "extraExplorePotentialSavingsBytes": 87196,
   "viewportMatrix": [
     {
       "scenario": "mobile",
       "viewportCssPx": 390,
       "dpr": 1,
-      "optimized": 40,
+      "optimized": 45,
       "native": 2,
       "resolutionRegressions": 0
     },
@@ -46,23 +46,23 @@
       "scenario": "mobile-2x",
       "viewportCssPx": 390,
       "dpr": 2,
-      "optimized": 2,
-      "native": 40,
+      "optimized": 3,
+      "native": 44,
       "resolutionRegressions": 0
     },
     {
       "scenario": "mobile-3x",
       "viewportCssPx": 390,
       "dpr": 3,
-      "optimized": 0,
-      "native": 42,
+      "optimized": 1,
+      "native": 46,
       "resolutionRegressions": 0
     },
     {
       "scenario": "tablet",
       "viewportCssPx": 768,
       "dpr": 1,
-      "optimized": 40,
+      "optimized": 45,
       "native": 2,
       "resolutionRegressions": 0
     },
@@ -70,31 +70,31 @@
       "scenario": "tablet-2x",
       "viewportCssPx": 768,
       "dpr": 2,
-      "optimized": 2,
-      "native": 40,
+      "optimized": 3,
+      "native": 44,
       "resolutionRegressions": 0
     },
     {
       "scenario": "wide-tablet",
       "viewportCssPx": 1180,
       "dpr": 1,
-      "optimized": 2,
-      "native": 40,
+      "optimized": 3,
+      "native": 44,
       "resolutionRegressions": 0
     },
     {
       "scenario": "wide-tablet-2x",
       "viewportCssPx": 1180,
       "dpr": 2,
-      "optimized": 0,
-      "native": 42,
+      "optimized": 1,
+      "native": 46,
       "resolutionRegressions": 0
     },
     {
       "scenario": "desktop",
       "viewportCssPx": 1440,
       "dpr": 1,
-      "optimized": 40,
+      "optimized": 45,
       "native": 2,
       "resolutionRegressions": 0
     },
@@ -102,21 +102,41 @@
       "scenario": "desktop-2x",
       "viewportCssPx": 1440,
       "dpr": 2,
-      "optimized": 2,
-      "native": 40,
+      "optimized": 3,
+      "native": 44,
       "resolutionRegressions": 0
     },
     {
       "scenario": "desktop-3x",
       "viewportCssPx": 1440,
       "dpr": 3,
-      "optimized": 0,
-      "native": 42,
+      "optimized": 1,
+      "native": 46,
       "resolutionRegressions": 0
     }
   ],
   "notes": "File-size comparison for default and filtered guide cover source union, not actual PageSpeed network transfer. Native image is preserved as full-resolution srcSet fallback, so savings vary by screen and DPR. PSNR measures derivatives against original resized with Lanczos; it does not replace human screenshots.",
   "photos": {
+    "/images/eilat-stays/marina-overview.webp": {
+      "group": "directory",
+      "originalDimensions": [
+        755,
+        503
+      ],
+      "originalBytes": 117756,
+      "candidates": [
+        {
+          "path": "src/assets/travel-blog-hub/marina-overview-b45d3a582e-420.webp",
+          "width": 420,
+          "height": 280,
+          "bytes": 52292,
+          "psnrDb": 38.09,
+          "quality": 91
+        }
+      ],
+      "oneXCandidateBytes": 52292,
+      "oneXPotentialSavingsBytes": 65464
+    },
     "/images/holiday-guide/israel-calendar-of-events.webp": {
       "group": "directory",
       "originalDimensions": [
@@ -636,6 +656,26 @@
       "oneXCandidateBytes": 46490,
       "oneXPotentialSavingsBytes": 46478
     },
+    "/src/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp": {
+      "group": "directory",
+      "originalDimensions": [
+        1024,
+        682
+      ],
+      "originalBytes": 98094,
+      "candidates": [
+        {
+          "path": "src/assets/travel-blog-hub/jerusalem-old-city-light-rail-2018-36ec0fe869-420.webp",
+          "width": 420,
+          "height": 280,
+          "bytes": 35610,
+          "psnrDb": 39.15,
+          "quality": 91
+        }
+      ],
+      "oneXCandidateBytes": 35610,
+      "oneXPotentialSavingsBytes": 62484
+    },
     "/src/assets/guides/2026-11/jerusalem-old-city-market-lanes.webp": {
       "group": "directory",
       "originalDimensions": [
@@ -715,6 +755,45 @@
       "oneXCandidateBytes": 36676,
       "oneXPotentialSavingsBytes": 32808
     },
+    "/src/assets/guides/bethlehem/nativity-courtyard.jpg": {
+      "group": "directory",
+      "originalDimensions": [
+        1200,
+        799
+      ],
+      "originalBytes": 153369,
+      "candidates": [
+        {
+          "path": "public/images/stage5-responsive/nativity-courtyard-e0671378a9-384.webp",
+          "width": 384,
+          "height": 256,
+          "bytes": 18140,
+          "psnrDb": 37.96,
+          "quality": null,
+          "reused": true
+        },
+        {
+          "path": "public/images/stage5-responsive/nativity-courtyard-e0671378a9-768.webp",
+          "width": 768,
+          "height": 511,
+          "bytes": 53234,
+          "psnrDb": 39.28,
+          "quality": null,
+          "reused": true
+        },
+        {
+          "path": "public/images/stage5-responsive/nativity-courtyard-e0671378a9-1152.webp",
+          "width": 1152,
+          "height": 767,
+          "bytes": 92894,
+          "psnrDb": 40.34,
+          "quality": null,
+          "reused": true
+        }
+      ],
+      "oneXCandidateBytes": 18140,
+      "oneXPotentialSavingsBytes": 135229
+    },
     "/src/assets/guides/christian-tours-hero.webp": {
       "group": "directory",
       "originalDimensions": [
@@ -774,6 +853,26 @@
       ],
       "oneXCandidateBytes": 17094,
       "oneXPotentialSavingsBytes": 35137
+    },
+    "/src/assets/guides/haifa-metronit.webp": {
+      "group": "directory",
+      "originalDimensions": [
+        960,
+        684
+      ],
+      "originalBytes": 80270,
+      "candidates": [
+        {
+          "path": "src/assets/travel-blog-hub/haifa-metronit-e76d122a10-420.webp",
+          "width": 420,
+          "height": 299,
+          "bytes": 34014,
+          "psnrDb": 40.64,
+          "quality": 91
+        }
+      ],
+      "oneXCandidateBytes": 34014,
+      "oneXPotentialSavingsBytes": 46256
     },
     "/src/assets/guides/haifa-museums-hero.webp": {
       "group": "directory",
@@ -894,6 +993,26 @@
       ],
       "oneXCandidateBytes": 14824,
       "oneXPotentialSavingsBytes": 9056
+    },
+    "/src/assets/guides/tel-aviv-dead-sea-road.webp": {
+      "group": "directory",
+      "originalDimensions": [
+        640,
+        426
+      ],
+      "originalBytes": 23602,
+      "candidates": [
+        {
+          "path": "src/assets/travel-blog-hub/tel-aviv-dead-sea-road-98e084781e-420.webp",
+          "width": 420,
+          "height": 280,
+          "bytes": 16428,
+          "psnrDb": 42.17,
+          "quality": 91
+        }
+      ],
+      "oneXCandidateBytes": 16428,
+      "oneXPotentialSavingsBytes": 7174
     },
     "/src/assets/guides/top-ten-israel-hero.webp": {
       "group": "directory",

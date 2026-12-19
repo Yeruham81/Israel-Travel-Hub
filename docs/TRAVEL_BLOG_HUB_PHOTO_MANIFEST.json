@@ -1,18 +1,29 @@
 {
-  "directorySize": 42,
+  "directorySize": 47,
   "topicCounts": {
-    "all": 42,
-    "transportation": 17,
-    "destinations": 27,
+    "all": 47,
+    "transportation": 21,
+    "destinations": 32,
     "attractions": 11,
-    "itineraries": 12,
-    "tips": 30,
-    "accommodation": 5,
+    "itineraries": 13,
+    "tips": 33,
+    "accommodation": 6,
     "connectivity": 1,
-    "religion": 6,
+    "religion": 7,
     "shopping": 1
   },
   "sources": [
+    {
+      "src": "/images/eilat-stays/marina-overview.webp",
+      "guideIds": [
+        "stay-eilat"
+      ],
+      "views": [
+        "accommodation",
+        "all",
+        "destinations"
+      ]
+    },
     {
       "src": "/images/holiday-guide/israel-calendar-of-events.webp",
       "guideIds": [
@@ -317,6 +328,18 @@
       ]
     },
     {
+      "src": "/src/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp",
+      "guideIds": [
+        "jerusalemTransport"
+      ],
+      "views": [
+        "all",
+        "destinations",
+        "tips",
+        "transportation"
+      ]
+    },
+    {
       "src": "/src/assets/guides/2026-11/jerusalem-old-city-market-lanes.webp",
       "guideIds": [
         "jerusalemShopping"
@@ -363,6 +386,19 @@
       ]
     },
     {
+      "src": "/src/assets/guides/bethlehem/nativity-courtyard.jpg",
+      "guideIds": [
+        "telAvivBethlehem"
+      ],
+      "views": [
+        "all",
+        "destinations",
+        "religion",
+        "tips",
+        "transportation"
+      ]
+    },
+    {
       "src": "/src/assets/guides/christian-tours-hero.webp",
       "guideIds": [
         "christianTours"
@@ -395,6 +431,18 @@
         "all",
         "connectivity",
         "tips"
+      ]
+    },
+    {
+      "src": "/src/assets/guides/haifa-metronit.webp",
+      "guideIds": [
+        "haifaTransport"
+      ],
+      "views": [
+        "all",
+        "destinations",
+        "tips",
+        "transportation"
       ]
     },
     {
@@ -463,6 +511,18 @@
         "all",
         "attractions",
         "destinations"
+      ]
+    },
+    {
+      "src": "/src/assets/guides/tel-aviv-dead-sea-road.webp",
+      "guideIds": [
+        "telAvivDeadSea"
+      ],
+      "views": [
+        "all",
+        "destinations",
+        "itineraries",
+        "transportation"
       ]
     },
     {
