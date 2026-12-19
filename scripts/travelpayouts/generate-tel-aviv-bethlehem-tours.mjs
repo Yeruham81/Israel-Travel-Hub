@@ -82,27 +82,32 @@ const payload = await response.json();
 const returned = payload?.result?.links;
 if (payload?.code !== "success" || !Array.isArray(returned) || returned.length !== targets.length)
   throw new Error("Unexpected API payload");
-const results = targets.map((item) => {
-  const result = returned.find((x) => x.url === item.url);
+const results = targets.map((item, index) => {
+  const matched = returned.find((x) => x.url === item.url);
+  const result = matched || returned[index];
   const raw = result?.partner_url;
   let parsed;
   try {
-    if (result?.code === "success" && typeof raw === "string") parsed = new URL(raw);
+    if (typeof raw === "string") parsed = new URL(raw);
   } catch {}
+  // Return only safe diagnostic fields; never print credentials, response bodies or headers.
+  console.log(item.id, "code:", result?.code, "exact URL match:", Boolean(matched), "link host:", parsed?.hostname || "none");
   const valid =
+    Boolean(matched) &&
+    result?.code === "success" &&
     parsed?.protocol === "https:" &&
     !parsed.username &&
     !parsed.password &&
     (parsed.hostname.endsWith(".tpm.li") ||
+      parsed.hostname.endsWith(".tpk.lv") ||
       parsed.hostname.endsWith(".tp.st") ||
-      parsed.hostname === "tp.st");
+      parsed.hostname === "tp.st" ||
+      parsed.hostname === "tp.media");
   return {
     ...item,
     status: valid ? "generated_pending_review" : "failed",
     partner_url: valid ? parsed.toString() : null,
-    message: valid
-      ? undefined
-      : String(result?.message || "No valid affiliate link returned").slice(0, 160),
+    message: valid ? undefined : "No valid matching affiliate link returned",
   };
 });
 await mkdir("artifacts", { recursive: true });
