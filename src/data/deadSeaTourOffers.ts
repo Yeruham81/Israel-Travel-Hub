@@ -20,6 +20,7 @@ export type DeadSeaTourCard = {
   rating: number;
   reviewCount: number;
   checkedAt: string;
+  subId?: string;
   sourceUrl: string;
   photoId: "beach-mud" | "masada-palace" | "ein-gedi" | "salt-shore" | "sunrise" | "jordan-river";
 };
@@ -114,7 +115,8 @@ export const deadSeaTourCards: DeadSeaTourCard[] = [
 /** Tel Aviv departures, verified against provider listings on 17 December 2026. */
 export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
   {
-    id: "tour-dead-sea-relax-tel-aviv-viator@tours-masada-dead-sea",
+    id: "tlv-deadsea-beach-viator",
+    subId: "tlv_dead_sea_beach_viator",
     provider: "Viator",
     title: "Dead Sea Relaxation Day from Tel Aviv",
     subtitle: "Beach time with round-trip transport and hotel pickup",
@@ -128,10 +130,11 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
     photoId: "beach-mud",
   },
   {
-    id: "tour-masada-dead-sea-tel-aviv-getyourguide@tours-masada-dead-sea",
+    id: "tlv-deadsea-masada-gyg",
+    subId: "tlv_dead_sea_masada_gyg",
     provider: "GetYourGuide",
     title: "Masada & Dead Sea Full-Day Tour",
-    subtitle: "Guided fortress visit, cable car and beach",
+    subtitle: "Guided fortress visit with Masada entry, cable car and beach included",
     duration: "10 hrs",
     fromUsd: 125,
     rating: 4.5,
@@ -142,10 +145,12 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
     photoId: "masada-palace",
   },
   {
-    id: "tour-masada-ein-gedi-dead-sea-getyourguide@tours-masada-dead-sea",
+    id: "tlv-deadsea-masada-eingedi-gyg",
+    subId: "tlv_dead_sea_masada_eingedi_gyg",
     provider: "GetYourGuide",
     title: "Masada, Ein Gedi & Dead Sea",
-    subtitle: "Organised transport with self-guided visits, not a fully guided tour",
+    subtitle:
+      "Self-guided visits and beach entry included. Masada and Ein Gedi entry and cable car cost extra.",
     duration: "12 hrs",
     fromUsd: 109,
     rating: 4.7,
@@ -156,3 +161,18 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
     photoId: "ein-gedi",
   },
 ];
+
+export const telAvivDeadSeaSearchLinks = [
+  {
+    id: "tlv-deadsea-search-viator",
+    provider: "Viator",
+    sourceUrl: "https://www.viator.com/searchResults/all?text=Dead%20Sea%20from%20Tel%20Aviv",
+    subId: "tlv_dead_sea_search_viator",
+  },
+  {
+    id: "tlv-deadsea-search-gyg",
+    provider: "GetYourGuide",
+    sourceUrl: "https://www.getyourguide.com/s/?q=Dead%20Sea%20from%20Tel%20Aviv",
+    subId: "tlv_dead_sea_search_gyg",
+  },
+] as const;

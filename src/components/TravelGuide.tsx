@@ -1542,9 +1542,27 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                 )}
                 {section.bullets && (
                   <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>{id === "esim" ? emphasizeEsimNames(bullet) : bullet}</li>
-                    ))}
+                    {section.bullets.map((bullet) => {
+                      const labelEnd = section.boldBulletLabels ? bullet.indexOf(":") : -1;
+                      return (
+                        <li key={bullet}>
+                          {labelEnd > 0 ? (
+                            <>
+                              <strong>{bullet.slice(0, labelEnd + 1)}</strong>
+                              <GuideParagraph
+                                paragraph={bullet.slice(labelEnd + 1)}
+                                inlineLinks={section.inlineLinks}
+                                inlineExternalLinks={section.inlineExternalLinks}
+                              />
+                            </>
+                          ) : id === "esim" ? (
+                            emphasizeEsimNames(bullet)
+                          ) : (
+                            bullet
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
                 {section.links && (

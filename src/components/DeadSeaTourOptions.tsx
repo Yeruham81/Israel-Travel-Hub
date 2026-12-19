@@ -1,6 +1,11 @@
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { affiliateConfig } from "@/data/registry";
-import { deadSeaTourCards, telAvivDeadSeaTourCards } from "@/data/deadSeaTourOffers";
+import {
+  deadSeaTourCards,
+  telAvivDeadSeaSearchLinks,
+  telAvivDeadSeaTourCards,
+} from "@/data/deadSeaTourOffers";
+import { relFor } from "@/lib/outbound";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import beachMudPhoto from "@/assets/guides/dead-sea-excursions/dead-sea-mud-bathing.webp";
 import masadaPalacePhoto from "@/assets/guides/dead-sea-excursions/masada-palace.webp";
@@ -35,8 +40,43 @@ export function DeadSeaTourOptions({
   origin?: "jerusalem" | "tel-aviv";
 } = {}) {
   const cards = origin === "tel-aviv" ? telAvivDeadSeaTourCards : deadSeaTourCards;
+  const searchLinks =
+    origin === "tel-aviv"
+      ? telAvivDeadSeaSearchLinks.flatMap((link) => {
+          const href = affiliateConfig[link.id]?.trackingUrl;
+          return href ? [{ ...link, href }] : [];
+        })
+      : [];
   return (
     <>
+      {searchLinks.length > 0 && (
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+          Browse more Dead Sea tours from Tel Aviv on{" "}
+          {searchLinks.map((link, index) => (
+            <span key={link.id}>
+              {index > 0 && " and "}
+              <a
+                href={link.href}
+                target="_blank"
+                rel={relFor(true)}
+                className="text-primary underline underline-offset-4"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId,
+                    productId: link.id,
+                    offerId: link.id,
+                    provider: link.provider,
+                    linkUrl: link.href,
+                  })
+                }
+              >
+                {link.provider}
+              </a>
+            </span>
+          ))}
+          .
+        </p>
+      )}
       <div
         className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         data-testid="deadsea-tour-options"
