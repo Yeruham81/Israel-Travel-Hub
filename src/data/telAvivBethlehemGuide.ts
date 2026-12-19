@@ -29,7 +29,13 @@ export const telAvivBethlehemGuide: TravelGuide = {
   comparison: {
     caption: "Tel Aviv to Bethlehem: Ways to Travel",
     headers: ["Option", "Best for", "Journey and cost basis", "What to check"],
-    rowAnchors: ["tours", "public-transport", "tel-aviv-bethlehem-tour-options", "private", "driving"],
+    rowAnchors: [
+      "tours",
+      "public-transport",
+      "tel-aviv-bethlehem-tour-options",
+      "private",
+      "driving",
+    ],
     rows: [
       [
         "Organised day tour",
