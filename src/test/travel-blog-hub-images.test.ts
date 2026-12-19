@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { guideDirectory, filterGuides, guideTopics } from "@/data/travelGuides";
 import { uniqueGuideCardPhotos } from "@/lib/guide-card-photos";
+import exterior from "@/assets/guides/bethlehem/nativity-courtyard.jpg";
+import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 import {
   travelBlogHubImageSets,
   travelBlogExploreImageSets,
@@ -25,7 +27,11 @@ describe("travel-blog index responsive WebP delivery", () => {
       expect(new Set(photos).size).toBe(photos.length);
       photos.forEach((photo) => selectedPhotos.add(photo));
       for (const photo of photos) {
-        const srcset = travelBlogHubImageSets[photo] ?? "";
+        // The owner-approved Bethlehem photograph has an authoritative shared responsive set.
+        const srcset =
+          travelBlogHubImageSets[photo] ??
+          (photo === exterior && !requireCompleteMap ? stage5PhotoSrcSet(photo) : undefined) ??
+          "";
         // Additional distinct hero photos are already optimized native WebPs;
         // use the original directly when the historical generated srcSet lacks a mapping.
         if (!srcset && !requireCompleteMap) {
@@ -43,6 +49,13 @@ describe("travel-blog index responsive WebP delivery", () => {
           continue;
         }
         expect(srcset, photo).toBeTruthy();
+        if (photo === exterior) {
+          expect(widths(srcset)).toEqual([384, 768, 1152, 1200]);
+          for (const variant of srcset.split(", ").slice(0, -1)) {
+            const path = "public" + variant.replace(/ \d+w$/, "");
+            expect(readFileSync(path).subarray(0, 4).toString()).toBe("RIFF");
+          }
+        }
         const desc = widths(srcset);
         expect(
           desc.every((n) => Number.isInteger(n) && n > 0),

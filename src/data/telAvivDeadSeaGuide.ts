@@ -12,7 +12,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
     "Planning a Dead Sea day trip or hotel stay from Tel Aviv? Choose your destination first, then compare direct buses, connections via Jerusalem, private transport, tours and rental cars.",
   answer:
     "For an Ein Bokek hotel stay or a beach visit, reserve direct Egged bus 421 (₪19 one way). For Ein Gedi or the northern shore, connect via Jerusalem. Choose a rental car or organised tour for several stops, and a taxi or private driver for luggage or family travel. On Shabbat, arrange a car or private ride in advance. Driving to Ein Bokek takes around 2–2½ hours.",
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-19",
   topics: ["transportation", "destinations", "itineraries"],
   photo: {
     src: hero,
@@ -29,6 +29,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
   comparison: {
     caption: "Tel Aviv to the Dead Sea: Ways to Travel",
     headers: ["Transport", "Best for", "Journey time or fare", "Booking and planning"],
+    rowAnchors: ["bus", "connections", "private", "tours", "driving"],
     rows: [
       [
         "Egged 421",
@@ -156,7 +157,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
         "guide-tlv-deadsea-fares",
         "guide-bus-planner",
       ],
-      tip: "Search the complete return journey first, including the last train or bus from Jerusalem to Tel Aviv. Do not rely on an unconfirmed roadside connection after dark.",
+      tip: "Search the complete return journey first, including the last train or bus from Jerusalem to Tel Aviv. Arrange a confirmed return connection before departure, especially for evening travel.",
     },
     {
       id: "private",
@@ -207,25 +208,36 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       title: "Ein Bokek, Ein Gedi and Masada",
       photo: { src: shore, alt: "Ein Bokek shoreline and the Dead Sea landscape" },
       paragraphs: [
-        "Ein Bokek Central Beach is a practical choice for floating: entry, basic facilities and council-provided beach chairs and umbrellas are free, while nearby parking and hotel facilities may cost extra. Use designated supervised bathing areas and check lifeguard hours. See my Dead Sea visitor guide for bathing advice. For an overnight spa stay, compare Dead Sea hotels.",
-        "Ein Gedi Nature Reserve is primarily a hiking destination, not a substitute for a managed bathing beach. Flood damage has affected trails. Check current access with the Israel Nature and Parks Authority. Masada National Park has separate admission and optional cable-car charges. Allow time to explore before returning to Tel Aviv.",
-        "With public transport, choose one main destination. With a rental car, private driver or organised tour, combine Masada with Ein Bokek, or Ein Gedi with a managed beach if time and access allow. Avoid unregulated shores because of sinkholes and unstable ground.",
+        "With public transport, choose one main destination. With a rental car, private driver or organised tour, you can combine several stops. Use designated supervised bathing areas and check lifeguard hours, as unregulated shores can have sinkholes and unstable ground. See my Dead Sea visitor guide for bathing advice and Dead Sea hotels for an overnight spa stay.",
       ],
+      bullets: [
+        "Ein Bokek Central Beach: Free entry, basic facilities and council-provided chairs and umbrellas. Nearby parking and hotel facilities may cost extra. See the local beach information.",
+        "Ein Gedi Nature Reserve: Desert oasis, waterfalls and hiking trails. Check current access and trail closures before visiting, and read my Ein Gedi guide.",
+        "Masada National Park: Herod's mountaintop fortress with separate admission and optional cable-car charges. See my Masada guide for entrance and visit details.",
+        "Qumran National Park: Archaeological remains near the caves associated with the Dead Sea Scrolls. Check the Qumran park information for opening hours and admission.",
+        "Kalia Beach: Managed northern-shore beach with paid facilities. Check the Kalia Beach website before travelling.",
+      ],
+      boldBulletLabels: true,
       inlineLinks: [
         { text: "Dead Sea visitor guide", to: "/attractions/dead-sea/" },
         { text: "Dead Sea hotels", to: "/travel-blog/best-dead-sea-hotels/" },
-        { text: "Ein Gedi Nature Reserve", to: "/attractions/ein-gedi/" },
-        { text: "Masada National Park", to: "/attractions/masada/" },
+        { text: "Ein Gedi guide", to: "/attractions/ein-gedi/" },
+        { text: "Masada guide", to: "/attractions/masada/" },
       ],
       inlineExternalLinks: [
         {
-          text: "Ein Bokek Central Beach",
+          text: "local beach information",
           href: "https://www.deadsea.co.il/attractions/ein-bokek-central-beach/?lang=en",
         },
         {
           text: "current access",
           href: "https://en.parks.org.il/reserve-park/en-gedi-nature-reserve/",
         },
+        {
+          text: "Qumran park information",
+          href: "https://en.parks.org.il/reserve-park/qumran-park",
+        },
+        { text: "Kalia Beach website", href: "https://kaliadeadsea.com/en/kalia-beach-en/" },
       ],
       sourceIds: ["m26-deadsea-ein-bokek-council", "guide-ein-gedi", "inpa-masada"],
     },
@@ -233,7 +245,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       id: "shabbat",
       title: "Travel from Tel Aviv on Shabbat",
       paragraphs: [
-        "Regular intercity buses and trains generally stop for Shabbat, from Friday afternoon until Saturday evening. Do not plan a Saturday daytime trip using line 421 or a connection via Jerusalem unless the official planner confirms the complete journey. Friday departures and return options are limited.",
+        "Regular intercity buses and trains generally stop for Shabbat, from Friday afternoon until Saturday evening. For a Saturday daytime trip using line 421 or a connection via Jerusalem, check that the official planner confirms the complete journey. Friday departures and return options are limited.",
         "Tel Aviv's local weekend buses do not reach the Dead Sea. See my Getting Around Tel Aviv guide for city travel. Arrange a rental car before the rental office closes, book a private driver or licensed taxi, or choose a tour explicitly operating on Saturday. Confirm both directions and the applicable weekend rate in advance.",
         "Managed beaches and national parks may operate on Saturdays, but opening and lifeguard hours, weather closures and admission arrangements still need checking.",
       ],

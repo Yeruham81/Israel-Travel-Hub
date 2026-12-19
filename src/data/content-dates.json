@@ -790,12 +790,19 @@
     "publicationSource": "owner-supplied-wordpress-rest-export",
     "lastReviewedAt": "2026-11-27"
   },
-  "/travel-blog/tel-aviv-to-the-dead-sea/": {
-    "publishedAt": "2026-12-17",
-    "updatedAt": "2026-12-17",
+  "/travel-blog/tel-aviv-to-bethlehem/": {
+    "publishedAt": "2026-12-19",
+    "updatedAt": "2026-12-19",
     "origin": "new",
     "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
-    "lastReviewedAt": "2026-12-17"
+    "lastReviewedAt": "2026-12-19"
+  },
+  "/travel-blog/tel-aviv-to-the-dead-sea/": {
+    "publishedAt": "2026-12-17",
+    "updatedAt": "2026-12-19",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": "2026-12-19"
   },
   "/travel-blog/jerusalem-to-the-dead-sea/": {
     "publishedAt": "2026-02-05",

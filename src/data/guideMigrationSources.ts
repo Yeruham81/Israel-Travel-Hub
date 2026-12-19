@@ -2,6 +2,22 @@ import type { SourceReference } from "@/data/registry";
 
 export const migrationSources: SourceReference[] = [
   {
+    id: "guide-tlv-bethlehem-us-advisory",
+    title: "West Bank travel advisory",
+    publisher: "U.S. Department of State",
+    url: "https://travel.state.gov/en/international-travel/travel-advisories/the-west-bank.html",
+    checkedAt: "2026-12-19",
+    note: "Current travel advisory and security guidance. Check the advice applicable to your citizenship and circumstances.",
+  },
+  {
+    id: "guide-tlv-bethlehem-uk-advisory",
+    title: "Palestine travel advice",
+    publisher: "UK Foreign, Commonwealth & Development Office",
+    url: "https://www.gov.uk/foreign-travel-advice/palestine",
+    checkedAt: "2026-12-19",
+    note: "Official UK security advice, regional risks and entry guidance. Check current conditions before any journey.",
+  },
+  {
     id: "guide-tlv-food-money",
     title: "Money and tipping in Tel Aviv",
     publisher: "Tel Aviv official visitor information",

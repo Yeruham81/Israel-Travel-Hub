@@ -38,6 +38,7 @@ import { journeyDestinationGuides } from "@/data/guideJourneys2026";
 import { taxiGuideCluster } from "@/data/taxiGuideCluster";
 import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
+import { telAvivBethlehemGuide } from "@/data/telAvivBethlehemGuide";
 import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
 import { christianFaqs, christianToursHero } from "@/data/christianToursGuide";
@@ -71,6 +72,7 @@ export type GuideSubsection = {
   paragraphs: string[];
   richParagraphs?: GuideInlineSpan[][];
   bullets?: string[];
+  boldBulletLabels?: boolean;
   steps?: string[];
   sourceIds?: string[];
   photo?: GuidePhoto;
@@ -95,7 +97,7 @@ export type TravelGuide = {
   photo: GuidePhoto;
   cardPhoto?: GuidePhoto;
   facts: { label: string; text: string; link?: { text: string; href: string } }[];
-  comparison: { caption: string; headers: string[]; rows: string[][] };
+  comparison: { caption: string; headers: string[]; rows: string[][]; rowAnchors?: string[] };
   sections: GuideSection[];
   checklist: string[];
   faqs: { q: string; a: string }[];
@@ -2391,11 +2393,36 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   jerusalemTransport: jerusalemTransportGuide,
   haifaTransport: haifaTransportGuide,
   telAvivDeadSea: telAvivDeadSeaGuide,
+  telAvivBethlehem: telAvivBethlehemGuide,
   ...taxiGuideCluster,
 };
 
 // Enrich the already-migrated Jerusalem pages while retaining their full sections.
 applyJerusalemGuideEditorial(travelGuides);
+// Route-specific links complement the Jerusalem guide without duplicating its advice.
+const bethlehemTours = travelGuides.bethlehem.sections.find((section) => section.id === "tours");
+if (bethlehemTours) {
+  bethlehemTours.paragraphs = [
+    ...bethlehemTours.paragraphs,
+    "Starting in Tel Aviv instead? See my Tel Aviv to Bethlehem guide for tours and return arrangements.",
+  ];
+  bethlehemTours.inlineLinks = [
+    ...(bethlehemTours.inlineLinks ?? []),
+    { text: "Tel Aviv to Bethlehem guide", to: travelGuidePaths.telAvivBethlehem },
+  ];
+}
+const telAvivRail = travelGuides.telAviv.sections.find((section) => section.id === "national-rail");
+if (telAvivRail) {
+  telAvivRail.paragraphs = [
+    ...telAvivRail.paragraphs,
+    "Planning to visit Bethlehem? My Tel Aviv to Bethlehem guide compares connections via Jerusalem with organised tours.",
+  ];
+  telAvivRail.inlineLinks = [
+    ...(telAvivRail.inlineLinks ?? []),
+    { text: "Tel Aviv to Bethlehem guide", to: travelGuidePaths.telAvivBethlehem },
+  ];
+}
+
 // Link the complementary Tel Aviv journey from relevant existing guides.
 const deadSeaDestinations = travelGuides.jerusalemDeadSea.sections.find(
   (section) => section.id === "destinations",
