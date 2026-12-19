@@ -6,14 +6,19 @@ import {
   telAvivBethlehemSearchLinks,
   telAvivBethlehemTourCards,
 } from "@/data/telAvivBethlehemTourOffers";
-import exterior from "@/assets/home/bethlehem-nativity.webp";
+import exterior from "@/assets/guides/bethlehem/nativity-courtyard.jpg";
+import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 
 describe("Tel Aviv to Bethlehem guide", () => {
   it("provides the distinct route, six related guides and the essential planning sections", () => {
     const guide = travelGuides.telAvivBethlehem;
     expect(travelGuidePaths.telAvivBethlehem).toBe("/travel-blog/tel-aviv-to-bethlehem/");
     expect(guide.photo.src).toBe(exterior);
-    expect(guide.photo.src).not.toBe(travelGuides.bethlehem.photo.src);
+    // The owner explicitly approved the same photograph for both Bethlehem routes.
+    const srcSet = stage5PhotoSrcSet(guide.photo.src);
+    expect(srcSet).toContain("384.webp 384w");
+    expect(srcSet).toContain("768.webp 768w");
+    expect(srcSet).toContain("1152.webp 1152w");
     expect(guide.related).toHaveLength(6);
     expect(guideDirectory.some((entry) => entry.id === guide.id)).toBe(true);
     expect(guide.sections.map((section) => section.id)).toEqual([

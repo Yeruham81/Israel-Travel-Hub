@@ -1,5 +1,5 @@
 import type { TravelGuide } from "@/data/travelGuides";
-import hero from "@/assets/home/bethlehem-nativity.webp";
+import hero from "@/assets/guides/bethlehem/nativity-courtyard.jpg";
 import mangerSquare from "@/assets/guides/bethlehem/manger-square.jpg";
 
 export const telAvivBethlehemGuide: TravelGuide = {
@@ -15,11 +15,8 @@ export const telAvivBethlehemGuide: TravelGuide = {
   topics: ["transportation", "destinations", "tips", "religion"],
   photo: {
     src: hero,
-    alt: "Exterior of the Church of the Nativity and surrounding buildings in Bethlehem",
-    credit: "Britchi Mirela / Wikimedia Commons · CC BY-SA 4.0 (resized)",
-    sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:Palestine,_Bethlehem,_Church_of_the_Nativity_or_Birthplace_of_Jesus_(Square).jpg",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    alt: "The Church of the Nativity courtyard and bell tower in Bethlehem",
+    credit: "Photo supplied by the site owner",
   },
   facts: [
     { label: "Road journey", text: "Allow roughly 1½–2 hours each way, plus traffic and checks" },
