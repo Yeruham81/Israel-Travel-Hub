@@ -92,7 +92,11 @@ export const telAvivBethlehemGuide: TravelGuide = {
           },
         ],
       ],
-      sourceIds: ["m26-bethlehem-entry", "guide-tlv-bethlehem-us-advisory", "guide-tlv-bethlehem-uk-advisory"],
+      sourceIds: [
+        "m26-bethlehem-entry",
+        "guide-tlv-bethlehem-us-advisory",
+        "guide-tlv-bethlehem-uk-advisory",
+      ],
     },
     {
       id: "distance",
@@ -167,13 +171,18 @@ export const telAvivBethlehemGuide: TravelGuide = {
         "Regular intercity trains and buses between Tel Aviv and Jerusalem generally pause from Friday afternoon until Saturday evening. East Jerusalem's Bethlehem buses may operate on Saturday, but that does not solve the Tel Aviv–Jerusalem connection.",
         "For eligible visitors, choose a tour explicitly operating on your date with its return confirmed, or arrange authorised private transport in both directions. On Fridays, check the last intercity service, and on Sundays check the church visiting hours. See my Getting Around Tel Aviv guide for local weekend transport.",
       ],
-      inlineLinks: [{ text: "Getting Around Tel Aviv guide", to: "/travel-blog/getting-around-tel-aviv/" }],
+      inlineLinks: [
+        { text: "Getting Around Tel Aviv guide", to: "/travel-blog/getting-around-tel-aviv/" },
+      ],
       sourceIds: ["guide-bus-planner", "israel-rail", "m26-south-buses"],
     },
     {
       id: "visit",
       title: "What to See in Bethlehem and Practical Tips",
-      photo: { src: mangerSquare, alt: "Christmas decorations and tree at Manger Square, Bethlehem" },
+      photo: {
+        src: mangerSquare,
+        alt: "Christmas decorations and tree at Manger Square, Bethlehem",
+      },
       paragraphs: [
         "The Church of the Nativity and Manger Square are the main stops for a first visit. The Milk Grotto and Star Street can be explored on foot, while Shepherds' Field is in nearby Beit Sahour. The Church of the Nativity and its pilgrimage route are a UNESCO World Heritage site.",
         "The basilica and Grotto of the Nativity can have different visiting hours. Check the Christian Information Center for the latest schedule, dress modestly and allow time for queues. Christmas and other religious celebrations affect access and demand.",
@@ -181,7 +190,10 @@ export const telAvivBethlehemGuide: TravelGuide = {
       ],
       inlineExternalLinks: [
         { text: "UNESCO World Heritage site", href: "https://whc.unesco.org/en/list/1433/" },
-        { text: "Christian Information Center", href: "https://www.cicts.org/bethlehem-basilica-of-the-nativity-cts/" },
+        {
+          text: "Christian Information Center",
+          href: "https://www.cicts.org/bethlehem-basilica-of-the-nativity-cts/",
+        },
       ],
       sourceIds: ["m26-unesco-nativity", "m26-cicts-grotto-hours"],
     },
@@ -233,13 +245,44 @@ export const telAvivBethlehemGuide: TravelGuide = {
     "m26-cicts-grotto-hours",
     "m26-unesco-nativity",
   ],
-  related: ["bethlehem", "telAviv", "jerusalemTransport", "jerusalem", "christianTours", "telAvivDeadSea"],
+  related: [
+    "bethlehem",
+    "telAviv",
+    "jerusalemTransport",
+    "jerusalem",
+    "christianTours",
+    "telAvivDeadSea",
+  ],
   services: [
-    { label: "Where to Stay in Tel Aviv", to: "/travel-blog/where-to-stay-in-tel-aviv/", note: "Find a convenient base for day trips." },
-    { label: "Bethlehem, Jericho & Jordan River Tours", to: "/tours/bethlehem-jericho-jordan-river/", note: "Compare regional excursions." },
-    { label: "Jerusalem Tours", to: "/tours/jerusalem/", note: "Explore the Old City with a guide." },
-    { label: "Getting Around Israel", to: "/travel-blog/getting-around-israel/", note: "Compare trains, buses and private travel." },
-    { label: "Ben Gurion Airport to Tel Aviv", to: "/travel-blog/ben-gurion-airport-to-tel-aviv/", note: "Plan your arrival." },
-    { label: "Private Driver in Israel", to: "/private-driver-in-israel/", note: "Discuss onward travel within Israel." },
+    {
+      label: "Where to Stay in Tel Aviv",
+      to: "/travel-blog/where-to-stay-in-tel-aviv/",
+      note: "Find a convenient base for day trips.",
+    },
+    {
+      label: "Bethlehem, Jericho & Jordan River Tours",
+      to: "/tours/bethlehem-jericho-jordan-river/",
+      note: "Compare regional excursions.",
+    },
+    {
+      label: "Jerusalem Tours",
+      to: "/tours/jerusalem/",
+      note: "Explore the Old City with a guide.",
+    },
+    {
+      label: "Getting Around Israel",
+      to: "/travel-blog/getting-around-israel/",
+      note: "Compare trains, buses and private travel.",
+    },
+    {
+      label: "Ben Gurion Airport to Tel Aviv",
+      to: "/travel-blog/ben-gurion-airport-to-tel-aviv/",
+      note: "Plan your arrival.",
+    },
+    {
+      label: "Private Driver in Israel",
+      to: "/private-driver-in-israel/",
+      note: "Discuss onward travel within Israel.",
+    },
   ],
 };

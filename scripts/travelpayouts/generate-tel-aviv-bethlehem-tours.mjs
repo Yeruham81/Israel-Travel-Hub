@@ -10,35 +10,35 @@ const projectId = 406243;
 const partnerId = 622032;
 const targets = [
   {
-    "id": "tlv-bethlehem-day-viator",
-    "url": "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jerusalem-Day-Tour-from-Tel-Aviv/d920-6540P98",
-    "sub_id": "tlv_bethlehem_day_viator"
+    id: "tlv-bethlehem-day-viator",
+    url: "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jerusalem-Day-Tour-from-Tel-Aviv/d920-6540P98",
+    sub_id: "tlv_bethlehem_day_viator",
   },
   {
-    "id": "tlv-bethlehem-nativity-gyg",
-    "url": "https://www.getyourguide.com/bethlehem-l13226/bethlehem-full-day-tour-t615538/",
-    "sub_id": "tlv_bethlehem_nativity_gyg"
+    id: "tlv-bethlehem-nativity-gyg",
+    url: "https://www.getyourguide.com/bethlehem-l13226/bethlehem-full-day-tour-t615538/",
+    sub_id: "tlv_bethlehem_nativity_gyg",
   },
   {
-    "id": "tlv-bethlehem-private-viator",
-    "url": "https://www.viator.com/tours/Jerusalem/Bethlehem-Half-Day-Private-Tour-Free-Hotel-Pick-up-and-Drop-Off-from-Tel-Aviv/d921-115730P7",
-    "sub_id": "tlv_bethlehem_private_viator"
+    id: "tlv-bethlehem-private-viator",
+    url: "https://www.viator.com/tours/Jerusalem/Bethlehem-Half-Day-Private-Tour-Free-Hotel-Pick-up-and-Drop-Off-from-Tel-Aviv/d921-115730P7",
+    sub_id: "tlv_bethlehem_private_viator",
   },
   {
-    "id": "tlv-bethlehem-jerusalem-gyg",
-    "url": "https://www.getyourguide.com/tel-aviv-l487/jerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202/",
-    "sub_id": "tlv_bethlehem_jerusalem_gyg"
+    id: "tlv-bethlehem-jerusalem-gyg",
+    url: "https://www.getyourguide.com/tel-aviv-l487/jerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202/",
+    sub_id: "tlv_bethlehem_jerusalem_gyg",
   },
   {
-    "id": "tlv-bethlehem-jericho-viator",
-    "url": "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jericho-Day-Trip-from-Tel-Aviv/d920-5209TEL214",
-    "sub_id": "tlv_bethlehem_jericho_viator"
+    id: "tlv-bethlehem-jericho-viator",
+    url: "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jericho-Day-Trip-from-Tel-Aviv/d920-5209TEL214",
+    sub_id: "tlv_bethlehem_jericho_viator",
   },
   {
-    "id": "tlv-bethlehem-deadsea-viator",
-    "url": "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Bethlehem-and-Dead-Sea-from-Tel-Aviv/d920-152120P15",
-    "sub_id": "tlv_bethlehem_deadsea_viator"
-  }
+    id: "tlv-bethlehem-deadsea-viator",
+    url: "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Bethlehem-and-Dead-Sea-from-Tel-Aviv/d920-152120P15",
+    sub_id: "tlv_bethlehem_deadsea_viator",
+  },
 ];
 const unique = new Set();
 for (const item of targets) {
@@ -48,7 +48,11 @@ for (const item of targets) {
     !["www.viator.com", "www.getyourguide.com"].includes(url.hostname)
   )
     throw new Error("Unsupported provider URL");
-  if (!/^tlv_bethlehem_(day|nativity|private|jerusalem|jericho|deadsea)_(viator|gyg)$/.test(item.sub_id))
+  if (
+    !/^tlv_bethlehem_(day|nativity|private|jerusalem|jericho|deadsea)_(viator|gyg)$/.test(
+      item.sub_id,
+    )
+  )
     throw new Error("Invalid SubID");
   if (unique.has(item.id) || unique.has(item.sub_id) || unique.has(item.url))
     throw new Error("Duplicate affiliate target");
@@ -91,7 +95,15 @@ const results = targets.map((item, index) => {
     if (typeof raw === "string") parsed = new URL(raw);
   } catch {}
   // Return only safe diagnostic fields; never print credentials, response bodies or headers.
-  console.log(item.id, "code:", result?.code, "exact URL match:", Boolean(matched), "link host:", parsed?.hostname || "none");
+  console.log(
+    item.id,
+    "code:",
+    result?.code,
+    "exact URL match:",
+    Boolean(matched),
+    "link host:",
+    parsed?.hostname || "none",
+  );
   const valid =
     Boolean(matched) &&
     result?.code === "success" &&

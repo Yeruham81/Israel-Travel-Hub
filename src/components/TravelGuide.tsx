@@ -69,7 +69,10 @@ import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { guideContactCopy, type GuideContactKind } from "@/lib/guide-contact";
 import { JerusalemJourneyOptions } from "@/components/JerusalemJourneyPlanner";
 import { BethlehemTourOptions, bethlehemTourPhotoCredits } from "@/components/BethlehemTourOptions";
-import { TelAvivBethlehemTourOptions, telAvivBethlehemTourPhotoCredits } from "@/components/TelAvivBethlehemTourOptions";
+import {
+  TelAvivBethlehemTourOptions,
+  telAvivBethlehemTourPhotoCredits,
+} from "@/components/TelAvivBethlehemTourOptions";
 import { BethlehemGuideFollowUps } from "@/components/BethlehemGuideFollowUps";
 import {
   JerusalemClusterLinks,
@@ -1591,7 +1594,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                   <DeadSeaTourOptions origin="tel-aviv" pageId="tlv_dead_sea" />
                 )}
                 {id === "bethlehem" && section.id === "tours" && <BethlehemTourOptions />}
-                {id === "telAvivBethlehem" && section.id === "tours" && <TelAvivBethlehemTourOptions />}
+                {id === "telAvivBethlehem" && section.id === "tours" && (
+                  <TelAvivBethlehemTourOptions />
+                )}
                 {showSectionReferences(id, section.id) && (
                   <SectionReferences ids={section.sourceIds || []} />
                 )}
@@ -1958,10 +1963,14 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                             ? {
                                 ...guideContactCopy(guide.title, "transport"),
                                 eyebrow: "Contact me",
-                                heading: id === "telAvivBethlehem" ? "Need Help Planning Transport Within Israel?" : "Need a Private Transfer To or From Jerusalem?",
-                                introduction: id === "telAvivBethlehem"
-                                  ? "Tell me your travel date, pickup location and onward plans. I can discuss private transport within Israel. Book Bethlehem tours separately with an authorised operator."
-                                  : "Tell me your pickup location, destination, travel date, passengers and luggage. I'll reply personally about arranging private transport to or from Jerusalem.",
+                                heading:
+                                  id === "telAvivBethlehem"
+                                    ? "Need Help Planning Transport Within Israel?"
+                                    : "Need a Private Transfer To or From Jerusalem?",
+                                introduction:
+                                  id === "telAvivBethlehem"
+                                    ? "Tell me your travel date, pickup location and onward plans. I can discuss private transport within Israel. Book Bethlehem tours separately with an authorised operator."
+                                    : "Tell me your pickup location, destination, travel date, passengers and luggage. I'll reply personally about arranging private transport to or from Jerusalem.",
                                 placeholder: "Pickup, destination, date, passengers and luggage…",
                               }
                             : id === "jerusalemDeadSea"
@@ -2090,7 +2099,10 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           />
         )}
         {isBethlehemJourney && (
-          <SourceList ids={sourcesFor(guide)} intro="Official travel advice, bus, church and entry references." />
+          <SourceList
+            ids={sourcesFor(guide)}
+            intro="Official travel advice, bus, church and entry references."
+          />
         )}
         {id === "esim" && (
           <SourceList

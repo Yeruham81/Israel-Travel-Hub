@@ -12,7 +12,14 @@ describe("Tel Aviv to Bethlehem guide", () => {
     expect(guide.related).toHaveLength(6);
     expect(guideDirectory.some((entry) => entry.id === guide.id)).toBe(true);
     expect(guide.sections.map((section) => section.id)).toEqual([
-      "entry-rules", "distance", "tours", "public-transport", "private", "driving", "shabbat", "visit",
+      "entry-rules",
+      "distance",
+      "tours",
+      "public-transport",
+      "private",
+      "driving",
+      "shabbat",
+      "visit",
     ]);
   });
 

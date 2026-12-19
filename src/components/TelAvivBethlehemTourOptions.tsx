@@ -15,7 +15,8 @@ const photos = {
     src: bethlehem,
     alt: "Church of the Nativity and surrounding Bethlehem buildings",
     credit: "Britchi Mirela / Wikimedia Commons · CC BY-SA 4.0 (resized)",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:Palestine,_Bethlehem,_Church_of_the_Nativity_or_Birthplace_of_Jesus_(Square).jpg",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Palestine,_Bethlehem,_Church_of_the_Nativity_or_Birthplace_of_Jesus_(Square).jpg",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   nativity: { src: nativity, alt: "Interior of the Church of the Nativity" },
@@ -34,15 +35,22 @@ export function telAvivBethlehemTourPhotoCredits() {
 }
 
 export function TelAvivBethlehemTourOptions() {
-  const tours = telAvivBethlehemTourCards.filter((tour) => Boolean(affiliateConfig[tour.id]?.trackingUrl));
+  const tours = telAvivBethlehemTourCards.filter((tour) =>
+    Boolean(affiliateConfig[tour.id]?.trackingUrl),
+  );
   if (!tours.length) return null;
   return (
-    <section aria-labelledby="tel-aviv-bethlehem-tours-h" className="mt-6" data-testid="tel-aviv-bethlehem-tour-options">
+    <section
+      aria-labelledby="tel-aviv-bethlehem-tours-h"
+      className="mt-6"
+      data-testid="tel-aviv-bethlehem-tour-options"
+    >
       <h3 id="tel-aviv-bethlehem-tours-h" className="text-2xl font-semibold">
         Compare Tours Starting in Tel Aviv
       </h3>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        Compare Bethlehem-only tours, private excursions and combined day trips. Check Tel Aviv pickup and return before booking. I may earn a commission through these affiliate links.
+        Compare Bethlehem-only tours, private excursions and combined day trips. Check Tel Aviv
+        pickup and return before booking. I may earn a commission through these affiliate links.
       </p>
       <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {tours.map((tour) => {
@@ -62,13 +70,22 @@ export function TelAvivBethlehemTourOptions() {
               rating={tour.rating}
               price={tour.price}
               href={href}
-              onClick={() => recordOutboundClick({ pageId: "tlv_bethlehem", productId: tour.id, offerId: tour.id })}
+              onClick={() =>
+                recordOutboundClick({
+                  pageId: "tlv_bethlehem",
+                  productId: tour.id,
+                  offerId: tour.id,
+                })
+              }
             />
           );
         })}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        Prices and review totals are indicative snapshots checked on 19 December 2026, not live inventory. Independent operators set availability, inclusions, prices and cancellation terms. Select the Tel Aviv departure option, confirm the end point, guiding, admissions, walking requirements and current access before booking.
+        Prices and review totals are indicative snapshots checked on 19 December 2026, not live
+        inventory. Independent operators set availability, inclusions, prices and cancellation
+        terms. Select the Tel Aviv departure option, confirm the end point, guiding, admissions,
+        walking requirements and current access before booking.
       </p>
     </section>
   );
