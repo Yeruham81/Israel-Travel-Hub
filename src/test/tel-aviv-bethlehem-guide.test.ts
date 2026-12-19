@@ -66,5 +66,7 @@ describe("Tel Aviv to Bethlehem guide", () => {
     expect(guide.comparison.rowAnchors).toHaveLength(guide.comparison.rows.length);
     const sights = guide.sections.find((section) => section.id === "visit");
     expect(sights?.subsections?.[0]?.bullets).toHaveLength(6);
+    expect(sights?.subsections?.[0]?.boldBulletLabels).toBe(true);
+    expect(sights?.subsections?.[0]?.bullets?.every((bullet) => bullet.indexOf(":") > 0)).toBe(true);
   });
 });

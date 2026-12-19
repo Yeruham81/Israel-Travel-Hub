@@ -72,6 +72,7 @@ export type GuideSubsection = {
   paragraphs: string[];
   richParagraphs?: GuideInlineSpan[][];
   bullets?: string[];
+  boldBulletLabels?: boolean;
   steps?: string[];
   sourceIds?: string[];
   photo?: GuidePhoto;

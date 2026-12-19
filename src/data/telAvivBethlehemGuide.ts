@@ -201,6 +201,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
           id: "bethlehem-main-sites",
           title: "Main Sites to Visit",
           paragraphs: [],
+          boldBulletLabels: true,
           bullets: [
             "Church of the Nativity and Grotto: the ancient basilica and traditional birthplace of Jesus, at the heart of the pilgrimage route.",
             "Manger Square: the central square beside the basilica and a convenient starting point for exploring the Old City.",

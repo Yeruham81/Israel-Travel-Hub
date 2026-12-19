@@ -1482,9 +1482,21 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                     ))}
                     {sub.bullets && (
                       <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
-                        {sub.bullets.map((bullet) => (
-                          <li key={bullet}>{bullet}</li>
-                        ))}
+                        {sub.bullets.map((bullet) => {
+                          const labelEnd = sub.boldBulletLabels ? bullet.indexOf(":") : -1;
+                          return (
+                            <li key={bullet}>
+                              {labelEnd > 0 ? (
+                                <>
+                                  <strong>{bullet.slice(0, labelEnd + 1)}</strong>
+                                  {bullet.slice(labelEnd + 1)}
+                                </>
+                              ) : (
+                                bullet
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                     {sub.links && (
