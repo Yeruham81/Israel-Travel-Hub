@@ -1,7 +1,16 @@
 """Regression coverage for dynamic travel blog photo manifest validation."""
 import copy
 import unittest
-from optimize_travel_blog_hub_images import validate_manifest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from PIL import Image
+from optimize_travel_blog_hub_images import (
+    SHARED_DIRECTORY_VARIANTS,
+    QUALITY_FLOOR,
+    read_rgb,
+    reuse_shared_variants,
+    validate_manifest,
+)
 
 
 def manifest_for(size):
@@ -39,6 +48,32 @@ class ManifestValidationTests(unittest.TestCase):
                 mutate(candidate)
                 with self.assertRaises(ValueError):
                     validate_manifest(candidate)
+
+
+class SharedVariantTests(unittest.TestCase):
+    def setUp(self):
+        self.source = "/src/assets/guides/bethlehem/nativity-courtyard.jpg"
+        self.original = read_rgb(self.source)
+        self.variants = SHARED_DIRECTORY_VARIANTS[self.source]
+
+    def test_existing_variants_keep_expected_sizes_and_quality(self):
+        rows = reuse_shared_variants(self.source, self.original, self.variants)
+        self.assertEqual([row["width"] for row in rows], [384, 768, 1152])
+        self.assertEqual([row["path"] for row in rows], [path for _, path in self.variants])
+        self.assertTrue(all(row["reused"] and row["psnrDb"] >= QUALITY_FLOOR for row in rows))
+
+    def test_rejects_missing_wrong_size_and_low_fidelity_variants(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "variant.webp"
+            with self.assertRaisesRegex(ValueError, "Missing or invalid"):
+                reuse_shared_variants(self.source, self.original, [(384, str(path))])
+            Image.new("RGB", (10, 10)).save(path, "WEBP")
+            with self.assertRaisesRegex(ValueError, "format or dimensions"):
+                reuse_shared_variants(self.source, self.original, [(384, str(path))])
+            height = round(self.original.height * 384 / self.original.width)
+            Image.new("RGB", (384, height), "black").save(path, "WEBP")
+            with self.assertRaisesRegex(ValueError, "fidelity"):
+                reuse_shared_variants(self.source, self.original, [(384, str(path))])
 
 
 if __name__ == "__main__":
