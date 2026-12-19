@@ -4625,7 +4625,9 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tlv-bethlehem-private-viator": { trackingUrl: "https://viator.tpk.lv/yDLAKJyw" },
   "tlv-bethlehem-jerusalem-gyg": { trackingUrl: "https://getyourguide.tpk.lv/1f2hfekN" },
   "tlv-bethlehem-jericho-viator": { trackingUrl: "https://viator.tpk.lv/yOHC5kyS" },
-  "tlv-bethlehem-deadsea-viator": { trackingUrl: "https://viator.tpk.lv/llK9Qi8O" },
+  "tlv-bethlehem-deadsea-tourist-israel-viator": { trackingUrl: "https://viator.tpk.lv/XdDzcl9d" },
+  "tlv-bethlehem-search-viator": { trackingUrl: "https://viator.tpk.lv/rBcP6obA" },
+  "tlv-bethlehem-search-gyg": { trackingUrl: "https://getyourguide.tpk.lv/msvhiP9U" },
   // Page-specific Travelpayouts attribution for the Jerusalem city planning hub.
   "tour-jerusalem-old-city-walk-viator@jerusalem-hub": {
     trackingUrl: "https://viator.tpm.li/NfTH03Dg?sub_id=jerusalem_hub_oldcity",

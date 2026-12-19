@@ -8,7 +8,7 @@ export type TelAvivBethlehemTourCard = {
   duration: string;
   sourceUrl: string;
   subId: string;
-  photoId: "bethlehem" | "nativity" | "milk-grotto" | "jerusalem" | "jordan" | "dead-sea";
+  photoId: "shepherds-field" | "nativity" | "milk-grotto" | "jerusalem" | "jordan" | "dead-sea";
   rating?: ExternalTourRating;
   price?: ExternalTourPrice;
 };
@@ -22,7 +22,12 @@ export const telAvivBethlehemTourCards: TelAvivBethlehemTourCard[] = [
     title: "Bethlehem Day Tour from Tel Aviv",
     subtitle: "Church of the Nativity, Milk Grotto and Shepherds' Field, returning to Tel Aviv.",
     duration: "7.5 hrs",
-    photoId: "bethlehem",
+    photoId: "shepherds-field",
+    price: {
+      amount: 85,
+      currency: "USD",
+      basis: "per_person",
+    },
     sourceUrl:
       "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jerusalem-Day-Tour-from-Tel-Aviv/d920-6540P98",
     subId: "tlv_bethlehem_day_viator",
@@ -59,6 +64,13 @@ export const telAvivBethlehemTourCards: TelAvivBethlehemTourCard[] = [
       value: 5,
       count: 56,
     },
+    price: {
+      amount: 700,
+      currency: "USD",
+      basis: "per_group",
+      maxPartySize: 4,
+      approximate: true,
+    },
     sourceUrl:
       "https://www.viator.com/tours/Jerusalem/Bethlehem-Half-Day-Private-Tour-Free-Hotel-Pick-up-and-Drop-Off-from-Tel-Aviv/d921-115730P7",
     subId: "tlv_bethlehem_private_viator",
@@ -94,20 +106,49 @@ export const telAvivBethlehemTourCards: TelAvivBethlehemTourCard[] = [
       value: 4.2,
       count: 102,
     },
+    price: {
+      amount: 135,
+      currency: "USD",
+      basis: "per_person",
+    },
     sourceUrl:
       "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jericho-Day-Trip-from-Tel-Aviv/d920-5209TEL214",
     subId: "tlv_bethlehem_jericho_viator",
   },
   {
-    id: "tlv-bethlehem-deadsea-viator",
+    id: "tlv-bethlehem-deadsea-tourist-israel-viator",
     provider: "Viator",
     title: "Jerusalem, Bethlehem & Dead Sea Tour",
     subtitle:
-      "Two historic cities and time at a managed Dead Sea beach. Check pickup and admissions.",
-    duration: "Full day",
+      "Jerusalem's Old City, Church of the Nativity and the Dead Sea. Beach admission is extra.",
+    duration: "10 hrs",
     photoId: "dead-sea",
+    rating: {
+      value: 4,
+      count: 308,
+    },
+    price: {
+      amount: 109,
+      currency: "USD",
+      basis: "per_person",
+    },
     sourceUrl:
-      "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Bethlehem-and-Dead-Sea-from-Tel-Aviv/d920-152120P15",
-    subId: "tlv_bethlehem_deadsea_viator",
+      "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Dead-Sea-and-Bethlehem-from-Tel-Aviv/d920-26254P11",
+    subId: "tlv_bethlehem_deadsea_touristisrael_viator",
   },
 ];
+
+export const telAvivBethlehemSearchLinks = [
+  {
+    id: "tlv-bethlehem-search-viator",
+    provider: "Viator",
+    sourceUrl: "https://www.viator.com/Tel-Aviv/Bethlehem/day-trips-d920-d22419",
+    subId: "tlv_bethlehem_search_viator",
+  },
+  {
+    id: "tlv-bethlehem-search-gyg",
+    provider: "GetYourGuide",
+    sourceUrl: "https://www.getyourguide.com/s/?q=Bethlehem%20from%20Tel%20Aviv",
+    subId: "tlv_bethlehem_search_gyg",
+  },
+] as const;

@@ -96,7 +96,7 @@ export type TravelGuide = {
   photo: GuidePhoto;
   cardPhoto?: GuidePhoto;
   facts: { label: string; text: string; link?: { text: string; href: string } }[];
-  comparison: { caption: string; headers: string[]; rows: string[][] };
+  comparison: { caption: string; headers: string[]; rows: string[][]; rowAnchors?: string[] };
   sections: GuideSection[];
   checklist: string[];
   faqs: { q: string; a: string }[];

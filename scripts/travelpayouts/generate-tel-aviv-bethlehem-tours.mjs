@@ -51,7 +51,9 @@ const allTargets = [
   },
 ];
 const targets = process.argv.includes("--revision")
-  ? allTargets.filter((target) => target.id.includes("-search-") || target.id.includes("tourist-israel"))
+  ? allTargets.filter(
+      (target) => target.id.includes("-search-") || target.id.includes("tourist-israel"),
+    )
   : allTargets;
 const unique = new Set();
 for (const item of targets) {

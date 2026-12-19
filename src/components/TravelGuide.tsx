@@ -1301,9 +1301,13 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                                 : "")
                             }
                           >
-                            {isTransportOverview ? (
+                            {isTransportOverview || guide.comparison.rowAnchors?.[index] ? (
                               <a
-                                href={"#" + (overviewRowAnchors[index] || "choose")}
+                                href={
+                                  "#" +
+                                  (guide.comparison.rowAnchors?.[index] ??
+                                    (overviewRowAnchors[index] || "choose"))
+                                }
                                 className="text-primary underline underline-offset-4"
                               >
                                 {cell}
@@ -1434,7 +1438,11 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                       {sub.paragraphs.map((paragraph, paragraphIndex) => (
                         <Fragment key={paragraphIndex}>
                           <p>
-                            <GuideParagraph paragraph={paragraph} inlineLinks={sub.inlineLinks} />
+                            <GuideParagraph
+                              paragraph={paragraph}
+                              inlineLinks={sub.inlineLinks}
+                              inlineExternalLinks={sub.inlineExternalLinks}
+                            />
                           </p>
                           {paragraphIndex === 0 && sub.photo && (
                             <GuideSectionPhoto photo={sub.photo} />

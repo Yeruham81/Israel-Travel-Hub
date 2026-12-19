@@ -2,12 +2,17 @@ import { describe, expect, it } from "vitest";
 import { travelGuides, guideDirectory } from "@/data/travelGuides";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
 import { affiliateConfig } from "@/data/registry";
-import { telAvivBethlehemTourCards } from "@/data/telAvivBethlehemTourOffers";
+import {
+  telAvivBethlehemSearchLinks,
+  telAvivBethlehemTourCards,
+} from "@/data/telAvivBethlehemTourOffers";
+import exterior from "@/assets/home/bethlehem-nativity.webp";
 
 describe("Tel Aviv to Bethlehem guide", () => {
   it("provides the distinct route, six related guides and the essential planning sections", () => {
     const guide = travelGuides.telAvivBethlehem;
     expect(travelGuidePaths.telAvivBethlehem).toBe("/travel-blog/tel-aviv-to-bethlehem/");
+    expect(guide.photo.src).toBe(exterior);
     expect(guide.photo.src).not.toBe(travelGuides.bethlehem.photo.src);
     expect(guide.related).toHaveLength(6);
     expect(guideDirectory.some((entry) => entry.id === guide.id)).toBe(true);
@@ -23,16 +28,43 @@ describe("Tel Aviv to Bethlehem guide", () => {
     ]);
   });
 
-  it("uses six distinct exact-product Travelpayouts links and page-specific SubIDs", () => {
+  it("uses six distinct exact-product and two search Travelpayouts links with page-specific SubIDs", () => {
     expect(telAvivBethlehemTourCards).toHaveLength(6);
-    const urls = telAvivBethlehemTourCards.map((tour) => affiliateConfig[tour.id]?.trackingUrl);
-    expect(new Set(urls).size).toBe(6);
-    expect(new Set(telAvivBethlehemTourCards.map((tour) => tour.subId)).size).toBe(6);
-    for (const tour of telAvivBethlehemTourCards) {
+    expect(telAvivBethlehemSearchLinks).toHaveLength(2);
+    const links = [...telAvivBethlehemTourCards, ...telAvivBethlehemSearchLinks];
+    const urls = links.map((tour) => affiliateConfig[tour.id]?.trackingUrl);
+    expect(new Set(urls).size).toBe(8);
+    expect(new Set(links.map((tour) => tour.subId)).size).toBe(8);
+    for (const tour of links) {
       expect(tour.subId).toMatch(/^tlv_bethlehem_/);
       expect(tour.sourceUrl).toMatch(/^https:\/\/www\.(viator|getyourguide)\.com\//);
       const link = affiliateConfig[tour.id]?.trackingUrl;
       expect(link).toMatch(/^https:\/\/(viator|getyourguide)\.(tpk\.lv|tpm\.li)\//);
     }
+  });
+
+  it("provides a verified price for each offer, with the private price tied to Tel Aviv pickup", () => {
+    expect(telAvivBethlehemTourCards.map((tour) => tour.price?.amount)).toEqual([
+      85, 90, 700, 121, 135, 109,
+    ]);
+    expect(telAvivBethlehemTourCards[2]?.price).toMatchObject({
+      basis: "per_group",
+      maxPartySize: 4,
+    });
+    expect(telAvivBethlehemTourCards[5]?.sourceUrl).toContain("26254P11");
+  });
+
+  it("links every comparison option to the guide and lists the main sights", () => {
+    const guide = travelGuides.telAvivBethlehem;
+    expect(guide.comparison.rowAnchors).toEqual([
+      "tours",
+      "public-transport",
+      "tel-aviv-bethlehem-tour-options",
+      "private",
+      "driving",
+    ]);
+    expect(guide.comparison.rowAnchors).toHaveLength(guide.comparison.rows.length);
+    const sights = guide.sections.find((section) => section.id === "visit");
+    expect(sights?.subsections?.[0]?.bullets).toHaveLength(6);
   });
 });

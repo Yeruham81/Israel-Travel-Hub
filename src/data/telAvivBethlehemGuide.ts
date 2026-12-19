@@ -1,5 +1,5 @@
 import type { TravelGuide } from "@/data/travelGuides";
-import hero from "@/assets/guides/bethlehem/shepherds-field-chapel.webp";
+import hero from "@/assets/home/bethlehem-nativity.webp";
 import mangerSquare from "@/assets/guides/bethlehem/manger-square.jpg";
 
 export const telAvivBethlehemGuide: TravelGuide = {
@@ -15,10 +15,10 @@ export const telAvivBethlehemGuide: TravelGuide = {
   topics: ["transportation", "destinations", "tips", "religion"],
   photo: {
     src: hero,
-    alt: "Nativity mural inside Shepherds' Field Chapel in Beit Sahour near Bethlehem",
-    credit: "Armineaghayan / Wikimedia Commons · CC BY-SA 4.0 (resized)",
+    alt: "Exterior of the Church of the Nativity and surrounding buildings in Bethlehem",
+    credit: "Britchi Mirela / Wikimedia Commons · CC BY-SA 4.0 (resized)",
     sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:Shepherds_Field_Chapel,_Roman_Catholic_(Beit_Sahour)-interior_(2).jpg",
+      "https://commons.wikimedia.org/wiki/File:Palestine,_Bethlehem,_Church_of_the_Nativity_or_Birthplace_of_Jesus_(Square).jpg",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   facts: [
@@ -29,6 +29,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
   comparison: {
     caption: "Tel Aviv to Bethlehem: Ways to Travel",
     headers: ["Option", "Best for", "Journey and cost basis", "What to check"],
+    rowAnchors: ["tours", "public-transport", "tel-aviv-bethlehem-tour-options", "private", "driving"],
     rows: [
       [
         "Organised day tour",
@@ -68,7 +69,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       title: "Before You Go: Entry Rules and Travel Advice",
       paragraphs: [
         "Bethlehem is in Area A of the West Bank. Israeli citizens, including dual citizens, are generally prohibited from entering. Other travelers should check the rules that apply to their nationality and immigration status. Carry your original passport and any required entry documents. Drivers and vehicles need the appropriate permissions and insurance.",
-        "Check your government's current travel advice and local instructions before departure. Checkpoint access and transport can change at short notice. A tour listing or booking confirmation does not guarantee access and does not override entry restrictions. Follow any applicable advice against travel.",
+        "Check your government's current travel advice and local instructions before departure. Checkpoint access and transport can change at short notice. Travel advice and entry restrictions still apply with a confirmed tour. Follow any applicable advice against travel.",
       ],
       richParagraphs: [
         [
@@ -88,7 +89,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
             href: "https://www.gov.uk/foreign-travel-advice/palestine",
           },
           {
-            text: ") and local instructions before departure. Checkpoint access and transport can change at short notice. A tour listing or booking confirmation does not guarantee access and does not override entry restrictions. Follow any applicable advice against travel.",
+            text: ") and local instructions before departure. Checkpoint access and transport can change at short notice. Travel advice and entry restrictions still apply with a confirmed tour. Follow any applicable advice against travel.",
           },
         ],
       ],
@@ -116,7 +117,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       paragraphs: [
         "A guided excursion is particularly practical from Tel Aviv because transport, local guiding and the return are arranged together. A Bethlehem-only trip leaves more time for Manger Square, the Church of the Nativity and nearby Christian sites. Choose a private tour if you prefer a flexible itinerary or need to discuss mobility and luggage requirements.",
         "A combined Jerusalem and Bethlehem tour suits travelers with only one sightseeing day. Bethlehem, Jericho and the Jordan River is an alternative focused on biblical sites. The Jerusalem, Bethlehem and Dead Sea combination covers three destinations but allows less time in each city.",
-        "Check the actual Tel Aviv meeting point and the return city before booking. Some half-day listings that start in Tel Aviv end in Jerusalem instead. Those suit travelers moving on to Jerusalem, not visitors who have booked another night in Tel Aviv. The six options below are selected for their listed Tel Aviv departure and return arrangements. For the private tour, choose Tel Aviv as your pickup option and confirm the return.",
+        "Check the actual Tel Aviv meeting point and the return city before booking. Some half-day listings that start in Tel Aviv end in Jerusalem instead. Those suit travelers moving on to Jerusalem. Choose a Tel Aviv return if staying there overnight. The six options below are selected for their listed Tel Aviv departure and return arrangements. For the private tour, choose Tel Aviv as your pickup option and confirm the return.",
       ],
       tip: "Check whether entry to the Grotto of the Nativity is included in the itinerary, rather than just a visit to the church. Religious services, restoration, queues and local restrictions can affect access.",
     },
@@ -127,7 +128,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
         "There is no regular direct public bus for the complete Tel Aviv–Bethlehem journey. First take an Israel Railways train from Tel Aviv to Jerusalem Yitzhak Navon, or bus 480 from Savidor Center towards Jerusalem Central Bus Station. The railway and bus stations are close to one another. Allow time to exit the deep railway station.",
         "Continue by Jerusalem light rail or a local taxi to the East Jerusalem bus terminals near Damascus Gate. My Getting Around Jerusalem guide explains the city network. Check the precise East Jerusalem departure stop in advance.",
         "Bus 231 travels via Beit Jala towards Bab al-Zaqaq, near central Bethlehem. Continue on foot or take a local taxi to Manger Square. Bus 234 terminates at Checkpoint 300, where eligible visitors may continue on foot when the pedestrian crossing operates and arrange transport on the Bethlehem side. My Jerusalem to Bethlehem guide explains each route and local return options in detail.",
-        "Check the Tel Aviv–Jerusalem fare and local connection fare in the official journey planner. South Buses lists routes and departure information separately. Budget for each leg, and do not assume a local transfer or pass covers the entire journey. Confirm the full return itinerary before leaving Tel Aviv.",
+        "Check the Tel Aviv–Jerusalem fare and local connection fare in the official journey planner. South Buses lists routes and departure information separately. Budget for each leg separately and check which connections your ticket or travel pass covers. Confirm the full return itinerary before leaving Tel Aviv.",
       ],
       inlineLinks: [
         { text: "Getting Around Jerusalem guide", to: "/travel-blog/getting-around-jerusalem/" },
@@ -144,7 +145,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       id: "private",
       title: "Private Transfers and Taxis",
       paragraphs: [
-        "A taxi from Tel Aviv can take you to Jerusalem or an agreed legal meeting point. Do not assume that an ordinary Israeli taxi can enter Bethlehem. Continuing into Area A requires the relevant permissions for the driver and vehicle and appropriate insurance. Arrange a permitted onward driver in advance if the first vehicle cannot complete the trip.",
+        "A taxi from Tel Aviv can take you to Jerusalem or an agreed legal meeting point. Continuing from there into Area A requires the relevant permissions for the driver and vehicle and appropriate insurance. Arrange a permitted onward driver in advance if the first vehicle cannot complete the trip.",
         "For a private sightseeing trip, confirm whether transport is door-to-door or involves a change of vehicle, whether a local guide is included and where the return journey ends. Ask for the full price covering pickup, passengers, luggage, waiting time and return, not just a one-way fare.",
         "For transport within Israel, see my private driver service and taxi fares guide. Any arrangements involving Bethlehem must be confirmed separately with a suitably authorised operator.",
       ],
@@ -159,7 +160,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       title: "Driving from Tel Aviv to Bethlehem",
       paragraphs: [
         "A standard Israeli rental car is generally not a suitable choice for entering Bethlehem. Rental contracts often prohibit travel into Area A and insurance or roadside assistance may not apply. Entry eligibility is a separate requirement from vehicle permission.",
-        "Do not drive into Bethlehem without written permission from the rental company, confirmed insurance coverage and the required entry authorisation. For a short visit, a properly authorised organised tour is usually more practical. See my car rental guide for other parts of your itinerary.",
+        "Entry by rental car requires written permission from the rental company, confirmed insurance coverage and the required entry authorisation. For a short visit, a properly authorised organised tour is usually more practical. See my car rental guide for other parts of your itinerary.",
       ],
       inlineLinks: [{ text: "car rental guide", to: "/car-rental/" }],
       sourceIds: ["m26-bethlehem-entry"],
@@ -168,7 +169,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       id: "shabbat",
       title: "Visiting Bethlehem on Shabbat",
       paragraphs: [
-        "Regular intercity trains and buses between Tel Aviv and Jerusalem generally pause from Friday afternoon until Saturday evening. East Jerusalem's Bethlehem buses may operate on Saturday, but that does not solve the Tel Aviv–Jerusalem connection.",
+        "Regular intercity trains and buses between Tel Aviv and Jerusalem generally pause from Friday afternoon until Saturday evening. East Jerusalem's Bethlehem buses may operate on Saturday, so arrange the Tel Aviv–Jerusalem connection separately.",
         "For eligible visitors, choose a tour explicitly operating on your date with its return confirmed, or arrange authorised private transport in both directions. On Fridays, check the last intercity service, and on Sundays check the church visiting hours. See my Getting Around Tel Aviv guide for local weekend transport.",
       ],
       inlineLinks: [
@@ -184,15 +185,38 @@ export const telAvivBethlehemGuide: TravelGuide = {
         alt: "Christmas decorations and tree at Manger Square, Bethlehem",
       },
       paragraphs: [
-        "The Church of the Nativity and Manger Square are the main stops for a first visit. The Milk Grotto and Star Street can be explored on foot, while Shepherds' Field is in nearby Beit Sahour. The Church of the Nativity and its pilgrimage route are a UNESCO World Heritage site.",
-        "The basilica and Grotto of the Nativity can have different visiting hours. Check the Christian Information Center for the latest schedule, dress modestly and allow time for queues. Christmas and other religious celebrations affect access and demand.",
-        "Agree on your return pickup location before sightseeing. If traveling independently, allow extra time for checks and the Jerusalem–Tel Aviv connection. Keep your driver's number, booking confirmation and return timetable available offline.",
+        "For a first visit, focus on Bethlehem's Old City. The Church of the Nativity and its pilgrimage route are a UNESCO World Heritage site.",
       ],
       inlineExternalLinks: [
         { text: "UNESCO World Heritage site", href: "https://whc.unesco.org/en/list/1433/" },
+      ],
+      subsections: [
         {
-          text: "Christian Information Center",
-          href: "https://www.cicts.org/bethlehem-basilica-of-the-nativity-cts/",
+          id: "bethlehem-main-sites",
+          title: "Main Sites to Visit",
+          paragraphs: [],
+          bullets: [
+            "Church of the Nativity and Grotto: the ancient basilica and traditional birthplace of Jesus, at the heart of the pilgrimage route.",
+            "Manger Square: the central square beside the basilica and a convenient starting point for exploring the Old City.",
+            "Church of St Catherine: the adjoining Franciscan church, known for its Christmas services and underground chapels.",
+            "Milk Grotto: a small Marian pilgrimage sanctuary a short walk from Manger Square.",
+            "Star Street: Bethlehem's historic pilgrimage route, lined with traditional buildings, shops and workshops.",
+            "Shepherds' Field: churches and grottoes commemorating the biblical shepherds in nearby Beit Sahour, a short drive from central Bethlehem.",
+          ],
+        },
+        {
+          id: "bethlehem-practical-tips",
+          title: "Practical Tips",
+          paragraphs: [
+            "The basilica and Grotto of the Nativity can have different visiting hours. Check the Christian Information Center for the latest schedule, dress modestly and allow time for queues. Christmas and other religious celebrations affect access and demand.",
+            "Agree on your return pickup location before sightseeing. If traveling independently, allow extra time for checks and the Jerusalem–Tel Aviv connection. Keep your driver's number, booking confirmation and return timetable available offline.",
+          ],
+          inlineExternalLinks: [
+            {
+              text: "Christian Information Center",
+              href: "https://www.cicts.org/bethlehem-basilica-of-the-nativity-cts/",
+            },
+          ],
         },
       ],
       sourceIds: ["m26-unesco-nativity", "m26-cicts-grotto-hours"],
