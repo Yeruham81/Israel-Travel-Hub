@@ -145,6 +145,7 @@ describe("generated XML sitemap and robots.txt", () => {
     }
 
     expect(paths).toContain("/travel-blog/jerusalem-to-bethlehem/");
+    expect(paths).toContain("/travel-blog/tel-aviv-to-bethlehem/");
     expect(paths).toContain("/attractions/");
     expect(paths).toContain("/attractions/dead-sea/");
     expect(paths).not.toContain("/tickets/");

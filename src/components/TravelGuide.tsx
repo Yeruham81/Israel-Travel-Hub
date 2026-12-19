@@ -69,6 +69,7 @@ import { PhotoCreditsDisclosure } from "@/components/PhotoCreditsDisclosure";
 import { guideContactCopy, type GuideContactKind } from "@/lib/guide-contact";
 import { JerusalemJourneyOptions } from "@/components/JerusalemJourneyPlanner";
 import { BethlehemTourOptions, bethlehemTourPhotoCredits } from "@/components/BethlehemTourOptions";
+import { TelAvivBethlehemTourOptions, telAvivBethlehemTourPhotoCredits } from "@/components/TelAvivBethlehemTourOptions";
 import { BethlehemGuideFollowUps } from "@/components/BethlehemGuideFollowUps";
 import {
   JerusalemClusterLinks,
@@ -266,7 +267,7 @@ function showSectionReferences(guideId: TravelGuideId, sectionId: string) {
   if (guideId === "esim") return false; // Provider names link directly to the offers; do not repeat references.
   if (guideId === "taxiFares") return false; // Single authoritative list at the end, not repeated under each paragraph.
   if (guideId === "jerusalemDeadSea" || guideId === "telAvivDeadSea") return false; // Official links sit beside advice; a single full source list follows the contact form.
-  if (guideId === "bethlehem") return false; // Official links appear in sections, with the complete source list after contact.
+  if (guideId === "bethlehem" || guideId === "telAvivBethlehem") return false; // Official links appear in sections, with the complete source list after contact.
   if (
     guideId === "israel" ||
     guideId === "telAviv" ||
@@ -820,8 +821,10 @@ function EsimSetup() {
 export function TravelGuidePage({ id }: { id: TravelGuideId }) {
   const guide = travelGuides[id];
   // Area A entry rules introduce the Bethlehem route choices before the comparison.
-  const bethlehemEntryRules =
-    id === "bethlehem" ? guide.sections.find((section) => section.id === "entry-rules") : undefined;
+  const isBethlehemJourney = id === "bethlehem" || id === "telAvivBethlehem";
+  const bethlehemEntryRules = isBethlehemJourney
+    ? guide.sections.find((section) => section.id === "entry-rules")
+    : undefined;
   const providers = guide.providerPageId ? linksForPage(guide.providerPageId) : [];
   const isJerusalemCluster = (
     [
@@ -1017,7 +1020,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                     ["journey-destinations", "Other stops"],
                     ["contact", "Contact me"],
                   ]
-                : id === "bethlehem"
+                : isBethlehemJourney
                   ? [
                       ["entry-rules", "Area A & entry rules"],
                       ["at-a-glance", "Compare travel options"],
@@ -1327,7 +1330,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           </section>
         )}
         {guide.sections
-          .filter((section) => !(id === "bethlehem" && section.id === "entry-rules"))
+          .filter((section) => !(isBethlehemJourney && section.id === "entry-rules"))
           .map((section) => (
             <Fragment key={section.id}>
               <section
@@ -1588,6 +1591,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                   <DeadSeaTourOptions origin="tel-aviv" pageId="tlv_dead_sea" />
                 )}
                 {id === "bethlehem" && section.id === "tours" && <BethlehemTourOptions />}
+                {id === "telAvivBethlehem" && section.id === "tours" && <TelAvivBethlehemTourOptions />}
                 {showSectionReferences(id, section.id) && (
                   <SectionReferences ids={section.sourceIds || []} />
                 )}
@@ -1660,6 +1664,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "esim" &&
           id !== "jerusalemDeadSea" &&
           id !== "telAvivDeadSea" &&
+          id !== "telAvivBethlehem" &&
           id !== "bethlehem" &&
           id !== "airportTaxis" &&
           id !== "taxis" &&
@@ -1677,6 +1682,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "jerusalemTransport" ||
               id === "haifaTransport" ||
               id === "telAvivDeadSea" ||
+              id === "telAvivBethlehem" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1687,6 +1693,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "jerusalemTransport" ||
               id === "haifaTransport" ||
               id === "telAvivDeadSea" ||
+              id === "telAvivBethlehem" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1720,7 +1727,8 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "telAviv" &&
           id !== "jerusalemTransport" &&
           id !== "haifaTransport" &&
-          id !== "telAvivDeadSea" && (
+          id !== "telAvivDeadSea" &&
+          id !== "telAvivBethlehem" && (
             <RelatedLinks title="Plan the next part of your trip" items={guide.services} />
           )}
         {id === "shabbat" && (
@@ -1761,6 +1769,19 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               description: item.note ?? "",
               to: item.to,
               icon: [MapPinned, Car, CarFront, BedDouble, Landmark, BedDouble][index] ?? BookOpen,
+            }))}
+          />
+        )}
+        {id === "telAvivBethlehem" && (
+          <IconTripPlanningLinks
+            title="Plan the next part of your trip"
+            id="tel-aviv-bethlehem-trip-planning"
+            className="mt-12"
+            items={guide.services.map((item, index) => ({
+              title: item.label,
+              description: item.note ?? "",
+              to: item.to,
+              icon: [BedDouble, MapPinned, Landmark, BookOpen, Plane, CarFront][index] ?? BookOpen,
             }))}
           />
         )}
@@ -1933,13 +1954,14 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                           }
                         : id === "shabbat"
                           ? { ...guideContactCopy(guide.title, "shabbat"), eyebrow: "Contact me" }
-                          : id === "bethlehem"
+                          : isBethlehemJourney
                             ? {
                                 ...guideContactCopy(guide.title, "transport"),
                                 eyebrow: "Contact me",
-                                heading: "Need a Private Transfer To or From Jerusalem?",
-                                introduction:
-                                  "Tell me your pickup location, destination, travel date, passengers and luggage. I\u0027ll reply personally about arranging private transport to or from Jerusalem.",
+                                heading: id === "telAvivBethlehem" ? "Need Help Planning Transport Within Israel?" : "Need a Private Transfer To or From Jerusalem?",
+                                introduction: id === "telAvivBethlehem"
+                                  ? "Tell me your travel date, pickup location and onward plans. I can discuss private transport within Israel. Book Bethlehem tours separately with an authorised operator."
+                                  : "Tell me your pickup location, destination, travel date, passengers and luggage. I'll reply personally about arranging private transport to or from Jerusalem.",
                                 placeholder: "Pickup, destination, date, passengers and luggage…",
                               }
                             : id === "jerusalemDeadSea"
@@ -2067,8 +2089,8 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             linksOnly
           />
         )}
-        {id === "bethlehem" && (
-          <SourceList ids={sourcesFor(guide)} intro="Official bus, church and entry references." />
+        {isBethlehemJourney && (
+          <SourceList ids={sourcesFor(guide)} intro="Official travel advice, bus, church and entry references." />
         )}
         {id === "esim" && (
           <SourceList
@@ -2077,7 +2099,11 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           />
         )}
         <PhotoCreditsDisclosure
-          entries={[...creditedPhotos, ...(id === "bethlehem" ? bethlehemTourPhotoCredits() : [])]}
+          entries={[
+            ...creditedPhotos,
+            ...(id === "bethlehem" ? bethlehemTourPhotoCredits() : []),
+            ...(id === "telAvivBethlehem" ? telAvivBethlehemTourPhotoCredits() : []),
+          ]}
         />
       </article>
     </main>
