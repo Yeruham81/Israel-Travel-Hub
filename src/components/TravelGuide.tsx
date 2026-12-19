@@ -899,7 +899,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
       <article>
         <header
           className={
-            id === "telAvivDeadSea" ? "pt-6 [&_.guide-page-title]:[text-wrap:wrap]" : "pt-6"
+            id === "telAvivDeadSea" || id === "telAvivBethlehem"
+              ? "pt-6 [&_.guide-page-title]:[text-wrap:wrap]"
+              : "pt-6"
           }
         >
           <Breadcrumbs
