@@ -53,7 +53,20 @@ import photo50 from "@/assets/home/hero-refresh-dead-sea-salt-v4-medium.webp";
 import photo51 from "@/assets/home/hotel-room.webp";
 import photo52 from "@/assets/guides/2026-11/tel-aviv-light-rail.webp";
 import photo53 from "@/assets/guides/2026-11/where-to-stay-jerusalem-drive.webp";
+import shabbatBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
+import shabbatBeach from "@/assets/guides/2026-10/beaches-in-tel-aviv.webp";
 const responsive = new Map<string, string>([
+  [
+    shabbatBuses,
+    "/images/shabbat-in-israel/city-buses-320.webp 320w, /images/shabbat-in-israel/city-buses-512.webp 512w, /images/guide-responsive/buses-in-tel-aviv-b4ee3307ec-755-37cf188c163b.webp 755w",
+  ],
+  [
+    shabbatBeach,
+    "/images/shabbat-in-israel/tel-aviv-beach-320.webp 320w, /images/shabbat-in-israel/tel-aviv-beach-512.webp 512w, /images/shabbat-in-israel/tel-aviv-beach-640.webp 640w" +
+      ", " +
+      shabbatBeach +
+      " 738w",
+  ],
   [
     "/images/shabbat-in-israel/mahane-yehuda-shabbat.webp",
     "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w",

@@ -1,7 +1,6 @@
 import type { TravelGuide } from "@/data/travelGuides";
 import { migrationPhotos } from "@/data/guideMigrationPhotos";
 import archivedBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
-import taxiRoofSign from "@/assets/guides/israeli-taxi-roof-sign.webp";
 
 export const shabbatIsraelGuide: TravelGuide = {
   id: "shabbatIsrael",
@@ -177,8 +176,8 @@ export const shabbatIsraelGuide: TravelGuide = {
           id: "taxis-apps",
           title: "Taxis and Taxi Apps",
           photo: {
-            src: taxiRoofSign,
-            alt: "Yellow taxi roof sign on a licensed Israeli taxi",
+            src: "/images/travel-blog/taxi-in-tel-aviv.webp",
+            alt: "Two white licensed taxis with yellow roof signs on a street in Tel Aviv",
           },
           paragraphs: [
             "Licensed taxis are often the simplest way to travel during Shabbat. Hail one at a taxi stand, ask your hotel to arrange one or use Gett or Yango. Availability is generally better in cities than in small towns and rural areas.",
@@ -356,7 +355,7 @@ export const shabbatIsraelGuide: TravelGuide = {
         {
           id: "attractions",
           title: "Museums, National Parks and Attractions",
-          photo: migrationPhotos["eretz-israel-museum"],
+          photo: migrationPhotos["EXISTING:masada"],
           paragraphs: [
             "Saturday is a popular leisure day in Israel. Many national parks, nature reserves, beaches, museums and archaeological sites welcome visitors. Opening hours vary, especially at religious sites during services.",
             "Check the Israel Nature and Parks Authority website for site hours, access notices and reservations. Arrange suitable transport in both directions.",
