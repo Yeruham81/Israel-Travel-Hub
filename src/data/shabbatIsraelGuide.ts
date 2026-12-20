@@ -34,6 +34,7 @@ export const shabbatIsraelGuide: TravelGuide = {
       paragraphs: [
         "Shabbat, also known as the Jewish Sabbath, is the weekly day of rest. For observant Jews, it is a time for rest, prayer and family gatherings. For visitors, understanding the weekly rhythm makes planning transportation and sightseeing much easier.",
         "Shabbat begins at sunset on Friday and ends after nightfall on Saturday. It starts earlier in winter and later in summer. Transportation and businesses usually wind down before sunset, then gradually resume after Shabbat.",
+        "Use the Hebcal Shabbat calendar to select your city and check candle-lighting and end times for your travel dates.",
       ],
       tables: [
         {
@@ -52,7 +53,13 @@ export const shabbatIsraelGuide: TravelGuide = {
           ],
         },
       ],
-      tip: "Check your exact travel date and local Shabbat times.",
+      inlineExternalLinks: [
+        {
+          text: "Hebcal Shabbat calendar",
+          href: "https://www.hebcal.com/shabbat?city=IL-Jerusalem",
+        },
+      ],
+      sourceIds: ["guide-shabbat-times"],
     },
     {
       id: "open-and-closed",
@@ -80,6 +87,39 @@ export const shabbatIsraelGuide: TravelGuide = {
             ["Tourist attractions", "Varies", "Many remain open."],
             ["Petrol stations", "Widely available", "Check individual station services."],
             ["Pharmacies", "Limited", "Find open or on-duty pharmacies."],
+            ["Banks and ATMs", "Branches closed", "Use accessible ATMs and digital banking."],
+            ["Post offices and government offices", "Generally closed", "Plan visits for weekdays."],
+            [
+              "Emergency services",
+              "Operational",
+              "Police, ambulance and fire services remain available.",
+            ],
+            [
+              "Airports and flights",
+              "Operational",
+              "Check your airline's schedule and ground transport.",
+            ],
+          ],
+          rowAnchors: [
+            "railways",
+            "intercity-buses",
+            "city-buses",
+            "city-buses",
+            "weekend-buses",
+            "shared-taxis",
+            "taxis-apps",
+            "private-transfers",
+            "rental-car",
+            "hotels",
+            "food-shopping",
+            "food-shopping",
+            "attractions",
+            "rental-car",
+            "essential-services",
+            "essential-services",
+            "essential-services",
+            "essential-services",
+            "airport",
           ],
         },
       ],
@@ -136,12 +176,13 @@ export const shabbatIsraelGuide: TravelGuide = {
           id: "weekend-buses",
           title: "Free Weekend Bus Services",
           paragraphs: [
-            "Na'im Busofash provides free transport on selected Friday evening and Saturday routes in Tel Aviv and participating municipalities. The network has its own routes and hours, distinct from weekday buses.",
-            "Check the operator or Moovit for current routes, stops and frequencies. Passengers requiring accessible transportation should arrange it with the operator in advance.",
+            "Na'im Busofash links Tel Aviv with participating municipalities in the metropolitan area. Travel is free, including journeys involving a change between network routes.",
+            "Typical operating hours are Friday 4:30 pm to Saturday 2 am, and Saturday 9 am to 5:30 pm. Check the route map and journey times for your date on the operator's website or in Moovit.",
+            "Passengers with mobility disabilities can arrange accessible transportation through the service hotline at +972 3 731 3911, at least three hours before the requested pickup.",
           ],
           externalLinks: [
             {
-              label: "Na'im Busofash Routes and Timetables",
+              label: "Na'im Busofash Route Map and Timetables",
               href: "https://busofash.co.il/",
             },
           ],
@@ -321,6 +362,7 @@ export const shabbatIsraelGuide: TravelGuide = {
       title: "Getting to and from Ben Gurion Airport on Shabbat",
       paragraphs: [
         "Ben Gurion Airport operates during regular Shabbat weekends, with more limited transport to and from the airport. Licensed airport taxis, private transfers and selected weekend bus services are practical options.",
+        "Flights operate on regular Shabbat weekends according to airline schedules. Check the Ben Gurion Airport flight board and confirm your flight with the airline.",
         "If your flight arrives or departs on Friday evening or Saturday, read my dedicated Ben Gurion Airport on Shabbat guide for current airport transport alternatives.",
       ],
       inlineLinks: [
@@ -329,7 +371,13 @@ export const shabbatIsraelGuide: TravelGuide = {
           to: "/travel-blog/from-ben-gurion-airport-on-shabbat/",
         },
       ],
-      sourceIds: ["guide-iaa"],
+      inlineExternalLinks: [
+        {
+          text: "Ben Gurion Airport flight board",
+          href: "https://www.iaa.gov.il/en/airports/ben-gurion/flight-board",
+        },
+      ],
+      sourceIds: ["guide-iaa", "guide-shabbat-flight-board"],
     },
     {
       id: "visitor-services",
@@ -374,8 +422,14 @@ export const shabbatIsraelGuide: TravelGuide = {
           paragraphs: [
             "Some pharmacies operate with reduced hours, and designated on-duty pharmacies remain available. Emergency medical services continue operating.",
             "Buy essential supplies and regular medication before Shabbat. Your hotel can help you locate an open pharmacy.",
+            "Bank branches, post offices and government counters generally close. Street-accessible ATMs and electronic banking remain available, although cash access can depend on the location.",
+            "Emergency numbers in Israel are 100 for police, 101 for ambulance and 102 for fire and rescue.",
           ],
-          sourceIds: ["guide-shabbat-pharmacies"],
+          sourceIds: [
+            "guide-shabbat-pharmacies",
+            "guide-shabbat-banking",
+            "guide-shabbat-emergency",
+          ],
         },
       ],
     },
@@ -407,10 +461,18 @@ export const shabbatIsraelGuide: TravelGuide = {
             ["Shavuot", "Shabbat-like restrictions for one day."],
             ["Hanukkah", "Most regular services operate."],
             ["Purim", "Most services operate, with local event-related traffic changes."],
+            [
+              "Independence Day (Yom HaAtzmaut)",
+              "Special transport schedules and event-related road changes may apply.",
+            ],
           ],
         },
       ],
-      sourceIds: ["guide-shabbat-jewish-holidays", "guide-shabbat-rail-holidays"],
+      sourceIds: [
+        "guide-shabbat-jewish-holidays",
+        "guide-shabbat-rail-holidays",
+        "guide-shabbat-independence-day",
+      ],
       subsections: [
         {
           id: "yom-kippur",
@@ -432,6 +494,24 @@ export const shabbatIsraelGuide: TravelGuide = {
       title: "How to Plan Your Trip Around Shabbat",
       paragraphs: [
         "With a few adjustments, Shabbat can be an enjoyable part of your visit to Israel.",
+      ],
+      tables: [
+        {
+          caption: "Practical Saturday Travel Examples",
+          headers: ["Journey", "Suggested Transportation"],
+          rows: [
+            ["Within Tel Aviv", "Weekend buses, taxis or walking."],
+            ["Tel Aviv to Jerusalem", "A pre-arranged transfer or rental car."],
+            ["Tel Aviv to the Dead Sea", "An organized tour, private driver or rental car."],
+            ["Between Galilee destinations", "A rental car, organized tour or private driver."],
+          ],
+          rowLinks: [
+            { to: "/travel-blog/getting-around-tel-aviv/" },
+            { to: "/private-driver-in-israel/" },
+            { to: "/travel-blog/tel-aviv-to-the-dead-sea/" },
+            { to: "/tours/" },
+          ],
+        },
       ],
       subsections: [
         {
@@ -529,6 +609,7 @@ export const shabbatIsraelGuide: TravelGuide = {
   ],
   sourceIds: [
     "guide-shabbat-tourism-transport",
+    "guide-shabbat-times",
     "israel-rail",
     "guide-shabbat-route-planner",
     "guide-telaviv-weekend-hours",
@@ -538,9 +619,13 @@ export const shabbatIsraelGuide: TravelGuide = {
     "guide-shabbat-east-jerusalem",
     "taxi-fares-2026",
     "guide-iaa",
+    "guide-shabbat-flight-board",
     "guide-shabbat-national-parks",
     "guide-shabbat-pharmacies",
+    "guide-shabbat-banking",
+    "guide-shabbat-emergency",
     "guide-shabbat-jewish-holidays",
+    "guide-shabbat-independence-day",
     "guide-shabbat-rail-holidays",
     "guide-shabbat-yom-kippur",
     "guide-shabbat-aviation",

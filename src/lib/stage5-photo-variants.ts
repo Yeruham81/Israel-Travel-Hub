@@ -55,7 +55,23 @@ import photo52 from "@/assets/guides/2026-11/tel-aviv-light-rail.webp";
 import photo53 from "@/assets/guides/2026-11/where-to-stay-jerusalem-drive.webp";
 import shabbatBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
 import shabbatBeach from "@/assets/guides/2026-10/beaches-in-tel-aviv.webp";
+import shabbatJerusalemLightRail from "@/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp";
+import shabbatHaifaMetronit from "@/assets/guides/haifa-metronit.webp";
 const responsive = new Map<string, string>([
+  [
+    shabbatJerusalemLightRail,
+    "/images/shabbat-in-israel/jerusalem-light-rail-320.webp 320w, /images/shabbat-in-israel/jerusalem-light-rail-512.webp 512w, /images/shabbat-in-israel/jerusalem-light-rail-768.webp 768w" +
+      ", " +
+      shabbatJerusalemLightRail +
+      " 1024w",
+  ],
+  [
+    shabbatHaifaMetronit,
+    "/images/shabbat-in-israel/haifa-metronit-320.webp 320w, /images/shabbat-in-israel/haifa-metronit-512.webp 512w, /images/shabbat-in-israel/haifa-metronit-768.webp 768w" +
+      ", " +
+      shabbatHaifaMetronit +
+      " 960w",
+  ],
   [
     shabbatBuses,
     "/images/shabbat-in-israel/city-buses-320.webp 320w, /images/shabbat-in-israel/city-buses-512.webp 512w, /images/guide-responsive/buses-in-tel-aviv-b4ee3307ec-755-37cf188c163b.webp 755w",

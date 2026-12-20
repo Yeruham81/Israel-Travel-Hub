@@ -60,6 +60,7 @@ export type GuideTable = {
   rows: string[][];
   note?: string;
   rowLinks?: ({ to: LinkProps["to"]; label?: string } | { href: string; label?: string } | null)[];
+  rowAnchors?: (string | null)[];
 };
 export type GuideInlineSpan = {
   text: string;

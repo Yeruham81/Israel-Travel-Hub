@@ -597,6 +597,7 @@ export function RelatedLinks({
   illustrated = false,
   maxPhotoCards = 4,
   descriptionLines = 3,
+  titleOnly = false,
 }: {
   title?: string;
   items: { label: string; to: LinkProps["to"]; note?: string }[];
@@ -604,6 +605,7 @@ export function RelatedLinks({
   illustrated?: boolean;
   maxPhotoCards?: number;
   descriptionLines?: 2 | 3;
+  titleOnly?: boolean;
 }) {
   const heading = title === "Plan the rest of your trip" ? "Plan the Rest of Your Trip" : title;
   // Use the same licensed, locally stored guide photographs as the taxi and Shabbat
@@ -646,22 +648,41 @@ export function RelatedLinks({
           >
             {pictured.map(({ item, guide, cardPhoto }) => (
               <li key={String(item.to)} className="min-w-0">
-                <Link
-                  to={item.to}
-                  className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  <GuideCardPhoto photo={cardPhoto ?? null} />
-                  <span className="flex flex-1 flex-col p-4">
-                    <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
-                      {item.label}
+                {titleOnly ? (
+                  <div className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card">
+                    <GuideCardPhoto photo={cardPhoto ?? null} />
+                    <div className="flex flex-1 flex-col p-4">
+                      <Link
+                        to={item.to}
+                        className="text-base font-bold leading-snug text-foreground hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        {item.label}
+                      </Link>
+                      <span
+                        className={`mt-2 flex-1 text-sm leading-relaxed text-muted-foreground ${descriptionLines === 2 ? "line-clamp-2" : "line-clamp-3"}`}
+                      >
+                        {item.note || guide.description}
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    to={item.to}
+                    className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  >
+                    <GuideCardPhoto photo={cardPhoto ?? null} />
+                    <span className="flex flex-1 flex-col p-4">
+                      <span className="text-base font-bold leading-snug text-foreground group-hover:text-primary">
+                        {item.label}
+                      </span>
+                      <span
+                        className={`mt-2 flex-1 text-sm leading-relaxed text-muted-foreground ${descriptionLines === 2 ? "line-clamp-2" : "line-clamp-3"}`}
+                      >
+                        {item.note || guide.description}
+                      </span>
                     </span>
-                    <span
-                      className={`mt-2 flex-1 text-sm leading-relaxed text-muted-foreground ${descriptionLines === 2 ? "line-clamp-2" : "line-clamp-3"}`}
-                    >
-                      {item.note || guide.description}
-                    </span>
-                  </span>
-                </Link>
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

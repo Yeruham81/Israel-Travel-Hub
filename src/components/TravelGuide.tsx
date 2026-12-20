@@ -371,7 +371,14 @@ function GuideDataTable({
                           : "")
                       }
                     >
-                      {table.rowLinks?.[i] ? (
+                      {table.rowAnchors?.[i] ? (
+                        <a
+                          href={"#" + table.rowAnchors[i]}
+                          className="font-medium text-primary underline underline-offset-4"
+                        >
+                          {cell}
+                        </a>
+                      ) : table.rowLinks?.[i] ? (
                         "to" in table.rowLinks[i]! ? (
                           <Link
                             to={(table.rowLinks[i]! as { to: string }).to as LinkProps["to"]}
@@ -1751,6 +1758,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           <RelatedLinks
             title="Related practical guides"
             currentPath={travelGuidePaths[id]}
+            titleOnly={id === "shabbatIsrael"}
             illustrated={
               id === "israel" ||
               id === "telAviv" ||
