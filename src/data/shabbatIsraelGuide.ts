@@ -1,4 +1,7 @@
 import type { TravelGuide } from "@/data/travelGuides";
+import { migrationPhotos } from "@/data/guideMigrationPhotos";
+import archivedBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
+import taxiRoofSign from "@/assets/guides/israeli-taxi-roof-sign.webp";
 
 export const shabbatIsraelGuide: TravelGuide = {
   id: "shabbatIsrael",
@@ -121,6 +124,10 @@ export const shabbatIsraelGuide: TravelGuide = {
         {
           id: "city-buses",
           title: "City Buses and Light Rail",
+          photo: {
+            src: archivedBuses,
+            alt: "City buses at a Tel Aviv metropolitan transport terminal",
+          },
           paragraphs: [
             "Most municipal buses and regular light rail services in Jerusalem and the Tel Aviv area pause. Haifa has selected Saturday bus and Metronit services, and parts of East Jerusalem have bus routes operating on Saturdays.",
           ],
@@ -169,6 +176,10 @@ export const shabbatIsraelGuide: TravelGuide = {
         {
           id: "taxis-apps",
           title: "Taxis and Taxi Apps",
+          photo: {
+            src: taxiRoofSign,
+            alt: "Yellow taxi roof sign on a licensed Israeli taxi",
+          },
           paragraphs: [
             "Licensed taxis are often the simplest way to travel during Shabbat. Hail one at a taxi stand, ask your hotel to arrange one or use Gett or Yango. Availability is generally better in cities than in small towns and rural areas.",
             "Higher regulated meter tariffs apply at certain weekend and holiday times. My taxis in Israel guide, taxi fares guide and taxi apps guide explain booking, payment and pricing.",
@@ -252,6 +263,7 @@ export const shabbatIsraelGuide: TravelGuide = {
         {
           id: "tel-aviv",
           title: "Tel Aviv and the Metropolitan Area",
+          photo: migrationPhotos["beaches-in-tel-aviv"],
           paragraphs: [
             "Many restaurants, cafés, beaches and leisure attractions remain active, particularly around the beachfront, Old Jaffa and entertainment districts. Selected free weekend buses, taxis and walking provide alternatives to regular public transport.",
             "For local routes and practical advice, see my getting around Tel Aviv guide.",
@@ -266,6 +278,7 @@ export const shabbatIsraelGuide: TravelGuide = {
         {
           id: "jerusalem",
           title: "Jerusalem",
+          photo: migrationPhotos["itinerary-jerusalem-old-city"],
           paragraphs: [
             "Many businesses in Jewish neighborhoods close on Friday afternoon. Most regular public transport pauses, but selected East Jerusalem buses operate, including services towards the Mount of Olives.",
             "Saturday is a rewarding time to explore the Old City on foot and visit open religious and historical sites. Plan transportation for cross-city trips, steep hills and longer walks. My getting around Jerusalem guide covers the local options.",
@@ -343,6 +356,7 @@ export const shabbatIsraelGuide: TravelGuide = {
         {
           id: "attractions",
           title: "Museums, National Parks and Attractions",
+          photo: migrationPhotos["eretz-israel-museum"],
           paragraphs: [
             "Saturday is a popular leisure day in Israel. Many national parks, nature reserves, beaches, museums and archaeological sites welcome visitors. Opening hours vary, especially at religious sites during services.",
             "Check the Israel Nature and Parks Authority website for site hours, access notices and reservations. Arrange suitable transport in both directions.",
