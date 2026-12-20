@@ -6,6 +6,7 @@ require_once __DIR__.'/JobMonitor.php';
 require_once __DIR__.'/TechnicalLog.php';
 require_once __DIR__.'/Operations.php';
 require_once __DIR__.'/NotificationMail.php';
+require_once __DIR__.'/AnalyticsProviderHealth.php';
 
 const NOTIFICATION_KEYS_LIMIT=100;
 const NOTIFICATION_STATE_BYTES=65536;
@@ -26,6 +27,7 @@ function notification_critical_codes(): array {
         'brevo_auth','brevo_provider','brevo_unconfirmed','consent_storage','fare_publication_request'];
 }
 function notification_key_allowed(string $key): bool {
+    if (preg_match('/^provider:([a-z0-9-]+):[a-f0-9]{64}$/D',$key,$m)) return isset(ANALYTICS_PROVIDER_STREAMS[$m[1]]);
     if (in_array($key,['database','security:findings'],true)) return true;
     if (in_array($key,['backup:storage','backup:integrity','backup:manual'],true)) return true;
     if (str_starts_with($key,'task:')) return isset(job_catalog()[substr($key,5)]);
@@ -63,6 +65,7 @@ function notification_task_observations(array $rows,int $now,int $enabledAt): ar
             $taskEnabledAt=max($enabledAt,$r['enabled_at']);
         }
         $state='unknown';$evidence=$now;$reason='No current verified result';
+        $completion=$name==='analytics-batch'?($r['last_completed']??$r['last_success']??null):($r['last_success']??null);
         if ($last===null) {
             // New backup Cron must first be installed and observed.
             if ($name==='database-backup') continue;
@@ -78,14 +81,16 @@ function notification_task_observations(array $rows,int $now,int $enabledAt): ar
                 $reason='Scheduled run in progress';
             } elseif ($last['outcome']!=='disabled'&&$spec['interval']!==null&&$age>$spec['interval']+$spec['grace']) {
                 $state='fault';$evidence=$end+$spec['interval']+$spec['grace'];$reason='Scheduled task overdue';
-            } elseif ($last['outcome']==='success') {
-                $state='healthy';$evidence=$end;$reason='Successful scheduled completion recorded';
-            } elseif ($last['outcome']!=='disabled'&&$spec['interval']!==null&&is_int($r['last_success']??null)
-                &&$now-$r['last_success']>$spec['interval']+$spec['grace']) {
-                $state='fault';$evidence=$r['last_success']+$spec['interval']+$spec['grace'];$reason='No recent successful scheduled completion';
+            } elseif ($last['outcome']==='success'||($name==='analytics-batch'&&$last['outcome']==='partial')) {
+                $state='healthy';$evidence=$end;$reason=$last['outcome']==='partial'
+                    ?'Scheduled collection completed with provider errors'
+                    :'Successful scheduled completion recorded';
+            } elseif ($last['outcome']!=='disabled'&&$spec['interval']!==null&&is_int($completion)
+                &&$now-$completion>$spec['interval']+$spec['grace']) {
+                $state='fault';$evidence=$completion+$spec['interval']+$spec['grace'];$reason=$name==='analytics-batch'?'No recent scheduled completion':'No recent successful scheduled completion';
             }
             elseif (in_array($last['outcome'],['partial','busy','skipped'],true)&&$spec['interval']!==null
-                &&($r['last_success']??null)===null&&$now>$taskEnabledAt+$spec['interval']+$spec['grace']) {
+                &&$completion===null&&$now>$taskEnabledAt+$spec['interval']+$spec['grace']) {
                 $state='fault';$evidence=$taskEnabledAt+$spec['interval']+$spec['grace'];$reason='No successful scheduled completion recorded since activation';
             }
             // Partial, busy, skipped, disabled: daily report unless overdue.
@@ -149,6 +154,20 @@ function notification_collect(array $settings,int $now,string $private): array {
         try {$out+=notification_task_observations(job_local_status($now),$now,$settings['enabled_at']);}
         catch (\Throwable $e) {} // no false recovery or invented task status
     }
+    try {
+        require_once __DIR__.'/AnalyticsScheduler.php';
+        require_once __DIR__.'/AnalyticsClarity.php';
+        $sources=analytics_schedule_config($private.'/analytics-schedule.json');
+        if ($sources) {
+            $providerHealth=analytics_health_read($private,$now);
+            if ($providerHealth!==null) {
+                // Filter out disabled reports without inventing recoveries.
+                $current=analytics_health_prepare($providerHealth,$sources,clarity_enabled($private),$now);
+                $providerHealth['streams']=array_intersect_key($providerHealth['streams'],$current['streams']);
+                $out+=analytics_health_observations($providerHealth,$now,$settings['enabled_at']);
+            }
+        }
+    } catch (\Throwable $e) {} // missing evidence never clears a provider incident
     try {
         $journal=technical_file_rows($private,'owner',$now,2);
         $out+=notification_application_observations($journal['rows'],$settings['enabled_at'],$now);
@@ -319,3 +338,4 @@ function notification_tick(string $private,array $rawSettings,array $mailConfig,
     } catch (\Throwable $e) {return ['status'=>'internal','count'=>0];}
     finally {flock($lock,LOCK_UN);fclose($lock);}
 }
+

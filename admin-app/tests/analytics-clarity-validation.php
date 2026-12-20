@@ -30,10 +30,12 @@ try {
     $now=time();
     check_clarity(clarity_collect($root,$now,$http,static fn()=>true)['status']==='disabled'&&$calls===0,'disabled');
     file_put_contents($root.'/clarity-token.txt','abc.def.ghi');
-    check_clarity(clarity_collect($root,$now,$http,static fn()=>true)['data']===3&&$calls===3,'three scopes');
-    check_clarity(clarity_collect($root,$now,$http,static fn()=>true)['data']===0&&$calls===3,'quota');
-    $failed=clarity_collect($root,$now+43200,static function(){throw new AnalyticsRemoteError('http_429');},static fn()=>true);
+    $observed=[];$observe=static function($scope,$status,$error) use (&$observed): void {$observed[]=[$scope,$status,$error];};
+    check_clarity(clarity_collect($root,$now,$http,static fn()=>true,$observe)['data']===3&&$calls===3&&count($observed)===3,'three scopes observed');
+    check_clarity(clarity_collect($root,$now,$http,static fn()=>true,$observe)['data']===0&&$calls===3&&count($observed)===3,'quota skip cannot create success evidence');
+    $failed=clarity_collect($root,$now+43200,static function(){throw new AnalyticsRemoteError('http_429');},static fn()=>true,$observe);
     check_clarity($failed['failed']===1&&count(clarity_history($root,'overall'))===2,'failed snapshot preserves history');
+    check_clarity(count($observed)===4&&$observed[3]===['overall','failed','http_429'],'failure reports exact scope and safe error; deferred scopes not observed');
 } finally {
     foreach (glob($root.'/clarity-snapshots/*')?:[] as $f) unlink($f);
     if (is_dir($root.'/clarity-snapshots')) rmdir($root.'/clarity-snapshots');
@@ -41,3 +43,4 @@ try {
     rmdir($root);
 }
 echo "Clarity validation passed.\n";
+
