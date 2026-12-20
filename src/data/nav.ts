@@ -256,6 +256,7 @@ export const allNavGroups: NavGroup[] = [
         childrenLabel: "Getting around guides",
         children: [
           travelTips.gettingAround,
+          { label: "Shabbat in Israel", to: travelGuidePaths.shabbatIsrael },
           { label: "Getting around Tel Aviv", to: travelGuidePaths.telAviv },
           { label: "Getting around Jerusalem", to: travelGuidePaths.jerusalemTransport },
           { label: "Getting around Haifa", to: travelGuidePaths.haifaTransport },

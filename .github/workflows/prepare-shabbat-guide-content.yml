@@ -1,0 +1,76 @@
+name: Prepare Shabbat guide content
+on:
+  push:
+    branches: [content/shabbat-in-israel]
+    paths: ['.github/workflows/prepare-shabbat-guide-content.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Generate page-specific tour search links
+        env:
+          TRAVELPAYOUTS_API_TOKEN: ${{ secrets.TRAVELPAYOUTS_API_TOKEN }}
+        run: |
+          cat > /tmp/shabbat-tour-links.mjs <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const targets = [{"id":"shabbat-israel-day-trips-gyg","partnerId":"getyourguide","providerName":"GetYourGuide","url":"https://www.getyourguide.com/israel-l169033/day-trips-tc172/","sub_id":"shabbat_israel_day_trips_gyg"},{"id":"shabbat-israel-day-trips-viator","partnerId":"viator","providerName":"Viator","url":"https://www.viator.com/Israel-tours/Day-Trips-and-Excursions/d919-g5","sub_id":"shabbat_israel_day_trips_viator"}];
+          const token = process.env.TRAVELPAYOUTS_API_TOKEN;
+          if (!token) {
+            console.log('Travelpayouts link generation unavailable; retaining verified provider destinations.');
+            process.exit(0);
+          }
+          const rows = [];
+          for (const target of targets) {
+            try {
+              const response = await fetch('https://api.travelpayouts.com/links/v1/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Access-Token': token },
+                body: JSON.stringify({ trs: 406243, marker: 622032, shorten: true, links: [{url: target.url, sub_id: target.sub_id}] }),
+                redirect: 'error',
+                signal: AbortSignal.timeout(25000),
+              });
+              if (!response.ok) { console.log(target.id + ': HTTP ' + response.status); continue; }
+              const payload = await response.json();
+              const entry = payload?.result?.links?.find(x => x.url === target.url);
+              if (payload.code !== 'success' || entry?.code !== 'success' || typeof entry.partner_url !== 'string') continue;
+              const result = new URL(entry.partner_url);
+              if (result.protocol !== 'https:' || result.username || result.password || !['viator.tpk.lv','getyourguide.tpk.lv','viator.tpm.li','getyourguide.tpm.li','tp.st','viator.tp.st','getyourguide.tp.st'].includes(result.hostname)) continue;
+              rows.push('  ' + JSON.stringify(target.id) + ': { trackingUrl: ' + JSON.stringify(result.toString()) + ' },');
+              console.log(target.id + ': generated');
+            } catch (error) { console.log(target.id + ': generation unavailable'); }
+          }
+          if (rows.length) {
+            const file = 'src/data/registry.ts';
+            const anchor = 'export const affiliateConfig: Record<string, { trackingUrl: string } | undefined> = {';
+            const source = readFileSync(file, 'utf8');
+            if (!source.includes(anchor)) throw Error('Affiliate registry anchor missing');
+            writeFileSync(file, source.replace(anchor, anchor + '\n' + rows.join('\n')));
+          }
+          console.log('Tracked destination links generated: ' + rows.length + '/' + targets.length);
+          
+          JS
+          node /tmp/shabbat-tour-links.mjs
+      - name: Install locked dependencies
+        run: bash scripts/install-ci-dependencies.sh
+      - name: Format changed authored source
+        run: bun x prettier --write src/data/shabbatIsraelGuide.ts src/routes/travel-blog.shabbat-in-israel.tsx src/route-heads/travel-blog.shabbat-in-israel.head.tsx src/data/travel-guide-paths.ts src/data/travelGuides.ts src/components/IsraelHolidayVisitorGuide.tsx src/data/nav.ts src/data/travel-blog-card-order.ts src/data/travel-blog-card-order.test.ts src/data/content-dates.json src/data/registry.ts src/lib/stage5-photo-variants.ts src/lib/guide-contact.ts src/components/TravelGuide.tsx src/data/shabbatIsraelGuide.test.ts
+      - name: Commit prepared content to feature branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/content/shabbat-in-israel'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/shabbatIsraelGuide.ts src/routes/travel-blog.shabbat-in-israel.tsx src/route-heads/travel-blog.shabbat-in-israel.head.tsx src/data/travel-guide-paths.ts src/data/travelGuides.ts src/components/IsraelHolidayVisitorGuide.tsx src/data/nav.ts src/data/travel-blog-card-order.ts src/data/travel-blog-card-order.test.ts src/data/content-dates.json src/data/registry.ts src/lib/stage5-photo-variants.ts src/lib/guide-contact.ts src/components/TravelGuide.tsx src/data/shabbatIsraelGuide.test.ts
+          git diff --cached --quiet && exit 0
+          git commit -m "Format Shabbat guide and apply verified tour search links"
+          git push origin HEAD:refs/heads/content/shabbat-in-israel

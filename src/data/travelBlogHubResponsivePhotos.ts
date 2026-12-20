@@ -79,6 +79,7 @@ import photo74 from "@/assets/travel-blog-hub/hotel-room-54b1cef076-360.webp";
 import photo75 from "@/assets/home/road-trip.webp";
 
 export const travelBlogHubImageSets: Record<string, string> = {
+  ["/images/shabbat-in-israel/mahane-yehuda-shabbat.webp"]: "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w",
   ["/images/eilat-stays/marina-overview.webp"]: [photo0 + " 420w", "/images/eilat-stays/marina-overview.webp" + " 755w"].join(", "),
   ["/images/holiday-guide/israel-calendar-of-events.webp"]: ["/images/holiday-guide/israel-calendar-of-events.webp" + " 720w"].join(", "),
   ["/images/home/transfer-tel-aviv-beach-skyline.webp"]: [photo1 + " 420w", "/images/home/transfer-tel-aviv-beach-skyline.webp" + " 755w"].join(", "),

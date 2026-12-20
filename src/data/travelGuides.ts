@@ -38,6 +38,7 @@ import { journeyDestinationGuides } from "@/data/guideJourneys2026";
 import { taxiGuideCluster } from "@/data/taxiGuideCluster";
 import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
+import { shabbatIsraelGuide } from "@/data/shabbatIsraelGuide";
 import { telAvivBethlehemGuide } from "@/data/telAvivBethlehemGuide";
 import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
@@ -2392,10 +2393,32 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   },
   jerusalemTransport: jerusalemTransportGuide,
   haifaTransport: haifaTransportGuide,
+  shabbatIsrael: shabbatIsraelGuide,
   telAvivDeadSea: telAvivDeadSeaGuide,
   telAvivBethlehem: telAvivBethlehemGuide,
   ...taxiGuideCluster,
 };
+
+// Complement existing transport guides with the broader Shabbat planning guide.
+for (const [guideId, sectionId] of [
+  ["shabbat", "shabbat-hours"],
+  ["israel", "weekends"],
+  ["telAviv", "shabbat"],
+  ["jerusalemTransport", "shabbat"],
+  ["haifaTransport", "shabbat"],
+] as const) {
+  const section = travelGuides[guideId].sections.find((item) => item.id === sectionId);
+  if (section) {
+    section.paragraphs = [
+      ...section.paragraphs,
+      "For city-by-city advice, holiday travel and opening hours, see my Shabbat in Israel guide.",
+    ];
+    section.inlineLinks = [
+      ...(section.inlineLinks ?? []),
+      { text: "Shabbat in Israel guide", to: travelGuidePaths.shabbatIsrael },
+    ];
+  }
+}
 
 // Enrich the already-migrated Jerusalem pages while retaining their full sections.
 applyJerusalemGuideEditorial(travelGuides);

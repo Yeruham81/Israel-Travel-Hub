@@ -160,6 +160,7 @@ function sourcesFor(guide: TravelGuide) {
 
 function guideContactKind(guide: TravelGuide): GuideContactKind {
   if (guide.id === "shabbat") return "shabbat";
+  if (guide.id === "shabbatIsrael") return "shabbat-travel";
   if (guide.id === "sherut") return "sherut";
   if (["arrival", "airportTaxis"].includes(guide.id)) return "airport";
   if (guide.id === "esim") return "connectivity";
@@ -209,7 +210,11 @@ export function travelGuideMeta(id: TravelGuideId) {
     : { name: "Travel guides", path: "/travel-blog/" };
   const meta = pageMeta({
     title:
-      id === "shabbat" ? "Ben Gurion Airport on Shabbat: Bus 711, Taxis & Trains" : guide.title,
+      id === "shabbat"
+        ? "Ben Gurion Airport on Shabbat: Bus 711, Taxis & Trains"
+        : id === "shabbatIsrael"
+          ? "Shabbat in Israel: Transport, Taxis & What’s Open"
+          : guide.title,
     description: guide.description,
     path,
     type: "article",
@@ -264,7 +269,7 @@ function GuideSectionPhoto({ photo }: { photo: GuidePhoto }) {
 /** Show links beside time-sensitive claims without repeating every reference
  * under each Shabbat paragraph; all cited sources remain in the source list. */
 function showSectionReferences(guideId: TravelGuideId, sectionId: string) {
-  if (guideId === "shabbat" || guideId === "uber" || guideId === "sherut") return false; // A single compact source list follows the contact form.
+  if (guideId === "shabbat" || guideId === "shabbatIsrael" || guideId === "uber" || guideId === "sherut") return false; // A single compact source list follows the contact form.
   if (guideId === "taxis") return ["fares", "airport", "sherut", "safety"].includes(sectionId);
   if (guideId === "airportTaxis") return false; // Highlighted official links and consolidated sources replace repetitive footnotes.
   if (guideId === "esim") return false; // Provider names link directly to the offers; do not repeat references.
@@ -999,7 +1004,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         )}
         <OnThisPage
           sections={
-            id === "telAvivDeadSea"
+            id === "shabbatIsrael"
+              ? [...guide.sections.map((section) => [section.id, section.title] as const), ["checklist", "Checklist"], ["faq", "FAQ"], ["contact", "Contact me"]]
+              : id === "telAvivDeadSea"
               ? [
                   ["at-a-glance", "Compare options"],
                   ["destinations", "Destinations & times"],
@@ -1227,7 +1234,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             </div>
           </section>
         )}
-        {id !== "esim" && (
+        {id !== "esim" && id !== "shabbatIsrael" && (
           <section id="at-a-glance" aria-labelledby="comparison-h" className="mt-10 scroll-mt-24">
             <h2 id="comparison-h" className="text-3xl">
               {guide.comparison.caption}
@@ -1513,6 +1520,17 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                         ))}
                       </ul>
                     )}
+                    {id === "shabbatIsrael" && sub.id === "organized-tours" && (
+                      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                        {providers.map((provider) => (
+                          <li key={provider.id}>
+                            <ProviderNameLink link={provider} pageId="guide-shabbat-israel">
+                              {provider.ctaLabel}
+                            </ProviderNameLink>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {sub.externalLinks
                       ?.filter(
                         (link) =>
@@ -1715,6 +1733,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "taxis" &&
           id !== "arrival" &&
           id !== "shabbat" &&
+          id !== "shabbatIsrael" &&
           id !== "uber" &&
           id !== "sherut" && <SourceList ids={sourcesFor(guide)} />}
         {!isJerusalemCluster && id !== "shabbat" && (
@@ -1726,6 +1745,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "telAviv" ||
               id === "jerusalemTransport" ||
               id === "haifaTransport" ||
+              id === "shabbatIsrael" ||
               id === "telAvivDeadSea" ||
               id === "telAvivBethlehem" ||
               id === "esim" ||
@@ -1737,6 +1757,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "telAviv" ||
               id === "jerusalemTransport" ||
               id === "haifaTransport" ||
+              id === "shabbatIsrael" ||
               id === "telAvivDeadSea" ||
               id === "telAvivBethlehem" ||
               id === "esim" ||
@@ -1772,6 +1793,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "telAviv" &&
           id !== "jerusalemTransport" &&
           id !== "haifaTransport" &&
+          id !== "shabbatIsrael" &&
           id !== "telAvivDeadSea" &&
           id !== "telAvivBethlehem" && (
             <RelatedLinks title="Plan the next part of your trip" items={guide.services} />
@@ -1827,6 +1849,19 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               description: item.note ?? "",
               to: item.to,
               icon: [BedDouble, MapPinned, Landmark, BookOpen, Plane, CarFront][index] ?? BookOpen,
+            }))}
+          />
+        )}
+        {id === "shabbatIsrael" && (
+          <IconTripPlanningLinks
+            title="Plan the next part of your trip"
+            id="shabbat-israel-trip-planning"
+            className="mt-12"
+            items={guide.services.map((item, index) => ({
+              title: item.label,
+              description: item.note ?? "",
+              to: item.to,
+              icon: [Plane, Car, MapPinned, CarFront, BedDouble, BookOpen][index] ?? BookOpen,
             }))}
           />
         )}
@@ -2100,6 +2135,14 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           <SourceList
             ids={sourcesFor(guide)}
             intro="Official entry, airport, customs, baggage and transport information for planning your arrival."
+          />
+        )}
+        {id === "shabbatIsrael" && (
+          <SourceList
+            ids={sourcesFor(guide)}
+            intro="Official transportation, attraction and holiday information."
+            compact
+            linksOnly
           />
         )}
         {id === "shabbat" && (
