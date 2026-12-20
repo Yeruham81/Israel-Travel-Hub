@@ -381,6 +381,7 @@ describe("shared sidebar navigation", () => {
         .map((link) => [link.textContent, link.getAttribute("href")]),
     ).toEqual([
       ["Getting around Israel", "/travel-blog/getting-around-israel/"],
+      ["Shabbat in Israel", "/travel-blog/shabbat-in-israel/"],
       ["Getting around Tel Aviv", "/travel-blog/getting-around-tel-aviv/"],
       ["Getting around Jerusalem", "/travel-blog/getting-around-jerusalem/"],
       ["Getting around Haifa", "/travel-blog/getting-around-haifa/"],

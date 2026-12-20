@@ -472,7 +472,11 @@ export function IsraelHolidayVisitorGuidePage() {
             </div>
             {group.id === "weekly" && (
               <p className="mt-4 text-sm leading-relaxed">
-                For airport arrivals over the weekend, read my{" "}
+                For transport and opening hours throughout the country, see my{" "}
+                <Link to="/travel-blog/shabbat-in-israel/" className={linkStyle}>
+                  Shabbat in Israel guide
+                </Link>
+                . For airport arrivals over the weekend, read my{" "}
                 <Link to="/travel-blog/from-ben-gurion-airport-on-shabbat/" className={linkStyle}>
                   Shabbat airport transport guide
                 </Link>

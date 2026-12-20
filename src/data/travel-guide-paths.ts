@@ -28,6 +28,7 @@ export const travelGuidePaths = {
   taxiFares: "/travel-blog/taxi-fares-in-israel/",
   airportTaxis: "/travel-blog/ben-gurion-airport-taxis/",
   shabbat: "/travel-blog/from-ben-gurion-airport-on-shabbat/",
+  shabbatIsrael: "/travel-blog/shabbat-in-israel/",
   travelTips: "/travel-blog/israel-travel-tips/",
   jerusalem: "/travel-blog/jerusalem-travel-guide/",
   jerusalemDeadSea: "/travel-blog/jerusalem-to-the-dead-sea/",

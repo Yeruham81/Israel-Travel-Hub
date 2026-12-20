@@ -5,6 +5,7 @@ export type GuideContactKind =
   | "transport"
   | "airport"
   | "shabbat"
+  | "shabbat-travel"
   | "sherut"
   | "attraction"
   | "itinerary"
@@ -36,6 +37,15 @@ export function guideContactCopy(
         introduction:
           "Tell me your flight details, destination, travel date, passengers and luggage. I'll reply personally about arranging your private pickup.",
         placeholder: "Flight details, destination, date, passengers and luggage…",
+      };
+    case "shabbat-travel":
+      return {
+        ...base,
+        eyebrow: "Contact me",
+        heading: "Need Transportation on Shabbat?",
+        introduction:
+          "Tell me your travel dates, pickup location, destination and passenger count. I'll reply personally with options for a private transfer or sightseeing trip and a personalized quote.",
+        placeholder: "Travel date, pickup location, destination and passengers…",
       };
     case "shabbat":
       return {

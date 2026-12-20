@@ -720,6 +720,13 @@
     "publicationSource": "owner-supplied-wordpress-rest-export",
     "lastReviewedAt": "2026-12-17"
   },
+  "/travel-blog/shabbat-in-israel/": {
+    "publishedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "origin": "new",
+    "publicationSource": "owner-confirmed-publication-cohort-and-github-merge",
+    "lastReviewedAt": "2026-12-20"
+  },
   "/travel-blog/getting-around-haifa/": {
     "publishedAt": "2026-12-17",
     "updatedAt": "2026-12-17",

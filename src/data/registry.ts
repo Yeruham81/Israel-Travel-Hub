@@ -139,6 +139,118 @@ export const TRAVEL_GUIDE_CHECK_DATE: ISODate = "2026-10-17";
 export const SHORE_EXCURSION_CHECK_DATE: ISODate = "2026-10-21";
 
 const travelGuideSources: SourceReference[] = [
+  {
+    id: "guide-shabbat-tourism-transport",
+    title: "Shabbat and the Israeli working week",
+    publisher: "Tel Aviv-Yafo Municipality",
+    url: "https://www.tel-aviv.gov.il/en/WorkAndStudy/Pages/BusinessCultureinIsrael.aspx",
+    checkedAt: "2026-12-20",
+    note: "English overview of the Israeli working week, Shabbat and weekend transport interruptions.",
+  },
+  {
+    id: "guide-shabbat-times",
+    title: "Shabbat calendar by city",
+    publisher: "Hebcal",
+    url: "https://www.hebcal.com/shabbat?city=IL-Jerusalem",
+    checkedAt: "2026-12-20",
+    note: "City-specific candle-lighting and Havdalah times, with an annual calendar option.",
+  },
+  {
+    id: "guide-shabbat-flight-board",
+    title: "Ben Gurion Airport flight board",
+    publisher: "Israel Airports Authority",
+    url: "https://www.iaa.gov.il/en/airports/ben-gurion/flight-board",
+    checkedAt: "2026-12-20",
+    note: "Official arrival and departure information; confirm schedules with the airline.",
+  },
+  {
+    id: "guide-shabbat-banking",
+    title: "Banking office opening days",
+    publisher: "Bank of Israel",
+    url: "https://www.boi.org.il/media/dezcy213/401_et.pdf",
+    checkedAt: "2026-12-20",
+    note: "Official banking office opening-day rules.",
+  },
+  {
+    id: "guide-shabbat-emergency",
+    title: "Emergency information for tourists in Israel",
+    publisher: "Israel Ministry of Tourism",
+    url: "https://www.gov.il/BlobFolder/generalpage/emergency-information-for-tourists-in-israel/en/emergency-information-for-tourists-in-israel-new.pdf",
+    checkedAt: "2026-12-20",
+    note: "Official emergency contact numbers and tourist assistance.",
+  },
+  {
+    id: "guide-shabbat-independence-day",
+    title: "Memorial Day and Independence Day transport updates",
+    publisher: "Moovit",
+    url: "https://updates.moovit.com/atzmaut-zicaron-2026-eng/?filter=en",
+    checkedAt: "2026-12-20",
+    note: "Example of modified transport schedules for national events in 2026; verify the dates of future travel.",
+  },
+  {
+    id: "guide-shabbat-route-planner",
+    title: "Public transport journey planner",
+    publisher: "National Public Transportation Authority",
+    url: "https://bus.gov.il/en/home",
+    checkedAt: "2026-12-20",
+    note: "Check date-specific timetables, departures and arrivals.",
+  },
+  {
+    id: "guide-shabbat-east-jerusalem",
+    title: "Mount of Olives bus route 275 schedule",
+    publisher: "Mount of Olives Bus Company",
+    url: "https://mountofolivesbus.com/he/%D7%9C%D7%95%D7%97-%D7%96%D7%9E%D7%A0%D7%99%D7%9D-275/",
+    checkedAt: "2026-12-20",
+    note: "Operator timetable includes Saturday departures.",
+  },
+  {
+    id: "guide-shabbat-national-parks",
+    title: "National parks and nature reserves",
+    publisher: "Israel Nature and Parks Authority",
+    url: "https://en.parks.org.il/",
+    checkedAt: "2026-12-20",
+    note: "Official visitor information, opening hours, closures and reservations.",
+  },
+  {
+    id: "guide-shabbat-pharmacies",
+    title: "On-duty pharmacy schedules",
+    publisher: "Tel Aviv-Yafo Municipality",
+    url: "https://www.tel-aviv.gov.il/Residents/HealthAndSocial/Pages/Pharmacies.aspx",
+    checkedAt: "2026-12-20",
+    note: "Municipal information on open pharmacies and duty arrangements.",
+  },
+  {
+    id: "guide-shabbat-jewish-holidays",
+    title: "Employment guide: weekly rest and holiday days",
+    publisher: "Government of Israel",
+    url: "https://www.gov.il/BlobFolder/generalpage/employment_guides/en/employment_en.pdf",
+    checkedAt: "2026-12-20",
+    note: "Official list of Jewish holidays and intermediate festival days.",
+  },
+  {
+    id: "guide-shabbat-rail-holidays",
+    title: "Train schedules on holidays and special dates",
+    publisher: "Israel Railways",
+    url: "https://rail.co.il/?lan=he&page=holidays-information",
+    checkedAt: "2026-12-20",
+    note: "Operator guidance on holiday eves and restarting service.",
+  },
+  {
+    id: "guide-shabbat-yom-kippur",
+    title: "Safe Yom Kippur",
+    publisher: "Israel Ministry of Health",
+    url: "https://me.health.gov.il/en/parenting/raising-children/safe-environment/safety-during-the-holidays/safety-during-yom-kippur/",
+    checkedAt: "2026-12-20",
+    note: "Explains the convention of avoiding motorized travel and pedestrian/cyclist activity.",
+  },
+  {
+    id: "guide-shabbat-aviation",
+    title: "Aeronautical information publication: special-day restrictions",
+    publisher: "Civil Aviation Authority of Israel",
+    url: "https://www.gov.il/BlobFolder/guide/aip/he/%D7%90%27-01.pdf",
+    checkedAt: "2026-12-20",
+    note: "Official airspace closure guidance for Yom Kippur.",
+  },
   ...(
     [
       [
@@ -646,8 +758,8 @@ const travelGuideSources: SourceReference[] = [
     title: "Na'im Busofash network timetable and route map",
     publisher: "Na'im Busofash official service",
     url: "https://busofash.co.il/",
-    checkedAt: "2026-11-12",
-    note: "Official service lists 17 lines and standard Friday 16:30–02:00 / Saturday 09:00–17:30 hours; route maps, accessibility coordination and holiday timetables require current verification.",
+    checkedAt: "2026-12-20",
+    note: "Official service lists typical Friday 16:30–02:00 and Saturday 09:00–17:30 operation and accessible pickup by prior arrangement; check the route map and date-specific schedules.",
   },
   {
     id: "guide-weekend-network",
@@ -4551,6 +4663,8 @@ export const AIRALO_MENA_AFFILIATE_URL =
   "https://tp.media/r?marker=622032&trs=406243&p=8310&u=https%3A%2F%2Fwww.airalo.com%2Fmiddle-east-and-north-africa-esim%2Fmena-30days-5gb&campaign_id=541";
 
 export const affiliateConfig: Record<string, { trackingUrl: string } | undefined> = {
+  "shabbat-israel-day-trips-gyg": { trackingUrl: "https://getyourguide.tpk.lv/oJlTYNyo" },
+  "shabbat-israel-day-trips-viator": { trackingUrl: "https://viator.tpk.lv/b3HynOy7" },
   "hotel-dan-eilat-expedia": { trackingUrl: "https://expedia.tpk.lv/vXEqswIx" },
   "hotel-royal-beach-eilat-expedia": { trackingUrl: "https://expedia.tpk.lv/KxTLNyyy" },
   "hotel-herods-palace-eilat-expedia": { trackingUrl: "https://expedia.tpk.lv/LAEP4Kkq" },
@@ -6592,6 +6706,38 @@ const moshe = {
 };
 
 export const providerLinks: ProviderLink[] = [
+  {
+    id: "shabbat-israel-day-trips-gyg",
+    pageIds: ["guide-shabbat-israel"],
+    providerName: "GetYourGuide",
+    partnerId: "getyourguide",
+    relationship: "booking_platform",
+    mode: "provider_redirect",
+    title: "Day Trips in Israel",
+    summary: "Compare departure cities, dates and tours with transportation.",
+    ctaLabel: "Search Day Trips on GetYourGuide",
+    url:
+      affiliateConfig["shabbat-israel-day-trips-gyg"]?.trackingUrl ??
+      "https://www.getyourguide.com/israel-l169033/day-trips-tc172/",
+    isAffiliate: Boolean(affiliateConfig["shabbat-israel-day-trips-gyg"]?.trackingUrl),
+    confirm: ["Travel date and pickup location", "Included transport and operating hours"],
+  },
+  {
+    id: "shabbat-israel-day-trips-viator",
+    pageIds: ["guide-shabbat-israel"],
+    providerName: "Viator",
+    partnerId: "viator",
+    relationship: "booking_platform",
+    mode: "provider_redirect",
+    title: "Day Trips in Israel",
+    summary: "Compare departure cities, dates and tours with transportation.",
+    ctaLabel: "Search Day Trips on Viator",
+    url:
+      affiliateConfig["shabbat-israel-day-trips-viator"]?.trackingUrl ??
+      "https://www.viator.com/Israel-tours/Day-Trips-and-Excursions/d919-g5",
+    isAffiliate: Boolean(affiliateConfig["shabbat-israel-day-trips-viator"]?.trackingUrl),
+    confirm: ["Travel date and pickup location", "Included transport and operating hours"],
+  },
   ...tourBookingOffers.map((offer): ProviderLink => {
     const product = tourProducts.find((tour) => tour.id === offer.productId)!;
     const partner = partners.find((partner) => partner.id === offer.partnerId)!;
