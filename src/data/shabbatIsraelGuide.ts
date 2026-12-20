@@ -112,8 +112,8 @@ export const shabbatIsraelGuide: TravelGuide = {
           ],
           externalLinks: [
             {
-              label: "National Public Transport Authority Journey Planner",
-              href: "https://route.bus.gov.il/",
+              label: "National Public Transport Authority",
+              href: "https://bus.gov.il/en/home",
             },
           ],
           sourceIds: ["guide-shabbat-tourism-transport", "guide-shabbat-route-planner"],

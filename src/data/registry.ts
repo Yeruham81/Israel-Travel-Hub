@@ -151,7 +151,7 @@ const travelGuideSources: SourceReference[] = [
     id: "guide-shabbat-route-planner",
     title: "Public transport journey planner",
     publisher: "National Public Transportation Authority",
-    url: "https://route.bus.gov.il/",
+    url: "https://bus.gov.il/en/home",
     checkedAt: "2026-12-20",
     note: "Check date-specific timetables, departures and arrivals.",
   },
