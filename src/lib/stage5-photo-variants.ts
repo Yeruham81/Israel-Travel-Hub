@@ -54,7 +54,10 @@ import photo51 from "@/assets/home/hotel-room.webp";
 import photo52 from "@/assets/guides/2026-11/tel-aviv-light-rail.webp";
 import photo53 from "@/assets/guides/2026-11/where-to-stay-jerusalem-drive.webp";
 const responsive = new Map<string, string>([
-  ["/images/shabbat-in-israel/mahane-yehuda-shabbat.webp", "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w"],
+  [
+    "/images/shabbat-in-israel/mahane-yehuda-shabbat.webp",
+    "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w",
+  ],
   [
     photo0,
     "/images/stage5-responsive/jerusalem-old-city-a2980e553a-384.webp 384w, /images/stage5-responsive/jerusalem-old-city-a2980e553a-768.webp 768w" +
