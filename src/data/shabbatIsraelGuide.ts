@@ -88,7 +88,11 @@ export const shabbatIsraelGuide: TravelGuide = {
             ["Petrol stations", "Widely available", "Check individual station services."],
             ["Pharmacies", "Limited", "Find open or on-duty pharmacies."],
             ["Banks and ATMs", "Branches closed", "Use accessible ATMs and digital banking."],
-            ["Post offices and government offices", "Generally closed", "Plan visits for weekdays."],
+            [
+              "Post offices and government offices",
+              "Generally closed",
+              "Plan visits for weekdays.",
+            ],
             [
               "Emergency services",
               "Operational",
