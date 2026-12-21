@@ -62,11 +62,9 @@ export function offersForTour(productId: string, pageId?: string) {
 }
 /** Editorial food additions are featured in the dedicated food catalog; do not silently
  * expand the already-reviewed Jerusalem and Tel Aviv city shortlists.
- * The four previously shared food products retain their city listings.
  */
 const foodOnlyProductIds = new Set([
   "levinsky-market-tasting",
-  "jerusalem-private-market-food",
   "jerusalem-market-food-walk",
   "carmel-market-cooking",
 ]);
@@ -95,12 +93,13 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       "jerusalem-christian-zion",
       "jerusalem-bethlehem-shared",
       "jerusalem-bethlehem-private",
-      "mahane-yehuda-tasting",
-      "jerusalem-beyond-walls",
-      "jerusalem-street-art-walk",
+      "jerusalem-city-market",
+      "jerusalem-private-market-food",
+      "jerusalem-silk-workshop",
       "my-jerusalem-day",
     ];
-    products.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    // This curated list also controls the visible ItemList and source references.
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
   }
   return products;
 }

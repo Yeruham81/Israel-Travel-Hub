@@ -2155,6 +2155,52 @@ export const tourProducts: TourProduct[] = [
     price: ownerDayTripRate(2900, "owner-galilee-jerusalem"),
   },
   {
+    id: "jerusalem-city-market",
+    status: "published",
+    operatorId: "tourist-israel",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["heritage"],
+    title: "Jerusalem Old City, Neighborhoods and Market",
+    summary:
+      "Walk from the Old City into modern Jerusalem via Jaffa Street and Davidka Square. The market stop changes on Shabbat and holidays.",
+    duration: "10 hrs",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Guided group tour",
+    pickup: "Confirm the meeting point in Jerusalem",
+    inclusions: "Guided sightseeing. Check the itinerary for your date.",
+    rating: {
+      ...jerusalemListings["jerusalem-city-market"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-city-market"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-silk-workshop",
+    status: "published",
+    operatorId: "avigael-creation",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["art"],
+    title: "Private Silk Painting Workshop in Jerusalem",
+    summary:
+      "Paint a silk wall hanging in a private studio session with a Jerusalem artist and take your finished piece home.",
+    duration: "1.5 hrs",
+    durationMinutes: 90,
+    length: "short",
+    format: "private",
+    formatLabel: "Private art workshop",
+    pickup: "Confirm the meeting point in Jerusalem",
+    inclusions: "Silk painting instruction",
+    rating: {
+      ...jerusalemListings["jerusalem-silk-workshop"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-silk-workshop"].sourceUrl,
+    },
+  },
+  {
     id: "jerusalem-full-local",
     status: "published",
     operatorId: "bein-harim",
@@ -3608,7 +3654,7 @@ export const tourProducts: TourProduct[] = [
     title: "Private Jerusalem culinary market walk",
     summary:
       "Discover Jerusalem's market flavours and culinary traditions with a guide for your own group.",
-    duration: "About 2–2½ hours",
+    duration: "2–2.5 hrs",
     durationMinutes: 150,
     length: "short",
     format: "private",
@@ -3616,6 +3662,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Jerusalem market-area meeting point; confirm the Mulberry Garden address",
     inclusions: "Private culinary guiding and listed tastings; check the meal option",
     note: "Confirm dietary substitutions, meeting location and whether the selected option includes a meal.",
+    rating: {
+      ...jerusalemListings["jerusalem-private-market-food"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-private-market-food"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-market-food-walk",
@@ -3773,6 +3824,16 @@ export const tourProducts: TourProduct[] = [
 /** Separate offer identities allow another booking channel without duplicating a tour. */
 export const tourBookingOffers: TourBookingOffer[] = (
   [
+    [
+      "jerusalem-city-market",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Best-of-Jerusalem-Tour-in-a-Day-From-Jerusalem/d921-26254P67",
+    ],
+    [
+      "jerusalem-silk-workshop",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Private-Silk-Painting-Workshop-in-Jerusalem-Wall-Hanging/d921-328751P2",
+    ],
     [
       "jerusalem-full-local",
       "viator",
@@ -4799,6 +4860,7 @@ const sourceCatalog: SourceReference[] = [
 ];
 
 export const operators: Operator[] = [
+  { id: "avigael-creation", name: "Avigael Creation", kind: "tour_operator" },
   { id: "israel-in-color", name: "Israel in Color with Dr. David Gurevich", kind: "tour_operator" },
   { id: "grafitiyul", name: "Grafitiyul", kind: "tour_operator" },
   { id: "attractions4us", name: "Attractions4us", kind: "tour_operator" },
@@ -4995,6 +5057,18 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tours-jerusalem-search-viator": {
     trackingUrl:
       "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FJerusalem%2Fd921-ttd&campaign_id=47",
+  },
+  "tour-jerusalem-private-market-food-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Jerusalems-market-Culinary-Tour%2Fd921-268670P2&campaign_id=47",
+  },
+  "tour-jerusalem-city-market-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FBest-of-Jerusalem-Tour-in-a-Day-From-Jerusalem%2Fd921-26254P67&campaign_id=47",
+  },
+  "tour-jerusalem-silk-workshop-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Silk-Painting-Workshop-in-Jerusalem-Wall-Hanging%2Fd921-328751P2&campaign_id=47",
   },
   "tour-jerusalem-full-local-viator@tours-jerusalem": {
     trackingUrl:

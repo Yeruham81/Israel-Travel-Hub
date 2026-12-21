@@ -65,4 +65,22 @@ export const jerusalemListings = {
     rating: { value: 4.3, count: 84 },
     price: { currency: "USD", amount: 50, basis: "per_person" },
   },
+  "jerusalem-private-market-food": {
+    sourceUrl:
+      "https://www.viator.com/tours/Jerusalem/Private-Jerusalems-market-Culinary-Tour/d921-268670P2",
+    rating: { value: 5, count: 12 },
+    price: { currency: "USD", amount: 225, basis: "per_person" },
+  },
+  "jerusalem-city-market": {
+    sourceUrl:
+      "https://www.viator.com/tours/Jerusalem/Best-of-Jerusalem-Tour-in-a-Day-From-Jerusalem/d921-26254P67",
+    rating: { value: 4.8, count: 24 },
+    price: { currency: "USD", amount: 69, basis: "per_person" },
+  },
+  "jerusalem-silk-workshop": {
+    sourceUrl:
+      "https://www.viator.com/tours/Jerusalem/Private-Silk-Painting-Workshop-in-Jerusalem-Wall-Hanging/d921-328751P2",
+    rating: { value: 4.9, count: 16 },
+    price: { currency: "USD", amount: 80, basis: "per_person" },
+  },
 } as const;

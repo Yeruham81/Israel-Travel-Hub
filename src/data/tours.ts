@@ -118,6 +118,14 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     alt: "Archaeological remains and the ancient synagogue at Capernaum beside the Sea of Galilee",
     sourceUrl: "",
   },
+  "jerusalem-city-market": {
+    src: jerusalemDowntown,
+    alt: "Pedestrian street in downtown Jerusalem",
+  },
+  "jerusalem-silk-workshop": {
+    src: "/images/jerusalem/hutzot-hayotzer.webp",
+    alt: "Jerusalem artists’ quarter, illustrating local arts and crafts",
+  },
   "jerusalem-full-local": {
     src: "/images/attractions/jerusalem.webp",
     alt: "Old City skyline across the valley",

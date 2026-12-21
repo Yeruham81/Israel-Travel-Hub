@@ -249,6 +249,9 @@ export function ExternalTourCard({
         }
         omitMissingDetails={pageId !== "tours-jerusalem"}
         titleCaseAction={pageId === "tours-jerusalem"}
+        note={
+          tour.id === "jerusalem-private-market-food" ? "Price varies by group size." : undefined
+        }
         newActivity={tour.id === "jerusalem-bethlehem-private"}
         rating={tour.rating && { value: tour.rating.value, count: tour.rating.count }}
         price={
@@ -314,7 +317,7 @@ export function TourCatalog({
       { label: "Jerusalem & Bethlehem", search: { destination: "bethlehem" } },
       { label: "History & heritage", search: { tag: "heritage" } },
       { label: "Food & markets", search: { tag: "food" } },
-      { label: "Art & architecture", search: { tag: "art" } },
+      { label: "Art workshop", search: { tag: "art" } },
     ],
     "tel-aviv-jaffa": [
       { label: "Old Jaffa", search: { q: "Old Jaffa" } },

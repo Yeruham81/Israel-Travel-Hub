@@ -95,7 +95,15 @@ describe("shared ordinary tour catalog", () => {
     expect(screen.queryByTestId("tour-companion-card")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
+    const cards = screen.getAllByTestId("tour-card");
+    expect(cards).toHaveLength(12);
+    expect(screen.getByText("12 experiences")).toBeInTheDocument();
+    for (const card of cards) {
+      expect(card.textContent).toMatch(/US\$[0-9]/);
+      expect(card.textContent).toMatch(/hrs?/);
+      expect(card.textContent).toMatch(/reviews|New activity/);
+      expect(card.querySelector("img")).toHaveAttribute("loading", "lazy");
+    }
     expect(screen.queryByTestId("tour-companion-card")).toBeNull();
   });
 
@@ -199,10 +207,7 @@ describe("shared ordinary tour catalog", () => {
     ).toBe(true);
     expect(filterTours("jerusalem", { origin: "eilat" })).toEqual([]);
     const food = filterTours("jerusalem", { tag: "food", length: "short", q: "market" });
-    expect(food.map((tour) => tour.id)).toEqual([
-      "jerusalem-beyond-walls",
-      "mahane-yehuda-tasting",
-    ]);
+    expect(food.map((tour) => tour.id)).toEqual(["jerusalem-private-market-food"]);
     expect(filterTours("tel-aviv-jaffa", { q: "street art" }).map((tour) => tour.id)).toContain(
       "tel-aviv-street-art",
     );
@@ -212,7 +217,7 @@ describe("shared ordinary tour catalog", () => {
       ),
     ).toEqual(["masada-ein-gedi-dead-sea"]);
     const original = [...tourProducts];
-    expect(filterTours("jerusalem", { sort: "duration" })[0]!.id).toBe("jerusalem-street-art-walk");
+    expect(filterTours("jerusalem", { sort: "duration" })[0]!.id).toBe("jerusalem-silk-workshop");
     expect(tourProducts).toEqual(original);
     expect(
       parseTourSearch({
@@ -454,7 +459,9 @@ describe("tours hub and SEO category pages", () => {
         "text/html",
       );
       expect(doc.querySelectorAll("h1"), category.id).toHaveLength(1);
-      expect(doc.querySelector("header time")?.textContent, category.id).toBe("November 2026");
+      expect(doc.querySelector("header time")?.textContent, category.id).toBe(
+        category.id === "jerusalem" ? "December 2026" : "November 2026",
+      );
       expect(doc.querySelector('[data-testid="author-card"]')?.textContent, category.id).toContain(
         "Written by Moshe Barak",
       );
@@ -463,7 +470,10 @@ describe("tours hub and SEO category pages", () => {
           .querySelector('[data-testid="author-card"]')
           ?.closest('[data-testid="guide-hero-layout"]'),
       ).toBeNull();
-      expect(doc.querySelectorAll("#choosing-tour article")).toHaveLength(3);
+      if (category.id === "jerusalem") {
+        expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(7);
+        expect(doc.querySelectorAll("#before-booking a")).toHaveLength(7);
+      } else expect(doc.querySelectorAll("#choosing-tour article")).toHaveLength(3);
       expect(doc.querySelector('[data-testid="tour-companion-card"]')).toBeNull();
       expect(
         doc.querySelectorAll('[data-testid="tour-card"]').length,
@@ -996,25 +1006,28 @@ describe("tours hub and SEO category pages", () => {
     },
   );
 
-  it("filters Jerusalem tours using single-click chips and restores browser history", async () => {
+  it("filters Jerusalem tours using combined filters and restores browser history", async () => {
     const router = await renderPage("/tours/jerusalem/");
     const nav = screen.getByRole("navigation", { name: "Filter Jerusalem tours" });
     fireEvent.click(within(nav).getByRole("button", { name: "From Tel Aviv" }));
     await waitFor(() => expect(router.state.location.search).toEqual({ origin: "tel-aviv" }));
     expect(screen.getAllByTestId("tour-card")).toHaveLength(2);
     fireEvent.click(within(nav).getByRole("button", { name: "Food & markets" }));
-    await waitFor(() => expect(router.state.location.search).toEqual({ tag: "food" }));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(2);
+    await waitFor(() =>
+      expect(router.state.location.search).toEqual({ origin: "tel-aviv", tag: "food" }),
+    );
+    expect(screen.queryAllByTestId("tour-card")).toHaveLength(0);
+    expect(screen.getByTestId("owner-tour-card")).toBeInTheDocument();
     router.history.back();
     await waitFor(() => expect(router.state.location.search).toEqual({ origin: "tel-aviv" }));
     fireEvent.click(within(nav).getByRole("button", { name: "All tours" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
-    fireEvent.click(within(nav).getByRole("button", { name: "Art & architecture" }));
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(12);
+    fireEvent.click(within(nav).getByRole("button", { name: "Art workshop" }));
     await waitFor(() => expect(router.state.location.search).toEqual({ tag: "art" }));
     expect(screen.getByTestId("tour-card")).toHaveAttribute(
       "data-product-id",
-      "jerusalem-street-art-walk",
+      "jerusalem-silk-workshop",
     );
   });
 

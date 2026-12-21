@@ -706,14 +706,15 @@ const comparisons: [string, string, string, TourSearch][] = [
     { length: "full-day", format: "shared" },
   ],
   [
-    "Private guide",
-    "3–10 hrs",
+    "Private experiences",
+    "1.5–10 hrs",
     "A flexible pace in Jerusalem",
     { format: "private", origin: "jerusalem" },
   ],
   ["Christian heritage", "7–8 hrs", "Mount Zion and the Via Dolorosa", { q: "Mount Zion" }],
   ["Jerusalem & Bethlehem", "10 hrs", "Two cities in one day", { destination: "bethlehem" }],
-  ["Market tasting", "3 hrs", "Local dishes and market stalls", { tag: "food" }],
+  ["Market tasting", "2–2.5 hrs", "Local dishes and market stalls", { tag: "food" }],
+  ["Silk painting", "1.5 hrs", "Hands-on art", { tag: "art" }],
 ];
 function JerusalemTourPlanner({ choose }: { choose: (filters: TourSearch) => void }) {
   return (
