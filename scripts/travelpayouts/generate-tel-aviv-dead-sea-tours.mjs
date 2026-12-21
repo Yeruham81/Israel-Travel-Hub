@@ -25,6 +25,11 @@ const targets = [
     sub_id: "tlv_dead_sea_masada_eingedi_gyg",
   },
   {
+    id: "tlv-deadsea-private-viator",
+    url: "https://www.viator.com/tours/Tel-Aviv/PRIVATE-TOUR-TO-MASADA-AND-QUMRAN-THROUGH-THE-JUDEAN-DESERT-AND-ALONG-THE-DEAD-SEA/d920-30489P53",
+    sub_id: "tlv_dead_sea_private_viator",
+  },
+  {
     id: "tlv-deadsea-search-viator",
     url: "https://www.viator.com/searchResults/all?text=Dead%20Sea%20from%20Tel%20Aviv",
     sub_id: "tlv_dead_sea_search_viator",
@@ -43,7 +48,7 @@ for (const item of targets) {
     !["www.viator.com", "www.getyourguide.com"].includes(url.hostname)
   )
     throw new Error("Unsupported provider URL");
-  if (!/^tlv_dead_sea_(beach|masada|masada_eingedi|search)_(viator|gyg)$/.test(item.sub_id))
+  if (!/^tlv_dead_sea_(beach|masada|masada_eingedi|private|search)_(viator|gyg)$/.test(item.sub_id))
     throw new Error("Invalid SubID");
   if (unique.has(item.id) || unique.has(item.sub_id) || unique.has(item.url))
     throw new Error("Duplicate affiliate target");
@@ -53,6 +58,9 @@ if (process.argv.includes("--validate")) {
   console.log("Validated " + targets.length + " booking URLs for " + pageId);
   process.exit(0);
 }
+const selectedTargets = process.argv.includes("--private")
+  ? targets.filter((item) => item.id === "tlv-deadsea-private-viator")
+  : targets;
 const token = process.env.TRAVELPAYOUTS_API_TOKEN;
 if (!token) throw new Error("Missing protected Travelpayouts token");
 
@@ -67,7 +75,7 @@ const response = await fetch("https://api.travelpayouts.com/links/v1/create", {
     trs: projectId,
     marker: partnerId,
     shorten: true,
-    links: targets.map(({ url, sub_id }) => ({ url, sub_id })),
+    links: selectedTargets.map(({ url, sub_id }) => ({ url, sub_id })),
   }),
   signal: AbortSignal.timeout(25000),
   redirect: "error",
@@ -75,9 +83,9 @@ const response = await fetch("https://api.travelpayouts.com/links/v1/create", {
 if (!response.ok) throw new Error("Travelpayouts API HTTP " + response.status);
 const payload = await response.json();
 const returned = payload?.result?.links;
-if (payload?.code !== "success" || !Array.isArray(returned) || returned.length !== targets.length)
+if (payload?.code !== "success" || !Array.isArray(returned) || returned.length !== selectedTargets.length)
   throw new Error("Unexpected API payload");
-const results = targets.map((item, index) => {
+const results = selectedTargets.map((item, index) => {
   const matched = returned.find((x) => x.url === item.url);
   const result = matched || returned[index];
   const raw = result?.partner_url;

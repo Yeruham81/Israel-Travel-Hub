@@ -1,0 +1,39 @@
+name: Generate private Dead Sea Travelpayouts link
+# One-time owner-requested candidate generation on the dedicated automation branch.
+on:
+  push:
+    branches: [automation/tlv-deadsea-private-link-306]
+    paths:
+      - "scripts/travelpayouts/generate-tel-aviv-dead-sea-tours.mjs"
+      - ".github/workflows/travelpayouts-tel-aviv-dead-sea-private-link.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/automation/tlv-deadsea-private-link-306'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate product URL and generator syntax
+        run: |
+          node --check scripts/travelpayouts/generate-tel-aviv-dead-sea-tours.mjs
+          node scripts/travelpayouts/generate-tel-aviv-dead-sea-tours.mjs --validate
+      - name: Generate exact private tour partner link
+        env:
+          TRAVELPAYOUTS_API_TOKEN: ${{ secrets.TRAVELPAYOUTS_API_TOKEN }}
+        run: node scripts/travelpayouts/generate-tel-aviv-dead-sea-tours.mjs --private
+      - name: Preserve verified-format candidate
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-dead-sea-affiliate-candidate
+          path: artifacts/travelpayouts-tel-aviv-dead-sea-tours.json
+          if-no-files-found: warn
+          retention-days: 14
