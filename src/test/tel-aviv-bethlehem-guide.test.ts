@@ -22,6 +22,25 @@ describe("Tel Aviv to Bethlehem guide", () => {
     expect(external.some((link) => link.text === "Jerusalem Yitzhak Navon")).toBe(true);
   });
 
+  it("dates the group estimate and links Rav-Kav only for the Tel Aviv–Jerusalem leg", () => {
+    const guide = travelGuides.telAvivBethlehem;
+    expect(guide.comparison.rows.flat().join(" ")).toContain(
+      "US$700 per group of up to four (as of December 2026)",
+    );
+    const transport = guide.sections.find((section) => section.id === "public-transport");
+    expect(transport?.paragraphs.join(" ")).toContain(
+      "Check local and onward fares and payment methods separately",
+    );
+    expect(transport?.inlineExternalLinks).toContainEqual({
+      text: "Rav-Kav Online",
+      href: "https://ravkavonline.co.il/en/",
+    });
+    const driving = guide.sections.find((section) => section.id === "driving");
+    expect(driving?.paragraphs.join(" ")).toContain(
+      "insurance or roadside assistance may not apply",
+    );
+  });
+
   it("provides the distinct route, six related guides and the essential planning sections", () => {
     const guide = travelGuides.telAvivBethlehem;
     expect(travelGuidePaths.telAvivBethlehem).toBe("/travel-blog/tel-aviv-to-bethlehem/");

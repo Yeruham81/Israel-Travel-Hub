@@ -1198,6 +1198,11 @@ describe("migrated practical guides", () => {
       "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20Tel%20Aviv%20Israel",
     );
     expect(bus).toHaveTextContent("₪19");
+    expect(within(bus).getByRole("link", { name: /Rav-Kav Online/i })).toHaveAttribute(
+      "href",
+      "https://ravkavonline.co.il/en/",
+    );
+    expect(bus).toHaveTextContent("Reserve your seat separately");
     const connections = container.querySelector<HTMLElement>("#connections")!;
     const jerusalemGuide = within(connections).getByRole("link", {
       name: "Tel Aviv to Jerusalem guide",

@@ -15,6 +15,26 @@ describe("Tel Aviv to the Dead Sea guide", () => {
     expect(links?.some((link) => link.text === "free travel voucher")).toBe(true);
   });
 
+  it("dates estimated costs and links to Rav-Kav loading alongside separate reservations", () => {
+    const guide = travelGuides.telAvivDeadSea;
+    const bus = guide.sections.find((section) => section.id === "bus");
+    expect(bus?.paragraphs.join(" ")).toContain("Reserve your seat separately");
+    expect(bus?.inlineExternalLinks).toContainEqual({
+      text: "Rav-Kav Online",
+      href: "https://ravkavonline.co.il/en/",
+    });
+    const taxi = guide.sections.find((section) => section.id === "private");
+    expect(taxi?.paragraphs.join(" ")).toContain("₪800–950 (as of December 2026)");
+    expect(taxi?.paragraphs.join(" ")).not.toContain("different price basis");
+    expect(guide.comparison.rows.flat().join(" ")).toContain(
+      "₪800–950 one way (as of December 2026)",
+    );
+    const driving = guide.sections.find((section) => section.id === "driving");
+    expect(driving?.paragraphs.join(" ")).toContain(
+      "₪160–185 for petrol for a return drive to Ein Bokek in a typical petrol car (as of December 2026)",
+    );
+  });
+
   it("links each transport option to its corresponding section", () => {
     const guide = travelGuides.telAvivDeadSea;
     const anchors = guide.comparison.rowAnchors;

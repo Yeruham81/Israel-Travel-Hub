@@ -46,8 +46,8 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       [
         "Taxi or private driver",
         "Direct pickup, luggage or flexible sightseeing",
-        "Around 2–2½ hours to Ein Bokek, indicative daytime taxi ₪800–950",
-        "Confirm price basis, waiting and return",
+        "Around 2–2½ hours, taxi approx. ₪800–950 one way (as of December 2026)",
+        "Confirm the fare, waiting and return",
       ],
       [
         "Organised day tour",
@@ -68,7 +68,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       id: "destinations",
       title: "Choose Your Dead Sea Destination",
       paragraphs: [
-        "The northern beaches and Qumran lie closer to Jerusalem. Ein Gedi is farther south, followed by Masada and Ein Bokek. The Dead Sea is not a single bus stop. Choose the exact beach, hotel or park entrance before booking.",
+        "The northern beaches and Qumran lie closer to Jerusalem. Ein Gedi is farther south, followed by Masada and Ein Bokek. Choose the exact beach, hotel or park entrance before booking, as destinations are spread along the shore.",
         "These are approximate planning times from central Tel Aviv in normal traffic, excluding stops. The best route depends on the destination and road conditions.",
       ],
       tables: [
@@ -105,9 +105,9 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       id: "bus",
       title: "By Public Bus: Direct Egged Line 421",
       paragraphs: [
-        "Egged 421 departs from the bus terminal beside Tel Aviv Savidor Center railway station (platform A). It runs via Arad and Neve Zohar to the Ein Bokek hotel district and finishes at Masada on the eastern side. It does not continue north to Ein Gedi or Qumran.",
+        "Egged 421 departs from the bus terminal beside Tel Aviv Savidor Center railway station (platform A). It runs via Arad and Neve Zohar to the Ein Bokek hotel district and finishes at Masada on the eastern side. For Ein Gedi or Qumran, choose a connection via Jerusalem.",
         "This is a reserved-seat route with limited service. Buses typically leave Tel Aviv at 09:00 and 12:00 from Sunday to Thursday, with an additional 09:30 departure on Sundays. On Fridays there is usually only one departure at 09:00. There is no regular Saturday daytime service. Confirm the schedule for your travel date. Allow about two hours to Ein Bokek and 2 hours 15 minutes to Masada, plus time to reach Savidor. See my Getting Around Tel Aviv guide for local connections to the terminal. Arrive at least 15 minutes before departure and book the return separately before travelling. A late outbound bus may leave too little sightseeing time before the last return.",
-        "Egged lists a standard adult one-way fare of ₪19 from Tel Aviv to the Dead Sea on line 421. Check the fare for your exact stop and reserve seats in Egged's booking system. Keep your ticket ready. Ordinary Rav-Kav validation alone does not reserve a seat.",
+        "Egged lists a standard adult one-way fare of ₪19 from Tel Aviv to the Dead Sea on line 421. Check the fare for your exact stop and reserve seats in Egged's booking system. You can load a Rav-Kav through Rav-Kav Online. Reserve your seat separately and keep your ticket ready.",
       ],
       inlineLinks: [
         { text: "Getting Around Tel Aviv guide", to: "/travel-blog/getting-around-tel-aviv/" },
@@ -118,6 +118,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
           href: "https://www.egged.co.il/en/information-for-passengers/tickets-information",
         },
         { text: "Egged's booking system", href: "https://reserved-seats.egged.co.il/" },
+        { text: "Rav-Kav Online", href: "https://ravkavonline.co.il/en/" },
         {
           text: "bus terminal beside Tel Aviv Savidor Center railway station",
           href: "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20Tel%20Aviv%20Israel",
@@ -188,7 +189,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       title: "By Taxi or Private Driver",
       paragraphs: [
         "A licensed taxi or pre-booked private transfer takes you directly from your Tel Aviv hotel to a named beach, hotel or attraction. It is particularly convenient with luggage, children or an early departure.",
-        "A one-way taxi ride from Tel Aviv to Ein Bokek costs approximately ₪800–950 during weekday daytime hours. Traffic, route, night or weekend rates, booking fees and tolls can raise the total. This is not a fixed quote. A private day trip has a different price basis, including the vehicle, stops and waiting time.",
+        "A daytime one-way taxi ride from Tel Aviv to Ein Bokek costs approximately ₪800–950 (as of December 2026). Confirm the fare before booking; request a separate quote for a private day trip.",
         "For a return ride or multi-stop trip, agree on pickup, vehicle size, luggage, stops, waiting time and the return before departure. Send me your travel date, pickup address, passenger count and preferred itinerary through the contact form for a personal quote. See my taxi fares guide and private driver service.",
       ],
       inlineLinks: [
@@ -214,7 +215,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
       paragraphs: [
         "For Kalia, Qumran and Ein Gedi, the usual northern approach is Highway 1 east past Jerusalem toward the Jordan Valley, then Route 90 south. For Ein Bokek or Masada's eastern entrance, compare the northern approach with the southern route via the Arad area (Road 31) and Route 90. The latter can be convenient for the southern hotel district. Let current navigation and road restrictions determine the route.",
         "Masada's east entrance and cable car are on the Route 90 side. Road 3199 from Arad leads to the western Roman Ramp entrance. The two sides are not connected by a through road across the mountain. Set your navigation to the exact entrance.",
-        "Compare rental quotes including insurance, deposit and mileage. Budget approximately ₪160–185 for petrol for a return drive to Ein Bokek in a typical petrol car (December 2026), plus rental, any Route 6 tolls and parking. Check the rental agreement's permitted roads and insurance coverage, especially for routes through the West Bank.",
+        "Compare rental quotes including insurance, deposit and mileage. Budget approximately ₪160–185 for petrol for a return drive to Ein Bokek in a typical petrol car (as of December 2026), plus rental, any Route 6 tolls and parking. Check the rental agreement's permitted roads and insurance coverage, especially for routes through the West Bank.",
         "Desert flash floods can close roads even when Tel Aviv is sunny. Check weather warnings and road access before departure. See my car rental guide for pickup hours, insurance and fuel policies.",
       ],
       inlineLinks: [{ text: "car rental guide", to: "/car-rental/" }],
@@ -315,7 +316,7 @@ export const telAvivDeadSeaGuide: TravelGuide = {
     },
     {
       q: "Can I get to Ein Gedi directly from Tel Aviv?",
-      a: "Line 421 does not serve Ein Gedi. Connect via Jerusalem on a suitable 486 or reserved 444 service, or use a car, tour or private driver.",
+      a: "For Ein Gedi, connect via Jerusalem on a suitable 486 or reserved 444 service, or use a car, tour or private driver.",
     },
     {
       q: "Can I visit the Dead Sea and Masada in one day?",
