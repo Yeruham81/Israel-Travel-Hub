@@ -79,6 +79,7 @@ import {
   type JerusalemClusterKey,
 } from "@/components/JerusalemClusterLinks";
 import { DeadSeaGuideFollowUps } from "@/components/DeadSeaGuideFollowUps";
+import { TelAvivJerusalemTourOptions } from "@/components/TelAvivJerusalemTourOptions";
 import { DeadSeaTourOptions } from "@/components/DeadSeaTourOptions";
 import { JerusalemPartnerOffers } from "@/components/JerusalemPartnerOffers";
 import {
@@ -281,6 +282,7 @@ function showSectionReferences(guideId: TravelGuideId, sectionId: string) {
   if (guideId === "esim") return false; // Provider names link directly to the offers; do not repeat references.
   if (guideId === "taxiFares") return false; // Single authoritative list at the end, not repeated under each paragraph.
   if (guideId === "jerusalemDeadSea" || guideId === "telAvivDeadSea") return false; // Official links sit beside advice; a single full source list follows the contact form.
+  if (guideId === "telAvivJerusalem") return false;
   if (guideId === "bethlehem" || guideId === "telAvivBethlehem") return false; // Official links appear in sections, with the complete source list after contact.
   if (
     guideId === "israel" ||
@@ -917,7 +919,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
       <article>
         <header
           className={
-            id === "telAvivDeadSea" || id === "telAvivBethlehem"
+            id === "telAvivDeadSea" || id === "telAvivBethlehem" || id === "telAvivJerusalem"
               ? "pt-6 [&_.guide-page-title]:[text-wrap:wrap]"
               : "pt-6"
           }
@@ -1024,7 +1026,24 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                   ["faq", "FAQ"],
                   ["contact", "Contact me"],
                 ]
-              : id === "telAvivDeadSea"
+              : id === "telAvivJerusalem"
+                ? [
+                    ["at-a-glance", "Compare options"],
+                    ["train", "Train"],
+                    ["bus", "Bus 480 / 405"],
+                    ["arrival", "From the station"],
+                    ["tours", "Organised tours"],
+                    ["private-tour", "Private day trips"],
+                    ["taxi", "Taxi & transfer"],
+                    ["driving", "Rental car"],
+                    ["sherut", "Shared taxis"],
+                    ["sights", "Main sights"],
+                    ["itinerary", "One-day itinerary"],
+                    ["shabbat", "Shabbat"],
+                    ["faq", "FAQ"],
+                    ["contact", "Contact me"],
+                  ]
+                : id === "telAvivDeadSea"
                 ? [
                     ["at-a-glance", "Compare options"],
                     ["destinations", "Destinations & times"],
@@ -1669,6 +1688,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                 {id === "telAvivDeadSea" && section.id === "tours" && (
                   <DeadSeaTourOptions origin="tel-aviv" pageId="tlv_dead_sea" />
                 )}
+                {id === "telAvivJerusalem" && section.id === "tours" && (
+                  <TelAvivJerusalemTourOptions />
+                )}
                 {id === "bethlehem" && section.id === "tours" && <BethlehemTourOptions />}
                 {id === "telAvivBethlehem" && section.id === "tours" && (
                   <TelAvivBethlehemTourOptions />
@@ -1746,6 +1768,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "jerusalemDeadSea" &&
           id !== "telAvivDeadSea" &&
           id !== "telAvivBethlehem" &&
+          id !== "telAvivJerusalem" &&
           id !== "bethlehem" &&
           id !== "airportTaxis" &&
           id !== "taxis" &&
@@ -1767,6 +1790,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "shabbatIsrael" ||
               id === "telAvivDeadSea" ||
               id === "telAvivBethlehem" ||
+              id === "telAvivJerusalem" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1779,6 +1803,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "shabbatIsrael" ||
               id === "telAvivDeadSea" ||
               id === "telAvivBethlehem" ||
+              id === "telAvivJerusalem" ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1814,7 +1839,8 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "haifaTransport" &&
           id !== "shabbatIsrael" &&
           id !== "telAvivDeadSea" &&
-          id !== "telAvivBethlehem" && (
+          id !== "telAvivBethlehem" &&
+          id !== "telAvivJerusalem" && (
             <RelatedLinks title="Plan the next part of your trip" items={guide.services} />
           )}
         {id === "shabbat" && (
@@ -1855,6 +1881,19 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               description: item.note ?? "",
               to: item.to,
               icon: [MapPinned, Car, CarFront, BedDouble, Landmark, BedDouble][index] ?? BookOpen,
+            }))}
+          />
+        )}
+        {id === "telAvivJerusalem" && (
+          <IconTripPlanningLinks
+            title="Plan the next part of your trip"
+            id="tel-aviv-jerusalem-trip-planning"
+            className="mt-12"
+            items={guide.services.map((item, index) => ({
+              title: item.label,
+              description: item.note ?? "",
+              to: item.to,
+              icon: [MapPinned, Car, CarFront, Landmark, BedDouble, BookOpen][index] ?? BookOpen,
             }))}
           />
         )}
@@ -2106,7 +2145,17 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                                         placeholder:
                                           "Travel date, pickup, destinations and passengers…",
                                       }
-                                    : id === "telAvivDeadSea"
+                                    : id === "telAvivJerusalem"
+                                      ? {
+                                          ...guideContactCopy(guide.title, "transport"),
+                                          eyebrow: "Contact me",
+                                          heading: "Need a Private Transfer or Day Trip to Jerusalem?",
+                                          introduction:
+                                            "I arrange private transfers and flexible day trips from Tel Aviv to Jerusalem. Tell me your travel date, hotel pickup, number of passengers and preferred sights, and I'll reply personally with a personalized quote.",
+                                          placeholder:
+                                            "Tel Aviv pickup, date, passengers, Jerusalem stops and return time…",
+                                        }
+                                      : id === "telAvivDeadSea"
                                       ? {
                                           ...guideContactCopy(guide.title, "transport"),
                                           heading:
@@ -2196,6 +2245,14 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           <SourceList
             ids={sourcesFor(guide)}
             intro="Official bus, beach and national-park information."
+            compact
+            linksOnly
+          />
+        )}
+        {id === "telAvivJerusalem" && (
+          <SourceList
+            ids={sourcesFor(guide)}
+            intro="Official transport information, fare references and travel advice."
             compact
             linksOnly
           />

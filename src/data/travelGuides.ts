@@ -40,6 +40,7 @@ import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
 import { shabbatIsraelGuide } from "@/data/shabbatIsraelGuide";
 import { telAvivBethlehemGuide } from "@/data/telAvivBethlehemGuide";
+import { telAvivJerusalemGuide } from "@/data/telAvivJerusalemGuide";
 import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
 import { christianFaqs, christianToursHero } from "@/data/christianToursGuide";
@@ -2395,6 +2396,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   jerusalemTransport: jerusalemTransportGuide,
   haifaTransport: haifaTransportGuide,
   shabbatIsrael: shabbatIsraelGuide,
+  telAvivJerusalem: telAvivJerusalemGuide,
   telAvivDeadSea: telAvivDeadSeaGuide,
   telAvivBethlehem: telAvivBethlehemGuide,
   ...taxiGuideCluster,
@@ -2444,6 +2446,36 @@ if (telAvivRail) {
   telAvivRail.inlineLinks = [
     ...(telAvivRail.inlineLinks ?? []),
     { text: "Tel Aviv to Bethlehem guide", to: travelGuidePaths.telAvivBethlehem },
+  ];
+}
+
+// A focused Jerusalem day trip complements the city transport guides.
+for (const [guideId, sectionId] of [
+  ["telAviv", "national-rail"],
+  ["jerusalemTransport", "national-rail"],
+] as const) {
+  const section = travelGuides[guideId].sections.find((item) => item.id === sectionId);
+  if (section) {
+    section.paragraphs = [
+      ...section.paragraphs,
+      "Planning a sightseeing day in Jerusalem from Tel Aviv? See my Tel Aviv to Jerusalem guide for fares, tours and return travel.",
+    ];
+    section.inlineLinks = [
+      ...(section.inlineLinks ?? []),
+      { text: "Tel Aviv to Jerusalem guide", to: travelGuidePaths.telAvivJerusalem },
+    ];
+  }
+}
+const jerusalemCity = travelGuides.israel.sections
+  .find((section) => section.id === "destinations")
+  ?.subsections?.find((section) => section.id === "israel-jerusalem");
+if (jerusalemCity) {
+  jerusalemCity.paragraphs.push(
+    "Staying in Tel Aviv? My Tel Aviv to Jerusalem guide compares day-trip transport and sightseeing options.",
+  );
+  jerusalemCity.inlineLinks = [
+    ...(jerusalemCity.inlineLinks ?? []),
+    { text: "Tel Aviv to Jerusalem guide", to: travelGuidePaths.telAvivJerusalem },
   ];
 }
 
