@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "baseCommit": "78b3d7efa8e472b3ec9b8749474fad507191621d",
+  "draftCommit": "ffb0203571caafbde67fbd3852f5b519bf2cf33a",
+  "recordedAt": "2026-12-21T16:50:13.674Z",
+  "changes": [
+    {
+      "page": "/travel-blog/tel-aviv-to-jerusalem/",
+      "before": "Usually 7.5–10 hrs including travel, from US$70 per person",
+      "after": "Usually 8–10 hrs including travel, from US$70 per person",
+      "tag": "td",
+      "region": "main"
+    }
+  ]
+}

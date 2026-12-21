@@ -55,7 +55,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
       [
         "Organised day tour",
         "First-time visitors who want a guide",
-        "Usually 7.5–10 hrs including travel, from US$70 per person",
+        "Usually 8–10 hrs including travel, from US$70 per person",
         "Round-trip transport, guide, admissions",
       ],
       [
