@@ -2278,10 +2278,10 @@ export const tourProducts: TourProduct[] = [
     tagIds: ["heritage", "christian"],
     title: "Mount of Olives and Old City Tour",
     summary:
-      "Start with a panoramic view from the Mount of Olives and continue on foot to the Western Wall and the Church of the Holy Sepulchre.",
+      "Start with a panoramic view from the Mount of Olives and continue on foot to the Western Wall and the Church of the Holy Sepulchre. The provider calls this a half-day tour but lists approximately 7 hours. Confirm the schedule before booking.",
     duration: "7 hrs",
     durationMinutes: 420,
-    length: "full-day",
+    length: "short",
     format: "shared",
     formatLabel: "Group tour",
     pickup: "Confirm the Jerusalem meeting point with the operator",
@@ -5051,6 +5051,9 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   },
   // Verified Travelpayouts project 406243 deep links generated for the Jerusalem tours page (2026-11-14).
   // Each source-page-specific link has its own SubID; do not reuse on other category pages.
+  "tour-jerusalem-market-food-walk-viator@tours-jerusalem": {
+    trackingUrl: "https://viator.tpm.li/vqiR7EWO?sub_id=toursjerusalem_food",
+  },
   "tours-jerusalem-search-gyg": {
     trackingUrl: "https://getyourguide.tpk.lv/EYJHcuBM?sub_id=toursjerusalem",
   },

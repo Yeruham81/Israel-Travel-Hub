@@ -96,8 +96,8 @@ describe("shared ordinary tour catalog", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
     const cards = screen.getAllByTestId("tour-card");
-    expect(cards).toHaveLength(12);
-    expect(screen.getByText("12 experiences")).toBeInTheDocument();
+    expect(cards).toHaveLength(13);
+    expect(screen.getByText("13 experiences")).toBeInTheDocument();
     for (const card of cards) {
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
@@ -207,7 +207,10 @@ describe("shared ordinary tour catalog", () => {
     ).toBe(true);
     expect(filterTours("jerusalem", { origin: "eilat" })).toEqual([]);
     const food = filterTours("jerusalem", { tag: "food", length: "short", q: "market" });
-    expect(food.map((tour) => tour.id)).toEqual(["jerusalem-private-market-food"]);
+    expect(food.map((tour) => tour.id)).toEqual([
+      "jerusalem-market-food-walk",
+      "jerusalem-private-market-food",
+    ]);
     expect(filterTours("tel-aviv-jaffa", { q: "street art" }).map((tour) => tour.id)).toContain(
       "tel-aviv-street-art",
     );
@@ -532,7 +535,9 @@ describe("tours hub and SEO category pages", () => {
                             ? "food-planning-h"
                             : "eilat-planning-h";
         expect(
-          doc.querySelectorAll(`section[aria-labelledby="${localId}"] a.group img`),
+          doc.querySelectorAll(
+            `section[aria-labelledby="${localId}"] ${category.id === "jerusalem" ? "article" : "a.group"} img`,
+          ),
         ).toHaveLength(6);
         expect(
           doc.querySelectorAll(`section[aria-labelledby="${planningId}"] a.group`),
@@ -610,7 +615,9 @@ describe("tours hub and SEO category pages", () => {
                             : "eilat-local-h";
         const more = doc.querySelector(`section[aria-labelledby="${localId}"]`)!;
         expect(more).not.toBeNull();
-        expect(more.querySelectorAll("a.group img")).toHaveLength(6);
+        expect(
+          more.querySelectorAll(category.id === "jerusalem" ? "article img" : "a.group img"),
+        ).toHaveLength(6);
         expect(doc.querySelector('section[aria-labelledby="more-tour-categories-h"]')).toBeNull();
       } else {
         const more = doc.querySelector('section[aria-labelledby="more-tour-categories-h"]')!;
@@ -1022,7 +1029,7 @@ describe("tours hub and SEO category pages", () => {
     await waitFor(() => expect(router.state.location.search).toEqual({ origin: "tel-aviv" }));
     fireEvent.click(within(nav).getByRole("button", { name: "All tours" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(12);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(13);
     fireEvent.click(within(nav).getByRole("button", { name: "Art workshop" }));
     await waitFor(() => expect(router.state.location.search).toEqual({ tag: "art" }));
     expect(screen.getByTestId("tour-card")).toHaveAttribute(

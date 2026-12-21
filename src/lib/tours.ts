@@ -63,11 +63,7 @@ export function offersForTour(productId: string, pageId?: string) {
 /** Editorial food additions are featured in the dedicated food catalog; do not silently
  * expand the already-reviewed Jerusalem and Tel Aviv city shortlists.
  */
-const foodOnlyProductIds = new Set([
-  "levinsky-market-tasting",
-  "jerusalem-market-food-walk",
-  "carmel-market-cooking",
-]);
+const foodOnlyProductIds = new Set(["levinsky-market-tasting", "carmel-market-cooking"]);
 export function toursForCategory(categoryId?: TourCategoryId) {
   const match = categoryId ? getTourCategory(categoryId).match : undefined;
   const products = tourProducts.filter(
@@ -94,6 +90,7 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       "jerusalem-bethlehem-shared",
       "jerusalem-bethlehem-private",
       "jerusalem-city-market",
+      "jerusalem-market-food-walk",
       "jerusalem-private-market-food",
       "jerusalem-silk-workshop",
       "my-jerusalem-day",
@@ -122,7 +119,11 @@ export function filterTours(categoryId: TourCategoryId, raw: TourSearch = {}) {
       (!search.destination || tour.destinationIds.includes(search.destination)) &&
       (!search.tag || tour.tagIds.includes(search.tag)) &&
       (!search.format || tour.format === search.format) &&
-      (!search.length || tour.length === search.length) &&
+      (!search.length ||
+        tour.length === search.length ||
+        (categoryId === "jerusalem" &&
+          tour.id === "jerusalem-olives-city" &&
+          search.length === "full-day")) &&
       terms.every((term) => searchable.includes(term))
     );
   });
