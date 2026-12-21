@@ -1,5 +1,6 @@
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { affiliateConfig } from "@/data/registry";
+import { relFor } from "@/lib/outbound";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 
 // Prices and rating totals checked on the exact product pages on 2026-12-21.
@@ -18,6 +19,48 @@ export const telAvivJerusalemTours = [
     price: { amount: 95, currency: "USD", basis: "per_person" },
     sourceUrl:
       "https://www.viator.com/tours/Tel-Aviv/Old-and-New-Jerusalem-Day-Trip-from-Tel-Aviv/d920-5209TEL211",
+  },
+  {
+    id: "tlv-jerusalem-old-city-gyg",
+    title: "Jerusalem Old City Guided Day Tour",
+    description:
+      "Explore the Old City on a guided walking tour, with return transport from Abraham Tel Aviv.",
+    platform: "GetYourGuide",
+    duration: "7.5 hrs",
+    image: "/images/attractions/old-jerusalem-cardo.webp",
+    alt: "The historic Cardo in the Jewish Quarter of Jerusalem",
+    rating: { value: 4.7, count: 64 },
+    price: { amount: 84, currency: "USD", basis: "per_person" },
+    sourceUrl:
+      "https://www.getyourguide.com/tel-aviv-l487/jerusalem-guided-day-tour-from-tel-aviv-t148005/",
+  },
+  {
+    id: "tlv-jerusalem-mount-zion-viator",
+    title: "Jerusalem Old City and Mount Zion",
+    description:
+      "Later morning departure from Tel Aviv, guided visits to the Old City and Mount Zion, and return transport.",
+    platform: "Viator",
+    duration: "8–10 hrs",
+    image: "/images/jerusalem/mount-zion/zion-gate.webp",
+    alt: "Zion Gate in Jerusalem's Old City walls",
+    rating: { value: 4.9, count: 12 },
+    price: { amount: 70, currency: "USD", basis: "per_person" },
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Old-City-and-Mount-Zion-from-Tel-Aviv/d920-5209P124",
+  },
+  {
+    id: "tlv-jerusalem-private-viator",
+    title: "Private Jerusalem Tour from Tel Aviv",
+    description:
+      "Private guided tour for up to four people, with Tel Aviv hotel pickup and return.",
+    platform: "Viator",
+    duration: "9 hrs",
+    image: "/images/attractions/old-jerusalem-tower-of-david.webp",
+    alt: "Tower of David by Jaffa Gate in Jerusalem",
+    rating: { value: 5, count: 17 },
+    price: { amount: 925, currency: "USD", basis: "per_group", maxPartySize: 4 },
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Small-Group-Tour-from-Tel-Aviv/d920-13386P1",
   },
   {
     id: "tlv-jerusalem-local-walk-viator",
@@ -48,11 +91,56 @@ export const telAvivJerusalemTours = [
   },
 ] as const;
 
+export const telAvivJerusalemSearchLinks = [
+  {
+    id: "tlv-jerusalem-search-viator",
+    provider: "Viator",
+    sourceUrl: "https://www.viator.com/searchResults/all?text=Jerusalem%20from%20Tel%20Aviv",
+  },
+  {
+    id: "tlv-jerusalem-search-gyg",
+    provider: "GetYourGuide",
+    sourceUrl: "https://www.getyourguide.com/s/?q=Jerusalem%20from%20Tel%20Aviv",
+  },
+] as const;
+
 export function TelAvivJerusalemTourOptions() {
   const available = telAvivJerusalemTours.filter((tour) => affiliateConfig[tour.id]?.trackingUrl);
+  const searchLinks = telAvivJerusalemSearchLinks.flatMap((link) => {
+    const href = affiliateConfig[link.id]?.trackingUrl;
+    return href ? [{ ...link, href }] : [];
+  });
   if (!available.length) return null;
   return (
     <div className="mt-6">
+      {searchLinks.length > 0 && (
+        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+          Browse more Jerusalem tours from Tel Aviv on{" "}
+          {searchLinks.map((link, index) => (
+            <span key={link.id}>
+              {index > 0 && " and "}
+              <a
+                href={link.href}
+                target="_blank"
+                rel={relFor(true)}
+                className="text-primary underline underline-offset-4"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId: "tlv_jerusalem",
+                    productId: link.id,
+                    offerId: link.id,
+                    provider: link.provider,
+                    linkUrl: link.href,
+                  })
+                }
+              >
+                {link.provider}
+              </a>
+            </span>
+          ))}
+          {"."}
+        </p>
+      )}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {available.map((tour) => {
           const href = affiliateConfig[tour.id]?.trackingUrl;

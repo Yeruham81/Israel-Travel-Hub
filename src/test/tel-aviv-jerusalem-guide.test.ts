@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { travelGuides, guideDirectory } from "@/data/travelGuides";
 import { travelGuidePaths } from "@/data/travel-guide-paths";
 import { affiliateConfig, publicSources } from "@/data/registry";
-import { telAvivJerusalemTours } from "@/components/TelAvivJerusalemTourOptions";
+import {
+  telAvivJerusalemSearchLinks,
+  telAvivJerusalemTours,
+} from "@/components/TelAvivJerusalemTourOptions";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 
 describe("Tel Aviv to Jerusalem guide", () => {
@@ -40,17 +43,69 @@ describe("Tel Aviv to Jerusalem guide", () => {
     expect(publicSources(guide.sourceIds).length).toBeGreaterThan(5);
   });
 
-  it("uses exact affiliate targets with separate guide-specific SubIDs", () => {
-    expect(telAvivJerusalemTours).toHaveLength(3);
-    for (const tour of telAvivJerusalemTours) {
-      const href = affiliateConfig[tour.id]?.trackingUrl;
+  it("uses distinct affiliate links for six priced and rated tours and two searches", () => {
+    expect(telAvivJerusalemTours).toHaveLength(6);
+    expect(telAvivJerusalemSearchLinks).toHaveLength(2);
+    const links = [...telAvivJerusalemTours, ...telAvivJerusalemSearchLinks].map((offer) => {
+      const href = affiliateConfig[offer.id]?.trackingUrl;
       expect(href).toMatch(/^https:\/\/(viator|getyourguide)\.(tpm\.li|tpk\.lv)\//);
-      expect(href).toContain("sub_id=tlv_jerusalem_");
+      if (href?.includes("sub_id=")) expect(href).toContain("sub_id=tlv_jerusalem_");
+      return href;
+    });
+    expect(new Set(links).size).toBe(8);
+    for (const tour of telAvivJerusalemTours) {
       expect(tour.price.amount).toBeGreaterThan(0);
-      expect(tour.price.basis).toBe("per_person");
       expect(tour.rating.value).toBeGreaterThan(0);
+      expect(tour.rating.value).toBeLessThanOrEqual(5);
       expect(tour.rating.count).toBeGreaterThan(0);
+      if (tour.price.basis === "per_group") {
+        expect(tour.id).toBe("tlv-jerusalem-private-viator");
+        expect(tour.price.maxPartySize).toBe(4);
+      } else {
+        expect(tour.price.basis).toBe("per_person");
+      }
     }
-    expect(telAvivJerusalemTours[1].description).toContain("your own return transport");
+    expect(
+      telAvivJerusalemTours.find((tour) => tour.id === "tlv-jerusalem-local-walk-viator")
+        ?.description,
+    ).toContain("your own return transport");
+  });
+
+  it("provides navigable Google Maps links for the named transport facilities and parking", () => {
+    const queries = new Set<string>();
+    const labels = new Set<string>();
+    for (const section of guide.sections) {
+      for (const link of section.inlineExternalLinks ?? []) {
+        if (!link.href.startsWith("https://www.google.com/maps/search/")) continue;
+        expect(section.paragraphs.some((paragraph) => paragraph.includes(link.text))).toBe(true);
+        const url = new URL(link.href);
+        expect(url.searchParams.get("api")).toBe("1");
+        const query = url.searchParams.get("query");
+        expect(query).toContain("Israel");
+        queries.add(query ?? "");
+        labels.add(link.text);
+      }
+    }
+    expect(queries.size).toBeGreaterThanOrEqual(14);
+    for (const label of [
+      "Jerusalem Yitzhak Navon",
+      "Tel Aviv University",
+      "Savidor Center",
+      "HaShalom",
+      "HaHagana",
+      "Arlozorov bus terminal",
+      "Tel Aviv Central Bus Station",
+      "Jerusalem Central Bus Station",
+      "Central Station",
+      "Binyanei HaUma",
+      "City Hall stop",
+      "Damascus Gate stop",
+      "Mahane Yehuda stop",
+      "Mamilla Parking",
+      "Karta Parking",
+      "Givati Parking",
+    ]) {
+      expect(labels.has(label)).toBe(true);
+    }
   });
 });

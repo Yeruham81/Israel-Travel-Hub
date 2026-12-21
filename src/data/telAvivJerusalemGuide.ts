@@ -55,7 +55,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
       [
         "Organised day tour",
         "First-time visitors who want a guide",
-        "Usually 8–10 hrs including travel, from US$95 per person",
+        "Usually 7.5–10 hrs including travel, from US$70 per person",
         "Round-trip transport, guide, admissions",
       ],
       [
@@ -77,7 +77,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
       id: "train",
       title: "By Train: The Fastest Independent Option",
       paragraphs: [
-        "Israel Railways operates direct services from Tel Aviv to Jerusalem Yitzhak Navon via Ben Gurion Airport. Choose the closest station that has a direct departure: University, Savidor Center, HaShalom (near Azrieli) or HaHagana. Savidor and HaShalom are convenient for many central Tel Aviv hotels. Check your actual departure in the Israel Railways journey planner.",
+        "Israel Railways operates direct services from Tel Aviv to Jerusalem Yitzhak Navon via Ben Gurion Airport railway station. Choose the closest station with a direct departure: Tel Aviv University, Savidor Center, HaShalom (near Azrieli) or HaHagana. Savidor and HaShalom are convenient for many central Tel Aviv hotels. Check your actual departure in the Israel Railways journey planner.",
         "Allow around 35–50 minutes on board, depending on your station. Up to three trains per hour run during peak periods (06:00–09:00 and 15:00–19:00). Check the timetable for your travel date and allow extra time for the journey to the station, security checks and the exit at Navon.",
         "A standard adult train ticket costs ₪27 each way. A ₪42 daily pass covering trains, buses and light rail is usually the best value for a return day trip, compared with ₪54 for two single train fares. It can also cover eligible local rides in both cities. Load the appropriate pass before departure or use a supported payment app, and validate at the station gates on entry and exit.",
       ],
@@ -105,6 +105,36 @@ export const telAvivJerusalemGuide: TravelGuide = {
         {
           text: "Israel Railways journey planner",
           href: "https://www.rail.co.il/",
+        },
+        {
+          text: "Jerusalem Yitzhak Navon",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Ben Gurion Airport railway station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Railway%20Station%2C%20Israel",
+        },
+        {
+          text: "Tel Aviv University",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20University%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "Savidor Center",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Savidor%20Center%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "HaShalom",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaShalom%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "HaHagana",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaHagana%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
       ],
       sourceIds: [
@@ -141,6 +171,36 @@ export const telAvivJerusalemGuide: TravelGuide = {
           text: "Rav-Kav Online",
           href: "https://ravkavonline.co.il/en/",
         },
+        {
+          text: "Arlozorov bus terminal",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20(Terminal%202000)%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "Tel Aviv Savidor Center railway station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Savidor%20Center%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "Tel Aviv Central Bus Station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Central%20Bus%20Station%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "HaHagana",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaHagana%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+        },
+        {
+          text: "Jerusalem Central Bus Station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Navon station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
+        },
       ],
       sourceIds: [
         "guide-bus-planner",
@@ -154,8 +214,8 @@ export const telAvivJerusalemGuide: TravelGuide = {
       id: "arrival",
       title: "From Jerusalem Station to the Old City",
       paragraphs: [
-        "Yitzhak Navon railway station and the Central Bus Station are opposite each other at the western entrance to Jerusalem. Continue from either station to the Old City by light rail or taxi. Allow time for the lifts or escalators from Navon’s underground platforms to the tram stop.",
-        "Take the light rail L1 toward Neve Yaakov or an appropriate L3 service toward Damascus Gate from the Central Station/Binyanei HaUma hub. Get off at City Hall for New Gate (Christian Quarter) or Jaffa Gate via Mamilla, or at Damascus Gate for the northern markets and Muslim Quarter. For Mahane Yehuda Market, alight at Mahane Yehuda. Allow about 15–25 minutes including the walk, plus waiting time and the station exit.",
+        "Yitzhak Navon railway station and Jerusalem Central Bus Station are opposite each other at the western entrance to Jerusalem. Continue from either station to the Old City by light rail or taxi. Allow time for the lifts or escalators from Navon’s underground platforms to the tram stop.",
+        "Take the light rail L1 toward Neve Yaakov or an appropriate L3 service toward Damascus Gate from the Central Station or Binyanei HaUma light rail stops. Get off at City Hall stop for New Gate (Christian Quarter) or Jaffa Gate via Mamilla, or at Damascus Gate stop for the northern markets and Muslim Quarter. For Mahane Yehuda Market, alight at Mahane Yehuda stop. Allow about 15–25 minutes including the walk, plus waiting time and the station exit.",
         "A standard short local ride costs ₪8. Eligible bus/light rail transfers within 90 minutes are covered when using the same Rav-Kav or app. Validate each leg. The local fare may already be covered by your appropriate daily pass. A licensed taxi from the station is convenient for mobility needs or the Mount of Olives. My Getting Around Jerusalem guide explains the city's light rail lines and connections.",
       ],
       photo: {
@@ -173,6 +233,41 @@ export const telAvivJerusalemGuide: TravelGuide = {
           text: "light rail L1",
           href: "https://cfir.co.il/",
         },
+        {
+          text: "Yitzhak Navon railway station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Jerusalem Central Bus Station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Central Station",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Central%20Station%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Binyanei HaUma",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Binyanei%20HaUma%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "City Hall stop",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=City%20Hall%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Damascus Gate stop",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Damascus%20Gate%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Mahane Yehuda stop",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Mahane%20Yehuda%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+        },
       ],
       sourceIds: [
         "guide-jerusalem-light-rail-operating",
@@ -184,7 +279,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
       id: "tours",
       title: "Organised Jerusalem Day Tours from Tel Aviv",
       paragraphs: [
-        "A shared guided excursion is a convenient way to visit the Old City and other main sights without arranging transport yourself. Most full-day trips take around 8–10 hours including travel. Choose a Jerusalem-only itinerary if this is your first visit and you want more time in the city.",
+        "A shared guided excursion is a convenient way to visit the Old City and other main sights without arranging transport yourself. Most full-day trips take around 7.5–10 hours including travel. Choose a Jerusalem-only itinerary if this is your first visit and you want more time in the city.",
         "Choose a tour with round-trip transport from Tel Aviv, or travel independently by train and meet a guide in Jerusalem for a shorter walking tour. Check the pickup point, guiding language, walking requirements, meal and admission inclusions, and cancellation conditions. For more options, see my Jerusalem tours page.",
         "If you are considering Jerusalem and Bethlehem in one excursion, check current entry eligibility and travel advice in my Tel Aviv to Bethlehem guide. Combining destinations leaves less time in Jerusalem.",
       ],
@@ -225,13 +320,30 @@ export const telAvivJerusalemGuide: TravelGuide = {
       title: "By Rental Car: Driving and Parking",
       paragraphs: [
         "Highway 1 connects Tel Aviv and Jerusalem. Allow around 60–90 minutes in normal conditions, longer with rush-hour traffic. A rental car is useful if your itinerary includes additional stops outside Jerusalem. For an Old City-focused visit, the train and light rail are particularly convenient.",
-        "Access to vehicle routes inside the Old City is restricted to taxis and authorised vehicles during the day. Park outside the walls at Mamilla or Karta for Jaffa Gate, or Givati near Dung Gate and the Western Wall. Continue on foot and check parking hours, availability and prices. Budget for rental, insurance, fuel, parking and any tolls.",
+        "Access to vehicle routes inside the Old City is restricted to taxis and authorised vehicles during the day. Park outside the walls at Mamilla Parking or Karta Parking for Jaffa Gate, or Givati Parking near Dung Gate and the Western Wall. Continue on foot and check parking hours, availability and prices. Budget for rental, insurance, fuel, parking and any tolls.",
         "Check driving-license requirements, rental conditions and office hours if returning the car on Friday evening or Saturday. See my car rental guide for practical advice.",
       ],
       inlineLinks: [
         {
           text: "car rental guide",
           to: "/car-rental/",
+        },
+      ],
+      inlineExternalLinks: [
+        {
+          text: "Mamilla Parking",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Mamilla%20Parking%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Karta Parking",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Karta%20Parking%2C%20Jerusalem%2C%20Israel",
+        },
+        {
+          text: "Givati Parking",
+          href:
+            "https://www.google.com/maps/search/?api=1&query=Givati%20Parking%20Lot%2C%20Jerusalem%2C%20Israel",
         },
       ],
       sourceIds: ["guide-tlv-jerusalem-old-city-access"],
