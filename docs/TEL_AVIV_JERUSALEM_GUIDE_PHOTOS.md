@@ -1,5 +1,11 @@
 # Tel Aviv–Jerusalem guide photos
 
-The new primary photo comes from the publisher's existing Google Drive photo archive, file `jerusalem_panorama_from_mount_of_olives.jpg.webp` (755 × 424, 71,120 bytes). The archive's matching 300 × 168 WebP is used in the responsive set; there is no artificial upscale. The existing full-size image and the matching small variant are local GitHub assets. The archive filename is not displayed in public content.
+The primary image is the publisher-supplied `Jerusalem_from_tel_aviv.webp` road-sign illustration
+(1248 × 832 source). The local WebP candidates are 384 × 256 (15,886 bytes), 768 × 512 (53,552 bytes)
+and 1200 × 800 (93,074 bytes). They preserve the original aspect ratio and image content, with no
+upscaling. The 1200-pixel candidate is also the social preview and the shared guide card uses the
+same responsive image family.
 
-The guide uses existing site-bank photographs of Navon station, the Jerusalem light rail, a Jewish Quarter lane and Mahane Yehuda Market. The tour cards likewise reuse previously published local landmark images. No new stock or provider product imagery is linked remotely.
+The guide retains existing site-bank photographs of Navon station, the Jerusalem light rail, a
+Jewish Quarter lane and Mahane Yehuda Market. The tour cards reuse previously published local
+landmark images. No remote stock or provider-product images are loaded.

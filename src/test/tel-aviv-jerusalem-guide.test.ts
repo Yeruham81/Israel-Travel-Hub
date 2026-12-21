@@ -12,12 +12,22 @@ describe("Tel Aviv to Jerusalem guide", () => {
     const entry = guideDirectory.find((item) => item.id === guide.id);
     expect(entry?.photo?.src).toBe(guide.photo.src);
     expect(guideDirectory.filter((item) => item.photo?.src === guide.photo.src)).toHaveLength(1);
-    expect(stage5PhotoSrcSet(guide.photo.src)).toContain("panorama-300.webp 300w");
+    expect(stage5PhotoSrcSet(guide.photo.src)).toContain("road-sign-384.webp 384w");
+    expect(stage5PhotoSrcSet(guide.photo.src)).toContain("road-sign-768.webp 768w");
+    expect(stage5PhotoSrcSet(guide.photo.src)).toContain("1200w");
     expect(guide.sections.filter((section) => section.photo)).toHaveLength(4);
   });
 
   it("anchors every comparison option and keeps the visitor information complete", () => {
+    expect(guide.comparison.rowAnchors).toEqual([
+      "train",
+      "bus",
+      "tours",
+      "private-tour",
+      "driving",
+    ]);
     expect(guide.comparison.rowAnchors).toHaveLength(guide.comparison.rows.length);
+    expect(JSON.stringify(guide)).not.toMatch(/sherut|shared taxi/i);
     for (const anchor of guide.comparison.rowAnchors ?? []) {
       expect(guide.sections.some((section) => section.id === anchor)).toBe(true);
     }
@@ -36,7 +46,11 @@ describe("Tel Aviv to Jerusalem guide", () => {
       const href = affiliateConfig[tour.id]?.trackingUrl;
       expect(href).toMatch(/^https:\/\/(viator|getyourguide)\.(tpm\.li|tpk\.lv)\//);
       expect(href).toContain("sub_id=tlv_jerusalem_");
+      expect(tour.price.amount).toBeGreaterThan(0);
+      expect(tour.price.basis).toBe("per_person");
+      expect(tour.rating.value).toBeGreaterThan(0);
+      expect(tour.rating.count).toBeGreaterThan(0);
     }
-    expect(telAvivJerusalemTours[1].description).toContain("yourself");
+    expect(telAvivJerusalemTours[1].description).toContain("your own return transport");
   });
 });

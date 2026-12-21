@@ -2,16 +2,20 @@ import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard"
 import { affiliateConfig } from "@/data/registry";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 
+// Prices and rating totals checked on the exact product pages on 2026-12-21.
+// Editorial snapshots, not live inventory.
 export const telAvivJerusalemTours = [
   {
     id: "tlv-jerusalem-day-viator",
     title: "Jerusalem Full-Day Tour from Tel Aviv",
     description:
-      "Old and New Jerusalem, guided sightseeing and round-trip hotel transport. Itinerary varies by day.",
+      "Old and New Jerusalem, guided sightseeing and return transport from selected Tel Aviv hotels.",
     platform: "Viator",
     duration: "10 hrs",
     image: "/images/attractions/old-jerusalem-western-wall.webp",
     alt: "The Western Wall in Jerusalem",
+    rating: { value: 4.4, count: 307 },
+    price: { amount: 95, currency: "USD", basis: "per_person" },
     sourceUrl:
       "https://www.viator.com/tours/Tel-Aviv/Old-and-New-Jerusalem-Day-Trip-from-Tel-Aviv/d920-5209TEL211",
   },
@@ -19,22 +23,26 @@ export const telAvivJerusalemTours = [
     id: "tlv-jerusalem-local-walk-viator",
     title: "Old City Guided Walking Tour",
     description:
-      "Meet the guide at Jaffa Gate in Jerusalem. Arrange the train or bus from Tel Aviv and back yourself.",
+      "Meet the guide at Jaffa Gate in Jerusalem and arrange your own return transport from Tel Aviv.",
     platform: "Viator",
     duration: "4 hrs",
     image: "/images/attractions/old-jerusalem-holy-sepulchre.webp",
     alt: "Church of the Holy Sepulchre in Jerusalem",
+    rating: { value: 4.8, count: 74 },
+    price: { amount: 53, currency: "USD", basis: "per_person" },
     sourceUrl: "https://www.viator.com/tours/Jerusalem/Old-Jerusalem-Holy-City-Tour/d921-6540P86",
   },
   {
     id: "tlv-jerusalem-bethlehem-gyg",
     title: "Jerusalem & Bethlehem Guided Day Trip",
     description:
-      "Combined Old City and Nativity Church tour from Tel Aviv. Confirm return and entry eligibility.",
+      "Old City and Church of the Nativity, with pickup and return in Tel Aviv. Check entry eligibility.",
     platform: "GetYourGuide",
     duration: "10 hrs",
     image: "/images/attractions/old-jerusalem-temple-mount.webp",
     alt: "Dome of the Rock in Jerusalem",
+    rating: { value: 4.3, count: 1366 },
+    price: { amount: 121, currency: "USD", basis: "per_person" },
     sourceUrl:
       "https://www.getyourguide.com/tel-aviv-l487/jerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202/",
   },
@@ -60,7 +68,8 @@ export function TelAvivJerusalemTourOptions() {
               image={tour.image}
               alt={tour.alt}
               href={href}
-              omitMissingDetails
+              rating={tour.rating}
+              price={tour.price}
               onClick={() =>
                 recordAffiliateTourClick({
                   pageId: "tlv_jerusalem",
@@ -75,9 +84,11 @@ export function TelAvivJerusalemTourOptions() {
         })}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        These independent tours are booked through their respective platforms. Check current prices,
-        pickup and return arrangements, admissions, availability and cancellation terms. I may earn
-        a commission from qualifying bookings.
+        These tours are operated by independent providers and booked through their own platforms.
+        Prices and ratings shown were checked in December 2026. Tour details, availability, prices
+        and booking conditions may change. Before booking, check pickup and return arrangements,
+        itinerary, guiding, walking requirements, admissions and cancellation policy directly with
+        the booking provider.
       </p>
     </div>
   );

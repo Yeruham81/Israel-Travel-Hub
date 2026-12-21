@@ -1,5 +1,5 @@
 import type { TravelGuide } from "@/data/travelGuides";
-import hero from "@/assets/guides/tel-aviv-jerusalem-panorama.webp";
+import hero from "@/assets/guides/tel-aviv-jerusalem-road-sign.webp";
 import navon from "@/assets/airport-journeys/jerusalem-navon-platform.webp";
 import tram from "@/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp";
 import lane from "@/assets/guides/2026-11/jerusalem-jewish-quarter-stone-lane.webp";
@@ -13,12 +13,13 @@ export const telAvivJerusalemGuide: TravelGuide = {
   intro:
     "Staying in Tel Aviv and planning a day in Jerusalem? Compare the fastest and most practical ways to reach the city, explore its main sights and return to your hotel the same day.",
   answer:
-    "The fast train to Jerusalem Yitzhak Navon is usually the best independent option: around 35–50 minutes on board and ₪27 for an adult single journey. Egged buses 480 and 405 are cheaper at ₪19. A guided day tour is easiest for a first visit with transport included. On Shabbat, arrange a private ride, rental car or confirmed operating tour in advance.",
+    "The fast train to Jerusalem Yitzhak Navon is usually the best independent option: around 35–50 minutes on board and ₪27 for an adult single journey. Egged buses 480 and 405 are cheaper at ₪19. A guided day tour is convenient for a first visit with transport included. On Shabbat, arrange a private ride, rental car or confirmed operating tour in advance.",
   updatedAt: "2026-12-21",
   topics: ["transportation", "destinations", "itineraries"],
   photo: {
     src: hero,
-    alt: "Jerusalem’s Old City, the Dome of the Rock and city walls viewed from the Mount of Olives",
+    alt: "Road sign for Jerusalem on Highway 1 in Hebrew, Arabic and English",
+    credit: "Illustrative image supplied by the publisher",
   },
   facts: [
     {
@@ -37,7 +38,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
   comparison: {
     caption: "Tel Aviv to Jerusalem: Ways to Travel",
     headers: ["Transport", "Best for", "Journey time and cost", "What to check"],
-    rowAnchors: ["train", "bus", "tours", "private-tour", "taxi", "driving", "sherut"],
+    rowAnchors: ["train", "bus", "tours", "private-tour", "driving"],
     rows: [
       [
         "Train",
@@ -54,32 +55,20 @@ export const telAvivJerusalemGuide: TravelGuide = {
       [
         "Organised day tour",
         "First-time visitors who want a guide",
-        "Usually 8–10 hrs including travel, per person",
+        "Usually 8–10 hrs including travel, from US$95 per person",
         "Round-trip transport, guide, admissions",
       ],
       [
-        "Private day tour",
-        "Families and travelers wanting flexibility",
-        "Full day, per group or vehicle",
-        "Licensed guide, itinerary and inclusions",
-      ],
-      [
-        "Taxi or private transfer",
-        "Door-to-door travel",
-        "About 1–1½ hrs, roughly ₪340–440 by daytime meter estimate",
-        "Meter, waiting and return ride",
+        "Taxi or private driver",
+        "Door-to-door travel, families and flexible day trips",
+        "About 1–1½ hrs, ₪340–440 one way per vehicle, full-day quote",
+        "Pickup, return and waiting time",
       ],
       [
         "Rental car",
         "Several stops outside the city",
         "About 1–1½ hrs driving, plus rental, insurance, fuel and parking",
         "Parking, traffic and return arrangements",
-      ],
-      [
-        "Sherut (shared taxi)",
-        "Possible alternative when regular services stop",
-        "Variable, usually per passenger",
-        "Confirm actual operation in both directions",
       ],
     ],
   },
@@ -89,8 +78,8 @@ export const telAvivJerusalemGuide: TravelGuide = {
       title: "By Train: The Fastest Independent Option",
       paragraphs: [
         "Israel Railways operates direct services from Tel Aviv to Jerusalem Yitzhak Navon via Ben Gurion Airport. Choose the closest station that has a direct departure: University, Savidor Center, HaShalom (near Azrieli) or HaHagana. Savidor and HaShalom are convenient for many central Tel Aviv hotels. Check your actual departure in the Israel Railways journey planner.",
-        "Allow about 35–50 minutes on board, depending on the station and service. Since 29 November 2026, the railway has scheduled up to three trains per hour on the corridor during peak periods (06:00–09:00 and 15:00–19:00). Outside those periods, check the timetable for your date. Allow extra time to get to the station, pass security checks and reach street level at Navon.",
-        "An adult single train journey in the 40–75 km fare band costs ₪27. For a return day trip, compare the ₪42 daily pass covering trains, buses and light rail within this distance band. This is less than two ₪27 single train fares and can cover eligible local rides in both cities. Confirm the exact fare and suitable pass for your stations before buying.",
+        "Allow around 35–50 minutes on board, depending on your station. Up to three trains per hour run during peak periods (06:00–09:00 and 15:00–19:00). Check the timetable for your travel date and allow extra time for the journey to the station, security checks and the exit at Navon.",
+        "A standard adult train ticket costs ₪27 each way. A ₪42 daily pass covering trains, buses and light rail is usually the best value for a return day trip, compared with ₪54 for two single train fares. It can also cover eligible local rides in both cities. Load the appropriate pass before departure or use a supported payment app, and validate at the station gates on entry and exit.",
       ],
       photo: {
         src: navon,
@@ -101,7 +90,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
           id: "train-voucher",
           title: "Free Advance Travel Voucher",
           paragraphs: [
-            "For the Jerusalem line, Israel Railways currently requires an additional free travel voucher for each passenger and each selected train. From 72 hours before the journey, search for your train, choose Order Travel Voucher and follow the mobile verification steps. The voucher is not the train ticket. Arrange the outward and return vouchers separately and keep them available for inspection. Recheck the requirement before you travel.",
+            "For the Jerusalem line, Israel Railways currently requires an additional free travel voucher for each passenger and each selected train. From 72 hours before the journey, search for your train, choose Order Travel Voucher and follow the mobile verification steps. Obtain the voucher in addition to your paid ticket or pass. Arrange vouchers for both directions and keep them available for inspection. Recheck the requirement before you travel.",
           ],
           inlineExternalLinks: [
             {
@@ -117,14 +106,6 @@ export const telAvivJerusalemGuide: TravelGuide = {
           text: "Israel Railways journey planner",
           href: "https://www.rail.co.il/",
         },
-        {
-          text: "scheduled up to three trains per hour",
-          href: "https://rail.co.il/?lan=en&page=navon-291126",
-        },
-        {
-          text: "40–75 km fare band",
-          href: "https://www.gov.il/he/pages/prices_update_2025",
-        },
       ],
       sourceIds: [
         "israel-rail",
@@ -138,8 +119,8 @@ export const telAvivJerusalemGuide: TravelGuide = {
       title: "By Public Bus: Egged 480 and 405",
       paragraphs: [
         "Egged line 480 departs from the Arlozorov bus terminal beside Tel Aviv Savidor Center railway station. Line 405 departs from the upper bus platforms of Tel Aviv Central Bus Station (near HaHagana). The usual services arrive at Jerusalem Central Bus Station, near Navon station and the light rail.",
-        "Both routes are regular intercity services. Allow around 60–90 minutes in normal traffic, possibly longer at busy times. A standard adult ticket in the 40–75 km fare band is ₪19 each way. A bus and light rail daily pass for the same distance band is ₪37.50. Confirm the exact timetable, platform and fare in the Egged or national journey planner. Some route variants terminate elsewhere.",
-        "Pay using a loaded Rav-Kav or supported mobile payment app. Contactless bank-card payment is offered on selected services only, so do not depend on it. Validate each ride, even if your pass covers it. You can read my Getting Around Tel Aviv guide for local transport to either terminal.",
+        "Allow around 60–90 minutes in normal traffic, with extra time at busy times. A standard adult bus ticket costs ₪19 each way. A ₪37.50 bus and light rail daily pass is usually better value for a return trip, especially if you also use local transport. Check your departure, platform and arrival stop in the Egged or national journey planner.",
+        "Pay using a loaded Rav-Kav or a supported mobile payment app. You can buy an anonymous Rav-Kav at participating kiosks or service centres and load it through Rav-Kav Online, the app or a loading point. Validate each ride, including those covered by your pass. My Getting Around Tel Aviv guide explains local transport to either terminal.",
       ],
       inlineLinks: [
         {
@@ -156,20 +137,25 @@ export const telAvivJerusalemGuide: TravelGuide = {
           text: "national journey planner",
           href: "https://bus.gov.il/en/home",
         },
+        {
+          text: "Rav-Kav Online",
+          href: "https://ravkavonline.co.il/en/",
+        },
       ],
       sourceIds: [
         "guide-bus-planner",
         "guide-tlv-jerusalem-bus-routes",
         "guide-jerusalem-public-transport-fares",
         "guide-public-transport-payments",
+        "guide-ravkav-visitor",
       ],
     },
     {
       id: "arrival",
       title: "From Jerusalem Station to the Old City",
       paragraphs: [
-        "Yitzhak Navon railway station and the Central Bus Station are opposite each other at the western entrance to Jerusalem. Neither is in the Old City. Navon is deep underground, so leave time for lifts or escalators and the walk to the tram stop.",
-        "Take the light rail L1 toward Neve Yaakov or an appropriate L3 service toward Damascus Gate from the Central Station/Binyanei HaUma hub. Get off at City Hall for New Gate, Mamilla or Jaffa Gate, or at Damascus Gate for the northern Old City. For Mahane Yehuda Market, alight at Mahane Yehuda. The journey to the Old City normally takes around 15–25 minutes including a short walk, plus waiting time and the station exit.",
+        "Yitzhak Navon railway station and the Central Bus Station are opposite each other at the western entrance to Jerusalem. Continue from either station to the Old City by light rail or taxi. Allow time for the lifts or escalators from Navon’s underground platforms to the tram stop.",
+        "Take the light rail L1 toward Neve Yaakov or an appropriate L3 service toward Damascus Gate from the Central Station/Binyanei HaUma hub. Get off at City Hall for New Gate (Christian Quarter) or Jaffa Gate via Mamilla, or at Damascus Gate for the northern markets and Muslim Quarter. For Mahane Yehuda Market, alight at Mahane Yehuda. Allow about 15–25 minutes including the walk, plus waiting time and the station exit.",
         "A standard short local ride costs ₪8. Eligible bus/light rail transfers within 90 minutes are covered when using the same Rav-Kav or app. Validate each leg. The local fare may already be covered by your appropriate daily pass. A licensed taxi from the station is convenient for mobility needs or the Mount of Olives. My Getting Around Jerusalem guide explains the city's light rail lines and connections.",
       ],
       photo: {
@@ -199,7 +185,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
       title: "Organised Jerusalem Day Tours from Tel Aviv",
       paragraphs: [
         "A shared guided excursion is a convenient way to visit the Old City and other main sights without arranging transport yourself. Most full-day trips take around 8–10 hours including travel. Choose a Jerusalem-only itinerary if this is your first visit and you want more time in the city.",
-        "Check that your booking includes both departure from and return to Tel Aviv, rather than a tour that finishes in Jerusalem. Verify hotel pickup or the meeting point, guiding language, amount of walking, lunch, entrance fees and cancellation arrangements. An alternative is to take the train yourself and meet a local guide in Jerusalem for a shorter walking tour.",
+        "Choose a tour with round-trip transport from Tel Aviv, or travel independently by train and meet a guide in Jerusalem for a shorter walking tour. Check the pickup point, guiding language, walking requirements, meal and admission inclusions, and cancellation conditions. For more options, see my Jerusalem tours page.",
         "If you are considering Jerusalem and Bethlehem in one excursion, check current entry eligibility and travel advice in my Tel Aviv to Bethlehem guide. Combining destinations leaves less time in Jerusalem.",
       ],
       inlineLinks: [
@@ -207,15 +193,19 @@ export const telAvivJerusalemGuide: TravelGuide = {
           text: "Tel Aviv to Bethlehem guide",
           to: "/travel-blog/tel-aviv-to-bethlehem/",
         },
+        {
+          text: "Jerusalem tours page",
+          to: "/tours/jerusalem/",
+        },
       ],
     },
     {
       id: "private-tour",
-      title: "Private Day Trips and Licensed Guides",
+      title: "By Taxi or Private Driver",
       paragraphs: [
-        "A private day trip lets you choose the pickup time, pace, sightseeing stops and return to your Tel Aviv hotel. It is especially useful for families, small groups or travelers who prefer less walking and more flexibility. You can combine an Old City visit with a viewpoint on the Mount of Olives, a museum or a longer lunch.",
-        "A private driver provides transport and can help with logistics, but transport alone is not a licensed guided tour. If you want historical or religious commentary at the sites, ask about arranging a licensed guide separately or book an excursion that explicitly includes one. Confirm the hours, number of passengers, vehicle, waiting time, guiding and admissions before booking.",
-        "I can arrange a private driver for your day in Jerusalem. Send me your preferred itinerary, date and passenger count using the contact form.",
+        "A taxi or private driver offers convenient pickup at your Tel Aviv hotel and drop-off near your first sightseeing stop. Book a one-way or return transfer, or arrange a driver to accompany you throughout the day. Choose your own pace, stops and return time, with flexibility for families, small groups and visitors who prefer less walking.",
+        "Most major sights in Jerusalem can be explored independently. A private driver can take you between the Old City, Mount of Olives, museums and other areas, with time at each stop tailored to your plans. Most of the Old City is explored on foot. If you would like more historical or religious context, a licensed local guide can be arranged separately.",
+        "A daytime taxi ride from Tel Aviv to Jerusalem costs approximately ₪340–440 per vehicle (as of December 2026). For a full-day driver, I can prepare a personalised quote covering your itinerary, waiting time and return to Tel Aviv. Send me your date, preferred itinerary and passenger count using the contact form.",
       ],
       inlineLinks: [
         {
@@ -228,33 +218,14 @@ export const telAvivJerusalemGuide: TravelGuide = {
           hash: "contact",
         },
       ],
-    },
-    {
-      id: "taxi",
-      title: "By Taxi or Private Transfer",
-      paragraphs: [
-        "A licensed taxi or pre-booked private transfer is convenient for direct pickup at your Tel Aviv hotel and drop-off near your first sightseeing stop. Jerusalem's historic streets have restricted vehicle access, so agree on a suitable meeting place for your return.",
-        "An indicative weekday daytime metered fare for 60–70 km and 60–90 minutes is around ₪340–440 per vehicle, before permitted extras. Traffic, pickup address, time of day, weekends, tolls and dispatch charges affect the final fare. This is an estimate from the April 2026 regulated tariff, not a fixed quote. See my taxi fares guide.",
-        "If you want a vehicle waiting throughout your visit, ask for a day-trip quote rather than assuming two single taxi fares include waiting. Book the return ride in advance, particularly on Friday or Saturday.",
-      ],
-      inlineLinks: [
-        {
-          text: "taxi fares guide",
-          to: "/travel-blog/taxi-fares-in-israel/",
-        },
-        {
-          text: "licensed taxi",
-          to: "/travel-blog/taxis-in-israel/",
-        },
-      ],
       sourceIds: ["guide-tlv-deadsea-taxi"],
     },
     {
       id: "driving",
       title: "By Rental Car: Driving and Parking",
       paragraphs: [
-        "Highway 1 connects Tel Aviv and Jerusalem. Allow around 60–90 minutes in normal conditions, longer with rush-hour traffic. A rental car can make sense when your itinerary includes stops outside the city, but it is rarely the easiest option for an Old City-only day trip.",
-        "Park outside the Old City walls, for example at a suitable public garage near Mamilla or the city center, and continue on foot or by light rail. Check opening hours, prices and the availability of spaces. Do not assume you can drive into the Old City or park on narrow streets. Budget for rental, insurance, fuel, parking and any tolls.",
+        "Highway 1 connects Tel Aviv and Jerusalem. Allow around 60–90 minutes in normal conditions, longer with rush-hour traffic. A rental car is useful if your itinerary includes additional stops outside Jerusalem. For an Old City-focused visit, the train and light rail are particularly convenient.",
+        "Access to vehicle routes inside the Old City is restricted to taxis and authorised vehicles during the day. Park outside the walls at Mamilla or Karta for Jaffa Gate, or Givati near Dung Gate and the Western Wall. Continue on foot and check parking hours, availability and prices. Budget for rental, insurance, fuel, parking and any tolls.",
         "Check driving-license requirements, rental conditions and office hours if returning the car on Friday evening or Saturday. See my car rental guide for practical advice.",
       ],
       inlineLinks: [
@@ -263,21 +234,13 @@ export const telAvivJerusalemGuide: TravelGuide = {
           to: "/car-rental/",
         },
       ],
-    },
-    {
-      id: "sherut",
-      title: "Shared Taxis (Sherut)",
-      paragraphs: [
-        "Intercity shared taxis have historically operated between Tel Aviv and Jerusalem from the area around Tel Aviv Central Bus Station, departing when enough passengers are ready. Current availability and departure points can vary. Confirm directly with a licensed operator that the service is running on your specific date, what fare applies and where you can board in each city.",
-        "Do not rely on an unconfirmed sherut as your only Saturday return plan. If you cannot confirm both directions, reserve a private ride or operating excursion instead.",
-      ],
-      sourceIds: ["guide-tlv-jerusalem-sherut"],
+      sourceIds: ["guide-tlv-jerusalem-old-city-access"],
     },
     {
       id: "sights",
       title: "Main Sites to Visit in Jerusalem",
       paragraphs: [
-        "For a first visit, prioritize the Old City and one additional area rather than trying to see every major site. Most of the historic center is best explored on foot. Allow extra time for security checks, religious services, crowds, stairs and uneven stone lanes.",
+        "For a first visit, prioritise the Old City and one additional area. Most of the historic centre is best explored on foot. Allow extra time for security checks, religious services, crowds and uneven stone lanes. Visitors with limited mobility may prefer taxi drop-off near Jaffa Gate or Dung Gate and a shorter walking route.",
       ],
       photo: {
         src: lane,
@@ -285,10 +248,11 @@ export const telAvivJerusalemGuide: TravelGuide = {
       },
       bullets: [
         "Old City: Jaffa Gate, the four quarters, the Western Wall, the Via Dolorosa and the Church of the Holy Sepulchre.",
+        "Temple Mount: Non-Muslim visitors can visit the open compound during designated visiting hours, generally Sunday to Thursday. Check access and dress requirements in advance.",
         "Panoramic viewpoints: The Mount of Olives offers views of the Old City and historic churches. A taxi or organised tour helps on the steep slopes.",
         "Sacred sites: On Mount Zion, visit the Room of the Last Supper, King David's Tomb and the Dormition Abbey area.",
         "Food and markets: Mahane Yehuda Market has food stalls, restaurants and a lively local atmosphere. A useful lunch or afternoon stop.",
-        "Art and history: Choose one of Jerusalem's museums, such as the Israel Museum or Yad Vashem, if you have several hours. Check opening hours and advance-ticket or reservation requirements.",
+        "Art and history: Choose one of Jerusalem's museums, such as the Israel Museum or Yad Vashem, if you have several hours. Reserve a visit at Yad Vashem in advance and check opening hours.",
       ],
       boldBulletLabels: true,
       inlineLinks: [
@@ -317,12 +281,27 @@ export const telAvivJerusalemGuide: TravelGuide = {
           to: "/travel-blog/museums-in-jerusalem/",
         },
       ],
+      inlineExternalLinks: [
+        {
+          text: "designated visiting hours",
+          href: "https://www.itraveljerusalem.com/en/attraction/temple-mount",
+        },
+        {
+          text: "Reserve a visit at Yad Vashem",
+          href: "https://online-reservations.yadvashem.org/en/reservations",
+        },
+      ],
+      sourceIds: [
+        "guide-tlv-jerusalem-old-city-access",
+        "guide-tlv-jerusalem-temple-mount",
+        "guide-tlv-jerusalem-yad-vashem",
+      ],
     },
     {
       id: "itinerary",
       title: "Suggested One-Day Itinerary",
       paragraphs: [
-        "Leave your Tel Aviv hotel early and plan to reach the Old City in the morning. This is a sample for a weekday independent trip, not a fixed timetable. Adjust the day to your pace, season, site opening times and your confirmed return service.",
+        "Leave your Tel Aviv hotel early and plan to reach the Old City in the morning. Use this flexible weekday itinerary and adjust it to your pace, site opening times and return service.",
       ],
       photo: {
         src: market,
@@ -344,13 +323,13 @@ export const telAvivJerusalemGuide: TravelGuide = {
           ],
         },
       ],
-      tip: "Leave enough time to reach the station and use an earlier return service rather than depending on the final departure.",
+      tip: "Allow enough time to reach the station and choose a return service with a later departure available as a backup.",
     },
     {
       id: "shabbat",
       title: "Travel on Friday, Saturday and Holidays",
       paragraphs: [
-        "Regular trains, Egged intercity buses and Jerusalem light rail generally pause from Friday afternoon until Saturday evening. Friday's last departures can be much earlier than expected. Check the complete return journey before leaving Tel Aviv. The free weekend buses inside the Tel Aviv area do not provide regular service to Jerusalem.",
+        "Regular trains, Egged intercity buses and Jerusalem light rail generally pause from Friday afternoon until Saturday evening. Friday's last departures can be much earlier than expected. Check the complete return journey before leaving Tel Aviv. Tel Aviv's free weekend bus network serves the metropolitan area.",
         "For Saturday daytime, pre-book a taxi, private driver, rental car or a tour that explicitly operates on that date and returns to Tel Aviv. Some Old City businesses and holy sites remain accessible, but Jewish businesses, many restaurants and museums may close or have different hours. Religious sites can also restrict access during services or festivals.",
         "Read my Shabbat in Israel guide for practical advice. Check current opening hours, your government's travel guidance (such as the UK FCDO advice) and official transport announcements before setting off.",
       ],
@@ -388,7 +367,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
     },
     {
       q: "How much does the train or bus cost?",
-      a: "Standard adult fares in the 40–75 km band are ₪27 by train or ₪19 by bus. A combined train, bus and light rail daily pass is ₪42, or ₪37.50 without national rail. Check the precise fare for your trip.",
+      a: "A standard adult ticket costs ₪27 by train or ₪19 by bus each way. For return travel, a combined train, bus and light rail daily pass costs ₪42, or ₪37.50 for bus and light rail. Check the appropriate pass when buying.",
     },
     {
       q: "Do I need to book the train in advance?",
@@ -404,7 +383,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
     },
     {
       q: "Is it worth renting a car for a Jerusalem day trip?",
-      a: "Usually not for the Old City alone. The train and light rail avoid traffic and parking. A car can be useful if you plan additional stops beyond Jerusalem.",
+      a: "The train and light rail are convenient for an Old City-focused visit. A rental car is useful if you plan additional stops outside Jerusalem, with parking outside the walls.",
     },
   ],
   sourceIds: [
@@ -418,7 +397,10 @@ export const telAvivJerusalemGuide: TravelGuide = {
     "guide-jerusalem-light-rail-operating",
     "guide-jerusalem-light-rail-stations",
     "guide-tlv-deadsea-taxi",
-    "guide-tlv-jerusalem-sherut",
+    "guide-ravkav-visitor",
+    "guide-tlv-jerusalem-old-city-access",
+    "guide-tlv-jerusalem-temple-mount",
+    "guide-tlv-jerusalem-yad-vashem",
     "guide-tlv-jerusalem-travel-advice",
   ],
   related: [
