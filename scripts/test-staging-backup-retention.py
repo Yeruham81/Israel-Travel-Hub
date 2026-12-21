@@ -69,6 +69,8 @@ class StagingBackupRetentionTest(unittest.TestCase):
         file.write_text("not a backup directory")
         old = self.run_backup("102", 100)
         (old / "external").symlink_to(external, target_is_directory=True)
+        # Creating a directory entry updates its mtime; restore the fixture age.
+        os.utime(old, (100, 100))
         self.run_backup("103", 200)
         self.run_backup("104", 300)
         prepare(self.root, self.prod, "105-1")
