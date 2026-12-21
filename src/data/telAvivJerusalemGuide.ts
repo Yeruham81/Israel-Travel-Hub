@@ -137,6 +137,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
         "guide-tlv-jerusalem-rail-upgrade",
         "guide-jerusalem-train-voucher",
       ],
+      tip: "Consider combining transport options. Travelling to Jerusalem by train and arranging a private ride back to your Tel Aviv hotel can give you greater flexibility at the end of a long sightseeing day.",
     },
     {
       id: "bus",
@@ -255,6 +256,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
         "guide-jerusalem-light-rail-stations",
         "guide-jerusalem-public-transport-fares",
       ],
+      tip: "I recommend taking a taxi to the Mount of Olives viewpoint and, if you are comfortable walking downhill, continuing on foot towards the Garden of Gethsemane.",
     },
     {
       id: "tours",
@@ -295,6 +297,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
         },
       ],
       sourceIds: ["guide-tlv-deadsea-taxi"],
+      tip: "When exploring the Old City independently, arrange to meet your driver at a different gate from the one you entered. This allows you to explore more of the city without retracing your steps.",
     },
     {
       id: "driving",
@@ -386,6 +389,10 @@ export const telAvivJerusalemGuide: TravelGuide = {
         "guide-tlv-jerusalem-temple-mount",
         "guide-tlv-jerusalem-yad-vashem",
       ],
+      tip: "If visiting the Temple Mount is important to you, plan your morning around its visiting hours and arrange the rest of your itinerary accordingly.",
+      tips: [
+        "Check the weather forecast for Jerusalem separately from Tel Aviv. Jerusalem can be considerably cooler, particularly during winter and in the evening, so bring an extra layer of clothing.",
+      ],
     },
     {
       id: "itinerary",
@@ -414,6 +421,9 @@ export const telAvivJerusalemGuide: TravelGuide = {
         },
       ],
       tip: "Allow enough time to reach the station and choose a return service with a later departure available as a backup.",
+      tips: [
+        "Mahane Yehuda Market is a convenient final stop before returning to Tel Aviv, with plenty of places to eat and easy access to the light rail towards Yitzhak Navon railway station.",
+      ],
     },
     {
       id: "shabbat",
@@ -438,6 +448,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
         "guide-jerusalem-light-rail-operating",
         "guide-tlv-jerusalem-travel-advice",
       ],
+      tip: "If you are relying on public transport, I recommend visiting Jerusalem between Sunday and Thursday. With a rental car or private driver, weekends and holidays can be a better choice, with less road traffic and often fewer crowds at the sights. Check opening hours and religious events, especially on major holidays.",
     },
   ],
   checklist: [

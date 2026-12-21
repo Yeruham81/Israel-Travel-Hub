@@ -86,6 +86,7 @@ export type GuideSubsection = {
   highlightedLinks?: { label: string; href: string; context: string }[];
   tables?: GuideTable[];
   tip?: string;
+  tips?: string[];
 };
 export type GuideSection = GuideSubsection & { subsections?: GuideSubsection[] };
 export type GuideReading = { label: string; href: string; note: string };

@@ -71,6 +71,27 @@ describe("Tel Aviv to Jerusalem guide", () => {
     ).toContain("your own return transport");
   });
 
+  it("includes seven new practical tips and retains the return-planning tip", () => {
+    const tipsFor = (id: string) => {
+      const section = guide.sections.find((item) => item.id === id);
+      return [section?.tip, ...(section?.tips ?? [])].filter(Boolean).join(" ");
+    };
+    expect(tipsFor("train")).toContain("private ride back");
+    expect(tipsFor("arrival")).toContain("Garden of Gethsemane");
+    expect(tipsFor("private-tour")).toContain("a different gate");
+    expect(tipsFor("sights")).toContain("Temple Mount");
+    expect(tipsFor("sights")).toContain("weather forecast for Jerusalem");
+    expect(tipsFor("itinerary")).toContain("Mahane Yehuda Market");
+    expect(tipsFor("itinerary")).toContain("later departure available as a backup");
+    expect(tipsFor("shabbat")).toContain("Sunday and Thursday");
+    expect(tipsFor("shabbat")).toContain("weekends and holidays");
+    const allTips = guide.sections.flatMap((section) => [
+      ...(section.tip ? [section.tip] : []),
+      ...(section.tips ?? []),
+    ]);
+    expect(allTips).toHaveLength(8);
+  });
+
   it("provides navigable Google Maps links for the named transport facilities and parking", () => {
     const queries = new Set<string>();
     const labels = new Set<string>();

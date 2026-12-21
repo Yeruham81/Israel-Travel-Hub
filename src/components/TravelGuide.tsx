@@ -1671,17 +1671,18 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                 {section.highlightedLinks?.map((link) => (
                   <UsefulLinkCallout key={link.href} {...link} />
                 ))}
-                {section.tip && (
+                {[...(section.tip ? [section.tip] : []), ...(section.tips ?? [])].map((tip) => (
                   <aside
+                    key={tip}
                     role="note"
                     className="mt-5 flex max-w-4xl items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/25 dark:text-amber-100"
                   >
                     <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden />
                     <p>
-                      <strong>Tip:</strong> {section.tip}
+                      <strong>Tip:</strong> {tip}
                     </p>
                   </aside>
-                )}
+                ))}
                 {id === "jerusalemDeadSea" && section.id === "tours" && <DeadSeaTourOptions />}
                 {id === "telAvivDeadSea" && section.id === "tours" && (
                   <DeadSeaTourOptions origin="tel-aviv" pageId="tlv_dead_sea" />
