@@ -89,8 +89,13 @@ function job_local_status(int $now): array {
     $success=db()->prepare("SELECT status,details,observed_at FROM admin_job_events WHERE job_name=? AND status='success' ORDER BY observed_at DESC,id DESC LIMIT 100");
     $result=[];
     foreach(job_catalog() as $key=>$spec) {
-        $latest->execute([$key]);$last=null;
-        foreach($latest->fetchAll() as $row) { $decoded=job_decode($row);if ($decoded&&$decoded['mode']==='scheduled') {$last=$decoded;break;} }
+        $latest->execute([$key]);$last=null;$lastCompleted=null;
+        foreach($latest->fetchAll() as $row) {
+            $decoded=job_decode($row);
+            if (!$decoded||$decoded['mode']!=='scheduled') continue;
+            $last??=$decoded;
+            if (in_array($decoded['outcome'],['success','partial'],true)) {$lastCompleted=$decoded['finished'];break;}
+        }
         $success->execute([$key]);$lastSuccess=null;
         foreach($success->fetchAll() as $row) { $decoded=job_decode($row);if ($decoded&&$decoded['mode']==='scheduled') {$lastSuccess=$decoded['finished'];break;} }
         if($key==='security-audit'){
@@ -107,7 +112,8 @@ function job_local_status(int $now): array {
             $result[]=['key'=>$key,'label'=>$spec['label'],'frequency'=>$spec['frequency'],'last'=>$last,'last_success'=>$lastSuccess,'enabled_at'=>$activation]+job_health($last,$lastSuccess,$spec,$now);
             continue;
         }
-        $result[]=['key'=>$key,'label'=>$spec['label'],'frequency'=>$spec['frequency'],'last'=>$last,'last_success'=>$lastSuccess]+job_health($last,$lastSuccess,$spec,$now);
+        $result[]=['key'=>$key,'label'=>$spec['label'],'frequency'=>$spec['frequency'],'last'=>$last,'last_success'=>$lastSuccess,
+            'last_completed'=>$lastCompleted]+job_health($last,$lastSuccess,$spec,$now);
     }
     return $result;
 }
@@ -145,3 +151,4 @@ function job_provider_status(int $now,string $private): array {
         return ['state'=>'available','rows'=>$rows,'message'=>null];
     } catch (\Throwable $e) { return ['state'=>'unknown','rows'=>[],'message'=>'Collection history unavailable.']; }
 }
+

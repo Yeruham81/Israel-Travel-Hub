@@ -107,7 +107,7 @@ function clarity_read(string $file): ?array {
 }
 // Each scope is attempted once per fixed 12-hour window, including failed attempts.
 // Persist the attempt before calling the API. The caller holds the existing analytics batch lock.
-function clarity_collect(string $root,int $now,callable $http,callable $canStart): array {
+function clarity_collect(string $root,int $now,callable $http,callable $canStart,?callable $observe=null): array {
     if (!clarity_enabled($root)) return ['status'=>'disabled','data'=>0,'empty'=>0,'failed'=>0,'deferred'=>0];
     $token=clarity_token($root);
     $dir=$root.'/clarity-snapshots';
@@ -134,10 +134,12 @@ function clarity_collect(string $root,int $now,callable $http,callable $canStart
             $record['error']=preg_match('/^(?:http_[1-5][0-9]{2}|configuration|transport|invalid_response)$/D',$e->getMessage())?$e->getMessage():'internal';
             clarity_write($file,$record);
             $result['failed']++;
+            if ($observe!==null) $observe($scope,'failed',$record['error']);
             // Do not use more quota after authentication, quota or transport failures.
             $result['deferred']+=count(CLARITY_SCOPES)-array_search($scope,array_keys(CLARITY_SCOPES),true)-1;
             break;
         }
+        if ($observe!==null) $observe($scope,$record['status'],null);
     }
     foreach (glob($dir.'/*.json')?:[] as $file) {
         if (preg_match('/^(\d+)-(overall|pages|devices)\.json$/D',basename($file),$m)&&(int)$m[1]<$slot-180) @unlink($file);
@@ -187,3 +189,4 @@ function render_analytics_clarity(string $root): void {
         </tbody></table></div></details><?php endif; ?></section><?php
     endforeach;
 }
+

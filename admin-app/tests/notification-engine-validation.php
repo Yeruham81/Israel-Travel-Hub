@@ -48,6 +48,53 @@ verify(notification_task_observations([$job],$now,$settings['enabled_at'])['task
 verify(notification_task_observations([$job],$now,$now-60000)['task:fx-refresh']['status']==='fault','Missing scheduled record after grace detected');
 $job['last']=['outcome'=>'running','started'=>$now-10,'finished'=>null];
 verify(notification_task_observations([$job],$now,$settings['enabled_at'])['task:fx-refresh']['status']==='unknown','In-progress run cannot clear fault');
+$batch=['key'=>'analytics-batch','last'=>['outcome'=>'partial','started'=>$now-60,'finished'=>$now-30],
+    'last_success'=>$now-90000,'last_completed'=>$now-30];
+verify(notification_task_observations([$batch],$now,$settings['enabled_at'])['task:analytics-batch']['status']==='healthy','Partial collection proves scheduler completion, not provider health');
+$batch['last']=['outcome'=>'busy','started'=>$now-10,'finished'=>$now-9];
+verify(notification_task_observations([$batch],$now,$settings['enabled_at'])['task:analytics-batch']['status']==='unknown','Recent partial completion prevents false overdue alert after busy run');
+$batch['last']=['outcome'=>'failure','started'=>$now-60,'finished'=>$now-30];
+verify(notification_task_observations([$batch],$now,$settings['enabled_at'])['task:analytics-batch']['status']==='fault','Actual batch failure remains alertable');
+
+$providerState=analytics_health_prepare(null,[['ga4','fixture-property'],['ga4-detail','fixture-property']],true,$now-120);
+$gaKey='provider:'.analytics_health_id('ga4','fixture-property');
+$detailKey='provider:'.analytics_health_id('ga4-detail','fixture-property');
+$clarityKey='provider:'.analytics_health_id('clarity-overall','');
+analytics_health_record($providerState,'ga4','fixture-property','empty',$now-60);
+analytics_health_record($providerState,'ga4-detail','fixture-property','failed',$now-59,'http_429');
+analytics_health_record($providerState,'clarity-overall','','failed',$now-58,'invalid_response');
+$providerState['completed_at']=$now;
+$providerObserved=analytics_health_observations($providerState,$now,$settings['enabled_at']);
+verify($providerObserved[$gaKey]['status']==='healthy'&&$providerObserved[$detailKey]['status']==='fault'
+    &&str_contains($providerObserved[$detailKey]['description'],'http_429')
+    &&$providerObserved[$clarityKey]['status']==='fault','Separate reports include safe specific errors; EMPTY is success');
+verify(count($providerObserved)===3,'Not-attempted Clarity scopes do not create immediate faults');
+$providerPlan=notification_plan(notification_new_state($settings['enabled_at']),$providerObserved,$settings,$now);
+verify(count($providerPlan['actions'])===2,'Only failed sources generate alerts');
+$providerIncident=notification_complete(notification_reserve($providerPlan['state'],$providerPlan['actions'],$now),$providerPlan['actions'],'accepted',$now);
+verify(notification_state_validate($providerIncident,$settings['enabled_at'],$now)!==null,'Provider keys survive persistent notification state validation');
+analytics_health_record($providerState,'ga4','fixture-property','data',$now+60);
+$providerState['completed_at']=$now+60;
+verify(notification_plan($providerIncident,analytics_health_observations($providerState,$now+60,$settings['enabled_at']),$settings,$now+60)['actions']===[],
+    'Success of a sibling report cannot recover either provider incident');
+analytics_health_record($providerState,'clarity-overall','','empty',$now+61);
+$providerState['completed_at']=$now+61;
+$providerRecovered=notification_plan($providerIncident,analytics_health_observations($providerState,$now+61,$settings['enabled_at']),$settings,$now+61);
+verify(count($providerRecovered['actions'])===1&&$providerRecovered['actions'][$clarityKey]['type']==='recovery','Only the actually recovered report receives recovery');
+verify(analytics_health_observations($providerState,$now+ANALYTICS_PROVIDER_CADENCE+62,$settings['enabled_at'])===[],'Stale batch evidence cannot close incidents or flood alerts');
+$late=analytics_health_prepare($providerState,[['ga4','fixture-property'],['ga4-detail','fixture-property']],true,$now+ANALYTICS_PROVIDER_CADENCE+120);
+$late['completed_at']=$now+ANALYTICS_PROVIDER_CADENCE+120;
+$lateObs=analytics_health_observations($late,$late['completed_at'],$settings['enabled_at']);
+verify($lateObs[$gaKey]['status']==='fault'&&str_contains($lateObs[$gaKey]['description'],'No recent scheduled result'),'Deferred recent reports can become overdue without being recorded as failed requests');
+$providerDir=sys_get_temp_dir().'/ith-provider-health-'.bin2hex(random_bytes(8));mkdir($providerDir,0700);
+try {
+    analytics_health_write($providerDir,$providerState,$now+61);
+    verify(analytics_health_read($providerDir,$now+61)===$providerState,'Private provider state round trip');
+    verify((fileperms($providerDir.'/'.ANALYTICS_PROVIDER_FILE)&0777)===0600
+        &&!str_contains(file_get_contents($providerDir.'/'.ANALYTICS_PROVIDER_FILE),'fixture-property'),'No raw property IDs in private state');
+    $changed=analytics_health_prepare($providerState,[['ga4','fixture-property']],false,$now+120);
+    verify(!isset(analytics_health_observations($changed,$now+120,$settings['enabled_at'])[$detailKey]),'Disabled report cannot emit a false recovery');
+} finally { unlink($providerDir.'/'.ANALYTICS_PROVIDER_FILE);rmdir($providerDir); }
 $run=['id'=>10,'attempt'=>1,'file'=>'deploy-hostinger-premium.yml','name'=>'Static deployment','branch'=>'main','type'=>'deployment','event'=>'workflow_run',
     'created_at'=>'2026-12-03T17:50:00Z','updated_at'=>'2026-12-03T17:51:00Z','status'=>'failure'];
 $snapshot=['connected'=>true,'stale'=>false,'groups'=>['deploy-hostinger-premium.yml'=>['available'=>true,'latest'=>$run,'confirmed'=>null]]];
@@ -89,3 +136,4 @@ try {
     rmdir($dir);
 }
 fwrite(STDOUT,"PASS: notification detection, recovery evidence, disabled transport and durable deduplication\n");
+
