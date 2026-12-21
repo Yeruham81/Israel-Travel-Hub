@@ -220,7 +220,9 @@ export function TourCategoryPage({
   const attractionRegions = attractionRegionsForTours[id] ?? [];
   const sourceIds = products.flatMap((tour) => [
     ...(tour.price ? [tour.price.sourceId] : []),
-    ...offersForTour(tour.id).map((offer) => offer.id),
+    ...offersForTour(tour.id, id === "jerusalem" ? "tours-jerusalem" : undefined)
+      .filter((offer) => id !== "jerusalem" || offer.provider.isAffiliate)
+      .map((offer) => offer.id),
   ]);
   return (
     <main className="mx-auto max-w-5xl px-4 pb-12">
