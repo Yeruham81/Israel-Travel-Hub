@@ -24,8 +24,8 @@ const editorial = process.argv.includes("--editorial");
 function verifyContactJump(main, page) {
   const links = [...main.matchAll(/<a\b[^>]*\bhref="#contact"[^>]*>([\s\S]*?)<\/a>/gi)];
   assert(
-    links.some(
-      ([, content]) => sameText(content.replace(/<!--[^]*?-->|<[^>]*>/g, "").trim(), "Contact me"),
+    links.some(([, content]) =>
+      sameText(content.replace(/<!--[^]*?-->|<[^>]*>/g, "").trim(), "Contact me"),
     ),
     "Missing Contact me jump link: " + page,
   );
