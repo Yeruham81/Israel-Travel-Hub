@@ -9,7 +9,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
   id: "telAvivJerusalem",
   title: "How to Get from Tel Aviv to Jerusalem",
   description:
-    "Plan a Jerusalem day trip from Tel Aviv: compare trains, Egged buses 480 and 405, organised tours, taxis, private drivers and rental cars, with costs and Shabbat advice.",
+    "Plan a Jerusalem day trip from Tel Aviv. Compare trains, buses, guided tours, taxis, private drivers and car rental, with costs and Shabbat tips.",
   intro:
     "Staying in Tel Aviv and planning a day in Jerusalem? Compare the fastest and most practical ways to reach the city, explore its main sights and return to your hotel the same day.",
   answer:
