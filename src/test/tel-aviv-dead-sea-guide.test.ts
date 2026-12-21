@@ -9,7 +9,9 @@ describe("Tel Aviv to the Dead Sea guide", () => {
     expect(guide.related).toHaveLength(6);
     expect(guide.related).toContain("telAvivJerusalem");
     expect(guide.sections.find((section) => section.id === "destinations")?.tips).toHaveLength(2);
-    const links = guide.sections.find((section) => section.id === "connections")?.inlineExternalLinks;
+    const links = guide.sections.find(
+      (section) => section.id === "connections",
+    )?.inlineExternalLinks;
     expect(links?.some((link) => link.text === "free travel voucher")).toBe(true);
   });
 
@@ -43,9 +45,11 @@ describe("Tel Aviv to the Dead Sea guide", () => {
     expect(telAvivDeadSeaTourCards[2]?.subtitle).toContain("cost extra");
   });
 
-  it("uses three affiliate products, one direct private product, and two search links", () => {
+  it("uses four Travelpayouts product links and two affiliate search links", () => {
     expect(telAvivDeadSeaTourCards).toHaveLength(4);
-    const privateTour = telAvivDeadSeaTourCards.find((tour) => tour.directBooking);
+    const privateTour = telAvivDeadSeaTourCards.find(
+      (tour) => tour.id === "tlv-deadsea-private-viator",
+    );
     expect(privateTour).toMatchObject({
       priceBasis: "per_group",
       maxPartySize: 4,
@@ -53,12 +57,9 @@ describe("Tel Aviv to the Dead Sea guide", () => {
     });
     expect(privateTour?.sourceUrl).toContain("30489P53");
     expect(telAvivDeadSeaSearchLinks).toHaveLength(2);
-    const links = [
-      ...telAvivDeadSeaTourCards.filter((tour) => !tour.directBooking),
-      ...telAvivDeadSeaSearchLinks,
-    ];
-    expect(new Set(links.map((link) => link.subId)).size).toBe(5);
-    expect(new Set(links.map((link) => affiliateConfig[link.id]?.trackingUrl)).size).toBe(5);
+    const links = [...telAvivDeadSeaTourCards, ...telAvivDeadSeaSearchLinks];
+    expect(new Set(links.map((link) => link.subId)).size).toBe(6);
+    expect(new Set(links.map((link) => affiliateConfig[link.id]?.trackingUrl)).size).toBe(6);
     for (const link of links) {
       expect(link.subId).toMatch(/^tlv_dead_sea_/);
       expect(affiliateConfig[link.id]?.trackingUrl).toMatch(

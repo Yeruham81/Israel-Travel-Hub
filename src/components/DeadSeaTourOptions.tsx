@@ -85,8 +85,7 @@ export function DeadSeaTourOptions({
           .filter((tour) => !selectedIds || selectedIds.includes(tour.id))
           .map((tour) => {
             const trackingUrl = affiliateConfig[tour.id]?.trackingUrl;
-            const href = trackingUrl ?? (tour.directBooking ? tour.sourceUrl : undefined);
-            if (!href) return null;
+            if (!trackingUrl) return null;
             const photo = tourPhotos[tour.photoId];
             return (
               <ExternalProviderTourCard
@@ -105,19 +104,15 @@ export function DeadSeaTourOptions({
                   basis: tour.priceBasis ?? "per_person",
                   maxPartySize: tour.maxPartySize,
                 }}
-                href={href}
-                affiliate={Boolean(trackingUrl)}
-                onClick={
-                  trackingUrl
-                    ? () =>
-                        recordAffiliateTourClick({
-                          pageId,
-                          productId: tour.id,
-                          offerId: tour.id,
-                          provider: tour.provider,
-                          linkUrl: trackingUrl,
-                        })
-                    : undefined
+                href={trackingUrl}
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId,
+                    productId: tour.id,
+                    offerId: tour.id,
+                    provider: tour.provider,
+                    linkUrl: trackingUrl,
+                  })
                 }
               />
             );

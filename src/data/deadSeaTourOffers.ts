@@ -19,7 +19,6 @@ export type DeadSeaTourCard = {
   fromUsd: number;
   priceBasis?: "per_person" | "per_group";
   maxPartySize?: number;
-  directBooking?: boolean;
   rating: number;
   reviewCount: number;
   checkedAt: string;
@@ -165,6 +164,7 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
   },
   {
     id: "tlv-deadsea-private-viator",
+    subId: "tlv_dead_sea_private_viator",
     provider: "Viator",
     title: "Private Masada & Dead Sea Tour",
     subtitle: "Private Tel Aviv pickup, Masada and beach time. Entrance fees are extra.",
@@ -172,7 +172,6 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
     fromUsd: 1199,
     priceBasis: "per_group",
     maxPartySize: 4,
-    directBooking: true,
     rating: 5,
     reviewCount: 6,
     checkedAt: "2026-12-21",
