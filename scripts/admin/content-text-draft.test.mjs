@@ -37,6 +37,33 @@ test("validated draft is passed to the existing occurrence planner", () => {
   assert.throws(() => planDraft(index, inventory, {}, request), /missing or ambiguous/);
 });
 
+test("draft can update the organised-tour duration in a guide comparison row", () => {
+  const page = "/travel-blog/tel-aviv-to-jerusalem/";
+  const file = "src/data/telAvivJerusalemGuide.ts";
+  const original = "Usually 7.5–10 hrs including travel, from US$70 per person";
+  const replacement = "Usually 8–10 hrs including travel, from US$70 per person";
+  const row = ["Organised day tour", original];
+  const source = `export const guide = { comparison: { rows: ${JSON.stringify([row])} } };`;
+  const index = { commit, pages: { [page]: [[original, "td", "main"]] } };
+  const inventory = {
+    pages: [{ path: page, files: [file] }],
+    files: { [file]: { pages: [page] } },
+  };
+  const result = planDraft(
+    index,
+    inventory,
+    { [file]: source },
+    {
+      ...request,
+      changes: [{ page, id: 0, original, replacement }],
+    },
+  );
+  assert.equal(result.files.length, 1);
+  assert.equal(result.files[0].file, file);
+  assert.equal(result.files[0].content, source.replace(original, replacement));
+  assert.equal(result.expected[page][0][0], replacement);
+});
+
 test("only explicitly allowlisted generated files are excluded from authored changes", () => {
   assert.deepEqual(
     authoredChanges([
