@@ -675,6 +675,11 @@ export function TourCatalog({
             [
               "GetYourGuide",
               "tours-jerusalem-search-gyg",
+              "Browse All Jerusalem Tours on GetYourGuide",
+            ],
+            [
+              "GetYourGuide",
+              "tours-jerusalem-tel-aviv-search-gyg",
               "Jerusalem Tours from Tel Aviv on GetYourGuide",
             ],
           ].map(([provider, key, label]) => {

@@ -386,11 +386,13 @@ export function SourceList({
   intro = "",
   compact = false,
   linksOnly = false,
+  affiliateUrl,
 }: {
   ids: string[];
   intro?: string;
   compact?: boolean;
   linksOnly?: boolean;
+  affiliateUrl?: ((id: string) => string | undefined) | undefined;
 }) {
   const sources = publicSources(ids);
   if (!sources.length) return null;
@@ -407,9 +409,21 @@ export function SourceList({
                 : "rounded-xl border bg-card p-4 text-sm"
             }
           >
-            <ExtLink href={s.url} className="font-semibold text-primary">
-              {(compact ? s.title : `${s.publisher}: ${s.title}`).replaceAll(" — ", " - ")}
-            </ExtLink>
+            {affiliateUrl?.(s.id) ? (
+              <a
+                href={affiliateUrl(s.id)}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="font-semibold text-primary"
+              >
+                {(compact ? s.title : `${s.publisher}: ${s.title}`).replaceAll(" — ", " - ")}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <ExtLink href={s.url} className="font-semibold text-primary">
+                {(compact ? s.title : `${s.publisher}: ${s.title}`).replaceAll(" — ", " - ")}
+              </ExtLink>
+            )}
             {!linksOnly && s.note && (!compact || !s.id.startsWith("hotel-")) && (
               <p className="mt-1 text-muted-foreground">{s.note}</p>
             )}

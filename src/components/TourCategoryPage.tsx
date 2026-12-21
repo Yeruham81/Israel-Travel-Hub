@@ -220,7 +220,9 @@ export function TourCategoryPage({
   const attractionRegions = attractionRegionsForTours[id] ?? [];
   const sourceIds = products.flatMap((tour) => [
     ...(tour.price ? [tour.price.sourceId] : []),
-    ...offersForTour(tour.id).map((offer) => offer.id),
+    ...offersForTour(tour.id, id === "jerusalem" ? "tours-jerusalem" : undefined)
+      .filter((offer) => id !== "jerusalem" || offer.provider.isAffiliate)
+      .map((offer) => offer.id),
   ]);
   return (
     <main className="mx-auto max-w-5xl px-4 pb-12">
@@ -544,49 +546,95 @@ export function TourCategoryPage({
                   : "mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               }
             >
-              {localCards.map((item) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  <HeavyResponsiveImage
-                    src={
-                      tourCategories.find(
-                        (other) => String(tourCategoryPaths[other.id]) === String(item.to),
-                      )?.photo.src ??
-                      guideHeroPhotoForPath(String(item.to))?.src ??
-                      item.photo.src
-                    }
-                    srcSet={sharedCardSrcSet(
-                      tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)?.photo
-                        .src ??
-                        guideHeroPhotoForPath(String(item.to))?.src ??
-                        item.photo.src,
-                    )}
-                    sizes="auto, (min-width: 1024px) 340px, 45vw"
-                    alt={
-                      tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)?.photo
-                        .alt ??
-                      guideHeroPhotoForPath(String(item.to))?.alt ??
-                      item.photo.alt
-                    }
-                    width={320}
-                    height={176}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <span className="flex flex-1 flex-col p-3.5">
-                    <span className="text-base font-semibold leading-snug text-foreground group-hover:text-primary">
-                      {item.title}
-                    </span>
-                    <span className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
-              ))}
+              {id === "jerusalem"
+                ? localCards.map((item) => (
+                    <article
+                      key={item.to}
+                      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card"
+                    >
+                      <HeavyResponsiveImage
+                        src={
+                          tourCategories.find(
+                            (other) => String(tourCategoryPaths[other.id]) === String(item.to),
+                          )?.photo.src ??
+                          guideHeroPhotoForPath(String(item.to))?.src ??
+                          item.photo.src
+                        }
+                        srcSet={sharedCardSrcSet(
+                          tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)
+                            ?.photo.src ??
+                            guideHeroPhotoForPath(String(item.to))?.src ??
+                            item.photo.src,
+                        )}
+                        sizes="auto, (min-width: 1024px) 340px, 45vw"
+                        alt={
+                          tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)
+                            ?.photo.alt ??
+                          guideHeroPhotoForPath(String(item.to))?.alt ??
+                          item.photo.alt
+                        }
+                        width={320}
+                        height={176}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                      <span className="flex flex-1 flex-col p-3.5">
+                        <Link
+                          to={item.to}
+                          className="text-base font-semibold leading-snug text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                        >
+                          {item.title}
+                        </Link>
+                        <span className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                          {item.description}
+                        </span>
+                      </span>
+                    </article>
+                  ))
+                : localCards.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className="editorial-card-link group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary hover:shadow-sm focus-visible:outline-2 focus-visible:outline-primary"
+                    >
+                      <HeavyResponsiveImage
+                        src={
+                          tourCategories.find(
+                            (other) => String(tourCategoryPaths[other.id]) === String(item.to),
+                          )?.photo.src ??
+                          guideHeroPhotoForPath(String(item.to))?.src ??
+                          item.photo.src
+                        }
+                        srcSet={sharedCardSrcSet(
+                          tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)
+                            ?.photo.src ??
+                            guideHeroPhotoForPath(String(item.to))?.src ??
+                            item.photo.src,
+                        )}
+                        sizes="auto, (min-width: 1024px) 340px, 45vw"
+                        alt={
+                          tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)
+                            ?.photo.alt ??
+                          guideHeroPhotoForPath(String(item.to))?.alt ??
+                          item.photo.alt
+                        }
+                        width={320}
+                        height={176}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/9] w-full object-cover"
+                      />
+                      <span className="flex flex-1 flex-col p-3.5">
+                        <span className="text-base font-semibold leading-snug text-foreground group-hover:text-primary">
+                          {item.title}
+                        </span>
+                        <span className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                          {item.description}
+                        </span>
+                      </span>
+                    </Link>
+                  ))}
             </div>
           </section>
           <section
@@ -673,7 +721,18 @@ export function TourCategoryPage({
           <TourCruiseCallout />
         </>
       )}
-      <SourceList ids={sourceIds} />
+      <SourceList
+        ids={sourceIds}
+        affiliateUrl={
+          id === "jerusalem"
+            ? (sourceId) =>
+                products
+                  .flatMap((tour) => offersForTour(tour.id, "tours-jerusalem"))
+                  .find((offer) => offer.id === sourceId && offer.provider.isAffiliate)?.provider
+                  .url
+            : undefined
+        }
+      />
       <TourPhotoCredits
         photos={[
           category.photo,

@@ -71,6 +71,11 @@ export const jerusalemListings = {
     rating: { value: 5, count: 12 },
     price: { currency: "USD", amount: 225, basis: "per_person" },
   },
+  "jerusalem-market-food-walk": {
+    sourceUrl:
+      "https://www.viator.com/tours/Jerusalem/Mahane-Yehuda-Market-Food-Tour-Taste-Jerusalems-Flavors/d921-5677355P3",
+    price: { currency: "USD", amount: 117, basis: "per_person" },
+  },
   "jerusalem-city-market": {
     sourceUrl:
       "https://www.viator.com/tours/Jerusalem/Best-of-Jerusalem-Tour-in-a-Day-From-Jerusalem/d921-26254P67",
