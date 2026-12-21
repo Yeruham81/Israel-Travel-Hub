@@ -463,7 +463,7 @@ describe("tours hub and SEO category pages", () => {
       );
       expect(doc.querySelectorAll("h1"), category.id).toHaveLength(1);
       expect(doc.querySelector("header time")?.textContent, category.id).toBe(
-        category.id === "jerusalem" ? "December 2026" : "November 2026",
+        ["jerusalem", "tel-aviv-jaffa"].includes(category.id) ? "December 2026" : "November 2026",
       );
       expect(doc.querySelector('[data-testid="author-card"]')?.textContent, category.id).toContain(
         "Written by Moshe Barak",
@@ -476,6 +476,9 @@ describe("tours hub and SEO category pages", () => {
       if (category.id === "jerusalem") {
         expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(7);
         expect(doc.querySelectorAll("#before-booking a")).toHaveLength(7);
+      } else if (category.id === "tel-aviv-jaffa") {
+        expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(6);
+        expect(doc.querySelectorAll("#before-booking a")).toHaveLength(5);
       } else expect(doc.querySelectorAll("#choosing-tour article")).toHaveLength(3);
       expect(doc.querySelector('[data-testid="tour-companion-card"]')).toBeNull();
       expect(
@@ -536,7 +539,7 @@ describe("tours hub and SEO category pages", () => {
                             : "eilat-planning-h";
         expect(
           doc.querySelectorAll(
-            `section[aria-labelledby="${localId}"] ${category.id === "jerusalem" ? "article" : "a.group"} img`,
+            `section[aria-labelledby="${localId}"] ${["jerusalem", "tel-aviv-jaffa"].includes(category.id) ? "article" : "a.group"} img`,
           ),
         ).toHaveLength(6);
         expect(
@@ -616,7 +619,9 @@ describe("tours hub and SEO category pages", () => {
         const more = doc.querySelector(`section[aria-labelledby="${localId}"]`)!;
         expect(more).not.toBeNull();
         expect(
-          more.querySelectorAll(category.id === "jerusalem" ? "article img" : "a.group img"),
+          more.querySelectorAll(
+            ["jerusalem", "tel-aviv-jaffa"].includes(category.id) ? "article img" : "a.group img",
+          ),
         ).toHaveLength(6);
         expect(doc.querySelector('section[aria-labelledby="more-tour-categories-h"]')).toBeNull();
       } else {
@@ -728,23 +733,23 @@ describe("tours hub and SEO category pages", () => {
     const router = await renderPage("/tours/tel-aviv-jaffa/");
     const nav = screen.getByRole("navigation", { name: "Filter Tel Aviv & Jaffa tours" });
     const externalCards = screen.getAllByTestId("tour-card");
-    expect(externalCards).toHaveLength(8);
+    expect(externalCards).toHaveLength(12);
     const trackingLinks = externalCards.map((card) =>
       within(card).getByRole("link", { name: /^View tour:/ }),
     );
-    expect(new Set(trackingLinks.map((link) => link.getAttribute("href"))).size).toBe(8);
+    expect(new Set(trackingLinks.map((link) => link.getAttribute("href"))).size).toBe(12);
     for (const link of trackingLinks) {
       expect(new URL(link.getAttribute("href")!).hostname).toMatch(
-        /^(viator|getyourguide)\.tpm\.li$/,
+        /^(?:(?:viator|getyourguide)\.tpm\.li|tp\.media)$/,
       );
       expect(link.getAttribute("rel")).toContain("sponsored");
     }
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="tel-aviv-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="tel-aviv-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
+    expect(local.querySelectorAll("article img")).toHaveLength(6);
     expect(
-      new Set([...local.querySelectorAll("a.group img")].map((image) => image.getAttribute("src")))
+      new Set([...local.querySelectorAll("article img")].map((image) => image.getAttribute("src")))
         .size,
     ).toBe(6);
     expect(planning.querySelectorAll("a.group")).toHaveLength(6);
@@ -758,10 +763,10 @@ describe("tours hub and SEO category pages", () => {
     expectDistinctGuideAndProductCards(document);
     fireEvent.click(within(nav).getByRole("button", { name: "Food & markets" }));
     await waitFor(() => expect(router.state.location.search).toEqual({ tag: "food" }));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(2);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(4);
     fireEvent.click(within(nav).getByRole("button", { name: "All tours" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(12);
   });
 
   it("uses the shared compact Masada design with eight exact affiliate tours, six local cards and two private journeys", async () => {

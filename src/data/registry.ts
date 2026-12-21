@@ -1,3 +1,4 @@
+import { telAvivListings, telAvivCheckDate } from "@/data/telAvivListings";
 import { jerusalemListings, jerusalemCheckDate } from "@/data/jerusalemListings";
 import { eilatHotelFacts } from "@/data/eilatHotelFacts";
 import { HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
@@ -2429,6 +2430,73 @@ export const tourProducts: TourProduct[] = [
     note: "Confirm documents, crossing arrangements and the current church itinerary.",
   },
   {
+    id: "tel-aviv-carmel-group",
+    status: "published",
+    operatorId: "be-tel-aviv",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["food"],
+    title: "Carmel Market tasting walk",
+    summary:
+      "Taste local foods with a small group while exploring the stalls and stories of Carmel Market.",
+    duration: "2 hrs",
+    durationMinutes: 120,
+    length: "short",
+    format: "shared",
+    formatLabel: "Small-group food walk",
+    pickup: "Confirm the meeting point and pickup options",
+    inclusions: "Guiding. Check the booking page for inclusions and conditions.",
+    rating: {
+      ...telAvivListings["tel-aviv-carmel-group"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-carmel-group"].sourceUrl,
+    },
+  },
+  {
+    id: "tel-aviv-jaffa-private",
+    status: "published",
+    operatorId: "amazing-jerusalem",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["heritage"],
+    title: "Private Jaffa & Tel Aviv guided tour",
+    summary: "Explore Jaffa and Tel Aviv on a private guided itinerary with a flexible pace.",
+    duration: "6 hrs",
+    durationMinutes: 360,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided tour",
+    pickup: "Confirm the meeting point and pickup options",
+    inclusions: "Guiding. Check the booking page for inclusions and conditions.",
+    rating: {
+      ...telAvivListings["tel-aviv-jaffa-private"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-jaffa-private"].sourceUrl,
+    },
+  },
+  {
+    id: "tel-aviv-jaffa-private-drive",
+    status: "published",
+    operatorId: "zelkind-bible-land",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["heritage", "art"],
+    title: "Private Tel Aviv & Jaffa tour with transport",
+    summary: "Discover Old Jaffa and Tel Aviv with a private guide and vehicle for your group.",
+    duration: "5 hrs",
+    durationMinutes: 300,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided tour",
+    pickup: "Confirm the meeting point and pickup options",
+    inclusions: "Guiding. Check the booking page for inclusions and conditions.",
+    rating: {
+      ...telAvivListings["tel-aviv-jaffa-private-drive"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-jaffa-private-drive"].sourceUrl,
+    },
+  },
+  {
     id: "jaffa-carmel-walk",
     status: "published",
     operatorId: "tourist-israel",
@@ -2446,11 +2514,9 @@ export const tourProducts: TourProduct[] = [
     pickup: "Meet at The Setai in Jaffa; walking tour",
     inclusions: "Guide and Carmel Market tastings",
     rating: {
-      value: 4.8,
-      count: 62,
-      checkedAt: "2026-11-23",
-      sourceUrl:
-        "https://www.getyourguide.com/tel-aviv-l487/tel-aviv-urban-tour-architecture-food-street-art-t203290/",
+      ...telAvivListings["jaffa-carmel-walk"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["jaffa-carmel-walk"].sourceUrl,
     },
   },
   {
@@ -2470,6 +2536,11 @@ export const tourProducts: TourProduct[] = [
     formatLabel: "Guided walking tour",
     pickup: "Tel Aviv meeting point; confirm the exact location",
     inclusions: "Local guide; walking between neighborhood stops",
+    rating: {
+      ...telAvivListings["tel-aviv-street-art"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-street-art"].sourceUrl,
+    },
   },
   {
     id: "old-jaffa-walk",
@@ -2490,10 +2561,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Walking guide; site entry depends on opening and prayer times",
     note: "The route has steps and slopes, and access to religious sites is not guaranteed.",
     rating: {
-      value: 4.1,
-      count: 16,
-      checkedAt: "2026-11-23",
-      sourceUrl: "https://www.viator.com/Tel-Aviv-tours/City-Tours/d920-g12-c5330",
+      ...telAvivListings["old-jaffa-walk"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["old-jaffa-walk"].sourceUrl,
     },
   },
   {
@@ -2513,6 +2583,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Shabazi Street; finishes near Shenkar Street",
     inclusions: "Live local English-speaking guide",
     note: "Check the final meeting point and mobility restrictions.",
+    rating: {
+      ...telAvivListings["neve-tzedek-walk"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["neve-tzedek-walk"].sourceUrl,
+    },
   },
   {
     id: "carmel-market-food-tour",
@@ -2532,6 +2607,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "HaCarmel Street meeting point",
     inclusions: "Local guide and listed food tastings",
     note: "Notify the operator of dietary requirements; tasting selections can change.",
+    rating: {
+      ...telAvivListings["carmel-market-food-tour"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["carmel-market-food-tour"].sourceUrl,
+    },
   },
   {
     id: "tel-aviv-cycling",
@@ -2553,6 +2633,30 @@ export const tourProducts: TourProduct[] = [
     note: "Check cycling skill, minimum age and the active tour route before booking.",
   },
   {
+    id: "tel-aviv-jaffa-bike",
+    status: "published",
+    operatorId: "mikey-bikey",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["art", "heritage"],
+    title: "Tel Aviv & Jaffa guided bike tour",
+    summary:
+      "Cycle through waterfront paths and central neighborhoods with a guide, stopping to discover city highlights.",
+    duration: "About 3 hours",
+    durationMinutes: 180,
+    length: "short",
+    format: "shared",
+    formatLabel: "Guided cycling tour",
+    pickup: "Confirm the meeting point with the operator",
+    inclusions: "Bike, helmet and guide",
+    note: "Check cycling skill, minimum age and the active tour route before booking.",
+    rating: {
+      ...telAvivListings["tel-aviv-jaffa-bike"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-jaffa-bike"].sourceUrl,
+    },
+  },
+  {
     id: "white-city-audio",
     status: "published",
     operatorId: "voicemap",
@@ -2570,6 +2674,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Begin around Dizengoff Square with the VoiceMap app",
     inclusions: "English audio commentary and offline maps; smartphone not included",
     note: "The audio experience is not a live guided tour. Review the provider's non-refundable booking terms.",
+    rating: {
+      ...telAvivListings["white-city-audio"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["white-city-audio"].sourceUrl,
+    },
   },
   {
     id: "tel-aviv-jaffa-small-group",
@@ -2590,11 +2699,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Licensed guide; food and drinks are separate",
     note: "The operator may require a minimum group size; check dates and meeting details.",
     rating: {
-      value: 4.6,
-      count: 9,
-      checkedAt: "2026-11-23",
-      sourceUrl:
-        "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-and-Old-City-of-Jaffa-Tiny-group-from-Tel-Aviv/d920-58143P11",
+      ...telAvivListings["tel-aviv-jaffa-small-group"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-jaffa-small-group"].sourceUrl,
     },
   },
   {
@@ -3643,6 +3750,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Meet in the Levinsky Market area; verify the exact street and number",
     inclusions: "Local guide and advertised tasting stops",
     note: "Confirm current tastings, vegetarian or kosher needs and the market's Friday and holiday hours.",
+    rating: {
+      ...telAvivListings["levinsky-market-tasting"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["levinsky-market-tasting"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-private-market-food",
@@ -3885,6 +3997,21 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "https://www.getyourguide.com/jerusalem-l97/jerusalem-and-bethlehem-private-tour-t411126/",
     ],
     [
+      "tel-aviv-carmel-group",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Carmel-Market-Tasting-Tour/d920-58980P6",
+    ],
+    [
+      "tel-aviv-jaffa-private",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Private-Tour-in-Jaffa-Tel-Aviv/d920-43354P6",
+    ],
+    [
+      "tel-aviv-jaffa-private-drive",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-and-Jaffa-Tour/d920-30489P12",
+    ],
+    [
       "jaffa-carmel-walk",
       "getyourguide",
       "https://www.getyourguide.com/tel-aviv-l487/tel-aviv-urban-tour-architecture-food-street-art-t203290/",
@@ -3913,6 +4040,11 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "tel-aviv-cycling",
       "viator",
       "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-Cycling-Tour/d920-6540P25",
+    ],
+    [
+      "tel-aviv-jaffa-bike",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-Jaffa-Guided-Bike-Tour/d920-177143P1",
     ],
     [
       "white-city-audio",
@@ -4228,6 +4360,25 @@ export const tourBookingOffers: TourBookingOffer[] = (
   ] as const
 ).map(([productId, partnerId, publicUrl]): TourBookingOffer => {
   const id = `tour-${productId}-${partnerId}`;
+  if (Object.hasOwn(telAvivListings, productId)) {
+    const listing = telAvivListings[productId as keyof typeof telAvivListings];
+    if (listing.sourceUrl === publicUrl) {
+      const checkedAt = telAvivCheckDate;
+      return {
+        id,
+        productId,
+        partnerId,
+        publicUrl,
+        checkedAt,
+        listedPrice: {
+          ...listing.price,
+          kind: "published_snapshot" as const,
+          checkedAt,
+          sourceId: id,
+        },
+      };
+    }
+  }
   if (Object.hasOwn(jerusalemListings, productId)) {
     const listing = jerusalemListings[productId as keyof typeof jerusalemListings];
     if (listing.sourceUrl === publicUrl) {
@@ -4860,6 +5011,9 @@ const sourceCatalog: SourceReference[] = [
 ];
 
 export const operators: Operator[] = [
+  { id: "amazing-jerusalem", name: "Amazing Jerusalem Tours", kind: "tour_operator" },
+  { id: "zelkind-bible-land", name: "Zelkind Bible Land Tours", kind: "tour_operator" },
+  { id: "mikey-bikey", name: "MikeyBikey", kind: "tour_operator" },
   { id: "avigael-creation", name: "Avigael Creation", kind: "tour_operator" },
   { id: "israel-in-color", name: "Israel in Color with Dr. David Gurevich", kind: "tour_operator" },
   { id: "grafitiyul", name: "Grafitiyul", kind: "tour_operator" },
@@ -5134,29 +5288,57 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   },
   // Exact Travelpayouts project 406243 product links for Tel Aviv & Jaffa tours (2026-11-14).
   // Distinct page SubIDs; never substitute another city’s partner links.
+  "tour-levinsky-market-tasting-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FLevinsky-Market-Tasting-Tour%2Fd920-58980P5&campaign_id=47",
+  },
+  "tour-tel-aviv-carmel-group-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCarmel-Market-Tasting-Tour%2Fd920-58980P6&campaign_id=47",
+  },
+  "tour-tel-aviv-jaffa-private-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FPrivate-Tour-in-Jaffa-Tel-Aviv%2Fd920-43354P6&campaign_id=47",
+  },
+  "tour-tel-aviv-jaffa-private-drive-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FTel-Aviv-and-Jaffa-Tour%2Fd920-30489P12&campaign_id=47",
+  },
+  "tours-tel-aviv-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FTel-Aviv%2Fd920-ttd&campaign_id=47",
+  },
+  "tours-tel-aviv-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2F&campaign_id=108",
+  },
+  "tour-tel-aviv-jaffa-bike-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FTel-Aviv-Jaffa-Guided-Bike-Tour%2Fd920-177143P1&campaign_id=47",
+  },
   "tour-jaffa-carmel-walk-getyourguide@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://getyourguide.tpm.li/59K2jHBH",
+    trackingUrl: "https://getyourguide.tpm.li/59K2jHBH?sub_id=tourstelaviv",
   },
   "tour-tel-aviv-street-art-viator@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://viator.tpm.li/yiY84EiW",
+    trackingUrl: "https://viator.tpm.li/yiY84EiW?sub_id=tourstelaviv",
   },
   "tour-old-jaffa-walk-viator@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://viator.tpm.li/vgvYfl3O",
+    trackingUrl: "https://viator.tpm.li/vgvYfl3O?sub_id=tourstelaviv",
   },
   "tour-neve-tzedek-walk-getyourguide@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://getyourguide.tpm.li/CjGSmDLb",
+    trackingUrl: "https://getyourguide.tpm.li/CjGSmDLb?sub_id=tourstelaviv",
   },
   "tour-carmel-market-food-tour-viator@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://viator.tpm.li/osmlb2Q1",
+    trackingUrl: "https://viator.tpm.li/osmlb2Q1?sub_id=tourstelaviv",
   },
   "tour-tel-aviv-cycling-viator@tours-tel-aviv-jaffa": {
     trackingUrl: "https://viator.tpm.li/Yltp1iqc",
   },
   "tour-white-city-audio-viator@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://viator.tpm.li/B8Xodhso",
+    trackingUrl: "https://viator.tpm.li/B8Xodhso?sub_id=tourstelaviv",
   },
   "tour-tel-aviv-jaffa-small-group-viator@tours-tel-aviv-jaffa": {
-    trackingUrl: "https://viator.tpm.li/G9Lqmaft",
+    trackingUrl: "https://viator.tpm.li/G9Lqmaft?sub_id=tourstelaviv",
   },
   // Page-specific Travelpayouts sub_ids for Jaffa attraction tour cards.
   "tour-old-jaffa-walk-viator@attractions-jaffa": {

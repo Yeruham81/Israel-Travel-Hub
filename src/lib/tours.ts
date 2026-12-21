@@ -71,13 +71,35 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       tour.status === "published" &&
       operators.some((operator) => operator.id === tour.operatorId) &&
       (isOwnerTour(tour) || offersForTour(tour.id).length > 0) &&
-      (!categoryId || categoryId === "food-markets" || !foodOnlyProductIds.has(tour.id)) &&
+      (!categoryId ||
+        categoryId === "food-markets" ||
+        (categoryId === "tel-aviv-jaffa" && tour.id === "levinsky-market-tasting") ||
+        !foodOnlyProductIds.has(tour.id)) &&
+      (categoryId !== "food-markets" || tour.id !== "tel-aviv-carmel-group") &&
       (!match?.destinations?.length ||
         tour.destinationIds.some((id) => match.destinations!.includes(id))) &&
       // A Bethlehem/Jericho itinerary with a brief Dead Sea stop does not belong in the Masada tour catalog.
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "tel-aviv-jaffa") {
+    const order = [
+      "tel-aviv-jaffa-small-group",
+      "old-jaffa-walk",
+      "jaffa-carmel-walk",
+      "neve-tzedek-walk",
+      "tel-aviv-jaffa-private",
+      "tel-aviv-jaffa-private-drive",
+      "tel-aviv-street-art",
+      "carmel-market-food-tour",
+      "tel-aviv-carmel-group",
+      "levinsky-market-tasting",
+      "tel-aviv-jaffa-bike",
+      "white-city-audio",
+      "my-tel-aviv-day",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
   if (categoryId === "jerusalem") {
     const order = [
       "jerusalem-old-city-walk",
