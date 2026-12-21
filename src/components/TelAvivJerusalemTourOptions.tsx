@@ -6,17 +6,20 @@ export const telAvivJerusalemTours = [
   {
     id: "tlv-jerusalem-day-viator",
     title: "Jerusalem Full-Day Tour from Tel Aviv",
-    description: "Old and New Jerusalem, guided sightseeing and round-trip hotel transport. Itinerary varies by day.",
+    description:
+      "Old and New Jerusalem, guided sightseeing and round-trip hotel transport. Itinerary varies by day.",
     platform: "Viator",
     duration: "10 hrs",
     image: "/images/attractions/old-jerusalem-western-wall.webp",
     alt: "The Western Wall in Jerusalem",
-    sourceUrl: "https://www.viator.com/tours/Tel-Aviv/Old-and-New-Jerusalem-Day-Trip-from-Tel-Aviv/d920-5209TEL211",
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Old-and-New-Jerusalem-Day-Trip-from-Tel-Aviv/d920-5209TEL211",
   },
   {
     id: "tlv-jerusalem-local-walk-viator",
     title: "Old City Guided Walking Tour",
-    description: "Meet the guide at Jaffa Gate in Jerusalem. Arrange the train or bus from Tel Aviv and back yourself.",
+    description:
+      "Meet the guide at Jaffa Gate in Jerusalem. Arrange the train or bus from Tel Aviv and back yourself.",
     platform: "Viator",
     duration: "4 hrs",
     image: "/images/attractions/old-jerusalem-holy-sepulchre.webp",
@@ -26,12 +29,14 @@ export const telAvivJerusalemTours = [
   {
     id: "tlv-jerusalem-bethlehem-gyg",
     title: "Jerusalem & Bethlehem Guided Day Trip",
-    description: "Combined Old City and Nativity Church tour from Tel Aviv. Confirm return and entry eligibility.",
+    description:
+      "Combined Old City and Nativity Church tour from Tel Aviv. Confirm return and entry eligibility.",
     platform: "GetYourGuide",
     duration: "10 hrs",
     image: "/images/attractions/old-jerusalem-temple-mount.webp",
     alt: "Dome of the Rock in Jerusalem",
-    sourceUrl: "https://www.getyourguide.com/tel-aviv-l487/jerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202/",
+    sourceUrl:
+      "https://www.getyourguide.com/tel-aviv-l487/jerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202/",
   },
 ] as const;
 
@@ -70,9 +75,9 @@ export function TelAvivJerusalemTourOptions() {
         })}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-        These independent tours are booked through their respective platforms. Check current
-        prices, pickup and return arrangements, admissions, availability and cancellation terms.
-        I may earn a commission from qualifying bookings.
+        These independent tours are booked through their respective platforms. Check current prices,
+        pickup and return arrangements, admissions, availability and cancellation terms. I may earn
+        a commission from qualifying bookings.
       </p>
     </div>
   );

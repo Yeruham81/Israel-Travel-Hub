@@ -21,7 +21,9 @@ describe("Tel Aviv to Jerusalem guide", () => {
     for (const anchor of guide.comparison.rowAnchors ?? []) {
       expect(guide.sections.some((section) => section.id === anchor)).toBe(true);
     }
-    expect(guide.sections.find((section) => section.id === "train")?.subsections?.[0]?.id).toBe("train-voucher");
+    expect(guide.sections.find((section) => section.id === "train")?.subsections?.[0]?.id).toBe(
+      "train-voucher",
+    );
     expect(guide.sections.find((section) => section.id === "shabbat")).toBeDefined();
     expect(guide.related).toHaveLength(6);
     expect(guide.services).toHaveLength(6);

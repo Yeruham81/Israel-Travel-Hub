@@ -583,7 +583,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Israel Railways",
     url: "https://rail.co.il/?lan=en&page=navon-291126",
     checkedAt: "2026-12-21",
-    note: "Service update effective November 29, 2026, increasing peak-hour frequency to three trains hourly. Check specific trains in the timetable."
+    note: "Service update effective November 29, 2026, increasing peak-hour frequency to three trains hourly. Check specific trains in the timetable.",
   },
   {
     id: "guide-tlv-jerusalem-bus-routes",
@@ -591,7 +591,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Tel Aviv municipality",
     url: "https://visit.tel-aviv.gov.il/move/jerusalem",
     checkedAt: "2026-12-21",
-    note: "Confirms usual departure terminals and main 405/480 route numbers. Fares and hours on this page are older; verify using the national fare chart and current operator planner."
+    note: "Confirms usual departure terminals and main 405/480 route numbers. Fares and hours on this page are older; verify using the national fare chart and current operator planner.",
   },
   {
     id: "guide-tlv-jerusalem-sherut",
@@ -599,7 +599,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "Jerusalem Tourism",
     url: "https://www.jerusalemtourism.org/tel-aviv-to-jerusalem/",
     checkedAt: "2026-12-21",
-    note: "Describes the shared taxi as a possible alternative. No reliable operator timetable or guaranteed return is established."
+    note: "Describes the shared taxi as a possible alternative. No reliable operator timetable or guaranteed return is established.",
   },
   {
     id: "guide-tlv-jerusalem-travel-advice",
@@ -607,7 +607,7 @@ const travelGuideSources: SourceReference[] = [
     publisher: "UK Foreign, Commonwealth & Development Office",
     url: "https://www.gov.uk/foreign-travel-advice/israel",
     checkedAt: "2026-12-21",
-    note: "Check current official national travel advice and restrictions for the travel date."
+    note: "Check current official national travel advice and restrictions for the travel date.",
   },
   {
     id: "guide-tlv-deadsea-421",
