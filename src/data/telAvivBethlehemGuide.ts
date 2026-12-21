@@ -11,7 +11,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
     "Visiting Bethlehem from Tel Aviv is possible as a day trip. Compare organised tours, independent travel via Jerusalem and private transport, and check the entry requirements before booking.",
   answer:
     "An organised tour with return transport to Tel Aviv is the simplest choice for eligible visitors who want to see the Nativity sites in one day. Independent travelers can take a train or bus to Jerusalem and continue on an East Jerusalem bus. Allow approximately 1½–2 hours by road each way before delays, and longer by public transport. Check your government's travel advice, entry eligibility and checkpoint arrangements before making plans.",
-  updatedAt: "2026-12-19",
+  updatedAt: "2026-12-21",
   topics: ["transportation", "destinations", "tips", "religion"],
   photo: {
     src: hero,
@@ -37,7 +37,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       [
         "Organised day tour",
         "First-time visitors and same-day returns",
-        "Most shared excursions take a full day, priced per person",
+        "Most shared excursions take a full day, from US$85 per person",
         "Tel Aviv pickup and return, church access, admissions",
       ],
       [
@@ -49,7 +49,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       [
         "Private guided tour",
         "Families or small groups wanting flexibility",
-        "Price depends on vehicle, group and pickup option",
+        "From approx. US$700 per group of up to four",
         "Authorised transport, local guide, waiting and return",
       ],
       [
@@ -122,23 +122,53 @@ export const telAvivBethlehemGuide: TravelGuide = {
         "A combined Jerusalem and Bethlehem tour suits travelers with only one sightseeing day. Bethlehem, Jericho and the Jordan River is an alternative focused on biblical sites. The Jerusalem, Bethlehem and Dead Sea combination covers three destinations but allows less time in each city.",
         "Check the actual Tel Aviv meeting point and the return city before booking. Some half-day listings that start in Tel Aviv end in Jerusalem instead. Those suit travelers moving on to Jerusalem. Choose a Tel Aviv return if staying there overnight. The six options below are selected for their listed Tel Aviv departure and return arrangements. For the private tour, choose Tel Aviv as your pickup option and confirm the return.",
       ],
-      tip: "Check whether entry to the Grotto of the Nativity is included in the itinerary, rather than just a visit to the church. Religious services, restoration, queues and local restrictions can affect access.",
+      tips: [
+        "Check whether entry to the Grotto of the Nativity is included. Religious services, restoration, queues and local restrictions can affect access.",
+        "Check church and Grotto visiting hours for your date and allow extra time for queues, especially around religious celebrations.",
+      ],
     },
     {
       id: "public-transport",
       title: "Public Transport via Jerusalem",
       paragraphs: [
         "There is no regular direct public bus for the complete Tel Aviv–Bethlehem journey. First take an Israel Railways train from Tel Aviv to Jerusalem Yitzhak Navon, or bus 480 from Savidor Center towards Jerusalem Central Bus Station. The railway and bus stations are close to one another. Allow time to exit the deep railway station.",
-        "Continue by Jerusalem light rail or a local taxi to the East Jerusalem bus terminals near Damascus Gate. My Getting Around Jerusalem guide explains the city network. Check the precise East Jerusalem departure stop in advance.",
+        "Continue by Jerusalem light rail or a local taxi to the East Jerusalem bus terminals near Damascus Gate. My Getting Around Jerusalem guide explains the city network. My Tel Aviv to Jerusalem guide covers the intercity journey and train voucher. Check the precise East Jerusalem departure stop in advance.",
         "Bus 231 travels via Beit Jala towards Bab al-Zaqaq, near central Bethlehem. Continue on foot or take a local taxi to Manger Square. Bus 234 terminates at Checkpoint 300, where eligible visitors may continue on foot when the pedestrian crossing operates and arrange transport on the Bethlehem side. My Jerusalem to Bethlehem guide explains each route and local return options in detail.",
+        "A standard adult single fare from Tel Aviv to Jerusalem is ₪27 by train or ₪19 on bus 480. Check local and onward fares separately, including the East Jerusalem bus.",
         "Check the Tel Aviv–Jerusalem fare and local connection fare in the official journey planner. South Buses lists routes and departure information separately. Budget for each leg separately and check which connections your ticket or travel pass covers. Confirm the full return itinerary before leaving Tel Aviv.",
       ],
+      tip: "When using the train to or from Jerusalem Yitzhak Navon, check whether a free travel voucher is required in addition to your ticket. Reserve one for each traveler and train when required.",
       inlineLinks: [
         { text: "Getting Around Jerusalem guide", to: "/travel-blog/getting-around-jerusalem/" },
+        { text: "Tel Aviv to Jerusalem guide", to: "/travel-blog/tel-aviv-to-jerusalem/" },
         { text: "Jerusalem to Bethlehem guide", to: "/travel-blog/jerusalem-to-bethlehem/" },
       ],
       inlineExternalLinks: [
         { text: "Israel Railways", href: "https://www.rail.co.il/" },
+        {
+          text: "Jerusalem Yitzhak Navon",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%20Jerusalem%20Israel",
+        },
+        {
+          text: "Jerusalem Central Bus Station",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%20Jerusalem%20Israel",
+        },
+        {
+          text: "Savidor Center",
+          href: "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20Tel%20Aviv%20Israel",
+        },
+        {
+          text: "Damascus Gate",
+          href: "https://www.google.com/maps/search/?api=1&query=Damascus%20Gate%20Jerusalem%20Israel",
+        },
+        {
+          text: "Bab al-Zaqaq",
+          href: "https://www.google.com/maps/search/?api=1&query=Bab%20al%20Zqaq%20Bethlehem%20Palestine",
+        },
+        {
+          text: "Checkpoint 300",
+          href: "https://www.google.com/maps/search/?api=1&query=Checkpoint%20300%20Bethlehem",
+        },
         { text: "official journey planner", href: "https://bus.gov.il/en/home" },
         { text: "South Buses", href: "https://south-buses.com/lines-and-stations/?lang=en" },
       ],
@@ -155,6 +185,10 @@ export const telAvivBethlehemGuide: TravelGuide = {
       inlineLinks: [
         { text: "private driver service", to: "/private-driver-in-israel/" },
         { text: "taxi fares guide", to: "/travel-blog/taxi-fares-in-israel/" },
+      ],
+      tips: [
+        "Agree on the exact return pickup point and exchange contact details with your driver before exploring.",
+        "Shepherds' Field is in Beit Sahour, beyond central Bethlehem. Arrange onward travel with a driver authorised for the area and confirm your return.",
       ],
       sourceIds: ["m26-bethlehem-entry"],
     },
@@ -178,6 +212,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       inlineLinks: [
         { text: "Getting Around Tel Aviv guide", to: "/travel-blog/getting-around-tel-aviv/" },
       ],
+      tip: "Allow a generous margin for checkpoint checks and the final Jerusalem–Tel Aviv connection. If relying on intercity public transport, Sunday through Thursday offers more choice.",
       sourceIds: ["guide-bus-planner", "israel-rail", "m26-south-buses"],
     },
     {
@@ -199,6 +234,24 @@ export const telAvivBethlehemGuide: TravelGuide = {
           title: "Main Sites to Visit",
           paragraphs: [],
           boldBulletLabels: true,
+          inlineExternalLinks: [
+            {
+              text: "Church of the Nativity",
+              href: "https://www.google.com/maps/search/?api=1&query=Church%20of%20the%20Nativity%20Bethlehem",
+            },
+            {
+              text: "Manger Square",
+              href: "https://www.google.com/maps/search/?api=1&query=Manger%20Square%20Bethlehem",
+            },
+            {
+              text: "Milk Grotto",
+              href: "https://www.google.com/maps/search/?api=1&query=Milk%20Grotto%20Bethlehem",
+            },
+            {
+              text: "Shepherds' Field",
+              href: "https://www.google.com/maps/search/?api=1&query=Shepherds%20Field%20Chapel%20Beit%20Sahour",
+            },
+          ],
           bullets: [
             "Church of the Nativity and Grotto: the ancient basilica and traditional birthplace of Jesus, at the heart of the pilgrimage route.",
             "Manger Square: the central square beside the basilica and a convenient starting point for exploring the Old City.",
@@ -277,7 +330,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
     "bethlehem",
     "telAviv",
     "jerusalemTransport",
-    "jerusalem",
+    "telAvivJerusalem",
     "christianTours",
     "telAvivDeadSea",
   ],
