@@ -14,6 +14,7 @@ import { verifyAboutCollagePreload } from "./about-me-collage-preload.mjs";
 import { execFileSync } from "node:child_process";
 import { auditFareExport } from "./admin/verify-airport-fare-html.mjs";
 import { readFares } from "./admin/fare-registry.mjs";
+import { assertRequired, hasText, prose, sameText } from "./static-editorial-text.mjs";
 
 const root = ".output/public";
 const origin = process.env["VITE_CANONICAL_ORIGIN"];
@@ -24,7 +25,7 @@ function verifyContactJump(main, page) {
   const links = [...main.matchAll(/<a\b[^>]*\bhref="#contact"[^>]*>([\s\S]*?)<\/a>/gi)];
   assert(
     links.some(
-      ([, content]) => content.replace(/<!--[^]*?-->|<[^>]*>/g, "").trim() === "Contact me",
+      ([, content]) => sameText(content.replace(/<!--[^]*?-->|<[^>]*>/g, "").trim(), "Contact me"),
     ),
     "Missing Contact me jump link: " + page,
   );
@@ -414,14 +415,14 @@ if (editorial) {
     const html = readFileSync(file, "utf8");
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
     assert(main, "Missing taxi guide article: " + slug);
-    assert(main.includes(title), "Unexpected taxi guide title: " + slug);
+    assert(hasText(main, title), "Unexpected taxi guide title: " + slug);
     verifyContactJump(main, slug);
     assert(main.includes('id="checklist"'), "Missing taxi guide checklist: " + slug);
     assert(main.includes('id="sources"'), "Missing taxi guide sources: " + slug);
-    assert(main.includes("Written by"), "Missing taxi guide author: " + slug);
+    assert(hasText(main, "Written by"), "Missing taxi guide author: " + slug);
     if (expectedPhoto) assert(main.includes(expectedPhoto), "Taxi guide hero changed: " + slug);
     for (const item of required)
-      assert(main.includes(item), "Missing taxi guide content: " + slug + " / " + item);
+      assert(hasText(main, item), "Missing taxi guide content: " + slug + " / " + item);
     const tableCount = [...main.matchAll(/<table\b/gi)].length;
     assert(
       tableCount === (slug === "taxis-in-israel" ? 1 : 3),
@@ -450,24 +451,26 @@ if (editorial) {
   const shabbatHtml = readFileSync(shabbatFile, "utf8");
   const shabbatMain = shabbatHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   assert(shabbatMain, "Ben Gurion Shabbat guide has no main content");
-  for (const required of [
-    "How to Get from Ben Gurion Airport on Shabbat",
-    "featured-shabbat-airport.webp",
-    "Friday 15:45",
-    "Saturday 10:30",
-    "daylight-saving-time schedules",
-    "Where to get off Line 711 in Tel Aviv",
-    "Saturday daytime",
-    "Saturday evening/night",
-    "Tariff B",
-    "Tariff C",
-    "Terminal 1",
-    "airport-taxi-sign.webp",
-    "ben-gurion-rail-platform",
-    "Plan the next part of your trip",
-  ]) {
-    assert(shabbatMain.includes(required), "Missing Shabbat airport update: " + required);
-  }
+  assertRequired(
+    shabbatMain,
+    [
+      prose("How to Get from Ben Gurion Airport on Shabbat"),
+      "featured-shabbat-airport.webp",
+      prose("Friday 15:45"),
+      prose("Saturday 10:30"),
+      prose("daylight-saving-time schedules"),
+      prose("Where to get off Line 711 in Tel Aviv"),
+      prose("Saturday daytime"),
+      prose("Saturday evening/night"),
+      prose("Tariff B"),
+      prose("Tariff C"),
+      prose("Terminal 1"),
+      "airport-taxi-sign.webp",
+      "ben-gurion-rail-platform",
+      prose("Plan the next part of your trip"),
+    ],
+    "Missing Shabbat airport update: ",
+  );
   verifyContactJump(shabbatMain, "Shabbat airport guide");
   assert(
     !/\b(?:Line|route|bus)\s+712\b/i.test(shabbatMain),
@@ -492,17 +495,17 @@ if (editorial) {
     "Shabbat next-trip links must have six destination-specific icons",
   );
   assert(
-    nextSection.includes("Rental options and Saturday pickup arrangements."),
+    hasText(nextSection, "Rental options and Saturday pickup arrangements."),
     "Shabbat next-trip links must show concise descriptions",
   );
   assert(
-    shabbatMain.includes("Need a private airport transfer on Shabbat?") &&
-      shabbatMain.includes("Share your flight, destination, passengers and luggage.") &&
-      shabbatMain.includes("private airport pickup."),
+    hasText(shabbatMain, "Need a private airport transfer on Shabbat?") &&
+      hasText(shabbatMain, "Share your flight, destination, passengers and luggage.") &&
+      hasText(shabbatMain, "private airport pickup."),
     "Shabbat contact copy must focus on private airport transfers",
   );
   assert(
-    !shabbatMain.includes("or ask about Line 711 and onward transport"),
+    !hasText(shabbatMain, "or ask about Line 711 and onward transport"),
     "Shabbat contact copy must not solicit generic public transport questions",
   );
   const shabbatSourceIndex = shabbatMain.indexOf('id="sources"');
@@ -522,25 +525,24 @@ if (editorial) {
   const arrivalHtml = readFileSync(arrivalFile, "utf8");
   const arrivalMain = arrivalHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   assert(arrivalMain, "Ben Gurion arrivals guide main content missing");
-  for (const required of [
-    "Ben Gurion Airport Arrivals Guide",
-    "featured-ben-gurion-arrival.webp",
-    "November 2026",
-    "blue entry card",
-    "₪25",
-    "Where to go / Pickup point",
-    "Exit 03",
-    "Exit 23",
-    "Baggage and ground-handler contacts",
-    "Estimated time from landing to the public arrivals hall",
-    'data-testid="stay-trip-photo-grid"',
-    "Need a private airport pickup?",
-  ]) {
-    assert(
-      arrivalMain.includes(required),
-      "Missing updated airport arrival component: " + required,
-    );
-  }
+  assertRequired(
+    arrivalMain,
+    [
+      prose("Ben Gurion Airport Arrivals Guide"),
+      "featured-ben-gurion-arrival.webp",
+      prose("November 2026"),
+      prose("blue entry card"),
+      "₪25",
+      prose("Where to go / Pickup point"),
+      prose("Exit 03"),
+      prose("Exit 23"),
+      prose("Baggage and ground-handler contacts"),
+      prose("Estimated time from landing to the public arrivals hall"),
+      'data-testid="stay-trip-photo-grid"',
+      prose("Need a private airport pickup?"),
+    ],
+    "Missing updated airport arrival component: ",
+  );
   const arrivalRelated = arrivalMain.match(
     /<ul\b[^>]*data-testid="stay-trip-photo-grid"[^>]*>([\s\S]*?)<\/ul>/i,
   )?.[1];
@@ -577,20 +579,22 @@ if (editorial) {
   const taxiHtml = readFileSync(taxiFile, "utf8");
   const taxiMain = taxiHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
   assert(taxiMain, "Airport taxi guide has no main content");
-  for (const required of [
-    "Ben Gurion Airport Taxis: Booking, Pickup Points",
-    "airport-taxi-sign.webp",
-    'data-testid="airport-taxi-booking-steps"',
-    'data-testid="airport-taxi-destination-cards"',
-    "Estimated daytime fares from Ben Gurion Airport",
-    "Need a private airport pickup?",
-    "Accessible taxis at Terminal 3",
-    "Ministry of Transport",
-  ]) {
-    assert(taxiMain.includes(required), "Airport taxi guide missing: " + required);
-  }
+  assertRequired(
+    taxiMain,
+    [
+      prose("Ben Gurion Airport Taxis: Booking, Pickup Points"),
+      "airport-taxi-sign.webp",
+      'data-testid="airport-taxi-booking-steps"',
+      'data-testid="airport-taxi-destination-cards"',
+      prose("Estimated daytime fares from Ben Gurion Airport"),
+      prose("Need a private airport pickup?"),
+      prose("Accessible taxis at Terminal 3"),
+      prose("Ministry of Transport"),
+    ],
+    "Airport taxi guide missing: ",
+  );
   verifyContactJump(taxiMain, "Ben Gurion airport taxis guide");
-  assert(!taxiMain.includes("Contact Moshe"), "Outdated airport taxi contact label returned");
+  assert(!hasText(taxiMain, "Contact Moshe"), "Outdated airport taxi contact label returned");
   const taxiCards = taxiMain.match(
     /<nav\b[^>]*data-testid="airport-taxi-destination-cards"[^>]*>([\s\S]*?)<\/nav>/i,
   )?.[1];
@@ -619,16 +623,18 @@ assert(
 );
 if (editorial) {
   const eilatHtml = readFileSync(join(root, "attractions", "eilat", "index.html"), "utf8");
-  for (const required of [
-    'data-testid="eilat-beach-comparison"',
-    'data-testid="eilat-affiliate-tour-cards"',
-    "Coral Beach Nature Reserve",
-    "Timna Park",
-  ]) {
-    assert(eilatHtml.includes(required), "Eilat attraction static HTML missing " + required);
-  }
+  assertRequired(
+    eilatHtml,
+    [
+      'data-testid="eilat-beach-comparison"',
+      'data-testid="eilat-affiliate-tour-cards"',
+      prose("Coral Beach Nature Reserve"),
+      prose("Timna Park"),
+    ],
+    "Eilat attraction static HTML missing ",
+  );
   assert(
-    !eilatHtml.includes("The booking links use Travelpayouts"),
+    !hasText(eilatHtml, "The booking links use Travelpayouts"),
     "Affiliate disclosure belongs in the global footer",
   );
 }
@@ -700,12 +706,15 @@ if (editorial) {
       (match) => match[1].replace(/<[^>]*>/g, "").trim(),
     );
     for (const heading of headings) {
-      assert(actualHeadings.includes(heading), city + " guide missing heading: " + heading);
+      assert(
+        actualHeadings.some((actual) => sameText(actual, heading)),
+        city + " guide missing heading: " + heading,
+      );
     }
     if (city === "haifa") {
       assert(!actualHeadings.some((h) => /jaffa/i.test(h)), "Jaffa title found in Haifa guide");
       assert(
-        !html.includes("Guided Haifa city walk from the port"),
+        !hasText(html, "Guided Haifa city walk from the port"),
         "Obsolete misleading Haifa walking-tour title",
       );
       for (const code of ["368992P3", "22120", "58143P8"]) {
@@ -721,19 +730,18 @@ if (editorial) {
   const israelTipsFile = join(root, "travel-blog", "israel-travel-tips", "index.html");
   assert(existsSync(israelTipsFile), "Missing prerendered Israel travel tips guide");
   const israelTipsHtml = readFileSync(israelTipsFile, "utf8");
-  for (const required of [
-    "Israel Travel Tips for First-Time Visitors",
-    'data-testid="essential-tips"',
-    'data-testid="israel-stay-cards"',
-    'data-testid="travel-tips-related-guides"',
-    "Emergency Information for Tourists",
-    'id="contact"',
-  ]) {
-    assert(
-      israelTipsHtml.includes(required),
-      "Israel travel tips static HTML missing: " + required,
-    );
-  }
+  assertRequired(
+    israelTipsHtml,
+    [
+      prose("Israel Travel Tips for First-Time Visitors"),
+      'data-testid="essential-tips"',
+      'data-testid="israel-stay-cards"',
+      'data-testid="travel-tips-related-guides"',
+      prose("Emergency Information for Tourists"),
+      'id="contact"',
+    ],
+    "Israel travel tips static HTML missing: ",
+  );
   assert(
     !israelTipsHtml.includes("/travel-blog/is-it-safe-to-travel-to-israel/"),
     "Unmaintained safety guide must not be linked",
@@ -744,43 +752,48 @@ if (editorial) {
   const seniorGuideFile = join(root, "travel-blog", "israel-tours-for-seniors", "index.html");
   assert(existsSync(seniorGuideFile), "Missing prerendered senior tours guide");
   const seniorGuideHtml = readFileSync(seniorGuideFile, "utf8");
-  for (const required of [
-    "Israel Tours for Seniors",
-    "Plan your day with me",
-    "Need a private driver for a comfortable day trip?",
-    "data-senior-midpage-cta",
-    "data-senior-trip-enquiry",
-    'id="contact"',
-  ])
-    assert(seniorGuideHtml.includes(required), "Senior tours static HTML missing: " + required);
+  assertRequired(
+    seniorGuideHtml,
+    [
+      prose("Israel Tours for Seniors"),
+      prose("Plan your day with me"),
+      prose("Need a private driver for a comfortable day trip?"),
+      "data-senior-midpage-cta",
+      "data-senior-trip-enquiry",
+      'id="contact"',
+    ],
+    "Senior tours static HTML missing: ",
+  );
   for (const removed of [
     "How private day trips work",
     "Ask about my private driver service",
     "Ask Moshe about your day",
     "The private driver provides transportation and agreed stops",
   ])
-    assert(!seniorGuideHtml.includes(removed), "Redundant senior tours prompt remains: " + removed);
+    assert(!hasText(seniorGuideHtml, removed), "Redundant senior tours prompt remains: " + removed);
 
   // Regression gate for the dedicated Jerusalem planning hub on the published static build.
   const jerusalemHubFile = join(root, "travel-blog", "jerusalem-travel-guide", "index.html");
   assert(existsSync(jerusalemHubFile), "Missing prerendered Jerusalem travel planning hub");
   const jerusalemHubHtml = readFileSync(jerusalemHubFile, "utf8");
-  for (const required of [
-    "Jerusalem Travel Guide: What to See, Where to Stay",
-    'data-testid="jerusalem-hub-facts"',
-    'data-testid="jerusalem-stay-areas"',
-    "East Jerusalem",
-    "/accommodation/jerusalem/east-jerusalem/",
-    "Explore all Jerusalem tours",
-    "Explore more tours and day trips",
-    "/attractions/sea-of-galilee/",
-    "/travel-blog/attractions-in-tel-aviv/",
-    "https://viator.tpm.li/",
-    "https://getyourguide.tpm.li/",
-    'id="contact"',
-  ]) {
-    assert(jerusalemHubHtml.includes(required), "Jerusalem hub static HTML missing: " + required);
-  }
+  assertRequired(
+    jerusalemHubHtml,
+    [
+      prose("Jerusalem Travel Guide: What to See, Where to Stay"),
+      'data-testid="jerusalem-hub-facts"',
+      'data-testid="jerusalem-stay-areas"',
+      prose("East Jerusalem"),
+      "/accommodation/jerusalem/east-jerusalem/",
+      prose("Explore all Jerusalem tours"),
+      prose("Explore more tours and day trips"),
+      "/attractions/sea-of-galilee/",
+      "/travel-blog/attractions-in-tel-aviv/",
+      "https://viator.tpm.li/",
+      "https://getyourguide.tpm.li/",
+      'id="contact"',
+    ],
+    "Jerusalem hub static HTML missing: ",
+  );
   assert(
     !jerusalemHubHtml.includes('href="/travel-blog/day-trips-from-jerusalem/"'),
     "Retired Jerusalem day-trip path must not be linked",

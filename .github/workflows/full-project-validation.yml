@@ -29,6 +29,9 @@ jobs:
     env:
       CI: "true"
       VITE_INDEXABLE: "false"
+      # Draft, review and publication must use the same release checks. The additional
+      # fixed-copy and layout diagnostics remain available on standalone manual runs.
+      EDITORIAL_DIAGNOSTICS: ${{ github.event_name == 'workflow_dispatch' && inputs.publication_sha == '' && !startsWith(github.ref_name, 'content-review/') }}
 
     steps:
       - name: Checkout repository
@@ -102,6 +105,9 @@ jobs:
 
       - name: Test airport fare HTML audit fixtures
         run: node --test scripts/admin/verify-airport-fare-html.test.mjs scripts/admin/fare-panel.test.mjs
+
+      - name: Test editorial text matching without weakening literal export checks
+        run: node --test scripts/static-editorial-text.test.mjs
 
       - name: Validate operational scripts without external API calls
         shell: bash
@@ -261,11 +267,11 @@ jobs:
         run: |
           git grep -n -i -E 'noindex|VITE_INDEXABLE' -- ':(glob)**/*.test.*' ':(glob)**/*.spec.*' vitest.config.ts || test "$?" -eq 1
 
-      - name: Run regression tests (editorial layout checks on manual runs only)
+      - name: Run regression tests (extra editorial diagnostics on standalone manual runs)
         env:
           VITE_CANONICAL_ORIGIN: "https://www.israel-taxi.com"
           VITE_INDEXABLE: "true"
-          CI_FUNCTIONAL_ONLY: ${{ (github.event_name != 'workflow_dispatch' && github.head_ref != 'fix/static-audit-memory' && github.ref_name != 'fix/static-audit-memory') || startsWith(github.ref_name, 'content-review/') }}
+          CI_FUNCTIONAL_ONLY: ${{ env.EDITORIAL_DIAGNOSTICS != 'true' }}
         run: bun run test
 
       # Match the same static build that will be published to Premium hosting.
@@ -278,7 +284,7 @@ jobs:
         run: |
           bash scripts/build-validated-static.sh
           node scripts/admin/content-text-index.mjs .output/public "$GITHUB_SHA" > "$RUNNER_TEMP/content-text-index.json"
-          if [[ ( "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_REF_NAME" != content-review/* ) || "$GITHUB_HEAD_REF" == "fix/static-audit-memory" || "$GITHUB_REF_NAME" == "fix/static-audit-memory" ]]; then
+          if [[ "$EDITORIAL_DIAGNOSTICS" == "true" ]]; then
             node scripts/verify-hostinger-static-export.mjs --editorial
           else
             node scripts/verify-hostinger-static-export.mjs
