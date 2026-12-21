@@ -17,6 +17,8 @@ export type DeadSeaTourCard = {
   subtitle: string;
   duration: string;
   fromUsd: number;
+  priceBasis?: "per_person" | "per_group";
+  maxPartySize?: number;
   rating: number;
   reviewCount: number;
   checkedAt: string;
@@ -159,6 +161,23 @@ export const telAvivDeadSeaTourCards: DeadSeaTourCard[] = [
     sourceUrl:
       "https://www.getyourguide.com/tel-aviv-l487/masada-ein-gedi-and-dead-sea-day-trip-from-tel-aviv-t195356/",
     photoId: "ein-gedi",
+  },
+  {
+    id: "tlv-deadsea-private-viator",
+    subId: "tlv_dead_sea_private_viator",
+    provider: "Viator",
+    title: "Private Masada & Dead Sea Tour",
+    subtitle: "Private Tel Aviv pickup, Masada and beach time. Entrance fees are extra.",
+    duration: "8 hrs",
+    fromUsd: 1199,
+    priceBasis: "per_group",
+    maxPartySize: 4,
+    rating: 5,
+    reviewCount: 6,
+    checkedAt: "2026-12-21",
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/PRIVATE-TOUR-TO-MASADA-AND-QUMRAN-THROUGH-THE-JUDEAN-DESERT-AND-ALONG-THE-DEAD-SEA/d920-30489P53",
+    photoId: "salt-shore",
   },
 ];
 

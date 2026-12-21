@@ -10,6 +10,18 @@ import exterior from "@/assets/guides/bethlehem/nativity-courtyard.jpg";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 
 describe("Tel Aviv to Bethlehem guide", () => {
+  it("adds practical tips and links to Jerusalem and transport locations", () => {
+    const guide = travelGuides.telAvivBethlehem;
+    expect(guide.related).toContain("telAvivJerusalem");
+    const transport = guide.sections.find((section) => section.id === "public-transport");
+    expect(transport?.paragraphs.join(" ")).toContain("₪27");
+    expect(transport?.paragraphs.join(" ")).toContain("₪19");
+    const internal = transport?.inlineLinks ?? [];
+    expect(internal.some((link) => link.to === "/travel-blog/tel-aviv-to-jerusalem/")).toBe(true);
+    const external = transport?.inlineExternalLinks ?? [];
+    expect(external.some((link) => link.text === "Jerusalem Yitzhak Navon")).toBe(true);
+  });
+
   it("provides the distinct route, six related guides and the essential planning sections", () => {
     const guide = travelGuides.telAvivBethlehem;
     expect(travelGuidePaths.telAvivBethlehem).toBe("/travel-blog/tel-aviv-to-bethlehem/");

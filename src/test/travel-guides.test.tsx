@@ -1189,15 +1189,32 @@ describe("migrated practical guides", () => {
     expect(within(bus).getByRole("link", { name: "Getting Around Tel Aviv guide" })).toHaveClass(
       "underline",
     );
-    expect(within(bus).queryByRole("link", { name: "Savidor" })).toBeNull();
+    const savidor = within(bus).getByRole("link", {
+      name: /bus terminal beside Tel Aviv Savidor Center railway station/i,
+    });
+    expect(savidor).toHaveClass("underline");
+    expect(savidor).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20Tel%20Aviv%20Israel",
+    );
     expect(bus).toHaveTextContent("₪19");
     const connections = container.querySelector<HTMLElement>("#connections")!;
-    expect(
-      within(connections).getByRole("link", { name: "Getting Around Jerusalem guide" }),
-    ).toHaveClass("underline");
-    expect(
-      within(connections).queryByRole("link", { name: "Jerusalem Central Bus Station" }),
-    ).toBeNull();
+    const jerusalemGuide = within(connections).getByRole("link", {
+      name: "Tel Aviv to Jerusalem guide",
+    });
+    expect(jerusalemGuide).toHaveClass("underline");
+    expect(jerusalemGuide).toHaveAttribute("href", "/travel-blog/tel-aviv-to-jerusalem/");
+    const busStationLinks = within(connections).getAllByRole("link", {
+      name: /Jerusalem Central Bus Station/i,
+    });
+    expect(busStationLinks).toHaveLength(2);
+    for (const link of busStationLinks) {
+      expect(link).toHaveClass("underline");
+      expect(link).toHaveAttribute(
+        "href",
+        "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%20Jerusalem%20Israel",
+      );
+    }
     const contactLink = within(container.querySelector<HTMLElement>("#private")!).getByRole(
       "link",
       { name: "contact form" },
@@ -1206,7 +1223,17 @@ describe("migrated practical guides", () => {
     expect(contactLink).toHaveClass("underline");
     expect(contactLink).not.toHaveAttribute("target", "_blank");
     const tours = container.querySelector<HTMLElement>("#tours")!;
-    expect(within(tours).getAllByTestId("deadsea-bookable-tour")).toHaveLength(3);
+    const cards = within(tours).getAllByTestId("deadsea-bookable-tour");
+    expect(cards).toHaveLength(4);
+    const privateTour = cards.find((card) => card.textContent?.includes("Private Masada"));
+    expect(privateTour).toHaveTextContent("US$1,199");
+    expect(privateTour).toHaveTextContent("per group (up to 4)");
+    for (const card of cards) {
+      expect(within(card).getByRole("link")).toHaveAttribute(
+        "href",
+        expect.stringMatching(/^https:\/\/(viator|getyourguide)\.(tpk\.lv|tpm\.li)\//),
+      );
+    }
     expect(tours).toHaveTextContent("US$125");
     expect(tours).toHaveTextContent("US$109");
     expect(tours).toHaveTextContent("US$93");

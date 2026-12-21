@@ -98,7 +98,12 @@ export function DeadSeaTourOptions({
                 description={tour.subtitle}
                 duration={tour.duration}
                 rating={{ value: tour.rating, count: tour.reviewCount }}
-                price={{ amount: tour.fromUsd, currency: "USD", basis: "per_person" }}
+                price={{
+                  amount: tour.fromUsd,
+                  currency: "USD",
+                  basis: tour.priceBasis ?? "per_person",
+                  maxPartySize: tour.maxPartySize,
+                }}
                 href={trackingUrl}
                 onClick={() =>
                   recordAffiliateTourClick({
