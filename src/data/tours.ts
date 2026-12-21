@@ -1153,7 +1153,7 @@ export const tourCategories: TourCategory[] = [
     title: "Jerusalem tours & day trips",
     shortTitle: "Jerusalem",
     description:
-      "Compare Jerusalem tours by price, duration, rating and departure city. Find Old City walks, private guides and day trips from Tel Aviv to Jerusalem and Bethlehem.",
+      "Compare Jerusalem tours by price, duration and departure city. Find Old City walks, private guides and day trips from Tel Aviv to Jerusalem and Bethlehem.",
     intro:
       "Discover Jerusalem's historic quarters, sacred landmarks and panoramic viewpoints. Choose a guided walking tour, a full-day experience or a private journey tailored to your interests.",
     photo: migration["EXISTING:jerusalem"],
