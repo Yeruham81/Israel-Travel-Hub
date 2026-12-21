@@ -89,7 +89,8 @@ export function OwnerTourSection({
                         ? "Full day · Customized itinerary"
                         : tour.duration}{" "}
                       · Private car &amp; driver
-                      {tour.id === "my-jerusalem-day" && " · Price on request"}
+                      {["my-jerusalem-day", "my-tel-aviv-day"].includes(tour.id) &&
+                        " · Price on request"}
                     </p>
                   </div>
                   <a
@@ -234,7 +235,7 @@ export function ExternalTourCard({
         title={tour.title}
         description={tour.summary}
         duration={
-          pageId === "tours-jerusalem"
+          ["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)
             ? tour.duration
                 .replace(/^About /, "")
                 .replace("hours", "hrs")
@@ -247,8 +248,8 @@ export function ExternalTourCard({
             ? `From ${tour.originIds.map((id) => (id === "tel-aviv" ? "Tel Aviv" : placeLabel(id))).join(" / ")}`
             : undefined
         }
-        omitMissingDetails={pageId !== "tours-jerusalem"}
-        titleCaseAction={pageId === "tours-jerusalem"}
+        omitMissingDetails={!["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)}
+        titleCaseAction={["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)}
         note={
           tour.id === "jerusalem-private-market-food" ? "Price varies by group size." : undefined
         }
@@ -265,7 +266,7 @@ export function ExternalTourCard({
         href={primaryOffer.provider.url}
         affiliate={primaryOffer.provider.isAffiliate}
         onClick={() =>
-          pageId === "tours-jerusalem"
+          ["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)
             ? recordAffiliateTourClick({
                 pageId,
                 productId: tour.id,
@@ -323,6 +324,11 @@ export function TourCatalog({
       { label: "Old Jaffa", search: { q: "Old Jaffa" } },
       { label: "Food & markets", search: { tag: "food" } },
       { label: "Art & architecture", search: { tag: "art" } },
+      { label: "Up to half a day", search: { length: "short" } },
+      { label: "Full-day", search: { length: "full-day" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Self-guided", search: { format: "independent" } },
+      { label: "Cycling", search: { q: "bike" } },
     ],
     "masada-dead-sea": [
       ...departures,
@@ -382,7 +388,9 @@ export function TourCatalog({
   ];
   const visible = filterTours(categoryId, filters);
   const jerusalem = categoryId === "jerusalem";
-  const owner = (jerusalem ? all : visible).filter(isOwnerTour);
+  const telAviv = categoryId === "tel-aviv-jaffa";
+  const cityComparison = jerusalem || telAviv;
+  const owner = (cityComparison ? all : visible).filter(isOwnerTour);
   const quality = (tour: TourProduct) => {
     const offers = offersForTour(tour.id, `tours-${categoryId}`).filter(
       (offer) => offer.provider.isAffiliate,
@@ -393,8 +401,8 @@ export function TourCatalog({
     );
   };
   const external = visible.filter((tour) => !isOwnerTour(tour));
-  const count = jerusalem ? external.length : visible.length;
-  if (!filters.sort && !jerusalem)
+  const count = cityComparison ? external.length : visible.length;
+  if (!filters.sort && !cityComparison)
     external.sort(
       (a, b) =>
         quality(b) - quality(a) ||
@@ -422,7 +430,7 @@ export function TourCatalog({
             <span className="mr-1 shrink-0 text-xs font-semibold text-muted-foreground">Show:</span>
             {compactChips.map((item) => {
               const selected =
-                ((jerusalem && Object.keys(item.search).length > 0) ||
+                ((cityComparison && Object.keys(item.search).length > 0) ||
                   Object.entries(item.search).length === Object.entries(filters).length) &&
                 Object.entries(item.search).every(
                   ([key, value]) => filters[key as keyof TourSearch] === value,
@@ -435,7 +443,7 @@ export function TourCatalog({
                   aria-pressed={selected}
                   onClick={() => {
                     const key = Object.keys(item.search)[0] as keyof TourSearch | undefined;
-                    if (!jerusalem || !key) return onChange(item.search);
+                    if (!cityComparison || !key) return onChange(item.search);
                     const next = { ...filters, ...item.search };
                     if (selected) delete next[key];
                     onChange(next);
@@ -661,7 +669,7 @@ export function TourCatalog({
                 ))}
               </ul>
               <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-                {jerusalem && "Starting prices in USD (as of December 2026). "}Check available
+                {cityComparison && "Starting prices in USD (as of December 2026). "}Check available
                 dates, current prices, inclusions and reviews on the booking website.
               </p>
             </section>
@@ -705,6 +713,36 @@ export function TourCatalog({
                 {label}
               </a>
             );
+          })}
+        </div>
+      )}
+      {telAviv && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            ["Viator", "tours-tel-aviv-search-viator"],
+            ["GetYourGuide", "tours-tel-aviv-search-gyg"],
+          ].map(([provider, key]) => {
+            const href = affiliateConfig[key!]?.trackingUrl;
+            return href ? (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId: "tours-tel-aviv-jaffa",
+                    productId: "tel-aviv-search",
+                    offerId: key!,
+                    provider: provider!,
+                    linkUrl: href,
+                  })
+                }
+              >
+                Browse Tel Aviv Tours on {provider}
+              </a>
+            ) : null;
           })}
         </div>
       )}

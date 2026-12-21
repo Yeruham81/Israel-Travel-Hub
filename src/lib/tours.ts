@@ -78,6 +78,20 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "tel-aviv-jaffa") {
+    const order = [
+      "tel-aviv-jaffa-small-group",
+      "old-jaffa-walk",
+      "jaffa-carmel-walk",
+      "neve-tzedek-walk",
+      "tel-aviv-street-art",
+      "carmel-market-food-tour",
+      "tel-aviv-jaffa-bike",
+      "white-city-audio",
+      "my-tel-aviv-day",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
   if (categoryId === "jerusalem") {
     const order = [
       "jerusalem-old-city-walk",

@@ -212,7 +212,10 @@ export function TourCategoryPage({
                       : "eilat-planning-h";
   const filters = parseTourSearch(rawFilters);
   const [subjectRequest, setSubjectRequest] = useState<{ value: string }>();
-  const visibleOwner = filterTours(id, id === "jerusalem" ? {} : filters).some(isOwnerTour);
+  const visibleOwner = filterTours(
+    id,
+    ["jerusalem", "tel-aviv-jaffa"].includes(id) ? {} : filters,
+  ).some(isOwnerTour);
   const path = tourCategoryPaths[id];
   const title = category.title;
   const products = toursForCategory(id);
@@ -220,8 +223,17 @@ export function TourCategoryPage({
   const attractionRegions = attractionRegionsForTours[id] ?? [];
   const sourceIds = products.flatMap((tour) => [
     ...(tour.price ? [tour.price.sourceId] : []),
-    ...offersForTour(tour.id, id === "jerusalem" ? "tours-jerusalem" : undefined)
-      .filter((offer) => id !== "jerusalem" || offer.provider.isAffiliate)
+    ...offersForTour(
+      tour.id,
+      id === "jerusalem"
+        ? "tours-jerusalem"
+        : id === "tel-aviv-jaffa"
+          ? "tours-tel-aviv-jaffa"
+          : undefined,
+    )
+      .filter(
+        (offer) => !["jerusalem", "tel-aviv-jaffa"].includes(id) || offer.provider.isAffiliate,
+      )
       .map((offer) => offer.id),
   ]);
   return (
@@ -308,12 +320,23 @@ export function TourCategoryPage({
         </section>
       )}
       <OnThisPage
-        compactLabels={id === "jerusalem" ? { "choosing-tour": "Choosing a Tour" } : undefined}
+        compactLabels={
+          ["jerusalem", "tel-aviv-jaffa"].includes(id)
+            ? { "choosing-tour": "Choosing a Tour" }
+            : undefined
+        }
         sections={[
           ["tour-catalog", "Tours & activities"],
           ...(visibleOwner ? ([["my-private-days", "My private day trips"]] as const) : []),
-          ["choosing-tour", id === "jerusalem" ? "Choosing a Tour" : "Choosing the right tour"],
-          ...(id === "jerusalem" ? ([["before-booking", "Before You Book"]] as const) : []),
+          [
+            "choosing-tour",
+            ["jerusalem", "tel-aviv-jaffa"].includes(id)
+              ? "Choosing a Tour"
+              : "Choosing the right tour",
+          ],
+          ...(["jerusalem", "tel-aviv-jaffa"].includes(id)
+            ? ([["before-booking", "Before You Book"]] as const)
+            : []),
           ["faq", "FAQ"],
           ["tour-local", "Related guides"],
           ["tour-planning", "Travel tips"],
@@ -352,6 +375,8 @@ export function TourCategoryPage({
         </h2>
         {id === "jerusalem" ? (
           <JerusalemTourPlanner choose={onChange} />
+        ) : id === "tel-aviv-jaffa" ? (
+          <TelAvivTourPlanner choose={onChange} />
         ) : (
           <>
             {" "}
@@ -546,7 +571,7 @@ export function TourCategoryPage({
                   : "mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               }
             >
-              {id === "jerusalem"
+              {["jerusalem", "tel-aviv-jaffa"].includes(id)
                 ? localCards.map((item) => (
                     <article
                       key={item.to}
@@ -724,10 +749,10 @@ export function TourCategoryPage({
       <SourceList
         ids={sourceIds}
         affiliateUrl={
-          id === "jerusalem"
+          ["jerusalem", "tel-aviv-jaffa"].includes(id)
             ? (sourceId) =>
                 products
-                  .flatMap((tour) => offersForTour(tour.id, "tours-jerusalem"))
+                  .flatMap((tour) => offersForTour(tour.id, `tours-${id}`))
                   .find((offer) => offer.id === sourceId && offer.provider.isAffiliate)?.provider
                   .url
             : undefined
@@ -851,6 +876,85 @@ function JerusalemTourPlanner({ choose }: { choose: (filters: TourSearch) => voi
           <strong>Adding Bethlehem?</strong> Ask the operator about passport requirements, crossing
           eligibility and any change of guide or vehicle. See{" "}
           <a href="/travel-blog/jerusalem-to-bethlehem/">how to get from Jerusalem to Bethlehem</a>.
+        </p>
+      </section>
+    </>
+  );
+}
+
+const telAvivChoices: [string, string, string, TourSearch][] = [
+  ["Jaffa highlights", "1.5–4 hrs", "History and the old port", { q: "Jaffa" }],
+  ["Food and markets", "3–6 hrs", "Tastings and local stories", { tag: "food" }],
+  ["Street art", "2 hrs", "Florentin murals", { q: "graffiti" }],
+  ["Bauhaus audio walk", "40–60 min", "Independent exploring", { format: "independent" }],
+  ["Guided cycling", "3 hrs", "Seafront and neighborhoods", { q: "bike" }],
+];
+function TelAvivTourPlanner({ choose }: { choose: (filters: TourSearch) => void }) {
+  return (
+    <>
+      <div className="mt-5 overflow-x-auto rounded-xl border">
+        <table className="w-full text-left text-sm">
+          <caption className="p-3 text-left">
+            Select a tour type to see matching options above.
+          </caption>
+          <thead className="bg-secondary">
+            <tr>
+              {["Tour type", "Typical duration", "Best for"].map((h) => (
+                <th key={h} scope="col" className="p-3">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {telAvivChoices.map(([name, duration, why, filters]) => (
+              <tr key={name} className="border-t">
+                <th scope="row" className="p-3">
+                  <button
+                    className="text-left text-primary underline"
+                    type="button"
+                    onClick={() => {
+                      choose(filters);
+                      document.getElementById("tour-catalog")?.scrollIntoView();
+                    }}
+                  >
+                    {name}
+                  </button>
+                </th>
+                <td className="p-3">{duration}</td>
+                <td className="p-3">{why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <section
+        id="before-booking"
+        className="mt-8 scroll-mt-24 space-y-4 leading-relaxed [&_a]:text-primary [&_a]:underline"
+      >
+        <h2 className="text-2xl font-semibold">Before You Book a Tel Aviv Tour</h2>
+        <p>
+          <strong>Check the meeting point.</strong> Jaffa and central Tel Aviv are several
+          kilometers apart. Allow time to reach the start and see{" "}
+          <a href="/travel-blog/getting-around-tel-aviv/">getting around Tel Aviv</a>.
+        </p>
+        <p>
+          <strong>Plan for the weather and walking.</strong> Bring water, sun protection and
+          comfortable shoes. Old Jaffa has slopes and steps, so confirm the route if accessibility
+          matters.
+        </p>
+        <p>
+          <strong>Compare inclusions.</strong> Food and drinks, bicycle hire and headphones vary by
+          tour. Check group size, dietary requirements and cancellation terms on the booking page.
+        </p>
+        <p>
+          <strong>Check operating days.</strong> Market hours and transport can change on Fridays,
+          Saturdays and holidays. See{" "}
+          <a href="/travel-blog/shabbat-in-israel/">Shabbat in Israel</a> for planning tips.
+        </p>
+        <p>
+          <strong>Choose the right service.</strong> I arrange private transport. A licensed guide
+          can be arranged separately.
         </p>
       </section>
     </>

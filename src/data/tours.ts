@@ -183,6 +183,7 @@ export const tourPhotos: Record<string, GuidePhoto> = {
   },
   "carmel-market-food-tour": migration["food-5"],
   "tel-aviv-cycling": { src: telAvivBeachfront, alt: "Tel Aviv seafront and promenade" },
+  "tel-aviv-jaffa-bike": { src: telAvivBeachfront, alt: "Tel Aviv seafront and promenade" },
   "white-city-audio": {
     src: telAvivDizengoff,
     alt: "Dizengoff neighborhood streets in central Tel Aviv",
@@ -1263,6 +1264,18 @@ export const tourCategories: TourCategory[] = [
       {
         q: "What should I know about weekends and the weather?",
         a: "Market stalls, museums and public transport can have different Friday, Saturday and holiday schedules. In hot weather, carry water and plan shade breaks. The historic lanes of Jaffa include slopes, steps and uneven paving.",
+      },
+      {
+        q: "How much does a Tel Aviv tour cost?",
+        a: "The self-guided White City audio walk starts at US$9.99 per person and the street art walk at US$65 per person (as of December 2026). Check the booking page for current prices.",
+      },
+      {
+        q: "Can I visit Jaffa and Tel Aviv on the same tour?",
+        a: "Yes. Several walking and cycling itineraries combine Old Jaffa with Tel Aviv neighborhoods. Compare the meeting point, route and duration before booking.",
+      },
+      {
+        q: "Are Tel Aviv tours available on Shabbat?",
+        a: "Some tours operate on Saturdays. Confirm the departure, market stops and return travel for your date.",
       },
     ],
     reading: ["jaffa", "telAviv", "food", "tips"],
