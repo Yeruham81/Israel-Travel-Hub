@@ -49,10 +49,15 @@ test("draft can update the organised-tour duration in a guide comparison row", (
     pages: [{ path: page, files: [file] }],
     files: { [file]: { pages: [page] } },
   };
-  const result = planDraft(index, inventory, { [file]: source }, {
-    ...request,
-    changes: [{ page, id: 0, original, replacement }],
-  });
+  const result = planDraft(
+    index,
+    inventory,
+    { [file]: source },
+    {
+      ...request,
+      changes: [{ page, id: 0, original, replacement }],
+    },
+  );
   assert.equal(result.files.length, 1);
   assert.equal(result.files[0].file, file);
   assert.equal(result.files[0].content, source.replace(original, replacement));
