@@ -17,7 +17,7 @@ export const telAvivListings = {
     sourceUrl:
       "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-Yaffo-Flea-Market-Shuk-Hapishpishim-and-Tel-Aviv-Skyline/d920-15081P474",
     rating: { value: 4.1, count: 16 },
-    price: { currency: "USD", amount: 60, basis: "per_person" },
+    price: { currency: "USD", amount: 59.99, basis: "per_person" },
   },
   "neve-tzedek-walk": {
     sourceUrl:

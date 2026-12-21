@@ -164,7 +164,7 @@ describe("Jaffa multi-stop city attractions guide", () => {
     expect(
       tourSnapshotPrice(offersForTour("old-jaffa-walk", "attractions-jaffa")[0]!, reviewedOn)
         ?.amount,
-    ).toBe(60);
+    ).toBe(59.99);
     expect(
       tourSnapshotPrice(
         offersForTour("tel-aviv-jaffa-small-group", "attractions-jaffa")[0]!,

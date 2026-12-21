@@ -71,7 +71,11 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       tour.status === "published" &&
       operators.some((operator) => operator.id === tour.operatorId) &&
       (isOwnerTour(tour) || offersForTour(tour.id).length > 0) &&
-      (!categoryId || categoryId === "food-markets" || !foodOnlyProductIds.has(tour.id)) &&
+      (!categoryId ||
+        categoryId === "food-markets" ||
+        (categoryId === "tel-aviv-jaffa" && tour.id === "levinsky-market-tasting") ||
+        !foodOnlyProductIds.has(tour.id)) &&
+      (categoryId !== "food-markets" || tour.id !== "tel-aviv-carmel-group") &&
       (!match?.destinations?.length ||
         tour.destinationIds.some((id) => match.destinations!.includes(id))) &&
       // A Bethlehem/Jericho itinerary with a brief Dead Sea stop does not belong in the Masada tour catalog.
