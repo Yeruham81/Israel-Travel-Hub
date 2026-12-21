@@ -57,7 +57,14 @@ import shabbatBuses from "@/assets/guides/2026-11/buses-in-tel-aviv.webp";
 import shabbatBeach from "@/assets/guides/2026-10/beaches-in-tel-aviv.webp";
 import shabbatJerusalemLightRail from "@/assets/guides/2026-11/jerusalem-old-city-light-rail-2018.webp";
 import shabbatHaifaMetronit from "@/assets/guides/haifa-metronit.webp";
+import telAvivJerusalemHero from "@/assets/guides/tel-aviv-jerusalem-road-sign.webp";
 const responsive = new Map<string, string>([
+  [
+    telAvivJerusalemHero,
+    "/images/tel-aviv-jerusalem/road-sign-384.webp 384w, /images/tel-aviv-jerusalem/road-sign-768.webp 768w, " +
+      telAvivJerusalemHero +
+      " 1200w",
+  ],
   [
     shabbatJerusalemLightRail,
     "/images/shabbat-in-israel/jerusalem-light-rail-320.webp 320w, /images/shabbat-in-israel/jerusalem-light-rail-512.webp 512w, /images/shabbat-in-israel/jerusalem-light-rail-768.webp 768w" +

@@ -797,6 +797,13 @@
     "publicationSource": "owner-supplied-wordpress-rest-export",
     "lastReviewedAt": "2026-11-27"
   },
+  "/travel-blog/tel-aviv-to-jerusalem/": {
+    "publishedAt": "2026-12-21",
+    "updatedAt": "2026-12-21",
+    "origin": "new",
+    "publicationSource": "new-editorial-guide-pending-owner-publication-approval",
+    "lastReviewedAt": "2026-12-21"
+  },
   "/travel-blog/tel-aviv-to-bethlehem/": {
     "publishedAt": "2026-12-19",
     "updatedAt": "2026-12-19",

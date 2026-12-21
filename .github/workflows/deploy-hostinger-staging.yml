@@ -60,6 +60,9 @@ jobs:
       - name: Install locked dependencies
         run: bash scripts/install-ci-dependencies.sh
 
+      - name: Test staging backup retention in isolated fixtures
+        run: python3 scripts/test-staging-backup-retention.py
+
       - name: Build and verify non-indexable static preview
         shell: bash
         run: |
@@ -93,12 +96,11 @@ jobs:
           trap 'rm -f "$HOME/.ssh/hostinger_staging"' EXIT
           ssh_args=(-p "$SSH_PORT" -i "$HOME/.ssh/hostinger_staging" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts")
 
-          # Verify distinct roots, preserve existing rules, and block API writes.
-          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$remote" "${PRODUCTION_ROOT%/}" "$GITHUB_RUN_ID" <<'REMOTE'
+          # Verify distinct roots before changing any staging backup.
+          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$remote" "${PRODUCTION_ROOT%/}" <<'REMOTE'
           set -euo pipefail
           target="$1"
           prod="$2"
-          run="$3"
           [[ -d "$target" && ! -L "$target" && -d "$prod" ]]
           [[ "$(realpath "$target")" == "$target" && "$(realpath "$target")" != "$(realpath "$prod")" ]]
           [[ -f "$target/staging-version.txt" && ! -L "$target/staging-version.txt" ]]
@@ -106,10 +108,19 @@ jobs:
           [[ ! -e "$target/wp-config.php" && ! -d "$target/wp-admin" ]]
           [[ -z "$(find "$target" -type l -print -quit)" ]] || { echo "Staging contains symbolic links; refusing upload."; exit 1; }
           grep -Fq 'X-Robots-Tag "noindex, nofollow, noarchive"' "$target/.htaccess"
-          backup="$(dirname "$target")/staging-preview-backups/$run"
-          [[ ! -L "$(dirname "$backup")" ]]
-          umask 077
-          mkdir -p "$backup"
+          REMOTE
+
+          # Retain only two prior automatic backups before reserving the new attempt.
+          # A retry must not overwrite the backup of a failed attempt.
+          backup_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" python3 - "$remote" "${PRODUCTION_ROOT%/}" "$backup_id" < scripts/prepare-staging-backup.py
+
+          # Preserve existing rules and block API writes.
+          ssh "${ssh_args[@]}" "$SSH_USER@$SSH_HOST" bash -s -- "$remote" "$backup_id" <<'REMOTE'
+          set -euo pipefail
+          target="$1"
+          backup="$(dirname "$target")/staging-preview-backups/$2"
+          [[ -d "$backup" && ! -L "$backup" && "$(realpath "$backup")" == "$backup" ]]
           cp -p "$target/.htaccess" "$backup/.htaccess"
           if ! grep -Fq '# BEGIN ITH STAGING WRITE BLOCK' "$target/.htaccess"; then
             tmp="$(mktemp "$target/.htaccess-staging.XXXXXX")"
@@ -133,7 +144,7 @@ jobs:
           [[ "$status" == 403 ]] || { echo "::error::Staging contact API is not blocked"; exit 1; }
 
           rsync -rltvz --delay-updates --no-perms --no-owner --no-group \
-            --backup --backup-dir="$(dirname "$remote")/staging-preview-backups/$GITHUB_RUN_ID" \
+            --backup --backup-dir="$(dirname "$remote")/staging-preview-backups/$backup_id" \
             --exclude='/.htaccess' --exclude='/api/***' --exclude='/admin/***' \
             --exclude='/private-admin/***' --exclude='/.well-known/***' \
             --exclude='/.user.ini' --exclude='/staging-version.txt' \
