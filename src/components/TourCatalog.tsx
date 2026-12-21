@@ -670,19 +670,16 @@ export function TourCatalog({
       )}
       {jerusalem && (
         <div className="mt-5 flex flex-wrap gap-3">
-          <a
-            href="https://www.getyourguide.com/jerusalem-l97/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
-          >
-            Browse All Jerusalem Tours on GetYourGuide
-          </a>
           {[
             ["Viator", "tours-jerusalem-search-viator", "Browse All Jerusalem Tours on Viator"],
             [
               "GetYourGuide",
               "tours-jerusalem-search-gyg",
+              "Browse All Jerusalem Tours on GetYourGuide",
+            ],
+            [
+              "GetYourGuide",
+              "tours-jerusalem-tel-aviv-search-gyg",
               "Jerusalem Tours from Tel Aviv on GetYourGuide",
             ],
           ].map(([provider, key, label]) => {

@@ -5055,6 +5055,10 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
     trackingUrl: "https://viator.tpm.li/vqiR7EWO?sub_id=toursjerusalem_food",
   },
   "tours-jerusalem-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fjerusalem-l97%2F&campaign_id=108",
+  },
+  "tours-jerusalem-tel-aviv-search-gyg": {
     trackingUrl: "https://getyourguide.tpk.lv/EYJHcuBM?sub_id=toursjerusalem",
   },
   "tours-jerusalem-search-viator": {
@@ -5090,13 +5094,13 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
       "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FJerusalem-Half-Day-Tour-Dome-of-the-Rock-and-Western-Wall%2Fd921-5209JERHALFJ&campaign_id=47",
   },
   "tour-jerusalem-street-art-walk-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/y3qMoNFK",
+    trackingUrl: "https://viator.tpm.li/y3qMoNFK?sub_id=toursjerusalem",
   },
   "tour-jerusalem-old-city-walk-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/NfTH03Dg",
+    trackingUrl: "https://viator.tpm.li/NfTH03Dg?sub_id=toursjerusalem",
   },
   "tour-jerusalem-private-oldcity-walk-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/WFfLsF8z",
+    trackingUrl: "https://viator.tpm.li/WFfLsF8z?sub_id=toursjerusalem",
   },
   // The Old City guide uses the same already-approved affiliate destinations,
   // with a distinct pageId for outbound click attribution.
@@ -5114,19 +5118,19 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
     trackingUrl: "https://viator.tpm.li/WFfLsF8z?sub_id=attractions_via_dolorosa_private_walk",
   },
   "tour-jerusalem-beyond-walls-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/UWEBkSk3",
+    trackingUrl: "https://viator.tpm.li/UWEBkSk3?sub_id=toursjerusalem",
   },
   "tour-jerusalem-day-tel-aviv-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/qw5niivo",
+    trackingUrl: "https://viator.tpm.li/qw5niivo?sub_id=toursjerusalem",
   },
   "tour-jerusalem-bethlehem-private-getyourguide@tours-jerusalem": {
-    trackingUrl: "https://getyourguide.tpm.li/uIfr7roD",
+    trackingUrl: "https://getyourguide.tpm.li/uIfr7roD?sub_id=toursjerusalem",
   },
   "tour-jerusalem-bethlehem-shared-getyourguide@tours-jerusalem": {
-    trackingUrl: "https://getyourguide.tpm.li/1EkRnvUr",
+    trackingUrl: "https://getyourguide.tpm.li/1EkRnvUr?sub_id=toursjerusalem",
   },
   "tour-mahane-yehuda-tasting-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/uPW9NNSa",
+    trackingUrl: "https://viator.tpm.li/uPW9NNSa?sub_id=toursjerusalem",
   },
   // Exact Travelpayouts project 406243 product links for Tel Aviv & Jaffa tours (2026-11-14).
   // Distinct page SubIDs; never substitute another city’s partner links.

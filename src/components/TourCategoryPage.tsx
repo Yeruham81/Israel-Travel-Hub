@@ -719,7 +719,18 @@ export function TourCategoryPage({
           <TourCruiseCallout />
         </>
       )}
-      <SourceList ids={sourceIds} />
+      <SourceList
+        ids={sourceIds}
+        affiliateUrl={
+          id === "jerusalem"
+            ? (sourceId) =>
+                products
+                  .flatMap((tour) => offersForTour(tour.id, "tours-jerusalem"))
+                  .find((offer) => offer.id === sourceId && offer.provider.isAffiliate)?.provider
+                  .url
+            : undefined
+        }
+      />
       <TourPhotoCredits
         photos={[
           category.photo,
