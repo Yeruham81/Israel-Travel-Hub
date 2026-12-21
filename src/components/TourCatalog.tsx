@@ -252,9 +252,7 @@ export function ExternalTourCard({
         note={
           tour.id === "jerusalem-private-market-food" ? "Price varies by group size." : undefined
         }
-        newActivity={
-          tour.id === "jerusalem-bethlehem-private" || tour.id === "jerusalem-market-food-walk"
-        }
+        newActivity={tour.id === "jerusalem-bethlehem-private"}
         rating={tour.rating && { value: tour.rating.value, count: tour.rating.count }}
         price={
           price && {
