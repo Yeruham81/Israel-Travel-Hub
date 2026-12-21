@@ -1231,7 +1231,7 @@ describe("migrated practical guides", () => {
     for (const card of cards) {
       expect(within(card).getByRole("link")).toHaveAttribute(
         "href",
-        expect.stringMatching(/^https:\/\/(?:viator|getyourguide)\.tpm\.li\//),
+        expect.stringMatching(/^https:\/\/(viator|getyourguide)\.(tpk\.lv|tpm\.li)\//),
       );
     }
     expect(tours).toHaveTextContent("US$125");
