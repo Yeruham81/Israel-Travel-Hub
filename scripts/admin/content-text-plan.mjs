@@ -123,6 +123,36 @@ function readDataOverrides(source) {
   };
 }
 
+// Guide data contains text stored as array elements as well as object properties.
+const editorialTextArrays = new Set([
+  "paragraphs",
+  "bullets",
+  "steps",
+  "tips",
+  "checklist",
+  "headers",
+]);
+
+function arrayPropertyName(array) {
+  const property = array.parent;
+  if (!ts.isPropertyAssignment(property) || property.initializer !== array) return null;
+  const name = property.name;
+  return ts.isIdentifier(name) || ts.isStringLiteral(name) ? name.text : null;
+}
+
+function isEditorialTextArrayElement(node) {
+  const array = node.parent;
+  if (!ts.isArrayLiteralExpression(array) || !array.elements.includes(node)) return false;
+  if (editorialTextArrays.has(arrayPropertyName(array))) return true;
+  // Comparison tables and subsection tables use rows: string[][].
+  const rows = array.parent;
+  return (
+    ts.isArrayLiteralExpression(rows) &&
+    rows.elements.includes(array) &&
+    arrayPropertyName(rows) === "rows"
+  );
+}
+
 function literalCandidates(file, source, original, page) {
   if (!allowedFile(file) || file === dataOverridesFile) return [];
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
@@ -152,6 +182,13 @@ function literalCandidates(file, source, original, page) {
         value = node.text;
         kind = "data";
       }
+    } else if (
+      file.startsWith("src/data/") &&
+      ts.isStringLiteral(node) &&
+      isEditorialTextArrayElement(node)
+    ) {
+      value = node.text;
+      kind = "data";
     }
     if (typeof value === "string" && normalize(value) === original) {
       candidates.push({

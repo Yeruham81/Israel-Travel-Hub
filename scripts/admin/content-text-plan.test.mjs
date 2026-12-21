@@ -50,6 +50,72 @@ test("shared data literal only proposed when all matching occurrences are select
   assert.equal(plan.files[0].content, 'export const guide = { adult: "Adult ₪40" };');
 });
 
+test("plain editorial arrays allow exact edits without changing other elements", () => {
+  const graph = inventory(shared, b);
+  const index = structuredClone(base);
+  index.pages["/b/"][0][0] = "Unchanged";
+  for (const key of ["paragraphs", "bullets", "steps", "tips", "checklist", "headers"]) {
+    const source = `export const guide = { "${key}": ["Adult ₪37", "Child ₪21"] };`;
+    const plan = planTextChanges(index, graph, { [shared]: source }, [change]);
+    assert.equal(plan.files[0].file, shared);
+    assert.equal(plan.files[0].content, source.replace("₪37", "₪40"));
+    assert.equal(plan.expected["/b/"][0][0], "Unchanged");
+  }
+});
+
+test("table cells use the existing shared-data isolation and verification rules", () => {
+  const graph = inventory(shared, shared);
+  const source = 'export const guide = { comparison: { rows: [["Adult ₪37", "Child ₪21"]] } };';
+  const sources = { [shared]: source };
+  assert.throws(() => planTextChanges(base, graph, sources, [change]), /cannot be isolated/);
+  const all = planTextChanges(base, graph, sources, [change, { ...change, page: "/b/" }]);
+  assert.equal(all.files[0].content, source.replace("₪37", "₪40"));
+  const index = structuredClone(base);
+  index.pages["/b/"][0][0] = "Child ₪21";
+  const plan = planTextChanges(index, graph, sources, [change]);
+  assert.equal(plan.files[0].content, source.replace("₪37", "₪40"));
+  verifyTextChanges(plan, { pages: plan.expected });
+  const unexpected = structuredClone(plan.expected);
+  unexpected["/b/"][0][0] = "Child ₪40";
+  assert.throws(() => verifyTextChanges(plan, { pages: unexpected }), /Unexpected rendered text/);
+});
+
+test("duplicate editorial array literals remain ambiguous", () => {
+  const graph = inventory(shared, b);
+  for (const source of [
+    'const guide = { paragraphs: ["Adult ₪37", "Adult ₪37"] };',
+    'const guide = { rows: [["Adult ₪37"], ["Adult ₪37"]] };',
+    'const guide = { paragraphs: ["Adult ₪37"], intro: "Adult ₪37" };',
+  ]) {
+    assert.throws(
+      () => planTextChanges(base, graph, { [shared]: source }, [change]),
+      /missing or ambiguous/,
+    );
+  }
+});
+
+test("non-editorial arrays and unsupported array shapes stay ineligible", () => {
+  const graph = inventory(shared, b);
+  for (const source of [
+    'const guide = { sourceIds: ["Adult ₪37"] };',
+    'const guide = { rowAnchors: ["Adult ₪37"] };',
+    'const guide = { related: ["Adult ₪37"] };',
+    'const guide = { topics: ["Adult ₪37"] };',
+    'const guide = { hrefs: ["Adult ₪37"] };',
+    'const guide = { marks: ["Adult ₪37"] };',
+    'const guide = { ["paragraphs"]: ["Adult ₪37"] };',
+    'const guide = { paragraphs: [["Adult ₪37"]] };',
+    'const guide = { rows: ["Adult ₪37"] };',
+    'const guide = { rows: [[["Adult ₪37"]]] };',
+    'const guide = ["Adult ₪37"];',
+  ]) {
+    assert.throws(
+      () => planTextChanges(base, graph, { [shared]: source }, [change]),
+      /missing or ambiguous/,
+    );
+  }
+});
+
 test("ambiguous occurrences and JSX injection fail closed", () => {
   const sources = { [a]: "const A = () => <><p>Adult ₪37</p><p>Adult ₪37</p></>;" };
   assert.throws(() => planTextChanges(base, inventory(), sources, [change]), /ambiguous/);
