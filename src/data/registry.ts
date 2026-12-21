@@ -1,3 +1,4 @@
+import { desertToursListings, desertToursCheckDate } from "@/data/desertToursListings";
 import { telAvivListings, telAvivCheckDate } from "@/data/telAvivListings";
 import { jerusalemListings, jerusalemCheckDate } from "@/data/jerusalemListings";
 import { eilatHotelFacts } from "@/data/eilatHotelFacts";
@@ -2721,6 +2722,11 @@ export const tourProducts: TourProduct[] = [
     formatLabel: "Shared guided day trip",
     pickup: "Selected Tel Aviv pickup hotels; confirm your location",
     inclusions: "Guiding and transportation; check cable car and beach inclusions",
+    rating: {
+      ...desertToursListings["masada-dead-sea-tel-aviv"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-dead-sea-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "masada-ein-gedi-dead-sea",
@@ -2739,6 +2745,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Meet at Abraham Tel Aviv",
     inclusions: "Transport and English-speaking host; site visits at your own pace",
     note: "Admissions and cable car may cost extra. Confirm the open Ein Gedi route and guiding inclusions.",
+    rating: {
+      ...desertToursListings["masada-ein-gedi-dead-sea"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-ein-gedi-dead-sea"].sourceUrl,
+    },
   },
   {
     id: "masada-dead-sea-jerusalem",
@@ -2758,6 +2769,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Jerusalem hotels; confirm the assigned pickup",
     inclusions: "Guide and round-trip coach transport; park entry and cable car may be extra",
     note: "Confirm the precise beach, admission fees and hotel pickup before booking.",
+    rating: {
+      ...desertToursListings["masada-dead-sea-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-dead-sea-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "masada-ein-gedi-jerusalem",
@@ -2777,6 +2793,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "David Citadel Hotel, Jerusalem; verify before departure",
     inclusions: "Guide and group transport; national park, cable car, reserve and beach fees extra",
     note: "Flood-related access changes at Ein Gedi may alter this itinerary. Confirm the stop with the operator.",
+    rating: {
+      ...desertToursListings["masada-ein-gedi-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-ein-gedi-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "masada-sunrise-tel-aviv",
@@ -2797,6 +2818,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Transport and tour escort; Masada, reserve and beach entry and descent cable car may cost extra",
     note: "The uphill Snake Path is strenuous and exposed. Ein Gedi access or routing may change after flooding.",
+    rating: {
+      ...desertToursListings["masada-sunrise-tel-aviv"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-sunrise-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "masada-sunrise-jerusalem",
@@ -2817,6 +2843,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Transportation and tour escort; site, reserve, beach and descent cable-car fees may be extra",
     note: "Physically demanding sunrise hike. Confirm the operator's Ein Gedi alternatives and current site entry requirements.",
+    rating: {
+      ...desertToursListings["masada-sunrise-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-sunrise-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "dead-sea-relax-tel-aviv",
@@ -2837,6 +2868,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Transport and hotel pickup; verify beach entry, facilities and optional treatments",
     note: "This tour focuses on the Dead Sea and does not include visiting Masada.",
+    rating: {
+      ...desertToursListings["dead-sea-relax-tel-aviv"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["dead-sea-relax-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "dead-sea-relax-jerusalem",
@@ -2856,6 +2892,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Jerusalem hotels; confirm the pickup in writing",
     inclusions: "Coach transport and tour escort; optional spa treatments and meals extra",
     note: "This is a Dead Sea beach excursion, not a visit to Masada. Confirm beach facilities for your date.",
+    rating: {
+      ...desertToursListings["dead-sea-relax-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["dead-sea-relax-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-bethlehem-shared",
@@ -2900,6 +2941,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Round-trip transportation, licensed local guiding in Bethlehem; Jericho sites visited independently",
     note: "Qasr al-Yahud appears explicitly in the supplier itinerary. Jericho cable car and Mount of Temptation are not included as stops; site admission, grotto access and checkpoints may vary.",
+    rating: {
+      ...desertToursListings["bethlehem-jericho-jordan"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["bethlehem-jericho-jordan"].sourceUrl,
+    },
   },
   {
     id: "bethlehem-halfday-jerusalem",
@@ -2919,6 +2965,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "David Citadel Hotel, Jerusalem; verify departure time",
     inclusions: "Return transport from Jerusalem and guided visits to the named Bethlehem sites",
     note: "Entry to the Birth Grotto is subject to religious services and queues; tour operators may have nationality and documentation restrictions.",
+    rating: {
+      ...desertToursListings["bethlehem-halfday-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["bethlehem-halfday-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "bethlehem-private-halfday",
@@ -2938,6 +2989,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Choose an eligible pickup in Jerusalem or Tel Aviv with the operator",
     inclusions: "Private transport and licensed local Bethlehem guide",
     note: "Select the correct departure option; access to the Nativity Grotto is not guaranteed.",
+    rating: {
+      ...desertToursListings["bethlehem-private-halfday"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["bethlehem-private-halfday"].sourceUrl,
+    },
   },
   {
     id: "bethlehem-jericho-qasr-small-group",
@@ -2958,11 +3014,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Group transport and English guiding in Bethlehem and Jericho",
     note: "Qasr al-Yahud may close due to security or weather. Mount of Temptation cable-car fees and baptismal arrangements are separate.",
     rating: {
-      value: 4.9,
-      count: 18,
-      checkedAt: "2026-11-21",
-      sourceUrl:
-        "https://www.viator.com/tours/Jerusalem/Bethlehem-Jericho-and-Jordan-River/d921-421804P3",
+      ...desertToursListings["bethlehem-jericho-qasr-small-group"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["bethlehem-jericho-qasr-small-group"].sourceUrl,
     },
   },
   {
@@ -2984,11 +3038,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Shared transport and tour guide; check precise site admissions",
     note: "Qasr al-Yahud is listed in this product's current title. Confirm checkpoint access, site operation and itinerary details before booking.",
     rating: {
-      value: 4.2,
-      count: 102,
-      checkedAt: "2026-11-21",
-      sourceUrl:
-        "https://www.viator.com/tours/Tel-Aviv/Bethlehem-and-Jericho-Day-Trip-from-Tel-Aviv/d920-5209TEL214",
+      ...desertToursListings["bethlehem-jericho-qasr-tel-aviv"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["bethlehem-jericho-qasr-tel-aviv"].sourceUrl,
     },
   },
   {
@@ -3016,6 +3068,144 @@ export const tourProducts: TourProduct[] = [
       checkedAt: "2026-11-21",
       sourceUrl:
         "https://www.viator.com/tours/Jerusalem/Day-tour-to-Bethlehem-Jericho-Jordan-River-Qasr-al-Yahud-and-the-Dead-Sea/d921-152120P56",
+    },
+  },
+  {
+    id: "masada-private-jerusalem",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["jerusalem"],
+    destinationIds: ["masada", "dead-sea"],
+    tagIds: ["heritage", "nature"],
+    title: "Private Masada & Dead Sea day from Jerusalem",
+    summary:
+      "Travel with your own guide and vehicle to the fortress and the Dead Sea. Confirm optional stops and admission fees.",
+    duration: "10 hours",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided day tour",
+    pickup: "Hotel pickup in Jerusalem",
+    inclusions: "Private guiding and transport. Admission and meals extra.",
+    rating: {
+      ...desertToursListings["masada-private-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-private-jerusalem"].sourceUrl,
+    },
+  },
+  {
+    id: "masada-bedouin-small-group",
+    status: "published",
+    operatorId: "hallelujah-tours",
+    originIds: ["jerusalem"],
+    destinationIds: ["masada", "dead-sea"],
+    tagIds: ["heritage", "nature"],
+    title: "Masada, Dead Sea & Bedouin hospitality small-group tour",
+    summary:
+      "Explore Masada and the Dead Sea with a local guide and a Bedouin hospitality stop. A minimum of four participants is required.",
+    duration: "7–8 hours",
+    durationMinutes: 480,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Small-group guided day trip",
+    pickup: "Pickup at an agreed Jerusalem address",
+    inclusions: "Guide and transport. Park entry and food extra.",
+    rating: {
+      ...desertToursListings["masada-bedouin-small-group"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["masada-bedouin-small-group"].sourceUrl,
+    },
+  },
+  {
+    id: "jericho-jordan-dead-sea-tel-aviv",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["tel-aviv"],
+    destinationIds: ["jericho", "jordan-river", "dead-sea"],
+    tagIds: ["heritage", "christian", "nature"],
+    title: "Jericho, Qasr al-Yahud & Dead Sea from Tel Aviv",
+    summary:
+      "Combine Jericho and the Mount of Temptation area with the Jordan River baptismal site and a Dead Sea beach stop. This itinerary focuses on the Jordan Valley.",
+    duration: "10–12 hours",
+    durationMinutes: 720,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Guided group day trip",
+    pickup: "Check available Tel Aviv hotel pickup points",
+    inclusions: "Guiding and transport. Confirm site and cable car fees.",
+    rating: {
+      ...desertToursListings["jericho-jordan-dead-sea-tel-aviv"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["jericho-jordan-dead-sea-tel-aviv"].sourceUrl,
+    },
+  },
+  {
+    id: "bethlehem-dead-sea-jerusalem",
+    status: "published",
+    operatorId: "elijah-tours",
+    originIds: ["jerusalem"],
+    destinationIds: ["bethlehem", "dead-sea"],
+    tagIds: ["heritage", "christian", "nature"],
+    title: "Bethlehem & Dead Sea day tour from Jerusalem",
+    summary:
+      "Visit Bethlehem’s Nativity Church with a local guide, then spend free time at the Dead Sea beach.",
+    duration: "8–11 hours",
+    durationMinutes: 660,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Guided Bethlehem visit & beach day",
+    pickup: "Confirm the Jerusalem meeting point",
+    inclusions: "Round-trip transportation and local guiding. Verify beach fees.",
+    rating: {
+      ...desertToursListings["bethlehem-dead-sea-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["bethlehem-dead-sea-jerusalem"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-bethlehem-jerusalem",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem", "bethlehem"],
+    tagIds: ["heritage", "christian"],
+    title: "Jerusalem & Bethlehem day trip from Jerusalem",
+    summary:
+      "Combine the Old City of Jerusalem with Bethlehem’s Church of the Nativity and other religious landmarks.",
+    duration: "10 hours",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Guided group day trip",
+    pickup: "Confirm the Jerusalem meeting point",
+    inclusions: "Guiding and transport as listed by the operator",
+    rating: {
+      ...desertToursListings["jerusalem-bethlehem-jerusalem"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["jerusalem-bethlehem-jerusalem"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-bethlehem-dead-sea-tel-aviv",
+    status: "published",
+    operatorId: "tourist-israel",
+    originIds: ["tel-aviv"],
+    destinationIds: ["jerusalem", "bethlehem", "dead-sea"],
+    tagIds: ["heritage", "christian", "nature"],
+    title: "Jerusalem, Bethlehem & Dead Sea from Tel Aviv",
+    summary:
+      "Combine the Old City, a Nativity Church visit and time at the Dead Sea on a busy day trip.",
+    duration: "10 hours",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Guided group day trip",
+    pickup: "Confirm the Tel Aviv meeting point",
+    inclusions: "Transportation and guiding. Confirm admission and beach charges.",
+    rating: {
+      ...desertToursListings["jerusalem-bethlehem-dead-sea-tel-aviv"].rating,
+      checkedAt: desertToursCheckDate,
+      sourceUrl: desertToursListings["jerusalem-bethlehem-dead-sea-tel-aviv"].sourceUrl,
     },
   },
   {
@@ -4132,6 +4322,36 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "https://www.viator.com/tours/Jerusalem/Day-tour-to-Bethlehem-Jericho-Jordan-River-Qasr-al-Yahud-and-the-Dead-Sea/d921-152120P56",
     ],
     [
+      "masada-private-jerusalem",
+      "viator",
+      desertToursListings["masada-private-jerusalem"].sourceUrl,
+    ],
+    [
+      "masada-bedouin-small-group",
+      "viator",
+      desertToursListings["masada-bedouin-small-group"].sourceUrl,
+    ],
+    [
+      "jericho-jordan-dead-sea-tel-aviv",
+      "viator",
+      desertToursListings["jericho-jordan-dead-sea-tel-aviv"].sourceUrl,
+    ],
+    [
+      "bethlehem-dead-sea-jerusalem",
+      "viator",
+      desertToursListings["bethlehem-dead-sea-jerusalem"].sourceUrl,
+    ],
+    [
+      "jerusalem-bethlehem-jerusalem",
+      "getyourguide",
+      desertToursListings["jerusalem-bethlehem-jerusalem"].sourceUrl,
+    ],
+    [
+      "jerusalem-bethlehem-dead-sea-tel-aviv",
+      "viator",
+      desertToursListings["jerusalem-bethlehem-dead-sea-tel-aviv"].sourceUrl,
+    ],
+    [
       "nazareth-galilee-tel-aviv",
       "getyourguide",
       "https://www.getyourguide.com/tel-aviv-l487/jerusalem-nazareth-tiberias-and-sea-of-galilee-tour-t21581/",
@@ -4360,6 +4580,25 @@ export const tourBookingOffers: TourBookingOffer[] = (
   ] as const
 ).map(([productId, partnerId, publicUrl]): TourBookingOffer => {
   const id = `tour-${productId}-${partnerId}`;
+  if (Object.hasOwn(desertToursListings, productId)) {
+    const listing = desertToursListings[productId as keyof typeof desertToursListings];
+    if (listing.sourceUrl === publicUrl) {
+      const checkedAt = desertToursCheckDate;
+      return {
+        id,
+        productId,
+        partnerId,
+        publicUrl,
+        checkedAt,
+        listedPrice: {
+          ...listing.price,
+          kind: "published_snapshot" as const,
+          checkedAt,
+          sourceId: id,
+        },
+      };
+    }
+  }
   if (Object.hasOwn(telAvivListings, productId)) {
     const listing = telAvivListings[productId as keyof typeof telAvivListings];
     if (listing.sourceUrl === publicUrl) {
@@ -5350,31 +5589,80 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tour-jaffa-carmel-walk-getyourguide@attractions-jaffa": {
     trackingUrl: "https://getyourguide.tpm.li/59K2jHBH?sub_id=attractions_jaffa_carmel_walk",
   },
-  // Exact API-generated Travelpayouts deeplinks for Masada & Dead Sea tours (project 406243; distinct SubIDs).
+  // Additional tour and browse deeplinks for the two upgraded destination catalogs.
+  "tour-masada-private-jerusalem-viator@tours-masada-dead-sea": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Tour-Masada-and-Dead-Sea-Day-Trip-from-Jerusalem%2Fd921-5209PRTMASDAJ&campaign_id=47",
+  },
+  "tour-masada-bedouin-small-group-viator@tours-masada-dead-sea": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FMasada-Dead-Sea-and-Bedouin-hospitality-Tiny-group-from-Jerusalem%2Fd920-58143P19&campaign_id=47",
+  },
+  "tours-masada-dead-sea-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FJerusalem-attractions%2FMasada%2Fd921-a2929&campaign_id=47",
+  },
+  "tours-masada-dead-sea-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fmasada-l1765%2F&campaign_id=108",
+  },
+  "tour-jericho-jordan-dead-sea-tel-aviv-viator@tours-bethlehem-jericho": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FJericho-the-Jordan-river-and-the-Dead-Sea-from-Tel-Aviv%2Fd920-5209P98&campaign_id=47",
+  },
+  "tour-bethlehem-dead-sea-jerusalem-viator@tours-bethlehem-jericho": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FBethlehem-and-Dead-Sea-Full-Day-Tour%2Fd921-115730P3&campaign_id=47",
+  },
+  "tour-jerusalem-bethlehem-jerusalem-getyourguide@tours-bethlehem-jericho": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fjerusalem-l97%2Ffull-day-tour-of-the-holy-land-from-jerusalem-t22125%2F&campaign_id=108",
+  },
+  "tour-jerusalem-bethlehem-dead-sea-tel-aviv-viator@tours-bethlehem-jericho": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FJerusalem-Dead-Sea-and-Bethlehem-from-Tel-Aviv%2Fd920-26254P11&campaign_id=47",
+  },
+  "tours-bethlehem-jericho-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FJerusalem-attractions%2FBethlehem%2Fd921-a2927&campaign_id=47",
+  },
+  "tours-bethlehem-jericho-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fbethlehem-l13226%2F&campaign_id=108",
+  },
+  // Exact Travelpayouts deeplinks for Masada & Dead Sea tours (project 406243; page-specific marker).
   // Tour details still require the visitor to check current dates, access, inclusions and prices with the provider.
   "tour-masada-dead-sea-tel-aviv-getyourguide@tours-masada-dead-sea": {
-    trackingUrl: "https://getyourguide.tpm.li/5RL7cxpj",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fmasada-the-dead-sea-full-day-tour-from-tel-aviv-t21580%2F&campaign_id=108",
   },
   "tour-masada-ein-gedi-dead-sea-getyourguide@tours-masada-dead-sea": {
-    trackingUrl: "https://getyourguide.tpm.li/vYkSAdLv",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fmasada-ein-gedi-and-dead-sea-day-trip-from-tel-aviv-t195356%2F&campaign_id=108",
   },
   "tour-masada-dead-sea-jerusalem-viator@tours-masada-dead-sea": {
-    trackingUrl: "https://viator.tpm.li/irk1NJgp",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMasada-and-the-Dead-Sea-Day-Trip-from-Jerusalem%2Fd921-5209MASDSJ&campaign_id=47",
   },
   "tour-masada-ein-gedi-jerusalem-viator@tours-masada-dead-sea": {
-    trackingUrl: "https://viator.tpm.li/NPvUsSUU",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMasada-Ein-Gedi-Dead-Sea-and-Jericho-Tour-from-Tel-Aviv%2Fd921-26254P7&campaign_id=47",
   },
   "tour-masada-sunrise-tel-aviv-viator@tours-masada-dead-sea": {
-    trackingUrl: "https://viator.tpm.li/tSf9h9q0",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FMasada-Sunrise-Ein-Gedi-Dead-Sea%2Fd920-26254P4&campaign_id=47",
   },
   "tour-masada-sunrise-jerusalem-viator@tours-masada-dead-sea": {
-    trackingUrl: "https://viator.tpm.li/aT7XOGAp",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMasada-Sunrise-Ein-Gedi-and-Dead-Sea-Tour-from-Jerusalem%2Fd921-26254P6&campaign_id=47",
   },
   "tour-dead-sea-relax-tel-aviv-viator@tours-masada-dead-sea": {
-    trackingUrl: "https://viator.tpm.li/bSLf7tfv",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FDead-Sea-Spa-and-Wellness-Trip-from-Tel-Aviv%2Fd920-5209SEAHEALTH&campaign_id=47",
   },
   "tour-dead-sea-relax-jerusalem-viator@tours-masada-dead-sea": {
-    trackingUrl: "https://viator.tpm.li/rCb6K2nL",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursmasada&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FDead-Sea-Spa-and-Wellness-Trip-from-Jerusalem%2Fd921-5209SEAHEALTHJ&campaign_id=47",
   },
   // Existing Travelpayouts product links reused with this guide's specific SubIDs.
   "tour-nazareth-galilee-tel-aviv-getyourguide@travel-blog-baptism": {
@@ -5395,31 +5683,39 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tour-bethlehem-qasr-dead-sea-viator@travel-blog-baptism": {
     trackingUrl: "https://viator.tpm.li/p4ze5xww?sub_id=baptism_qasr_deadsea",
   },
-  // API-generated deep links for the Bethlehem, Jericho & Qasr al-Yahud tour category (Travelpayouts project 406243).
+  // Exact deeplinks for the Bethlehem, Jericho & Qasr al-Yahud tour category (Travelpayouts project 406243).
   // Each offer is product-specific and uses its own source-page SubID; never reuse another page's links.
   "tour-jerusalem-bethlehem-private-getyourguide@tours-bethlehem-jericho": {
-    trackingUrl: "https://getyourguide.tpm.li/4GXisbcl",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fjerusalem-l97%2Fjerusalem-and-bethlehem-private-tour-t411126%2F&campaign_id=108",
   },
   "tour-jerusalem-bethlehem-shared-getyourguide@tours-bethlehem-jericho": {
-    trackingUrl: "https://getyourguide.tpm.li/tpjahRNO",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fjerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202%2F&campaign_id=108",
   },
   "tour-bethlehem-jericho-jordan-viator@tours-bethlehem-jericho": {
-    trackingUrl: "https://viator.tpm.li/PgiMvL41",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FBethlehem-and-Jericho-Full-Day-Tour-from-Jerusalem-and-Tel-Aviv%2Fd921-115730P10&campaign_id=47",
   },
   "tour-bethlehem-halfday-jerusalem-getyourguide@tours-bethlehem-jericho": {
-    trackingUrl: "https://getyourguide.tpm.li/gTSCNyuN",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fjerusalem-l97%2Ffrom-jerusalem-half-day-bethlehem-guided-tour-t213663%2F&campaign_id=108",
   },
   "tour-bethlehem-private-halfday-viator@tours-bethlehem-jericho": {
-    trackingUrl: "https://viator.tpm.li/n8Kk19R2",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FBethlehem-Half-Day-Private-Tour-Free-Hotel-Pick-up-and-Drop-Off-from-Tel-Aviv%2Fd921-115730P7&campaign_id=47",
   },
   "tour-bethlehem-jericho-qasr-small-group-viator@tours-bethlehem-jericho": {
-    trackingUrl: "https://viator.tpm.li/SVmtGeCA",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FBethlehem-Jericho-and-Jordan-River%2Fd921-421804P3&campaign_id=47",
   },
   "tour-bethlehem-jericho-qasr-tel-aviv-viator@tours-bethlehem-jericho": {
-    trackingUrl: "https://viator.tpm.li/fgm6bDD8",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FBethlehem-and-Jericho-Day-Trip-from-Tel-Aviv%2Fd920-5209TEL214&campaign_id=47",
   },
   "tour-bethlehem-qasr-dead-sea-viator@tours-bethlehem-jericho": {
-    trackingUrl: "https://viator.tpm.li/p4ze5xww",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursbethlehem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FDay-tour-to-Bethlehem-Jericho-Jordan-River-Qasr-al-Yahud-and-the-Dead-Sea%2Fd921-152120P56&campaign_id=47",
   },
   // Eight exact Travelpayouts Galilee tour product links for this destination category, each with a distinct SubID.
   "tour-nazareth-galilee-tel-aviv-getyourguide@tours-nazareth-galilee": {

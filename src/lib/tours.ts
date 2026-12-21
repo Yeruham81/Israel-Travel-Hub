@@ -46,7 +46,9 @@ export function offersForTour(productId: string, pageId?: string) {
       // Resolve from the one configuration, including edits made before a future DB query.
       const trackingUrl =
         (pageId && affiliateConfig[`${offer.id}@${pageId}`]?.trackingUrl) ||
-        affiliateConfig[offer.id]?.trackingUrl;
+        (!["tours-masada-dead-sea", "tours-bethlehem-jericho"].includes(pageId || "")
+          ? affiliateConfig[offer.id]?.trackingUrl
+          : undefined);
       return [
         {
           ...offer,
@@ -82,6 +84,38 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "masada-dead-sea") {
+    const order = [
+      "masada-dead-sea-jerusalem",
+      "masada-dead-sea-tel-aviv",
+      "masada-ein-gedi-jerusalem",
+      "masada-ein-gedi-dead-sea",
+      "masada-sunrise-jerusalem",
+      "masada-sunrise-tel-aviv",
+      "dead-sea-relax-jerusalem",
+      "dead-sea-relax-tel-aviv",
+      "masada-private-jerusalem",
+      "masada-bedouin-small-group",
+      "my-masada-day",
+      "my-masada-jerusalem",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
+  if (categoryId === "bethlehem-jericho") {
+    const order = [
+      "bethlehem-halfday-jerusalem",
+      "bethlehem-private-halfday",
+      "bethlehem-jericho-jordan",
+      "bethlehem-jericho-qasr-tel-aviv",
+      "bethlehem-jericho-qasr-small-group",
+      "jerusalem-bethlehem-jerusalem",
+      "jerusalem-bethlehem-shared",
+      "bethlehem-dead-sea-jerusalem",
+      "jericho-jordan-dead-sea-tel-aviv",
+      "jerusalem-bethlehem-dead-sea-tel-aviv",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
   if (categoryId === "tel-aviv-jaffa") {
     const order = [
       "tel-aviv-jaffa-small-group",

@@ -55,6 +55,9 @@ import tiberiasCentral from "@/assets/tiberias/central.webp";
 import tiberiasHeritage from "@/assets/tiberias/heritage.webp";
 import mountPrecipice from "@/assets/guides/2026-10/mount-precipice.webp";
 import galileeHero from "@/assets/home/hero-galilee.webp";
+import privateMasadaPhoto from "@/assets/guides/dead-sea-excursions/private-masada-dead-sea.webp";
+import saltShorePhoto from "@/assets/guides/dead-sea-excursions/dead-sea-salt-shore.webp";
+import qasrRiverDeck from "@/assets/guides/dead-sea-excursions/qasr-el-yahud-river-deck.jpg";
 import masadaAerial from "@/assets/guides/dead-sea-excursions/masada-aerial.webp";
 import masadaPalace from "@/assets/guides/dead-sea-excursions/masada-palace.webp";
 import masadaSnakePath from "@/assets/guides/dead-sea-excursions/masada-snake-path.webp";
@@ -242,6 +245,27 @@ export const tourPhotos: Record<string, GuidePhoto> = {
   "bethlehem-qasr-dead-sea": {
     src: deadSeaMud,
     alt: "Visitors bathing in mineral-rich Dead Sea mud",
+  },
+  "masada-private-jerusalem": {
+    src: privateMasadaPhoto,
+    alt: "Masada and Dead Sea landscape on a private desert day trip",
+  },
+  "masada-bedouin-small-group": {
+    src: saltShorePhoto,
+    alt: "Salt formations along the Dead Sea shoreline",
+  },
+  "jericho-jordan-dead-sea-tel-aviv": {
+    src: qasrRiverDeck,
+    alt: "Viewing deck at the Qasr al-Yahud baptismal site",
+  },
+  "bethlehem-dead-sea-jerusalem": { src: deadSeaMud, alt: "Visitors bathing in Dead Sea mud" },
+  "jerusalem-bethlehem-jerusalem": {
+    src: nativityCourtyard,
+    alt: "Courtyard of the Church of the Nativity in Bethlehem",
+  },
+  "jerusalem-bethlehem-dead-sea-tel-aviv": {
+    src: jerusalemOldCityStreet,
+    alt: "Market lane in the Old City of Jerusalem",
   },
   "nazareth-galilee-tel-aviv": migration["basilica-of-the-annunciation"],
   "galilee-nazareth-jordan": {
@@ -1333,6 +1357,18 @@ export const tourCategories: TourCategory[] = [
         q: "Can I arrange a private car and driver?",
         a: "Yes. I can arrange a private day trip with a driver from Jerusalem or Tel Aviv, tailored to your preferred route and stops. My private-driver service covers transport along your agreed itinerary, with guiding, admission fees and meals arranged separately.",
       },
+      {
+        q: "Which tour is easiest if I prefer less walking?",
+        a: "Choose a classic guided tour using the cable car or a beach-only day. Ask about stairs, walking distances, beach access and how the operator accommodates mobility needs.",
+      },
+      {
+        q: "How much free time will I have at the Dead Sea?",
+        a: "Beach-only tours generally allow more time than routes adding Masada and Ein Gedi. Confirm the duration of the beach stop and whether changing facilities and showers are available.",
+      },
+      {
+        q: "Should I book a shared tour or a private tour?",
+        a: "A group tour is typically priced per traveler. A private guided tour offers more flexibility and may vary in price with group size. My own car-and-driver service covers transport, not a licensed guide.",
+      },
     ],
     reading: ["masada", "deadSea", "einGedi", "tips"],
   },
@@ -1389,6 +1425,18 @@ export const tourCategories: TourCategory[] = [
       {
         q: "Do tours use local guides or change vehicles at checkpoints?",
         a: "Sometimes. Bethlehem trips may involve locally licensed guides, a vehicle change or a checkpoint handover. The arrangements differ by operator, traveler eligibility and date. Ask the provider to confirm the complete pickup, guiding and return plan.",
+      },
+      {
+        q: "What should I bring for a tour of Bethlehem and Jericho?",
+        a: "Carry the travel documents specified by the operator, water, sun protection, comfortable shoes and clothing covering shoulders and knees for churches. Check current entry eligibility and government travel advice before departure.",
+      },
+      {
+        q: "Can I visit Jericho and Qasr al-Yahud without visiting Bethlehem?",
+        a: "Yes. Choose a Jericho and Jordan River itinerary that does not include Bethlehem, and check the specific stops and access rules.",
+      },
+      {
+        q: "Should I choose a half-day or full-day tour?",
+        a: "A half-day Bethlehem tour is suitable for the main church sites. A full day gives you time to add Jericho, Jerusalem or a Dead Sea stop. Leave extra time for crossing and church queues.",
       },
     ],
     reading: ["bethlehem", "baptism", "jerusalem", "tips"],
