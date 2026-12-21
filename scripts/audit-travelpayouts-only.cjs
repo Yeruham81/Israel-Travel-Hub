@@ -58,7 +58,11 @@ const inspectUrl = (href, location, explicitAffiliate) => {
     if (
       host === "tp.media" &&
       u.pathname === "/r" &&
-      (u.searchParams.get("marker") !== EXPECTED_MARKER ||
+      (u.searchParams.getAll("marker").length !== 1 ||
+        u.searchParams.getAll("trs").length !== 1 ||
+        ![EXPECTED_MARKER, EXPECTED_MARKER + ".toursjerusalem"].includes(
+          u.searchParams.get("marker"),
+        ) ||
         u.searchParams.get("trs") !== EXPECTED_PROJECT)
     ) {
       failures.push({ location, reason: "Travelpayouts publisher/project marker mismatch", href });

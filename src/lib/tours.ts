@@ -61,18 +61,16 @@ export function offersForTour(productId: string, pageId?: string) {
     });
 }
 /** Editorial food additions are featured in the dedicated food catalog; do not silently
- * expand the already-reviewed Jerusalem and Tel Aviv eight-card city shortlists.
- * The four previously shared food products retain their city listings.
+ * expand the already-reviewed Jerusalem and Tel Aviv city shortlists.
  */
 const foodOnlyProductIds = new Set([
   "levinsky-market-tasting",
-  "jerusalem-private-market-food",
   "jerusalem-market-food-walk",
   "carmel-market-cooking",
 ]);
 export function toursForCategory(categoryId?: TourCategoryId) {
   const match = categoryId ? getTourCategory(categoryId).match : undefined;
-  return tourProducts.filter(
+  const products = tourProducts.filter(
     (tour) =>
       tour.status === "published" &&
       operators.some((operator) => operator.id === tour.operatorId) &&
@@ -84,6 +82,26 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "jerusalem") {
+    const order = [
+      "jerusalem-old-city-walk",
+      "jerusalem-olives-city",
+      "jerusalem-full-local",
+      "jerusalem-day-tel-aviv",
+      "jerusalem-private-oldcity-walk",
+      "jerusalem-guided-private",
+      "jerusalem-christian-zion",
+      "jerusalem-bethlehem-shared",
+      "jerusalem-bethlehem-private",
+      "jerusalem-city-market",
+      "jerusalem-private-market-food",
+      "jerusalem-silk-workshop",
+      "my-jerusalem-day",
+    ];
+    // This curated list also controls the visible ItemList and source references.
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
+  return products;
 }
 export function filterTours(categoryId: TourCategoryId, raw: TourSearch = {}) {
   const search = parseTourSearch(raw);

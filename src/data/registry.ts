@@ -1,3 +1,4 @@
+import { jerusalemListings, jerusalemCheckDate } from "@/data/jerusalemListings";
 import { eilatHotelFacts } from "@/data/eilatHotelFacts";
 import { HOTEL_BOOKING_LABEL } from "@/lib/hotel-booking-cta";
 import { isPublisherUrl } from "@/data/site-identity";
@@ -2154,6 +2155,144 @@ export const tourProducts: TourProduct[] = [
     price: ownerDayTripRate(2900, "owner-galilee-jerusalem"),
   },
   {
+    id: "jerusalem-city-market",
+    status: "published",
+    operatorId: "tourist-israel",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["heritage"],
+    title: "Jerusalem Old City, Neighborhoods and Market",
+    summary:
+      "Walk from the Old City into modern Jerusalem via Jaffa Street and Davidka Square. The market stop changes on Shabbat and holidays.",
+    duration: "10 hrs",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Guided group tour",
+    pickup: "Confirm the meeting point in Jerusalem",
+    inclusions: "Guided sightseeing. Check the itinerary for your date.",
+    rating: {
+      ...jerusalemListings["jerusalem-city-market"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-city-market"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-silk-workshop",
+    status: "published",
+    operatorId: "avigael-creation",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["art"],
+    title: "Private Silk Painting Workshop in Jerusalem",
+    summary:
+      "Paint a silk wall hanging in a private studio session with a Jerusalem artist and take your finished piece home.",
+    duration: "1.5 hrs",
+    durationMinutes: 90,
+    length: "short",
+    format: "private",
+    formatLabel: "Private art workshop",
+    pickup: "Confirm the meeting point in Jerusalem",
+    inclusions: "Silk painting instruction",
+    rating: {
+      ...jerusalemListings["jerusalem-silk-workshop"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-silk-workshop"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-full-local",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["heritage", "christian"],
+    title: "Jerusalem Full-Day Tour from Jerusalem",
+    summary:
+      "Visit the Old City and Yad Vashem on a guided day from Jerusalem. Check the alternative itinerary on days the museum closes.",
+    duration: "8 hrs",
+    durationMinutes: 480,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Group tour",
+    pickup: "Confirm the Jerusalem meeting point with the operator",
+    inclusions: "Guiding. Check admission fees and pickup for your chosen date.",
+    rating: {
+      ...jerusalemListings["jerusalem-full-local"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-full-local"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-guided-private",
+    status: "published",
+    operatorId: "israel-in-color",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["heritage", "christian"],
+    title: "Private Jerusalem Highlights with a Local Guide",
+    summary:
+      "Choose a short visit or a full day with a private guide, from the Mount of Olives viewpoint to the Western Wall.",
+    duration: "3–9 hrs",
+    durationMinutes: 540,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided tour",
+    pickup: "Confirm the Jerusalem meeting point with the operator",
+    inclusions: "Guiding. Check admission fees and pickup for your chosen date.",
+    rating: {
+      ...jerusalemListings["jerusalem-guided-private"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-guided-private"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-christian-zion",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["heritage", "christian"],
+    title: "Christian Heritage Walk and Mount Zion",
+    summary:
+      "Explore Christian landmarks on Mount Zion and follow the Via Dolorosa through the Old City to the Church of the Holy Sepulchre.",
+    duration: "7–8 hrs",
+    durationMinutes: 480,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Group tour",
+    pickup: "Confirm the Jerusalem meeting point with the operator",
+    inclusions: "Guiding. Check admission fees and pickup for your chosen date.",
+    rating: {
+      ...jerusalemListings["jerusalem-christian-zion"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-christian-zion"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-olives-city",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["heritage", "christian"],
+    title: "Mount of Olives and Old City Tour",
+    summary:
+      "Start with a panoramic view from the Mount of Olives and continue on foot to the Western Wall and the Church of the Holy Sepulchre.",
+    duration: "7 hrs",
+    durationMinutes: 420,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Group tour",
+    pickup: "Confirm the Jerusalem meeting point with the operator",
+    inclusions: "Guiding. Check admission fees and pickup for your chosen date.",
+    rating: {
+      ...jerusalemListings["jerusalem-olives-city"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-olives-city"].sourceUrl,
+    },
+  },
+  {
     id: "jerusalem-old-city-walk",
     status: "published",
     operatorId: "abraham-tlalim",
@@ -2172,10 +2311,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Guiding; confirm access to individual religious sites",
     note: "Access to the Temple Mount changes on Fridays, Saturdays and religious holidays.",
     rating: {
-      value: 4.8,
-      count: 69,
-      checkedAt: "2026-11-14",
-      sourceUrl: "https://www.viator.com/tours/Jerusalem/Old-Jerusalem-Holy-City-Tour/d921-6540P86",
+      ...jerusalemListings["jerusalem-old-city-walk"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-old-city-walk"].sourceUrl,
     },
   },
   {
@@ -2196,10 +2334,9 @@ export const tourProducts: TourProduct[] = [
     pickup: "Jerusalem meeting point selected when booking",
     inclusions: "Private guided walking; Western Wall Tunnels entry is extra",
     rating: {
-      value: 4.5,
-      count: 30,
-      checkedAt: "2026-11-14",
-      sourceUrl: "https://www.viator.com/tours/Jerusalem/Jerusalem-Walking-Tour/d921-254618P1",
+      ...jerusalemListings["jerusalem-private-oldcity-walk"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-private-oldcity-walk"].sourceUrl,
     },
   },
   {
@@ -2220,6 +2357,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "New Gate; finishes at Mahane Yehuda Market",
     inclusions: "Local English-speaking guide and listed food tastings",
     note: "The end point differs from the meeting point; confirm tour dates and dietary needs.",
+    rating: {
+      ...jerusalemListings["jerusalem-beyond-walls"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-beyond-walls"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-street-art-walk",
@@ -2238,11 +2380,9 @@ export const tourProducts: TourProduct[] = [
     pickup: "Davidka Square, central Jerusalem",
     inclusions: "Local artist guide; walking tour",
     rating: {
-      value: 5,
-      count: 16,
-      checkedAt: "2026-11-14",
-      sourceUrl:
-        "https://www.viator.com/tours/Jerusalem/Graffiti-and-Street-Art-tour-in-the-center-of-Jerusalem/d921-136771P4",
+      ...jerusalemListings["jerusalem-street-art-walk"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-street-art-walk"].sourceUrl,
     },
   },
   {
@@ -2263,6 +2403,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected central Tel Aviv hotels; confirm your meeting hotel",
     inclusions: "Guide and air-conditioned transportation",
     note: "The itinerary varies by operating day; check the exact stops and admissions.",
+    rating: {
+      ...jerusalemListings["jerusalem-day-tel-aviv"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-day-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-bethlehem-private",
@@ -2623,6 +2768,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Tel Aviv pickup; choose the offered meeting location",
     inclusions: "Guided visits and transportation; check the selected option",
     note: "Bring the documents required by the operator for your travel date.",
+    rating: {
+      ...jerusalemListings["jerusalem-bethlehem-shared"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-bethlehem-shared"].sourceUrl,
+    },
   },
   {
     id: "bethlehem-jericho-jordan",
@@ -3431,6 +3581,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Jerusalem meeting point — ask the operator for written confirmation",
     inclusions: "Guide and tastings from five market vendors",
     note: "The listing's map and meeting description differ. Confirm the Jerusalem address and dietary requirements.",
+    rating: {
+      ...jerusalemListings["mahane-yehuda-tasting"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["mahane-yehuda-tasting"].sourceUrl,
+    },
   },
   {
     id: "eilat-glass-bottom-boat",
@@ -3499,7 +3654,7 @@ export const tourProducts: TourProduct[] = [
     title: "Private Jerusalem culinary market walk",
     summary:
       "Discover Jerusalem's market flavours and culinary traditions with a guide for your own group.",
-    duration: "About 2–2½ hours",
+    duration: "2–2.5 hrs",
     durationMinutes: 150,
     length: "short",
     format: "private",
@@ -3507,6 +3662,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Jerusalem market-area meeting point; confirm the Mulberry Garden address",
     inclusions: "Private culinary guiding and listed tastings; check the meal option",
     note: "Confirm dietary substitutions, meeting location and whether the selected option includes a meal.",
+    rating: {
+      ...jerusalemListings["jerusalem-private-market-food"].rating,
+      checkedAt: jerusalemCheckDate,
+      sourceUrl: jerusalemListings["jerusalem-private-market-food"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-market-food-walk",
@@ -3664,6 +3824,36 @@ export const tourProducts: TourProduct[] = [
 /** Separate offer identities allow another booking channel without duplicating a tour. */
 export const tourBookingOffers: TourBookingOffer[] = (
   [
+    [
+      "jerusalem-city-market",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Best-of-Jerusalem-Tour-in-a-Day-From-Jerusalem/d921-26254P67",
+    ],
+    [
+      "jerusalem-silk-workshop",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Private-Silk-Painting-Workshop-in-Jerusalem-Wall-Hanging/d921-328751P2",
+    ],
+    [
+      "jerusalem-full-local",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Old-and-New-Jerusalem-Full-Day-Tour/d921-5209JER111",
+    ],
+    [
+      "jerusalem-guided-private",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Highlights-of-Jerusalem/d921-239141P1",
+    ],
+    [
+      "jerusalem-christian-zion",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Jerusalem-Old-City-and-Mount-Zion-from-Jerusalem/d921-5209P125",
+    ],
+    [
+      "jerusalem-olives-city",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Jerusalem-Half-Day-Tour-Dome-of-the-Rock-and-Western-Wall/d921-5209JERHALFJ",
+    ],
     [
       "jerusalem-old-city-walk",
       "viator",
@@ -4038,6 +4228,29 @@ export const tourBookingOffers: TourBookingOffer[] = (
   ] as const
 ).map(([productId, partnerId, publicUrl]): TourBookingOffer => {
   const id = `tour-${productId}-${partnerId}`;
+  if (Object.hasOwn(jerusalemListings, productId)) {
+    const listing = jerusalemListings[productId as keyof typeof jerusalemListings];
+    if (listing.sourceUrl === publicUrl) {
+      const checkedAt = jerusalemCheckDate;
+      return {
+        id,
+        productId,
+        partnerId,
+        publicUrl,
+        checkedAt,
+        ...("price" in listing
+          ? {
+              listedPrice: {
+                ...listing.price,
+                kind: "published_snapshot" as const,
+                checkedAt,
+                sourceId: id,
+              },
+            }
+          : {}),
+      };
+    }
+  }
   // The new category products were reviewed on 2026-11-14; preserve earlier products\' original audit dates.
   const checkedAt: ISODate = [
     "jaffa-carmel-walk",
@@ -4647,6 +4860,8 @@ const sourceCatalog: SourceReference[] = [
 ];
 
 export const operators: Operator[] = [
+  { id: "avigael-creation", name: "Avigael Creation", kind: "tour_operator" },
+  { id: "israel-in-color", name: "Israel in Color with Dr. David Gurevich", kind: "tour_operator" },
   { id: "grafitiyul", name: "Grafitiyul", kind: "tour_operator" },
   { id: "attractions4us", name: "Attractions4us", kind: "tour_operator" },
   { id: "tel-aviv-walks", name: "Tel Aviv Walks", kind: "tour_operator" },
@@ -4836,6 +5051,41 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   },
   // Verified Travelpayouts project 406243 deep links generated for the Jerusalem tours page (2026-11-14).
   // Each source-page-specific link has its own SubID; do not reuse on other category pages.
+  "tours-jerusalem-search-gyg": {
+    trackingUrl: "https://getyourguide.tpk.lv/EYJHcuBM?sub_id=toursjerusalem",
+  },
+  "tours-jerusalem-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FJerusalem%2Fd921-ttd&campaign_id=47",
+  },
+  "tour-jerusalem-private-market-food-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Jerusalems-market-Culinary-Tour%2Fd921-268670P2&campaign_id=47",
+  },
+  "tour-jerusalem-city-market-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FBest-of-Jerusalem-Tour-in-a-Day-From-Jerusalem%2Fd921-26254P67&campaign_id=47",
+  },
+  "tour-jerusalem-silk-workshop-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Silk-Painting-Workshop-in-Jerusalem-Wall-Hanging%2Fd921-328751P2&campaign_id=47",
+  },
+  "tour-jerusalem-full-local-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FOld-and-New-Jerusalem-Full-Day-Tour%2Fd921-5209JER111&campaign_id=47",
+  },
+  "tour-jerusalem-guided-private-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FHighlights-of-Jerusalem%2Fd921-239141P1&campaign_id=47",
+  },
+  "tour-jerusalem-christian-zion-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FJerusalem-Old-City-and-Mount-Zion-from-Jerusalem%2Fd921-5209P125&campaign_id=47",
+  },
+  "tour-jerusalem-olives-city-viator@tours-jerusalem": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FJerusalem-Half-Day-Tour-Dome-of-the-Rock-and-Western-Wall%2Fd921-5209JERHALFJ&campaign_id=47",
+  },
   "tour-jerusalem-street-art-walk-viator@tours-jerusalem": {
     trackingUrl: "https://viator.tpm.li/y3qMoNFK",
   },

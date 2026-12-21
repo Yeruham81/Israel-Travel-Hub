@@ -33,6 +33,8 @@ export type ExternalProviderTourCardProps = {
   note?: string | undefined;
   testId?: string | undefined;
   className?: string | undefined;
+  newActivity?: boolean;
+  titleCaseAction?: boolean;
   omitMissingDetails?: boolean | undefined;
 };
 
@@ -53,6 +55,8 @@ export function ExternalProviderTourCard({
   note,
   testId,
   className = "",
+  newActivity = false,
+  titleCaseAction = false,
   omitMissingDetails = false,
 }: ExternalProviderTourCardProps) {
   const amount =
@@ -117,6 +121,8 @@ export function ExternalProviderTourCard({
                   <strong className="text-foreground">{rating.value.toFixed(1)}</strong> (
                   {rating.count.toLocaleString("en-US")} reviews)
                 </>
+              ) : newActivity ? (
+                "New activity"
               ) : (
                 "Check reviews on provider"
               )}
@@ -149,7 +155,8 @@ export function ExternalProviderTourCard({
             className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             aria-label={`View tour: ${title} on ${platform} (opens in a new tab)`}
           >
-            View tour <ExternalLink size={14} aria-hidden="true" />
+            {titleCaseAction ? "View Tour" : "View tour"}{" "}
+            <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>
       </div>
