@@ -71,6 +71,7 @@ jobs:
           bash scripts/build-validated-static.sh
           node scripts/admin/content-text-draft.mjs --prepare "$RUNNER_TEMP/content-request.json" "$RUNNER_TEMP/content-capture.json" "$GITHUB_SHA"
 
+      # Use the same release checks as content-review and explicit MAIN publication runs.
       - name: Validate candidate
         run: |
           bun run lint
