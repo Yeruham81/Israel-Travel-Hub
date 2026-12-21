@@ -160,7 +160,7 @@ describe("Jaffa multi-stop city attractions guide", () => {
     );
     expect(products.map((tour) => tour.rating?.value)).toEqual([4.1, 4.6, 4.8]);
     expect(products.map((tour) => tour.rating?.count)).toEqual([16, 9, 63]);
-    const reviewedOn = new Date("2026-11-23T12:00:00Z");
+    const reviewedOn = new Date("2026-12-21T12:00:00Z");
     expect(
       tourSnapshotPrice(offersForTour("old-jaffa-walk", "attractions-jaffa")[0]!, reviewedOn)
         ?.amount,
@@ -172,7 +172,8 @@ describe("Jaffa multi-stop city attractions guide", () => {
       )?.amount,
     ).toBe(169);
     expect(
-      tourSnapshotPrice(offersForTour("jaffa-carmel-walk", "attractions-jaffa")[0]!),
-    ).toBeUndefined();
+      tourSnapshotPrice(offersForTour("jaffa-carmel-walk", "attractions-jaffa")[0]!, reviewedOn)
+        ?.amount,
+    ).toBe(89);
   });
 });
