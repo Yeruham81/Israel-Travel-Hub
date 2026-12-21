@@ -118,6 +118,22 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     alt: "Archaeological remains and the ancient synagogue at Capernaum beside the Sea of Galilee",
     sourceUrl: "",
   },
+  "jerusalem-full-local": {
+    src: "/images/attractions/jerusalem.webp",
+    alt: "Old City skyline across the valley",
+  },
+  "jerusalem-guided-private": {
+    src: "/images/attractions/old-jerusalem-western-wall.webp",
+    alt: "Western Wall in Jerusalem",
+  },
+  "jerusalem-christian-zion": {
+    src: "/images/attractions/old-jerusalem-holy-sepulchre.webp",
+    alt: "Church of the Holy Sepulchre in Jerusalem",
+  },
+  "jerusalem-olives-city": {
+    src: "/images/jerusalem/church-of-all-nations.webp",
+    alt: "Church of All Nations on the Mount of Olives",
+  },
   "jerusalem-old-city-walk": {
     src: jerusalemOldCityStreet,
     alt: "Market lane in Jerusalem’s Old City",
@@ -1129,7 +1145,7 @@ export const tourCategories: TourCategory[] = [
     title: "Jerusalem tours & day trips",
     shortTitle: "Jerusalem",
     description:
-      "Compare Jerusalem tours, Old City visits and guided day trips from Tel Aviv, including private and combined Jerusalem–Bethlehem itineraries.",
+      "Compare Jerusalem tours by price, duration, rating and departure city. Find Old City walks, private guides and day trips from Tel Aviv to Jerusalem and Bethlehem.",
     intro:
       "Discover Jerusalem's historic quarters, sacred landmarks and panoramic viewpoints. Choose a guided walking tour, a full-day experience or a private journey tailored to your interests.",
     photo: migration["EXISTING:jerusalem"],
@@ -1164,6 +1180,26 @@ export const tourCategories: TourCategory[] = [
       {
         q: "Is a walking tour suitable for everyone?",
         a: "Old City streets include uneven paving, slopes and steps. Tell the operator about mobility needs and ask about the actual walking route before choosing a tour.",
+      },
+      {
+        q: "How much does a Jerusalem tour cost?",
+        a: "The four-hour Old City walk starts at US$53 per person and the full-day trip from Tel Aviv at US$95 per person (as of December 2026). For a private tour, check whether the listed price covers your whole group.",
+      },
+      {
+        q: "Is a half-day tour enough to see Jerusalem?",
+        a: "Three to four hours is enough for a focused Old City walk. Allow a full day to add a viewpoint, museum or market and time for lunch.",
+      },
+      {
+        q: "Can I take a Jerusalem tour on Shabbat?",
+        a: "Some operators offer Saturday departures. Confirm the itinerary and return transport before booking, especially if you are staying in Tel Aviv.",
+      },
+      {
+        q: "Should I book a private or group tour?",
+        a: "Choose a group tour for a fixed itinerary and a simple per-person price. A private guide can adapt the pace, stops and time at each site to your group.",
+      },
+      {
+        q: "Can I visit Jerusalem and Bethlehem in one day?",
+        a: "Yes. Allow around ten hours for a combined tour. Check the pickup location, required documents and how much time the itinerary leaves for each city.",
       },
     ],
     reading: ["jerusalem", "bethlehem", "baptism", "tips"],

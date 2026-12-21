@@ -212,7 +212,7 @@ export function TourCategoryPage({
                       : "eilat-planning-h";
   const filters = parseTourSearch(rawFilters);
   const [subjectRequest, setSubjectRequest] = useState<{ value: string }>();
-  const visibleOwner = filterTours(id, filters).some(isOwnerTour);
+  const visibleOwner = filterTours(id, id === "jerusalem" ? {} : filters).some(isOwnerTour);
   const path = tourCategoryPaths[id];
   const title = category.title;
   const products = toursForCategory(id);
@@ -306,10 +306,12 @@ export function TourCategoryPage({
         </section>
       )}
       <OnThisPage
+        compactLabels={id === "jerusalem" ? { "choosing-tour": "Choosing a Tour" } : undefined}
         sections={[
           ["tour-catalog", "Tours & activities"],
           ...(visibleOwner ? ([["my-private-days", "My private day trips"]] as const) : []),
-          ["choosing-tour", "Choosing the right tour"],
+          ["choosing-tour", id === "jerusalem" ? "Choosing a Tour" : "Choosing the right tour"],
+          ...(id === "jerusalem" ? ([["before-booking", "Before You Book"]] as const) : []),
           ["faq", "FAQ"],
           ["tour-local", "Related guides"],
           ["tour-planning", "Travel tips"],
@@ -346,19 +348,28 @@ export function TourCategoryPage({
                               ? "Choosing the right Eilat activity"
                               : `Planning your ${category.shortTitle} experience`}
         </h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-3" aria-label="Compare tour options">
-          {category.choices.map((choice) => (
-            <article key={choice.title} className="rounded-xl border bg-secondary/25 p-4">
-              <h3 className="text-base font-semibold">{choice.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{choice.text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
-          {category.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
+        {id === "jerusalem" ? (
+          <JerusalemTourPlanner choose={onChange} />
+        ) : (
+          <>
+            {" "}
+            <div className="mt-4 grid gap-3 md:grid-cols-3" aria-label="Compare tour options">
+              {category.choices.map((choice) => (
+                <article key={choice.title} className="rounded-xl border bg-secondary/25 p-4">
+                  <h3 className="text-base font-semibold">{choice.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {choice.text}
+                  </p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
+              {category.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </>
+        )}
         {id === "bethlehem-jericho" && (
           <p className="mt-4 text-sm text-muted-foreground">
             For the Qasr al-Yahud portion of the trip,{" "}
@@ -678,5 +689,110 @@ export function TourCategoryPage({
         ]}
       />
     </main>
+  );
+}
+
+const comparisons: [string, string, string, TourSearch][] = [
+  [
+    "Old City walk",
+    "3–4 hrs",
+    "A first visit on foot",
+    { q: "Old City", length: "short", tag: "heritage" },
+  ],
+  [
+    "Full-day group tour",
+    "7–10 hrs",
+    "More sights with transport",
+    { length: "full-day", format: "shared" },
+  ],
+  [
+    "Private guide",
+    "3–10 hrs",
+    "A flexible pace in Jerusalem",
+    { format: "private", origin: "jerusalem" },
+  ],
+  ["Christian heritage", "7–8 hrs", "Mount Zion and the Via Dolorosa", { q: "Mount Zion" }],
+  ["Jerusalem & Bethlehem", "10 hrs", "Two cities in one day", { destination: "bethlehem" }],
+  ["Market tasting", "3 hrs", "Local dishes and market stalls", { tag: "food" }],
+];
+function JerusalemTourPlanner({ choose }: { choose: (filters: TourSearch) => void }) {
+  return (
+    <>
+      <div className="mt-5 overflow-x-auto rounded-xl border">
+        <table className="w-full text-left text-sm">
+          <caption className="p-3 text-left">
+            Select a tour type to see matching options above.
+          </caption>
+          <thead className="bg-secondary">
+            <tr>
+              {["Tour type", "Typical duration", "Best for"].map((h) => (
+                <th scope="col" key={h} className="p-3">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {comparisons.map(([title, duration, why, filters]) => (
+              <tr key={title} className="border-t">
+                <th scope="row" className="p-3">
+                  <button
+                    type="button"
+                    className="text-left text-primary underline"
+                    onClick={() => {
+                      choose(filters);
+                      document
+                        .querySelector<HTMLElement>("#tour-catalog button")
+                        ?.focus({ preventScroll: true });
+                      document.getElementById("tour-catalog")?.scrollIntoView();
+                    }}
+                  >
+                    {title}
+                  </button>
+                </th>
+                <td className="p-3">{duration}</td>
+                <td className="p-3">{why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <section
+        id="before-booking"
+        className="mt-8 scroll-mt-24 space-y-4 leading-relaxed [&_a]:text-primary [&_a]:underline"
+      >
+        <h2 className="text-2xl font-semibold">Before You Book a Jerusalem Tour</h2>
+        <p>
+          <strong>Plan your arrival.</strong> Check whether your hotel is on the pickup list or you
+          need to reach a meeting point. If you travel{" "}
+          <a href="/travel-blog/tel-aviv-to-jerusalem/">from Tel Aviv to Jerusalem</a>{" "}
+          independently, allow time to get from the station to the start of your walk. See my guide
+          to <a href="/travel-blog/getting-around-jerusalem/">getting around Jerusalem</a>.
+        </p>
+        <p>
+          <strong>Check the walking route.</strong> The{" "}
+          <a href="/attractions/mount-of-olives/">Mount of Olives</a> has steep slopes. Ask about
+          steps and rest stops on the <a href="/attractions/via-dolorosa/">Via Dolorosa</a> and{" "}
+          <a href="/attractions/mount-zion/">Mount Zion</a>. Bring clothes that cover your shoulders
+          and knees for religious sites.
+        </p>
+        <p>
+          <strong>Confirm what the price covers.</strong> Check admission fees, lunch, return
+          transport and group size. My private car service covers transport. I can arrange a
+          licensed guide separately.
+        </p>
+        <p>
+          <strong>Check your date.</strong> For Fridays, Saturdays and holidays, confirm site access
+          and the ride back. Read about{" "}
+          <a href="/travel-blog/shabbat-in-israel/">Shabbat in Israel</a> before planning an
+          independent return.
+        </p>
+        <p>
+          <strong>Adding Bethlehem?</strong> Ask the operator about passport requirements, crossing
+          eligibility and any change of guide or vehicle. See{" "}
+          <a href="/travel-blog/jerusalem-to-bethlehem/">how to get from Jerusalem to Bethlehem</a>.
+        </p>
+      </section>
+    </>
   );
 }

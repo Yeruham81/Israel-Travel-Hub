@@ -61,7 +61,7 @@ export function offersForTour(productId: string, pageId?: string) {
     });
 }
 /** Editorial food additions are featured in the dedicated food catalog; do not silently
- * expand the already-reviewed Jerusalem and Tel Aviv eight-card city shortlists.
+ * expand the already-reviewed Jerusalem and Tel Aviv city shortlists.
  * The four previously shared food products retain their city listings.
  */
 const foodOnlyProductIds = new Set([
@@ -72,7 +72,7 @@ const foodOnlyProductIds = new Set([
 ]);
 export function toursForCategory(categoryId?: TourCategoryId) {
   const match = categoryId ? getTourCategory(categoryId).match : undefined;
-  return tourProducts.filter(
+  const products = tourProducts.filter(
     (tour) =>
       tour.status === "published" &&
       operators.some((operator) => operator.id === tour.operatorId) &&
@@ -84,6 +84,25 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "jerusalem") {
+    const order = [
+      "jerusalem-old-city-walk",
+      "jerusalem-olives-city",
+      "jerusalem-full-local",
+      "jerusalem-day-tel-aviv",
+      "jerusalem-private-oldcity-walk",
+      "jerusalem-guided-private",
+      "jerusalem-christian-zion",
+      "jerusalem-bethlehem-shared",
+      "jerusalem-bethlehem-private",
+      "mahane-yehuda-tasting",
+      "jerusalem-beyond-walls",
+      "jerusalem-street-art-walk",
+      "my-jerusalem-day",
+    ];
+    products.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  }
+  return products;
 }
 export function filterTours(categoryId: TourCategoryId, raw: TourSearch = {}) {
   const search = parseTourSearch(raw);

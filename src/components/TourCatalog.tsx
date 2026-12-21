@@ -1,3 +1,5 @@
+import { affiliateConfig } from "@/data/registry";
+import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 import { Link } from "@tanstack/react-router";
@@ -87,6 +89,7 @@ export function OwnerTourSection({
                         ? "Full day · Customized itinerary"
                         : tour.duration}{" "}
                       · Private car &amp; driver
+                      {tour.id === "my-jerusalem-day" && " · Price on request"}
                     </p>
                   </div>
                   <a
@@ -230,14 +233,23 @@ export function ExternalTourCard({
         platform={primaryOffer.partner.name}
         title={tour.title}
         description={tour.summary}
-        duration={tour.duration}
+        duration={
+          pageId === "tours-jerusalem"
+            ? tour.duration
+                .replace(/^About /, "")
+                .replace("hours", "hrs")
+                .replace("hour", "hr")
+            : tour.duration
+        }
         location={
           tour.originIds.length &&
           !["tours-tel-aviv-jaffa", "tours-negev-ramon", "tours-eilat-red-sea"].includes(pageId)
             ? `From ${tour.originIds.map((id) => (id === "tel-aviv" ? "Tel Aviv" : placeLabel(id))).join(" / ")}`
             : undefined
         }
-        omitMissingDetails
+        omitMissingDetails={pageId !== "tours-jerusalem"}
+        titleCaseAction={pageId === "tours-jerusalem"}
+        newActivity={tour.id === "jerusalem-bethlehem-private"}
         rating={tour.rating && { value: tour.rating.value, count: tour.rating.count }}
         price={
           price && {
@@ -250,7 +262,15 @@ export function ExternalTourCard({
         href={primaryOffer.provider.url}
         affiliate={primaryOffer.provider.isAffiliate}
         onClick={() =>
-          recordOutboundClick({ pageId, productId: tour.id, offerId: primaryOffer.id })
+          pageId === "tours-jerusalem"
+            ? recordAffiliateTourClick({
+                pageId,
+                productId: tour.id,
+                offerId: primaryOffer.id,
+                provider: primaryOffer.partner.name,
+                linkUrl: primaryOffer.provider.url,
+              })
+            : recordOutboundClick({ pageId, productId: tour.id, offerId: primaryOffer.id })
         }
       />
     </li>
@@ -286,6 +306,12 @@ export function TourCatalog({
   const chips: Record<TourCategoryId, { label: string; search: TourSearch }[]> = {
     jerusalem: [
       ...departures,
+      { label: "Half-day", search: { length: "short" } },
+      { label: "Full-day", search: { length: "full-day" } },
+      { label: "Private tours", search: { format: "private" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Christian heritage", search: { tag: "christian" } },
+      { label: "Jerusalem & Bethlehem", search: { destination: "bethlehem" } },
       { label: "History & heritage", search: { tag: "heritage" } },
       { label: "Food & markets", search: { tag: "food" } },
       { label: "Art & architecture", search: { tag: "art" } },
@@ -352,7 +378,8 @@ export function TourCatalog({
     }),
   ];
   const visible = filterTours(categoryId, filters);
-  const owner = visible.filter(isOwnerTour);
+  const jerusalem = categoryId === "jerusalem";
+  const owner = (jerusalem ? all : visible).filter(isOwnerTour);
   const quality = (tour: TourProduct) => {
     const offers = offersForTour(tour.id, `tours-${categoryId}`).filter(
       (offer) => offer.provider.isAffiliate,
@@ -363,7 +390,8 @@ export function TourCatalog({
     );
   };
   const external = visible.filter((tour) => !isOwnerTour(tour));
-  if (!filters.sort)
+  const count = jerusalem ? external.length : visible.length;
+  if (!filters.sort && !jerusalem)
     external.sort(
       (a, b) =>
         quality(b) - quality(a) ||
@@ -391,7 +419,8 @@ export function TourCatalog({
             <span className="mr-1 shrink-0 text-xs font-semibold text-muted-foreground">Show:</span>
             {compactChips.map((item) => {
               const selected =
-                Object.entries(item.search).length === Object.entries(filters).length &&
+                ((jerusalem && Object.keys(item.search).length > 0) ||
+                  Object.entries(item.search).length === Object.entries(filters).length) &&
                 Object.entries(item.search).every(
                   ([key, value]) => filters[key as keyof TourSearch] === value,
                 );
@@ -401,7 +430,13 @@ export function TourCatalog({
                   type="button"
                   className="chip shrink-0 text-xs"
                   aria-pressed={selected}
-                  onClick={() => onChange(item.search)}
+                  onClick={() => {
+                    const key = Object.keys(item.search)[0] as keyof TourSearch | undefined;
+                    if (!jerusalem || !key) return onChange(item.search);
+                    const next = { ...filters, ...item.search };
+                    if (selected) delete next[key];
+                    onChange(next);
+                  }}
                 >
                   {item.label}
                 </button>
@@ -527,7 +562,7 @@ export function TourCatalog({
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-          {visible.length} {visible.length === 1 ? "experience" : "experiences"}
+          {count} {count === 1 ? "experience" : "experiences"}
         </p>
         <div className="flex flex-wrap items-center gap-3">
           {(active || filters.sort) && (
@@ -556,7 +591,7 @@ export function TourCatalog({
           )}
         </div>
       </div>
-      {visible.length === 0 ? (
+      {count === 0 ? (
         <section className="mt-5 rounded-2xl border p-8 text-center">
           <h2 className="text-2xl font-semibold">No tours match your selection</h2>
           <p className="mt-3 text-muted-foreground">Try adjusting your filters.</p>
@@ -623,14 +658,49 @@ export function TourCatalog({
                 ))}
               </ul>
               <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-                Check available dates, current prices, inclusions and reviews on the booking
-                website.
+                {jerusalem && "Starting prices in USD (as of December 2026). "}Check available
+                dates, current prices, inclusions and reviews on the booking website.
               </p>
             </section>
           )}
-          {compact && <OwnerTourSection tours={owner} compact onRequestQuote={onRequestQuote} />}
         </>
       )}
+      {jerusalem && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            ["Viator", "tours-jerusalem-search-viator", "Browse All Jerusalem Tours on Viator"],
+            [
+              "GetYourGuide",
+              "tours-jerusalem-search-gyg",
+              "Jerusalem Tours from Tel Aviv on GetYourGuide",
+            ],
+          ].map(([provider, key, label]) => {
+            const href = affiliateConfig[key!]?.trackingUrl;
+            if (!href) return null;
+            return (
+              <a
+                key={key}
+                className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                href={href}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId: "tours-jerusalem",
+                    productId: "jerusalem-search",
+                    offerId: key!,
+                    provider: provider!,
+                    linkUrl: href,
+                  })
+                }
+              >
+                {label}
+              </a>
+            );
+          })}
+        </div>
+      )}
+      {compact && <OwnerTourSection tours={owner} compact onRequestQuote={onRequestQuote} />}
     </div>
   );
 }

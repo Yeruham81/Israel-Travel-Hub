@@ -1,3 +1,4 @@
+import { jerusalemListings } from "@/data/jerusalemListings";
 import { ExternalProviderTourCard } from "@/components/ExternalProviderTourCard";
 import { affiliateConfig } from "@/data/registry";
 import { relFor } from "@/lib/outbound";
@@ -15,10 +16,7 @@ export const telAvivJerusalemTours = [
     duration: "10 hrs",
     image: "/images/attractions/old-jerusalem-western-wall.webp",
     alt: "The Western Wall in Jerusalem",
-    rating: { value: 4.4, count: 307 },
-    price: { amount: 95, currency: "USD", basis: "per_person" },
-    sourceUrl:
-      "https://www.viator.com/tours/Tel-Aviv/Old-and-New-Jerusalem-Day-Trip-from-Tel-Aviv/d920-5209TEL211",
+    ...jerusalemListings["jerusalem-day-tel-aviv"],
   },
   {
     id: "tlv-jerusalem-old-city-gyg",
@@ -71,9 +69,7 @@ export const telAvivJerusalemTours = [
     duration: "4 hrs",
     image: "/images/attractions/old-jerusalem-holy-sepulchre.webp",
     alt: "Church of the Holy Sepulchre in Jerusalem",
-    rating: { value: 4.8, count: 74 },
-    price: { amount: 53, currency: "USD", basis: "per_person" },
-    sourceUrl: "https://www.viator.com/tours/Jerusalem/Old-Jerusalem-Holy-City-Tour/d921-6540P86",
+    ...jerusalemListings["jerusalem-old-city-walk"],
   },
   {
     id: "tlv-jerusalem-bethlehem-gyg",
@@ -84,10 +80,7 @@ export const telAvivJerusalemTours = [
     duration: "10 hrs",
     image: "/images/attractions/old-jerusalem-temple-mount.webp",
     alt: "Dome of the Rock in Jerusalem",
-    rating: { value: 4.3, count: 1366 },
-    price: { amount: 121, currency: "USD", basis: "per_person" },
-    sourceUrl:
-      "https://www.getyourguide.com/tel-aviv-l487/jerusalem-and-bethlehem-full-day-trip-from-tel-aviv-t22202/",
+    ...jerusalemListings["jerusalem-bethlehem-shared"],
   },
 ] as const;
 
