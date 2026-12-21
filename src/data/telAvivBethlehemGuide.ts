@@ -49,7 +49,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       [
         "Private guided tour",
         "Families or small groups wanting flexibility",
-        "From approx. US$700 per group of up to four",
+        "From approx. US$700 per group of up to four (as of December 2026)",
         "Authorised transport, local guide, waiting and return",
       ],
       [
@@ -61,7 +61,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       [
         "Rental car",
         "Other parts of an Israel itinerary",
-        "Usually not suitable for entering Bethlehem",
+        "Choose authorised transport for entry",
         "Written rental permission, insurance and entry eligibility",
       ],
     ],
@@ -131,10 +131,10 @@ export const telAvivBethlehemGuide: TravelGuide = {
       id: "public-transport",
       title: "Public Transport via Jerusalem",
       paragraphs: [
-        "There is no regular direct public bus for the complete Tel Aviv–Bethlehem journey. First take an Israel Railways train from Tel Aviv to Jerusalem Yitzhak Navon, or bus 480 from Savidor Center towards Jerusalem Central Bus Station. The railway and bus stations are close to one another. Allow time to exit the deep railway station.",
+        "For public transport to Bethlehem, first take an Israel Railways train from Tel Aviv to Jerusalem Yitzhak Navon, or bus 480 from Savidor Center towards Jerusalem Central Bus Station. The railway and bus stations are close to one another. Allow time to exit the deep railway station.",
         "Continue by Jerusalem light rail or a local taxi to the East Jerusalem bus terminals near Damascus Gate. My Getting Around Jerusalem guide explains the city network. My Tel Aviv to Jerusalem guide covers the intercity journey and train voucher. Check the precise East Jerusalem departure stop in advance.",
         "Bus 231 travels via Beit Jala towards Bab al-Zaqaq, near central Bethlehem. Continue on foot or take a local taxi to Manger Square. Bus 234 terminates at Checkpoint 300, where eligible visitors may continue on foot when the pedestrian crossing operates and arrange transport on the Bethlehem side. My Jerusalem to Bethlehem guide explains each route and local return options in detail.",
-        "A standard adult single fare from Tel Aviv to Jerusalem is ₪27 by train or ₪19 on bus 480. Check local and onward fares separately, including the East Jerusalem bus.",
+        "A standard adult single fare from Tel Aviv to Jerusalem is ₪27 by train or ₪19 on bus 480. Load your Rav-Kav through Rav-Kav Online or use a supported payment app for this leg. Check local and onward fares and payment methods separately, including the East Jerusalem bus.",
         "Check the Tel Aviv–Jerusalem fare and local connection fare in the official journey planner. South Buses lists routes and departure information separately. Budget for each leg separately and check which connections your ticket or travel pass covers. Confirm the full return itinerary before leaving Tel Aviv.",
       ],
       tip: "When using the train to or from Jerusalem Yitzhak Navon, check whether a free travel voucher is required in addition to your ticket. Reserve one for each traveler and train when required.",
@@ -145,6 +145,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       ],
       inlineExternalLinks: [
         { text: "Israel Railways", href: "https://www.rail.co.il/" },
+        { text: "Rav-Kav Online", href: "https://ravkavonline.co.il/en/" },
         {
           text: "Jerusalem Yitzhak Navon",
           href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%20Jerusalem%20Israel",
@@ -196,7 +197,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
       id: "driving",
       title: "Driving from Tel Aviv to Bethlehem",
       paragraphs: [
-        "A standard Israeli rental car is generally not a suitable choice for entering Bethlehem. Rental contracts often prohibit travel into Area A and insurance or roadside assistance may not apply. Entry eligibility is a separate requirement from vehicle permission.",
+        "For Bethlehem, choose transport authorised for Area A. Standard Israeli rental agreements often prohibit entry, and insurance or roadside assistance may not apply. Entry eligibility is a separate requirement from vehicle permission.",
         "Entry by rental car requires written permission from the rental company, confirmed insurance coverage and the required entry authorisation. For a short visit, a properly authorised organised tour is usually more practical. See my car rental guide for other parts of your itinerary.",
       ],
       inlineLinks: [{ text: "car rental guide", to: "/car-rental/" }],
@@ -292,7 +293,7 @@ export const telAvivBethlehemGuide: TravelGuide = {
     },
     {
       q: "Is there a direct public bus or train to Bethlehem from Tel Aviv?",
-      a: "There is no regular direct public bus or passenger railway covering the whole journey. Connect in Jerusalem and continue on an East Jerusalem bus or with an authorised driver.",
+      a: "Travel via Jerusalem, then continue on an East Jerusalem bus or with an authorised driver. The complete journey requires a connection.",
     },
     {
       q: "What is the cheapest way to get from Tel Aviv to Bethlehem?",
