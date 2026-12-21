@@ -285,10 +285,10 @@ export const telAvivJerusalemGuide: TravelGuide = {
       },
       bullets: [
         "Old City: Jaffa Gate, the four quarters, the Western Wall, the Via Dolorosa and the Church of the Holy Sepulchre.",
-        "Mount of Olives: Panoramic views of the Old City and historic churches. A taxi or organised tour helps on the steep slopes.",
-        "Mount Zion: The Room of the Last Supper, King David's Tomb and the Dormition Abbey area.",
-        "Mahane Yehuda Market: Food stalls, restaurants and a lively local atmosphere. A useful lunch or afternoon stop.",
-        "Museums: Choose the Israel Museum or Yad Vashem if you have several hours. Check opening hours and advance-ticket or reservation requirements.",
+        "Panoramic viewpoints: The Mount of Olives offers views of the Old City and historic churches. A taxi or organised tour helps on the steep slopes.",
+        "Sacred sites: On Mount Zion, visit the Room of the Last Supper, King David's Tomb and the Dormition Abbey area.",
+        "Food and markets: Mahane Yehuda Market has food stalls, restaurants and a lively local atmosphere. A useful lunch or afternoon stop.",
+        "Art and history: Choose one of Jerusalem's museums, such as the Israel Museum or Yad Vashem, if you have several hours. Check opening hours and advance-ticket or reservation requirements.",
       ],
       boldBulletLabels: true,
       inlineLinks: [
@@ -313,7 +313,7 @@ export const telAvivJerusalemGuide: TravelGuide = {
           to: "/travel-blog/shopping-in-jerusalem/",
         },
         {
-          text: "Museums",
+          text: "museums",
           to: "/travel-blog/museums-in-jerusalem/",
         },
       ],

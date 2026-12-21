@@ -386,6 +386,7 @@ describe("shared sidebar navigation", () => {
       ["Getting around Jerusalem", "/travel-blog/getting-around-jerusalem/"],
       ["Getting around Haifa", "/travel-blog/getting-around-haifa/"],
       ["How to get from Jerusalem to Bethlehem", "/travel-blog/jerusalem-to-bethlehem/"],
+      ["How to get from Tel Aviv to Jerusalem", "/travel-blog/tel-aviv-to-jerusalem/"],
       ["How to get from Tel Aviv to Bethlehem", "/travel-blog/tel-aviv-to-bethlehem/"],
       ["How to get from Jerusalem to the Dead Sea", "/travel-blog/jerusalem-to-the-dead-sea/"],
       ["How to get from Tel Aviv to the Dead Sea", "/travel-blog/tel-aviv-to-the-dead-sea/"],
