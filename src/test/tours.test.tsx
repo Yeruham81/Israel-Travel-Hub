@@ -477,8 +477,8 @@ describe("tours hub and SEO category pages", () => {
         expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(7);
         expect(doc.querySelectorAll("#before-booking a")).toHaveLength(7);
       } else if (category.id === "tel-aviv-jaffa") {
-        expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(5);
-        expect(doc.querySelectorAll("#before-booking a")).toHaveLength(2);
+        expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(6);
+        expect(doc.querySelectorAll("#before-booking a")).toHaveLength(5);
       } else expect(doc.querySelectorAll("#choosing-tour article")).toHaveLength(3);
       expect(doc.querySelector('[data-testid="tour-companion-card"]')).toBeNull();
       expect(
@@ -733,11 +733,11 @@ describe("tours hub and SEO category pages", () => {
     const router = await renderPage("/tours/tel-aviv-jaffa/");
     const nav = screen.getByRole("navigation", { name: "Filter Tel Aviv & Jaffa tours" });
     const externalCards = screen.getAllByTestId("tour-card");
-    expect(externalCards).toHaveLength(8);
+    expect(externalCards).toHaveLength(12);
     const trackingLinks = externalCards.map((card) =>
       within(card).getByRole("link", { name: /^View tour:/ }),
     );
-    expect(new Set(trackingLinks.map((link) => link.getAttribute("href"))).size).toBe(8);
+    expect(new Set(trackingLinks.map((link) => link.getAttribute("href"))).size).toBe(12);
     for (const link of trackingLinks) {
       expect(new URL(link.getAttribute("href")!).hostname).toMatch(
         /^(?:(?:viator|getyourguide)\.tpm\.li|tp\.media)$/,
@@ -763,10 +763,10 @@ describe("tours hub and SEO category pages", () => {
     expectDistinctGuideAndProductCards(document);
     fireEvent.click(within(nav).getByRole("button", { name: "Food & markets" }));
     await waitFor(() => expect(router.state.location.search).toEqual({ tag: "food" }));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(2);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(4);
     fireEvent.click(within(nav).getByRole("button", { name: "All tours" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(12);
   });
 
   it("uses the shared compact Masada design with eight exact affiliate tours, six local cards and two private journeys", async () => {

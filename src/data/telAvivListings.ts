@@ -49,4 +49,24 @@ export const telAvivListings = {
     rating: { value: 4.7, count: 194 },
     price: { currency: "USD", amount: 75, basis: "per_person" },
   },
+  "levinsky-market-tasting": {
+    sourceUrl: "https://www.viator.com/tours/Tel-Aviv/Levinsky-Market-Tasting-Tour/d920-58980P5",
+    rating: { value: 4.8, count: 9 },
+    price: { currency: "USD", amount: 78, basis: "per_person" },
+  },
+  "tel-aviv-carmel-group": {
+    sourceUrl: "https://www.viator.com/tours/Tel-Aviv/Carmel-Market-Tasting-Tour/d920-58980P6",
+    rating: { value: 4.9, count: 25 },
+    price: { currency: "USD", amount: 78, basis: "per_person" },
+  },
+  "tel-aviv-jaffa-private": {
+    sourceUrl: "https://www.viator.com/tours/Tel-Aviv/Private-Tour-in-Jaffa-Tel-Aviv/d920-43354P6",
+    rating: { value: 4.7, count: 12 },
+    price: { currency: "USD", amount: 525, basis: "per_group", maxPartySize: 3 },
+  },
+  "tel-aviv-jaffa-private-drive": {
+    sourceUrl: "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-and-Jaffa-Tour/d920-30489P12",
+    rating: { value: 4.6, count: 14 },
+    price: { currency: "USD", amount: 999, basis: "per_group", maxPartySize: 4 },
+  },
 } as const;

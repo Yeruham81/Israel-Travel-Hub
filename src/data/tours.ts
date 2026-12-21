@@ -188,6 +188,9 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     src: telAvivDizengoff,
     alt: "Dizengoff neighborhood streets in central Tel Aviv",
   },
+  "tel-aviv-carmel-group": migration["food-6"],
+  "tel-aviv-jaffa-private": { src: rothschild, alt: "Rothschild Boulevard in Tel Aviv" },
+  "tel-aviv-jaffa-private-drive": { src: telAvivTourHero, alt: "Tel Aviv shoreline and skyline" },
   "tel-aviv-jaffa-small-group": {
     src: keremHaTeimanim,
     alt: "Historic central Tel Aviv neighborhood and streets",

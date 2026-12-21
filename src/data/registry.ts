@@ -2430,6 +2430,73 @@ export const tourProducts: TourProduct[] = [
     note: "Confirm documents, crossing arrangements and the current church itinerary.",
   },
   {
+    id: "tel-aviv-carmel-group",
+    status: "published",
+    operatorId: "be-tel-aviv",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["food"],
+    title: "Carmel Market tasting walk",
+    summary:
+      "Taste local foods with a small group while exploring the stalls and stories of Carmel Market.",
+    duration: "2 hrs",
+    durationMinutes: 120,
+    length: "short",
+    format: "shared",
+    formatLabel: "Small-group food walk",
+    pickup: "Confirm the meeting point and pickup options",
+    inclusions: "Guiding. Check the booking page for inclusions and conditions.",
+    rating: {
+      ...telAvivListings["tel-aviv-carmel-group"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-carmel-group"].sourceUrl,
+    },
+  },
+  {
+    id: "tel-aviv-jaffa-private",
+    status: "published",
+    operatorId: "amazing-jerusalem",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["heritage"],
+    title: "Private Jaffa & Tel Aviv guided tour",
+    summary: "Explore Jaffa and Tel Aviv on a private guided itinerary with a flexible pace.",
+    duration: "6 hrs",
+    durationMinutes: 360,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided tour",
+    pickup: "Confirm the meeting point and pickup options",
+    inclusions: "Guiding. Check the booking page for inclusions and conditions.",
+    rating: {
+      ...telAvivListings["tel-aviv-jaffa-private"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-jaffa-private"].sourceUrl,
+    },
+  },
+  {
+    id: "tel-aviv-jaffa-private-drive",
+    status: "published",
+    operatorId: "zelkind-bible-land",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["heritage", "art"],
+    title: "Private Tel Aviv & Jaffa tour with transport",
+    summary: "Discover Old Jaffa and Tel Aviv with a private guide and vehicle for your group.",
+    duration: "5 hrs",
+    durationMinutes: 300,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided tour",
+    pickup: "Confirm the meeting point and pickup options",
+    inclusions: "Guiding. Check the booking page for inclusions and conditions.",
+    rating: {
+      ...telAvivListings["tel-aviv-jaffa-private-drive"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["tel-aviv-jaffa-private-drive"].sourceUrl,
+    },
+  },
+  {
     id: "jaffa-carmel-walk",
     status: "published",
     operatorId: "tourist-israel",
@@ -3683,6 +3750,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Meet in the Levinsky Market area; verify the exact street and number",
     inclusions: "Local guide and advertised tasting stops",
     note: "Confirm current tastings, vegetarian or kosher needs and the market's Friday and holiday hours.",
+    rating: {
+      ...telAvivListings["levinsky-market-tasting"].rating,
+      checkedAt: telAvivCheckDate,
+      sourceUrl: telAvivListings["levinsky-market-tasting"].sourceUrl,
+    },
   },
   {
     id: "jerusalem-private-market-food",
@@ -3923,6 +3995,21 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "jerusalem-bethlehem-private",
       "getyourguide",
       "https://www.getyourguide.com/jerusalem-l97/jerusalem-and-bethlehem-private-tour-t411126/",
+    ],
+    [
+      "tel-aviv-carmel-group",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Carmel-Market-Tasting-Tour/d920-58980P6",
+    ],
+    [
+      "tel-aviv-jaffa-private",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Private-Tour-in-Jaffa-Tel-Aviv/d920-43354P6",
+    ],
+    [
+      "tel-aviv-jaffa-private-drive",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Tel-Aviv-and-Jaffa-Tour/d920-30489P12",
     ],
     [
       "jaffa-carmel-walk",
@@ -4924,6 +5011,8 @@ const sourceCatalog: SourceReference[] = [
 ];
 
 export const operators: Operator[] = [
+  { id: "amazing-jerusalem", name: "Amazing Jerusalem Tours", kind: "tour_operator" },
+  { id: "zelkind-bible-land", name: "Zelkind Bible Land Tours", kind: "tour_operator" },
   { id: "mikey-bikey", name: "MikeyBikey", kind: "tour_operator" },
   { id: "avigael-creation", name: "Avigael Creation", kind: "tour_operator" },
   { id: "israel-in-color", name: "Israel in Color with Dr. David Gurevich", kind: "tour_operator" },
@@ -5199,6 +5288,22 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   },
   // Exact Travelpayouts project 406243 product links for Tel Aviv & Jaffa tours (2026-11-14).
   // Distinct page SubIDs; never substitute another city’s partner links.
+  "tour-levinsky-market-tasting-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FLevinsky-Market-Tasting-Tour%2Fd920-58980P5&campaign_id=47",
+  },
+  "tour-tel-aviv-carmel-group-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCarmel-Market-Tasting-Tour%2Fd920-58980P6&campaign_id=47",
+  },
+  "tour-tel-aviv-jaffa-private-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FPrivate-Tour-in-Jaffa-Tel-Aviv%2Fd920-43354P6&campaign_id=47",
+  },
+  "tour-tel-aviv-jaffa-private-drive-viator@tours-tel-aviv-jaffa": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FTel-Aviv-and-Jaffa-Tour%2Fd920-30489P12&campaign_id=47",
+  },
   "tours-tel-aviv-search-viator": {
     trackingUrl:
       "https://tp.media/r?marker=622032.tourstelaviv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FTel-Aviv%2Fd920-ttd&campaign_id=47",

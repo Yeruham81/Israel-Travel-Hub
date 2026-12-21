@@ -884,10 +884,11 @@ function JerusalemTourPlanner({ choose }: { choose: (filters: TourSearch) => voi
 
 const telAvivChoices: [string, string, string, TourSearch][] = [
   ["Jaffa highlights", "1.5–4 hrs", "History and the old port", { q: "Jaffa" }],
-  ["Food and markets", "3–6 hrs", "Tastings and local stories", { tag: "food" }],
+  ["Food and markets", "2–6 hrs", "Tastings and local stories", { tag: "food" }],
   ["Street art", "2 hrs", "Florentin murals", { q: "graffiti" }],
   ["Bauhaus audio walk", "40–60 min", "Independent exploring", { format: "independent" }],
   ["Guided cycling", "3 hrs", "Seafront and neighborhoods", { q: "bike" }],
+  ["Private guided tour", "5–6 hrs", "A personalized itinerary", { format: "private" }],
 ];
 function TelAvivTourPlanner({ choose }: { choose: (filters: TourSearch) => void }) {
   return (
@@ -940,8 +941,8 @@ function TelAvivTourPlanner({ choose }: { choose: (filters: TourSearch) => void 
         </p>
         <p>
           <strong>Plan for the weather and walking.</strong> Bring water, sun protection and
-          comfortable shoes. Old Jaffa has slopes and steps, so confirm the route if accessibility
-          matters.
+          comfortable shoes. <a href="/attractions/jaffa/">Old Jaffa</a> has slopes and steps, so
+          confirm the route if accessibility matters.
         </p>
         <p>
           <strong>Compare inclusions.</strong> Food and drinks, bicycle hire and headphones vary by
@@ -954,7 +955,10 @@ function TelAvivTourPlanner({ choose }: { choose: (filters: TourSearch) => void 
         </p>
         <p>
           <strong>Choose the right service.</strong> I arrange private transport. A licensed guide
-          can be arranged separately.
+          can be arranged separately. For more trip planning, explore{" "}
+          <a href="/travel-blog/where-to-stay-in-tel-aviv/">where to stay in Tel Aviv</a> and{" "}
+          <a href="/travel-blog/tel-aviv-to-jerusalem/">how to travel from Tel Aviv to Jerusalem</a>
+          .
         </p>
       </section>
     </>

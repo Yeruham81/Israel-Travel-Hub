@@ -327,6 +327,7 @@ export function TourCatalog({
       { label: "Up to half a day", search: { length: "short" } },
       { label: "Full-day", search: { length: "full-day" } },
       { label: "Group tours", search: { format: "shared" } },
+      { label: "Private tours", search: { format: "private" } },
       { label: "Self-guided", search: { format: "independent" } },
       { label: "Cycling", search: { q: "bike" } },
     ],
