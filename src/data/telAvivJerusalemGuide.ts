@@ -108,33 +108,27 @@ export const telAvivJerusalemGuide: TravelGuide = {
         },
         {
           text: "Jerusalem Yitzhak Navon",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Ben Gurion Airport railway station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Railway%20Station%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Ben%20Gurion%20Airport%20Railway%20Station%2C%20Israel",
         },
         {
           text: "Tel Aviv University",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20University%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20University%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "Savidor Center",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Savidor%20Center%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Savidor%20Center%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "HaShalom",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaShalom%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaShalom%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "HaHagana",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaHagana%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaHagana%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
       ],
       sourceIds: [
@@ -173,33 +167,27 @@ export const telAvivJerusalemGuide: TravelGuide = {
         },
         {
           text: "Arlozorov bus terminal",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20(Terminal%202000)%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Arlozorov%20Bus%20Terminal%20(Terminal%202000)%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "Tel Aviv Savidor Center railway station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Savidor%20Center%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Savidor%20Center%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "Tel Aviv Central Bus Station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Central%20Bus%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20Central%20Bus%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "HaHagana",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaHagana%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Tel%20Aviv%20HaHagana%20Railway%20Station%2C%20Tel%20Aviv%2C%20Israel",
         },
         {
           text: "Jerusalem Central Bus Station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Navon station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
         },
       ],
       sourceIds: [
@@ -235,38 +223,31 @@ export const telAvivJerusalemGuide: TravelGuide = {
         },
         {
           text: "Yitzhak Navon railway station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Yitzhak%20Navon%20Railway%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Jerusalem Central Bus Station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Jerusalem%20Central%20Bus%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Central Station",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Central%20Station%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Central%20Station%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Binyanei HaUma",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Binyanei%20HaUma%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Binyanei%20HaUma%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "City Hall stop",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=City%20Hall%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=City%20Hall%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Damascus Gate stop",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Damascus%20Gate%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Damascus%20Gate%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Mahane Yehuda stop",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Mahane%20Yehuda%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Mahane%20Yehuda%20Light%20Rail%20Station%2C%20Jerusalem%2C%20Israel",
         },
       ],
       sourceIds: [
@@ -332,18 +313,15 @@ export const telAvivJerusalemGuide: TravelGuide = {
       inlineExternalLinks: [
         {
           text: "Mamilla Parking",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Mamilla%20Parking%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Mamilla%20Parking%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Karta Parking",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Karta%20Parking%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Karta%20Parking%2C%20Jerusalem%2C%20Israel",
         },
         {
           text: "Givati Parking",
-          href:
-            "https://www.google.com/maps/search/?api=1&query=Givati%20Parking%20Lot%2C%20Jerusalem%2C%20Israel",
+          href: "https://www.google.com/maps/search/?api=1&query=Givati%20Parking%20Lot%2C%20Jerusalem%2C%20Israel",
         },
       ],
       sourceIds: ["guide-tlv-jerusalem-old-city-access"],
