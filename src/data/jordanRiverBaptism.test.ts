@@ -85,38 +85,35 @@ describe("Jordan River baptism comparison guide", () => {
       expect(url).not.toBe(offer?.publicUrl);
     }
   });
-  it("only displays supplier-verified review snapshots and an explicitly checked USD price", () => {
-    const verifiedIds = offers.map((item) => item.id);
-    for (const id of verifiedIds) {
+  it("only displays supplier-verified review snapshots and explicitly checked USD prices", () => {
+    const refreshedPrices: Record<string, number | undefined> = {
+      "bethlehem-jericho-qasr-small-group": 471.43,
+      "bethlehem-jericho-qasr-tel-aviv": 135,
+    };
+    for (const { id, provider } of offers) {
       const product = tourProducts.find((product) => product.id === id);
-      expect(product?.rating?.checkedAt).toBe("2026-11-21");
-      expect(product?.rating?.count).toBeGreaterThan(0);
       const exactOffer = tourBookingOffers.find(
-        (offer) =>
-          offer.productId === id && offer.partnerId === offers.find((x) => x.id === id)!.provider,
+        (offer) => offer.productId === id && offer.partnerId === provider,
       );
-      expect(product?.rating?.sourceUrl).toBe(exactOffer?.publicUrl);
+      const amount = refreshedPrices[id];
+      const checkedAt = amount === undefined ? "2026-11-21" : "2026-12-21";
+      expect(exactOffer, id).toBeDefined();
+      expect(product?.rating?.checkedAt, id).toBe(checkedAt);
+      expect(product?.rating?.count, id).toBeGreaterThan(0);
+      expect(product?.rating?.sourceUrl, id).toBe(exactOffer?.publicUrl);
+      if (amount !== undefined) {
+        expect(exactOffer?.listedPrice, id).toMatchObject({
+          amount,
+          currency: "USD",
+          basis: "per_person",
+          checkedAt,
+          kind: "published_snapshot",
+          sourceId: exactOffer?.id,
+        });
+      } else {
+        expect(exactOffer?.listedPrice, id).toBeUndefined();
+      }
     }
-    const snapshot = tourBookingOffers.find(
-      (o) => o.productId === "bethlehem-jericho-qasr-small-group" && o.partnerId === "viator",
-    );
-    expect(snapshot?.listedPrice).toMatchObject({
-      amount: 471.43,
-      currency: "USD",
-      basis: "per_person",
-      checkedAt: "2026-11-21",
-      kind: "published_snapshot",
-    });
-    expect(
-      offers
-        .filter((x) => x.id !== "bethlehem-jericho-qasr-small-group")
-        .every(
-          (entry) =>
-            !tourBookingOffers.find(
-              (o) => o.productId === entry.id && o.partnerId === entry.provider,
-            )?.listedPrice,
-        ),
-    ).toBe(true);
   });
   it("uses exact primary destination hero photos for all three special attraction pages", () => {
     expect(guideHeroPhotoForPath("/attractions/yardenit/")).toEqual(yardenitSite.hero);

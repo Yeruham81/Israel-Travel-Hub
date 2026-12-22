@@ -81,11 +81,15 @@ describe("Christian tours in Israel editorial guide", () => {
     expect(
       christianOffers.every((t) => !("startingPriceUsd" in t || "rating" in t || "reviews" in t)),
     ).toBe(true);
+    expect(new Set(christianOffers.map((offer) => offer.subId)).size).toBe(6);
     for (const offer of christianOffers) {
-      expect(affiliateConfig[offer.affiliateKey]?.trackingUrl, offer.affiliateKey).toMatch(
-        /^https:\/\/(?:viator|getyourguide)\.tpm\.li\//,
+      expect(offer.affiliateKey).toMatch(/@travel-blog-christian-tours$/);
+      const trackingUrl = affiliateConfig[offer.affiliateKey]?.trackingUrl;
+      expect(trackingUrl, offer.affiliateKey).toMatch(
+        /^https:\/\/(?:viator|getyourguide)\.tpm\.li\/[A-Za-z0-9]+\?/,
       );
       expect(offer.subId).toMatch(/^christian_tours_/);
+      expect(new URL(trackingUrl!).searchParams.getAll("sub_id")).toEqual([offer.subId]);
     }
     expect(page).toMatch(sourceFragment('searchParams.set("sub_id",tour.subId)'));
     expect(page).toMatch(sourceFragment("<ExternalProviderTourCard"));

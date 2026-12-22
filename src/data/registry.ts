@@ -5683,6 +5683,25 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tour-bethlehem-qasr-dead-sea-viator@travel-blog-baptism": {
     trackingUrl: "https://viator.tpm.li/p4ze5xww?sub_id=baptism_qasr_deadsea",
   },
+  // Page-specific short links for the Christian tours editorial guide.
+  "churches-jerusalem-old-city-walk-viator@travel-blog-christian-tours": {
+    trackingUrl: "https://viator.tpm.li/NfTH03Dg?sub_id=christian_tours_jerusalem_oldcity",
+  },
+  "churches-jerusalem-bethlehem-halfday-gyg@travel-blog-christian-tours": {
+    trackingUrl: "https://getyourguide.tpm.li/gTSCNyuN?sub_id=christian_tours_bethlehem_halfday",
+  },
+  "tour-bethlehem-jericho-qasr-small-group-viator@travel-blog-christian-tours": {
+    trackingUrl: "https://viator.tpm.li/SVmtGeCA?sub_id=christian_tours_qasr_jericho",
+  },
+  "tour-nazareth-galilee-tel-aviv-getyourguide@travel-blog-christian-tours": {
+    trackingUrl: "https://getyourguide.tpm.li/k2QS6VE5?sub_id=christian_tours_nazareth_galilee",
+  },
+  "tour-galilee-christian-jerusalem-viator@travel-blog-christian-tours": {
+    trackingUrl: "https://viator.tpm.li/mfXDfsCG?sub_id=christian_tours_galilee_jerusalem",
+  },
+  "tour-nazareth-tiberias-tel-aviv-viator@travel-blog-christian-tours": {
+    trackingUrl: "https://viator.tpm.li/thrOwaSl?sub_id=christian_tours_nazareth_yardenit",
+  },
   // Exact deeplinks for the Bethlehem, Jericho & Qasr al-Yahud tour category (Travelpayouts project 406243).
   // Each offer is product-specific and uses its own source-page SubID; never reuse another page's links.
   "tour-jerusalem-bethlehem-private-getyourguide@tours-bethlehem-jericho": {
