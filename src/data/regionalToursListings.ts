@@ -84,6 +84,11 @@ export const regionalToursListings = {
       "https://www.viator.com/tours/Tel-Aviv/Jons-Carmel-Market-Cooking-Class-and-Food-Tour/d920-129348P1",
     rating: { value: 5, count: 15 },
   },
+  "tel-aviv-home-cooking": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Israeli-Cuisine-Cooking-Class-and-Workshop/d920-75909P274",
+    price: { amount: 168.06, currency: "USD", basis: "per_person" },
+  },
   "galilee-entry-included-tel-aviv": {
     sourceUrl:
       "https://www.getyourguide.com/tel-aviv-l487/from-tel-aviv-nazareth-and-sea-of-galilee-with-entry-fees-a-t20528/",
@@ -213,6 +218,7 @@ export const regionalToursListings = {
     price: { amount: 539, currency: "USD", basis: "per_person" },
   },
   "golan-small-group": {
+    // Viator's own product link spells the slug "Hights". Product 58143P7 was verified.
     sourceUrl:
       "https://www.viator.com/tours/Tel-Aviv/Galilee-and-Golan-Hights-Tiny-group-from-Tel-Aviv/d920-58143P7",
     rating: { value: 5, count: 1 },

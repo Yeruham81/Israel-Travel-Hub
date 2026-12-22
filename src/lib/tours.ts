@@ -78,6 +78,7 @@ export function offersForTour(productId: string, pageId?: string) {
 const foodOnlyProductIds = new Set([
   "levinsky-market-tasting",
   "carmel-market-cooking",
+  "tel-aviv-home-cooking",
   "jerusalem-culinary-private",
   "jerusalem-shabbat-dinner",
   "tel-aviv-food-drink-private",
@@ -184,7 +185,7 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       "jerusalem-culinary-private",
       "jerusalem-shabbat-dinner",
       "jerusalem-market-food-walk",
-      "carmel-market-cooking",
+      "tel-aviv-home-cooking",
     ];
     return order.flatMap((id) => products.filter((tour) => tour.id === id));
   }

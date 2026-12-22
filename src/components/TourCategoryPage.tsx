@@ -1392,7 +1392,7 @@ const regionalChoices: Record<RegionalComparisonCategory, [string, string, strin
         "Mount Bental & Katzrin",
         "6 hrs–2 days",
         "Plateau views and Golan heritage",
-        { q: "Bental" },
+        { q: "Bental Katzrin" },
       ],
       ["Nature reserves", "8 hrs", "Tel Dan, Banias and northern heritage", { q: "Banias" }],
       [
@@ -1435,7 +1435,7 @@ const regionalChoices: Record<RegionalComparisonCategory, [string, string, strin
       ],
       ["Carmel Market", "2–6 hrs", "Street food, market stalls and neighborhoods", { q: "Carmel" }],
       ["Levinsky Market", "2 hrs", "Spices, small shops and traditional dishes", { q: "Levinsky" }],
-      ["Cooking workshops", "2–4 hrs", "Hands-on preparation and a shared meal", { q: "cooking" }],
+      ["Cooking workshops", "3 hrs", "Hands-on preparation and a shared meal", { q: "cooking" }],
       [
         "Private food experiences",
         "2–3.5 hrs",

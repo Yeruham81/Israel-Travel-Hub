@@ -34,6 +34,7 @@ export type ExternalProviderTourCardProps = {
   testId?: string | undefined;
   className?: string | undefined;
   newActivity?: boolean;
+  noReviewsYet?: boolean;
   titleCaseAction?: boolean;
   omitMissingDetails?: boolean | undefined;
 };
@@ -56,6 +57,7 @@ export function ExternalProviderTourCard({
   testId,
   className = "",
   newActivity = false,
+  noReviewsYet = false,
   titleCaseAction = false,
   omitMissingDetails = false,
 }: ExternalProviderTourCardProps) {
@@ -106,7 +108,7 @@ export function ExternalProviderTourCard({
             </span>
           )}
           {location && <span>{location}</span>}
-          {(validRating || !omitMissingDetails) && (
+          {(validRating || noReviewsYet || !omitMissingDetails) && (
             <span
               className="inline-flex items-center gap-1"
               aria-label={
@@ -121,6 +123,8 @@ export function ExternalProviderTourCard({
                   <strong className="text-foreground">{rating.value.toFixed(1)}</strong> (
                   {rating.count.toLocaleString("en-US")} reviews)
                 </>
+              ) : noReviewsYet ? (
+                "No reviews yet"
               ) : newActivity ? (
                 "New activity"
               ) : (
