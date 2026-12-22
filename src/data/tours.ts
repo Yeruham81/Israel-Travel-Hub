@@ -1673,7 +1673,7 @@ export const tourCategories: TourCategory[] = [
     title: "Golan Heights tours",
     shortTitle: "Golan Heights",
     description:
-      "Compare Golan Heights day trips, private Jeep and nature tours and a two-day northern itinerary, including Mount Bental, Katzrin, Banias and other heritage sites.",
+      "Compare Golan Heights day trips, private Jeep and nature tours, and a two-day northern itinerary covering Mount Bental, Katzrin and Banias.",
     intro:
       "Explore the high plateau above the Sea of Galilee, from Mount Bental's expansive views to the ancient sites and scenic valleys of the Golan Heights. Compare group trips from Tel Aviv and Jerusalem, private guiding, nature reserve visits and a two-day northern Israel itinerary.",
     photo: {
