@@ -48,6 +48,9 @@ export function offersForTour(productId: string, pageId?: string) {
         "tours-nazareth-galilee",
         "tours-northern-coast",
         "tours-food-markets",
+        "tours-negev-ramon",
+        "tours-golan-heights",
+        "tours-eilat-red-sea",
       ].includes(pageId || "");
       const trackingPage = regionalPage ? `${pageId}-v2` : pageId;
       const trackingUrl =
@@ -96,6 +99,48 @@ export function toursForCategory(categoryId?: TourCategoryId) {
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "negev-ramon") {
+    const order = [
+      "ramon-jeep-adventure",
+      "ramon-guided-jeep",
+      "ramon-geology-private",
+      "ramon-in-depth",
+      "ramon-twilight-stars",
+      "ramon-cliff-rappelling",
+      "ramon-jeep-rappelling",
+      "ramon-heart-negev",
+      "ramon-day-tel-aviv",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
+  if (categoryId === "golan-heights") {
+    const order = [
+      "golan-coach-tel-aviv",
+      "golan-coach-jerusalem",
+      "golan-small-group",
+      "golan-jeep-private",
+      "golan-private-tel-aviv",
+      "golan-national-parks",
+      "golan-safed-private",
+      "golan-north-premium",
+      "golan-two-day",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
+  if (categoryId === "eilat-red-sea") {
+    const order = [
+      "eilat-glass-bottom-boat",
+      "eilat-snorkeling",
+      "eilat-intro-dive",
+      "eilat-timna-jeep",
+      "eilat-red-canyon-jeep",
+      "eilat-mountains-jeep",
+      "eilat-morning-jeep",
+      "eilat-night-jeep",
+      "eilat-ebike",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
   if (categoryId === "nazareth-galilee") {
     const order = [
       "nazareth-galilee-tel-aviv",

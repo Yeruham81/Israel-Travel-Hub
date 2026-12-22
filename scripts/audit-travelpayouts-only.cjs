@@ -69,6 +69,9 @@ const inspectUrl = (href, location, explicitAffiliate) => {
           EXPECTED_MARKER + ".toursgalilee",
           EXPECTED_MARKER + ".tourscoast",
           EXPECTED_MARKER + ".toursfood",
+          EXPECTED_MARKER + ".toursnegev",
+          EXPECTED_MARKER + ".toursgolan",
+          EXPECTED_MARKER + ".tourseilat",
         ].includes(u.searchParams.get("marker")) ||
         u.searchParams.get("trs") !== EXPECTED_PROJECT)
     ) {

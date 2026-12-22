@@ -3592,6 +3592,221 @@ export const tourProducts: TourProduct[] = [
   },
 
   {
+    id: "ramon-heart-negev",
+    status: "published",
+    operatorId: "eyal-korin",
+    originIds: ["mitzpe-ramon"],
+    destinationIds: ["ramon-crater"],
+    tagIds: ["nature", "heritage"],
+    title: "Heart of the Negev: Ramon Crater & Avdat",
+    summary:
+      "Explore the crater by 4x4, visit the Nabataean ruins of Avdat and walk among ancient rock engravings.",
+    duration: "About 8 hours",
+    durationMinutes: 480,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided desert day",
+    pickup: "Mitzpe Ramon hotels or agreed meeting point",
+    inclusions: "Private transport and professional guide",
+    note: "Food and admission fees are extra. Confirm walking requirements and permitted access.",
+    rating: {
+      ...regionalToursListings["ramon-heart-negev"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-heart-negev"].sourceUrl,
+    },
+  },
+  {
+    id: "ramon-day-tel-aviv",
+    status: "published",
+    operatorId: "gokedem",
+    originIds: ["tel-aviv", "jerusalem"],
+    destinationIds: ["ramon-crater"],
+    tagIds: ["nature", "heritage"],
+    title: "Private Negev & Ramon Crater day from Tel Aviv",
+    summary:
+      "Travel south for a 4x4 journey into Ramon Crater, Avdat and Mamshit, with desert heritage and a Bedouin meal.",
+    duration: "About 10 hours",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided 4x4 day",
+    pickup: "Tel Aviv or Jerusalem pickup, confirm selected option",
+    inclusions: "Private transport, guiding and advertised meals and site tickets",
+    note: "Price varies by group size. Confirm actual itinerary, pickup and return time.",
+    rating: {
+      ...regionalToursListings["ramon-day-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-day-tel-aviv"].sourceUrl,
+    },
+  },
+  {
+    id: "golan-small-group",
+    status: "published",
+    operatorId: "hallelujah-tours",
+    originIds: ["tel-aviv"],
+    destinationIds: ["golan"],
+    tagIds: ["nature", "heritage"],
+    title: "Galilee & southern Golan Heights small-group day",
+    summary:
+      "Visit Nazareth, the Sea of Galilee and Yardenit before ascending to the southern Golan Heights.",
+    duration: "8–10 hours",
+    durationMinutes: 540,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Small guided group",
+    pickup: "Selected Tel Aviv hotels",
+    inclusions: "Licensed guide, vehicle and hotel pickup",
+    note: "Meals are extra. Minimum participants may apply, and the route depends on access.",
+    rating: {
+      ...regionalToursListings["golan-small-group"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-small-group"].sourceUrl,
+    },
+  },
+  {
+    id: "golan-safed-private",
+    status: "published",
+    operatorId: "hands-on-israel",
+    originIds: ["tel-aviv"],
+    destinationIds: ["golan"],
+    tagIds: ["nature", "heritage"],
+    title: "Private Golan Heights & Safed day tour",
+    summary:
+      "See Mount Bental and Katzrin before continuing to Safed's historic synagogues and Rosh Pina.",
+    duration: "6–8 hours",
+    durationMinutes: 420,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided sightseeing",
+    pickup: "Tel Aviv hotel pickup",
+    inclusions: "Private guide and vehicle, verify admissions",
+    note: "Confirm the sightseeing itinerary and current access.",
+    rating: {
+      ...regionalToursListings["golan-safed-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-safed-private"].sourceUrl,
+    },
+  },
+  {
+    id: "golan-national-parks",
+    status: "published",
+    operatorId: "local-verified-via-viator",
+    originIds: ["tel-aviv"],
+    destinationIds: ["golan"],
+    tagIds: ["nature", "heritage"],
+    title: "Private Tel Dan, Banias & Nimrod Fortress tour",
+    summary:
+      "Explore northern nature reserves and historic sites, including Tel Dan, Banias and Nimrod Fortress.",
+    duration: "About 8 hours",
+    durationMinutes: 480,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided nature and heritage day",
+    pickup: "Tel Aviv hotel pickup",
+    inclusions: "Private vehicle and guide, verify included admission fees",
+    note: "Confirm which trails and national park sites are open before booking.",
+    rating: {
+      ...regionalToursListings["golan-national-parks"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-national-parks"].sourceUrl,
+    },
+  },
+  {
+    id: "golan-two-day",
+    status: "published",
+    operatorId: "bein-harim",
+    originIds: ["jerusalem"],
+    destinationIds: ["golan"],
+    tagIds: ["nature", "heritage"],
+    title: "Two-day northern Israel tour from Jerusalem",
+    summary:
+      "Combine Mount Bental and Katzrin in the Golan with Nazareth and the Sea of Galilee on a two-day guided trip.",
+    duration: "2 days",
+    durationMinutes: 2880,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Shared overnight guided tour",
+    pickup: "Selected Jerusalem hotels",
+    inclusions: "Guide, transport, overnight accommodation and breakfast",
+    note: "Check meal and admission inclusions, room basis and cancellation terms.",
+    rating: {
+      ...regionalToursListings["golan-two-day"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-two-day"].sourceUrl,
+    },
+  },
+  {
+    id: "eilat-intro-dive",
+    status: "published",
+    operatorId: "ahla-diving",
+    originIds: ["eilat"],
+    destinationIds: ["eilat"],
+    tagIds: ["water", "nature"],
+    title: "Introduction to scuba diving in Eilat",
+    summary:
+      "Try an introductory dive with a private instructor on the Red Sea reef, with briefing and equipment preparation.",
+    duration: "About 2 hours",
+    durationMinutes: 120,
+    length: "short",
+    format: "private",
+    formatLabel: "Private introductory dive",
+    pickup: "Ahla Diving Centre, confirm exact meeting point",
+    inclusions: "Instructor, equipment and advertised dive session",
+    note: "Check age, swimming and medical requirements and the actual underwater duration.",
+    rating: {
+      ...regionalToursListings["eilat-intro-dive"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-intro-dive"].sourceUrl,
+    },
+  },
+  {
+    id: "eilat-night-jeep",
+    status: "published",
+    operatorId: "sole-jeep",
+    originIds: ["eilat"],
+    destinationIds: ["eilat"],
+    tagIds: ["nature"],
+    title: "Summer night Jeep tour with mountain picnic",
+    summary: "Explore Eilat's mountains after dark on a guided off-road trip with a picnic stop.",
+    duration: "About 3 hours",
+    durationMinutes: 180,
+    length: "short",
+    format: "shared",
+    formatLabel: "Guided evening Jeep trip",
+    pickup: "Local Eilat hotel pickup, verify selected option",
+    inclusions: "Guided Jeep ride and advertised picnic",
+    note: "Seasonal activity. Confirm dates, weather and pickup.",
+    rating: {
+      ...regionalToursListings["eilat-night-jeep"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-night-jeep"].sourceUrl,
+    },
+  },
+  {
+    id: "eilat-ebike",
+    status: "published",
+    operatorId: "desert-riders-eilat",
+    originIds: ["eilat"],
+    destinationIds: ["eilat"],
+    tagIds: ["nature"],
+    title: "Electric mountain bike desert ride",
+    summary:
+      "Explore trails in the Eilat mountains on an electric mountain bike with a guide and views over the gulf.",
+    duration: "About 2 hours",
+    durationMinutes: 120,
+    length: "short",
+    format: "shared",
+    formatLabel: "Small-group guided e-bike ride",
+    pickup: "Camel Ranch, Eilat",
+    inclusions: "Electric mountain bike, protective gear and guide",
+    note: "Check minimum age, fitness, bike experience and weather restrictions.",
+    rating: {
+      ...regionalToursListings["eilat-ebike"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-ebike"].sourceUrl,
+    },
+  },
+  {
     id: "ramon-jeep-adventure",
     status: "published",
     operatorId: "desert-prime",
@@ -3609,6 +3824,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Mitzpe Ramon hotel or agreed local pickup",
     inclusions: "Private Jeep with driver-guide and local pickup",
     note: "Despite the Viator region label Sde Boker, pickup is around Mitzpe Ramon; no Tel Aviv or Jerusalem transfer.",
+    rating: {
+      ...regionalToursListings["ramon-jeep-adventure"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-jeep-adventure"].sourceUrl,
+    },
   },
   {
     id: "ramon-guided-jeep",
@@ -3628,6 +3848,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Hotels and agreed points within Mitzpe Ramon",
     inclusions: "Local pickup and private guided 4x4 tour",
     note: "Tour start varies by season and date; confirm directly with the operator.",
+    rating: {
+      ...regionalToursListings["ramon-guided-jeep"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-guided-jeep"].sourceUrl,
+    },
   },
   {
     id: "ramon-jeep-hiking",
@@ -3666,6 +3891,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Mitzpe Ramon; confirm seasonal start time",
     inclusions: "Guided jeep outing and advertised evening activities",
     note: "Stargazing visibility depends on weather, moonlight and conditions; check exact bonfire arrangements.",
+    rating: {
+      ...regionalToursListings["ramon-twilight-stars"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-twilight-stars"].sourceUrl,
+    },
   },
   {
     id: "ramon-cliff-rappelling",
@@ -3685,6 +3915,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Mitzpe Ramon cliffside activity meeting location; verify with the provider",
     inclusions: "Rappelling instruction and safety equipment; check the chosen activity",
     note: "Activity has physical and safety requirements; not equivalent to a casual crater walk.",
+    rating: {
+      ...regionalToursListings["ramon-cliff-rappelling"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-cliff-rappelling"].sourceUrl,
+    },
   },
   {
     id: "ramon-geology-private",
@@ -3703,6 +3938,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Mitzpe Ramon; confirm local pickup and meeting point",
     inclusions: "Private all-terrain guided sightseeing of the crater",
     note: "A two-hour introduction rather than a longer hiking day.",
+    rating: {
+      ...regionalToursListings["ramon-geology-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-geology-private"].sourceUrl,
+    },
   },
   {
     id: "ramon-in-depth",
@@ -3722,6 +3962,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Hotel or arranged point within Mitzpe Ramon",
     inclusions: "Private off-road guide, coffee, tea and snacks; verify meals",
     note: "Lunch is not reliably included across descriptions; confirm the exact booking inclusions.",
+    rating: {
+      ...regionalToursListings["ramon-in-depth"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-in-depth"].sourceUrl,
+    },
   },
   {
     id: "ramon-jeep-rappelling",
@@ -3740,6 +3985,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Hotels or agreed addresses in Mitzpe Ramon",
     inclusions: "4x4 experience, rappelling session, local pickup and water",
     note: "Confirm age, medical and mobility requirements before booking.",
+    rating: {
+      ...regionalToursListings["ramon-jeep-rappelling"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["ramon-jeep-rappelling"].sourceUrl,
+    },
   },
   {
     id: "golan-coach-tel-aviv",
@@ -3759,6 +4009,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Tel Aviv hotels; confirm meeting details",
     inclusions: "Shared transport and professional guide; verify admissions",
     note: "A Jordan River stop may be included en route. No Safed visit. Regional access and the route may change.",
+    rating: {
+      ...regionalToursListings["golan-coach-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-coach-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "golan-coach-jerusalem",
@@ -3777,6 +4032,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Jerusalem hotels; confirm the actual pickup",
     inclusions: "Coach transport and guide; check attraction fees",
     note: "Allow for long transfer time, and verify current security and trail restrictions.",
+    rating: {
+      ...regionalToursListings["golan-coach-jerusalem"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-coach-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "golan-click-tel-aviv",
@@ -3832,6 +4092,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Galilee or Golan hotel; verify pickup area before purchasing",
     inclusions: "Private guide and 4x4 vehicle; admissions vary",
     note: "Some attractions may be closed or substituted; confirm intended stops and permitted tracks.",
+    rating: {
+      ...regionalToursListings["golan-jeep-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-jeep-private"].sourceUrl,
+    },
   },
   {
     id: "golan-private-tel-aviv",
@@ -3851,6 +4116,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Tel Aviv accommodation or agreed pickup; confirm with operator",
     inclusions: "Private transport and guide; attraction fees may cost extra",
     note: "Review the published stop list and permitted access for the chosen date.",
+    rating: {
+      ...regionalToursListings["golan-private-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-private-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "golan-heritage-private",
@@ -3890,6 +4160,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Tel Aviv, Herzliya or Netanya pickup by arrangement",
     inclusions: "4x4 transport, guide and some meals; check included activity and winery visits",
     note: "Some listed reserve and fortress stops are ambitious for one day and may be restricted; verify actual route and separate age requirements.",
+    rating: {
+      ...regionalToursListings["golan-north-premium"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["golan-north-premium"].sourceUrl,
+    },
   },
   {
     id: "mahane-yehuda-tasting",
@@ -3932,6 +4207,11 @@ export const tourProducts: TourProduct[] = [
     formatLabel: "Shared boat cruise",
     pickup: "Hananya Beach; look for the Jules Verne boat",
     inclusions: "Two-hour cruise; food and drinks extra",
+    rating: {
+      ...regionalToursListings["eilat-glass-bottom-boat"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-glass-bottom-boat"].sourceUrl,
+    },
   },
   {
     id: "eilat-snorkeling",
@@ -3951,6 +4231,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Dive-centre meeting point in Eilat; confirm with the operator",
     inclusions: "Guided snorkeling; confirm equipment in the selected option",
     note: "The advertised underwater session is shorter than the total activity. Confirm swimming and participation requirements.",
+    rating: {
+      ...regionalToursListings["eilat-snorkeling"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-snorkeling"].sourceUrl,
+    },
   },
 
   {
@@ -4080,6 +4365,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Eilat hotels or Aria Hotel; confirm eligibility",
     inclusions: "Guided jeep transport; confirm Timna Park admission",
     note: "Park entry and the exact stops may vary by booking option and access conditions.",
+    rating: {
+      ...regionalToursListings["eilat-timna-jeep"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-timna-jeep"].sourceUrl,
+    },
   },
   {
     id: "eilat-red-canyon-jeep",
@@ -4099,6 +4389,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Hotel pickup in Eilat where offered; confirm address",
     inclusions: "Guided vehicle excursion and canyon walk; check entry details",
     note: "The route can involve ladders and uneven footing; check fitness, age and weather restrictions.",
+    rating: {
+      ...regionalToursListings["eilat-red-canyon-jeep"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-red-canyon-jeep"].sourceUrl,
+    },
   },
   {
     id: "eilat-mountains-jeep",
@@ -4118,6 +4413,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Eilat hotels or Aria Hotel meeting point; verify",
     inclusions: "Guide and jeep, local tea and bread break",
     note: "Sunset views and the route depend on conditions. Confirm the departure time and suitability for bumpy roads.",
+    rating: {
+      ...regionalToursListings["eilat-mountains-jeep"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-mountains-jeep"].sourceUrl,
+    },
   },
   {
     id: "eilat-morning-jeep",
@@ -4137,6 +4437,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Eilat hotel pickup or meeting point; verify with the supplier",
     inclusions: "Guided jeep transport; confirm refreshment inclusions",
     note: "A separate morning product from the sunset outing. Ask about route, pickup and current weather.",
+    rating: {
+      ...regionalToursListings["eilat-morning-jeep"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["eilat-morning-jeep"].sourceUrl,
+    },
   },
   {
     id: "eilat-private-red-canyon",
@@ -4658,6 +4963,51 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "coast-private-rosh-hanikra",
       "viator",
       "https://www.viator.com/tours/Haifa/Caesarea-Haifa-Akko-and-Rosh-Hanikra-Private-Tour-from-Tel-Aviv/d4472-368992P3",
+    ],
+    [
+      "ramon-heart-negev",
+      "viator",
+      "https://www.viator.com/tours/Sde-Boker/The-Heart-of-the-Negev-One-day-tour/d29363-13060P5",
+    ],
+    [
+      "ramon-day-tel-aviv",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/KEDEM-Premium-Off-Road-Negev-Desert-Adventure/d920-35509P7",
+    ],
+    [
+      "golan-small-group",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Galilee-and-Golan-Hights-Tiny-group-from-Tel-Aviv/d920-58143P7",
+    ],
+    [
+      "golan-safed-private",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/The-Golan-heights/d920-29414P7",
+    ],
+    [
+      "golan-national-parks",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Caesarea-Philippi-and-National-Parks-Dan-and-Nimrod-Tour-of-the-Northern-israel/d920-30489P47",
+    ],
+    [
+      "golan-two-day",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/2-Day-Northern-Israel-Tour-from-Jerusalem-Golan-Heights-Nazareth-and-the-Sea-of-Galilee/d921-5209JERGALI2D",
+    ],
+    [
+      "eilat-intro-dive",
+      "getyourguide",
+      "https://www.getyourguide.com/eilat-l2663/eilat-40-minute-introductory-scuba-dive-t226297/",
+    ],
+    [
+      "eilat-night-jeep",
+      "getyourguide",
+      "https://www.getyourguide.com/eilat-l2663/eilat-summer-night-guided-tour-with-picnic-in-the-mountains-t388972/",
+    ],
+    [
+      "eilat-ebike",
+      "viator",
+      "https://www.viator.com/tours/Eilat/Desert-Riders-Eilat/d23242-339224P1",
     ],
     [
       "ramon-jeep-adventure",
@@ -5596,6 +5946,7 @@ export const operators: Operator[] = [
   { id: "gokedem", name: "GoKEDEM", kind: "tour_operator" },
   { id: "orna-simchi", name: "Orna Simchi", kind: "tour_operator" },
   { id: "jons-cooking", name: "Jon’s Carmel Market cooking experience", kind: "tour_operator" },
+  { id: "desert-riders-eilat", name: "Desert Riders Eilat", kind: "tour_operator" },
   { id: "sole-jeep", name: "Sole Tours Jeep Tour Eilat", kind: "tour_operator" },
   { id: "eilat-desert-tours", name: "Eilat Desert Tours", kind: "tour_operator" },
   { id: "off-road-golan", name: "Off Road Golan Tours", kind: "tour_operator" },
@@ -5750,6 +6101,134 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tours-food-markets-search-gyg": {
     trackingUrl:
       "https://tp.media/r?marker=622032.toursfood&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fisrael-l169033%2Ffood-drinks-tc103%2F&campaign_id=108",
+  },
+  "tour-ramon-jeep-adventure-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FTwo-hour-guided-jeep-tour-in-to-and-around-the-Ramon-crater%2Fd29363-107499P1&campaign_id=47",
+  },
+  "tour-ramon-guided-jeep-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FRamon-crater-jeep-tour%2Fd29363-13060P1&campaign_id=47",
+  },
+  "tour-ramon-geology-private-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FGet-To-Know-the-Ramon-Crater-tour%2Fd29363-67385P3&campaign_id=47",
+  },
+  "tour-ramon-in-depth-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FIn-Depth-Introduction-of-the-Ramon-Crater%2Fd29363-67385P6&campaign_id=47",
+  },
+  "tour-ramon-twilight-stars-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FTwilight-time-Jeep-tour-and-stargazing-and-bonfire-in-Ramon-Crater%2Fd29363-13060P4&campaign_id=47",
+  },
+  "tour-ramon-cliff-rappelling-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FRappelling-Down-the-Ramon-Crater-Cliff%2Fd29363-67385P1&campaign_id=47",
+  },
+  "tour-ramon-jeep-rappelling-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FThe-Ramon-Crater-and-rappelling-package-tour-an-exciting-combo-tour%2Fd29363-107499P2&campaign_id=47",
+  },
+  "tour-ramon-heart-negev-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FThe-Heart-of-the-Negev-One-day-tour%2Fd29363-13060P5&campaign_id=47",
+  },
+  "tour-ramon-day-tel-aviv-viator@tours-negev-ramon-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FKEDEM-Premium-Off-Road-Negev-Desert-Adventure%2Fd920-35509P7&campaign_id=47",
+  },
+  "tours-negev-ramon-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursnegev&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FSde-Boker%2Fd29363-ttd&campaign_id=47",
+  },
+  "tour-golan-coach-tel-aviv-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FGolan-Heights-Day-Trip-from-Tel-Aviv%2Fd920-5209TELGOLAN&campaign_id=47",
+  },
+  "tour-golan-coach-jerusalem-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FGolan-Heights-Day-Trip-from-Jerusalem%2Fd921-5209JERGOLAN&campaign_id=47",
+  },
+  "tour-golan-small-group-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FGalilee-and-Golan-Hights-Tiny-group-from-Tel-Aviv%2Fd920-58143P7&campaign_id=47",
+  },
+  "tour-golan-jeep-private-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FGalilee%2FGolan-Heights-private-site-seeing-Jeep-Tour%2Fd24328-176202P1&campaign_id=47",
+  },
+  "tour-golan-private-tel-aviv-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FGolan-Heights-Private-Tour-from-Tel-Aviv%2Fd920-30489P63&campaign_id=47",
+  },
+  "tour-golan-national-parks-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaesarea-Philippi-and-National-Parks-Dan-and-Nimrod-Tour-of-the-Northern-israel%2Fd920-30489P47&campaign_id=47",
+  },
+  "tour-golan-safed-private-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FThe-Golan-heights%2Fd920-29414P7&campaign_id=47",
+  },
+  "tour-golan-north-premium-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FKEDEM-Premium-Off-Road-North-Golan-Adventure%2Fd920-35509P6&campaign_id=47",
+  },
+  "tour-golan-two-day-viator@tours-golan-heights-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2F2-Day-Northern-Israel-Tour-from-Jerusalem-Golan-Heights-Nazareth-and-the-Sea-of-Galilee%2Fd921-5209JERGALI2D&campaign_id=47",
+  },
+  "tours-golan-heights-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FGalilee-attractions%2FGolan-Heights%2Fd24328-a12640&campaign_id=47",
+  },
+  "tours-golan-heights-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgolan&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DGolan%2520Heights&campaign_id=108",
+  },
+  "tour-eilat-glass-bottom-boat-getyourguide@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Feilat-l2663%2Feilat-2-hour-glass-bottom-boat-tour-t373525%2F&campaign_id=108",
+  },
+  "tour-eilat-snorkeling-viator@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FEilat%2FSnorkeling-on-Coral-Reef-in-Eilat%2Fd23242-70978P8&campaign_id=47",
+  },
+  "tour-eilat-intro-dive-getyourguide@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Feilat-l2663%2Feilat-40-minute-introductory-scuba-dive-t226297%2F&campaign_id=108",
+  },
+  "tour-eilat-timna-jeep-viator@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FEilat%2FTimna-park-Jeep-tour-adventure%2Fd23242-104982P2&campaign_id=47",
+  },
+  "tour-eilat-red-canyon-jeep-viator@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FEilat%2FRed-canyon-jeep-tour-in-Eilat%2Fd23242-104982P4&campaign_id=47",
+  },
+  "tour-eilat-mountains-jeep-viator@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FEilat%2FJeep-tour-adventure-Eilat-mountains%2Fd23242-104982P1&campaign_id=47",
+  },
+  "tour-eilat-morning-jeep-viator@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FEilat%2FMorning-jeep-tour-in-Eilat-mountains%2Fd23242-104982P3&campaign_id=47",
+  },
+  "tour-eilat-night-jeep-getyourguide@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Feilat-l2663%2Feilat-summer-night-guided-tour-with-picnic-in-the-mountains-t388972%2F&campaign_id=108",
+  },
+  "tour-eilat-ebike-viator@tours-eilat-red-sea-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FEilat%2FDesert-Riders-Eilat%2Fd23242-339224P1&campaign_id=47",
+  },
+  "tours-eilat-red-sea-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FEilat%2Fd23242-ttd&campaign_id=47",
+  },
+  "tours-eilat-red-sea-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourseilat&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Feilat-l2663%2F&campaign_id=108",
   },
   "shabbat-israel-day-trips-gyg": { trackingUrl: "https://getyourguide.tpk.lv/oJlTYNyo" },
   "shabbat-israel-day-trips-viator": { trackingUrl: "https://viator.tpk.lv/b3HynOy7" },
