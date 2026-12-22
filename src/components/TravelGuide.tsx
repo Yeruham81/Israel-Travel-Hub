@@ -1021,222 +1021,236 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         )}
         <OnThisPage
           sections={
-            id === "shabbatIsrael"
+            id === "telAvivDayTrips"
               ? [
-                  ...guide.sections.map((section) => [section.id, section.title] as const),
-                  ["checklist", "Checklist"],
+                  ["at-a-glance", "Compare day trips"],
+                  ["jerusalem", "Jerusalem"],
+                  ["masada-dead-sea", "Masada & Dead Sea"],
+                  ["caesarea-haifa", "Caesarea & Haifa"],
+                  ["nazareth-galilee", "Nazareth & Galilee"],
+                  ["akko-rosh-hanikra", "Akko & Rosh Hanikra"],
+                  ["travel-options", "Travel options"],
+                  ["checklist", "Before you go"],
                   ["faq", "FAQ"],
                   ["contact", "Contact me"],
                 ]
-              : id === "telAvivJerusalem"
+              : id === "shabbatIsrael"
                 ? [
-                    ["at-a-glance", "Compare options"],
-                    ["train", "Train"],
-                    ["bus", "Bus 480 / 405"],
-                    ["arrival", "From the station"],
-                    ["tours", "Organised tours"],
-                    ["private-tour", "Taxi & private driver"],
-                    ["driving", "Rental car"],
-                    ["sights", "Main sights"],
-                    ["itinerary", "One-day itinerary"],
-                    ["shabbat", "Shabbat"],
+                    ...guide.sections.map((section) => [section.id, section.title] as const),
+                    ["checklist", "Checklist"],
                     ["faq", "FAQ"],
                     ["contact", "Contact me"],
                   ]
-                : id === "telAvivDeadSea"
+                : id === "telAvivJerusalem"
                   ? [
                       ["at-a-glance", "Compare options"],
-                      ["destinations", "Destinations & times"],
-                      ["bus", "Direct bus 421"],
-                      ["connections", "Connections"],
-                      ["private", "Taxi & driver"],
+                      ["train", "Train"],
+                      ["bus", "Bus 480 / 405"],
+                      ["arrival", "From the station"],
                       ["tours", "Organised tours"],
+                      ["private-tour", "Taxi & private driver"],
                       ["driving", "Rental car"],
-                      ["beach", "Beaches & attractions"],
+                      ["sights", "Main sights"],
+                      ["itinerary", "One-day itinerary"],
                       ["shabbat", "Shabbat"],
                       ["faq", "FAQ"],
                       ["contact", "Contact me"],
                     ]
-                  : id === "jerusalemDeadSea"
+                  : id === "telAvivDeadSea"
                     ? [
                         ["at-a-glance", "Compare options"],
                         ["destinations", "Destinations & times"],
-                        ["bus", "Bus 486 / 444"],
+                        ["bus", "Direct bus 421"],
+                        ["connections", "Connections"],
                         ["private", "Taxi & driver"],
                         ["tours", "Organised tours"],
                         ["driving", "Rental car"],
-                        ["beach", "Public beach"],
-                        ["journey-destinations", "Other stops"],
+                        ["beach", "Beaches & attractions"],
+                        ["shabbat", "Shabbat"],
+                        ["faq", "FAQ"],
                         ["contact", "Contact me"],
                       ]
-                    : isBethlehemJourney
+                    : id === "jerusalemDeadSea"
                       ? [
-                          ["entry-rules", "Area A & entry rules"],
-                          ["at-a-glance", "Compare travel options"],
-                          ...guide.sections
-                            .filter((section) => section.id !== "entry-rules")
-                            .map((section) => [section.id, section.title] as const),
-                          ["checklist", "Checklist"],
-                          ["faq", "FAQ"],
-                          ["contact", "Contact"],
-                          ["sources", "Sources"],
+                          ["at-a-glance", "Compare options"],
+                          ["destinations", "Destinations & times"],
+                          ["bus", "Bus 486 / 444"],
+                          ["private", "Taxi & driver"],
+                          ["tours", "Organised tours"],
+                          ["driving", "Rental car"],
+                          ["beach", "Public beach"],
+                          ["journey-destinations", "Other stops"],
+                          ["contact", "Contact me"],
                         ]
-                      : id === "shabbat"
+                      : isBethlehemJourney
                         ? [
-                            ["at-a-glance", "Compare options"],
-                            ["shabbat-hours", "Shabbat services"],
-                            ["weekend-711", "Free bus 711"],
-                            ["terminal-transfer", "Terminal shuttle"],
-                            ["taxis-transfers", "Taxis & transfers"],
-                            ["costs", "Shabbat taxi fares"],
-                            ["destinations", "Destinations"],
-                            ["restart", "When trains resume"],
+                            ["entry-rules", "Area A & entry rules"],
+                            ["at-a-glance", "Compare travel options"],
+                            ...guide.sections
+                              .filter((section) => section.id !== "entry-rules")
+                              .map((section) => [section.id, section.title] as const),
+                            ["checklist", "Checklist"],
                             ["faq", "FAQ"],
-                            ["contact", "Contact me"],
+                            ["contact", "Contact"],
+                            ["sources", "Sources"],
                           ]
-                        : id === "arrival"
+                        : id === "shabbat"
                           ? [
-                              ["at-a-glance", "Arrival steps"],
-                              ["before-you-fly", "Before flying"],
-                              ["arrival-terminal", "Terminal 3"],
-                              ["passport-control", "Passport control"],
-                              ["baggage", "Baggage claim"],
-                              ["customs", "Customs"],
-                              ["arrivals-hall", "Arrival hall"],
-                              ["leave-airport", "Transport"],
-                              ["arrival-timing", "Arrival timing"],
+                              ["at-a-glance", "Compare options"],
+                              ["shabbat-hours", "Shabbat services"],
+                              ["weekend-711", "Free bus 711"],
+                              ["terminal-transfer", "Terminal shuttle"],
+                              ["taxis-transfers", "Taxis & transfers"],
+                              ["costs", "Shabbat taxi fares"],
+                              ["destinations", "Destinations"],
+                              ["restart", "When trains resume"],
                               ["faq", "FAQ"],
                               ["contact", "Contact me"],
                             ]
-                          : id === "taxis"
+                          : id === "arrival"
                             ? [
-                                ["at-a-glance", "Booking methods"],
-                                ["recognize", "Licensed taxis"],
-                                ["booking", "How to book"],
-                                ["fares", "Taxi fares"],
-                                ["apps", "Taxi apps"],
-                                ["airport", "Taking a Taxi from Ben Gurion Airport"],
-                                ["holidays", "Shabbat & holidays"],
-                                ["intercity", "Long-distance taxis"],
+                                ["at-a-glance", "Arrival steps"],
+                                ["before-you-fly", "Before flying"],
+                                ["arrival-terminal", "Terminal 3"],
+                                ["passport-control", "Passport control"],
+                                ["baggage", "Baggage claim"],
+                                ["customs", "Customs"],
+                                ["arrivals-hall", "Arrival hall"],
+                                ["leave-airport", "Transport"],
+                                ["arrival-timing", "Arrival timing"],
                                 ["faq", "FAQ"],
                                 ["contact", "Contact me"],
                               ]
-                            : isTaxiFareGuide
+                            : id === "taxis"
                               ? [
-                                  ["at-a-glance", "Meter rates"],
-                                  ...guide.sections.map(
-                                    (section) => [section.id, section.title] as const,
-                                  ),
-                                  ["checklist", "Before you go"],
+                                  ["at-a-glance", "Booking methods"],
+                                  ["recognize", "Licensed taxis"],
+                                  ["booking", "How to book"],
+                                  ["fares", "Taxi fares"],
+                                  ["apps", "Taxi apps"],
+                                  ["airport", "Taking a Taxi from Ben Gurion Airport"],
+                                  ["holidays", "Shabbat & holidays"],
+                                  ["intercity", "Long-distance taxis"],
                                   ["faq", "FAQ"],
                                   ["contact", "Contact me"],
-                                  ["sources", "Sources"],
                                 ]
-                              : id === "esim"
+                              : isTaxiFareGuide
                                 ? [
+                                    ["at-a-glance", "Meter rates"],
                                     ...guide.sections.map(
                                       (section) => [section.id, section.title] as const,
                                     ),
-                                    ["checklist", "Checklist"],
+                                    ["checklist", "Before you go"],
                                     ["faq", "FAQ"],
                                     ["contact", "Contact me"],
+                                    ["sources", "Sources"],
                                   ]
-                                : id === "uber" || id === "sherut"
+                                : id === "esim"
                                   ? [
-                                      [
-                                        "at-a-glance",
-                                        id === "uber"
-                                          ? "Compare ride options"
-                                          : "Compare travel options",
-                                      ],
                                       ...guide.sections.map(
                                         (section) => [section.id, section.title] as const,
                                       ),
-                                      ["checklist", "Before you go"],
+                                      ["checklist", "Checklist"],
                                       ["faq", "FAQ"],
                                       ["contact", "Contact me"],
                                     ]
-                                  : id === "haifaTransport"
+                                  : id === "uber" || id === "sherut"
                                     ? [
-                                        ["at-a-glance", "Compare options"],
-                                        ["choose", "Getting around"],
-                                        ["paying", "Buses & tickets"],
-                                        ["metronit", "Metronit"],
-                                        ["carmelit", "Carmelit"],
-                                        ["rakavlit", "Cable cars"],
-                                        ["national-rail", "Rail stations"],
-                                        ["taxis", "Taxis & driving"],
-                                        ["shabbat", "Weekend travel"],
-                                        ["accessibility", "Practical tips"],
+                                        [
+                                          "at-a-glance",
+                                          id === "uber"
+                                            ? "Compare ride options"
+                                            : "Compare travel options",
+                                        ],
+                                        ...guide.sections.map(
+                                          (section) => [section.id, section.title] as const,
+                                        ),
+                                        ["checklist", "Before you go"],
+                                        ["faq", "FAQ"],
                                         ["contact", "Contact me"],
                                       ]
-                                    : id === "jerusalemTransport"
+                                    : id === "haifaTransport"
                                       ? [
                                           ["at-a-glance", "Compare options"],
                                           ["choose", "Getting around"],
                                           ["paying", "Buses & tickets"],
-                                          ["light-rail", "Light rail"],
+                                          ["metronit", "Metronit"],
+                                          ["carmelit", "Carmelit"],
+                                          ["rakavlit", "Cable cars"],
                                           ["national-rail", "Rail stations"],
-                                          ["taxis", "Taxis & transfers"],
-                                          ["bikes", "Cycling & driving"],
+                                          ["taxis", "Taxis & driving"],
                                           ["shabbat", "Weekend travel"],
                                           ["accessibility", "Practical tips"],
                                           ["contact", "Contact me"],
                                         ]
-                                      : id === "telAviv"
+                                      : id === "jerusalemTransport"
                                         ? [
                                             ["at-a-glance", "Compare options"],
                                             ["choose", "Getting around"],
                                             ["paying", "Buses & tickets"],
-                                            ["red-line", "Red Line"],
+                                            ["light-rail", "Light rail"],
                                             ["national-rail", "Rail stations"],
-                                            ["taxis", "Taxis & sherut"],
+                                            ["taxis", "Taxis & transfers"],
                                             ["bikes", "Cycling & driving"],
                                             ["shabbat", "Weekend travel"],
                                             ["accessibility", "Practical tips"],
                                             ["contact", "Contact me"],
                                           ]
-                                        : id === "israel"
+                                        : id === "telAviv"
                                           ? [
-                                              ["at-a-glance", "Choosing transport"],
-                                              ["public-transport", "Public transport"],
-                                              ["paying", "Tickets & payment"],
-                                              ["taxis-and-sherut", "Taxis & transfers"],
-                                              ["destinations", "Cities & regions"],
-                                              ["rental-car", "Car rental & day trips"],
-                                              ["weekends", "Shabbat & travel tips"],
+                                              ["at-a-glance", "Compare options"],
+                                              ["choose", "Getting around"],
+                                              ["paying", "Buses & tickets"],
+                                              ["red-line", "Red Line"],
+                                              ["national-rail", "Rail stations"],
+                                              ["taxis", "Taxis & sherut"],
+                                              ["bikes", "Cycling & driving"],
+                                              ["shabbat", "Weekend travel"],
+                                              ["accessibility", "Practical tips"],
                                               ["contact", "Contact me"],
                                             ]
-                                          : id === "airportTaxis"
+                                          : id === "israel"
                                             ? [
-                                                ["at-a-glance", "Pickup points"],
-                                                ["steps", "How to book"],
-                                                ["terminal3", "Terminal 3"],
-                                                ["terminal1", "Terminal 1"],
-                                                ["scheduled", "Advance booking"],
-                                                ["fares", "Taxi fares"],
-                                                ["weekend", "Shabbat & holidays"],
-                                                ["destinations", "Popular destinations"],
-                                                ["faq", "FAQ"],
+                                                ["at-a-glance", "Choosing transport"],
+                                                ["public-transport", "Public transport"],
+                                                ["paying", "Tickets & payment"],
+                                                ["taxis-and-sherut", "Taxis & transfers"],
+                                                ["destinations", "Cities & regions"],
+                                                ["rental-car", "Car rental & day trips"],
+                                                ["weekends", "Shabbat & travel tips"],
                                                 ["contact", "Contact me"],
                                               ]
-                                            : [
-                                                ["at-a-glance", "At a glance"],
-                                                ...guide.sections.map(
-                                                  (section) => [section.id, section.title] as const,
-                                                ),
-                                                ["checklist", "Checklist"],
-                                                ["faq", "FAQ"],
-                                                ...(isTransportOverview
-                                                  ? ([
-                                                      ["contact", "Contact me"],
-                                                      ["sources", "Sources"],
-                                                    ] as const)
-                                                  : ([
-                                                      ["sources", "Sources"],
-                                                      ["contact", "Contact me"],
-                                                    ] as const)),
-                                              ]
+                                            : id === "airportTaxis"
+                                              ? [
+                                                  ["at-a-glance", "Pickup points"],
+                                                  ["steps", "How to book"],
+                                                  ["terminal3", "Terminal 3"],
+                                                  ["terminal1", "Terminal 1"],
+                                                  ["scheduled", "Advance booking"],
+                                                  ["fares", "Taxi fares"],
+                                                  ["weekend", "Shabbat & holidays"],
+                                                  ["destinations", "Popular destinations"],
+                                                  ["faq", "FAQ"],
+                                                  ["contact", "Contact me"],
+                                                ]
+                                              : [
+                                                  ["at-a-glance", "At a glance"],
+                                                  ...guide.sections.map(
+                                                    (section) =>
+                                                      [section.id, section.title] as const,
+                                                  ),
+                                                  ["checklist", "Checklist"],
+                                                  ["faq", "FAQ"],
+                                                  ...(isTransportOverview
+                                                    ? ([
+                                                        ["contact", "Contact me"],
+                                                        ["sources", "Sources"],
+                                                      ] as const)
+                                                    : ([
+                                                        ["sources", "Sources"],
+                                                        ["contact", "Contact me"],
+                                                      ] as const)),
+                                                ]
           }
           compactLabels={
             id === "taxis"

@@ -116,8 +116,8 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
           "Visit the fortress, desert nature reserve and Dead Sea on a full-day excursion.",
         platform: "GetYourGuide",
         duration: "11 hrs",
-        image: "/images/day-trips/tel-aviv/masada.webp",
-        alt: "Masada above the Judean Desert",
+        image: "/images/stage5-responsive/ein-gedi-waterfall-70d0d86cba-755.webp",
+        alt: "Waterfall at Ein Gedi Nature Reserve",
         rating: {
           value: 4.7,
           count: 117,
@@ -175,8 +175,8 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
         description: "See Caesarea, Haifa and Akko on a broader coastal itinerary.",
         platform: "GetYourGuide",
         duration: "10 hrs",
-        image: "/images/day-trips/tel-aviv/caesarea.webp",
-        alt: "Ancient Caesarea",
+        image: "/images/stage5-responsive/caesarea-theatre-4a96b0dba4-768.webp",
+        alt: "Roman theater at Caesarea",
         rating: {
           value: 4.3,
           count: 761,
@@ -211,9 +211,9 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
       },
       {
         id: "daytrip-tlv-coast-private",
-        title: "Private Caesarea & Northern Coast Tour",
+        title: "Private Caesarea & Haifa Tour",
         description:
-          "Private coastal sightseeing with Caesarea and other stops according to the tour itinerary.",
+          "Private guided visit to Caesarea, Haifa and the Bahá’í Gardens with hotel pickup and return.",
         platform: "Viator",
         duration: "6–7 hrs",
         image: "/images/attractions/haifa-coast.webp",
@@ -334,8 +334,8 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
         description: "Visit historic Acre and Rosh Hanikra as part of a full northern coast tour.",
         platform: "Viator",
         duration: "10 hrs",
-        image: "/images/day-trips/tel-aviv/rosh.webp",
-        alt: "White cliffs at Rosh Hanikra",
+        image: "/images/attractions/rosh-hanikra-blue-grotto.webp",
+        alt: "Blue sea grotto at Rosh Hanikra",
         rating: {
           value: 4.4,
           count: 409,
