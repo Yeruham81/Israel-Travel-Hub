@@ -3,6 +3,7 @@ import { BookOpen, CalendarDays, Compass, Lightbulb, MapPin, Sun, TrainFront } f
 import { IconTripPlanningLinks } from "@/components/IconTripPlanningLinks";
 import { FaqList, HubHeader, OnThisPage } from "@/components/Guide";
 import { GuideHeroMedia } from "@/components/GuideHeroMedia";
+import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { HomeContactForm } from "@/components/HomeContactForm";
 import { TourCategoryExplorer, TourCruiseCallout } from "@/components/TourDiscovery";
 import { TourPhotoCredits } from "@/components/TourCategoryPage";
@@ -13,6 +14,7 @@ import {
   tourPhotos,
   toursHubFaqs,
   toursHubHero,
+  toursHubPrivatePhoto,
   toursHubRecommendedIds,
   toursHubTitle,
 } from "@/data/tours";
@@ -22,13 +24,14 @@ import { travelGuidePaths } from "@/data/travel-guide-paths";
 import { filterTours, isOwnerTour, offersForTour } from "@/lib/tours";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import { relFor } from "@/lib/outbound";
+import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 
 const pageId = "tours-hub";
 const sections = [
   ["tour-categories", "Destinations"],
   ["recommended-tours", "Recommended Tours"],
+  ["browse-tours", "Explore More Tours"],
   ["departure-cities", "Departure Cities"],
-  ["tour-interests", "Tour Interests"],
   ["tour-types", "Tour Types"],
   ["my-private-days", "Private Day Trips"],
   ["shore-excursions", "Shore Excursions"],
@@ -114,38 +117,14 @@ const departureCities: readonly {
   { id: "eilat", name: "Eilat", categories: ["eilat-red-sea"] },
 ];
 
-const interests = [
-  {
-    title: "History & Archaeology",
-    text: "Explore ancient cities, fortresses and historic harbours.",
-    categories: ["jerusalem", "masada-dead-sea", "northern-coast"],
-  },
-  {
-    title: "Christian Heritage",
-    text: "Follow biblical stories from Jerusalem and Bethlehem to Nazareth and the Sea of Galilee.",
-    categories: ["bethlehem-jericho", "nazareth-galilee", "jerusalem"],
-  },
-  {
-    title: "Culture & Local Food",
-    text: "Discover market tastings, culinary traditions, street art and urban neighbourhoods.",
-    categories: ["food-markets", "tel-aviv-jaffa"],
-  },
-  {
-    title: "Nature & Outdoor Adventures",
-    text: "Choose crater safaris, scenic viewpoints and guided walks in the open air.",
-    categories: ["negev-ramon", "golan-heights"],
-  },
-  {
-    title: "Beaches & Relaxation",
-    text: "Float in the Dead Sea or enjoy the Red Sea's coastline, cruises and coral reefs.",
-    categories: ["masada-dead-sea", "eilat-red-sea"],
-  },
-  {
-    title: "Family Experiences",
-    text: "Consider a shorter city walk, a boat outing or a flexible private route. Check age, accessibility and activity requirements.",
-    categories: ["tel-aviv-jaffa", "eilat-red-sea"],
-  },
-] satisfies { title: string; text: string; categories: TourCategoryId[] }[];
+// Only link to guides once their routes have joined the published guide registry.
+const dayTripGuides = [
+  { path: "/travel-blog/day-trips-from-tel-aviv/", title: "5 Best Day Trips from Tel Aviv" },
+  { path: "/travel-blog/day-trips-from-jerusalem/", title: "5 Best Day Trips from Jerusalem" },
+].flatMap(({ path, title }) => {
+  const to = Object.values(travelGuidePaths).find((candidate) => candidate === path);
+  return to ? [{ to, title }] : [];
+});
 
 const formats = [
   [
@@ -247,6 +226,49 @@ function Tours() {
         </section>
 
         <section
+          id="browse-tours"
+          aria-labelledby="browse-tours-h"
+          className="mt-9 scroll-mt-24 rounded-xl border bg-card p-4 sm:p-5"
+        >
+          <h2 id="browse-tours-h" className="text-xl font-semibold">
+            Explore More Tours Across Israel
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Search either booking platform for additional experiences, dates and departure
+            locations.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {[
+              ["tours-hub-search-viator", "Viator"],
+              ["tours-hub-search-gyg", "GetYourGuide"],
+            ].map(([key, provider]) => {
+              const href = affiliateConfig[key!]?.trackingUrl;
+              if (!href) return null;
+              return (
+                <a
+                  key={key}
+                  href={href}
+                  target="_blank"
+                  rel={relFor(true)}
+                  className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                  onClick={() =>
+                    recordAffiliateTourClick({
+                      pageId,
+                      productId: "israel-tour-search",
+                      offerId: key!,
+                      provider: provider!,
+                      linkUrl: href,
+                    })
+                  }
+                >
+                  Browse Israel Tours on {provider}
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        <section
           id="departure-cities"
           aria-labelledby="departure-cities-h"
           className="mt-10 scroll-mt-24"
@@ -287,50 +309,19 @@ function Tours() {
               );
             })}
           </ul>
-        </section>
-
-        <section
-          id="tour-interests"
-          aria-labelledby="tour-interests-h"
-          className="mt-10 scroll-mt-24"
-        >
-          <h2 id="tour-interests-h" className="text-2xl font-semibold">
-            Find the Right Tour for You
-          </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {interests.map((interest) => (
-              <article key={interest.title} className="rounded-xl border bg-card p-4">
-                <h3 className="text-base font-semibold">{interest.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {interest.text}
-                </p>
-                <ul className="mt-3 space-y-1.5 text-sm">
-                  {interest.categories.map((id) => (
-                    <li key={id}>
-                      <CategoryLink id={id} />
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <p className="mt-4 text-sm leading-relaxed">
-            For more focused itineraries, explore my{" "}
-            <Link
-              to={travelGuidePaths.christianTours}
-              className="text-primary underline underline-offset-4"
-            >
-              Christian tours guide
-            </Link>{" "}
-            or{" "}
-            <Link
-              to={travelGuidePaths.seniorTours}
-              className="text-primary underline underline-offset-4"
-            >
-              Israel tours for seniors
-            </Link>
-            .
-          </p>
+          {dayTripGuides.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm leading-relaxed">
+              {dayTripGuides.map((guide) => (
+                <Link
+                  key={guide.to}
+                  to={guide.to}
+                  className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  {guide.title}
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
 
         <section id="tour-types" aria-labelledby="tour-types-h" className="mt-10 scroll-mt-24">
@@ -361,6 +352,23 @@ function Tours() {
               </tbody>
             </table>
           </div>
+          <p className="mt-4 text-sm leading-relaxed">
+            For more focused itineraries, explore my{" "}
+            <Link
+              to={travelGuidePaths.christianTours}
+              className="text-primary underline underline-offset-4"
+            >
+              Christian tours guide
+            </Link>{" "}
+            or{" "}
+            <Link
+              to={travelGuidePaths.seniorTours}
+              className="text-primary underline underline-offset-4"
+            >
+              Israel tours for seniors
+            </Link>
+            .
+          </p>
         </section>
 
         <section
@@ -369,67 +377,38 @@ function Tours() {
           data-section="moshe-private-tours"
           className="mt-10 scroll-mt-24 rounded-2xl border bg-card p-5 sm:p-6"
         >
-          <h2 id="my-private-days-h" className="text-2xl font-semibold">
-            My Private Day Trips in Israel
-          </h2>
-          <p className="mt-3 max-w-3xl leading-relaxed">
-            I arrange private car and driver services around your travel plans, from Jerusalem and
-            the Dead Sea to the Galilee and Mediterranean coast. Choose your pickup location,
-            preferred stops and pace. I can also arrange licensed guiding separately upon request.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Send me your travel date, departure point, destinations and number of passengers for a
-            personalized itinerary and quote.
-          </p>
-          <a href="#contact" className="btn btn-primary mt-4 inline-flex">
-            Request a Quote
-          </a>
-        </section>
-
-        <TourCruiseCallout />
-
-        <section
-          id="browse-tours"
-          aria-labelledby="browse-tours-h"
-          className="mt-9 rounded-xl border bg-card p-4 sm:p-5"
-        >
-          <h2 id="browse-tours-h" className="text-xl font-semibold">
-            Explore More Tours Across Israel
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Search either booking platform for additional experiences, dates and departure
-            locations.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {[
-              ["tours-hub-search-viator", "Viator"],
-              ["tours-hub-search-gyg", "GetYourGuide"],
-            ].map(([key, provider]) => {
-              const href = affiliateConfig[key!]?.trackingUrl;
-              if (!href) return null;
-              return (
-                <a
-                  key={key}
-                  href={href}
-                  target="_blank"
-                  rel={relFor(true)}
-                  className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
-                  onClick={() =>
-                    recordAffiliateTourClick({
-                      pageId,
-                      productId: "israel-tour-search",
-                      offerId: key!,
-                      provider: provider!,
-                      linkUrl: href,
-                    })
-                  }
-                >
-                  Browse Israel Tours on {provider}
-                </a>
-              );
-            })}
+          <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:gap-7">
+            <div>
+              <h2 id="my-private-days-h" className="text-2xl font-semibold">
+                My Private Day Trips in Israel
+              </h2>
+              <p className="mt-3 leading-relaxed">
+                Explore Israel in a private car with your own driver, flexible pickup, personalized
+                stops and the freedom to travel at your own pace.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Tell me which places you would like to visit, and I'll help plan a day tailored to
+                you.
+              </p>
+              <a href="#contact" className="btn btn-primary mt-4 inline-flex">
+                Request a Quote
+              </a>
+            </div>
+            <HeavyResponsiveImage
+              src={toursHubPrivatePhoto.src}
+              srcSet={sharedCardSrcSet(toursHubPrivatePhoto.src)}
+              sizes="auto, (min-width: 1024px) 375px, (min-width: 768px) 40vw, calc(100vw - 74px)"
+              alt={toursHubPrivatePhoto.alt}
+              width={1152}
+              height={726}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[8/5] w-full rounded-xl object-cover"
+            />
           </div>
         </section>
+
+        <TourCruiseCallout hub />
 
         <section id="booking-tips" aria-labelledby="booking-tips-h" className="mt-10 scroll-mt-24">
           <h2 id="booking-tips-h" className="text-2xl font-semibold">
@@ -540,6 +519,7 @@ function Tours() {
         <TourPhotoCredits
           photos={[
             toursHubHero,
+            toursHubPrivatePhoto,
             ...tourCategories.map((category) => category.photo),
             ...recommendedTours.map((tour) => tourPhotos[tour.id]!),
           ]}

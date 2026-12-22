@@ -165,7 +165,7 @@ export function MoreTourCategories({ currentId }: { currentId: TourCategoryId })
   );
 }
 
-export function TourCruiseCallout() {
+export function TourCruiseCallout({ hub = false }: { hub?: boolean } = {}) {
   return (
     <section
       id="shore-excursions"
@@ -176,11 +176,14 @@ export function TourCruiseCallout() {
         <Anchor aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
           <h2 id="cruise-h" className="text-lg font-semibold sm:text-xl">
-            Shore excursions from Haifa and Ashdod
+            {hub
+              ? "Traveling to Israel on a Cruise Ship?"
+              : "Shore Excursions from Haifa and Ashdod"}
           </h2>
           <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Explore dedicated shore excursions from Haifa and Ashdod. Confirm port pickup and return
-            arrangements for your ship's schedule before booking.
+            {hub
+              ? "Discover a variety of shore excursions to Israel's landmarks, historic cities and natural attractions from the ports of Haifa and Ashdod."
+              : "Explore dedicated shore excursions from Haifa and Ashdod. Confirm port pickup and return arrangements for your ship's schedule before booking."}
           </p>
           <nav
             aria-label="Shore excursions by port"

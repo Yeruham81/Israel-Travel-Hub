@@ -30,6 +30,7 @@ import {
   tourCategoryPaths,
   tourPhotos,
   toursHubHero,
+  toursHubPrivatePhoto,
   toursHubRecommendedIds,
 } from "@/data/tours";
 import { repeatedPhotos } from "@/lib/photo-uniqueness";
@@ -311,6 +312,10 @@ describe("tours hub and SEO category pages", () => {
       "#contact",
     );
     expect(privateTrips.querySelector('a[href*="private-driver-in-israel"]')).toBeNull();
+    const privateImage = within(privateTrips).getByRole("img", { name: toursHubPrivatePhoto.alt });
+    expect(privateImage).toHaveAttribute("loading", "lazy");
+    expect(privateImage).toHaveAttribute("srcset");
+    expect(privateTrips).not.toHaveTextContent(/licensed guiding separately upon request/i);
     expect(document.getElementById("contact")).toContainElement(
       screen.getByRole("form", { name: "Guide contact message" }),
     );
@@ -355,7 +360,43 @@ describe("tours hub and SEO category pages", () => {
       ),
     ).toBe(true);
     const cities = screen.getByRole("region", { name: "Day Trips by Departure City" });
-    for (const link of cities.querySelectorAll<HTMLAnchorElement>("a")) {
+    const browse = screen.getByRole("region", { name: "Explore More Tours Across Israel" });
+    expect(
+      selected.compareDocumentPosition(browse) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(browse.compareDocumentPosition(cities) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Find the Right Tour for You" })).toBeNull();
+    expect(document.getElementById("tour-interests")).toBeNull();
+    expect(jumpLinks.querySelector('a[href="#tour-interests"]')).toBeNull();
+    const compare = screen.getByRole("region", { name: "Compare Tour Types" });
+    const compareTable = within(compare).getByRole("table");
+    for (const [name, path] of [
+      ["Christian tours guide", travelGuidePaths.christianTours],
+      ["Israel tours for seniors", travelGuidePaths.seniorTours],
+    ] as const) {
+      const link = within(compare).getByRole("link", { name });
+      expect(link).toHaveAttribute("href", path);
+      expect(
+        compareTable.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+    for (const [name, path] of [
+      ["5 Best Day Trips from Tel Aviv", "/travel-blog/day-trips-from-tel-aviv/"],
+      ["5 Best Day Trips from Jerusalem", "/travel-blog/day-trips-from-jerusalem/"],
+    ] as [string, string][]) {
+      const link = within(cities).queryByRole("link", { name });
+      if (Object.values(travelGuidePaths).some((candidate) => candidate === path)) {
+        expect(link).toHaveAttribute("href", path);
+        expect(router.matchRoutes(path).at(-1)?.routeId.replace(/\/$/, "")).toBe(
+          path.replace(/\/$/, ""),
+        );
+      } else {
+        expect(link).toBeNull();
+      }
+    }
+    const cityCategoryLinks = cities.querySelectorAll<HTMLAnchorElement>("ul a");
+    expect(cityCategoryLinks.length).toBeGreaterThan(0);
+    for (const link of cityCategoryLinks) {
       const url = new URL(link.href);
       const category = tourCategories.find((item) => tourCategoryPaths[item.id] === url.pathname)!;
       expect(category).toBeDefined();
@@ -415,7 +456,8 @@ describe("tours hub and SEO category pages", () => {
         href.replace(/\/$/, ""),
       );
     }
-    const cruise = screen.getByRole("region", { name: "Shore Excursions from Haifa and Ashdod" });
+    const cruise = screen.getByRole("region", { name: "Traveling to Israel on a Cruise Ship?" });
+    expect(cruise).not.toHaveTextContent(/confirm port pickup/i);
     expect(within(cruise).queryAllByRole("img")).toHaveLength(0);
     expect(
       within(cruise)

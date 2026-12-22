@@ -1858,8 +1858,9 @@ export function getTourCategory(id: TourCategoryId) {
 export function tourReadingGuides(id: TourCategoryId) {
   return getTourCategory(id).reading.map((key) => reading[key]);
 }
-// A dedicated hub cover, distinct from the ten destination covers. Reuse its licensed local variants.
-export const toursHubHero = tourPhotos["my-masada-jerusalem"]!;
+// A scenic hub cover distinct from the ten destination covers, with local responsive variants.
+export const toursHubHero = tourPhotos["ramon-twilight-stars"]!;
+export const toursHubPrivatePhoto = tourPhotos["ramon-day-tel-aviv"]!;
 export const toursHubRecommendedIds = [
   "jerusalem-old-city-walk",
   "masada-dead-sea-tel-aviv",
