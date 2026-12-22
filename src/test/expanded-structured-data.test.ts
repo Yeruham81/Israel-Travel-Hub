@@ -90,6 +90,29 @@ describe("expanded structured data", () => {
     expect(new Set(northern.map((place) => place["@id"])).size).toBe(northern.length);
   });
 
+  it("maps all five Tel Aviv day-trip routes to existing tourism entities", () => {
+    const getPlaces = (path: string) => tourismEntities(CANONICAL_ORIGIN + path, CANONICAL_ORIGIN);
+    const dayTrips = getPlaces("/travel-blog/day-trips-from-tel-aviv/");
+    expect(dayTrips.map((place) => place.name)).toEqual(
+      expect.arrayContaining([
+        "Tel Aviv",
+        "Jerusalem",
+        "Masada",
+        "Dead Sea",
+        "Caesarea",
+        "Haifa",
+        "Nazareth",
+        "Sea of Galilee",
+        "Old Akko (Acre)",
+        "Rosh Hanikra",
+      ]),
+    );
+    expect(new Set(dayTrips.map((place) => place["@id"])).size).toBe(dayTrips.length);
+    for (const slug of ["masada", "caesarea", "sea-of-galilee", "akko-acre", "rosh-hanikra"]) {
+      expect(dayTrips).toContainEqual(getPlaces("/attractions/" + slug + "/")[0]);
+    }
+  });
+
   it("normalizes Article topics and links to the described place", () => {
     const url = CANONICAL_ORIGIN + "/attractions/masada/";
     const article = JSON.parse(
