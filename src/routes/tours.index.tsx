@@ -211,7 +211,7 @@ function Tours() {
           { name: "Tours & day trips", to: "/tours/" },
         ]}
         title={toursHubTitle}
-        intro="Discover Israel through guided city walks, full-day excursions, private journeys, food tastings and outdoor adventures. Explore historic Jerusalem, the Dead Sea, the Mediterranean coast, the Galilee and the southern deserts. Compare tours by departure city, duration, price and traveler reviews to find the right experience for your trip."
+        intro="Explore Israel on guided city walks, day trips, food tours and outdoor adventures. Compare destinations, departure cities, prices and reviews."
         imageLayout="guide"
         image={<GuideHeroMedia src={toursHubHero.src} alt={toursHubHero.alt} compact />}
       />
@@ -228,8 +228,9 @@ function Tours() {
             Recommended Tours in Israel
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-            Start with these well-reviewed experiences, from a short guided walk to a full-day
-            excursion and a private desert adventure.
+            Explore historic Jerusalem, the Dead Sea, the Mediterranean coast, the Galilee and the
+            southern desert. Compare these well-reviewed tours by duration, departure city, price
+            and traveler reviews.
           </p>
           <ul
             aria-label="Recommended tours"
