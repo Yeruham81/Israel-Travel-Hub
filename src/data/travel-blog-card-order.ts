@@ -8,6 +8,7 @@ export const travelBlogCardOrder = [
   "israel-itinerary-5",
   "israel-itinerary-7",
   "israel-itinerary-10",
+  "telAvivDayTrips",
   "calendar",
   "shabbatIsrael",
   "esim",

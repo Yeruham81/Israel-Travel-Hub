@@ -6001,6 +6001,81 @@ export const AIRALO_MENA_AFFILIATE_URL =
   "https://tp.media/r?marker=622032&trs=406243&p=8310&u=https%3A%2F%2Fwww.airalo.com%2Fmiddle-east-and-north-africa-esim%2Fmena-30days-5gb&campaign_id=541";
 
 export const affiliateConfig: Record<string, { trackingUrl: string } | undefined> = {
+  "daytrip-tlv-jerusalem-classic": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FOld-and-New-Jerusalem-Day-Trip-from-Tel-Aviv%2Fd920-5209TEL211&campaign_id=47",
+  },
+  "daytrip-tlv-jerusalem-old-city": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fjerusalem-guided-day-tour-from-tel-aviv-t148005%2F&campaign_id=108",
+  },
+  "daytrip-tlv-jerusalem-zion": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FJerusalem-Old-City-and-Mount-Zion-from-Tel-Aviv%2Fd920-5209P124&campaign_id=47",
+  },
+  "daytrip-tlv-masada-classic": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fmasada-the-dead-sea-full-day-tour-from-tel-aviv-t21580%2F&campaign_id=108",
+  },
+  "daytrip-tlv-masada-ein-gedi": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fmasada-ein-gedi-and-dead-sea-day-trip-from-tel-aviv-t195356%2F&campaign_id=108",
+  },
+  "daytrip-tlv-masada-sunrise": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FMasada-Sunrise-Ein-Gedi-Dead-Sea%2Fd920-26254P4&campaign_id=47",
+  },
+  "daytrip-tlv-coast-highlights": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fisrael-s-mediterranean-coast-full-day-tour-from-tel-aviv-t22120%2F&campaign_id=108",
+  },
+  "daytrip-tlv-coast-small-group": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaesarea-Haifa-and-Acre-Tiny-group-from-Tel-aviv%2Fd920-58143P8&campaign_id=47",
+  },
+  "daytrip-tlv-coast-private": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCoastline-tour-to-Caesarea-and-Zikhron-Yaakov%2Fd920-30489P17&campaign_id=47",
+  },
+  "daytrip-tlv-galilee-guided": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fjerusalem-nazareth-tiberias-and-sea-of-galilee-tour-t21581%2F&campaign_id=108",
+  },
+  "daytrip-tlv-galilee-lakeside": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FHighlights-Around-the-Sea-of-Galilee-Tour%2Fd920-26254P72&campaign_id=47",
+  },
+  "daytrip-tlv-galilee-private": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FPrivate-Tour-Nazareth-Tiberias-and-Sea-of-Galilee-Day-Trip-from-Tel-Aviv%2Fd920-5209PRVNAZAT&campaign_id=47",
+  },
+  "daytrip-tlv-acre-coast": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaeserea-Rosh-Hanikra-and-Acre-Day-Trip-from-Tel-Aviv%2Fd920-5209CAESER&campaign_id=47",
+  },
+  "daytrip-tlv-acre-private": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FTo-the-North-of-Israel-Haifa-Acre-and-Rosh-Ha-Nikra-Private-Tour%2Fd920-30489P16&campaign_id=47",
+  },
+  "daytrip-tlv-acre-private-full": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FHaifa%2FCaesarea-Haifa-Akko-and-Rosh-Hanikra-Private-Tour-from-Tel-Aviv%2Fd4472-368992P3&campaign_id=47",
+  },
+  "daytrip-tlv-jerusalem-search-viator": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DJerusalem%2520from%2520Tel%2520Aviv&campaign_id=47",
+  },
+  "daytrip-tlv-jerusalem-search-gyg": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DJerusalem%2520from%2520Tel%2520Aviv&campaign_id=108",
+  },
+  "daytrip-tlv-masada-dead-sea-search-viator": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DMasada%2520and%2520the%2520Dead%2520Sea%2520from%2520Tel%2520Aviv&campaign_id=47",
+  },
+  "daytrip-tlv-masada-dead-sea-search-gyg": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DMasada%2520and%2520the%2520Dead%2520Sea%2520from%2520Tel%2520Aviv&campaign_id=108",
+  },
+  "daytrip-tlv-caesarea-haifa-search-viator": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DCaesarea%2520and%2520Haifa%2520from%2520Tel%2520Aviv&campaign_id=47",
+  },
+  "daytrip-tlv-caesarea-haifa-search-gyg": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DCaesarea%2520and%2520Haifa%2520from%2520Tel%2520Aviv&campaign_id=108",
+  },
+  "daytrip-tlv-nazareth-galilee-search-viator": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DNazareth%2520and%2520the%2520Sea%2520of%2520Galilee%2520from%2520Tel%2520Aviv&campaign_id=47",
+  },
+  "daytrip-tlv-nazareth-galilee-search-gyg": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DNazareth%2520and%2520the%2520Sea%2520of%2520Galilee%2520from%2520Tel%2520Aviv&campaign_id=108",
+  },
+  "daytrip-tlv-akko-rosh-hanikra-search-viator": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DAkko%2520and%2520Rosh%2520Hanikra%2520from%2520Tel%2520Aviv&campaign_id=47",
+  },
+  "daytrip-tlv-akko-rosh-hanikra-search-gyg": {
+    trackingUrl: "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DAkko%2520and%2520Rosh%2520Hanikra%2520from%2520Tel%2520Aviv&campaign_id=108",
+  },
   "tour-nazareth-galilee-tel-aviv-getyourguide@tours-nazareth-galilee-v2": {
     trackingUrl:
       "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fjerusalem-nazareth-tiberias-and-sea-of-galilee-tour-t21581%2F&campaign_id=108",

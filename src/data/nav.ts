@@ -297,6 +297,7 @@ export const allNavGroups: NavGroup[] = [
           { label: "Israel in 5 days", to: "/travel-blog/israel-itinerary-5-days/" },
           { label: "Israel in 7 days", to: "/travel-blog/israel-itinerary-7-days/" },
           { label: "Israel in 10 days", to: "/travel-blog/israel-itinerary-10-days/" },
+          { label: "Day trips from Tel Aviv", to: travelGuidePaths.telAvivDayTrips },
         ],
       },
       {

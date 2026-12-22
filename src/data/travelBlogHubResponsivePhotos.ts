@@ -80,6 +80,7 @@ import photo75 from "@/assets/home/road-trip.webp";
 
 import telAvivJerusalemHero from "@/assets/guides/tel-aviv-jerusalem-road-sign.webp";
 export const travelBlogHubImageSets: Record<string, string> = {
+  "/images/day-trips/tel-aviv/hero.webp": "/images/day-trips/tel-aviv/hero-384.webp 384w, /images/day-trips/tel-aviv/hero-640.webp 640w, /images/day-trips/tel-aviv/hero.webp 1200w",
   [telAvivJerusalemHero]: ["/images/tel-aviv-jerusalem/road-sign-384.webp 384w", "/images/tel-aviv-jerusalem/road-sign-768.webp 768w", telAvivJerusalemHero + " 1200w"].join(", "),
   ["/images/shabbat-in-israel/mahane-yehuda-shabbat.webp"]: "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w",
   ["/images/eilat-stays/marina-overview.webp"]: [photo0 + " 420w", "/images/eilat-stays/marina-overview.webp" + " 755w"].join(", "),

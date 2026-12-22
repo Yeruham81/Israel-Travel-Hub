@@ -5,10 +5,10 @@ import { travelGuidePaths } from "@/data/registry";
 import { guideHeroPhotoForPath } from "@/lib/guide-hero-photos";
 import { uniqueGuideCardPhotos } from "@/lib/guide-card-photos";
 
-const retired = ["/travel-blog/day-trips-from-jerusalem/", "/travel-blog/day-trips-from-tel-aviv/"];
+const retired = ["/travel-blog/day-trips-from-jerusalem/"];
 
 describe("guide cards always use the destination hero image", () => {
-  it("removes the two retired day-trip guides and their route declarations", () => {
+  it("restores the Tel Aviv guide while keeping the retired Jerusalem guide absent", () => {
     for (const route of retired) {
       expect(guideDirectory.some((g) => String(g.to) === route)).toBe(false);
       expect(Object.values(travelGuidePaths).includes(route as never)).toBe(false);
@@ -17,7 +17,9 @@ describe("guide cards always use the destination hero image", () => {
       ).toBe(false);
     }
     expect("jerusalemDayTrips" in travelGuides).toBe(false);
-    expect("telAvivDayTrips" in travelGuides).toBe(false);
+    expect("telAvivDayTrips" in travelGuides).toBe(true);
+    expect(guideDirectory.some((g) => String(g.to) === "/travel-blog/day-trips-from-tel-aviv/")).toBe(true);
+    expect(existsSync("src/routes/travel-blog.day-trips-from-tel-aviv.tsx")).toBe(true);
   });
 
   it("never substitutes section images for the primary cover in a guide card", () => {
