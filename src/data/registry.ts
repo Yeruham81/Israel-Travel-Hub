@@ -4324,32 +4324,32 @@ export const tourBookingOffers: TourBookingOffer[] = (
     [
       "masada-private-jerusalem",
       "viator",
-      desertToursListings["masada-private-jerusalem"].sourceUrl,
+      "https://www.viator.com/tours/Jerusalem/Private-Tour-Masada-and-Dead-Sea-Day-Trip-from-Jerusalem/d921-5209PRTMASDAJ",
     ],
     [
       "masada-bedouin-small-group",
       "viator",
-      desertToursListings["masada-bedouin-small-group"].sourceUrl,
+      "https://www.viator.com/tours/Tel-Aviv/Masada-Dead-Sea-and-Bedouin-hospitality-Tiny-group-from-Jerusalem/d920-58143P19",
     ],
     [
       "jericho-jordan-dead-sea-tel-aviv",
       "viator",
-      desertToursListings["jericho-jordan-dead-sea-tel-aviv"].sourceUrl,
+      "https://www.viator.com/tours/Tel-Aviv/Jericho-the-Jordan-river-and-the-Dead-Sea-from-Tel-Aviv/d920-5209P98",
     ],
     [
       "bethlehem-dead-sea-jerusalem",
       "viator",
-      desertToursListings["bethlehem-dead-sea-jerusalem"].sourceUrl,
+      "https://www.viator.com/tours/Jerusalem/Bethlehem-and-Dead-Sea-Full-Day-Tour/d921-115730P3",
     ],
     [
       "jerusalem-bethlehem-jerusalem",
       "getyourguide",
-      desertToursListings["jerusalem-bethlehem-jerusalem"].sourceUrl,
+      "https://www.getyourguide.com/jerusalem-l97/full-day-tour-of-the-holy-land-from-jerusalem-t22125/",
     ],
     [
       "jerusalem-bethlehem-dead-sea-tel-aviv",
       "viator",
-      desertToursListings["jerusalem-bethlehem-dead-sea-tel-aviv"].sourceUrl,
+      "https://www.viator.com/tours/Tel-Aviv/Jerusalem-Dead-Sea-and-Bethlehem-from-Tel-Aviv/d920-26254P11",
     ],
     [
       "nazareth-galilee-tel-aviv",
