@@ -294,7 +294,7 @@ export function TourCategoryPage({
             />
           }
         >
-          <p className="eyebrow">
+          <p className={isCityTemplate ? "eyebrow hidden" : "eyebrow"}>
             {id === "jerusalem"
               ? "Guided walks, small groups & private experiences"
               : id === "tel-aviv-jaffa"
@@ -488,20 +488,6 @@ export function TourCategoryPage({
             and the operator's weather and trail updates before visiting.
           </p>
         )}
-        {id === "eilat-red-sea" && (
-          <p className="mt-4 text-sm text-muted-foreground">
-            Sea conditions, extreme heat and trail closures can affect activities. Check{" "}
-            <a
-              href="https://en.parks.org.il/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline"
-            >
-              official parks guidance
-            </a>{" "}
-            and the operator’s current safety instructions before setting out.
-          </p>
-        )}
         {id === "northern-coast" && (
           <p className="mt-4 text-sm text-muted-foreground">
             The garden terraces and the northern grottos have separate visitor arrangements.{" "}
@@ -548,18 +534,6 @@ export function TourCategoryPage({
             For a separate day in the north, compare{" "}
             <Link to="/tours/golan-heights/" className="font-semibold text-primary underline">
               Golan Heights tours
-            </Link>
-            .
-          </p>
-        )}
-        {id === "golan-heights" && (
-          <p className="mt-4 text-sm">
-            For lakeside heritage and churches, explore{" "}
-            <Link
-              to="/tours/nazareth-sea-of-galilee/"
-              className="font-semibold text-primary underline"
-            >
-              Nazareth and Sea of Galilee tours
             </Link>
             .
           </p>
@@ -1392,7 +1366,7 @@ const regionalChoices: Record<RegionalComparisonCategory, [string, string, strin
         "Mount Bental & Katzrin",
         "6 hrs–2 days",
         "Plateau views and Golan heritage",
-        { q: "Bental" },
+        { q: "Bental Katzrin" },
       ],
       ["Nature reserves", "8 hrs", "Tel Dan, Banias and northern heritage", { q: "Banias" }],
       [
@@ -1435,7 +1409,7 @@ const regionalChoices: Record<RegionalComparisonCategory, [string, string, strin
       ],
       ["Carmel Market", "2–6 hrs", "Street food, market stalls and neighborhoods", { q: "Carmel" }],
       ["Levinsky Market", "2 hrs", "Spices, small shops and traditional dishes", { q: "Levinsky" }],
-      ["Cooking workshops", "2–4 hrs", "Hands-on preparation and a shared meal", { q: "cooking" }],
+      ["Cooking workshops", "3 hrs", "Hands-on preparation and a shared meal", { q: "cooking" }],
       [
         "Private food experiences",
         "2–3.5 hrs",
@@ -1695,7 +1669,11 @@ function RegionalTourPlanner({
               <strong>Choose timing and season.</strong> Plan sea and desert experiences around the
               forecast and your operator's advice. An evening mountain outing is a seasonal option.
               Leave room in the schedule for changes caused by sea conditions, heat or park
-              closures. See my{" "}
+              closures. Check{" "}
+              <a href="https://en.parks.org.il/" target="_blank" rel="noopener noreferrer">
+                official parks guidance
+              </a>{" "}
+              and my{" "}
               <a href="/travel-blog/best-time-to-visit-israel/">
                 guide to the best time to visit Israel
               </a>

@@ -450,6 +450,7 @@ export const tourPhotos: Record<string, GuidePhoto> = {
   "jerusalem-private-market-food": migration["food-3"],
   "jerusalem-market-food-walk": migration["food-4"],
   "carmel-market-cooking": migration["food-8"],
+  "tel-aviv-home-cooking": migration["food-8"],
   "galilee-entry-included-tel-aviv": {
     src: tiberiasHeritage,
     alt: "Historic stone buildings in Tiberias",
@@ -1736,7 +1737,7 @@ export const tourCategories: TourCategory[] = [
     title: "Food & market tours in Israel",
     shortTitle: "Food & markets",
     description:
-      "Compare Jerusalem and Tel Aviv food tours, Mahane Yehuda and Levinsky Market tastings, Carmel Market cooking, and private culinary walks.",
+      "Compare Jerusalem and Tel Aviv food tours, Mahane Yehuda and Levinsky Market tastings, Israeli home cooking, and private culinary walks.",
     intro:
       "Discover Israeli food through the markets, neighborhoods and people who make it. Compare tastings in Jerusalem’s Mahane Yehuda Market with culinary walks, market visits and a cooking workshop in Tel Aviv. A hosted Shabbat dinner offers another way to experience local traditions.",
     photo: migration["what-to-eat-in-israel"],
@@ -1757,7 +1758,7 @@ export const tourCategories: TourCategory[] = [
       },
       {
         title: "Cooking workshops & private food tours",
-        text: "Try a market-to-kitchen cooking experience or arrange a private guide focused on your tastes.",
+        text: "Try a hands-on cooking class in a local home or arrange a private guide focused on your tastes.",
       },
     ],
     faqs: [

@@ -277,6 +277,7 @@ export function ExternalTourCard({
             "tours-eilat-red-sea",
           ].includes(pageId)
         }
+        fixedDecimals
         titleCaseAction={[
           "tours-jerusalem",
           "tours-tel-aviv-jaffa",
@@ -290,19 +291,22 @@ export function ExternalTourCard({
           "tours-eilat-red-sea",
         ].includes(pageId)}
         note={
-          [
-            "jerusalem-private-market-food",
-            "masada-private-jerusalem",
-            "jerusalem-culinary-private",
-            "ramon-cliff-rappelling",
-            "ramon-day-tel-aviv",
-            "golan-north-premium",
-          ].includes(tour.id)
-            ? "Price varies by group size."
-            : undefined
+          tour.id === "tel-aviv-home-cooking"
+            ? "Starting price shown for 8 travelers."
+            : [
+                  "jerusalem-private-market-food",
+                  "masada-private-jerusalem",
+                  "jerusalem-culinary-private",
+                  "ramon-cliff-rappelling",
+                  "ramon-day-tel-aviv",
+                  "golan-north-premium",
+                ].includes(tour.id)
+              ? "Price varies by group size."
+              : undefined
         }
         newActivity={tour.id === "jerusalem-bethlehem-private"}
         rating={tour.rating && { value: tour.rating.value, count: tour.rating.count }}
+        noReviewsYet={Boolean(tour.noReviewsYet)}
         price={
           price && {
             amount: price.amount,

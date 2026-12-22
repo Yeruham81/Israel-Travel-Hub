@@ -4289,24 +4289,30 @@ export const tourProducts: TourProduct[] = [
   {
     id: "jerusalem-market-food-walk",
     status: "published",
-    operatorId: "local-verified-via-viator",
+    operatorId: "orit-kropp-tours",
     originIds: ["jerusalem"],
     destinationIds: ["jerusalem"],
     tagIds: ["food"],
     title: "Mahane Yehuda flavours guided market walk",
-    summary: "Sample foods and stories around Mahane Yehuda with a guided food-focused stroll.",
+    summary:
+      "Discover Mahane Yehuda's food traditions on a guided tasting walk with up to eight samples.",
     duration: "About 2 hours",
     durationMinutes: 120,
     length: "short",
     format: "shared",
     formatLabel: "Guided market-tasting tour",
-    pickup: "Meet in the Mahane Yehuda Market area; check the exact booking instructions",
-    inclusions: "Local guiding and tastings as listed for the selected tour",
-    note: "Different from the longer Abraham Tlalim tasting product; check stall stops and schedule.",
+    pickup: "Mahane Yehuda Market entrance on Jaffa Street",
+    inclusions: "Guided tastings and bottled water",
+    note: "Confirm dietary arrangements and the tour's minimum group size.",
+    noReviewsYet: {
+      checkedAt: jerusalemListings["jerusalem-market-food-walk"].checkedAt,
+      sourceUrl: jerusalemListings["jerusalem-market-food-walk"].sourceUrl,
+    },
   },
   {
     id: "carmel-market-cooking",
-    status: "published",
+    // Viator marked the exact activity unavailable on 2026-12-22.
+    status: "draft",
     operatorId: "jons-cooking",
     originIds: ["tel-aviv"],
     destinationIds: ["tel-aviv"],
@@ -4326,6 +4332,29 @@ export const tourProducts: TourProduct[] = [
       ...regionalToursListings["carmel-market-cooking"].rating,
       checkedAt: regionalToursCheckDate,
       sourceUrl: regionalToursListings["carmel-market-cooking"].sourceUrl,
+    },
+  },
+  {
+    id: "tel-aviv-home-cooking",
+    status: "published",
+    operatorId: "eatwith",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["food"],
+    title: "Private Israeli home cooking workshop",
+    summary:
+      "Prepare local dishes such as challah, hummus and pita at a host's home in northern Tel Aviv, then enjoy dinner together.",
+    duration: "About 3 hours",
+    durationMinutes: 180,
+    length: "short",
+    format: "private",
+    formatLabel: "Private hands-on cooking class",
+    pickup: "Northern Tel Aviv. Exact meeting address supplied after booking.",
+    inclusions: "Hands-on cooking class and dinner",
+    note: "Confirm group size, dietary needs and the exact meeting address.",
+    noReviewsYet: {
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["tel-aviv-home-cooking"].sourceUrl,
     },
   },
   {
@@ -5126,6 +5155,11 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "https://www.viator.com/tours/Tel-Aviv/Jons-Carmel-Market-Cooking-Class-and-Food-Tour/d920-129348P1",
     ],
     [
+      "tel-aviv-home-cooking",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Israeli-Cuisine-Cooking-Class-and-Workshop/d920-75909P274",
+    ],
+    [
       "eilat-red-mountains-sea",
       "viator",
       "https://www.viator.com/tours/Eilat/Red-Mountains-To-Red-Sea/d23242-6540P49",
@@ -5262,7 +5296,7 @@ export const tourBookingOffers: TourBookingOffer[] = (
   if (Object.hasOwn(jerusalemListings, productId)) {
     const listing = jerusalemListings[productId as keyof typeof jerusalemListings];
     if (listing.sourceUrl === publicUrl) {
-      const checkedAt = jerusalemCheckDate;
+      const checkedAt = "checkedAt" in listing ? listing.checkedAt : jerusalemCheckDate;
       return {
         id,
         productId,
@@ -5945,6 +5979,7 @@ export const operators: Operator[] = [
   { id: "desert-prime", name: "Desert-Prime", kind: "tour_operator" },
   { id: "gokedem", name: "GoKEDEM", kind: "tour_operator" },
   { id: "orna-simchi", name: "Orna Simchi", kind: "tour_operator" },
+  { id: "orit-kropp-tours", name: "Orit Kropp Tours", kind: "tour_operator" },
   { id: "jons-cooking", name: "Jon’s Carmel Market cooking experience", kind: "tour_operator" },
   { id: "desert-riders-eilat", name: "Desert Riders Eilat", kind: "tour_operator" },
   { id: "sole-jeep", name: "Sole Tours Jeep Tour Eilat", kind: "tour_operator" },
@@ -6093,6 +6128,10 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   "tour-carmel-market-cooking-viator@tours-food-markets-v2": {
     trackingUrl:
       "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FJons-Carmel-Market-Cooking-Class-and-Food-Tour%2Fd920-129348P1&campaign_id=47",
+  },
+  "tour-tel-aviv-home-cooking-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FIsraeli-Cuisine-Cooking-Class-and-Workshop%2Fd920-75909P274&campaign_id=47",
   },
   "tours-food-markets-search-viator": {
     trackingUrl:
@@ -6356,7 +6395,8 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
   // Verified Travelpayouts project 406243 deep links generated for the Jerusalem tours page (2026-11-14).
   // Each source-page-specific link has its own SubID; do not reuse on other category pages.
   "tour-jerusalem-market-food-walk-viator@tours-jerusalem": {
-    trackingUrl: "https://viator.tpm.li/vqiR7EWO?sub_id=toursjerusalem_food",
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursjerusalem&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMahane-Yehuda-Market-Food-Tour-Taste-Jerusalems-Flavors%2Fd921-5677355P3&campaign_id=47",
   },
   "tours-jerusalem-search-gyg": {
     trackingUrl:

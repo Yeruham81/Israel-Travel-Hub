@@ -101,7 +101,7 @@ describe("shared ordinary tour catalog", () => {
     for (const card of cards) {
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
-      expect(card.textContent).toMatch(/reviews|New activity/);
+      expect(card.textContent).toMatch(/reviews?|New activity/);
       expect(card.querySelector("img")).toHaveAttribute("loading", "lazy");
     }
     expect(screen.queryByTestId("tour-companion-card")).toBeNull();
@@ -844,7 +844,7 @@ describe("tours hub and SEO category pages", () => {
       expect(tourSnapshotPrice(offer)).toBeDefined();
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
-      expect(card.textContent).toMatch(/reviews/);
+      expect(card.textContent).toMatch(/reviews?/);
       expect(new URL(offer.provider.url).hostname).toBe("tp.media");
       expect(link.getAttribute("rel")).toContain("sponsored");
       expect(link.getAttribute("rel")).toContain("noopener");
@@ -1041,20 +1041,93 @@ describe("tours hub and SEO category pages", () => {
         expect(url.searchParams.get("marker")).toBe("622032." + marker);
         expect(url.searchParams.get("trs")).toBe("406243");
         expect(url.searchParams.get("u")).toBe(offer.publicUrl);
-        if (product.id === "carmel-market-cooking") expect(offer.listedPrice).toBeUndefined();
-        else
-          expect(
-            tourSnapshotPrice(offer, new Date("2026-12-22T23:59:59Z"))?.amount,
-            product.id,
-          ).toBeGreaterThan(0);
-        if (product.id === "jerusalem-market-food-walk") expect(product.rating).toBeUndefined();
-        else {
+        expect(
+          tourSnapshotPrice(offer, new Date("2026-12-22T23:59:59Z"))?.amount,
+          product.id,
+        ).toBeGreaterThan(0);
+        if (["jerusalem-market-food-walk", "tel-aviv-home-cooking"].includes(product.id)) {
+          expect(product.rating).toBeUndefined();
+          expect(product.noReviewsYet).toEqual({
+            checkedAt: "2026-12-22",
+            sourceUrl: offer.publicUrl,
+          });
+        } else {
           expect(product.rating?.count, product.id).toBeGreaterThan(0);
           expect(product.rating?.sourceUrl, product.id).toBe(offer.publicUrl);
         }
       }
     },
   );
+
+  it.each([
+    ["/tours/jerusalem/", "tours-jerusalem", "toursjerusalem"],
+    ["/tours/food-market-tours/", "tours-food-markets", "toursfood"],
+  ] as const)("renders the verified Mahane Yehuda offer on %s", async (path, pageId, marker) => {
+    await renderPage(path);
+    const card = document.getElementById("jerusalem-market-food-walk")!;
+    expect(card).toHaveTextContent("US$117");
+    expect(card).toHaveTextContent("No reviews yet");
+    const offer = offersForTour("jerusalem-market-food-walk", pageId)[0]!;
+    expect(offer.checkedAt).toBe("2026-12-22");
+    const link = within(card).getByRole("link", { name: /^View tour:/ });
+    expect(link).toHaveAttribute("href", offer.provider.url);
+    const url = new URL(offer.provider.url);
+    expect(url.searchParams.get("marker")).toBe("622032." + marker);
+    expect(url.searchParams.get("u")).toBe(offer.publicUrl);
+    expect(offer.publicUrl).toContain("d921-5677355P3");
+    expect(link.getAttribute("rel")).toContain("sponsored");
+  });
+
+  it("replaces the unavailable cooking workshop with a priced home cooking class", async () => {
+    const router = await renderPage("/tours/food-market-tours/");
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(10);
+    expect(document.getElementById("carmel-market-cooking")).toBeNull();
+    const card = document.getElementById("tel-aviv-home-cooking")!;
+    expect(card).toHaveTextContent("US$168.06");
+    expect(card).toHaveTextContent("3 hrs");
+    expect(card).toHaveTextContent("No reviews yet");
+    expect(card).toHaveTextContent("Starting price shown for 8 travelers.");
+    const offer = offersForTour("tel-aviv-home-cooking", "tours-food-markets")[0]!;
+    expect(offer.publicUrl).toContain("d920-75909P274");
+    expect(within(card).getByRole("link", { name: /^View tour:/ })).toHaveAttribute(
+      "href",
+      offer.provider.url,
+    );
+    expect(toursForCategory("tel-aviv-jaffa").map((tour) => tour.id)).not.toContain(
+      "tel-aviv-home-cooking",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Cooking workshops" }));
+    await waitFor(() => expect(router.state.location.search).toEqual({ q: "cooking" }));
+    expect(screen.getAllByTestId("tour-card").map((item) => item.id)).toEqual([
+      "tel-aviv-home-cooking",
+    ]);
+  });
+
+  it("matches both named stops in the Golan comparison and keeps the verified Viator URL", async () => {
+    const router = await renderPage("/tours/golan-heights/");
+    const card = document.getElementById("golan-small-group")!;
+    const offer = offersForTour("golan-small-group", "tours-golan-heights")[0]!;
+    // Viator uses 'Hights' in this exact product URL, not 'Heights'.
+    expect(offer.publicUrl).toBe(
+      "https://www.viator.com/tours/Tel-Aviv/Galilee-and-Golan-Hights-Tiny-group-from-Tel-Aviv/d920-58143P7",
+    );
+    const url = new URL(offer.provider.url);
+    expect(url.searchParams.get("marker")).toBe("622032.toursgolan");
+    expect(url.searchParams.get("u")).toBe(offer.publicUrl);
+    expect(within(card).getByRole("link", { name: /^View tour:/ })).toHaveAttribute(
+      "href",
+      offer.provider.url,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Mount Bental & Katzrin" }));
+    await waitFor(() => expect(router.state.location.search).toEqual({ q: "Bental Katzrin" }));
+    expect(screen.getAllByTestId("tour-card").map((item) => item.id)).toEqual([
+      "golan-coach-tel-aviv",
+      "golan-coach-jerusalem",
+      "golan-private-tel-aviv",
+      "golan-safed-private",
+      "golan-two-day",
+    ]);
+  });
 
   it.each([
     {
@@ -1230,7 +1303,7 @@ describe("tours hub and SEO category pages", () => {
       expect(tourSnapshotPrice(offer)).toBeDefined();
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
-      expect(card.textContent).toMatch(/reviews/);
+      expect(card.textContent).toMatch(/reviews?/);
       expect(new URL(offer.provider.url).hostname).toBe("tp.media");
       expect(link.getAttribute("rel")).toContain("sponsored");
       hrefs.push(offer.provider.url);

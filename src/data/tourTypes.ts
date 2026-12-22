@@ -54,6 +54,8 @@ export interface TourProduct {
   note?: string;
   /** Verified public booking-platform rating; never a live feed. */
   rating?: { value: number; count: number; checkedAt: string; sourceUrl: string };
+  /** The exact activity listing has zero customer reviews, verified on this date. */
+  noReviewsYet?: { checkedAt: string; sourceUrl: string };
 }
 export interface TourBookingOffer {
   id: string;

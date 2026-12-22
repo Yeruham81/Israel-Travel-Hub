@@ -74,6 +74,7 @@ export const jerusalemListings = {
   "jerusalem-market-food-walk": {
     sourceUrl:
       "https://www.viator.com/tours/Jerusalem/Mahane-Yehuda-Market-Food-Tour-Taste-Jerusalems-Flavors/d921-5677355P3",
+    checkedAt: "2026-12-22",
     price: { currency: "USD", amount: 117, basis: "per_person" },
   },
   "jerusalem-city-market": {
