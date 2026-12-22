@@ -44,9 +44,16 @@ export function offersForTour(productId: string, pageId?: string) {
       const provider = providerLinks.find((provider) => provider.id === offer.id);
       if (!partner || !provider || !provider.url) return [];
       // Resolve from the one configuration, including edits made before a future DB query.
+      const regionalPage = [
+        "tours-nazareth-galilee",
+        "tours-northern-coast",
+        "tours-food-markets",
+      ].includes(pageId || "");
+      const trackingPage = regionalPage ? `${pageId}-v2` : pageId;
       const trackingUrl =
-        (pageId && affiliateConfig[`${offer.id}@${pageId}`]?.trackingUrl) ||
-        (!["tours-masada-dead-sea", "tours-bethlehem-jericho"].includes(pageId || "")
+        (trackingPage && affiliateConfig[`${offer.id}@${trackingPage}`]?.trackingUrl) ||
+        (!regionalPage &&
+        !["tours-masada-dead-sea", "tours-bethlehem-jericho"].includes(pageId || "")
           ? affiliateConfig[offer.id]?.trackingUrl
           : undefined);
       return [
@@ -65,7 +72,13 @@ export function offersForTour(productId: string, pageId?: string) {
 /** Editorial food additions are featured in the dedicated food catalog; do not silently
  * expand the already-reviewed Jerusalem and Tel Aviv city shortlists.
  */
-const foodOnlyProductIds = new Set(["levinsky-market-tasting", "carmel-market-cooking"]);
+const foodOnlyProductIds = new Set([
+  "levinsky-market-tasting",
+  "carmel-market-cooking",
+  "jerusalem-culinary-private",
+  "jerusalem-shabbat-dinner",
+  "tel-aviv-food-drink-private",
+]);
 export function toursForCategory(categoryId?: TourCategoryId) {
   const match = categoryId ? getTourCategory(categoryId).match : undefined;
   const products = tourProducts.filter(
@@ -77,13 +90,59 @@ export function toursForCategory(categoryId?: TourCategoryId) {
         categoryId === "food-markets" ||
         (categoryId === "tel-aviv-jaffa" && tour.id === "levinsky-market-tasting") ||
         !foodOnlyProductIds.has(tour.id)) &&
-      (categoryId !== "food-markets" || tour.id !== "tel-aviv-carmel-group") &&
       (!match?.destinations?.length ||
         tour.destinationIds.some((id) => match.destinations!.includes(id))) &&
       // A Bethlehem/Jericho itinerary with a brief Dead Sea stop does not belong in the Masada tour catalog.
       (categoryId !== "masada-dead-sea" || !tour.destinationIds.includes("bethlehem")) &&
       (!match?.tags?.length || tour.tagIds.some((id) => match.tags!.includes(id))),
   );
+  if (categoryId === "nazareth-galilee") {
+    const order = [
+      "nazareth-galilee-tel-aviv",
+      "galilee-entry-included-tel-aviv",
+      "galilee-nazareth-jordan",
+      "nazareth-galilee-jerusalem",
+      "nazareth-local-private",
+      "galilee-custom-private",
+      "galilee-private-tel-aviv",
+      "galilee-private-jerusalem",
+      "nazareth-magdala-private",
+      "my-galilee-day",
+      "my-galilee-jerusalem",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
+  if (categoryId === "northern-coast") {
+    const order = [
+      "caesarea-haifa-akko",
+      "coast-coach-tel-aviv",
+      "coast-coach-jerusalem",
+      "coast-akko-jerusalem",
+      "north-coast-small-group",
+      "haifa-local-private",
+      "caesarea-ezraider",
+      "coast-private-cross-israel",
+      "coast-private-rosh-hanikra",
+      "my-north-coast-day",
+      "my-north-coast-jerusalem",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
+  if (categoryId === "food-markets") {
+    const order = [
+      "tel-aviv-carmel-group",
+      "levinsky-market-tasting",
+      "carmel-market-food-tour",
+      "jaffa-carmel-walk",
+      "tel-aviv-food-drink-private",
+      "jerusalem-private-market-food",
+      "jerusalem-culinary-private",
+      "jerusalem-shabbat-dinner",
+      "jerusalem-market-food-walk",
+      "carmel-market-cooking",
+    ];
+    return order.flatMap((id) => products.filter((tour) => tour.id === id));
+  }
   if (categoryId === "masada-dead-sea") {
     const order = [
       "masada-dead-sea-jerusalem",

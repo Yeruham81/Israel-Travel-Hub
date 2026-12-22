@@ -89,6 +89,8 @@ describe("Jordan River baptism comparison guide", () => {
     const refreshedPrices: Record<string, number | undefined> = {
       "bethlehem-jericho-qasr-small-group": 471.43,
       "bethlehem-jericho-qasr-tel-aviv": 135,
+      "nazareth-galilee-tel-aviv": 98,
+      "nazareth-galilee-jerusalem": 108,
     };
     for (const { id, provider } of offers) {
       const product = tourProducts.find((product) => product.id === id);
@@ -96,7 +98,12 @@ describe("Jordan River baptism comparison guide", () => {
         (offer) => offer.productId === id && offer.partnerId === provider,
       );
       const amount = refreshedPrices[id];
-      const checkedAt = amount === undefined ? "2026-11-21" : "2026-12-21";
+      const checkedAt =
+        amount === undefined
+          ? "2026-11-21"
+          : id.startsWith("nazareth-")
+            ? "2026-12-22"
+            : "2026-12-21";
       expect(exactOffer, id).toBeDefined();
       expect(product?.rating?.checkedAt, id).toBe(checkedAt);
       expect(product?.rating?.count, id).toBeGreaterThan(0);

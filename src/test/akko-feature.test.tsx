@@ -119,7 +119,7 @@ describe("Old Akko heritage attractions guide", () => {
       ["north-coast-small-group", "caesarea-haifa-akko", "coast-coach-tel-aviv"].map(
         (id) => tourProducts.find((tour) => tour.id === id)?.rating?.count,
       ),
-    ).toEqual([6, 750, 409]);
+    ).toEqual([8, 761, 409]);
   });
 
   it("hosts distinct optimized images locally for all eight attractions", () => {

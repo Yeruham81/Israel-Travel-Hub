@@ -214,7 +214,15 @@ export function TourCategoryPage({
   const [subjectRequest, setSubjectRequest] = useState<{ value: string }>();
   const visibleOwner = filterTours(
     id,
-    ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+    [
+      "jerusalem",
+      "tel-aviv-jaffa",
+      "masada-dead-sea",
+      "bethlehem-jericho",
+      "nazareth-galilee",
+      "northern-coast",
+      "food-markets",
+    ].includes(id)
       ? {}
       : filters,
   ).some(isOwnerTour);
@@ -227,14 +235,29 @@ export function TourCategoryPage({
     ...(tour.price ? [tour.price.sourceId] : []),
     ...offersForTour(
       tour.id,
-      ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+      [
+        "jerusalem",
+        "tel-aviv-jaffa",
+        "masada-dead-sea",
+        "bethlehem-jericho",
+        "nazareth-galilee",
+        "northern-coast",
+        "food-markets",
+      ].includes(id)
         ? `tours-${id}`
         : undefined,
     )
       .filter(
         (offer) =>
-          !["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id) ||
-          offer.provider.isAffiliate,
+          ![
+            "jerusalem",
+            "tel-aviv-jaffa",
+            "masada-dead-sea",
+            "bethlehem-jericho",
+            "nazareth-galilee",
+            "northern-coast",
+            "food-markets",
+          ].includes(id) || offer.provider.isAffiliate,
       )
       .map((offer) => offer.id),
   ]);
@@ -323,7 +346,15 @@ export function TourCategoryPage({
       )}
       <OnThisPage
         compactLabels={
-          ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+          [
+            "jerusalem",
+            "tel-aviv-jaffa",
+            "masada-dead-sea",
+            "bethlehem-jericho",
+            "nazareth-galilee",
+            "northern-coast",
+            "food-markets",
+          ].includes(id)
             ? { "choosing-tour": "Choosing a Tour" }
             : undefined
         }
@@ -332,11 +363,27 @@ export function TourCategoryPage({
           ...(visibleOwner ? ([["my-private-days", "My private day trips"]] as const) : []),
           [
             "choosing-tour",
-            ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+            [
+              "jerusalem",
+              "tel-aviv-jaffa",
+              "masada-dead-sea",
+              "bethlehem-jericho",
+              "nazareth-galilee",
+              "northern-coast",
+              "food-markets",
+            ].includes(id)
               ? "Choosing a Tour"
               : "Choosing the right tour",
           ],
-          ...(["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+          ...([
+            "jerusalem",
+            "tel-aviv-jaffa",
+            "masada-dead-sea",
+            "bethlehem-jericho",
+            "nazareth-galilee",
+            "northern-coast",
+            "food-markets",
+          ].includes(id)
             ? ([["before-booking", "Before You Book"]] as const)
             : []),
           ["faq", "FAQ"],
@@ -381,6 +428,8 @@ export function TourCategoryPage({
           <TelAvivTourPlanner choose={onChange} />
         ) : id === "masada-dead-sea" || id === "bethlehem-jericho" ? (
           <DesertTourPlanner category={id} choose={onChange} />
+        ) : id === "nazareth-galilee" || id === "northern-coast" || id === "food-markets" ? (
+          <RegionalTourPlanner category={id} choose={onChange} />
         ) : (
           <>
             {" "}
@@ -547,7 +596,15 @@ export function TourCategoryPage({
                   : "mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               }
             >
-              {["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+              {[
+                "jerusalem",
+                "tel-aviv-jaffa",
+                "masada-dead-sea",
+                "bethlehem-jericho",
+                "nazareth-galilee",
+                "northern-coast",
+                "food-markets",
+              ].includes(id)
                 ? localCards.map((item) => (
                     <article
                       key={item.to}
@@ -725,7 +782,15 @@ export function TourCategoryPage({
       <SourceList
         ids={sourceIds}
         affiliateUrl={
-          ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+          [
+            "jerusalem",
+            "tel-aviv-jaffa",
+            "masada-dead-sea",
+            "bethlehem-jericho",
+            "nazareth-galilee",
+            "northern-coast",
+            "food-markets",
+          ].includes(id)
             ? (sourceId) =>
                 products
                   .flatMap((tour) => offersForTour(tour.id, `tours-${id}`))
@@ -1170,6 +1235,282 @@ function DesertTourPlanner({
               <a href="/travel-blog/shabbat-in-israel/">Shabbat</a>. I arrange private transfers on
               permitted routes around Jerusalem. Transport in Palestinian-administered areas should
               be arranged with the licensed local operator.
+            </p>
+          </>
+        )}
+      </section>
+    </>
+  );
+}
+
+type RegionalComparisonCategory = "nazareth-galilee" | "northern-coast" | "food-markets";
+const regionalChoices: Record<RegionalComparisonCategory, [string, string, string, TourSearch][]> =
+  {
+    "nazareth-galilee": [
+      [
+        "Group day trip from Tel Aviv",
+        "10–12 hrs",
+        "A single day covering the main pilgrimage sites",
+        { origin: "tel-aviv", format: "shared" },
+      ],
+      [
+        "Group day trip from Jerusalem",
+        "About 12 hrs",
+        "A guided northern excursion from Jerusalem",
+        { origin: "jerusalem", format: "shared" },
+      ],
+      [
+        "Nazareth walking tour",
+        "3 hrs",
+        "Historic churches and market streets at a slower pace",
+        { origin: "nazareth" },
+      ],
+      [
+        "Yardenit and the Jordan River",
+        "6–12 hrs",
+        "A river stop alongside the lakeside sites",
+        { destination: "jordan-river" },
+      ],
+      ["Magdala", "6–8 hrs", "Archaeology and Christian heritage", { q: "Magdala" }],
+      [
+        "Private guided routes",
+        "3–10 hrs",
+        "Flexible pickup, timing and sightseeing",
+        { format: "private" },
+      ],
+    ],
+    "northern-coast": [
+      [
+        "Group day trip from Tel Aviv",
+        "8–11 hrs",
+        "Caesarea, Haifa and Acre in one day",
+        { origin: "tel-aviv", format: "shared" },
+      ],
+      [
+        "Group day trip from Jerusalem",
+        "12–13 hrs",
+        "A complete coastal excursion from Jerusalem",
+        { origin: "jerusalem", format: "shared" },
+      ],
+      [
+        "Local Caesarea activity",
+        "2 hrs",
+        "Coastal scenery and a shorter outdoor experience",
+        { origin: "caesarea" },
+      ],
+      ["Local Haifa tour", "3 hrs", "City neighborhoods and garden views", { origin: "haifa" }],
+      [
+        "Rosh Hanikra routes",
+        "8–12 hrs",
+        "Northern coastal scenery, subject to current access",
+        { q: "Rosh Hanikra" },
+      ],
+      [
+        "Private guided tours",
+        "3–10 hrs",
+        "Personalized sightseeing and timing",
+        { format: "private" },
+      ],
+    ],
+    "food-markets": [
+      [
+        "Jerusalem food tours",
+        "2–2.5 hrs",
+        "Market tastings and local culinary traditions",
+        { origin: "jerusalem", q: "market" },
+      ],
+      ["Carmel Market", "2–6 hrs", "Street food, market stalls and neighborhoods", { q: "Carmel" }],
+      ["Levinsky Market", "2 hrs", "Spices, small shops and traditional dishes", { q: "Levinsky" }],
+      ["Cooking workshops", "2–4 hrs", "Hands-on preparation and a shared meal", { q: "cooking" }],
+      [
+        "Private food experiences",
+        "2–3.5 hrs",
+        "More flexible tastings and personalized guiding",
+        { format: "private" },
+      ],
+      ["Shabbat dinner", "2.5 hrs", "A hosted Friday evening meal", { q: "Shabbat" }],
+    ],
+  };
+
+function RegionalTourPlanner({
+  category,
+  choose,
+}: {
+  category: RegionalComparisonCategory;
+  choose: (filters: TourSearch) => void;
+}) {
+  return (
+    <>
+      <div className="mt-5 overflow-x-auto rounded-xl border">
+        <table className="w-full text-left text-sm">
+          <caption className="p-3 text-left">
+            Select a tour type to see matching options above.
+          </caption>
+          <thead className="bg-secondary">
+            <tr>
+              {["Tour type", "Typical duration", "Best for"].map((heading) => (
+                <th key={heading} scope="col" className="p-3">
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {regionalChoices[category].map(([name, duration, why, filters]) => (
+              <tr key={name} className="border-t">
+                <th scope="row" className="p-3">
+                  <button
+                    type="button"
+                    className="text-left text-primary underline"
+                    onClick={() => {
+                      choose(filters);
+                      document.getElementById("tour-catalog")?.scrollIntoView();
+                    }}
+                  >
+                    {name}
+                  </button>
+                </th>
+                <td className="p-3">{duration}</td>
+                <td className="p-3">{why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <section
+        id="before-booking"
+        className="mt-8 scroll-mt-24 space-y-4 leading-relaxed [&_a]:text-primary [&_a]:underline"
+      >
+        {category === "nazareth-galilee" ? (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book a Nazareth & Galilee Tour</h2>
+            <p>
+              <strong>Choose your base and departure point.</strong> Most organized day trips leave
+              Tel Aviv or Jerusalem and spend much of the day on the road. If you are already in
+              northern Israel, compare the private option with Haifa pickup or a three-hour walk in
+              Nazareth. Read my guides to the{" "}
+              <a href="/attractions/sea-of-galilee/">Sea of Galilee</a> and{" "}
+              <a href="/travel-blog/getting-around-haifa/">getting around Haifa</a> for planning a
+              northern stay.
+            </p>
+            <p>
+              <strong>Compare the actual pilgrimage stops.</strong> The{" "}
+              <a href="/attractions/basilica-of-the-annunciation/">Basilica of the Annunciation</a>{" "}
+              is a central Nazareth highlight. Lakeside routes vary: some visit{" "}
+              <a href="/attractions/capernaum/">Capernaum</a>,{" "}
+              <a href="/attractions/tabgha/">Tabgha</a> and the{" "}
+              <a href="/attractions/mount-of-beatitudes/">Mount of Beatitudes</a>. Choose a route
+              that specifically includes <a href="/attractions/magdala/">Magdala</a> if the
+              archaeological site is a priority.
+            </p>
+            <p>
+              <strong>Plan a Jordan River visit.</strong> Selected itineraries include{" "}
+              <a href="/attractions/yardenit/">Yardenit</a>, at the southern end of the lake. A
+              sightseeing stop differs from a prearranged baptism ceremony. My{" "}
+              <a href="/travel-blog/baptism-in-the-jordan-river/">Jordan River baptism guide</a>{" "}
+              explains the sites and practical arrangements.
+            </p>
+            <p>
+              <strong>Check what the price covers.</strong> Shared trips can be economical for
+              individuals, while a private guide offers more flexibility. Compare admission fees,
+              lunches, pickup, guiding language and group-size pricing. Religious sites may have
+              specific opening hours and dress requirements. See{" "}
+              <a href="/travel-blog/christian-tours-in-israel/">Christian tours in Israel</a> for
+              planning a longer pilgrimage.
+            </p>
+            <p>
+              <strong>Allow time for travel.</strong> Confirm your return location and time,
+              especially if you have evening travel plans. Check my{" "}
+              <a href="/travel-blog/shabbat-in-israel/">Shabbat travel guide</a> when visiting over
+              a weekend or holiday.
+            </p>
+          </>
+        ) : category === "northern-coast" ? (
+          <>
+            <h2 className="text-2xl font-semibold">
+              Before You Book a Caesarea, Haifa & Acre Tour
+            </h2>
+            <p>
+              <strong>Choose a full-day route or a local experience.</strong> A coastal day trip
+              usually combines <a href="/attractions/caesarea/">Caesarea</a>,{" "}
+              <a href="/attractions/haifa/">Haifa</a> and{" "}
+              <a href="/attractions/akko-acre/">Akko (Acre)</a>. Shorter experiences in Haifa and
+              Caesarea are useful if you are already in the north. Check the departure point and
+              expected return before booking, especially from Jerusalem.
+            </p>
+            <p>
+              <strong>Leave time for Caesarea and Akko.</strong> The archaeological park in Caesarea
+              has a Roman theatre, harbor and ruins. In Akko, check whether the Knights’ Halls and
+              other underground attractions are included. Compare admissions, walking distances,
+              stairs and free time across itineraries. The{" "}
+              <a href="/tours/nazareth-sea-of-galilee/">Nazareth and Galilee tours</a> are another
+              option for a separate northern day.
+            </p>
+            <p>
+              <strong>Plan the Haifa visit.</strong> Many group tours include a garden viewpoint
+              rather than a guided visit inside the Bahá’í Gardens. Confirm the exact itinerary and
+              garden access. If staying locally, use the{" "}
+              <a href="/travel-blog/getting-around-haifa/">Haifa transport guide</a> and explore the{" "}
+              <a href="/travel-blog/museums-in-haifa/">museums in Haifa</a> for additional time in
+              the city.
+            </p>
+            <p>
+              <strong>Review Rosh Hanikra access.</strong> Trips advertising{" "}
+              <a href="/attractions/rosh-hanikra/">Rosh Hanikra</a> may offer alternatives when the
+              grottoes or access routes are unavailable. Confirm the current itinerary with the
+              operator. Cruise visitors should compare{" "}
+              <a href="/shore-excursions/haifa/">Haifa shore excursions</a> with port-specific
+              pickup and return arrangements.
+            </p>
+            <p>
+              <strong>Compare transport and price inclusions.</strong> Check group size, vehicle,
+              admission fees, guiding language and meals. A private vehicle is often useful for
+              families and travelers who prefer fewer stops. Review{" "}
+              <a href="/travel-blog/shabbat-in-israel/">Shabbat travel arrangements</a> for weekend
+              trips.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book a Food & Market Tour</h2>
+            <p>
+              <strong>Choose the city and market.</strong> Jerusalem's Mahane Yehuda is ideal for
+              learning about the city's food traditions. In Tel Aviv, Carmel Market focuses on
+              market stalls and street food, while Levinsky Market offers a different mix of spices
+              and small food shops. Read about{" "}
+              <a href="/travel-blog/what-to-eat-in-israel/">what to eat in Israel</a> and{" "}
+              <a href="/travel-blog/shopping-in-jerusalem/">Jerusalem's markets</a> before choosing
+              a route.
+            </p>
+            <p>
+              <strong>Choose tastings, cooking or a hosted meal.</strong> Short tasting walks suit a
+              packed sightseeing day. A longer itinerary can link food with{" "}
+              <a href="/attractions/jaffa/">Old Jaffa</a> and the surrounding neighborhoods. A
+              cooking workshop includes hands-on preparation, while a hosted Shabbat dinner offers a
+              different setting for enjoying local food. Compare more{" "}
+              <a href="/tours/tel-aviv-jaffa/">Tel Aviv and Jaffa tours</a> and{" "}
+              <a href="/tours/jerusalem/">Jerusalem tours</a> for combined sightseeing.
+            </p>
+            <p>
+              <strong>Confirm the food inclusions.</strong> Check the number of tastings, included
+              beverages, whether a full meal is provided and the group size. If you have allergies,
+              kosher requirements or vegetarian preferences, confirm suitable options directly with
+              the host or guide before booking.
+            </p>
+            <p>
+              <strong>Choose the right day and meeting point.</strong> Markets have different
+              opening schedules on Friday, Shabbat and holidays. My{" "}
+              <a href="/travel-blog/shabbat-in-israel/">Shabbat guide</a> explains the practical
+              differences. Most tours meet within the city. Use my guides to{" "}
+              <a href="/travel-blog/getting-around-jerusalem/">getting around Jerusalem</a> and{" "}
+              <a href="/travel-blog/getting-around-tel-aviv/">getting around Tel Aviv</a> to plan
+              the journey.
+            </p>
+            <p>
+              <strong>Allow time for your own discoveries.</strong> Take a little extra time to
+              browse after the tour or return to your favorite shops. If you want to stay nearby,
+              compare <a href="/travel-blog/where-to-stay-in-tel-aviv/">Tel Aviv neighborhoods</a>{" "}
+              for easy access to the markets.
             </p>
           </>
         )}

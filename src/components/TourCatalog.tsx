@@ -245,6 +245,9 @@ export function ExternalTourCard({
             "tours-tel-aviv-jaffa",
             "tours-masada-dead-sea",
             "tours-bethlehem-jericho",
+            "tours-nazareth-galilee",
+            "tours-northern-coast",
+            "tours-food-markets",
           ].includes(pageId)
             ? tour.duration
                 .replace(/^About /, "")
@@ -264,6 +267,9 @@ export function ExternalTourCard({
             "tours-tel-aviv-jaffa",
             "tours-masada-dead-sea",
             "tours-bethlehem-jericho",
+            "tours-nazareth-galilee",
+            "tours-northern-coast",
+            "tours-food-markets",
           ].includes(pageId)
         }
         titleCaseAction={[
@@ -271,9 +277,16 @@ export function ExternalTourCard({
           "tours-tel-aviv-jaffa",
           "tours-masada-dead-sea",
           "tours-bethlehem-jericho",
+          "tours-nazareth-galilee",
+          "tours-northern-coast",
+          "tours-food-markets",
         ].includes(pageId)}
         note={
-          ["jerusalem-private-market-food", "masada-private-jerusalem"].includes(tour.id)
+          [
+            "jerusalem-private-market-food",
+            "masada-private-jerusalem",
+            "jerusalem-culinary-private",
+          ].includes(tour.id)
             ? "Price varies by group size."
             : undefined
         }
@@ -295,6 +308,9 @@ export function ExternalTourCard({
             "tours-tel-aviv-jaffa",
             "tours-masada-dead-sea",
             "tours-bethlehem-jericho",
+            "tours-nazareth-galilee",
+            "tours-northern-coast",
+            "tours-food-markets",
           ].includes(pageId)
             ? recordAffiliateTourClick({
                 pageId,
@@ -383,11 +399,23 @@ export function TourCatalog({
     ],
     "nazareth-galilee": [
       ...departures,
+      { label: "From Haifa", search: { origin: "haifa" } },
+      { label: "Local Nazareth", search: { origin: "nazareth" } },
+      { label: "Half-day", search: { length: "short" } },
+      { label: "Full-day", search: { length: "full-day" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Private tours", search: { format: "private" } },
       { label: "Yardenit", search: { destination: "jordan-river" } },
       { label: "Magdala", search: { q: "Magdala" } },
     ],
     "northern-coast": [
       ...departures,
+      { label: "Local Haifa", search: { origin: "haifa" } },
+      { label: "Local Caesarea", search: { origin: "caesarea" } },
+      { label: "Half-day", search: { length: "short" } },
+      { label: "Full-day", search: { length: "full-day" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Private tours", search: { format: "private" } },
       { label: "Rosh Hanikra routes", search: { q: "Rosh Hanikra" } },
     ],
     "negev-ramon": [
@@ -405,6 +433,13 @@ export function TourCatalog({
     "food-markets": [
       { label: "Jerusalem", search: { origin: "jerusalem" } },
       { label: "Tel Aviv", search: { origin: "tel-aviv" } },
+      { label: "Carmel Market", search: { q: "Carmel" } },
+      { label: "Levinsky Market", search: { q: "Levinsky" } },
+      { label: "Mahane Yehuda", search: { q: "Mahane Yehuda" } },
+      { label: "Cooking", search: { q: "cooking" } },
+      { label: "Shabbat dinner", search: { q: "Shabbat" } },
+      { label: "Group experiences", search: { format: "shared" } },
+      { label: "Private experiences", search: { format: "private" } },
     ],
     "eilat-red-sea": [
       { label: "Boat cruises", search: { q: "boat" } },
@@ -429,7 +464,10 @@ export function TourCatalog({
   const jerusalem = categoryId === "jerusalem";
   const telAviv = categoryId === "tel-aviv-jaffa";
   const desertComparison = categoryId === "masada-dead-sea" || categoryId === "bethlehem-jericho";
-  const cityComparison = jerusalem || telAviv || desertComparison;
+  const regionalComparison = ["nazareth-galilee", "northern-coast", "food-markets"].includes(
+    categoryId,
+  );
+  const cityComparison = jerusalem || telAviv || desertComparison || regionalComparison;
   const owner = (cityComparison ? all : visible).filter(isOwnerTour);
   const quality = (tour: TourProduct) => {
     const offers = offersForTour(tour.id, `tours-${categoryId}`).filter(
@@ -443,7 +481,7 @@ export function TourCatalog({
   const external = visible.filter(
     (tour) =>
       !isOwnerTour(tour) &&
-      (!desertComparison ||
+      (!(desertComparison || regionalComparison) ||
         offersForTour(tour.id, `tours-${categoryId}`).some((offer) => offer.provider.isAffiliate)),
   );
   const count = cityComparison ? external.length : visible.length;
@@ -684,15 +722,15 @@ export function TourCatalog({
                         : categoryId === "bethlehem-jericho"
                           ? "Compare Bethlehem highlights with longer tours visiting Jericho and the Qasr al-Yahud baptismal site."
                           : categoryId === "nazareth-galilee"
-                            ? "Compare Nazareth, Sea of Galilee churches and day trips with or without a Yardenit Jordan River stop, with both shared and privately guided options."
+                            ? "Compare full-day guided trips, private routes and shorter walks in Nazareth. Filter by pickup city, length and places you want to visit."
                             : categoryId === "northern-coast"
-                              ? "Compare guided trips to Caesarea, Haifa and Akko from Tel Aviv or Jerusalem, including small groups, private guiding and routes with an advertised Rosh Hanikra stop."
+                              ? "Compare guided day trips, shorter activities in Haifa and Caesarea, small groups and private routes, including selected Rosh Hanikra itineraries."
                               : categoryId === "negev-ramon"
                                 ? "Compare Mitzpe Ramon jeep trips, desert geology outings, stargazing and rappelling. Most experiences start in Mitzpe Ramon."
                                 : categoryId === "golan-heights"
                                   ? "Compare guided Golan Heights day trips and private experiences from Tel Aviv, Jerusalem or northern Israel."
                                   : categoryId === "food-markets"
-                                    ? "Compare Jerusalem and Tel Aviv tasting walks, market tours and hands-on cooking."
+                                    ? "Compare Jerusalem and Tel Aviv food walks, private tastings, cooking classes and a hosted Shabbat dinner."
                                     : "Compare Red Sea boat and snorkeling activities with guided desert jeep trips around Eilat."
                   : "Discover guided itineraries, local walks and specialist activities from independent operators. Each card identifies the departure, experience and booking site."}
               </p>
@@ -791,7 +829,7 @@ export function TourCatalog({
           })}
         </div>
       )}
-      {desertComparison && (
+      {(desertComparison || regionalComparison) && (
         <div className="mt-5 flex flex-wrap gap-3">
           {[
             ["Viator", `tours-${categoryId}-search-viator`],
@@ -816,9 +854,7 @@ export function TourCatalog({
                   })
                 }
               >
-                Browse{" "}
-                {categoryId === "masada-dead-sea" ? "Masada & Dead Sea" : "Bethlehem & Jericho"}{" "}
-                Tours on {provider}
+                Browse {getTourCategory(categoryId).shortTitle} Tours on {provider}
               </a>
             );
           })}
