@@ -59,8 +59,9 @@ describe("visitor event card grouping", () => {
   });
   it("uses eight illustrated, existing and distinct travel guides", () => {
     expect(EVENT_RELATED_GUIDES).toHaveLength(8);
-    expect(new Set(EVENT_RELATED_GUIDES.map((x) => x.to)).size).toBe(8);
-    expect(EVENT_RELATED_GUIDES.map((x) => x.to)).toContain("/travel-blog/day-trips-from-tel-aviv/");
+    const paths = EVENT_RELATED_GUIDES.map((x) => x.to);
+    expect(new Set(paths).size).toBe(8);
+    expect(paths).toContain("/travel-blog/day-trips-from-tel-aviv/");
     for (const guide of EVENT_RELATED_GUIDES) {
       expect(String(guide.to)).toMatch(/^\/travel-blog\//);
       expect(guide.photo.src).toBeTruthy();
