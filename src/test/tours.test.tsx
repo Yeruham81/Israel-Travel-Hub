@@ -360,11 +360,16 @@ describe("tours hub and SEO category pages", () => {
       ),
     ).toBe(true);
     const cities = screen.getByRole("region", { name: "Day Trips by Departure City" });
-    const browse = screen.getByRole("region", { name: "Explore More Tours Across Israel" });
-    expect(
-      selected.compareDocumentPosition(browse) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(browse.compareDocumentPosition(cities) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const provider of ["Viator", "GetYourGuide"]) {
+      const browse = screen.getByRole("link", { name: `Browse More Tours on ${provider}` });
+      expect(
+        selected.compareDocumentPosition(browse) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        browse.compareDocumentPosition(cities) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+    expect(screen.queryByRole("heading", { name: "Explore More Tours Across Israel" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Find the Right Tour for You" })).toBeNull();
     expect(document.getElementById("tour-interests")).toBeNull();
     expect(jumpLinks.querySelector('a[href="#tour-interests"]')).toBeNull();

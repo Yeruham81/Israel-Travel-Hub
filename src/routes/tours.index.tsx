@@ -30,7 +30,6 @@ const pageId = "tours-hub";
 const sections = [
   ["tour-categories", "Destinations"],
   ["recommended-tours", "Recommended Tours"],
-  ["browse-tours", "Explore More Tours"],
   ["departure-cities", "Departure Cities"],
   ["tour-types", "Tour Types"],
   ["my-private-days", "Private Day Trips"],
@@ -225,48 +224,35 @@ function Tours() {
           </p>
         </section>
 
-        <section
-          id="browse-tours"
-          aria-labelledby="browse-tours-h"
-          className="mt-9 scroll-mt-24 rounded-xl border bg-card p-4 sm:p-5"
-        >
-          <h2 id="browse-tours-h" className="text-xl font-semibold">
-            Explore More Tours Across Israel
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Search either booking platform for additional experiences, dates and departure
-            locations.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {[
-              ["tours-hub-search-viator", "Viator"],
-              ["tours-hub-search-gyg", "GetYourGuide"],
-            ].map(([key, provider]) => {
-              const href = affiliateConfig[key!]?.trackingUrl;
-              if (!href) return null;
-              return (
-                <a
-                  key={key}
-                  href={href}
-                  target="_blank"
-                  rel={relFor(true)}
-                  className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
-                  onClick={() =>
-                    recordAffiliateTourClick({
-                      pageId,
-                      productId: "israel-tour-search",
-                      offerId: key!,
-                      provider: provider!,
-                      linkUrl: href,
-                    })
-                  }
-                >
-                  Browse Israel Tours on {provider}
-                </a>
-              );
-            })}
-          </div>
-        </section>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            ["tours-hub-search-viator", "Viator"],
+            ["tours-hub-search-gyg", "GetYourGuide"],
+          ].map(([key, provider]) => {
+            const href = affiliateConfig[key!]?.trackingUrl;
+            if (!href) return null;
+            return (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel={relFor(true)}
+                className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId,
+                    productId: "israel-tour-search",
+                    offerId: key!,
+                    provider: provider!,
+                    linkUrl: href,
+                  })
+                }
+              >
+                Browse More Tours on {provider}
+              </a>
+            );
+          })}
+        </div>
 
         <section
           id="departure-cities"
