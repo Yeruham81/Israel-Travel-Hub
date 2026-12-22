@@ -1028,6 +1028,7 @@ describe("tours hub and SEO category pages", () => {
       }[category];
       for (const product of products) {
         const [offer] = offersForTour(product.id, "tours-" + category);
+        if (!offer) throw new Error(`Missing booking offer for ${product.id}`);
         expect(product.durationMinutes).toBeGreaterThan(0);
         expect(offer.provider.isAffiliate).toBe(true);
         const url = new URL(offer.provider.url);
