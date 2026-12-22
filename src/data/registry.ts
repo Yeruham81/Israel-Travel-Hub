@@ -1,3 +1,4 @@
+import { regionalToursListings, regionalToursCheckDate } from "@/data/regionalToursListings";
 import { desertToursListings, desertToursCheckDate } from "@/data/desertToursListings";
 import { telAvivListings, telAvivCheckDate } from "@/data/telAvivListings";
 import { jerusalemListings, jerusalemCheckDate } from "@/data/jerusalemListings";
@@ -3227,11 +3228,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Transport and professional guide; check admissions and selected-language options",
     note: "The listed Jordan River stop is Yardenit. Baptism with clergy is not included automatically.",
     rating: {
-      value: 4.4,
-      count: 833,
-      checkedAt: "2026-11-21",
-      sourceUrl:
-        "https://www.getyourguide.com/tel-aviv-l487/jerusalem-nazareth-tiberias-and-sea-of-galilee-tour-t21581/",
+      ...regionalToursListings["nazareth-galilee-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["nazareth-galilee-tel-aviv"].sourceUrl,
     },
   },
   {
@@ -3252,6 +3251,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Choose the Tel Aviv or Jerusalem departure option",
     inclusions: "Guided itinerary and transportation; verify the selected departure",
     note: "The river stop may change. Any baptism ceremony needs separate arrangements.",
+    rating: {
+      ...regionalToursListings["galilee-nazareth-jordan"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["galilee-nazareth-jordan"].sourceUrl,
+    },
   },
   {
     id: "nazareth-galilee-jerusalem",
@@ -3272,11 +3276,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Coach transport, guide and listed site admissions; check any extras",
     note: "Several scenic places, including Mount Tabor, are pass-by views rather than guided stops; baptism is not included.",
     rating: {
-      value: 4.3,
-      count: 467,
-      checkedAt: "2026-11-21",
-      sourceUrl:
-        "https://www.viator.com/tours/Jerusalem/Nazareth-Tiberias-and-the-Sea-of-Galilee-Day-Trip-from-Jerusalem/d921-5209NAZAJ",
+      ...regionalToursListings["nazareth-galilee-jerusalem"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["nazareth-galilee-jerusalem"].sourceUrl,
     },
   },
   {
@@ -3343,6 +3345,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Private licensed guide and vehicle; check Capernaum entry, meals and optional activities",
     note: "Any lake boat ride or river baptism is optional and may cost extra. This is an external guided tour, not my driver-only service.",
+    rating: {
+      ...regionalToursListings["galilee-private-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["galilee-private-tel-aviv"].sourceUrl,
+    },
   },
   {
     id: "galilee-private-jerusalem",
@@ -3362,6 +3369,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Jerusalem hotel or approved meeting point; confirm your booking",
     inclusions: "Private transport and licensed guide; admissions and optional baptisms are extra",
     note: "The route can be customized; the full stop list is not guaranteed without confirming it with the guide.",
+    rating: {
+      ...regionalToursListings["galilee-private-jerusalem"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["galilee-private-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "nazareth-magdala-private",
@@ -3381,6 +3393,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Tel Aviv-area pickup; confirm with Hands on Israel",
     inclusions: "Private vehicle and guide; verify entry tickets and requested stops",
     note: "Attractions include Magdala and Hamat Tiberias; the advertised list is extensive for the stated duration, so confirm pacing.",
+    rating: {
+      ...regionalToursListings["nazareth-magdala-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["nazareth-magdala-private"].sourceUrl,
+    },
   },
   {
     id: "caesarea-haifa-akko",
@@ -3401,11 +3418,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Guide and transportation; check entrance inclusions",
     note: "Some versions mention Rosh Hanikra; confirm the actual operating route before booking.",
     rating: {
-      value: 4.3,
-      count: 750,
-      checkedAt: "2026-11-23",
-      sourceUrl:
-        "https://www.getyourguide.com/tel-aviv-l487/israel-s-mediterranean-coast-full-day-tour-from-tel-aviv-t22120/",
+      ...regionalToursListings["caesarea-haifa-akko"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["caesarea-haifa-akko"].sourceUrl,
     },
   },
   {
@@ -3427,11 +3442,9 @@ export const tourProducts: TourProduct[] = [
     inclusions: "Licensed guide and vehicle; entry fees and meals extra",
     note: "A minimum participation requirement applies; confirm the departure.",
     rating: {
-      value: 5,
-      count: 6,
-      checkedAt: "2026-11-23",
-      sourceUrl:
-        "https://www.viator.com/tours/Tel-Aviv/Caesarea-Haifa-and-Acre-Tiny-group-from-Tel-aviv/d920-58143P8",
+      ...regionalToursListings["north-coast-small-group"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["north-coast-small-group"].sourceUrl,
     },
   },
   {
@@ -3454,11 +3467,9 @@ export const tourProducts: TourProduct[] = [
       "Coach transport and guide; the supplier lists selected national-park and grotto entries",
     note: "Rosh Hanikra is on the advertised itinerary but access may change. Confirm the grottos, garden viewpoint and any ticket charges.",
     rating: {
-      value: 4.4,
-      count: 409,
-      checkedAt: "2026-11-23",
-      sourceUrl:
-        "https://www.viator.com/tours/Tel-Aviv/Caeserea-Rosh-Hanikra-and-Acre-Day-Trip-from-Tel-Aviv/d920-5209CAESER",
+      ...regionalToursListings["coast-coach-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["coast-coach-tel-aviv"].sourceUrl,
     },
   },
   {
@@ -3479,6 +3490,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Selected Jerusalem hotels; confirm the assigned pickup and departure time",
     inclusions: "Coach travel, guide and selected listed attraction admissions",
     note: "Rosh Hanikra and border-area access are subject to current restrictions. Confirm actual included tickets and return time.",
+    rating: {
+      ...regionalToursListings["coast-coach-jerusalem"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["coast-coach-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "coast-akko-jerusalem",
@@ -3499,6 +3515,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Guide and shared transport; Caesarea and Akko attractions have separately advertised admissions",
     note: "This product lists Caesarea, Akko and Haifa, not guaranteed grotto entry. Check the chosen-date itinerary and admission costs.",
+    rating: {
+      ...regionalToursListings["coast-akko-jerusalem"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["coast-akko-jerusalem"].sourceUrl,
+    },
   },
   {
     id: "coast-private-jerusalem-tel-aviv",
@@ -3539,6 +3560,11 @@ export const tourProducts: TourProduct[] = [
     inclusions:
       "Private air-conditioned vehicle, authorised guide and pickup; selected attraction fees extra",
     note: "The advertised Rosh Hanikra grotto visit depends on current site access. The tour provider lists up to seven guests.",
+    rating: {
+      ...regionalToursListings["coast-private-cross-israel"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["coast-private-cross-israel"].sourceUrl,
+    },
   },
   {
     id: "coast-private-rosh-hanikra",
@@ -3558,6 +3584,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Tel Aviv hotel pickup; final location arranged directly with the guide",
     inclusions: "Private transport and licensed guide; admissions, meals and gratuities extra",
     note: "Rosh Hanikra and access near the northern border must be confirmed for the booking date; longer visits may affect the schedule.",
+    rating: {
+      ...regionalToursListings["coast-private-rosh-hanikra"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["coast-private-rosh-hanikra"].sourceUrl,
+    },
   },
 
   {
@@ -4006,6 +4037,11 @@ export const tourProducts: TourProduct[] = [
     pickup: "Carmel Market entrance; ends in Kerem HaTeimanim",
     inclusions: "Market visit, cooking workshop and meal; check the booked menu",
     note: "Finishes away from the meeting point. Check dietary arrangements, participation age and current workshop dates.",
+    rating: {
+      ...regionalToursListings["carmel-market-cooking"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["carmel-market-cooking"].sourceUrl,
+    },
   },
   {
     id: "eilat-red-mountains-sea",
@@ -4120,6 +4156,198 @@ export const tourProducts: TourProduct[] = [
     pickup: "Pickup arranged within Eilat with the operator",
     inclusions: "Private guiding, desert jeep and advertised refreshment break",
     note: "Hiking involves rocky terrain and possible ladders. Check group size, physical requirements and included costs.",
+  },
+  {
+    id: "galilee-entry-included-tel-aviv",
+    status: "published",
+    operatorId: "rent-a-guide",
+    originIds: ["tel-aviv"],
+    destinationIds: ["nazareth", "galilee", "jordan-river"],
+    tagIds: ["christian", "nature"],
+    title: "Nazareth & Sea of Galilee with entry fees",
+    summary:
+      "A guided day through Nazareth and selected lakeside pilgrimage sites, with a stop at the Jordan River.",
+    duration: "About 10.5 hours",
+    durationMinutes: 630,
+    length: "full-day",
+    format: "shared",
+    formatLabel: "Shared guided day trip",
+    pickup: "Selected Tel Aviv hotels",
+    inclusions: "Guided transport and listed admission fees",
+    note: "Meals and tips are extra. Confirm the pickup and itinerary.",
+    rating: {
+      ...regionalToursListings["galilee-entry-included-tel-aviv"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["galilee-entry-included-tel-aviv"].sourceUrl,
+    },
+  },
+  {
+    id: "galilee-custom-private",
+    status: "published",
+    operatorId: "guided-tours-israel",
+    originIds: ["tel-aviv", "jerusalem", "haifa"],
+    destinationIds: ["nazareth", "galilee"],
+    tagIds: ["christian", "heritage"],
+    title: "Private Nazareth & Galilee tour with flexible pickup",
+    summary:
+      "A customizable guided route through Nazareth and the Sea of Galilee, with a choice of departure cities.",
+    duration: "About 10 hours",
+    durationMinutes: 600,
+    length: "full-day",
+    format: "private",
+    formatLabel: "Private guided day trip",
+    pickup: "Tel Aviv, Jerusalem or Haifa, by arrangement",
+    inclusions: "Private guide and vehicle, customized sightseeing",
+    note: "Confirm the requested stops, admission charges and pickup before booking.",
+    rating: {
+      ...regionalToursListings["galilee-custom-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["galilee-custom-private"].sourceUrl,
+    },
+  },
+  {
+    id: "nazareth-local-private",
+    status: "published",
+    operatorId: "around-tour",
+    originIds: ["nazareth"],
+    destinationIds: ["nazareth"],
+    tagIds: ["christian", "heritage"],
+    title: "Private walking tour of historic Nazareth",
+    summary:
+      "Explore the Basilica of the Annunciation, St. Joseph’s Church, old market streets and Mary’s Well with a local guide.",
+    duration: "About 3 hours",
+    durationMinutes: 180,
+    length: "short",
+    format: "private",
+    formatLabel: "Private guided walk",
+    pickup: "Meeting point in Nazareth",
+    inclusions: "Private guide through the historic city",
+    note: "Arrange your own transportation to Nazareth and confirm church opening times.",
+    rating: {
+      ...regionalToursListings["nazareth-local-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["nazareth-local-private"].sourceUrl,
+    },
+  },
+  {
+    id: "haifa-local-private",
+    status: "published",
+    operatorId: "around-tour",
+    originIds: ["haifa"],
+    destinationIds: ["haifa"],
+    tagIds: ["heritage", "nature"],
+    title: "Haifa with a private local guide",
+    summary:
+      "Discover the German Colony, Louis Promenade and views of the Bahá’í Gardens during a city tour.",
+    duration: "About 3 hours",
+    durationMinutes: 180,
+    length: "short",
+    format: "private",
+    formatLabel: "Private guided city tour",
+    pickup: "Meeting point in Haifa",
+    inclusions: "Private guide",
+    note: "Confirm the route and whether access inside the gardens is included.",
+    rating: {
+      ...regionalToursListings["haifa-local-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["haifa-local-private"].sourceUrl,
+    },
+  },
+  {
+    id: "caesarea-ezraider",
+    status: "published",
+    operatorId: "segs-ezraider",
+    originIds: ["caesarea"],
+    destinationIds: ["caesarea"],
+    tagIds: ["heritage", "nature"],
+    title: "Caesarea guided EZ-Raider experience",
+    summary:
+      "Explore Caesarea’s coastal scenery and historic surroundings on a guided electric off-road vehicle.",
+    duration: "About 2 hours",
+    durationMinutes: 120,
+    length: "short",
+    format: "shared",
+    formatLabel: "Guided electric off-road ride",
+    pickup: "Meeting point in Caesarea",
+    inclusions: "Guided ride and equipment",
+    note: "Check rider eligibility, terrain and archaeological park admission.",
+    rating: {
+      ...regionalToursListings["caesarea-ezraider"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["caesarea-ezraider"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-culinary-private",
+    status: "published",
+    operatorId: "nissim-slama",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["food"],
+    title: "Private Jerusalem market culinary tour",
+    summary:
+      "Explore the flavors and traditions of Mahane Yehuda with a private culinary guide and tastings.",
+    duration: "About 2 hours",
+    durationMinutes: 120,
+    length: "short",
+    format: "private",
+    formatLabel: "Private guided tasting",
+    pickup: "Meet in the market area",
+    inclusions: "Guided culinary walk and tastings",
+    note: "Price varies by group size. Confirm dietary needs and inclusions.",
+    rating: {
+      ...regionalToursListings["jerusalem-culinary-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["jerusalem-culinary-private"].sourceUrl,
+    },
+  },
+  {
+    id: "jerusalem-shabbat-dinner",
+    status: "published",
+    operatorId: "eatwith",
+    originIds: ["jerusalem"],
+    destinationIds: ["jerusalem"],
+    tagIds: ["food"],
+    title: "Hosted Shabbat dinner in Jerusalem",
+    summary:
+      "Share a traditional kosher Shabbat dinner with a local host and learn about the Friday evening traditions.",
+    duration: "About 2.5 hours",
+    durationMinutes: 150,
+    length: "short",
+    format: "shared",
+    formatLabel: "Hosted dining experience",
+    pickup: "Host’s location provided with booking",
+    inclusions: "Hosted Shabbat dinner",
+    note: "Confirm available dates, dietary requirements and the meeting address.",
+    rating: {
+      ...regionalToursListings["jerusalem-shabbat-dinner"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["jerusalem-shabbat-dinner"].sourceUrl,
+    },
+  },
+  {
+    id: "tel-aviv-food-drink-private",
+    status: "published",
+    operatorId: "explore-tel-aviv-tours",
+    originIds: ["tel-aviv"],
+    destinationIds: ["tel-aviv"],
+    tagIds: ["food"],
+    title: "Tel Aviv’s hidden culinary gems",
+    summary:
+      "Discover local food stops and the Carmel Market neighborhood on a private food and drink experience.",
+    duration: "About 2.5–3.5 hours",
+    durationMinutes: 210,
+    length: "short",
+    format: "private",
+    formatLabel: "Private culinary walk",
+    pickup: "Meeting point in Tel Aviv",
+    inclusions: "Guided food and drink experience",
+    note: "Confirm the tastings, drinks and dietary options in your booked itinerary.",
+    rating: {
+      ...regionalToursListings["tel-aviv-food-drink-private"].rating,
+      checkedAt: regionalToursCheckDate,
+      sourceUrl: regionalToursListings["tel-aviv-food-drink-private"].sourceUrl,
+    },
   },
 ];
 
@@ -4577,9 +4805,72 @@ export const tourBookingOffers: TourBookingOffer[] = (
       "viator",
       "https://www.viator.com/tours/Eilat/Unforgettable-Jeep-and-Hiking-Red-Canyon-Tour/d23242-431991P1",
     ],
+    [
+      "galilee-entry-included-tel-aviv",
+      "getyourguide",
+      "https://www.getyourguide.com/tel-aviv-l487/from-tel-aviv-nazareth-and-sea-of-galilee-with-entry-fees-a-t20528/",
+    ],
+    [
+      "galilee-custom-private",
+      "getyourguide",
+      "https://www.getyourguide.com/tel-aviv-l487/private-tour-to-nazareth-and-galilee-t27857/",
+    ],
+    [
+      "nazareth-local-private",
+      "getyourguide",
+      "https://www.getyourguide.com/nazareth-l211/nazareth-private-tour-t482737/",
+    ],
+    [
+      "haifa-local-private",
+      "getyourguide",
+      "https://www.getyourguide.com/haifa-l2051/haifa-tour-with-a-private-guide-t480182/",
+    ],
+    [
+      "caesarea-ezraider",
+      "getyourguide",
+      "https://www.getyourguide.com/caesarea-l1515/caesarea-ez-raider-guided-tour-2025-t881738/",
+    ],
+    [
+      "jerusalem-culinary-private",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Private-Guided-Tour-to-the-Culinary-World-of-Jerusalem-Market/d921-149476P2",
+    ],
+    [
+      "jerusalem-shabbat-dinner",
+      "viator",
+      "https://www.viator.com/tours/Jerusalem/Spiritual-Shabbat-Dinner-In-Jerusalem/d921-75909P603",
+    ],
+    [
+      "tel-aviv-food-drink-private",
+      "viator",
+      "https://www.viator.com/tours/Tel-Aviv/Tel-Avivs-Hidden-Culinary-Gems/d920-436940P1",
+    ],
   ] as const
 ).map(([productId, partnerId, publicUrl]): TourBookingOffer => {
   const id = `tour-${productId}-${partnerId}`;
+  if (Object.hasOwn(regionalToursListings, productId)) {
+    const listing = regionalToursListings[productId as keyof typeof regionalToursListings];
+    if (listing.sourceUrl === publicUrl) {
+      const checkedAt = regionalToursCheckDate;
+      return {
+        id,
+        productId,
+        partnerId,
+        publicUrl,
+        checkedAt,
+        ...("price" in listing
+          ? {
+              listedPrice: {
+                ...listing.price,
+                kind: "published_snapshot" as const,
+                checkedAt,
+                sourceId: id,
+              },
+            }
+          : {}),
+      };
+    }
+  }
   if (Object.hasOwn(desertToursListings, productId)) {
     const listing = desertToursListings[productId as keyof typeof desertToursListings];
     if (listing.sourceUrl === publicUrl) {
@@ -5288,6 +5579,11 @@ export const operators: Operator[] = [
   { id: "tourist-israel", name: "Tourist Israel", kind: "tour_operator" },
   { id: "compass-travel", name: "Compass Travel Israel", kind: "tour_operator" },
   { id: "ilya-pevzner", name: "Ilya Pevzner Guide Israel", kind: "tour_operator" },
+  { id: "around-tour", name: "AroundTour", kind: "tour_operator" },
+  { id: "segs-ezraider", name: "Segs - EZRAIDER Tours Ltd", kind: "tour_operator" },
+  { id: "nissim-slama", name: "Nissim Slama", kind: "tour_operator" },
+  { id: "eatwith", name: "Eatwith", kind: "tour_operator" },
+  { id: "explore-tel-aviv-tours", name: "Explore Tel Aviv Tours", kind: "tour_operator" },
   { id: "rent-a-guide", name: "Rent-a-Guide", kind: "tour_operator" },
   { id: "guided-tours-israel", name: "Guided Tours Israel", kind: "tour_operator" },
   { id: "taxigo-online", name: "taxiGo.online", kind: "tour_operator" },
@@ -5319,6 +5615,142 @@ export const AIRALO_MENA_AFFILIATE_URL =
   "https://tp.media/r?marker=622032&trs=406243&p=8310&u=https%3A%2F%2Fwww.airalo.com%2Fmiddle-east-and-north-africa-esim%2Fmena-30days-5gb&campaign_id=541";
 
 export const affiliateConfig: Record<string, { trackingUrl: string } | undefined> = {
+  "tour-nazareth-galilee-tel-aviv-getyourguide@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fjerusalem-nazareth-tiberias-and-sea-of-galilee-tour-t21581%2F&campaign_id=108",
+  },
+  "tour-galilee-entry-included-tel-aviv-getyourguide@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Ffrom-tel-aviv-nazareth-and-sea-of-galilee-with-entry-fees-a-t20528%2F&campaign_id=108",
+  },
+  "tour-galilee-nazareth-jordan-viator@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FHighlights-Around-the-Sea-of-Galilee-Tour%2Fd920-26254P72&campaign_id=47",
+  },
+  "tour-nazareth-galilee-jerusalem-viator@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FNazareth-Tiberias-and-the-Sea-of-Galilee-Day-Trip-from-Jerusalem%2Fd921-5209NAZAJ&campaign_id=47",
+  },
+  "tour-nazareth-local-private-getyourguide@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fnazareth-l211%2Fnazareth-private-tour-t482737%2F&campaign_id=108",
+  },
+  "tour-galilee-custom-private-getyourguide@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fprivate-tour-to-nazareth-and-galilee-t27857%2F&campaign_id=108",
+  },
+  "tour-galilee-private-tel-aviv-viator@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FPrivate-Tour-Nazareth-Tiberias-and-Sea-of-Galilee-Day-Trip-from-Tel-Aviv%2Fd920-5209PRVNAZAT&campaign_id=47",
+  },
+  "tour-galilee-private-jerusalem-viator@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Tour-Nazareth-Tiberias-and-Sea-of-Galilee-Day-Trip-from-Jerusalem%2Fd921-5209PRVNAZAJ&campaign_id=47",
+  },
+  "tour-nazareth-magdala-private-viator@tours-nazareth-galilee-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FNazareth-Tiberias-and-the-Sea-of-Galilee%2Fd920-29414P6&campaign_id=47",
+  },
+  "tours-nazareth-galilee-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FNazareth%2Fd36686&campaign_id=47",
+  },
+  "tours-nazareth-galilee-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursgalilee&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fnazareth-l211%2F&campaign_id=108",
+  },
+  "tour-caesarea-haifa-akko-getyourguide@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fisrael-s-mediterranean-coast-full-day-tour-from-tel-aviv-t22120%2F&campaign_id=108",
+  },
+  "tour-coast-coach-tel-aviv-viator@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaeserea-Rosh-Hanikra-and-Acre-Day-Trip-from-Tel-Aviv%2Fd920-5209CAESER&campaign_id=47",
+  },
+  "tour-coast-coach-jerusalem-viator@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FCaeserea-and-Rosh-Hanikra-Day-Trip-from-Jerusalem%2Fd921-5209CAESERJ&campaign_id=47",
+  },
+  "tour-coast-akko-jerusalem-viator@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FAkko-Nazareth-and-Caesarea-Day-Tour%2Fd921-26254P71&campaign_id=47",
+  },
+  "tour-north-coast-small-group-viator@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaesarea-Haifa-and-Acre-Tiny-group-from-Tel-aviv%2Fd920-58143P8&campaign_id=47",
+  },
+  "tour-haifa-local-private-getyourguide@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fhaifa-l2051%2Fhaifa-tour-with-a-private-guide-t480182%2F&campaign_id=108",
+  },
+  "tour-caesarea-ezraider-getyourguide@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fcaesarea-l1515%2Fcaesarea-ez-raider-guided-tour-2025-t881738%2F&campaign_id=108",
+  },
+  "tour-coast-private-cross-israel-viator@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2F1-Day-Tel-Aviv-and-Caesarea%2Fd920-101217P9&campaign_id=47",
+  },
+  "tour-coast-private-rosh-hanikra-viator@tours-northern-coast-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FHaifa%2FCaesarea-Haifa-Akko-and-Rosh-Hanikra-Private-Tour-from-Tel-Aviv%2Fd4472-368992P3&campaign_id=47",
+  },
+  "tours-northern-coast-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FTel-Aviv-attractions%2FCaesarea%2Fd920-a18549&campaign_id=47",
+  },
+  "tours-northern-coast-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourscoast&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fcaesarea-l1515%2F&campaign_id=108",
+  },
+  "tour-tel-aviv-carmel-group-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCarmel-Market-Tasting-Tour%2Fd920-58980P6&campaign_id=47",
+  },
+  "tour-levinsky-market-tasting-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FLevinsky-Market-Tasting-Tour%2Fd920-58980P5&campaign_id=47",
+  },
+  "tour-carmel-market-food-tour-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FMarket-tour-and-Israeli-cooking-workshop%2Fd920-198140P1&campaign_id=47",
+  },
+  "tour-jaffa-carmel-walk-getyourguide@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Ftel-aviv-urban-tour-architecture-food-street-art-t203290%2F&campaign_id=108",
+  },
+  "tour-tel-aviv-food-drink-private-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FTel-Avivs-Hidden-Culinary-Gems%2Fd920-436940P1&campaign_id=47",
+  },
+  "tour-jerusalem-private-market-food-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Jerusalems-market-Culinary-Tour%2Fd921-268670P2&campaign_id=47",
+  },
+  "tour-jerusalem-culinary-private-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Guided-Tour-to-the-Culinary-World-of-Jerusalem-Market%2Fd921-149476P2&campaign_id=47",
+  },
+  "tour-jerusalem-shabbat-dinner-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FSpiritual-Shabbat-Dinner-In-Jerusalem%2Fd921-75909P603&campaign_id=47",
+  },
+  "tour-jerusalem-market-food-walk-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMahane-Yehuda-Market-Food-Tour-Taste-Jerusalems-Flavors%2Fd921-5677355P3&campaign_id=47",
+  },
+  "tour-carmel-market-cooking-viator@tours-food-markets-v2": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FJons-Carmel-Market-Cooking-Class-and-Food-Tour%2Fd920-129348P1&campaign_id=47",
+  },
+  "tours-food-markets-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FIsrael-tours%2FFood-Tours%2Fd919-g6-c80&campaign_id=47",
+  },
+  "tours-food-markets-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.toursfood&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fisrael-l169033%2Ffood-drinks-tc103%2F&campaign_id=108",
+  },
   "shabbat-israel-day-trips-gyg": { trackingUrl: "https://getyourguide.tpk.lv/oJlTYNyo" },
   "shabbat-israel-day-trips-viator": { trackingUrl: "https://viator.tpk.lv/b3HynOy7" },
   "hotel-dan-eilat-expedia": { trackingUrl: "https://expedia.tpk.lv/vXEqswIx" },

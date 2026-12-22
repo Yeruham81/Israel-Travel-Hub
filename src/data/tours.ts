@@ -414,7 +414,21 @@ export const tourPhotos: Record<string, GuidePhoto> = {
   "levinsky-market-tasting": migration["food-2"],
   "jerusalem-private-market-food": migration["food-3"],
   "jerusalem-market-food-walk": migration["food-4"],
-  "carmel-market-cooking": migration["food-6"],
+  "carmel-market-cooking": migration["food-8"],
+  "galilee-entry-included-tel-aviv": {
+    src: tiberiasHeritage,
+    alt: "Historic stone buildings in Tiberias",
+  },
+  "galilee-custom-private": { src: galileeHero, alt: "Green hills and countryside in the Galilee" },
+  "nazareth-local-private": {
+    src: "/images/attractions/annunciation-grotto.webp",
+    alt: "Grotto at the Basilica of the Annunciation in Nazareth",
+  },
+  "haifa-local-private": { src: heroHaifa, alt: "Haifa and Mount Carmel cityscape" },
+  "caesarea-ezraider": { src: caesareaTheatreCard, alt: "Ancient Roman theatre at Caesarea" },
+  "jerusalem-culinary-private": migration["food-10"],
+  "jerusalem-shabbat-dinner": migration["food-7"],
+  "tel-aviv-food-drink-private": migration["food-1"],
   "eilat-red-mountains-sea": {
     src: ramonJeep,
     alt: "Off-road vehicle in a southern Israel desert setting; illustrative photograph",
@@ -1448,7 +1462,7 @@ export const tourCategories: TourCategory[] = [
     description:
       "Compare Nazareth and Sea of Galilee tours from Tel Aviv and Jerusalem, including biblical sites, guided day trips and private Galilee routes.",
     intro:
-      "Discover Nazareth's historic churches and the lakeside sites where the Gospel stories unfolded. Compare guided day trips and private tours from Jerusalem or Tel Aviv, or ask me to arrange your own private transport around the Galilee.",
+      "Discover Nazareth's historic churches and the lakeside sites where the Gospel stories unfolded. Compare guided day trips from Jerusalem or Tel Aviv, a private tour with Haifa pickup and a shorter walk in Nazareth. You can also arrange private transport around the Galilee.",
     photo: migration["EXISTING:galilee"],
     match: { destinations: ["nazareth", "galilee"] },
     paragraphs: [
@@ -1505,7 +1519,7 @@ export const tourCategories: TourCategory[] = [
     description:
       "Compare Caesarea, Haifa and Acre day tours from Tel Aviv and Jerusalem, including group excursions, private guides and flexible transport.",
     intro:
-      "Follow Israel’s Mediterranean coast from Roman Caesarea through Haifa’s hillside viewpoints to the historic harbour and markets of Akko (Acre). Compare guided group trips and private experiences from Tel Aviv or Jerusalem, or arrange a flexible day with your own driver.",
+      "Follow Israel’s Mediterranean coast from Roman Caesarea through Haifa’s hillside viewpoints to the historic harbour and markets of Akko (Acre). Compare guided day trips from Tel Aviv or Jerusalem, shorter activities in Haifa and Caesarea, or arrange a flexible day with your own driver.",
     photo: airport["caesarea"]!,
     match: { destinations: ["caesarea", "haifa", "akko"] },
     paragraphs: [
@@ -1686,7 +1700,7 @@ export const tourCategories: TourCategory[] = [
     description:
       "Compare Jerusalem and Tel Aviv food tours, Mahane Yehuda and Levinsky Market tastings, Carmel Market cooking, and private culinary walks.",
     intro:
-      "Discover Israeli food through the markets, neighborhoods and people who make it. Compare tastings in Jerusalem’s Mahane Yehuda Market with culinary walks, market visits and a cooking workshop in Tel Aviv.",
+      "Discover Israeli food through the markets, neighborhoods and people who make it. Compare tastings in Jerusalem’s Mahane Yehuda Market with culinary walks, market visits and a cooking workshop in Tel Aviv. A hosted Shabbat dinner offers another way to experience local traditions.",
     photo: migration["what-to-eat-in-israel"],
     match: { tags: ["food"] },
     paragraphs: [
