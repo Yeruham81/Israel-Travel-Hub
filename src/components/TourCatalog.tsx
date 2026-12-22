@@ -293,13 +293,13 @@ export function ExternalTourCard({
           tour.id === "tel-aviv-home-cooking"
             ? "Starting price shown for 8 travelers."
             : [
-                "jerusalem-private-market-food",
-                "masada-private-jerusalem",
-                "jerusalem-culinary-private",
-                "ramon-cliff-rappelling",
-                "ramon-day-tel-aviv",
-                "golan-north-premium",
-              ].includes(tour.id)
+                  "jerusalem-private-market-food",
+                  "masada-private-jerusalem",
+                  "jerusalem-culinary-private",
+                  "ramon-cliff-rappelling",
+                  "ramon-day-tel-aviv",
+                  "golan-north-premium",
+                ].includes(tour.id)
               ? "Price varies by group size."
               : undefined
         }
