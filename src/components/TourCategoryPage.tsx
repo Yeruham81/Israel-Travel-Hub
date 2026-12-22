@@ -214,7 +214,9 @@ export function TourCategoryPage({
   const [subjectRequest, setSubjectRequest] = useState<{ value: string }>();
   const visibleOwner = filterTours(
     id,
-    ["jerusalem", "tel-aviv-jaffa"].includes(id) ? {} : filters,
+    ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+      ? {}
+      : filters,
   ).some(isOwnerTour);
   const path = tourCategoryPaths[id];
   const title = category.title;
@@ -225,14 +227,14 @@ export function TourCategoryPage({
     ...(tour.price ? [tour.price.sourceId] : []),
     ...offersForTour(
       tour.id,
-      id === "jerusalem"
-        ? "tours-jerusalem"
-        : id === "tel-aviv-jaffa"
-          ? "tours-tel-aviv-jaffa"
-          : undefined,
+      ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
+        ? `tours-${id}`
+        : undefined,
     )
       .filter(
-        (offer) => !["jerusalem", "tel-aviv-jaffa"].includes(id) || offer.provider.isAffiliate,
+        (offer) =>
+          !["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id) ||
+          offer.provider.isAffiliate,
       )
       .map((offer) => offer.id),
   ]);
@@ -321,7 +323,7 @@ export function TourCategoryPage({
       )}
       <OnThisPage
         compactLabels={
-          ["jerusalem", "tel-aviv-jaffa"].includes(id)
+          ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
             ? { "choosing-tour": "Choosing a Tour" }
             : undefined
         }
@@ -330,11 +332,11 @@ export function TourCategoryPage({
           ...(visibleOwner ? ([["my-private-days", "My private day trips"]] as const) : []),
           [
             "choosing-tour",
-            ["jerusalem", "tel-aviv-jaffa"].includes(id)
+            ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
               ? "Choosing a Tour"
               : "Choosing the right tour",
           ],
-          ...(["jerusalem", "tel-aviv-jaffa"].includes(id)
+          ...(["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
             ? ([["before-booking", "Before You Book"]] as const)
             : []),
           ["faq", "FAQ"],
@@ -377,6 +379,8 @@ export function TourCategoryPage({
           <JerusalemTourPlanner choose={onChange} />
         ) : id === "tel-aviv-jaffa" ? (
           <TelAvivTourPlanner choose={onChange} />
+        ) : id === "masada-dead-sea" || id === "bethlehem-jericho" ? (
+          <DesertTourPlanner category={id} choose={onChange} />
         ) : (
           <>
             {" "}
@@ -396,20 +400,6 @@ export function TourCategoryPage({
               ))}
             </div>
           </>
-        )}
-        {id === "bethlehem-jericho" && (
-          <p className="mt-4 text-sm text-muted-foreground">
-            For the Qasr al-Yahud portion of the trip,{" "}
-            <a
-              href="https://en.parks.org.il/reserve-park/baptismal-site-on-the-jordan-river-qasr-al-yahud/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline"
-            >
-              check the official visitor information
-            </a>
-            . Opening, admission and permitted activities can change.
-          </p>
         )}
         {id === "negev-ramon" && (
           <p className="mt-4 text-sm text-muted-foreground">
@@ -469,20 +459,6 @@ export function TourCategoryPage({
               Rosh Hanikra site information
             </a>{" "}
             for visiting arrangements.
-          </p>
-        )}
-        {id === "masada-dead-sea" && (
-          <p className="mt-4 text-sm text-muted-foreground">
-            Ein Gedi access changes after floods.{" "}
-            <a
-              href="https://en.parks.org.il/reserve-park/en-gedi-nature-reserve/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline"
-            >
-              Check current routes and advance reservations with the parks authority
-            </a>{" "}
-            before your visit.
           </p>
         )}
         {id === "jerusalem" && (
@@ -571,7 +547,7 @@ export function TourCategoryPage({
                   : "mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
               }
             >
-              {["jerusalem", "tel-aviv-jaffa"].includes(id)
+              {["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
                 ? localCards.map((item) => (
                     <article
                       key={item.to}
@@ -749,7 +725,7 @@ export function TourCategoryPage({
       <SourceList
         ids={sourceIds}
         affiliateUrl={
-          ["jerusalem", "tel-aviv-jaffa"].includes(id)
+          ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(id)
             ? (sourceId) =>
                 products
                   .flatMap((tour) => offersForTour(tour.id, `tours-${id}`))
@@ -960,6 +936,243 @@ function TelAvivTourPlanner({ choose }: { choose: (filters: TourSearch) => void 
           <a href="/travel-blog/tel-aviv-to-jerusalem/">how to travel from Tel Aviv to Jerusalem</a>
           .
         </p>
+      </section>
+    </>
+  );
+}
+
+const masadaChoices: [string, string, string, TourSearch][] = [
+  [
+    "Masada & Dead Sea classic",
+    "9–10 hrs",
+    "Fortress history and a beach stop",
+    { q: "fortress designated", format: "shared", destination: "masada" },
+  ],
+  [
+    "Ein Gedi combination",
+    "10–12 hrs",
+    "Desert landscapes and nature",
+    { destination: "ein-gedi" },
+  ],
+  ["Sunrise hike", "10–12 hrs", "An early start and a demanding climb", { q: "sunrise" }],
+  ["Dead Sea beach day", "10 hrs", "More time at the water", { q: "relaxation" }],
+  [
+    "Private guided tour",
+    "10 hrs",
+    "A flexible itinerary with your own guide",
+    { format: "private" },
+  ],
+  [
+    "Small group & Bedouin hospitality",
+    "7–8 hrs",
+    "A smaller group and cultural stop",
+    { q: "Bedouin" },
+  ],
+];
+const bethlehemChoices: [string, string, string, TourSearch][] = [
+  [
+    "Bethlehem half-day",
+    "3–5 hrs",
+    "Main Christian landmarks",
+    { destination: "bethlehem", length: "short" },
+  ],
+  [
+    "Bethlehem, Jericho & Jordan River",
+    "7–11 hrs",
+    "Churches, ancient sites and Qasr al-Yahud",
+    { q: "Bethlehem Jericho", destination: "jordan-river" },
+  ],
+  [
+    "Jericho & Jordan River with Dead Sea",
+    "10–12 hrs",
+    "Jordan Valley highlights without Bethlehem",
+    { q: "Mount of Temptation area" },
+  ],
+  [
+    "Jerusalem & Bethlehem",
+    "10 hrs",
+    "Two historic cities",
+    { q: "Jerusalem Bethlehem", destination: "jerusalem" },
+  ],
+  [
+    "Bethlehem & Dead Sea",
+    "8–11 hrs",
+    "Pilgrimage sites and a beach stop",
+    { destination: "dead-sea", q: "Nativity" },
+  ],
+  [
+    "Private Bethlehem visit",
+    "3–5 hrs",
+    "A personal guide and flexible timing",
+    { format: "private" },
+  ],
+];
+
+function DesertTourPlanner({
+  category,
+  choose,
+}: {
+  category: "masada-dead-sea" | "bethlehem-jericho";
+  choose: (filters: TourSearch) => void;
+}) {
+  const masada = category === "masada-dead-sea";
+  return (
+    <>
+      <div className="mt-5 overflow-x-auto rounded-xl border">
+        <table className="w-full text-left text-sm">
+          <caption className="p-3 text-left">
+            Select a tour type to see matching options above.
+          </caption>
+          <thead className="bg-secondary">
+            <tr>
+              {["Tour type", "Typical duration", "Best for"].map((h) => (
+                <th key={h} scope="col" className="p-3">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(masada ? masadaChoices : bethlehemChoices).map(([name, duration, why, filters]) => (
+              <tr key={name} className="border-t">
+                <th scope="row" className="p-3">
+                  <button
+                    type="button"
+                    className="text-left text-primary underline"
+                    onClick={() => {
+                      choose(filters);
+                      document.getElementById("tour-catalog")?.scrollIntoView();
+                    }}
+                  >
+                    {name}
+                  </button>
+                </th>
+                <td className="p-3">{duration}</td>
+                <td className="p-3">{why}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <section
+        id="before-booking"
+        className="mt-8 scroll-mt-24 space-y-4 leading-relaxed [&_a]:text-primary [&_a]:underline"
+      >
+        {masada ? (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book a Masada & Dead Sea Tour</h2>
+            <p>
+              <strong>Choose your departure city.</strong> The drive from Jerusalem is usually
+              shorter than from Tel Aviv. Confirm whether pickup is at your hotel or at a central
+              meeting point and check the expected return time. Compare my guides to traveling from{" "}
+              <a href="/travel-blog/jerusalem-to-the-dead-sea/">Jerusalem to the Dead Sea</a> and{" "}
+              <a href="/travel-blog/tel-aviv-to-the-dead-sea/">Tel Aviv to the Dead Sea</a> for
+              independent travel options.
+            </p>
+            <p>
+              <strong>Plan your Masada visit.</strong> Classic guided tours generally use the cable
+              car. Sunrise tours may involve climbing the steep Snake Path on foot. Choose a route
+              that suits your mobility, ask about operating hours and read my{" "}
+              <a href="/attractions/masada/">Masada visitor guide</a> for the two entrances, tickets
+              and walking routes.
+            </p>
+            <p>
+              <strong>Check the nature stop.</strong> Access at{" "}
+              <a href="/attractions/ein-gedi/">Ein Gedi</a> can change with flood damage, heat and
+              weather. Check the{" "}
+              <a
+                href="https://en.parks.org.il/reserve-park/en-gedi-nature-reserve/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                official reserve information
+              </a>{" "}
+              and confirm the route, any substitute stop and park reservations with the operator.
+            </p>
+            <p>
+              <strong>Prepare for the beach.</strong> Bring water, a swimsuit, shoes suitable for
+              the shoreline and sun protection. Use designated bathing beaches and follow posted
+              safety instructions. My <a href="/attractions/dead-sea/">Dead Sea visitor guide</a>{" "}
+              explains beach facilities and practical precautions.
+            </p>
+            <p>
+              <strong>Compare the final cost.</strong> Check whether national park entry, the cable
+              car, beach admission, meals and return transport are included. A private guide is
+              different from my private car-and-driver service, which includes transport. For a
+              longer visit, compare <a href="/travel-blog/best-dead-sea-hotels/">Dead Sea hotels</a>{" "}
+              and <a href="/travel-blog/dead-sea-attractions/">other attractions in the area</a>.
+            </p>
+            <p>
+              <strong>Choose the right date.</strong> Confirm opening hours and transport for
+              weekends and holidays, especially if you need to reach a meeting point independently.
+              Read my <a href="/travel-blog/shabbat-in-israel/">Shabbat travel guide</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book a Bethlehem or Jericho Tour</h2>
+            <p>
+              <strong>Confirm your travel eligibility first.</strong> Bethlehem and parts of Jericho
+              are in Palestinian Authority-administered areas. The permitted route and documentation
+              requirements depend on nationality and current conditions. Check your government's
+              current travel advice, for example{" "}
+              <a
+                href="https://www.gov.uk/foreign-travel-advice/israel/regional-risks"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                the UK regional travel guidance
+              </a>
+              , and confirm your specific circumstances with the operator before paying. Carry the
+              required passport and entry documents.
+            </p>
+            <p>
+              <strong>Choose your pickup and return.</strong> Check the departure city, the exact
+              meeting point and any checkpoint handover or vehicle change. Read my guides on
+              traveling{" "}
+              <a href="/travel-blog/jerusalem-to-bethlehem/">from Jerusalem to Bethlehem</a> and{" "}
+              <a href="/travel-blog/tel-aviv-to-bethlehem/">from Tel Aviv to Bethlehem</a>. Allow
+              extra time for checkpoints and do not schedule a tight onward connection.
+            </p>
+            <p>
+              <strong>Plan church visits.</strong> Cover shoulders and knees, and allow time for
+              queues, services and restricted access at the Church of the Nativity. Admission to the
+              church does not guarantee a visit to the Birth Grotto. Ask the local guide which
+              churches and additional stops are included. For pilgrimage planning, read my{" "}
+              <a href="/travel-blog/christian-tours-in-israel/">Christian tours guide</a> and{" "}
+              <a href="/travel-blog/churches-in-jerusalem/">guide to churches in Jerusalem</a>.
+            </p>
+            <p>
+              <strong>Choose the correct Jordan River site.</strong>{" "}
+              <a href="/attractions/qasr-el-yahud/">Qasr al-Yahud</a> is near Jericho. A sightseeing
+              stop does not automatically include a baptism ceremony. Check the{" "}
+              <a
+                href="https://en.parks.org.il/reserve-park/baptismal-site-on-the-jordan-river-qasr-al-yahud/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                official visitor information
+              </a>{" "}
+              for site access and see my{" "}
+              <a href="/travel-blog/baptism-in-the-jordan-river/">Jordan River baptism guide</a> for
+              practical arrangements.
+            </p>
+            <p>
+              <strong>Compare guiding and admissions.</strong> Some tours guide only in Bethlehem,
+              with free time in Jericho. Confirm if the archaeological sites, Mount of Temptation
+              cable car, beach entry, meals and local transfers are included. If you want more time
+              at the water, compare <a href="/tours/masada-dead-sea/">Masada and Dead Sea tours</a>{" "}
+              for a separate day.
+            </p>
+            <p>
+              <strong>Check your date and local transport.</strong> Churches and transport schedules
+              can change during religious holidays and{" "}
+              <a href="/travel-blog/shabbat-in-israel/">Shabbat</a>. I arrange private transfers on
+              permitted routes around Jerusalem. Transport in Palestinian-administered areas should
+              be arranged with the licensed local operator.
+            </p>
+          </>
+        )}
       </section>
     </>
   );

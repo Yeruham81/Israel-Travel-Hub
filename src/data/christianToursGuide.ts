@@ -430,7 +430,7 @@ export type ChristianOffer = {
 export const christianOffers: ChristianOffer[] = [
   {
     id: "oldcity",
-    affiliateKey: "churches-jerusalem-old-city-walk-viator",
+    affiliateKey: "churches-jerusalem-old-city-walk-viator@travel-blog-christian-tours",
     platform: "Viator",
     title: "Old City of Jerusalem walking tour",
     duration: "About 4 hours",
@@ -443,7 +443,7 @@ export const christianOffers: ChristianOffer[] = [
   },
   {
     id: "bethlehem",
-    affiliateKey: "churches-jerusalem-bethlehem-halfday-gyg",
+    affiliateKey: "churches-jerusalem-bethlehem-halfday-gyg@travel-blog-christian-tours",
     platform: "GetYourGuide",
     title: "Bethlehem and the Church of the Nativity",
     duration: "About 4 hours",
@@ -456,7 +456,7 @@ export const christianOffers: ChristianOffer[] = [
   },
   {
     id: "baptism-jericho",
-    affiliateKey: "tour-bethlehem-jericho-qasr-small-group-viator@tours-bethlehem-jericho",
+    affiliateKey: "tour-bethlehem-jericho-qasr-small-group-viator@travel-blog-christian-tours",
     platform: "Viator",
     title: "Bethlehem, Jericho & Qasr al-Yahud",
     duration: "About 7–9 hours",
@@ -469,7 +469,7 @@ export const christianOffers: ChristianOffer[] = [
   },
   {
     id: "nazareth-galilee",
-    affiliateKey: "tour-nazareth-galilee-tel-aviv-getyourguide@tours-nazareth-galilee",
+    affiliateKey: "tour-nazareth-galilee-tel-aviv-getyourguide@travel-blog-christian-tours",
     platform: "GetYourGuide",
     title: "Nazareth and Sea of Galilee from Tel Aviv",
     duration: "About 10 hours",
@@ -482,7 +482,7 @@ export const christianOffers: ChristianOffer[] = [
   },
   {
     id: "christian-galilee",
-    affiliateKey: "tour-galilee-christian-jerusalem-viator@tours-nazareth-galilee",
+    affiliateKey: "tour-galilee-christian-jerusalem-viator@travel-blog-christian-tours",
     platform: "Viator",
     title: "Christian heritage of Galilee from Jerusalem",
     duration: "About 11 hours",
@@ -495,7 +495,7 @@ export const christianOffers: ChristianOffer[] = [
   },
   {
     id: "nazareth-yardenit",
-    affiliateKey: "tour-nazareth-tiberias-tel-aviv-viator@tours-nazareth-galilee",
+    affiliateKey: "tour-nazareth-tiberias-tel-aviv-viator@travel-blog-christian-tours",
     platform: "Viator",
     title: "Nazareth, Tiberias, Galilee & Yardenit",
     duration: "About 10 hours",

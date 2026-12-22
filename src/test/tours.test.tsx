@@ -463,7 +463,11 @@ describe("tours hub and SEO category pages", () => {
       );
       expect(doc.querySelectorAll("h1"), category.id).toHaveLength(1);
       expect(doc.querySelector("header time")?.textContent, category.id).toBe(
-        ["jerusalem", "tel-aviv-jaffa"].includes(category.id) ? "December 2026" : "November 2026",
+        ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(
+          category.id,
+        )
+          ? "December 2026"
+          : "November 2026",
       );
       expect(doc.querySelector('[data-testid="author-card"]')?.textContent, category.id).toContain(
         "Written by Moshe Barak",
@@ -479,6 +483,27 @@ describe("tours hub and SEO category pages", () => {
       } else if (category.id === "tel-aviv-jaffa") {
         expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(6);
         expect(doc.querySelectorAll("#before-booking a")).toHaveLength(5);
+      } else if (["masada-dead-sea", "bethlehem-jericho"].includes(category.id)) {
+        expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(6);
+        expect(doc.querySelectorAll('#before-booking a[href^="/"]').length).toBeGreaterThanOrEqual(
+          7,
+        );
+        for (const link of doc.querySelectorAll("main a[href]")) {
+          const url = new URL(link.getAttribute("href")!, CANONICAL_ORIGIN);
+          if (/viator|yourguide|tp\.media|tpm\.li|tpk\.lv/i.test(url.hostname)) {
+            expect(url.hostname).toBe("tp.media");
+            expect(url.searchParams.get("marker")).toBe(
+              category.id === "masada-dead-sea" ? "622032.toursmasada" : "622032.toursbethlehem",
+            );
+            expect(url.searchParams.get("trs")).toBe("406243");
+            const target = new URL(url.searchParams.get("u")!);
+            const viator = target.hostname === "www.viator.com";
+            expect(["www.viator.com", "www.getyourguide.com"]).toContain(target.hostname);
+            expect(url.searchParams.get("p")).toBe(viator ? "1922" : "3965");
+            expect(url.searchParams.get("campaign_id")).toBe(viator ? "47" : "108");
+            expect(link.getAttribute("rel")).toContain("sponsored");
+          }
+        }
       } else expect(doc.querySelectorAll("#choosing-tour article")).toHaveLength(3);
       expect(doc.querySelector('[data-testid="tour-companion-card"]')).toBeNull();
       expect(
@@ -539,7 +564,7 @@ describe("tours hub and SEO category pages", () => {
                             : "eilat-planning-h";
         expect(
           doc.querySelectorAll(
-            `section[aria-labelledby="${localId}"] ${["jerusalem", "tel-aviv-jaffa"].includes(category.id) ? "article" : "a.group"} img`,
+            `section[aria-labelledby="${localId}"] ${["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(category.id) ? "article" : "a.group"} img`,
           ),
         ).toHaveLength(6);
         expect(
@@ -620,7 +645,11 @@ describe("tours hub and SEO category pages", () => {
         expect(more).not.toBeNull();
         expect(
           more.querySelectorAll(
-            ["jerusalem", "tel-aviv-jaffa"].includes(category.id) ? "article img" : "a.group img",
+            ["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho"].includes(
+              category.id,
+            )
+              ? "article img"
+              : "a.group img",
           ),
         ).toHaveLength(6);
         expect(doc.querySelector('section[aria-labelledby="more-tour-categories-h"]')).toBeNull();
@@ -769,19 +798,25 @@ describe("tours hub and SEO category pages", () => {
     expect(screen.getAllByTestId("tour-card")).toHaveLength(12);
   });
 
-  it("uses the shared compact Masada design with eight exact affiliate tours, six local cards and two private journeys", async () => {
+  it("uses the shared compact Masada design with ten exact affiliate tours, six local cards and two private journeys", async () => {
     const router = await renderPage("/tours/masada-dead-sea/");
     const nav = screen.getByRole("navigation", { name: "Filter Masada & the Dead Sea tours" });
     const external = screen.getAllByTestId("tour-card");
-    expect(external).toHaveLength(8);
+    expect(external).toHaveLength(10);
     const ids = external.map((card) => card.getAttribute("data-product-id")!);
-    expect(new Set(ids).size).toBe(8);
+    expect(new Set(ids).size).toBe(10);
     for (const card of external) {
       const tourId = card.getAttribute("data-product-id")!;
       const link = within(card).getByRole("link", { name: /^View tour:/ });
       const offer = offersForTour(tourId, "tours-masada-dead-sea")[0]!;
       expect(link).toHaveAttribute("href", offer.provider.url);
-      expect(new URL(offer.provider.url).hostname).toMatch(/^(viator|getyourguide)\.tpm\.li$/);
+      expect(new URL(offer.provider.url).searchParams.get("u")).toBe(offer.publicUrl);
+      expect(new URL(offer.provider.url).searchParams.get("marker")).toBe("622032.toursmasada");
+      expect(tourSnapshotPrice(offer)).toBeDefined();
+      expect(card.textContent).toMatch(/US\$[0-9]/);
+      expect(card.textContent).toMatch(/hrs?/);
+      expect(card.textContent).toMatch(/reviews/);
+      expect(new URL(offer.provider.url).hostname).toBe("tp.media");
       expect(link.getAttribute("rel")).toContain("sponsored");
       expect(link.getAttribute("rel")).toContain("noopener");
     }
@@ -804,7 +839,7 @@ describe("tours hub and SEO category pages", () => {
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="masada-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="masada-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
+    expect(local.querySelectorAll("article img")).toHaveLength(6);
     expect(planning.querySelectorAll("a.group")).toHaveLength(6);
     const contact = document.querySelector("section#contact")!;
     expect(contact.querySelector('[data-photo-role="contact-portrait"]')).not.toBeNull();
@@ -813,14 +848,17 @@ describe("tours hub and SEO category pages", () => {
     expectDistinctGuideAndProductCards(document);
     fireEvent.click(within(nav).getByRole("button", { name: "From Jerusalem" }));
     await waitFor(() => expect(router.state.location.search).toEqual({ origin: "jerusalem" }));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(4);
-    expect(screen.getAllByTestId("owner-tour-card")).toHaveLength(1);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(6);
+    expect(screen.getAllByTestId("owner-tour-card")).toHaveLength(2);
+    expect(owner.textContent).toContain("₪2,100");
     fireEvent.click(within(nav).getByRole("button", { name: "Dead Sea only" }));
-    await waitFor(() => expect(router.state.location.search).toEqual({ q: "relaxation" }));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(2);
+    await waitFor(() =>
+      expect(router.state.location.search).toEqual({ origin: "jerusalem", q: "relaxation" }),
+    );
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(1);
     fireEvent.click(within(nav).getByRole("button", { name: "All tours" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(10);
   });
 
   it("uses the shared compact Galilee layout with eight tracked offers, two owner journeys, six local guides and responsive filters", async () => {
@@ -1049,7 +1087,7 @@ describe("tours hub and SEO category pages", () => {
       name: "Filter Bethlehem, Jericho & Qasr al-Yahud tours",
     });
     const cards = screen.getAllByTestId("tour-card");
-    expect(cards).toHaveLength(8);
+    expect(cards).toHaveLength(10);
     expect(document.querySelector('[data-section="moshe-private-tours"]')).toBeNull();
     expect(document.querySelector("main")?.textContent).not.toMatch(/Yardenit/i);
     const hrefs: string[] = [];
@@ -1058,15 +1096,21 @@ describe("tours hub and SEO category pages", () => {
       const offer = offersForTour(id, "tours-bethlehem-jericho")[0]!;
       const link = within(card).getByRole("link", { name: /^View tour:/ });
       expect(link).toHaveAttribute("href", offer.provider.url);
-      expect(new URL(offer.provider.url).hostname).toMatch(/^(getyourguide|viator)\.tpm\.li$/);
+      expect(new URL(offer.provider.url).searchParams.get("u")).toBe(offer.publicUrl);
+      expect(new URL(offer.provider.url).searchParams.get("marker")).toBe("622032.toursbethlehem");
+      expect(tourSnapshotPrice(offer)).toBeDefined();
+      expect(card.textContent).toMatch(/US\$[0-9]/);
+      expect(card.textContent).toMatch(/hrs?/);
+      expect(card.textContent).toMatch(/reviews/);
+      expect(new URL(offer.provider.url).hostname).toBe("tp.media");
       expect(link.getAttribute("rel")).toContain("sponsored");
       hrefs.push(offer.provider.url);
     }
-    expect(new Set(hrefs).size).toBe(8);
+    expect(new Set(hrefs).size).toBe(10);
     expect(screen.getByTestId("author-card")).toBeInTheDocument();
     const local = document.querySelector('section[aria-labelledby="bethlehem-local-h"]')!;
     const planning = document.querySelector('section[aria-labelledby="bethlehem-planning-h"]')!;
-    expect(local.querySelectorAll("a.group img")).toHaveLength(6);
+    expect(local.querySelectorAll("article img")).toHaveLength(6);
     expect(planning.querySelectorAll("a.group")).toHaveLength(6);
     const contact = document.querySelector("section#contact")!;
     expect(contact.querySelector('[data-photo-role="contact-portrait"]')).not.toBeNull();
@@ -1085,7 +1129,7 @@ describe("tours hub and SEO category pages", () => {
       ).toContain("jordan-river");
     fireEvent.click(within(nav).getByRole("button", { name: "All tours" }));
     await waitFor(() => expect(router.state.location.search).toEqual({}));
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(10);
   });
 
   it("loads shared filter links and offers Jerusalem departures in the main Bethlehem catalog", async () => {
@@ -1104,7 +1148,7 @@ describe("tours hub and SEO category pages", () => {
       "aria-pressed",
       "true",
     );
-    expect(screen.getAllByTestId("tour-card")).toHaveLength(5);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(6);
     for (const card of screen.getAllByTestId("tour-card"))
       expect(
         tourProducts.find((tour) => tour.id === card.getAttribute("data-product-id"))!.originIds,

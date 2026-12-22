@@ -85,12 +85,17 @@ export function OwnerTourSection({
                       {tour.summary}
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
-                      {tour.length === "full-day"
-                        ? "Full day · Customized itinerary"
-                        : tour.duration}{" "}
+                      {["my-masada-day", "my-masada-jerusalem"].includes(tour.id)
+                        ? tour.duration
+                        : tour.length === "full-day"
+                          ? "Full day · Customized itinerary"
+                          : tour.duration}{" "}
                       · Private car &amp; driver
                       {["my-jerusalem-day", "my-tel-aviv-day"].includes(tour.id) &&
                         " · Price on request"}
+                      {["my-masada-day", "my-masada-jerusalem"].includes(tour.id) &&
+                        tour.price &&
+                        ` · From ₪${tour.price.amount.toLocaleString("en-US")} per vehicle (up to ${tour.price.maxPartySize}) · Transport only`}
                     </p>
                   </div>
                   <a
@@ -235,7 +240,12 @@ export function ExternalTourCard({
         title={tour.title}
         description={tour.summary}
         duration={
-          ["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)
+          [
+            "tours-jerusalem",
+            "tours-tel-aviv-jaffa",
+            "tours-masada-dead-sea",
+            "tours-bethlehem-jericho",
+          ].includes(pageId)
             ? tour.duration
                 .replace(/^About /, "")
                 .replace("hours", "hrs")
@@ -248,10 +258,24 @@ export function ExternalTourCard({
             ? `From ${tour.originIds.map((id) => (id === "tel-aviv" ? "Tel Aviv" : placeLabel(id))).join(" / ")}`
             : undefined
         }
-        omitMissingDetails={!["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)}
-        titleCaseAction={["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)}
+        omitMissingDetails={
+          ![
+            "tours-jerusalem",
+            "tours-tel-aviv-jaffa",
+            "tours-masada-dead-sea",
+            "tours-bethlehem-jericho",
+          ].includes(pageId)
+        }
+        titleCaseAction={[
+          "tours-jerusalem",
+          "tours-tel-aviv-jaffa",
+          "tours-masada-dead-sea",
+          "tours-bethlehem-jericho",
+        ].includes(pageId)}
         note={
-          tour.id === "jerusalem-private-market-food" ? "Price varies by group size." : undefined
+          ["jerusalem-private-market-food", "masada-private-jerusalem"].includes(tour.id)
+            ? "Price varies by group size."
+            : undefined
         }
         newActivity={tour.id === "jerusalem-bethlehem-private"}
         rating={tour.rating && { value: tour.rating.value, count: tour.rating.count }}
@@ -266,7 +290,12 @@ export function ExternalTourCard({
         href={primaryOffer.provider.url}
         affiliate={primaryOffer.provider.isAffiliate}
         onClick={() =>
-          ["tours-jerusalem", "tours-tel-aviv-jaffa"].includes(pageId)
+          [
+            "tours-jerusalem",
+            "tours-tel-aviv-jaffa",
+            "tours-masada-dead-sea",
+            "tours-bethlehem-jericho",
+          ].includes(pageId)
             ? recordAffiliateTourClick({
                 pageId,
                 productId: tour.id,
@@ -336,12 +365,21 @@ export function TourCatalog({
       { label: "Visit Masada", search: { destination: "masada" } },
       { label: "Ein Gedi routes", search: { destination: "ein-gedi" } },
       { label: "Dead Sea only", search: { q: "relaxation" } },
+      { label: "Sunrise hikes", search: { q: "sunrise" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Private guided tours", search: { format: "private" } },
+      { label: "Transport & host", search: { format: "independent" } },
     ],
     "bethlehem-jericho": [
       ...departures,
       { label: "Bethlehem", search: { destination: "bethlehem" } },
       { label: "Jericho", search: { destination: "jericho" } },
       { label: "Qasr al-Yahud", search: { destination: "jordan-river" } },
+      { label: "Dead Sea", search: { destination: "dead-sea" } },
+      { label: "Half-day", search: { length: "short" } },
+      { label: "Full-day", search: { length: "full-day" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Private tours", search: { format: "private" } },
     ],
     "nazareth-galilee": [
       ...departures,
@@ -390,7 +428,8 @@ export function TourCatalog({
   const visible = filterTours(categoryId, filters);
   const jerusalem = categoryId === "jerusalem";
   const telAviv = categoryId === "tel-aviv-jaffa";
-  const cityComparison = jerusalem || telAviv;
+  const desertComparison = categoryId === "masada-dead-sea" || categoryId === "bethlehem-jericho";
+  const cityComparison = jerusalem || telAviv || desertComparison;
   const owner = (cityComparison ? all : visible).filter(isOwnerTour);
   const quality = (tour: TourProduct) => {
     const offers = offersForTour(tour.id, `tours-${categoryId}`).filter(
@@ -401,7 +440,12 @@ export function TourCatalog({
       Number(offers.some((offer) => Boolean(tourSnapshotPrice(offer))))
     );
   };
-  const external = visible.filter((tour) => !isOwnerTour(tour));
+  const external = visible.filter(
+    (tour) =>
+      !isOwnerTour(tour) &&
+      (!desertComparison ||
+        offersForTour(tour.id, `tours-${categoryId}`).some((offer) => offer.provider.isAffiliate)),
+  );
   const count = cityComparison ? external.length : visible.length;
   if (!filters.sort && !cityComparison)
     external.sort(
@@ -744,6 +788,39 @@ export function TourCatalog({
                 Browse Tel Aviv Tours on {provider}
               </a>
             ) : null;
+          })}
+        </div>
+      )}
+      {desertComparison && (
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            ["Viator", `tours-${categoryId}-search-viator`],
+            ["GetYourGuide", `tours-${categoryId}-search-gyg`],
+          ].map(([provider, key]) => {
+            const href = affiliateConfig[key!]?.trackingUrl;
+            if (!href) return null;
+            return (
+              <a
+                key={key}
+                href={href}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId: `tours-${categoryId}`,
+                    productId: `${categoryId}-search`,
+                    offerId: key!,
+                    provider: provider!,
+                    linkUrl: href,
+                  })
+                }
+              >
+                Browse{" "}
+                {categoryId === "masada-dead-sea" ? "Masada & Dead Sea" : "Bethlehem & Jericho"}{" "}
+                Tours on {provider}
+              </a>
+            );
           })}
         </div>
       )}
