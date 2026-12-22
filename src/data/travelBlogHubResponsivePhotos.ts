@@ -80,29 +80,95 @@ import photo75 from "@/assets/home/road-trip.webp";
 
 import telAvivJerusalemHero from "@/assets/guides/tel-aviv-jerusalem-road-sign.webp";
 export const travelBlogHubImageSets: Record<string, string> = {
-  "/images/day-trips/tel-aviv/hero.webp": "/images/day-trips/tel-aviv/hero-384.webp 384w, /images/day-trips/tel-aviv/hero-640.webp 640w, /images/day-trips/tel-aviv/hero.webp 1200w",
-  [telAvivJerusalemHero]: ["/images/tel-aviv-jerusalem/road-sign-384.webp 384w", "/images/tel-aviv-jerusalem/road-sign-768.webp 768w", telAvivJerusalemHero + " 1200w"].join(", "),
-  ["/images/shabbat-in-israel/mahane-yehuda-shabbat.webp"]: "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w",
-  ["/images/eilat-stays/marina-overview.webp"]: [photo0 + " 420w", "/images/eilat-stays/marina-overview.webp" + " 755w"].join(", "),
-  ["/images/holiday-guide/israel-calendar-of-events.webp"]: ["/images/holiday-guide/israel-calendar-of-events.webp" + " 720w"].join(", "),
-  ["/images/home/transfer-tel-aviv-beach-skyline.webp"]: [photo1 + " 420w", "/images/home/transfer-tel-aviv-beach-skyline.webp" + " 755w"].join(", "),
-  ["/images/home/uber-in-israel-phone-question.webp"]: [photo2 + " 420w", "/images/home/uber-in-israel-phone-question.webp" + " 754w"].join(", "),
-  ["/images/senior-tours/israel-tours-for-seniors-1200x900.webp"]: [photo3 + " 420w", photo4 + " 800w", "/images/senior-tours/israel-tours-for-seniors-1200x900.webp" + " 1200w"].join(", "),
-  ["/images/travel-blog/airport-taxi-sign.webp"]: [photo5 + " 420w", "/images/travel-blog/airport-taxi-sign.webp" + " 656w"].join(", "),
-  ["/images/travel-blog/featured-airport-ein-bokek.webp"]: [photo6 + " 420w", "/images/travel-blog/featured-airport-ein-bokek.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-airport-haifa.webp"]: [photo7 + " 420w", "/images/travel-blog/featured-airport-haifa.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-airport-jerusalem.webp"]: [photo8 + " 420w", "/images/travel-blog/featured-airport-jerusalem.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-ben-gurion-arrival.webp"]: [photo9 + " 420w", "/images/travel-blog/featured-ben-gurion-arrival.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-getting-around-israel.webp"]: [photo10 + " 420w", "/images/travel-blog/featured-getting-around-israel.webp" + " 623w"].join(", "),
-  ["/images/travel-blog/featured-haifa-hotels.webp"]: [photo11 + " 420w", "/images/travel-blog/featured-haifa-hotels.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-itinerary-3-days.webp"]: [photo12 + " 420w", "/images/travel-blog/featured-itinerary-3-days.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-itinerary-5-days.webp"]: [photo13 + " 420w", "/images/travel-blog/featured-itinerary-5-days.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-itinerary-7-days.webp"]: [photo14 + " 420w", "/images/travel-blog/featured-itinerary-7-days.webp" + " 738w"].join(", "),
-  ["/images/travel-blog/featured-jerusalem-churches.webp"]: [photo15 + " 420w", "/images/travel-blog/featured-jerusalem-churches.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-jerusalem-travel-guide.webp"]: [photo16 + " 420w", "/images/travel-blog/featured-jerusalem-travel-guide.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-jordan-baptism.webp"]: [photo17 + " 420w", "/images/travel-blog/featured-jordan-baptism.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/featured-shabbat-airport.webp"]: [photo18 + " 420w", "/images/travel-blog/featured-shabbat-airport.webp" + " 755w"].join(", "),
-  ["/images/travel-blog/taxi-in-tel-aviv.webp"]: [photo19 + " 420w", "/images/travel-blog/taxi-in-tel-aviv.webp" + " 755w"].join(", "),
+  "/images/day-trips/tel-aviv/hero.webp":
+    "/images/day-trips/tel-aviv/hero-384.webp 384w, /images/day-trips/tel-aviv/hero-640.webp 640w, /images/day-trips/tel-aviv/hero.webp 1200w",
+  [telAvivJerusalemHero]: [
+    "/images/tel-aviv-jerusalem/road-sign-384.webp 384w",
+    "/images/tel-aviv-jerusalem/road-sign-768.webp 768w",
+    telAvivJerusalemHero + " 1200w",
+  ].join(", "),
+  ["/images/shabbat-in-israel/mahane-yehuda-shabbat.webp"]:
+    "/images/shabbat-in-israel/mahane-yehuda-shabbat-384.webp 384w, /images/shabbat-in-israel/mahane-yehuda-shabbat-768.webp 768w, /images/shabbat-in-israel/mahane-yehuda-shabbat.webp 1200w",
+  ["/images/eilat-stays/marina-overview.webp"]: [
+    photo0 + " 420w",
+    "/images/eilat-stays/marina-overview.webp" + " 755w",
+  ].join(", "),
+  ["/images/holiday-guide/israel-calendar-of-events.webp"]: [
+    "/images/holiday-guide/israel-calendar-of-events.webp" + " 720w",
+  ].join(", "),
+  ["/images/home/transfer-tel-aviv-beach-skyline.webp"]: [
+    photo1 + " 420w",
+    "/images/home/transfer-tel-aviv-beach-skyline.webp" + " 755w",
+  ].join(", "),
+  ["/images/home/uber-in-israel-phone-question.webp"]: [
+    photo2 + " 420w",
+    "/images/home/uber-in-israel-phone-question.webp" + " 754w",
+  ].join(", "),
+  ["/images/senior-tours/israel-tours-for-seniors-1200x900.webp"]: [
+    photo3 + " 420w",
+    photo4 + " 800w",
+    "/images/senior-tours/israel-tours-for-seniors-1200x900.webp" + " 1200w",
+  ].join(", "),
+  ["/images/travel-blog/airport-taxi-sign.webp"]: [
+    photo5 + " 420w",
+    "/images/travel-blog/airport-taxi-sign.webp" + " 656w",
+  ].join(", "),
+  ["/images/travel-blog/featured-airport-ein-bokek.webp"]: [
+    photo6 + " 420w",
+    "/images/travel-blog/featured-airport-ein-bokek.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-airport-haifa.webp"]: [
+    photo7 + " 420w",
+    "/images/travel-blog/featured-airport-haifa.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-airport-jerusalem.webp"]: [
+    photo8 + " 420w",
+    "/images/travel-blog/featured-airport-jerusalem.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-ben-gurion-arrival.webp"]: [
+    photo9 + " 420w",
+    "/images/travel-blog/featured-ben-gurion-arrival.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-getting-around-israel.webp"]: [
+    photo10 + " 420w",
+    "/images/travel-blog/featured-getting-around-israel.webp" + " 623w",
+  ].join(", "),
+  ["/images/travel-blog/featured-haifa-hotels.webp"]: [
+    photo11 + " 420w",
+    "/images/travel-blog/featured-haifa-hotels.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-itinerary-3-days.webp"]: [
+    photo12 + " 420w",
+    "/images/travel-blog/featured-itinerary-3-days.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-itinerary-5-days.webp"]: [
+    photo13 + " 420w",
+    "/images/travel-blog/featured-itinerary-5-days.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-itinerary-7-days.webp"]: [
+    photo14 + " 420w",
+    "/images/travel-blog/featured-itinerary-7-days.webp" + " 738w",
+  ].join(", "),
+  ["/images/travel-blog/featured-jerusalem-churches.webp"]: [
+    photo15 + " 420w",
+    "/images/travel-blog/featured-jerusalem-churches.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-jerusalem-travel-guide.webp"]: [
+    photo16 + " 420w",
+    "/images/travel-blog/featured-jerusalem-travel-guide.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-jordan-baptism.webp"]: [
+    photo17 + " 420w",
+    "/images/travel-blog/featured-jordan-baptism.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/featured-shabbat-airport.webp"]: [
+    photo18 + " 420w",
+    "/images/travel-blog/featured-shabbat-airport.webp" + " 755w",
+  ].join(", "),
+  ["/images/travel-blog/taxi-in-tel-aviv.webp"]: [
+    photo19 + " 420w",
+    "/images/travel-blog/taxi-in-tel-aviv.webp" + " 755w",
+  ].join(", "),
   [photo20]: [photo21 + " 420w", photo20 + " 755w"].join(", "),
   [photo22]: [photo23 + " 420w", photo22 + " 738w"].join(", "),
   [photo24]: [photo25 + " 420w", photo24 + " 738w"].join(", "),
@@ -115,7 +181,12 @@ export const travelBlogHubImageSets: Record<string, string> = {
   [photo37]: [photo38 + " 420w", photo39 + " 800w", photo37 + " 1200w"].join(", "),
   [photo40]: [photo41 + " 420w", photo40 + " 755w"].join(", "),
   [photo42]: [photo43 + " 420w", photo42 + " 738w"].join(", "),
-  [photo44]: ["/images/stage5-responsive/nativity-courtyard-e0671378a9-384.webp" + " 384w", "/images/stage5-responsive/nativity-courtyard-e0671378a9-768.webp" + " 768w", "/images/stage5-responsive/nativity-courtyard-e0671378a9-1152.webp" + " 1152w", photo44 + " 1200w"].join(", "),
+  [photo44]: [
+    "/images/stage5-responsive/nativity-courtyard-e0671378a9-384.webp" + " 384w",
+    "/images/stage5-responsive/nativity-courtyard-e0671378a9-768.webp" + " 768w",
+    "/images/stage5-responsive/nativity-courtyard-e0671378a9-1152.webp" + " 1152w",
+    photo44 + " 1200w",
+  ].join(", "),
   [photo45]: [photo46 + " 420w", photo45 + " 755w"].join(", "),
   [photo47]: [photo48 + " 420w", photo47 + " 755w"].join(", "),
   [photo49]: [photo50 + " 420w", photo49 + " 755w"].join(", "),

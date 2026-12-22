@@ -33,15 +33,19 @@ describe("Tel Aviv day trip guide", () => {
   });
 
   it("has three responsive WebP sizes for every new editorial photo", () => {
-    const photos = [telAvivDayTripsGuide.photo, ...telAvivDayTripsGuide.sections.flatMap((section) => [
-      ...(section.photo ? [section.photo] : []),
-      ...(section.subsections ?? []).flatMap((sub) => sub.photo ? [sub.photo] : []),
-    ])];
+    const photos = [
+      telAvivDayTripsGuide.photo,
+      ...telAvivDayTripsGuide.sections.flatMap((section) => [
+        ...(section.photo ? [section.photo] : []),
+        ...(section.subsections ?? []).flatMap((sub) => (sub.photo ? [sub.photo] : [])),
+      ]),
+    ];
     for (const photo of photos) {
       expect(existsSync("public" + photo.src)).toBe(true);
       const variants = stage5PhotoSrcSet(photo.src)?.split(", ") ?? [];
       expect(variants).toHaveLength(3);
-      for (const variant of variants) expect(existsSync("public" + variant.split(" ")[0])).toBe(true);
+      for (const variant of variants)
+        expect(existsSync("public" + variant.split(" ")[0])).toBe(true);
     }
   });
 });

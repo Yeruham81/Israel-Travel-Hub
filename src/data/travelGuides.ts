@@ -2406,12 +2406,23 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
 };
 
 // Link the day-trip overview from the relevant Tel Aviv route guides.
-for (const guideId of ["telAviv", "telAvivJerusalem", "telAvivDeadSea", "telAvivBethlehem"] as const) {
+for (const guideId of [
+  "telAviv",
+  "telAvivJerusalem",
+  "telAvivDeadSea",
+  "telAvivBethlehem",
+] as const) {
   const guide = travelGuides[guideId];
   const section = guide.sections.at(-1);
   if (section) {
-    section.paragraphs = [...section.paragraphs, "For more destinations, see my guide to the best day trips from Tel Aviv."];
-    section.inlineLinks = [...(section.inlineLinks ?? []), { text: "best day trips from Tel Aviv", to: travelGuidePaths.telAvivDayTrips }];
+    section.paragraphs = [
+      ...section.paragraphs,
+      "For more destinations, see my guide to the best day trips from Tel Aviv.",
+    ];
+    section.inlineLinks = [
+      ...(section.inlineLinks ?? []),
+      { text: "best day trips from Tel Aviv", to: travelGuidePaths.telAvivDayTrips },
+    ];
   }
 }
 

@@ -18,7 +18,9 @@ describe("guide cards always use the destination hero image", () => {
     }
     expect("jerusalemDayTrips" in travelGuides).toBe(false);
     expect("telAvivDayTrips" in travelGuides).toBe(true);
-    expect(guideDirectory.some((g) => String(g.to) === "/travel-blog/day-trips-from-tel-aviv/")).toBe(true);
+    expect(
+      guideDirectory.some((g) => String(g.to) === "/travel-blog/day-trips-from-tel-aviv/"),
+    ).toBe(true);
     expect(existsSync("src/routes/travel-blog.day-trips-from-tel-aviv.tsx")).toBe(true);
   });
 

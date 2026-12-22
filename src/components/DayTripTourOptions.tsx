@@ -7,7 +7,13 @@ import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 
 const pageId = "day_trips_tlv";
 
-export function DayTripTourOptions({ sectionId, onQuote }: { sectionId: string; onQuote: (subject: string) => void }) {
+export function DayTripTourOptions({
+  sectionId,
+  onQuote,
+}: {
+  sectionId: string;
+  onQuote: (subject: string) => void;
+}) {
   const group = telAvivDayTripTours[sectionId];
   if (!group) return null;
   return (
@@ -31,7 +37,15 @@ export function DayTripTourOptions({ sectionId, onQuote }: { sectionId: string; 
               href={href}
               rating={tour.rating}
               price={tour.price}
-              onClick={() => recordAffiliateTourClick({ pageId, productId: tour.id, offerId: tour.id, provider: tour.platform, linkUrl: href })}
+              onClick={() =>
+                recordAffiliateTourClick({
+                  pageId,
+                  productId: tour.id,
+                  offerId: tour.id,
+                  provider: tour.platform,
+                  linkUrl: href,
+                })
+              }
             />
           );
         })}
@@ -44,15 +58,40 @@ export function DayTripTourOptions({ sectionId, onQuote }: { sectionId: string; 
           return (
             <span key={link.id}>
               {index > 0 && " and "}
-              <a href={href} target="_blank" rel={relFor(true)} className="text-primary underline underline-offset-4" onClick={() => recordAffiliateTourClick({ pageId, productId: link.id, offerId: link.id, provider: link.provider, linkUrl: href })}>{link.provider}</a>
+              <a
+                href={href}
+                target="_blank"
+                rel={relFor(true)}
+                className="text-primary underline underline-offset-4"
+                onClick={() =>
+                  recordAffiliateTourClick({
+                    pageId,
+                    productId: link.id,
+                    offerId: link.id,
+                    provider: link.provider,
+                    linkUrl: href,
+                  })
+                }
+              >
+                {link.provider}
+              </a>
             </span>
           );
-        })}.
+        })}
+        .
       </p>
       <div className="rounded-xl border bg-muted/30 p-4">
         <p className="font-semibold">Prefer a private day trip to {group.name}?</p>
-        <p className="mt-1 text-sm leading-relaxed">I can arrange a flexible round trip with a private driver from your Tel Aviv hotel.</p>
-        <a href="#contact" className="mt-3 inline-block font-semibold text-primary underline underline-offset-4" onClick={() => onQuote("Private day trip from Tel Aviv to " + group.name)}>Request a personalized quote from Moshe Barak</a>
+        <p className="mt-1 text-sm leading-relaxed">
+          I can arrange a flexible round trip with a private driver from your Tel Aviv hotel.
+        </p>
+        <a
+          href="#contact"
+          className="mt-3 inline-block font-semibold text-primary underline underline-offset-4"
+          onClick={() => onQuote("Private day trip from Tel Aviv to " + group.name)}
+        >
+          Request a personalized quote from Moshe Barak
+        </a>
       </div>
     </div>
   );
