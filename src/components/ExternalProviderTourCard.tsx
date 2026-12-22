@@ -36,6 +36,7 @@ export type ExternalProviderTourCardProps = {
   newActivity?: boolean;
   noReviewsYet?: boolean;
   titleCaseAction?: boolean;
+  fixedDecimals?: boolean;
   omitMissingDetails?: boolean | undefined;
 };
 
@@ -59,11 +60,15 @@ export function ExternalProviderTourCard({
   newActivity = false,
   noReviewsYet = false,
   titleCaseAction = false,
+  fixedDecimals = false,
   omitMissingDetails = false,
 }: ExternalProviderTourCardProps) {
   const amount =
     price && Number.isFinite(price.amount) && price.amount >= 0
-      ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(price.amount)
+      ? new Intl.NumberFormat("en-US", {
+          minimumFractionDigits: fixedDecimals ? 2 : 0,
+          maximumFractionDigits: 2,
+        }).format(price.amount)
       : undefined;
   const currency = price?.currency === "EUR" ? "€" : price?.currency === "ILS" ? "₪" : "US$";
   const priceBasis =
@@ -75,6 +80,7 @@ export function ExternalProviderTourCard({
           ? `per group (up to ${price.maxPartySize})`
           : "per group";
   const validRating = rating && rating.value > 0 && rating.value <= 5 && rating.count >= 0;
+  const reviewLabel = rating?.count === 1 ? "review" : "reviews";
   return (
     <article
       data-testid={testId}
@@ -113,7 +119,7 @@ export function ExternalProviderTourCard({
               className="inline-flex items-center gap-1"
               aria-label={
                 validRating
-                  ? `Rated ${rating.value.toFixed(1)} out of 5 from ${rating.count} reviews`
+                  ? `Rated ${rating.value.toFixed(1)} out of 5 from ${rating.count} ${reviewLabel}`
                   : undefined
               }
             >
@@ -121,7 +127,7 @@ export function ExternalProviderTourCard({
                 <>
                   <Star size={14} className="fill-amber-400 text-amber-500" aria-hidden="true" />
                   <strong className="text-foreground">{rating.value.toFixed(1)}</strong> (
-                  {rating.count.toLocaleString("en-US")} reviews)
+                  {rating.count.toLocaleString("en-US")} {reviewLabel})
                 </>
               ) : noReviewsYet ? (
                 "No reviews yet"

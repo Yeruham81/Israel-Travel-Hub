@@ -277,6 +277,7 @@ export function ExternalTourCard({
             "tours-eilat-red-sea",
           ].includes(pageId)
         }
+        fixedDecimals
         titleCaseAction={[
           "tours-jerusalem",
           "tours-tel-aviv-jaffa",

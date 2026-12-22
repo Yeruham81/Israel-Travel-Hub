@@ -294,7 +294,7 @@ export function TourCategoryPage({
             />
           }
         >
-          <p className="eyebrow">
+          <p className={isCityTemplate ? "eyebrow hidden" : "eyebrow"}>
             {id === "jerusalem"
               ? "Guided walks, small groups & private experiences"
               : id === "tel-aviv-jaffa"
@@ -488,20 +488,6 @@ export function TourCategoryPage({
             and the operator's weather and trail updates before visiting.
           </p>
         )}
-        {id === "eilat-red-sea" && (
-          <p className="mt-4 text-sm text-muted-foreground">
-            Sea conditions, extreme heat and trail closures can affect activities. Check{" "}
-            <a
-              href="https://en.parks.org.il/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-primary underline"
-            >
-              official parks guidance
-            </a>{" "}
-            and the operator’s current safety instructions before setting out.
-          </p>
-        )}
         {id === "northern-coast" && (
           <p className="mt-4 text-sm text-muted-foreground">
             The garden terraces and the northern grottos have separate visitor arrangements.{" "}
@@ -548,18 +534,6 @@ export function TourCategoryPage({
             For a separate day in the north, compare{" "}
             <Link to="/tours/golan-heights/" className="font-semibold text-primary underline">
               Golan Heights tours
-            </Link>
-            .
-          </p>
-        )}
-        {id === "golan-heights" && (
-          <p className="mt-4 text-sm">
-            For lakeside heritage and churches, explore{" "}
-            <Link
-              to="/tours/nazareth-sea-of-galilee/"
-              className="font-semibold text-primary underline"
-            >
-              Nazareth and Sea of Galilee tours
             </Link>
             .
           </p>
@@ -1695,7 +1669,11 @@ function RegionalTourPlanner({
               <strong>Choose timing and season.</strong> Plan sea and desert experiences around the
               forecast and your operator's advice. An evening mountain outing is a seasonal option.
               Leave room in the schedule for changes caused by sea conditions, heat or park
-              closures. See my{" "}
+              closures. Check{" "}
+              <a href="https://en.parks.org.il/" target="_blank" rel="noopener noreferrer">
+                official parks guidance
+              </a>{" "}
+              and my{" "}
               <a href="/travel-blog/best-time-to-visit-israel/">
                 guide to the best time to visit Israel
               </a>

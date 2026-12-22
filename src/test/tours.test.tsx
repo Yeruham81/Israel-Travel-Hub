@@ -101,7 +101,7 @@ describe("shared ordinary tour catalog", () => {
     for (const card of cards) {
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
-      expect(card.textContent).toMatch(/reviews|New activity/);
+      expect(card.textContent).toMatch(/reviews?|New activity/);
       expect(card.querySelector("img")).toHaveAttribute("loading", "lazy");
     }
     expect(screen.queryByTestId("tour-companion-card")).toBeNull();
@@ -844,7 +844,7 @@ describe("tours hub and SEO category pages", () => {
       expect(tourSnapshotPrice(offer)).toBeDefined();
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
-      expect(card.textContent).toMatch(/reviews/);
+      expect(card.textContent).toMatch(/reviews?/);
       expect(new URL(offer.provider.url).hostname).toBe("tp.media");
       expect(link.getAttribute("rel")).toContain("sponsored");
       expect(link.getAttribute("rel")).toContain("noopener");
@@ -1303,7 +1303,7 @@ describe("tours hub and SEO category pages", () => {
       expect(tourSnapshotPrice(offer)).toBeDefined();
       expect(card.textContent).toMatch(/US\$[0-9]/);
       expect(card.textContent).toMatch(/hrs?/);
-      expect(card.textContent).toMatch(/reviews/);
+      expect(card.textContent).toMatch(/reviews?/);
       expect(new URL(offer.provider.url).hostname).toBe("tp.media");
       expect(link.getAttribute("rel")).toContain("sponsored");
       hrefs.push(offer.provider.url);
