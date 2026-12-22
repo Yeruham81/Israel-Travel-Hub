@@ -235,11 +235,11 @@ describe("shared ordinary tour catalog", () => {
 
   it("retains reference prices and rejects future, invalid and mismatched snapshots", () => {
     const offer = tourBookingOffers.find((offer) => offer.productId === "eilat-glass-bottom-boat")!;
-    const now = new Date("2026-10-22T12:00:00Z");
-    expect(tourSnapshotPrice(offer, now)?.amount).toBe(24);
-    expect(tourSnapshotPrice(offer, new Date("2026-11-23T00:00:00Z"))?.amount).toBe(24);
-    expect(tourSnapshotPrice(offer, new Date("2030-01-01T00:00:00Z"))?.amount).toBe(24);
-    expect(tourSnapshotPrice(offer, new Date("2026-10-21T00:00:00Z"))).toBeUndefined();
+    const now = new Date("2026-12-22T12:00:00Z");
+    expect(tourSnapshotPrice(offer, now)?.amount).toBe(23);
+    expect(tourSnapshotPrice(offer, new Date("2027-01-23T00:00:00Z"))?.amount).toBe(23);
+    expect(tourSnapshotPrice(offer, new Date("2030-01-01T00:00:00Z"))?.amount).toBe(23);
+    expect(tourSnapshotPrice(offer, new Date("2026-12-21T00:00:00Z"))).toBeUndefined();
     expect(
       tourSnapshotPrice({ ...offer, listedPrice: { ...offer.listedPrice!, amount: NaN } }, now),
     ).toBeUndefined();
@@ -370,7 +370,7 @@ describe("tours hub and SEO category pages", () => {
   it("offers distinct tours on each newly upgraded category page", () => {
     for (const id of ["food-markets", "eilat-red-sea"] as const) {
       const tours = toursForCategory(id).filter((tour) => !isOwnerTour(tour));
-      const expectedCount = id === "food-markets" ? 10 : 8;
+      const expectedCount = id === "food-markets" ? 10 : 9;
       expect(tours, id).toHaveLength(expectedCount);
       expect(new Set(tours.map((tour) => tour.id)).size).toBe(expectedCount);
       expect(new Set(tours.map((tour) => tourPhotos[tour.id]!.src)).size).toBe(expectedCount);
@@ -403,7 +403,7 @@ describe("tours hub and SEO category pages", () => {
     "matches the complete compact $id layout, affiliate links and one-click filters",
     async ({ id, path, local, planning, chip, expected }) => {
       const router = await renderPage(path);
-      const expectedCount = id === "food-markets" ? 10 : 8;
+      const expectedCount = id === "food-markets" ? 10 : 9;
       expect(screen.getByTestId("author-card")).toBeInTheDocument();
       expect(document.querySelectorAll('[data-testid="tour-card"]')).toHaveLength(expectedCount);
       const hrefs = [
@@ -411,15 +411,11 @@ describe("tours hub and SEO category pages", () => {
       ].map((a) => a.getAttribute("href")!);
       expect(hrefs).toHaveLength(expectedCount);
       expect(new Set(hrefs).size).toBe(expectedCount);
-      hrefs.forEach((href) =>
-        expect(new URL(href).hostname).toMatch(
-          id === "food-markets" ? /^tp\.media$/ : /^(viator|getyourguide)\.tpm\.li$/,
-        ),
-      );
+      hrefs.forEach((href) => expect(new URL(href).hostname).toMatch(/^tp\.media$/));
       expect(
         document
           .querySelector(`section[aria-labelledby="${local}"]`)
-          ?.querySelectorAll(id === "food-markets" ? "article img" : "a.group img"),
+          ?.querySelectorAll("article img"),
       ).toHaveLength(6);
       expect(
         document
@@ -475,6 +471,9 @@ describe("tours hub and SEO category pages", () => {
           "nazareth-galilee",
           "northern-coast",
           "food-markets",
+          "negev-ramon",
+          "golan-heights",
+          "eilat-red-sea",
         ].includes(category.id)
           ? "December 2026"
           : "November 2026",
@@ -500,6 +499,9 @@ describe("tours hub and SEO category pages", () => {
           "nazareth-galilee",
           "northern-coast",
           "food-markets",
+          "negev-ramon",
+          "golan-heights",
+          "eilat-red-sea",
         ].includes(category.id)
       ) {
         expect(doc.querySelectorAll("#choosing-tour tbody button")).toHaveLength(6);
@@ -511,7 +513,7 @@ describe("tours hub and SEO category pages", () => {
           if (/viator|yourguide|tp\.media|tpm\.li|tpk\.lv/i.test(url.hostname)) {
             expect(url.hostname).toBe("tp.media");
             expect(url.searchParams.get("marker")).toBe(
-              `622032.${({ "masada-dead-sea": "toursmasada", "bethlehem-jericho": "toursbethlehem", "nazareth-galilee": "toursgalilee", "northern-coast": "tourscoast", "food-markets": "toursfood" } as Record<string, string>)[category.id]}`,
+              `622032.${({ "masada-dead-sea": "toursmasada", "bethlehem-jericho": "toursbethlehem", "nazareth-galilee": "toursgalilee", "northern-coast": "tourscoast", "food-markets": "toursfood", "negev-ramon": "toursnegev", "golan-heights": "toursgolan", "eilat-red-sea": "tourseilat" } as Record<string, string>)[category.id]}`,
             );
             expect(url.searchParams.get("trs")).toBe("406243");
             const target = new URL(url.searchParams.get("u")!);
@@ -582,7 +584,7 @@ describe("tours hub and SEO category pages", () => {
                             : "eilat-planning-h";
         expect(
           doc.querySelectorAll(
-            `section[aria-labelledby="${localId}"] ${["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho", "nazareth-galilee", "northern-coast", "food-markets"].includes(category.id) ? "article" : "a.group"} img`,
+            `section[aria-labelledby="${localId}"] ${["jerusalem", "tel-aviv-jaffa", "masada-dead-sea", "bethlehem-jericho", "nazareth-galilee", "northern-coast", "food-markets", "negev-ramon", "golan-heights", "eilat-red-sea"].includes(category.id) ? "article" : "a.group"} img`,
           ),
         ).toHaveLength(6);
         expect(
@@ -671,6 +673,9 @@ describe("tours hub and SEO category pages", () => {
               "nazareth-galilee",
               "northern-coast",
               "food-markets",
+              "negev-ramon",
+              "golan-heights",
+              "eilat-red-sea",
             ].includes(category.id)
               ? "article img"
               : "a.group img",
@@ -1073,12 +1078,12 @@ describe("tours hub and SEO category pages", () => {
       qCount: 6,
     },
   ])(
-    "renders the new compact $id catalog with eight unique tracked offers, images and destination-specific filters",
+    "renders the new compact $id catalog with nine unique tracked offers, images and destination-specific filters",
     async ({ id, path, local, planning, chips, q, qChip, qCount }) => {
       const router = await renderPage(path);
       const nav = screen.getByRole("navigation", { name: chips });
       const cards = screen.getAllByTestId("tour-card");
-      expect(cards).toHaveLength(8);
+      expect(cards).toHaveLength(9);
       expect(document.querySelector('[data-section="moshe-private-tours"]')).toBeNull();
       expect(screen.getByTestId("author-card")).toBeInTheDocument();
       const urls: string[] = [];
@@ -1086,20 +1091,20 @@ describe("tours hub and SEO category pages", () => {
         const productId = card.getAttribute("data-product-id")!;
         const product = tourProducts.find((tour) => tour.id === productId)!;
         expect(product.destinationIds).toContain(id === "golan-heights" ? "golan" : "ramon-crater");
-        expect(product.title.toLowerCase()).not.toContain("safed");
+        expect(product.rating).toBeDefined();
         const offer = offersForTour(productId, "tours-" + id)[0]!;
-        expect(offer.provider.url).toMatch(/^https:\/\/viator\.tpm\.li\//);
+        expect(offer.provider.url).toMatch(/^https:\/\/tp\.media\/r\?/);
         urls.push(offer.provider.url);
         expect(within(card).getByRole("link", { name: /^View tour:/ })).toHaveAttribute(
           "href",
           offer.provider.url,
         );
       }
-      expect(new Set(urls).size).toBe(8);
+      expect(new Set(urls).size).toBe(9);
       expect(
         document
           .querySelector('section[aria-labelledby="' + local + '"]')!
-          .querySelectorAll("a.group img"),
+          .querySelectorAll("article img"),
       ).toHaveLength(6);
       expect(
         document
@@ -1118,9 +1123,67 @@ describe("tours hub and SEO category pages", () => {
         }),
       );
       await waitFor(() => expect(router.state.location.search).toEqual({}));
-      expect(screen.getAllByTestId("tour-card")).toHaveLength(8);
+      expect(screen.getAllByTestId("tour-card")).toHaveLength(9);
     },
   );
+
+  it.each([
+    ["negev-ramon", "toursnegev"],
+    ["golan-heights", "toursgolan"],
+    ["eilat-red-sea", "tourseilat"],
+  ] as const)(
+    "requires complete, independently priced and page-tracked %s offers",
+    (id, marker) => {
+      const now = new Date("2026-12-22T12:00:00Z");
+      const products = toursForCategory(id);
+      expect(products).toHaveLength(9);
+      expect(new Set(products.map((tour) => tourPhotos[tour.id]!.src)).size).toBe(9);
+      for (const tour of products) {
+        expect(tour.durationMinutes).toBeGreaterThan(0);
+        expect(tour.rating?.value).toBeGreaterThan(0);
+        expect(tour.rating?.count).toBeGreaterThan(0);
+        const [offer] = offersForTour(tour.id, "tours-" + id);
+        if (!offer) throw new Error("Missing offer for " + tour.id);
+        expect(tourSnapshotPrice(offer, now)?.amount).toBeGreaterThan(0);
+        expect(offer.provider.isAffiliate).toBe(true);
+        const url = new URL(offer.provider.url);
+        expect(url.hostname).toBe("tp.media");
+        expect(url.pathname).toBe("/r");
+        expect(url.searchParams.get("marker")).toBe("622032." + marker);
+        expect(url.searchParams.get("u")).toBe(offer.publicUrl);
+        expect(url.searchParams.get("trs")).toBe("406243");
+        expect(url.searchParams.get("p")).toBe(offer.partnerId === "viator" ? "1922" : "3965");
+        expect(url.searchParams.get("campaign_id")).toBe(
+          offer.partnerId === "viator" ? "47" : "108",
+        );
+        expect(tour.rating?.sourceUrl).toBe(offer.publicUrl);
+      }
+    },
+  );
+
+  it.each([
+    ["negev-ramon", "/tours/negev-desert-ramon-crater/", "toursnegev"],
+    ["golan-heights", "/tours/golan-heights/", "toursgolan"],
+    ["eilat-red-sea", "/tours/eilat-red-sea/", "tourseilat"],
+  ] as const)("renders complete metadata and affiliate URLs on %s", async (_id, path, marker) => {
+    await renderPage(path);
+    expect(screen.getAllByTestId("tour-card")).toHaveLength(9);
+    const table = document.querySelector("#choosing-tour table");
+    expect(table?.querySelectorAll("tbody tr")).toHaveLength(6);
+    expect(document.querySelectorAll("#before-booking a[href^='/']").length).toBeGreaterThanOrEqual(
+      6,
+    );
+    for (const a of document.querySelectorAll<HTMLAnchorElement>("main a[href*='tp.media']")) {
+      const url = new URL(a.href);
+      expect(url.searchParams.get("marker")).toBe("622032." + marker);
+    }
+    expect(
+      document.querySelector("main a[href*='www.viator.com']:not([href*='tp.media'])"),
+    ).toBeNull();
+    expect(
+      document.querySelector("main a[href*='www.getyourguide.com']:not([href*='tp.media'])"),
+    ).toBeNull();
+  });
 
   it("filters Jerusalem tours using combined filters and restores browser history", async () => {
     const router = await renderPage("/tours/jerusalem/");

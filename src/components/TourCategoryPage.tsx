@@ -119,6 +119,7 @@ export function TourCategoryPage({
   onChange: (next: TourSearch, replace?: boolean) => void;
 }) {
   const category = getTourCategory(id);
+  const finalRegional = id === "negev-ramon" || id === "golan-heights" || id === "eilat-red-sea";
   const isCityTemplate =
     id === "jerusalem" ||
     id === "tel-aviv-jaffa" ||
@@ -222,6 +223,9 @@ export function TourCategoryPage({
       "nazareth-galilee",
       "northern-coast",
       "food-markets",
+      "negev-ramon",
+      "golan-heights",
+      "eilat-red-sea",
     ].includes(id)
       ? {}
       : filters,
@@ -243,6 +247,9 @@ export function TourCategoryPage({
         "nazareth-galilee",
         "northern-coast",
         "food-markets",
+        "negev-ramon",
+        "golan-heights",
+        "eilat-red-sea",
       ].includes(id)
         ? `tours-${id}`
         : undefined,
@@ -257,6 +264,9 @@ export function TourCategoryPage({
             "nazareth-galilee",
             "northern-coast",
             "food-markets",
+            "negev-ramon",
+            "golan-heights",
+            "eilat-red-sea",
           ].includes(id) || offer.provider.isAffiliate,
       )
       .map((offer) => offer.id),
@@ -354,6 +364,9 @@ export function TourCategoryPage({
             "nazareth-galilee",
             "northern-coast",
             "food-markets",
+            "negev-ramon",
+            "golan-heights",
+            "eilat-red-sea",
           ].includes(id)
             ? { "choosing-tour": "Choosing a Tour" }
             : undefined
@@ -371,6 +384,9 @@ export function TourCategoryPage({
               "nazareth-galilee",
               "northern-coast",
               "food-markets",
+              "negev-ramon",
+              "golan-heights",
+              "eilat-red-sea",
             ].includes(id)
               ? "Choosing a Tour"
               : "Choosing the right tour",
@@ -383,6 +399,9 @@ export function TourCategoryPage({
             "nazareth-galilee",
             "northern-coast",
             "food-markets",
+            "negev-ramon",
+            "golan-heights",
+            "eilat-red-sea",
           ].includes(id)
             ? ([["before-booking", "Before You Book"]] as const)
             : []),
@@ -428,7 +447,12 @@ export function TourCategoryPage({
           <TelAvivTourPlanner choose={onChange} />
         ) : id === "masada-dead-sea" || id === "bethlehem-jericho" ? (
           <DesertTourPlanner category={id} choose={onChange} />
-        ) : id === "nazareth-galilee" || id === "northern-coast" || id === "food-markets" ? (
+        ) : id === "nazareth-galilee" ||
+          id === "northern-coast" ||
+          id === "food-markets" ||
+          id === "negev-ramon" ||
+          id === "golan-heights" ||
+          id === "eilat-red-sea" ? (
           <RegionalTourPlanner category={id} choose={onChange} />
         ) : (
           <>
@@ -475,16 +499,7 @@ export function TourCategoryPage({
             >
               official parks guidance
             </a>{" "}
-            and the operator’s current safety instructions before setting out. For your stay,
-            compare{" "}
-            <Link to="/accommodation/eilat/" className="font-semibold text-primary">
-              Eilat hotels
-            </Link>{" "}
-            or read my{" "}
-            <Link to="/travel-blog/best-hotels-in-eilat/" className="font-semibold text-primary">
-              full hotel guide
-            </Link>
-            .
+            and the operator’s current safety instructions before setting out.
           </p>
         )}
         {id === "northern-coast" && (
@@ -604,6 +619,9 @@ export function TourCategoryPage({
                 "nazareth-galilee",
                 "northern-coast",
                 "food-markets",
+                "negev-ramon",
+                "golan-heights",
+                "eilat-red-sea",
               ].includes(id)
                 ? localCards.map((item) => (
                     <article
@@ -612,24 +630,32 @@ export function TourCategoryPage({
                     >
                       <HeavyResponsiveImage
                         src={
-                          tourCategories.find(
-                            (other) => String(tourCategoryPaths[other.id]) === String(item.to),
-                          )?.photo.src ??
-                          guideHeroPhotoForPath(String(item.to))?.src ??
-                          item.photo.src
+                          finalRegional
+                            ? item.photo.src
+                            : (tourCategories.find(
+                                (other) => String(tourCategoryPaths[other.id]) === String(item.to),
+                              )?.photo.src ??
+                              guideHeroPhotoForPath(String(item.to))?.src ??
+                              item.photo.src)
                         }
                         srcSet={sharedCardSrcSet(
-                          tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)
-                            ?.photo.src ??
-                            guideHeroPhotoForPath(String(item.to))?.src ??
-                            item.photo.src,
+                          finalRegional
+                            ? item.photo.src
+                            : (tourCategories.find(
+                                (other) => tourCategoryPaths[other.id] === item.to,
+                              )?.photo.src ??
+                                guideHeroPhotoForPath(String(item.to))?.src ??
+                                item.photo.src),
                         )}
                         sizes="auto, (min-width: 1024px) 340px, 45vw"
                         alt={
-                          tourCategories.find((other) => tourCategoryPaths[other.id] === item.to)
-                            ?.photo.alt ??
-                          guideHeroPhotoForPath(String(item.to))?.alt ??
-                          item.photo.alt
+                          finalRegional
+                            ? item.photo.alt
+                            : (tourCategories.find(
+                                (other) => tourCategoryPaths[other.id] === item.to,
+                              )?.photo.alt ??
+                              guideHeroPhotoForPath(String(item.to))?.alt ??
+                              item.photo.alt)
                         }
                         width={320}
                         height={176}
@@ -790,6 +816,9 @@ export function TourCategoryPage({
             "nazareth-galilee",
             "northern-coast",
             "food-markets",
+            "negev-ramon",
+            "golan-heights",
+            "eilat-red-sea",
           ].includes(id)
             ? (sourceId) =>
                 products
@@ -1243,7 +1272,13 @@ function DesertTourPlanner({
   );
 }
 
-type RegionalComparisonCategory = "nazareth-galilee" | "northern-coast" | "food-markets";
+type RegionalComparisonCategory =
+  | "nazareth-galilee"
+  | "northern-coast"
+  | "food-markets"
+  | "negev-ramon"
+  | "golan-heights"
+  | "eilat-red-sea";
 const regionalChoices: Record<RegionalComparisonCategory, [string, string, string, TourSearch][]> =
   {
     "nazareth-galilee": [
@@ -1311,6 +1346,85 @@ const regionalChoices: Record<RegionalComparisonCategory, [string, string, strin
         "Personalized sightseeing and timing",
         { format: "private" },
       ],
+    ],
+    "negev-ramon": [
+      [
+        "Local Jeep safari",
+        "2 hrs",
+        "A short private off-road introduction",
+        { q: "jeep", length: "short" },
+      ],
+      [
+        "Geology & crater exploration",
+        "2–4 hrs",
+        "Rock formations and the story of the makhtesh",
+        { q: "geology" },
+      ],
+      ["Stargazing", "About 4 hrs", "A clear evening away from city lights", { q: "stargazing" }],
+      ["Rappelling", "2–3 hrs", "A supervised cliff activity", { q: "rappelling" }],
+      [
+        "Full-day local desert trip",
+        "8 hrs",
+        "Crater landscapes and ancient desert heritage",
+        { origin: "mitzpe-ramon", length: "full-day" },
+      ],
+      [
+        "Day trip from Tel Aviv",
+        "10 hrs",
+        "A private route including transport from the coast",
+        { origin: "tel-aviv" },
+      ],
+    ],
+    "golan-heights": [
+      [
+        "Group trip from Tel Aviv",
+        "8–12 hrs",
+        "A guided northern day with shared transport",
+        { origin: "tel-aviv", format: "shared" },
+      ],
+      [
+        "Group trip from Jerusalem",
+        "13 hrs–2 days",
+        "Guided routes from Jerusalem",
+        { origin: "jerusalem", format: "shared" },
+      ],
+      [
+        "Mount Bental & Katzrin",
+        "6 hrs–2 days",
+        "Plateau views and Golan heritage",
+        { q: "Bental" },
+      ],
+      ["Nature reserves", "8 hrs", "Tel Dan, Banias and northern heritage", { q: "Banias" }],
+      [
+        "Local private Jeep tour",
+        "8 hrs",
+        "A flexible route when staying in the north",
+        { origin: "galilee" },
+      ],
+      [
+        "Private departures",
+        "6–12 hrs",
+        "A personalized northern itinerary",
+        { format: "private" },
+      ],
+    ],
+    "eilat-red-sea": [
+      [
+        "Glass-bottom boat cruise",
+        "2 hrs",
+        "Marine scenery without entering the water",
+        { q: "boat" },
+      ],
+      ["Guided snorkeling", "1½ hrs", "Reef exploration with an instructor", { q: "snorkeling" }],
+      ["Introductory scuba diving", "2 hrs", "A guided underwater introduction", { q: "scuba" }],
+      [
+        "Desert Jeep tours",
+        "3–5 hrs",
+        "Mountain viewpoints, Timna and canyon routes",
+        { q: "jeep" },
+      ],
+      ["Night Jeep trip", "3 hrs", "A seasonal evening desert outing", { q: "night" }],
+      ["Electric mountain biking", "2 hrs", "Active mountain and gulf views", { q: "bike" }],
     ],
     "food-markets": [
       [
@@ -1468,6 +1582,134 @@ function RegionalTourPlanner({
               families and travelers who prefer fewer stops. Review{" "}
               <a href="/travel-blog/shabbat-in-israel/">Shabbat travel arrangements</a> for weekend
               trips.
+            </p>
+          </>
+        ) : category === "negev-ramon" ? (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book a Negev & Ramon Crater Tour</h2>
+            <p>
+              <strong>Choose where to start.</strong> Most shorter experiences depart from Mitzpe
+              Ramon itself, even if their booking page is filed under Sde Boker. A private day from
+              Tel Aviv or Jerusalem is also available. For the region's viewpoints and geography,
+              read my{" "}
+              <a href="/attractions/mitzpe-ramon-crater/">Mitzpe Ramon and Ramon Crater guide</a>.
+              My <a href="/travel-blog/getting-around-israel/">getting around Israel guide</a>{" "}
+              compares transport options if you need to reach Mitzpe Ramon independently.
+            </p>
+            <p>
+              <strong>Allow time to explore the crater.</strong> A two-hour Jeep trip provides a
+              useful introduction to the landscape. For more geology, a longer guided day can
+              include rock formations, desert heritage and walks around Avdat. Compare the exact
+              stops and walking requirements before choosing a tour.
+            </p>
+            <p>
+              <strong>Plan adventure and stargazing separately.</strong> Rappelling is a supervised
+              activity with specific age, mobility and equipment requirements. Evening tours depend
+              on cloud cover, the moon and access. Confirm whether stargazing equipment,
+              refreshments and time at the viewpoint are included.
+            </p>
+            <p>
+              <strong>Compare the total cost.</strong> Private Jeeps often have a price for the
+              whole party, while guided activities may be priced per person or vary with group size.
+              Check park admissions, meals and pickup, and confirm the vehicle's capacity. My{" "}
+              <a href="/travel-blog/best-time-to-visit-israel/">best time to visit Israel guide</a>{" "}
+              helps plan travel in different seasons.
+            </p>
+            <p>
+              <strong>Plan a wider southern itinerary.</strong> The central Negev is distinct from{" "}
+              <a href="/tours/masada-dead-sea/">Masada and Dead Sea tours</a>. Continue south for{" "}
+              <a href="/tours/eilat-red-sea/">Eilat and Red Sea activities</a> on another day. See
+              my <a href="/travel-blog/israel-itinerary-10-days/">ten-day Israel itinerary</a> for
+              combining destinations at a comfortable pace and the{" "}
+              <a href="/travel-blog/shabbat-in-israel/">Shabbat travel guide</a> for weekend
+              transport arrangements.
+            </p>
+          </>
+        ) : category === "golan-heights" ? (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book a Golan Heights Tour</h2>
+            <p>
+              <strong>Pick the right departure point.</strong> The Golan is a long day from Tel Aviv
+              or Jerusalem. If you are already in northern Israel, a private route from the Galilee
+              offers more sightseeing time. Compare{" "}
+              <a href="/travel-blog/best-hotels-in-tiberias/">hotels in Tiberias</a> and explore the{" "}
+              <a href="/attractions/sea-of-galilee/">Sea of Galilee</a> when planning a northern
+              base.
+            </p>
+            <p>
+              <strong>Choose heritage or nature.</strong> Mount Bental and Katzrin feature in
+              classic Golan routes, while Tel Dan, Banias and Nimrod Fortress are a different kind
+              of day with nature trails and historic sites. Some routes continue to Safed or Rosh
+              Pina. Confirm the actual stops, admission fees and walking distances.
+            </p>
+            <p>
+              <strong>Consider an overnight visit.</strong> A two-day northern tour combines Golan
+              landscapes with Nazareth and the lake. For more time at lakeside pilgrimage sites,
+              compare{" "}
+              <a href="/tours/nazareth-sea-of-galilee/">Nazareth and Sea of Galilee tours</a> or
+              explore <a href="/attractions/capernaum/">Capernaum</a>,{" "}
+              <a href="/attractions/tabgha/">Tabgha</a> and{" "}
+              <a href="/attractions/mount-of-beatitudes/">Mount of Beatitudes</a> independently.
+            </p>
+            <p>
+              <strong>Confirm access shortly before traveling.</strong> Regional access and park
+              openings can change. Use authorized roads and marked trails, follow official
+              restrictions and confirm the operator's current route. A private tour can adapt the
+              visit to permitted destinations. Review the cancellation policy and my{" "}
+              <a href="/travel-blog/israel-travel-tips/">Israel travel tips</a> before departure.
+            </p>
+            <p>
+              <strong>Compare inclusions and return plans.</strong> Check transport, guiding
+              languages, meals, admission fees and group capacity. If continuing toward the coast,
+              consider <a href="/tours/caesarea-haifa-acre/">Caesarea, Haifa and Acre tours</a>.
+              Read the <a href="/travel-blog/shabbat-in-israel/">Shabbat travel guide</a> for
+              weekend transport arrangements.
+            </p>
+          </>
+        ) : category === "eilat-red-sea" ? (
+          <>
+            <h2 className="text-2xl font-semibold">Before You Book an Eilat & Red Sea Activity</h2>
+            <p>
+              <strong>Plan your stay and local pickup.</strong> Activities on this page start in
+              Eilat. Choose your accommodation first, then compare dive-centre, beach and desert
+              meeting points. See my <a href="/attractions/eilat/">Eilat visitor guide</a>,{" "}
+              <a href="/accommodation/eilat/">Eilat accommodation listings</a> and{" "}
+              <a href="/travel-blog/best-hotels-in-eilat/">Eilat hotel guide</a> for a base that
+              suits your plans.
+            </p>
+            <p>
+              <strong>Choose how to experience the reef.</strong> A glass-bottom cruise permits
+              viewing from the boat. Snorkeling is a guided surface activity, while introductory
+              scuba involves instruction and specialist equipment. Check the actual time in the
+              water, age and swimming requirements, appropriate medical screening, equipment and the
+              operator's safety guidance.
+            </p>
+            <p>
+              <strong>Compare desert routes.</strong> Timna Park is a separate destination north of
+              Eilat, with geological and archaeological highlights. The Red Canyon itinerary may
+              include a hike over uneven ground and ladders. Shorter mountain Jeep excursions focus
+              on viewpoints, while an electric mountain bike tour is an active alternative. Confirm
+              fitness, equipment and park admission requirements.
+            </p>
+            <p>
+              <strong>Choose timing and season.</strong> Plan sea and desert experiences around the
+              forecast and your operator's advice. An evening mountain outing is a seasonal option.
+              Leave room in the schedule for changes caused by sea conditions, heat or park
+              closures. See my{" "}
+              <a href="/travel-blog/best-time-to-visit-israel/">
+                guide to the best time to visit Israel
+              </a>
+              .
+            </p>
+            <p>
+              <strong>Allow time for onward travel.</strong> Combine a few days in Eilat with a
+              separate <a href="/tours/negev-desert-ramon-crater/">Ramon Crater tour</a> or{" "}
+              <a href="/tours/masada-dead-sea/">Masada and Dead Sea excursion</a>. My{" "}
+              <a href="/travel-blog/israel-itinerary-10-days/">ten-day route</a> and{" "}
+              <a href="/travel-blog/getting-around-israel/">transport guide</a> provide context for
+              a longer trip. Review{" "}
+              <a href="/travel-blog/shabbat-in-israel/">Shabbat transport arrangements</a> if
+              traveling over the weekend.
             </p>
           </>
         ) : (

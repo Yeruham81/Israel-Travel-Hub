@@ -129,4 +129,161 @@ export const regionalToursListings = {
     rating: { value: 5, count: 3 },
     price: { amount: 85, currency: "USD", basis: "per_person" },
   },
+  "ramon-jeep-adventure": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/Two-hour-guided-jeep-tour-in-to-and-around-the-Ramon-crater/d29363-107499P1",
+    rating: { value: 5, count: 58 },
+    price: { amount: 315, currency: "USD", basis: "per_group", maxPartySize: 6 },
+  },
+  "ramon-guided-jeep": {
+    sourceUrl: "https://www.viator.com/tours/Sde-Boker/Ramon-crater-jeep-tour/d29363-13060P1",
+    rating: { value: 5, count: 50 },
+    price: { amount: 323, currency: "USD", basis: "per_group", maxPartySize: 8 },
+  },
+  "ramon-twilight-stars": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/Twilight-time-Jeep-tour-and-stargazing-and-bonfire-in-Ramon-Crater/d29363-13060P4",
+    rating: { value: 5, count: 6 },
+    price: { amount: 649, currency: "USD", basis: "per_group", maxPartySize: 8 },
+  },
+  "ramon-cliff-rappelling": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/Rappelling-Down-the-Ramon-Crater-Cliff/d29363-67385P1",
+    rating: { value: 5, count: 64 },
+    price: { amount: 142, currency: "USD", basis: "per_person" },
+  },
+  "ramon-geology-private": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/Get-To-Know-the-Ramon-Crater-tour/d29363-67385P3",
+    rating: { value: 5, count: 48 },
+    price: { amount: 160, currency: "USD", basis: "per_person" },
+  },
+  "ramon-in-depth": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/In-Depth-Introduction-of-the-Ramon-Crater/d29363-67385P6",
+    rating: { value: 5, count: 13 },
+    price: { amount: 250, currency: "USD", basis: "per_person" },
+  },
+  "ramon-jeep-rappelling": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/The-Ramon-Crater-and-rappelling-package-tour-an-exciting-combo-tour/d29363-107499P2",
+    rating: { value: 5, count: 7 },
+    price: { amount: 595, currency: "USD", basis: "per_group", maxPartySize: 6 },
+  },
+  "ramon-heart-negev": {
+    sourceUrl:
+      "https://www.viator.com/tours/Sde-Boker/The-Heart-of-the-Negev-One-day-tour/d29363-13060P5",
+    rating: { value: 5, count: 1 },
+    price: { amount: 695, currency: "USD", basis: "per_group", maxPartySize: 6 },
+  },
+  "ramon-day-tel-aviv": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/KEDEM-Premium-Off-Road-Negev-Desert-Adventure/d920-35509P7",
+    rating: { value: 5, count: 4 },
+    price: { amount: 739.65, currency: "USD", basis: "per_person" },
+  },
+  "golan-coach-tel-aviv": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Golan-Heights-Day-Trip-from-Tel-Aviv/d920-5209TELGOLAN",
+    rating: { value: 4.5, count: 65 },
+    price: { amount: 128, currency: "USD", basis: "per_person" },
+  },
+  "golan-coach-jerusalem": {
+    sourceUrl:
+      "https://www.viator.com/tours/Jerusalem/Golan-Heights-Day-Trip-from-Jerusalem/d921-5209JERGOLAN",
+    rating: { value: 4.4, count: 20 },
+    price: { amount: 138, currency: "USD", basis: "per_person" },
+  },
+  "golan-jeep-private": {
+    sourceUrl:
+      "https://www.viator.com/tours/Galilee/Golan-Heights-private-site-seeing-Jeep-Tour/d24328-176202P1",
+    rating: { value: 5, count: 2 },
+    price: { amount: 769.24, currency: "USD", basis: "per_group", maxPartySize: 5 },
+  },
+  "golan-private-tel-aviv": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Golan-Heights-Private-Tour-from-Tel-Aviv/d920-30489P63",
+    rating: { value: 5, count: 2 },
+    price: { amount: 1199, currency: "USD", basis: "per_group", maxPartySize: 4 },
+  },
+  "golan-north-premium": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/KEDEM-Premium-Off-Road-North-Golan-Adventure/d920-35509P6",
+    rating: { value: 5, count: 8 },
+    price: { amount: 539, currency: "USD", basis: "per_person" },
+  },
+  "golan-small-group": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Galilee-and-Golan-Hights-Tiny-group-from-Tel-Aviv/d920-58143P7",
+    rating: { value: 5, count: 1 },
+    price: { amount: 289, currency: "USD", basis: "per_person" },
+  },
+  "golan-safed-private": {
+    sourceUrl: "https://www.viator.com/tours/Tel-Aviv/The-Golan-heights/d920-29414P7",
+    rating: { value: 5, count: 4 },
+    price: { amount: 1600, currency: "USD", basis: "per_group", maxPartySize: 5 },
+  },
+  "golan-national-parks": {
+    sourceUrl:
+      "https://www.viator.com/tours/Tel-Aviv/Caesarea-Philippi-and-National-Parks-Dan-and-Nimrod-Tour-of-the-Northern-israel/d920-30489P47",
+    rating: { value: 5, count: 3 },
+    price: { amount: 838, currency: "USD", basis: "per_group", maxPartySize: 4 },
+  },
+  "golan-two-day": {
+    sourceUrl:
+      "https://www.viator.com/tours/Jerusalem/2-Day-Northern-Israel-Tour-from-Jerusalem-Golan-Heights-Nazareth-and-the-Sea-of-Galilee/d921-5209JERGALI2D",
+    rating: { value: 4.4, count: 9 },
+    price: { amount: 330, currency: "USD", basis: "per_person" },
+  },
+  "eilat-glass-bottom-boat": {
+    sourceUrl:
+      "https://www.getyourguide.com/eilat-l2663/eilat-2-hour-glass-bottom-boat-tour-t373525/",
+    rating: { value: 4.3, count: 91 },
+    price: { amount: 23, currency: "USD", basis: "per_person" },
+  },
+  "eilat-snorkeling": {
+    sourceUrl:
+      "https://www.viator.com/tours/Eilat/Snorkeling-on-Coral-Reef-in-Eilat/d23242-70978P8",
+    rating: { value: 4.8, count: 9 },
+    price: { amount: 70, currency: "USD", basis: "per_person" },
+  },
+  "eilat-timna-jeep": {
+    sourceUrl: "https://www.viator.com/tours/Eilat/Timna-park-Jeep-tour-adventure/d23242-104982P2",
+    rating: { value: 4.7, count: 23 },
+    price: { amount: 98, currency: "USD", basis: "per_person" },
+  },
+  "eilat-red-canyon-jeep": {
+    sourceUrl: "https://www.viator.com/tours/Eilat/Red-canyon-jeep-tour-in-Eilat/d23242-104982P4",
+    rating: { value: 4.8, count: 34 },
+    price: { amount: 98, currency: "USD", basis: "per_person" },
+  },
+  "eilat-mountains-jeep": {
+    sourceUrl:
+      "https://www.viator.com/tours/Eilat/Jeep-tour-adventure-Eilat-mountains/d23242-104982P1",
+    rating: { value: 4.9, count: 74 },
+    price: { amount: 75, currency: "USD", basis: "per_person" },
+  },
+  "eilat-morning-jeep": {
+    sourceUrl:
+      "https://www.viator.com/tours/Eilat/Morning-jeep-tour-in-Eilat-mountains/d23242-104982P3",
+    rating: { value: 5, count: 2 },
+    price: { amount: 75, currency: "USD", basis: "per_person" },
+  },
+  "eilat-intro-dive": {
+    sourceUrl:
+      "https://www.getyourguide.com/eilat-l2663/eilat-40-minute-introductory-scuba-dive-t226297/",
+    rating: { value: 4.7, count: 74 },
+    price: { amount: 83, currency: "USD", basis: "per_person" },
+  },
+  "eilat-night-jeep": {
+    sourceUrl:
+      "https://www.getyourguide.com/eilat-l2663/eilat-summer-night-guided-tour-with-picnic-in-the-mountains-t388972/",
+    rating: { value: 4.5, count: 13 },
+    price: { amount: 63, currency: "USD", basis: "per_person" },
+  },
+  "eilat-ebike": {
+    sourceUrl: "https://www.viator.com/tours/Eilat/Desert-Riders-Eilat/d23242-339224P1",
+    rating: { value: 5, count: 1 },
+    price: { amount: 70, currency: "USD", basis: "per_person" },
+  },
 } as const;

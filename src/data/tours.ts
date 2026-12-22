@@ -37,6 +37,7 @@ import jordanQasrPhoto from "@/assets/guides/dead-sea-excursions/jordan-river-qa
 import qasrPhoto from "@/assets/guides/dead-sea-excursions/qasr-al-yahud.webp";
 import palestinianTaxi from "@/assets/guides/bethlehem/palestinian-taxi.jpg";
 import coralReef from "@/assets/eilat/coral-reef.webp";
+import eilatHubPhoto from "@/assets/airport-transfers/eilat-hub.webp";
 import timnaPark from "@/assets/home/timna-park-feature.jpg";
 import cruiseShip from "@/assets/home/cruise-port.webp";
 import roadTrip from "@/assets/home/road-trip.webp";
@@ -325,6 +326,40 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     src: haifaColony,
     alt: "Historic stone façade in Haifa’s German Colony district",
   },
+
+  "ramon-heart-negev": {
+    src: ramonRocks,
+    alt: "Rugged hills and rock formations near Mitzpe Ramon",
+  },
+  "ramon-day-tel-aviv": { src: roadTrip, alt: "Car on a scenic desert road in southern Israel" },
+  "golan-small-group": { src: galileeHero, alt: "Green countryside and hills in the Galilee" },
+  "golan-safed-private": {
+    src: golanLandscape,
+    alt: "Open green landscapes in the Golan Heights",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Golan_Heights_by_Dainis_Matisons_(3324614867).jpg",
+    credit: "Dainis Matisons · Creative Commons license on Wikimedia Commons",
+  },
+  "golan-national-parks": {
+    src: golanNimrod,
+    alt: "Nimrod Fortress ruins overlooking the northern Golan",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:117242_nimrod_fortress_golan_heights_PikiWiki_Israel.jpg",
+    credit: "PikiWiki Israel · CC license details on Wikimedia Commons",
+  },
+  "golan-two-day": { src: tiberiasSunrise, alt: "Sunrise over the Sea of Galilee at Tiberias" },
+  "eilat-intro-dive": {
+    src: eilatHubPhoto,
+    alt: "Eilat and the Red Sea coast, illustrating the dive destination",
+  },
+  "eilat-night-jeep": {
+    src: ramonJeep,
+    alt: "Jeep in the southern Israel desert, illustrative daytime photograph",
+  },
+  "eilat-ebike": {
+    src: ramonCamelHill,
+    alt: "Desert slopes in southern Israel, illustrative photograph",
+  },
   "ramon-jeep-adventure": {
     src: ramonJeep,
     alt: "4x4 off-road tour in the Ramon Crater in the Negev",
@@ -382,11 +417,11 @@ export const tourPhotos: Record<string, GuidePhoto> = {
     credit: "PikiWiki Israel · CC license details on Wikimedia Commons",
   },
   "golan-private-tel-aviv": {
-    src: golanLandscape,
-    alt: "Grassy open landscapes of the Golan Heights",
+    src: golanBanias,
+    alt: "Banias waterfall and forest in the northern Golan region",
     sourceUrl:
-      "https://commons.wikimedia.org/wiki/File:Golan_Heights_by_Dainis_Matisons_(3324614867).jpg",
-    credit: "Dainis Matisons · Creative Commons license on Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83777_the_banias_waterfall.jpg",
+    credit: "PikiWiki Israel · CC license details on Wikimedia Commons",
   },
   "golan-heritage-private": {
     src: golanNimrodRuins,
@@ -826,7 +861,10 @@ export const negevTourLocalCards = [
     title: "Seven-day Israel itinerary",
     description:
       "Fit a desert experience into a broader Israel trip when the driving distances permit.",
-    photo: { src: roadTrip, alt: "Car travelling a scenic road in the desert" },
+    photo: {
+      src: masadaPalace,
+      alt: "Historic palace remains at Masada, a stop on an Israel itinerary",
+    },
   },
   {
     to: "/travel-blog/israel-itinerary-10-days/",
@@ -1580,7 +1618,7 @@ export const tourCategories: TourCategory[] = [
     description:
       "Compare guided jeep safaris, desert hikes, geological tours, stargazing and rappelling at Makhtesh Ramon near Mitzpe Ramon in the Negev.",
     intro:
-      "Discover the dramatic rock formations of Makhtesh Ramon, the vast erosion crater in Israel's Negev Desert. Compare short 4×4 safaris, guided hikes, geological explorations, stargazing and adventurous cliff activities, mostly starting in Mitzpe Ramon.",
+      "Discover the dramatic rock formations of Makhtesh Ramon, the vast erosion crater in Israel's Negev Desert. Compare short 4×4 safaris, geological explorations, stargazing, supervised cliff activities and longer desert heritage days from Mitzpe Ramon or selected central Israel cities.",
     photo: { src: ramonClouds, alt: "Wide view of Makhtesh Ramon beneath a cloudy sky" },
     match: { destinations: ["ramon-crater"] },
     paragraphs: [
@@ -1605,7 +1643,7 @@ export const tourCategories: TourCategory[] = [
     faqs: [
       {
         q: "Do all these tours include transport from Tel Aviv or Jerusalem?",
-        a: "Most start in Mitzpe Ramon, though the platform can label the broader region Sde Boker. Confirm the actual meeting point and arrange your trip south separately if not explicitly included.",
+        a: "Most start in Mitzpe Ramon, even when the platform labels the broader region Sde Boker. The private Negev day trip includes selected Tel Aviv or Jerusalem pickup. Confirm the actual departure option when booking.",
       },
       {
         q: "Is Ramon Crater an impact crater?",
@@ -1635,9 +1673,9 @@ export const tourCategories: TourCategory[] = [
     title: "Golan Heights tours",
     shortTitle: "Golan Heights",
     description:
-      "Compare guided Golan Heights day trips and private tours to Mount Bental, Katzrin, northern nature reserves and archaeological sites.",
+      "Compare Golan Heights day trips, private Jeep and nature tours and a two-day northern itinerary, including Mount Bental, Katzrin, Banias and other heritage sites.",
     intro:
-      "Explore the high plateau above the Sea of Galilee, from Mount Bental's expansive views to the ancient sites and scenic valleys of the Golan Heights. Compare group trips from Tel Aviv and Jerusalem with private guiding and selected local tours.",
+      "Explore the high plateau above the Sea of Galilee, from Mount Bental's expansive views to the ancient sites and scenic valleys of the Golan Heights. Compare group trips from Tel Aviv and Jerusalem, private guiding, nature reserve visits and a two-day northern Israel itinerary.",
     photo: {
       src: golanBentalView,
       alt: "View from Mount Bental across the Golan Heights",
@@ -1755,9 +1793,9 @@ export const tourCategories: TourCategory[] = [
     title: "Eilat & Red Sea activities",
     shortTitle: "Eilat & the Red Sea",
     description:
-      "Compare Eilat glass-bottom cruises, guided reef snorkeling, Timna Park jeep tours, Red Canyon hikes and Eilat Mountains desert adventures.",
+      "Compare Eilat glass-bottom cruises, reef snorkeling, introductory scuba diving, Timna Park and Red Canyon jeep tours, night desert outings and mountain biking.",
     intro:
-      "Enjoy Eilat's Red Sea setting on a glass-bottom boat or guided snorkeling trip, then explore the striking desert beyond the city. Compare boat activities with jeep tours to Timna Park, the Red Canyon and the Eilat Mountains.",
+      "Enjoy Eilat's Red Sea setting on a glass-bottom cruise, guided snorkeling trip or introductory scuba dive. Explore the desert on Jeep outings to Timna Park, the Red Canyon and the Eilat Mountains, or choose an electric mountain bike ride.",
     photo: airport["eilat"]!,
     match: { destinations: ["eilat"] },
     paragraphs: [
@@ -1799,6 +1837,10 @@ export const tourCategories: TourCategory[] = [
       {
         q: "Are desert jeep tours suitable for children?",
         a: "Requirements vary by route and operator. Check ages, child seats, rough-road conditions, hiking or ladder sections and any medical restrictions. A jeep ride alone is different from a combined jeep-and-hike outing.",
+      },
+      {
+        q: "Is the introductory scuba dive suitable for beginners?",
+        a: "The introductory activity is designed for first-time divers with an instructor. Confirm age, swimming ability, equipment, medical screening and the actual dive duration before booking.",
       },
       {
         q: "Can wind, heat or weather cancel an activity?",

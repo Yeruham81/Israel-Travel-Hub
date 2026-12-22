@@ -248,6 +248,9 @@ export function ExternalTourCard({
             "tours-nazareth-galilee",
             "tours-northern-coast",
             "tours-food-markets",
+            "tours-negev-ramon",
+            "tours-golan-heights",
+            "tours-eilat-red-sea",
           ].includes(pageId)
             ? tour.duration
                 .replace(/^About /, "")
@@ -256,8 +259,7 @@ export function ExternalTourCard({
             : tour.duration
         }
         location={
-          tour.originIds.length &&
-          !["tours-tel-aviv-jaffa", "tours-negev-ramon", "tours-eilat-red-sea"].includes(pageId)
+          tour.originIds.length && !["tours-tel-aviv-jaffa", "tours-eilat-red-sea"].includes(pageId)
             ? `From ${tour.originIds.map((id) => (id === "tel-aviv" ? "Tel Aviv" : placeLabel(id))).join(" / ")}`
             : undefined
         }
@@ -270,6 +272,9 @@ export function ExternalTourCard({
             "tours-nazareth-galilee",
             "tours-northern-coast",
             "tours-food-markets",
+            "tours-negev-ramon",
+            "tours-golan-heights",
+            "tours-eilat-red-sea",
           ].includes(pageId)
         }
         titleCaseAction={[
@@ -280,12 +285,18 @@ export function ExternalTourCard({
           "tours-nazareth-galilee",
           "tours-northern-coast",
           "tours-food-markets",
+          "tours-negev-ramon",
+          "tours-golan-heights",
+          "tours-eilat-red-sea",
         ].includes(pageId)}
         note={
           [
             "jerusalem-private-market-food",
             "masada-private-jerusalem",
             "jerusalem-culinary-private",
+            "ramon-cliff-rappelling",
+            "ramon-day-tel-aviv",
+            "golan-north-premium",
           ].includes(tour.id)
             ? "Price varies by group size."
             : undefined
@@ -311,6 +322,9 @@ export function ExternalTourCard({
             "tours-nazareth-galilee",
             "tours-northern-coast",
             "tours-food-markets",
+            "tours-negev-ramon",
+            "tours-golan-heights",
+            "tours-eilat-red-sea",
           ].includes(pageId)
             ? recordAffiliateTourClick({
                 pageId,
@@ -419,6 +433,9 @@ export function TourCatalog({
       { label: "Rosh Hanikra routes", search: { q: "Rosh Hanikra" } },
     ],
     "negev-ramon": [
+      { label: "Local Mitzpe Ramon", search: { origin: "mitzpe-ramon" } },
+      { label: "From Tel Aviv", search: { origin: "tel-aviv" } },
+      { label: "Full-day", search: { length: "full-day" } },
       { label: "Jeep safaris", search: { q: "jeep" } },
       { label: "Geology tours", search: { q: "geology" } },
       { label: "Stargazing", search: { q: "stargazing" } },
@@ -429,6 +446,9 @@ export function TourCatalog({
       { label: "Local northern pickup", search: { origin: "galilee" } },
       { label: "Mount Bental", search: { q: "Bental" } },
       { label: "Katzrin", search: { q: "Katzrin" } },
+      { label: "Banias", search: { q: "Banias" } },
+      { label: "Group tours", search: { format: "shared" } },
+      { label: "Private tours", search: { format: "private" } },
     ],
     "food-markets": [
       { label: "Jerusalem", search: { origin: "jerusalem" } },
@@ -444,7 +464,12 @@ export function TourCatalog({
     "eilat-red-sea": [
       { label: "Boat cruises", search: { q: "boat" } },
       { label: "Snorkeling", search: { q: "snorkeling" } },
+      { label: "Scuba diving", search: { q: "scuba" } },
       { label: "Desert adventures", search: { q: "jeep" } },
+      { label: "Timna Park", search: { q: "Timna" } },
+      { label: "Red Canyon", search: { q: "Red Canyon" } },
+      { label: "Evening", search: { q: "night" } },
+      { label: "Cycling", search: { q: "bike" } },
     ],
   };
   const all = toursForCategory(categoryId);
@@ -464,9 +489,14 @@ export function TourCatalog({
   const jerusalem = categoryId === "jerusalem";
   const telAviv = categoryId === "tel-aviv-jaffa";
   const desertComparison = categoryId === "masada-dead-sea" || categoryId === "bethlehem-jericho";
-  const regionalComparison = ["nazareth-galilee", "northern-coast", "food-markets"].includes(
-    categoryId,
-  );
+  const regionalComparison = [
+    "nazareth-galilee",
+    "northern-coast",
+    "food-markets",
+    "negev-ramon",
+    "golan-heights",
+    "eilat-red-sea",
+  ].includes(categoryId);
   const cityComparison = jerusalem || telAviv || desertComparison || regionalComparison;
   const owner = (cityComparison ? all : visible).filter(isOwnerTour);
   const quality = (tour: TourProduct) => {
@@ -726,12 +756,12 @@ export function TourCatalog({
                             : categoryId === "northern-coast"
                               ? "Compare guided day trips, shorter activities in Haifa and Caesarea, small groups and private routes, including selected Rosh Hanikra itineraries."
                               : categoryId === "negev-ramon"
-                                ? "Compare Mitzpe Ramon jeep trips, desert geology outings, stargazing and rappelling. Most experiences start in Mitzpe Ramon."
+                                ? "Compare Mitzpe Ramon jeep trips, geology, stargazing, rappelling and full-day desert routes. Filter by the departure point and experience."
                                 : categoryId === "golan-heights"
-                                  ? "Compare guided Golan Heights day trips and private experiences from Tel Aviv, Jerusalem or northern Israel."
+                                  ? "Compare Golan Heights group day trips, private nature and heritage routes and an overnight northern itinerary. Filter by pickup city or preferred sites."
                                   : categoryId === "food-markets"
                                     ? "Compare Jerusalem and Tel Aviv food walks, private tastings, cooking classes and a hosted Shabbat dinner."
-                                    : "Compare Red Sea boat and snorkeling activities with guided desert jeep trips around Eilat."
+                                    : "Compare Red Sea cruises, snorkeling and scuba diving with guided desert jeep trips and electric mountain biking around Eilat."
                   : "Discover guided itineraries, local walks and specialist activities from independent operators. Each card identifies the departure, experience and booking site."}
               </p>
               <ul
