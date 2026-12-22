@@ -1892,7 +1892,7 @@ export const toursHubGuides = [
 export const TOURS_UPDATED_DATE = "2026-11-26";
 export const toursHubTitle = "Tours & day trips in Israel";
 export const toursHubDescription =
-  "Compare guided tours and day trips in Israel by destination, departure city, duration, price and reviews. Explore walking tours, private trips, food and outdoor experiences.";
+  "Compare Israel tours and day trips by destination, departure city, price and reviews. Discover guided walks, private trips, food and outdoor activities.";
 export const toursHubFaqs = [
   {
     q: "What's the difference between a guided tour and a private driver?",
