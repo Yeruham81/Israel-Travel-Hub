@@ -1,11 +1,11 @@
 import { HeavyResponsiveImage } from "@/components/HeavyResponsiveImage";
 import { Link } from "@tanstack/react-router";
 import { Anchor } from "lucide-react";
-import { tourCategories, tourCruisePorts } from "@/data/tours";
+import { tourCategories, tourCruisePorts, toursHubHero } from "@/data/tours";
 import { tourCategoryPaths, type TourCategoryId } from "@/data/tour-category-paths";
 import { sharedCardSrcSet } from "@/lib/shared-card-srcset";
 
-/** The hub is a visual gateway; detailed filters and individual products belong on category pages. */
+/** Keep all ten destination gateways prominent above the hub recommendations. */
 const hubCategoryCopy: Record<TourCategoryId, { title: string; description: string }> = {
   jerusalem: {
     title: "Jerusalem tours",
@@ -16,11 +16,11 @@ const hubCategoryCopy: Record<TourCategoryId, { title: string; description: stri
     description: "Historic Jaffa, street art, lively markets and local culture.",
   },
   "masada-dead-sea": {
-    title: "Masada & Dead Sea",
+    title: "Masada & the Dead Sea",
     description: "Ancient ruins, desert views, sunrise hikes and Dead Sea experiences.",
   },
   "bethlehem-jericho": {
-    title: "Bethlehem & Jericho",
+    title: "Bethlehem, Jericho & Qasr al-Yahud",
     description: "Christian heritage, historic sites and Jordan River excursions.",
   },
   "nazareth-galilee": {
@@ -32,7 +32,7 @@ const hubCategoryCopy: Record<TourCategoryId, { title: string; description: stri
     description: "Roman ruins, coastal scenery and historic port cities.",
   },
   "negev-ramon": {
-    title: "Negev & Ramon Crater",
+    title: "Negev Desert & Ramon Crater",
     description: "Desert jeep safaris, hiking, geology and stargazing.",
   },
   "golan-heights": {
@@ -44,7 +44,7 @@ const hubCategoryCopy: Record<TourCategoryId, { title: string; description: stri
     description: "Local tastings, bustling markets and hands-on cooking experiences.",
   },
   "eilat-red-sea": {
-    title: "Eilat & Red Sea",
+    title: "Eilat & the Red Sea",
     description: "Snorkeling, boat cruises and adventures in the surrounding desert.",
   },
 };
@@ -120,7 +120,7 @@ export function MoreTourCategories({ currentId }: { currentId: TourCategoryId })
       title: "All tours & day trips",
       description:
         "Find more ways to spend your days in Israel. Discover every destination and interest, from historic cities to the desert and the sea.",
-      photo: tourCategories.find((category) => category.id === currentId)!.photo,
+      photo: toursHubHero,
       to: "/tours/" as const,
     },
   ];
@@ -168,8 +168,9 @@ export function MoreTourCategories({ currentId }: { currentId: TourCategoryId })
 export function TourCruiseCallout() {
   return (
     <section
+      id="shore-excursions"
       aria-labelledby="cruise-h"
-      className="mt-9 rounded-2xl border bg-card px-4 py-4 sm:px-5"
+      className="mt-9 scroll-mt-24 rounded-2xl border bg-card px-4 py-4 sm:px-5"
     >
       <div className="flex items-start gap-3">
         <Anchor aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />

@@ -1858,10 +1858,16 @@ export function getTourCategory(id: TourCategoryId) {
 export function tourReadingGuides(id: TourCategoryId) {
   return getTourCategory(id).reading.map((key) => reading[key]);
 }
-export const toursHubHero = {
-  src: "/images/attractions/hero-jerusalem.webp",
-  alt: "Jerusalem's historic skyline overlooking the Old City",
-};
+// A dedicated hub cover, distinct from the ten destination covers. Reuse its licensed local variants.
+export const toursHubHero = tourPhotos["my-masada-jerusalem"]!;
+export const toursHubRecommendedIds = [
+  "jerusalem-old-city-walk",
+  "masada-dead-sea-tel-aviv",
+  "nazareth-galilee-tel-aviv",
+  "coast-coach-tel-aviv",
+  "tel-aviv-carmel-group",
+  "ramon-jeep-adventure",
+] as const;
 export const toursHubGuides = [
   {
     ...reading.jerusalem,
@@ -1886,7 +1892,7 @@ export const toursHubGuides = [
 export const TOURS_UPDATED_DATE = "2026-11-26";
 export const toursHubTitle = "Tours & day trips in Israel";
 export const toursHubDescription =
-  "Compare Israel tours and day trips in Jerusalem, Tel Aviv, the Galilee, Masada and Eilat, including guided excursions, private tours and food walks.";
+  "Compare guided tours and day trips in Israel by destination, departure city, duration, price and reviews. Explore walking tours, private trips, food and outdoor experiences.";
 export const toursHubFaqs = [
   {
     q: "What's the difference between a guided tour and a private driver?",
@@ -1903,6 +1909,38 @@ export const toursHubFaqs = [
   {
     q: "Are there tours for cruise passengers?",
     a: "Yes. Visit the dedicated Haifa or Ashdod shore-excursion pages. Choose a tour that confirms cruise-port pickup and return arrangements compatible with your ship's schedule.",
+  },
+  {
+    q: "What are the best day trips from Tel Aviv?",
+    a: "Jerusalem, Masada and the Dead Sea, the northern coast and Nazareth and the Sea of Galilee are excellent full-day options. Choose a local Jaffa or market walk for a shorter outing.",
+  },
+  {
+    q: "What are the best day trips from Jerusalem?",
+    a: "Masada and the Dead Sea, Bethlehem and Jericho, or a guided day in the Galilee are options to compare. Leave time for the Old City itself.",
+  },
+  {
+    q: "Are tours available on Shabbat?",
+    a: "Some tours run on Fridays and Saturdays. Confirm your chosen departure, the sites on the itinerary and the arrangements for getting back to your accommodation.",
+  },
+  {
+    q: "How much do guided tours in Israel cost?",
+    a: "Compare the starting prices in the recommended tours above and the destination catalogs. Local walking tours generally cost less than full-day trips with transport. Private activities can charge per person or for the entire group.",
+  },
+  {
+    q: "Are entrance fees included in the price?",
+    a: "Inclusions vary by itinerary. Check admission tickets, cable cars, beach access, meals and pickup before comparing the total cost.",
+  },
+  {
+    q: "Are private tours suitable for families?",
+    a: "A private itinerary lets a family adjust the pace and stops. Tell the operator the children's ages and ask about child seats, walking distances and activity restrictions.",
+  },
+  {
+    q: "How far in advance should I book?",
+    a: "Reserve early when visiting during holidays, on a cruise schedule or when you need a private guide. Check the cancellation conditions and reconfirm your departure before travel.",
+  },
+  {
+    q: "Are tours available in languages other than English?",
+    a: "Many listings offer more than one language. Select your preferred language when checking availability, and confirm whether your specific departure is guided in that language.",
   },
 ];
 

@@ -56,7 +56,7 @@ export function offersForTour(productId: string, pageId?: string) {
       const trackingUrl =
         (trackingPage && affiliateConfig[`${offer.id}@${trackingPage}`]?.trackingUrl) ||
         (!regionalPage &&
-        !["tours-masada-dead-sea", "tours-bethlehem-jericho"].includes(pageId || "")
+        !["tours-masada-dead-sea", "tours-bethlehem-jericho", "tours-hub"].includes(pageId || "")
           ? affiliateConfig[offer.id]?.trackingUrl
           : undefined);
       return [
