@@ -40,6 +40,7 @@ import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
 import { shabbatIsraelGuide } from "@/data/shabbatIsraelGuide";
 import { telAvivBethlehemGuide } from "@/data/telAvivBethlehemGuide";
+import { telAvivDayTripsGuide } from "@/data/telAvivDayTripsGuide";
 import { telAvivJerusalemGuide } from "@/data/telAvivJerusalemGuide";
 import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
 import { applyJerusalemGuideEditorial } from "@/data/jerusalemClusterEditorial";
@@ -88,7 +89,10 @@ export type GuideSubsection = {
   tip?: string;
   tips?: string[];
 };
-export type GuideSection = GuideSubsection & { subsections?: GuideSubsection[] };
+export type GuideSection = GuideSubsection & {
+  subsections?: GuideSubsection[];
+  additionalPhoto?: GuidePhoto;
+};
 export type GuideReading = { label: string; href: string; note: string };
 export type TravelGuide = {
   id: TravelGuideId;
@@ -2397,11 +2401,33 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   jerusalemTransport: jerusalemTransportGuide,
   haifaTransport: haifaTransportGuide,
   shabbatIsrael: shabbatIsraelGuide,
+  telAvivDayTrips: telAvivDayTripsGuide,
   telAvivJerusalem: telAvivJerusalemGuide,
   telAvivDeadSea: telAvivDeadSeaGuide,
   telAvivBethlehem: telAvivBethlehemGuide,
   ...taxiGuideCluster,
 };
+
+// Link the day-trip overview from the relevant Tel Aviv route guides.
+for (const guideId of [
+  "telAviv",
+  "telAvivJerusalem",
+  "telAvivDeadSea",
+  "telAvivBethlehem",
+] as const) {
+  const guide = travelGuides[guideId];
+  const section = guide.sections.at(-1);
+  if (section) {
+    section.paragraphs = [
+      ...section.paragraphs,
+      "For more destinations, see my guide to the best day trips from Tel Aviv.",
+    ];
+    section.inlineLinks = [
+      ...(section.inlineLinks ?? []),
+      { text: "best day trips from Tel Aviv", to: travelGuidePaths.telAvivDayTrips },
+    ];
+  }
+}
 
 // Complement existing transport guides with the broader Shabbat planning guide.
 for (const [guideId, sectionId] of [

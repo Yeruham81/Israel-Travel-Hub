@@ -915,5 +915,12 @@
     "origin": "legacy",
     "publicationSource": "owner-supplied-wordpress-rest-export",
     "lastReviewedAt": "2026-11-27"
+  },
+  "/travel-blog/day-trips-from-tel-aviv/": {
+    "publishedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "origin": "new",
+    "publicationSource": "new-editorial-guide-pending-owner-publication-approval",
+    "lastReviewedAt": "2026-12-22"
   }
 }

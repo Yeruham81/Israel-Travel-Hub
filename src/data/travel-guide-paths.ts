@@ -13,6 +13,7 @@ export const travelGuidePaths = {
   qasr: "/attractions/qasr-el-yahud/",
   deadSea: "/attractions/dead-sea/",
   bethlehem: "/travel-blog/jerusalem-to-bethlehem/",
+  telAvivDayTrips: "/travel-blog/day-trips-from-tel-aviv/",
   telAvivJerusalem: "/travel-blog/tel-aviv-to-jerusalem/",
   telAvivBethlehem: "/travel-blog/tel-aviv-to-bethlehem/",
   topTen: "/travel-blog/top-10-things-to-do-in-israel/",

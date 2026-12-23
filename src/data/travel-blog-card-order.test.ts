@@ -3,15 +3,15 @@ import { guideDirectory, filterGuides, guideTopics } from "@/data/generated/guid
 import { orderTravelBlogCards, travelBlogCardOrder } from "@/data/travel-blog-card-order";
 
 describe("Travel Blog editorial card order", () => {
-  it("contains each of the 43 approved IDs exactly once", () => {
-    expect(travelBlogCardOrder).toHaveLength(43);
-    expect(new Set(travelBlogCardOrder).size).toBe(43);
+  it("contains each of the 44 approved IDs exactly once", () => {
+    expect(travelBlogCardOrder).toHaveLength(44);
+    expect(new Set(travelBlogCardOrder).size).toBe(44);
     const ids = new Set(guideDirectory.map((guide) => guide.id));
     expect(travelBlogCardOrder.every((id) => ids.has(id))).toBe(true);
     expect(ids.size).toBe(guideDirectory.length);
     expect(
       orderTravelBlogCards(guideDirectory)
-        .slice(0, 43)
+        .slice(0, 44)
         .map((guide) => guide.id),
     ).toEqual(travelBlogCardOrder);
   });
