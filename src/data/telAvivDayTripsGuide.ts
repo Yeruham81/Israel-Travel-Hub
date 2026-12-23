@@ -284,12 +284,6 @@ export const telAvivDayTripsGuide: TravelGuide = {
         "The tours listed above are operated by independent providers. Starting prices and ratings were checked in December 2026. Check current availability, pickup and return arrangements, admission fees and cancellation policies before booking.",
         "If your trip falls on a Friday, Saturday or Jewish holiday, read my Shabbat in Israel guide before booking.",
       ],
-      bullets: [
-        "Guided group tour: Check the pickup point, language, admission fees and return time.",
-        "Private day trip: Tell me where you are staying, the sites you want to see and your preferred pace. I can arrange a customized itinerary and return to Tel Aviv.",
-        "Independent travel: Check return connections, attraction hours and any local transport you will need.",
-      ],
-      boldBulletLabels: true,
       inlineLinks: [
         {
           text: "Public transport",

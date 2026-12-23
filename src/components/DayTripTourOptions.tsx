@@ -50,6 +50,16 @@ export function DayTripTourOptions({
               description={tour.description}
               platform={tour.platform}
               duration={tour.duration}
+              note={
+                tour.id === "daytrip-tlv-masada-ein-gedi" ||
+                tour.id === "daytrip-tlv-masada-sunrise"
+                  ? "Self-guided day trip"
+                  : tour.title.startsWith("Private ")
+                    ? "Private guided tour"
+                    : tour.id === "daytrip-tlv-coast-small-group"
+                      ? "Small-group tour"
+                      : "Organized day trip"
+              }
               image={tour.image}
               imageSrcSet={stage5PhotoSrcSet(tour.image)}
               alt={tour.alt}

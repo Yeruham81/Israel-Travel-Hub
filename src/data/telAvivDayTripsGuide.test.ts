@@ -37,6 +37,7 @@ describe("Tel Aviv day trip guide", () => {
       telAvivDayTripsGuide.photo,
       ...telAvivDayTripsGuide.sections.flatMap((section) => [
         ...(section.photo ? [section.photo] : []),
+        ...(section.additionalPhoto ? [section.additionalPhoto] : []),
         ...(section.subsections ?? []).flatMap((sub) => (sub.photo ? [sub.photo] : [])),
       ]),
     ];
