@@ -111,8 +111,8 @@ export function DayTripTourOptions({
       </p>
       <p className="text-sm">
         <a className="text-primary underline underline-offset-4" href={categories[sectionId]}>
-          Explore my {sectionId === "akko-rosh-hanikra" ? "Caesarea, Haifa & Acre" : group.name} tours
-          guide
+          Explore my {sectionId === "akko-rosh-hanikra" ? "Caesarea, Haifa & Acre" : group.name}{" "}
+          tours guide
         </a>
       </p>
       <div className="rounded-xl border bg-muted/30 p-4">
