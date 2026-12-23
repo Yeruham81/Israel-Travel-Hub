@@ -82,9 +82,9 @@ export const telAvivDayTripsGuide: TravelGuide = {
         "The fast train is an excellent independent option on regular service days. For more flexible pickups and visits to several parts of the city, choose a private driver or a guided full-day tour. Read my Tel Aviv to Jerusalem transport guide and Jerusalem travel guide.",
       ],
       photo: {
-        src: "/images/day-trips/tel-aviv/jerusalem.webp",
-        alt: "Panoramic view of the Old City of Jerusalem",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/tel-aviv/holy-sepulchre.webp",
+        alt: "Entrance courtyard of the Church of the Holy Sepulchre in Jerusalem",
+        credit: "Photo provided by the publisher",
       },
       additionalPhoto: {
         src: "/images/day-trips/tel-aviv/old-city.webp",

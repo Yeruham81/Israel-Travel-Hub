@@ -76,6 +76,10 @@ const responsive = new Map<string, string>([
     "/images/day-trips/tel-aviv/nazareth-384.webp 384w, /images/day-trips/tel-aviv/nazareth-640.webp 640w, /images/day-trips/tel-aviv/nazareth.webp 700w",
   ],
   [
+    "/images/day-trips/tel-aviv/holy-sepulchre.webp",
+    "/images/day-trips/tel-aviv/holy-sepulchre-384.webp 384w, /images/day-trips/tel-aviv/holy-sepulchre-640.webp 640w, /images/day-trips/tel-aviv/holy-sepulchre.webp 1152w",
+  ],
+  [
     "/images/day-trips/tel-aviv/old-city.webp",
     "/images/day-trips/tel-aviv/old-city-384.webp 384w, /images/day-trips/tel-aviv/old-city-640.webp 640w, /images/day-trips/tel-aviv/old-city.webp 755w",
   ],
