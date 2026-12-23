@@ -86,6 +86,11 @@ export const telAvivDayTripsGuide: TravelGuide = {
         alt: "Panoramic view of the Old City of Jerusalem",
         credit: "From the publisher's photo archive",
       },
+      additionalPhoto: {
+        src: "/images/day-trips/tel-aviv/old-city.webp",
+        alt: "Dome of the Rock in Jerusalem's Old City",
+        credit: "From the publisher's photo archive",
+      },
       subsections: [
         {
           id: "jerusalem-itinerary",

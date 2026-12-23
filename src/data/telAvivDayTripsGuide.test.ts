@@ -33,6 +33,11 @@ describe("Tel Aviv day trip guide", () => {
   });
 
   it("has three responsive WebP sizes for every new editorial photo", () => {
+    const itinerarySections = telAvivDayTripsGuide.sections.filter((section) =>
+      (telAvivDayTripsGuide.comparison.rowAnchors ?? []).includes(section.id),
+    );
+    expect(itinerarySections).toHaveLength(5);
+    expect(itinerarySections.every((section) => section.photo && section.additionalPhoto)).toBe(true);
     const photos = [
       telAvivDayTripsGuide.photo,
       ...telAvivDayTripsGuide.sections.flatMap((section) => [
