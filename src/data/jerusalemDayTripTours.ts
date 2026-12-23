@@ -183,11 +183,6 @@ export const jerusalemDayTripTours: Record<string, DayTripGroup> = {
         image: "/images/day-trips/jerusalem/haifa.webp",
         alt: "Bahá’í Gardens in Haifa",
         note: "Small-group tour",
-        price: {
-          amount: 318,
-          currency: "USD",
-          basis: "per_person",
-        },
         sourceUrl:
           "https://www.viator.com/tours/Tel-Aviv/Caesarea-Haifa-and-Acre-Tiny-group-from-Jerusalem/d920-58143P22",
       },
