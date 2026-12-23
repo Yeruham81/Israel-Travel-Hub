@@ -154,7 +154,7 @@ export const telAvivDayTripsGuide: TravelGuide = {
       title: "3. Caesarea & Haifa",
       paragraphs: [
         "This route follows Israel’s Mediterranean coast, combining the Roman-era harbor city of Caesarea with the hillside city of Haifa. It is a good choice for archaeological sites, sea views and a more relaxed pace.",
-        "Caesarea and Haifa are both accessible by train with local connections. For the two destinations in one day, a guided tour or private driver is usually simpler. Read my guide to getting around Haifa.",
+        "Both destinations are accessible by train with local connections. For the two destinations in one day, a guided tour or private driver is usually simpler. Read my guide to getting around Haifa.",
       ],
       photo: {
         src: "/images/day-trips/tel-aviv/caesarea.webp",
