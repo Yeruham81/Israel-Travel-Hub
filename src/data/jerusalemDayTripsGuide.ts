@@ -4,7 +4,7 @@ export const jerusalemDayTripsGuide: TravelGuide = {
   id: "jerusalemDayTrips",
   title: "The 5 Best Day Trips from Jerusalem",
   description:
-    "Explore Tel Aviv and Jaffa, Masada and the Dead Sea, Caesarea and Haifa, Nazareth and the Sea of Galilee, and Akko with Rosh Hanikra on day trips from Jerusalem.",
+    "Five day trips from Jerusalem: Tel Aviv and Jaffa, Masada and the Dead Sea, Caesarea and Haifa, Nazareth and the Sea of Galilee, Akko and Rosh Hanikra.",
   intro:
     "Jerusalem makes an excellent base for exploring the rest of Israel. These are five of my favorite day trips, each starting in Jerusalem and returning the same evening.",
   answer:

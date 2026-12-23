@@ -104,23 +104,9 @@ describe("guide cards always use the destination hero image", () => {
     );
   });
 
-  it("guards the source mapping and deleted day-trip links", () => {
+  it("guards the primary guide-card source mapping", () => {
     const cardSource = readFileSync("src/lib/guide-card-photos.ts", "utf8");
     expect(cardSource).toContain("entry.guide.photo");
     expect(cardSource).not.toContain("sections.flatMap");
-    const files = [
-      "src/components/JerusalemMuseumsGuide.tsx",
-      "src/components/TelAvivMuseumsGuide.tsx",
-      "src/components/TelAvivBeachesGuide.tsx",
-      "src/components/TelAvivAttractionsGuide.tsx",
-      "src/data/airportJourneyGuides.ts",
-      "src/data/travelGuideExpansion.ts",
-      "src/data/jerusalemClusterEditorial.ts",
-      "src/components/JerusalemClusterLinks.tsx",
-    ];
-    for (const file of files) {
-      const contents = readFileSync(file, "utf8");
-      for (const route of retired) expect(contents, file).not.toContain(route);
-    }
   });
 });

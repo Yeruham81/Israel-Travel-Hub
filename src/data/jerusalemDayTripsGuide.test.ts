@@ -12,6 +12,7 @@ describe("Jerusalem day trip guide", () => {
     expect(ids).toHaveLength(5);
     expect(travelGuidePaths.jerusalemDayTrips).toBe("/travel-blog/day-trips-from-jerusalem/");
     expect(jerusalemDayTripsGuide.related).toHaveLength(6);
+    expect(jerusalemDayTripsGuide.related).toContain("telAvivDayTrips");
     for (const id of ids) {
       expect(jerusalemDayTripsGuide.sections.some((section) => section.id === id)).toBe(true);
       const group = jerusalemDayTripTours[id]!;
