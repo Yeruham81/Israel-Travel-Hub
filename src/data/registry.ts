@@ -6033,6 +6033,106 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
     trackingUrl:
       "https://tp.media/r?marker=622032.tourshub&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fisrael-l169033%2F&campaign_id=108",
   },
+  "daytrip-jslm-jaffa-small": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FTel-Aviv-and-Old-City-of-Jaffa-Tiny-group-from-Jerusalem%2Fd921-58143P23&campaign_id=47",
+  },
+  "daytrip-jslm-jaffa-highlights": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FHerzliya%2FTel-Aviv-Old-Jaffa-Full-Day-Tour-from-Herzliya%2Fd26384-7367P13&campaign_id=47",
+  },
+  "daytrip-jslm-jaffa-private": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FPrivate-Tour-Old-Port-of-Jaffa-Tel-Aviv-and-Nalagaat-Center-Day-Trip-from-Jerusalem%2Fd920-5209PRTAVIVJ&campaign_id=47",
+  },
+  "daytrip-jslm-tel-aviv-jaffa-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DTel%2520Aviv%2520and%2520Jaffa%2520from%2520Jerusalem&campaign_id=47",
+  },
+  "daytrip-jslm-tel-aviv-jaffa-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DTel%2520Aviv%2520and%2520Jaffa%2520from%2520Jerusalem&campaign_id=108",
+  },
+  "daytrip-jslm-masada-classic": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMasada-and-the-Dead-Sea-Day-Trip-from-Jerusalem%2Fd921-5209MASDSJ&campaign_id=47",
+  },
+  "daytrip-jslm-masada-ein-gedi": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FMasada-Ein-Gedi-and-Dead-Sea-Tour-from-Jerusalem%2Fd921-6540P7&campaign_id=47",
+  },
+  "daytrip-jslm-masada-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fjerusalem-l97%2Fmasada-the-dead-sea-full-day-tour-from-jerusalem-t21495%2F&campaign_id=108",
+  },
+  "daytrip-jslm-masada-dead-sea-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DMasada%2520and%2520the%2520Dead%2520Sea%2520from%2520Jerusalem&campaign_id=47",
+  },
+  "daytrip-jslm-masada-dead-sea-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DMasada%2520and%2520the%2520Dead%2520Sea%2520from%2520Jerusalem&campaign_id=108",
+  },
+  "daytrip-jslm-coast-shared": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FAkko-Nazareth-and-Caesarea-Day-Tour%2Fd921-26254P71&campaign_id=47",
+  },
+  "daytrip-jslm-coast-small": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaesarea-Haifa-and-Acre-Tiny-group-from-Jerusalem%2Fd920-58143P22&campaign_id=47",
+  },
+  "daytrip-jslm-coast-private": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2F1-Day-Tel-Aviv-and-Caesarea%2Fd920-101217P9&campaign_id=47",
+  },
+  "daytrip-jslm-caesarea-haifa-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DCaesarea%2520and%2520Haifa%2520from%2520Jerusalem&campaign_id=47",
+  },
+  "daytrip-jslm-caesarea-haifa-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DCaesarea%2520and%2520Haifa%2520from%2520Jerusalem&campaign_id=108",
+  },
+  "daytrip-jslm-galilee-classic": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FNazareth-Tiberias-and-the-Sea-of-Galilee-Day-Trip-from-Jerusalem%2Fd921-5209NAZAJ&campaign_id=47",
+  },
+  "daytrip-jslm-galilee-jordan": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FHighlights-Around-the-Sea-of-Galilee-Tour%2Fd920-26254P72&campaign_id=47",
+  },
+  "daytrip-jslm-galilee-private": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FPrivate-Tour-Nazareth-Tiberias-and-Sea-of-Galilee-Day-Trip-from-Jerusalem%2Fd921-5209PRVNAZAJ&campaign_id=47",
+  },
+  "daytrip-jslm-nazareth-galilee-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DNazareth%2520and%2520the%2520Sea%2520of%2520Galilee%2520from%2520Jerusalem&campaign_id=47",
+  },
+  "daytrip-jslm-nazareth-galilee-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DNazareth%2520and%2520the%2520Sea%2520of%2520Galilee%2520from%2520Jerusalem&campaign_id=108",
+  },
+  "daytrip-jslm-acre-coast": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FCaeserea-and-Rosh-Hanikra-Day-Trip-from-Jerusalem%2Fd921-5209CAESERJ&campaign_id=47",
+  },
+  "daytrip-jslm-acre-coach": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FHerzliya%2FCaesarea-Haifa-Rosh-Hanikra-Acre-daily-tour-from-Herzliya%2Fd26384-7367P6&campaign_id=47",
+  },
+  "daytrip-jslm-acre-private": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaesarea-Haifa-and-Acre-Private-Tour-from-Jerusalem%2Fd920-88630P123&campaign_id=47",
+  },
+  "daytrip-jslm-akko-rosh-hanikra-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FsearchResults%2Fall%3Ftext%3DAkko%2520and%2520Rosh%2520Hanikra%2520from%2520Jerusalem&campaign_id=47",
+  },
+  "daytrip-jslm-akko-rosh-hanikra-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fs%2F%3Fq%3DAkko%2520and%2520Rosh%2520Hanikra%2520from%2520Jerusalem&campaign_id=108",
+  },
   "daytrip-tlv-jerusalem-classic": {
     trackingUrl:
       "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FOld-and-New-Jerusalem-Day-Trip-from-Tel-Aviv%2Fd920-5209TEL211&campaign_id=47",

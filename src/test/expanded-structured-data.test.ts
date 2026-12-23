@@ -113,6 +113,29 @@ describe("expanded structured data", () => {
     }
   });
 
+  it("maps the five Jerusalem day-trip routes to unique existing tourism entities", () => {
+    const places = tourismEntities(
+      CANONICAL_ORIGIN + "/travel-blog/day-trips-from-jerusalem/",
+      CANONICAL_ORIGIN,
+    );
+    expect(places.map((place) => place.name)).toEqual(
+      expect.arrayContaining([
+        "Jerusalem",
+        "Tel Aviv",
+        "Old Jaffa",
+        "Masada",
+        "Dead Sea",
+        "Caesarea",
+        "Haifa",
+        "Nazareth",
+        "Sea of Galilee",
+        "Old Akko (Acre)",
+        "Rosh Hanikra",
+      ]),
+    );
+    expect(new Set(places.map((place) => place["@id"])).size).toBe(places.length);
+  });
+
   it("normalizes Article topics and links to the described place", () => {
     const url = CANONICAL_ORIGIN + "/attractions/masada/";
     const article = JSON.parse(

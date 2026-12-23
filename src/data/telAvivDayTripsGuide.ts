@@ -288,6 +288,7 @@ export const telAvivDayTripsGuide: TravelGuide = {
         "Organized day trips offer scheduled transport, with guided and self-guided options available. A private driver is ideal for families, small groups, a flexible schedule and hotel pickup. A rental car works well if you are comfortable driving and planning parking. Public transport is particularly practical for a day focused on Jerusalem or Haifa.",
         "The tours listed above are operated by independent providers. Starting prices and ratings were checked in December 2026. Check current availability, pickup and return arrangements, admission fees and cancellation policies before booking.",
         "If your trip falls on a Friday, Saturday or Jewish holiday, read my Shabbat in Israel guide before booking.",
+        "Staying in Jerusalem as well? See my guide to the best day trips from Jerusalem.",
       ],
       inlineLinks: [
         {
@@ -298,6 +299,7 @@ export const telAvivDayTripsGuide: TravelGuide = {
           text: "Shabbat in Israel guide",
           to: "/travel-blog/shabbat-in-israel/",
         },
+        { text: "best day trips from Jerusalem", to: "/travel-blog/day-trips-from-jerusalem/" },
       ],
       tip: "For Shabbat or a public holiday, arrange a private ride, rental car or confirmed operating tour in advance.",
     },
@@ -348,7 +350,7 @@ export const telAvivDayTripsGuide: TravelGuide = {
     "jerusalem",
     "telAviv",
     "shabbatIsrael",
-    "travelTips",
+    "jerusalemDayTrips",
   ],
   services: [],
 };

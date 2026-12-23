@@ -1,7 +1,7 @@
 import type { ExternalProviderTourCardProps } from "@/components/ExternalProviderTourCard";
 
 type DayTripTour = Omit<ExternalProviderTourCardProps, "href"> & { id: string; sourceUrl: string };
-type DayTripGroup = {
+export type DayTripGroup = {
   name: string;
   tours: DayTripTour[];
   searchLinks: { id: string; provider: string; sourceUrl: string }[];

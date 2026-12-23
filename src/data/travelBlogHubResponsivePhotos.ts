@@ -80,6 +80,8 @@ import photo75 from "@/assets/home/road-trip.webp";
 
 import telAvivJerusalemHero from "@/assets/guides/tel-aviv-jerusalem-road-sign.webp";
 export const travelBlogHubImageSets: Record<string, string> = {
+  "/images/day-trips/jerusalem/hero-landscape.webp":
+    "/images/day-trips/jerusalem/hero-landscape-384.webp 384w, /images/day-trips/jerusalem/hero-landscape-768.webp 768w, /images/day-trips/jerusalem/hero-landscape.webp 1200w",
   "/images/day-trips/tel-aviv/hero.webp":
     "/images/day-trips/tel-aviv/hero-384.webp 384w, /images/day-trips/tel-aviv/hero-640.webp 640w, /images/day-trips/tel-aviv/hero.webp 1200w",
   [telAvivJerusalemHero]: [
