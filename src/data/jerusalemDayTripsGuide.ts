@@ -76,14 +76,14 @@ export const jerusalemDayTripsGuide: TravelGuide = {
         "The direct train from Jerusalem Yitzhak Navon is a practical choice on regular service days. Use local buses, the Red Line or taxis to reach the coast and Jaffa. See my guide to getting around Tel Aviv and my Old Jaffa guide.",
       ],
       photo: {
-        src: "/images/day-trips/jerusalem/telaviv.webp",
-        alt: "Tree-lined Rothschild Boulevard in Tel Aviv",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-telaviv.webp",
+        alt: "Aerial view of the Tel Aviv skyline and the Mediterranean",
+        credit: "Photo provided by the publisher",
       },
       additionalPhoto: {
-        src: "/images/day-trips/jerusalem/jaffa.webp",
-        alt: "Clock Tower Square in Jaffa",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-jaffa.webp",
+        alt: "The old port of Jaffa seen across the sea",
+        credit: "Photo provided by the publisher",
       },
       subsections: [
         {
@@ -118,14 +118,14 @@ export const jerusalemDayTripsGuide: TravelGuide = {
         "A private driver or organized day trip makes it easy to combine the sites and keep time for breaks. Read my Jerusalem to the Dead Sea guide for transport options and visitor beaches.",
       ],
       photo: {
-        src: "/images/day-trips/jerusalem/masada.webp",
-        alt: "Herod’s palace and the cliffs at Masada above the desert",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-masada.webp",
+        alt: "Aerial view of Masada fortress above the Judean Desert",
+        credit: "Photo provided by the publisher",
       },
       additionalPhoto: {
-        src: "/images/day-trips/jerusalem/deadsea.webp",
-        alt: "Salt formation and blue water on the Dead Sea shore",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-deadsea.webp",
+        alt: "A tree on a salt island in the Dead Sea",
+        credit: "Photo provided by the publisher",
       },
       subsections: [
         {
@@ -156,14 +156,14 @@ export const jerusalemDayTripsGuide: TravelGuide = {
         "Allow a full day for the drive north from Jerusalem. A private car or organized tour is particularly convenient when combining the two cities. Explore my Caesarea guide and guide to getting around Haifa for more ideas.",
       ],
       photo: {
-        src: "/images/day-trips/jerusalem/caesarea.webp",
-        alt: "Ancient coastal aqueduct at Caesarea",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-caesarea.webp",
+        alt: "Ancient ruins by the Mediterranean at Caesarea National Park",
+        credit: "Photo provided by the publisher",
       },
       additionalPhoto: {
-        src: "/images/day-trips/jerusalem/haifa.webp",
-        alt: "Bahá’í Gardens in Haifa with the shrine above the terraces",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-haifa.webp",
+        alt: "Bahá’í Gardens and Haifa Bay seen from Mount Carmel",
+        credit: "Photo provided by the publisher",
       },
       subsections: [
         {
@@ -198,14 +198,14 @@ export const jerusalemDayTripsGuide: TravelGuide = {
         "Start early and focus on the sites you most want to see. A guided tour or private driver helps manage the longer road journey from Jerusalem. Read my Sea of Galilee guide and Christian tours in Israel guide.",
       ],
       photo: {
-        src: "/images/day-trips/jerusalem/nazareth.webp",
-        alt: "Interior of the Basilica of the Annunciation in Nazareth",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-nazareth.webp",
+        alt: "Exterior of the Basilica of the Annunciation in Nazareth",
+        credit: "Photo provided by the publisher",
       },
       additionalPhoto: {
-        src: "/images/day-trips/jerusalem/galilee.webp",
-        alt: "Green hillside and road overlooking the Sea of Galilee",
-        credit: "From the publisher's photo archive",
+        src: "/images/day-trips/jerusalem/editorial-galilee.webp",
+        alt: "A boat on the Sea of Galilee",
+        credit: "Photo provided by the publisher",
       },
       subsections: [
         {
@@ -240,14 +240,14 @@ export const jerusalemDayTripsGuide: TravelGuide = {
         "This is the longest of my recommended routes from Jerusalem. Some organized tours also include Caesarea and Haifa. For more time in Akko and at the grottoes, I recommend a private driver or rental car.",
       ],
       photo: {
-        src: "/images/day-trips/jerusalem/akko.webp",
+        src: "/images/day-trips/jerusalem/editorial-akko.webp",
         alt: "Stone arches and vaulted interior of the Knights’ Halls in Akko",
-        credit: "From the publisher's photo archive",
+        credit: "Photo provided by the publisher",
       },
       additionalPhoto: {
-        src: "/images/day-trips/jerusalem/rosh.webp",
+        src: "/images/day-trips/jerusalem/editorial-rosh.webp",
         alt: "Turquoise seawater inside a limestone grotto at Rosh Hanikra",
-        credit: "From the publisher's photo archive",
+        credit: "Photo provided by the publisher",
       },
       subsections: [
         {

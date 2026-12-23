@@ -33,6 +33,20 @@ describe("Jerusalem day trip guide", () => {
     }
   });
 
+  it("uses a different image for every tour card and editorial photo", () => {
+    const cards = Object.values(jerusalemDayTripTours).flatMap((group) => group.tours);
+    expect(cards).toHaveLength(15);
+    expect(new Set(cards.map((card) => card.image)).size).toBe(cards.length);
+    const editorialPhotos = jerusalemDayTripsGuide.sections.flatMap((section) => [
+      section.photo?.src,
+      section.additionalPhoto?.src,
+    ]);
+    for (const card of cards) {
+      expect(editorialPhotos).not.toContain(card.image);
+      expect(card.image).not.toBe(jerusalemDayTripsGuide.photo.src);
+    }
+  });
+
   it("has three responsive WebP sizes for every new editorial photo", () => {
     const itinerarySections = jerusalemDayTripsGuide.sections.filter((section) =>
       (jerusalemDayTripsGuide.comparison.rowAnchors ?? []).includes(section.id),
