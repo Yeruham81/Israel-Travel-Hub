@@ -6117,9 +6117,9 @@ export const affiliateConfig: Record<string, { trackingUrl: string } | undefined
     trackingUrl:
       "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FCaeserea-and-Rosh-Hanikra-Day-Trip-from-Jerusalem%2Fd921-5209CAESERJ&campaign_id=47",
   },
-  "daytrip-jslm-acre-coach": {
+  "daytrip-jslm-acre-bahai-private": {
     trackingUrl:
-      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FHerzliya%2FCaesarea-Haifa-Rosh-Hanikra-Acre-daily-tour-from-Herzliya%2Fd26384-7367P6&campaign_id=47",
+      "https://tp.media/r?marker=622032.daytripsjslm&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Fen-CA%2Ftours%2FHaifa%2FCoastal-Plain-Caesarea-Haifa-Acre-Rosh-Hanikra%2Fd4472-101217P4&campaign_id=47",
   },
   "daytrip-jslm-acre-private": {
     trackingUrl:
