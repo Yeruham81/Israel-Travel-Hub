@@ -336,20 +336,27 @@ export const jerusalemDayTripTours: Record<string, DayTripGroup> = {
           "https://www.viator.com/tours/Jerusalem/Caeserea-and-Rosh-Hanikra-Day-Trip-from-Jerusalem/d921-5209CAESERJ",
       },
       {
-        id: "daytrip-jslm-acre-coach",
-        title: "Northern Coast & UNESCO Sites",
-        description: "Visit the grottoes, Caesarea, Haifa and Acre. Select Jerusalem hotel pickup.",
+        id: "daytrip-jslm-acre-bahai-private",
+        title: "Private Haifa, Acre & Rosh Hanikra Tour",
+        description:
+          "Explore Haifa, Old Acre and Rosh Hanikra with a private guide and Jerusalem pickup.",
         platform: "Viator",
-        duration: "9 hrs",
+        duration: "7–8 hrs",
         image: "/images/attractions/rosh-hanikra-cable-car.webp",
         alt: "Cable car at Rosh Hanikra",
-        note: "Guided day trip",
+        note: "Private guided tour",
         rating: {
-          value: 3.4,
-          count: 5,
+          value: 5,
+          count: 2,
+        },
+        price: {
+          amount: 833,
+          currency: "USD",
+          basis: "per_group",
+          maxPartySize: 7,
         },
         sourceUrl:
-          "https://www.viator.com/tours/Herzliya/Caesarea-Haifa-Rosh-Hanikra-Acre-daily-tour-from-Herzliya/d26384-7367P6",
+          "https://www.viator.com/en-CA/tours/Haifa/Coastal-Plain-Caesarea-Haifa-Acre-Rosh-Hanikra/d4472-101217P4",
       },
       {
         id: "daytrip-jslm-acre-private",
