@@ -37,7 +37,9 @@ describe("Tel Aviv day trip guide", () => {
       (telAvivDayTripsGuide.comparison.rowAnchors ?? []).includes(section.id),
     );
     expect(itinerarySections).toHaveLength(5);
-    expect(itinerarySections.every((section) => section.photo && section.additionalPhoto)).toBe(true);
+    expect(itinerarySections.every((section) => section.photo && section.additionalPhoto)).toBe(
+      true,
+    );
     const photos = [
       telAvivDayTripsGuide.photo,
       ...telAvivDayTripsGuide.sections.flatMap((section) => [
