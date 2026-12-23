@@ -89,7 +89,10 @@ export type GuideSubsection = {
   tip?: string;
   tips?: string[];
 };
-export type GuideSection = GuideSubsection & { subsections?: GuideSubsection[] };
+export type GuideSection = GuideSubsection & {
+  subsections?: GuideSubsection[];
+  additionalPhoto?: GuidePhoto;
+};
 export type GuideReading = { label: string; href: string; note: string };
 export type TravelGuide = {
   id: TravelGuideId;

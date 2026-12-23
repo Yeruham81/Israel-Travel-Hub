@@ -5,7 +5,26 @@ import { relFor } from "@/lib/outbound";
 import { recordAffiliateTourClick } from "@/lib/tour-analytics";
 import { stage5PhotoSrcSet } from "@/lib/stage5-photo-variants";
 
+const categories: Record<string, string> = {
+  jerusalem: "/tours/jerusalem/",
+  "masada-dead-sea": "/tours/masada-dead-sea/",
+  "caesarea-haifa": "/tours/caesarea-haifa-acre/",
+  "nazareth-galilee": "/tours/nazareth-sea-of-galilee/",
+  "akko-rosh-hanikra": "/tours/caesarea-haifa-acre/",
+};
 const pageId = "day_trips_tlv";
+const notes: Record<string, string> = {
+  jerusalem:
+    "Tell me which parts of Jerusalem you’d most like to explore, and I’ll help plan your day around your interests.",
+  "masada-dead-sea":
+    "I recommend starting early at Masada and spending a relaxing afternoon at the Dead Sea. I can tailor the trip to your pace.",
+  "caesarea-haifa":
+    "Let me arrange a coastal day trip combining ancient history, beautiful gardens and Mediterranean views.",
+  "nazareth-galilee":
+    "I can help you plan a meaningful visit to the biblical sites and lakeside villages that interest you most.",
+  "akko-rosh-hanikra":
+    "I’d be happy to arrange a day exploring Akko’s historic streets and the spectacular cliffs of Rosh Hanikra.",
+};
 
 export function DayTripTourOptions({
   sectionId,
@@ -80,17 +99,20 @@ export function DayTripTourOptions({
         })}
         .
       </p>
+      <p className="text-sm">
+        <a className="text-primary underline underline-offset-4" href={categories[sectionId]}>
+          Explore my {group.name} tours guide
+        </a>
+      </p>
       <div className="rounded-xl border bg-muted/30 p-4">
         <p className="font-semibold">Prefer a private day trip to {group.name}?</p>
-        <p className="mt-1 text-sm leading-relaxed">
-          I can arrange a flexible round trip with a private driver from your Tel Aviv hotel.
-        </p>
+        <p className="mt-1 text-sm leading-relaxed">{notes[sectionId]}</p>
         <a
           href="#contact"
           className="mt-3 inline-block font-semibold text-primary underline underline-offset-4"
           onClick={() => onQuote("Private day trip from Tel Aviv to " + group.name)}
         >
-          Request a personalized quote from Moshe Barak
+          Contact me for a quote
         </a>
       </div>
     </div>

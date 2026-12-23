@@ -21,7 +21,7 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
         alt: "Western Wall",
         rating: {
           value: 4.4,
-          count: 307,
+          count: 308,
         },
         price: {
           amount: 95,
@@ -115,7 +115,7 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
         description:
           "Visit the fortress, desert nature reserve and Dead Sea on a full-day excursion.",
         platform: "GetYourGuide",
-        duration: "11 hrs",
+        duration: "12 hrs",
         image: "/images/stage5-responsive/ein-gedi-waterfall-70d0d86cba-755.webp",
         alt: "Waterfall at Ein Gedi Nature Reserve",
         rating: {
@@ -174,7 +174,7 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
         title: "Mediterranean Coast Full-Day Tour",
         description: "See Caesarea, Haifa and Akko on a broader coastal itinerary.",
         platform: "GetYourGuide",
-        duration: "10 hrs",
+        duration: "11 hrs",
         image: "/images/stage5-responsive/caesarea-theatre-4a96b0dba4-768.webp",
         alt: "Roman theater at Caesarea",
         rating: {
@@ -194,7 +194,7 @@ export const telAvivDayTripTours: Record<string, DayTripGroup> = {
         title: "Caesarea, Haifa & Acre Small-Group Tour",
         description: "A small-group excursion to the archaeological park, Haifa and historic Acre.",
         platform: "Viator",
-        duration: "10 hrs",
+        duration: "8–10 hrs",
         image: "/images/attractions/haifa-bahai-gardens.webp",
         alt: "Bahá’í Gardens in Haifa",
         rating: {

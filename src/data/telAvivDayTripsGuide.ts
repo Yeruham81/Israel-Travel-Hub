@@ -83,7 +83,7 @@ export const telAvivDayTripsGuide: TravelGuide = {
       ],
       photo: {
         src: "/images/day-trips/tel-aviv/jerusalem.webp",
-        alt: "Colorful market street in the Old City of Jerusalem",
+        alt: "Panoramic view of the Old City of Jerusalem",
         credit: "From the publisher's photo archive",
       },
       subsections: [
@@ -123,6 +123,11 @@ export const telAvivDayTripsGuide: TravelGuide = {
         alt: "Aerial view of the ancient fortress on the flat summit of Masada",
         credit: "From the publisher's photo archive",
       },
+      additionalPhoto: {
+        src: "/images/day-trips/tel-aviv/dead-sea.webp",
+        alt: "Dead Sea shoreline at Ein Bokek",
+        credit: "From the publisher's photo archive",
+      },
       subsections: [
         {
           id: "masada-dead-sea-itinerary",
@@ -149,11 +154,16 @@ export const telAvivDayTripsGuide: TravelGuide = {
       title: "3. Caesarea & Haifa",
       paragraphs: [
         "This route follows Israel’s Mediterranean coast, combining the Roman-era harbor city of Caesarea with the hillside city of Haifa. It is a good choice for archaeological sites, sea views and a more relaxed pace.",
-        "Caesarea and Haifa are both accessible by train with local connections. For the two destinations in one day, a guided tour or private driver is usually simpler. Read more about Caesarea and getting around Haifa.",
+        "Caesarea and Haifa are both accessible by train with local connections. For the two destinations in one day, a guided tour or private driver is usually simpler. Read my guide to getting around Haifa.",
       ],
       photo: {
         src: "/images/day-trips/tel-aviv/caesarea.webp",
         alt: "Archaeological ruins along the Mediterranean coast at Caesarea",
+        credit: "From the publisher's photo archive",
+      },
+      additionalPhoto: {
+        src: "/images/day-trips/tel-aviv/haifa.webp",
+        alt: "Bahá’í Gardens and Haifa Bay",
         credit: "From the publisher's photo archive",
       },
       subsections: [
@@ -193,6 +203,11 @@ export const telAvivDayTripsGuide: TravelGuide = {
         alt: "Aerial view of the Sea of Galilee and the surrounding landscape",
         credit: "From the publisher's photo archive",
       },
+      additionalPhoto: {
+        src: "/images/day-trips/tel-aviv/nazareth.webp",
+        alt: "Basilica of the Annunciation in Nazareth",
+        credit: "From the publisher's photo archive",
+      },
       subsections: [
         {
           id: "nazareth-galilee-itinerary",
@@ -223,11 +238,16 @@ export const telAvivDayTripsGuide: TravelGuide = {
       title: "5. Akko (Acre) & Rosh Hanikra",
       paragraphs: [
         "The northern Mediterranean coast is an excellent combination of history and natural beauty. Akko’s walled Old City preserves Crusader and Ottoman heritage, while Rosh Hanikra is known for its white cliffs and blue sea grottoes.",
-        "For this long coastal route I recommend a private driver, rental car or a tour that includes both locations. Some organized tours add Caesarea and Haifa. Read more about Akko and Rosh Hanikra.",
+        "For this long coastal route I recommend a private driver, rental car or a tour that includes both locations. Some organized tours add Caesarea and Haifa. Explore the old city and coastal cliffs at your own pace.",
       ],
       photo: {
         src: "/images/day-trips/tel-aviv/akko.webp",
         alt: "Aerial view of the walled Old City of Akko and Mediterranean harbor",
+        credit: "From the publisher's photo archive",
+      },
+      additionalPhoto: {
+        src: "/images/day-trips/tel-aviv/rosh.webp",
+        alt: "Cable car above the coastal cliffs at Rosh Hanikra",
         credit: "From the publisher's photo archive",
       },
       subsections: [
@@ -241,11 +261,6 @@ export const telAvivDayTripsGuide: TravelGuide = {
             "Afternoon: Drive north to Rosh Hanikra for the cliffside views and grottoes when the visitor site is operating, then return to Tel Aviv.",
           ],
           boldBulletLabels: true,
-          photo: {
-            src: "/images/day-trips/tel-aviv/rosh.webp",
-            alt: "Cable car above the white coastal cliffs at Rosh Hanikra",
-            credit: "From the publisher's photo archive",
-          },
         },
       ],
       inlineLinks: [

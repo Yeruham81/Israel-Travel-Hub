@@ -64,8 +64,20 @@ const responsive = new Map<string, string>([
     "/images/day-trips/tel-aviv/hero-384.webp 384w, /images/day-trips/tel-aviv/hero-640.webp 640w, /images/day-trips/tel-aviv/hero.webp 1200w",
   ],
   [
+    "/images/day-trips/tel-aviv/dead-sea.webp",
+    "/images/day-trips/tel-aviv/dead-sea-384.webp 384w, /images/day-trips/tel-aviv/dead-sea-640.webp 640w, /images/day-trips/tel-aviv/dead-sea.webp 755w",
+  ],
+  [
+    "/images/day-trips/tel-aviv/haifa.webp",
+    "/images/day-trips/tel-aviv/haifa-384.webp 384w, /images/day-trips/tel-aviv/haifa-640.webp 640w, /images/day-trips/tel-aviv/haifa.webp 755w",
+  ],
+  [
+    "/images/day-trips/tel-aviv/nazareth.webp",
+    "/images/day-trips/tel-aviv/nazareth-384.webp 384w, /images/day-trips/tel-aviv/nazareth-640.webp 640w, /images/day-trips/tel-aviv/nazareth.webp 700w",
+  ],
+  [
     "/images/day-trips/tel-aviv/jerusalem.webp",
-    "/images/day-trips/tel-aviv/jerusalem-384.webp 384w, /images/day-trips/tel-aviv/jerusalem-640.webp 640w, /images/day-trips/tel-aviv/jerusalem.webp 1200w",
+    "/images/day-trips/tel-aviv/jerusalem-384.webp 384w, /images/day-trips/tel-aviv/jerusalem-640.webp 640w, /images/day-trips/tel-aviv/jerusalem.webp 755w",
   ],
   [
     "/images/day-trips/tel-aviv/masada.webp",

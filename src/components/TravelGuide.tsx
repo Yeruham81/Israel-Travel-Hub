@@ -250,13 +250,17 @@ export function travelGuideMeta(id: TravelGuideId) {
 }
 
 /** Keep section images with the text they illustrate, after the opening paragraph. */
-function GuideSectionPhoto({ photo }: { photo: GuidePhoto }) {
+function GuideSectionPhoto({ photo, paired = false }: { photo: GuidePhoto; paired?: boolean }) {
   return (
     <figure className="max-w-3xl">
       <GuideResponsiveImage
         src={photo.src}
         srcSet={stage5PhotoSrcSet(photo.src)}
-        sizes="(min-width: 1024px) 755px, calc(100vw - 34px)"
+        sizes={
+          paired
+            ? "(min-width: 1024px) 375px, calc((100vw - 48px) / 2)"
+            : "(min-width: 1024px) 755px, calc(100vw - 34px)"
+        }
         alt={photo.alt}
         width={755}
         height={503}
@@ -265,6 +269,17 @@ function GuideSectionPhoto({ photo }: { photo: GuidePhoto }) {
         className="aspect-[3/2] max-h-96 w-full rounded-xl object-cover"
       />
     </figure>
+  );
+}
+
+function GuideSectionImages({ section }: { section: GuideSection }) {
+  if (!section.photo) return null;
+  if (!section.additionalPhoto) return <GuideSectionPhoto photo={section.photo} />;
+  return (
+    <div className="grid max-w-3xl grid-cols-2 gap-2 sm:gap-3">
+      <GuideSectionPhoto photo={section.photo} paired />
+      <GuideSectionPhoto photo={section.additionalPhoto} paired />
+    </div>
   );
 }
 
@@ -904,6 +919,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
     { label: "Main guide image", photo: guide.photo },
     ...guide.sections.flatMap((section) => [
       ...(section.photo ? [{ label: section.title, photo: section.photo }] : []),
+      ...(section.additionalPhoto
+        ? [{ label: section.title, photo: section.additionalPhoto }]
+        : []),
       ...(section.subsections || []).flatMap((sub) =>
         sub.photo ? [{ label: sub.title, photo: sub.photo }] : [],
       ),
@@ -1467,13 +1485,13 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                           </>
                         )}
                         {paragraphIndex === 0 && section.photo && (
-                          <GuideSectionPhoto photo={section.photo} />
+                          <GuideSectionImages section={section} />
                         )}
                       </Fragment>
                     ))
                   )}
                   {section.paragraphs.length === 0 && section.photo && (
-                    <GuideSectionPhoto photo={section.photo} />
+                    <GuideSectionImages section={section} />
                   )}
                 </div>
                 {section.tables?.map((table) => (
