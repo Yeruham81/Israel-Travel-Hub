@@ -204,13 +204,13 @@ export const telAvivDayTripsGuide: TravelGuide = {
         "This is one of the longer day trips. A full-day guided tour or private driver helps make the most of your time. For more ideas, see my Sea of Galilee guide and Christian tours in Israel guide.",
       ],
       photo: {
-        src: "/images/day-trips/tel-aviv/galilee.webp",
-        alt: "Aerial view of the Sea of Galilee and the surrounding landscape",
+        src: "/images/day-trips/tel-aviv/nazareth.webp",
+        alt: "Basilica of the Annunciation in Nazareth",
         credit: "From the publisher's photo archive",
       },
       additionalPhoto: {
-        src: "/images/day-trips/tel-aviv/nazareth.webp",
-        alt: "Basilica of the Annunciation in Nazareth",
+        src: "/images/day-trips/tel-aviv/galilee.webp",
+        alt: "Aerial view of the Sea of Galilee and the surrounding landscape",
         credit: "From the publisher's photo archive",
       },
       subsections: [
@@ -285,7 +285,7 @@ export const telAvivDayTripsGuide: TravelGuide = {
       title: "How to Choose Your Day Trip",
       paragraphs: [
         "For a first visit to Israel, choose one day in Jerusalem and another by the Dead Sea. If you have a third day, pick the northern coast for history and scenery or the Galilee for biblical heritage.",
-        "Organized tours are convenient for solo travelers and couples who want scheduled transport and guiding. A private driver is ideal for families, small groups, a flexible schedule and hotel pickup. A rental car works well if you are comfortable driving and planning parking. Public transport is particularly practical for a day focused on Jerusalem or Haifa.",
+        "Organized day trips offer scheduled transport, with guided and self-guided options available. A private driver is ideal for families, small groups, a flexible schedule and hotel pickup. A rental car works well if you are comfortable driving and planning parking. Public transport is particularly practical for a day focused on Jerusalem or Haifa.",
         "The tours listed above are operated by independent providers. Starting prices and ratings were checked in December 2026. Check current availability, pickup and return arrangements, admission fees and cancellation policies before booking.",
         "If your trip falls on a Friday, Saturday or Jewish holiday, read my Shabbat in Israel guide before booking.",
       ],
