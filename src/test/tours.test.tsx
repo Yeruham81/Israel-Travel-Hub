@@ -25,7 +25,14 @@ import {
   travelGuidePaths,
 } from "@/data/registry";
 import { guideDirectory } from "@/data/travelGuides";
-import { tourCategories, tourCategoryPaths, tourPhotos } from "@/data/tours";
+import {
+  tourCategories,
+  tourCategoryPaths,
+  tourPhotos,
+  toursHubHero,
+  toursHubPrivatePhoto,
+  toursHubRecommendedIds,
+} from "@/data/tours";
 import { repeatedPhotos } from "@/lib/photo-uniqueness";
 /** Keep adjacent editorial guide cards and third-party tour-product cards
  * individually distinct without replacing a linked guide's canonical photo. */
@@ -283,23 +290,127 @@ describe("tours hub and SEO category pages", () => {
     }
   });
 
-  it("renders ten compact, fully clickable category cards and six planning links", async () => {
+  it("renders the ten category gateways first, curated tours, planning links and a local contact form", async () => {
     const router = await renderPage("/tours/");
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(
       screen.getByRole("heading", { name: "Tours & Day Trips in Israel" }),
     ).toBeInTheDocument();
     expect(document.querySelector("main > header")).toBe(screen.getByTestId("hub-header"));
-    expect(document.querySelector('[data-section="moshe-private-tours"]')).toBeNull();
+    expect(document.querySelector('[data-section="moshe-private-tours"]')).not.toBeNull();
     expect(document.querySelector("main header .btn")).toBeNull();
     expect(
       screen.getByTestId("hub-header").querySelector('[data-testid="author-card"]'),
     ).toBeInTheDocument();
+    const hero = screen.getByTestId("guide-hero-media").querySelector("img")!;
+    expect(hero).toHaveAttribute("alt", toursHubHero.alt);
+    expect(hero).toHaveAttribute("srcset");
+    expect(tourCategories.map((category) => category.photo.src)).not.toContain(toursHubHero.src);
+    const privateTrips = screen.getByRole("region", { name: "My Private Day Trips in Israel" });
+    expect(within(privateTrips).getByRole("link", { name: "Request a Quote" })).toHaveAttribute(
+      "href",
+      "#contact",
+    );
+    expect(privateTrips.querySelector('a[href*="private-driver-in-israel"]')).toBeNull();
+    const privateImage = within(privateTrips).getByRole("img", { name: toursHubPrivatePhoto.alt });
+    expect(privateImage).toHaveAttribute("loading", "lazy");
+    expect(privateImage).toHaveAttribute("srcset");
+    expect(privateTrips).not.toHaveTextContent(/licensed guiding separately upon request/i);
+    expect(document.getElementById("contact")).toContainElement(
+      screen.getByRole("form", { name: "Guide contact message" }),
+    );
+    expect(screen.getByRole("button", { name: /Send message/i })).toBeInTheDocument();
+    const jumpLinks = screen.getByRole("navigation", { name: "On this page" });
+    for (const anchor of jumpLinks.querySelectorAll("a[href^='#']")) {
+      expect(document.getElementById(anchor.getAttribute("href")!.slice(1))).not.toBeNull();
+    }
+    const selected = screen.getByRole("list", { name: "Recommended tours" });
     expect(
-      screen.getByTestId("hub-header").querySelector('[data-testid="guide-hero-media"]'),
-    ).toBeNull();
-    expect(document.querySelector("main")!.textContent).not.toContain("GetYourGuide");
-    expect(document.querySelector("main")!.textContent).not.toContain("Viator");
+      document.getElementById("tour-categories")!.compareDocumentPosition(selected) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    const cards = within(selected).getAllByTestId("tour-card");
+    expect(cards.map((card) => card.getAttribute("data-product-id"))).toEqual([
+      ...toursHubRecommendedIds,
+    ]);
+    for (const card of cards) {
+      expect(card.textContent).toMatch(/US\$[0-9]/);
+      expect(card.textContent).toMatch(/hrs?/);
+      expect(card.textContent).toMatch(/From /);
+      expect(card.textContent).toMatch(/reviews?/);
+      expect(card.querySelector("img")).toHaveAttribute("loading", "lazy");
+      const id = card.getAttribute("data-product-id")!;
+      const offer = offersForTour(id, "tours-hub").find((offer) => offer.provider.isAffiliate)!;
+      const url = new URL(card.querySelector("a")!.href);
+      expect(url.searchParams.get("u")).toBe(offer.publicUrl);
+      expect(tourSnapshotPrice(offer)).toBeDefined();
+    }
+    const bookingLinks = document.querySelectorAll<HTMLAnchorElement>('main a[rel~="sponsored"]');
+    expect(bookingLinks).toHaveLength(8);
+    for (const link of bookingLinks) {
+      const url = new URL(link.href);
+      expect(url.hostname).toBe("tp.media");
+      expect(url.searchParams.get("marker")).toBe("622032.tourshub");
+      expect(url.searchParams.get("trs")).toBe("406243");
+      expect(url.searchParams.get("u")).toMatch(/^https:\/\/www\.(viator|getyourguide)\.com\//);
+    }
+    expect(
+      offersForTour("jerusalem-private-oldcity-walk", "tours-hub").every(
+        (offer) => !offer.provider.isAffiliate,
+      ),
+    ).toBe(true);
+    const cities = screen.getByRole("region", { name: "Day Trips by Departure City" });
+    for (const provider of ["Viator", "GetYourGuide"]) {
+      const browse = screen.getByRole("link", { name: `Browse More Tours on ${provider}` });
+      expect(
+        selected.compareDocumentPosition(browse) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(
+        browse.compareDocumentPosition(cities) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+    expect(screen.queryByRole("heading", { name: "Explore More Tours Across Israel" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Find the Right Tour for You" })).toBeNull();
+    expect(document.getElementById("tour-interests")).toBeNull();
+    expect(jumpLinks.querySelector('a[href="#tour-interests"]')).toBeNull();
+    const compare = screen.getByRole("region", { name: "Compare Tour Types" });
+    const compareTable = within(compare).getByRole("table");
+    for (const [name, path] of [
+      ["Christian tours guide", travelGuidePaths.christianTours],
+      ["Israel tours for seniors", travelGuidePaths.seniorTours],
+    ] as const) {
+      const link = within(compare).getByRole("link", { name });
+      expect(link).toHaveAttribute("href", path);
+      expect(
+        compareTable.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
+    for (const [name, path] of [
+      ["5 Best Day Trips from Tel Aviv", "/travel-blog/day-trips-from-tel-aviv/"],
+      ["5 Best Day Trips from Jerusalem", "/travel-blog/day-trips-from-jerusalem/"],
+    ] as [string, string][]) {
+      const link = within(cities).queryByRole("link", { name });
+      if (Object.values(travelGuidePaths).some((candidate) => candidate === path)) {
+        expect(link).toHaveAttribute("href", path);
+        expect(router.matchRoutes(path).at(-1)?.routeId.replace(/\/$/, "")).toBe(
+          path.replace(/\/$/, ""),
+        );
+      } else {
+        expect(link).toBeNull();
+      }
+    }
+    const cityCategoryLinks = cities.querySelectorAll<HTMLAnchorElement>("ul a");
+    expect(cityCategoryLinks.length).toBeGreaterThan(0);
+    for (const link of cityCategoryLinks) {
+      const url = new URL(link.href);
+      const category = tourCategories.find((item) => tourCategoryPaths[item.id] === url.pathname)!;
+      expect(category).toBeDefined();
+      const origin = parseTourSearch({ origin: url.searchParams.get("origin") }).origin;
+      expect(origin).toBeDefined();
+      expect(filterTours(category.id, { origin: origin! }).some((tour) => !isOwnerTour(tour))).toBe(
+        true,
+      );
+    }
     expect(screen.queryByText("Choose how you want to spend the day")).not.toBeInTheDocument();
     expect(screen.queryByText("Inspiration for your next day out")).not.toBeInTheDocument();
     expect(
@@ -335,13 +446,13 @@ describe("tours hub and SEO category pages", () => {
 
     const planning = screen.getByRole("region", { name: "Plan Your Trip to Israel" });
     expect(within(planning).getAllByRole("link")).toHaveLength(6);
-    expect(
-      within(planning).getByRole("link", { name: /Israel holidays & events/ }),
-    ).toHaveAttribute("href", travelGuidePaths.calendar);
-    expect(within(planning).getByRole("link", { name: /Travel eSIM for Israel/ })).toHaveAttribute(
+    expect(within(planning).getByRole("link", { name: /Shabbat in Israel/ })).toHaveAttribute(
       "href",
-      travelGuidePaths.esim,
+      travelGuidePaths.shabbatIsrael,
     );
+    expect(
+      within(planning).getByRole("link", { name: /Christian Tours in Israel/ }),
+    ).toHaveAttribute("href", travelGuidePaths.christianTours);
     expect(within(planning).queryAllByRole("img")).toHaveLength(0);
     expect(planning.querySelector('a[href*="shore-excursions"]')).toBeNull();
     for (const link of planning.querySelectorAll("a")) {
@@ -350,7 +461,8 @@ describe("tours hub and SEO category pages", () => {
         href.replace(/\/$/, ""),
       );
     }
-    const cruise = screen.getByRole("region", { name: "Shore Excursions from Haifa and Ashdod" });
+    const cruise = screen.getByRole("region", { name: "Traveling to Israel on a Cruise Ship?" });
+    expect(cruise).not.toHaveTextContent(/confirm port pickup/i);
     expect(within(cruise).queryAllByRole("img")).toHaveLength(0);
     expect(
       within(cruise)
@@ -364,7 +476,7 @@ describe("tours hub and SEO category pages", () => {
     expect(
       within(faq).getAllByText("What's the difference between a guided tour and a private driver?"),
     ).toHaveLength(1);
-    expect(faq.querySelectorAll("details")).toHaveLength(4);
+    expect(faq.querySelectorAll("details")).toHaveLength(12);
   });
 
   it("offers distinct tours on each newly upgraded category page", () => {

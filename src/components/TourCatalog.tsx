@@ -241,6 +241,7 @@ export function ExternalTourCard({
         description={tour.summary}
         duration={
           [
+            "tours-hub",
             "tours-jerusalem",
             "tours-tel-aviv-jaffa",
             "tours-masada-dead-sea",
@@ -265,6 +266,7 @@ export function ExternalTourCard({
         }
         omitMissingDetails={
           ![
+            "tours-hub",
             "tours-jerusalem",
             "tours-tel-aviv-jaffa",
             "tours-masada-dead-sea",
@@ -279,6 +281,7 @@ export function ExternalTourCard({
         }
         fixedDecimals
         titleCaseAction={[
+          "tours-hub",
           "tours-jerusalem",
           "tours-tel-aviv-jaffa",
           "tours-masada-dead-sea",
@@ -319,6 +322,7 @@ export function ExternalTourCard({
         affiliate={primaryOffer.provider.isAffiliate}
         onClick={() =>
           [
+            "tours-hub",
             "tours-jerusalem",
             "tours-tel-aviv-jaffa",
             "tours-masada-dead-sea",

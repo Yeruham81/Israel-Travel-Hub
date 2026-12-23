@@ -3,6 +3,7 @@ import telAvivTourHero from "@/assets/home/hero-tel-aviv-large.webp";
 import deadSeaHero from "@/assets/dead-sea/landscape.webp";
 
 import { guideDirectory } from "@/data/travelGuides";
+import { toursHubHero } from "@/data/tours";
 import { attractionGuides } from "@/data/attractionGuides";
 import { attractionIds, attractionPath } from "@/data/attractionGuideTypes";
 import { oldCityJerusalemSite } from "@/data/oldCityJerusalemSite";
@@ -27,6 +28,7 @@ const normalized = (value: string) => value.replace(/\/+$/, "") + "/";
  */
 export function guideHeroPhotoForPath(to: string): GuideHeroPhoto | undefined {
   const path = normalized(to);
+  if (path === "/tours/") return toursHubHero;
   if (path === "/car-rental/") return carRentalHero;
   if (attractionHeroRegistry[path]) return attractionHeroRegistry[path];
   if (path === "/attractions/old-city-jerusalem/") return oldCityJerusalemSite.hero;
@@ -78,6 +80,7 @@ export const guideHeroPaths = [
     "/attractions/sea-of-galilee/",
     "/attractions/yardenit/",
     "/car-rental/",
+    "/tours/",
     "/tours/tel-aviv-jaffa/",
     "/travel-blog/attractions-in-tel-aviv/",
     "/travel-blog/museums-in-jerusalem/",

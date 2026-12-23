@@ -6001,6 +6001,38 @@ export const AIRALO_MENA_AFFILIATE_URL =
   "https://tp.media/r?marker=622032&trs=406243&p=8310&u=https%3A%2F%2Fwww.airalo.com%2Fmiddle-east-and-north-africa-esim%2Fmena-30days-5gb&campaign_id=541";
 
 export const affiliateConfig: Record<string, { trackingUrl: string } | undefined> = {
+  "tour-jerusalem-old-city-walk-viator@tours-hub": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FJerusalem%2FOld-Jerusalem-Holy-City-Tour%2Fd921-6540P86&campaign_id=47",
+  },
+  "tour-masada-dead-sea-tel-aviv-getyourguide@tours-hub": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fmasada-the-dead-sea-full-day-tour-from-tel-aviv-t21580%2F&campaign_id=108",
+  },
+  "tour-nazareth-galilee-tel-aviv-getyourguide@tours-hub": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Ftel-aviv-l487%2Fjerusalem-nazareth-tiberias-and-sea-of-galilee-tour-t21581%2F&campaign_id=108",
+  },
+  "tour-coast-coach-tel-aviv-viator@tours-hub": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCaeserea-Rosh-Hanikra-and-Acre-Day-Trip-from-Tel-Aviv%2Fd920-5209CAESER&campaign_id=47",
+  },
+  "tour-tel-aviv-carmel-group-viator@tours-hub": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FCarmel-Market-Tasting-Tour%2Fd920-58980P6&campaign_id=47",
+  },
+  "tour-ramon-jeep-adventure-viator@tours-hub": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FSde-Boker%2FTwo-hour-guided-jeep-tour-in-to-and-around-the-Ramon-crater%2Fd29363-107499P1&campaign_id=47",
+  },
+  "tours-hub-search-viator": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2FIsrael%2Fd919-ttd&campaign_id=47",
+  },
+  "tours-hub-search-gyg": {
+    trackingUrl:
+      "https://tp.media/r?marker=622032.tourshub&trs=406243&p=3965&u=https%3A%2F%2Fwww.getyourguide.com%2Fisrael-l169033%2F&campaign_id=108",
+  },
   "daytrip-tlv-jerusalem-classic": {
     trackingUrl:
       "https://tp.media/r?marker=622032.daytripstlv&trs=406243&p=1922&u=https%3A%2F%2Fwww.viator.com%2Ftours%2FTel-Aviv%2FOld-and-New-Jerusalem-Day-Trip-from-Tel-Aviv%2Fd920-5209TEL211&campaign_id=47",
