@@ -60,6 +60,50 @@ import shabbatHaifaMetronit from "@/assets/guides/haifa-metronit.webp";
 import telAvivJerusalemHero from "@/assets/guides/tel-aviv-jerusalem-road-sign.webp";
 const responsive = new Map<string, string>([
   [
+    "/images/day-trips/jerusalem/hero.webp",
+    "/images/day-trips/jerusalem/hero-384.webp 384w, /images/day-trips/jerusalem/hero-640.webp 640w, /images/day-trips/jerusalem/hero.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/telaviv.webp",
+    "/images/day-trips/jerusalem/telaviv-384.webp 384w, /images/day-trips/jerusalem/telaviv-640.webp 640w, /images/day-trips/jerusalem/telaviv.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/jaffa.webp",
+    "/images/day-trips/jerusalem/jaffa-384.webp 384w, /images/day-trips/jerusalem/jaffa-640.webp 640w, /images/day-trips/jerusalem/jaffa.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/masada.webp",
+    "/images/day-trips/jerusalem/masada-384.webp 384w, /images/day-trips/jerusalem/masada-640.webp 640w, /images/day-trips/jerusalem/masada.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/deadsea.webp",
+    "/images/day-trips/jerusalem/deadsea-384.webp 384w, /images/day-trips/jerusalem/deadsea-640.webp 640w, /images/day-trips/jerusalem/deadsea.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/caesarea.webp",
+    "/images/day-trips/jerusalem/caesarea-384.webp 384w, /images/day-trips/jerusalem/caesarea-640.webp 640w, /images/day-trips/jerusalem/caesarea.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/haifa.webp",
+    "/images/day-trips/jerusalem/haifa-384.webp 384w, /images/day-trips/jerusalem/haifa-640.webp 640w, /images/day-trips/jerusalem/haifa.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/nazareth.webp",
+    "/images/day-trips/jerusalem/nazareth-384.webp 384w, /images/day-trips/jerusalem/nazareth-640.webp 640w, /images/day-trips/jerusalem/nazareth.webp 738w",
+  ],
+  [
+    "/images/day-trips/jerusalem/galilee.webp",
+    "/images/day-trips/jerusalem/galilee-384.webp 384w, /images/day-trips/jerusalem/galilee-640.webp 640w, /images/day-trips/jerusalem/galilee.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/akko.webp",
+    "/images/day-trips/jerusalem/akko-384.webp 384w, /images/day-trips/jerusalem/akko-640.webp 640w, /images/day-trips/jerusalem/akko.webp 755w",
+  ],
+  [
+    "/images/day-trips/jerusalem/rosh.webp",
+    "/images/day-trips/jerusalem/rosh-384.webp 384w, /images/day-trips/jerusalem/rosh-640.webp 640w, /images/day-trips/jerusalem/rosh.webp 720w",
+  ],
+  [
     "/images/day-trips/tel-aviv/hero.webp",
     "/images/day-trips/tel-aviv/hero-384.webp 384w, /images/day-trips/tel-aviv/hero-640.webp 640w, /images/day-trips/tel-aviv/hero.webp 1200w",
   ],

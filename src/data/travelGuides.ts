@@ -40,6 +40,7 @@ import { jerusalemTransportGuide } from "@/data/jerusalemTransportGuide";
 import { haifaTransportGuide } from "@/data/haifaTransportGuide";
 import { shabbatIsraelGuide } from "@/data/shabbatIsraelGuide";
 import { telAvivBethlehemGuide } from "@/data/telAvivBethlehemGuide";
+import { jerusalemDayTripsGuide } from "@/data/jerusalemDayTripsGuide";
 import { telAvivDayTripsGuide } from "@/data/telAvivDayTripsGuide";
 import { telAvivJerusalemGuide } from "@/data/telAvivJerusalemGuide";
 import { telAvivDeadSeaGuide } from "@/data/telAvivDeadSeaGuide";
@@ -2402,6 +2403,7 @@ export const travelGuides: Record<TravelGuideId, TravelGuide> = {
   haifaTransport: haifaTransportGuide,
   shabbatIsrael: shabbatIsraelGuide,
   telAvivDayTrips: telAvivDayTripsGuide,
+  jerusalemDayTrips: jerusalemDayTripsGuide,
   telAvivJerusalem: telAvivJerusalemGuide,
   telAvivDeadSea: telAvivDeadSeaGuide,
   telAvivBethlehem: telAvivBethlehemGuide,
@@ -2425,6 +2427,21 @@ for (const guideId of [
     section.inlineLinks = [
       ...(section.inlineLinks ?? []),
       { text: "best day trips from Tel Aviv", to: travelGuidePaths.telAvivDayTrips },
+    ];
+  }
+}
+
+// Link the Jerusalem day-trip overview from the relevant city and route guides.
+for (const guideId of ["jerusalem", "jerusalemTransport", "jerusalemDeadSea"] as const) {
+  const section = travelGuides[guideId].sections.at(-1);
+  if (section) {
+    section.paragraphs = [
+      ...section.paragraphs,
+      "For more excursions, see my guide to the best day trips from Jerusalem.",
+    ];
+    section.inlineLinks = [
+      ...(section.inlineLinks ?? []),
+      { text: "best day trips from Jerusalem", to: travelGuidePaths.jerusalemDayTrips },
     ];
   }
 }

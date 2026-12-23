@@ -352,6 +352,7 @@ describe("shared sidebar navigation", () => {
       ["Israel in 7 days", "/travel-blog/israel-itinerary-7-days/"],
       ["Israel in 10 days", "/travel-blog/israel-itinerary-10-days/"],
       ["Day trips from Tel Aviv", "/travel-blog/day-trips-from-tel-aviv/"],
+      ["Day trips from Jerusalem", "/travel-blog/day-trips-from-jerusalem/"],
     ]);
     const airportGuides = within(guides).getByRole("list", {
       name: "Ben Gurion Airport arrival guides",

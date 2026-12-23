@@ -14,6 +14,7 @@ export const travelGuidePaths = {
   deadSea: "/attractions/dead-sea/",
   bethlehem: "/travel-blog/jerusalem-to-bethlehem/",
   telAvivDayTrips: "/travel-blog/day-trips-from-tel-aviv/",
+  jerusalemDayTrips: "/travel-blog/day-trips-from-jerusalem/",
   telAvivJerusalem: "/travel-blog/tel-aviv-to-jerusalem/",
   telAvivBethlehem: "/travel-blog/tel-aviv-to-bethlehem/",
   topTen: "/travel-blog/top-10-things-to-do-in-israel/",

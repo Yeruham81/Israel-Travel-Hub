@@ -298,7 +298,12 @@ function showSectionReferences(guideId: TravelGuideId, sectionId: string) {
   if (guideId === "esim") return false; // Provider names link directly to the offers; do not repeat references.
   if (guideId === "taxiFares") return false; // Single authoritative list at the end, not repeated under each paragraph.
   if (guideId === "jerusalemDeadSea" || guideId === "telAvivDeadSea") return false; // Official links sit beside advice; a single full source list follows the contact form.
-  if (guideId === "telAvivJerusalem" || guideId === "telAvivDayTrips") return false;
+  if (
+    guideId === "telAvivJerusalem" ||
+    guideId === "telAvivDayTrips" ||
+    guideId === "jerusalemDayTrips"
+  )
+    return false;
   if (guideId === "bethlehem" || guideId === "telAvivBethlehem") return false; // Official links appear in sections, with the complete source list after contact.
   if (
     guideId === "israel" ||
@@ -859,6 +864,8 @@ function EsimSetup() {
 
 export function TravelGuidePage({ id }: { id: TravelGuideId }) {
   const guide = travelGuides[id];
+  const isDayTripsGuide = id === "telAvivDayTrips" || id === "jerusalemDayTrips";
+  const departureCity = id === "jerusalemDayTrips" ? "Jerusalem" : "Tel Aviv";
   const [dayTripSubject, setDayTripSubject] = useState<{ value: string }>();
   // Area A entry rules introduce the Bethlehem route choices before the comparison.
   const isBethlehemJourney = id === "bethlehem" || id === "telAvivBethlehem";
@@ -1039,10 +1046,12 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         )}
         <OnThisPage
           sections={
-            id === "telAvivDayTrips"
+            isDayTripsGuide
               ? [
                   ["at-a-glance", "Compare day trips"],
-                  ["jerusalem", "Jerusalem"],
+                  departureCity === "Jerusalem"
+                    ? ["tel-aviv-jaffa", "Tel Aviv & Jaffa"]
+                    : ["jerusalem", "Jerusalem"],
                   ["masada-dead-sea", "Masada & Dead Sea"],
                   ["caesarea-haifa", "Caesarea & Haifa"],
                   ["nazareth-galilee", "Nazareth & Galilee"],
@@ -1318,9 +1327,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             <div
               role="region"
               aria-label={
-                id === "telAvivDayTrips"
-                  ? "Day trip comparison table"
-                  : "Transport comparison table"
+                isDayTripsGuide ? "Day trip comparison table" : "Transport comparison table"
               }
               tabIndex={0}
               className="mt-5 max-w-full overflow-x-auto rounded-xl border focus-visible:outline-2 focus-visible:outline-primary"
@@ -1732,8 +1739,9 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
                 {id === "telAvivBethlehem" && section.id === "tours" && (
                   <TelAvivBethlehemTourOptions />
                 )}
-                {id === "telAvivDayTrips" && (
+                {isDayTripsGuide && (
                   <DayTripTourOptions
+                    departureCity={departureCity}
                     sectionId={section.id}
                     onQuote={(value) => setDayTripSubject({ value })}
                   />
@@ -1812,7 +1820,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "telAvivDeadSea" &&
           id !== "telAvivBethlehem" &&
           id !== "telAvivJerusalem" &&
-          id !== "telAvivDayTrips" &&
+          !isDayTripsGuide &&
           id !== "bethlehem" &&
           id !== "airportTaxis" &&
           id !== "taxis" &&
@@ -1835,7 +1843,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "telAvivDeadSea" ||
               id === "telAvivBethlehem" ||
               id === "telAvivJerusalem" ||
-              id === "telAvivDayTrips" ||
+              isDayTripsGuide ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1849,7 +1857,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
               id === "telAvivDeadSea" ||
               id === "telAvivBethlehem" ||
               id === "telAvivJerusalem" ||
-              id === "telAvivDayTrips" ||
+              isDayTripsGuide ||
               id === "esim" ||
               id === "airportTaxis" ||
               id === "arrival"
@@ -1887,7 +1895,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
           id !== "telAvivDeadSea" &&
           id !== "telAvivBethlehem" &&
           id !== "telAvivJerusalem" &&
-          id !== "telAvivDayTrips" && (
+          !isDayTripsGuide && (
             <RelatedLinks title="Plan the next part of your trip" items={guide.services} />
           )}
         {id === "shabbat" && (
@@ -2088,15 +2096,14 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
         {id !== "taxis" && (
           <HomeContactForm
             key={id}
-            subjectRequest={id === "telAvivDayTrips" ? dayTripSubject : undefined}
+            subjectRequest={isDayTripsGuide ? dayTripSubject : undefined}
             showTripadvisorBesidePortraitMobile
             guide={
-              id === "telAvivDayTrips"
+              isDayTripsGuide
                 ? {
                     ...guideContactCopy(guide.title, "transport"),
-                    heading: "Plan Your Private Day Trip from Tel Aviv",
-                    introduction:
-                      "I'm Moshe Barak. Tell me your travel date, Tel Aviv pickup address, number of passengers and preferred destinations. I'll reply personally with a proposed itinerary and quote.",
+                    heading: `Plan Your Private Day Trip from ${departureCity}`,
+                    introduction: `I'm Moshe Barak. Tell me your travel date, ${departureCity} pickup address, number of passengers and preferred destinations. I'll reply personally with a proposed itinerary and quote.`,
                     placeholder:
                       "Travel date, pickup address, passengers, preferred sights and return time…",
                   }
@@ -2309,7 +2316,7 @@ export function TravelGuidePage({ id }: { id: TravelGuideId }) {
             linksOnly
           />
         )}
-        {id === "telAvivDayTrips" && (
+        {isDayTripsGuide && (
           <SourceList
             ids={sourcesFor(guide)}
             intro="Official visitor and transport information."
