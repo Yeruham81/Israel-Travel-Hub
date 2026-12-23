@@ -100,8 +100,8 @@ const responsive = new Map<string, string>([
     "/images/day-trips/jerusalem/editorial-rosh-384.webp 384w, /images/day-trips/jerusalem/editorial-rosh-640.webp 640w, /images/day-trips/jerusalem/editorial-rosh.webp 753w",
   ],
   [
-    "/images/day-trips/jerusalem/hero.webp",
-    "/images/day-trips/jerusalem/hero-384.webp 384w, /images/day-trips/jerusalem/hero-640.webp 640w, /images/day-trips/jerusalem/hero.webp 755w",
+    "/images/day-trips/jerusalem/hero-landscape.webp",
+    "/images/day-trips/jerusalem/hero-landscape-384.webp 384w, /images/day-trips/jerusalem/hero-landscape-768.webp 768w, /images/day-trips/jerusalem/hero-landscape.webp 1200w",
   ],
   [
     "/images/day-trips/jerusalem/telaviv.webp",

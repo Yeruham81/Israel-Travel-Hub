@@ -12,9 +12,9 @@ export const jerusalemDayTripsGuide: TravelGuide = {
   updatedAt: "2026-12-23",
   topics: ["itineraries", "destinations", "attractions"],
   photo: {
-    src: "/images/day-trips/jerusalem/hero.webp",
-    alt: "Tel Aviv’s Mediterranean beach and skyline",
-    credit: "From the publisher's photo archive",
+    src: "/images/day-trips/jerusalem/hero-landscape.webp",
+    alt: "A panoramic view of farmland and hills in Israel",
+    credit: "Photo provided by the publisher",
   },
   facts: [
     { label: "Base", text: "Jerusalem, with same-day return" },
